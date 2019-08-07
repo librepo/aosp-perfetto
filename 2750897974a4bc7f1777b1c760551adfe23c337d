@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05459ee5_1698dd64",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T15:33:35Z",
+      "side": 1,
+      "message": "Let\u0027s add an early out above this for !bundle.has_metadata(), otherwise we may end up adding more raw events than necessary here :)",
+      "revId": "2750897974a4bc7f1777b1c760551adfe23c337d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265bb3f2_99847add",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-07T15:33:35Z",
+      "side": 1,
+      "message": "consider adding an else branch with a PERFETTO_FATAL log message",
+      "range": {
+        "startLine": 2235,
+        "startChar": 4,
+        "endLine": 2235,
+        "endChar": 5
+      },
+      "revId": "2750897974a4bc7f1777b1c760551adfe23c337d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
