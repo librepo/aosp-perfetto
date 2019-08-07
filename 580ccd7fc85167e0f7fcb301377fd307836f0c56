@@ -16,6 +16,24 @@
       "revId": "580ccd7fc85167e0f7fcb301377fd307836f0c56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2ccdc5_d0d453fe",
+        "filename": "protos/perfetto/trace/android/graphics_frame_event.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-07T15:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720ac4fa_c679bc3c",
+      "revId": "580ccd7fc85167e0f7fcb301377fd307836f0c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
