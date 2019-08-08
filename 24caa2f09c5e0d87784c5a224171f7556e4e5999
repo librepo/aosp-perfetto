@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce45c452_00b73789",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-08T11:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84d165e8_bcaa6bfe",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "24caa2f09c5e0d87784c5a224171f7556e4e5999",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce9aa3ea_ab8f6260",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "24caa2f09c5e0d87784c5a224171f7556e4e5999",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20a9591_9b820450",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-08T11:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9aa3ea_ab8f6260",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "24caa2f09c5e0d87784c5a224171f7556e4e5999",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
