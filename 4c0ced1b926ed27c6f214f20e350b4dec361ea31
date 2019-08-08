@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "700c41e8_9cd7c9b5",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T16:21:18Z",
+      "side": 1,
+      "message": "I think this should be \u0027.perfetto.dev\u0027, according to https://developer.chrome.com/extensions/declarativeContent:\n\n\"To test whether a host name component has a prefix \u0027foo\u0027, use hostContains: \u0027.foo\u0027. This matches \u0027www.foobar.com\u0027 and \u0027foo.com\u0027, because an implicit dot is added at the beginning of the host name.\"\n\nsame for perfetto.local",
+      "range": {
+        "startLine": 51,
+        "startChar": 30,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "4c0ced1b926ed27c6f214f20e350b4dec361ea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
