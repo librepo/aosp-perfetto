@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37909f50_bf8808e1",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-08T16:32:17Z",
+      "side": 1,
+      "message": "What about if we see a second clock snapshot?\n\nClockSnapshot clock_id\u003d65 timestamp\u003d1000 is_incremental\u003dtrue\nPacketA timestamp\u003d1 timestamp_clock_id\u003d65\nPacketB timestamp\u003d5 timestamp_clock_id\u003d65\nClockSnapshot clock_id\u003d65 timestamp\u003d2000 is_incremental\u003dtrue\nPacketC timestamp\u003d1 timestamp_clock_id\u003d65\n\nThen are the computed times:\nPacketA 1001\nPacketB 1006\nPacketC 2001\n?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "5002037697f7163b0a4ef83265bb834ccd69adbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d446a92_f91a019b",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-08T16:32:17Z",
+      "side": 1,
+      "message": "I guess we should forbid toggling the value of these two options for a given clock within the scope of a trace?",
+      "revId": "5002037697f7163b0a4ef83265bb834ccd69adbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
