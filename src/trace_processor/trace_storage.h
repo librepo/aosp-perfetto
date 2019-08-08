@@ -52,6 +52,9 @@ using UniqueTid = uint32_t;
 // StringId is an offset into |string_pool_|.
 using StringId = StringPool::Id;
 
+// RawStringId is an index in an internal string vector;
+using RawStringId = size_t;
+
 // Identifiers for all the tables in the database.
 enum TableId : uint8_t {
   // Intentionally don't have TableId == 0 so that RowId == 0 can refer to an
@@ -162,6 +165,9 @@ class TraceStorage {
             break;
           case Variadic::Type::kJson:
             hash.Update(arg.value.json_value);
+            break;
+          case Variadic::Type::kRawString:
+            hash.Update(arg.value.raw_string_value);
             break;
         }
         return hash.digest();
@@ -983,6 +989,11 @@ class TraceStorage {
     return string_pool_.InternString(str);
   }
 
+  virtual RawStringId StoreRawString(base::StringView str) {
+    raw_string_vector_.push_back(str.ToStdString());
+    return raw_string_vector_.size() - 1;
+  }
+
   Process* GetMutableProcess(UniquePid upid) {
     PERFETTO_DCHECK(upid < unique_processes_.size());
     return &unique_processes_[upid];
@@ -1082,6 +1093,10 @@ class TraceStorage {
   // Virtual for testing.
   virtual NullTermStringView GetString(StringId id) const {
     return string_pool_.Get(id);
+  }
+
+  virtual NullTermStringView GetRawString(RawStringId id) const {
+    return NullTermStringView(raw_string_vector_[id]);
   }
 
   const Process& GetProcess(UniquePid upid) const {
@@ -1236,6 +1251,9 @@ class TraceStorage {
 
   // One entry for each unique string in the trace.
   StringPool string_pool_;
+
+  // Storage for arbitrary raw data.
+  std::vector<std::string> raw_string_vector_;
 
   // One entry for each UniquePid, with UniquePid as the index.
   // Never hold on to pointers to Process, as vector resize will

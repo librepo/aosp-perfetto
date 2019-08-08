@@ -138,6 +138,7 @@ void ArgsTable::ValueColumn::ReportResult(sqlite3_context* ctx,
     case Variadic::Type::kUint:
     case Variadic::Type::kPointer:
     case Variadic::Type::kJson:
+    case Variadic::Type::kRawString:
       PERFETTO_FATAL("Unexpected column type");
   }
 }
@@ -197,6 +198,7 @@ void ArgsTable::ValueColumn::Filter(int op,
     case Variadic::Type::kUint:
     case Variadic::Type::kPointer:
     case Variadic::Type::kJson:
+    case Variadic::Type::kRawString:
       PERFETTO_FATAL("Unexpected column type");
   }
 }
@@ -256,6 +258,7 @@ int ArgsTable::ValueColumn::CompareRefsAsc(uint32_t f, uint32_t s) const {
     case Variadic::Type::kUint:
     case Variadic::Type::kPointer:
     case Variadic::Type::kJson:
+    case Variadic::Type::kRawString:
       PERFETTO_FATAL("Unexpected column type");
   }
   PERFETTO_FATAL("Never reached");  // for gcc
