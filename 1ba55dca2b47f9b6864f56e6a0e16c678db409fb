@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cc4d39b_80e94ecf",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-08T14:03:33Z",
+      "side": 1,
+      "message": "nit: flipping these two cases might read better:\n\nif (truncate \u003d\u003d\u003d undefined) {\n} else {\n}",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "1ba55dca2b47f9b6864f56e6a0e16c678db409fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
