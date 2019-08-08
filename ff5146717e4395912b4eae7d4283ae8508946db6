@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46e0f77d_ace27441",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T11:50:55Z",
+      "side": 1,
+      "message": "nit: here\u0027s another \"useful\" vs \"usefull\" .. feel free to send a follow-up CL for this one instead though.",
+      "range": {
+        "startLine": 17,
+        "startChar": 45,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "ff5146717e4395912b4eae7d4283ae8508946db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
