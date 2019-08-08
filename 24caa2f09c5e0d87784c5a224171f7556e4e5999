@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84d165e8_bcaa6bfe",
+        "filename": "ui/src/chrome_extension/devtools_socket.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T10:57:43Z",
+      "side": 1,
+      "message": "useful",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "24caa2f09c5e0d87784c5a224171f7556e4e5999",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9aa3ea_ab8f6260",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T10:57:43Z",
+      "side": 1,
+      "message": "B",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "24caa2f09c5e0d87784c5a224171f7556e4e5999",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
