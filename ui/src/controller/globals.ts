@@ -27,15 +27,15 @@ import {
 
 import {ControllerAny} from './controller';
 
+type PublishKinds = 'OverviewData'|'TrackData'|'Threads'|'QueryResult'|
+    'LegacyTrace'|'SliceDetails'|'Loading'|'Search';
 
 export interface App {
   state: State;
   dispatch(action: DeferredAction): void;
-  publish(
-      what: 'OverviewData'|'TrackData'|'Threads'|'QueryResult'|'LegacyTrace'|
-      'SliceDetails'|'Loading',
-      data: {}, transferList?: Array<{}>): void;
+  publish(what: PublishKinds, data: {}, transferList?: Array<{}>): void;
 }
+
 
 /**
  * Global accessors for state/dispatch in the controller.
@@ -102,10 +102,7 @@ class Globals implements App {
   }
 
   // TODO: this needs to be cleaned up.
-  publish(
-      what: 'OverviewData'|'TrackData'|'Threads'|'QueryResult'|'LegacyTrace'|
-      'SliceDetails'|'Loading',
-      data: {}, transferList?: Transferable[]) {
+  publish(what: PublishKinds, data: {}, transferList?: Transferable[]) {
     assertExists(this._frontend)
         .send<void>(`publish${what}`, [data], transferList);
   }
