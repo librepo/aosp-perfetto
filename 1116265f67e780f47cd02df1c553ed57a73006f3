@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "7f5fa061_9a47487b",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T16:30:04Z",
+      "side": 1,
+      "message": "Ahh, I see - never used that option :)",
+      "parentUuid": "840f6fa8_c1a8fdc2",
+      "range": {
+        "startLine": 42,
+        "startChar": 45,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "1116265f67e780f47cd02df1c553ed57a73006f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab4794ff_d31d6a32",
         "filename": "protos/perfetto/trace/clock_snapshot.proto",
         "patchSetId": 3
