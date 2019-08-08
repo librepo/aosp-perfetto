@@ -22,6 +22,30 @@
       "revId": "1ba55dca2b47f9b6864f56e6a0e16c678db409fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2340558_c3183640",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-08T14:45:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc4d39b_80e94ecf",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "1ba55dca2b47f9b6864f56e6a0e16c678db409fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
