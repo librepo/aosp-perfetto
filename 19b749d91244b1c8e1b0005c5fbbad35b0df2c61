@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2424747b_ee277493",
+        "filename": "src/trace_processor/args_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T17:41:19Z",
+      "side": 1,
+      "message": "we should probably also handle the big strings here somehow (same for filter / compare methods below)",
+      "revId": "19b749d91244b1c8e1b0005c5fbbad35b0df2c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
