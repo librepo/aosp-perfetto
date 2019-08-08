@@ -1,0 +1,40 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+option optimize_for = LITE_RUNTIME;
+
+import "perfetto/trace/clock_snapshot.proto";
+
+package perfetto.protos;
+
+// Default values for TracePacket fields on a TraceWriter's packet sequence.
+//
+// Next id: 3.
+message SequenceDefaults {
+  // Specifies the ID of the clock used for a TracePacket's |timestamp|. Can be
+  // one of the built-in types from Clock::Type, or a producer-defined clock.
+  // Defaults to Clock::Type::BOOTTIME.
+  optional uint32 timestamp_clock_id = 1;
+
+  // Specifies the unit of a TracePacket's |timestamp| as the number of ticks
+  // per nanoseconds (e.g. 1000 for microseconds). Defaults to the default
+  // resolution of the clock selected by |timestamp_clock_id|, i.e. |1| for
+  // built-in clock types.
+  optional uint64 timestamp_clock_ticks_per_ns = 2;
+
+  // TODO(eseckler): Add default values for TrackEvents (e.g. default track).
+}

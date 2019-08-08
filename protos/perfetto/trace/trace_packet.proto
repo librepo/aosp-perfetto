@@ -40,6 +40,7 @@ import "perfetto/trace/profiling/profile_common.proto";
 import "perfetto/trace/profiling/profile_packet.proto";
 import "perfetto/trace/ps/process_stats.proto";
 import "perfetto/trace/ps/process_tree.proto";
+import "perfetto/trace/sequence_defaults.proto";
 import "perfetto/trace/sys_stats/sys_stats.proto";
 import "perfetto/trace/system_info.proto";
 import "perfetto/trace/track_event/process_descriptor.proto";
@@ -53,14 +54,55 @@ package perfetto.protos;
 // The root object emitted by Perfetto. A perfetto trace is just a stream of
 // TracePacket(s).
 //
-// Next reserved id: 13 (up to 15).
-// Next id: 58.
+// Next reserved id: 15 (up to 15).
+// Next id: 61.
 message TracePacket {
-  // TODO(primiano): in future we should add a timestamp_clock_domain field to
-  // allow mixing timestamps from different clock domains.
-  optional uint64 timestamp = 8;  // Timestamp [ns].
+  // The timestamp of the TracePacket in the clock domain indicated by
+  // |timestamp_clock_type|.
+  //
+  // The timestamp can either be provided as an absolute value, or as a delta
+  // from the previous TracePacket on the same packet sequence. The clock and
+  // unit of the timestamp can be specified using |timestamp_clock_id| and
+  // |timestamp_clock_ticks_per_ns|.
+  oneof packet_timestamp {
+    uint64 timestamp = 8;
+    uint64 timestamp_delta = 13;
+  }
+
+  // Specifies the ID of the clock used for a TracePacket's |timestamp|. Can be
+  // one of the built-in types from Clock::Type, or a producer-defined clock.
+  // Defaults to Clock::Type::BOOTTIME.
+  optional uint32 timestamp_clock_id = 59;
+
+  // Specifies the unit of a TracePacket's |timestamp| as the number of ticks
+  // per nanoseconds (e.g. 1000 for microseconds). Defaults to the default
+  // resolution of the clock selected by |timestamp_clock_id|, i.e. |1| for
+  // built-in clock types.
+  optional uint64 timestamp_clock_ticks_per_ns = 60;
+
+  enum Flag {
+    FLAG_UNSPECIFIED = 0;
+
+    // This packet requires incremental state, such as SequenceDefaults or
+    // InternedData, to be parsed correctly. The trace reader should skip this
+    // packet if incremental state is not valid on this sequence (due to packet
+    // loss). See |incremental_state_cleared|.
+    FLAG_NEEDS_INCREMENTAL_STATE = 1;
+  }
+
+  // Bitmask of Flag values.
+  uint32 flags = 14;
 
   oneof data {
+    // Default values for fields of later TracePackets emitted on this packet's
+    // sequence (TracePackets with the same |trusted_packet_sequence_id|).
+    //
+    // Should be periodically reemitted when incremental state is cleared (see
+    // |incremental_state_cleared|). Requires that FLAG_NEEDS_INCREMENTAL_STATE
+    // is specified on all packets which use any of the defaults specified in
+    // SequenceDefaults.
+    SequenceDefaults sequence_defaults = 58;
+
     FtraceEventBundle ftrace_events = 1;
     ProcessTree process_tree = 2;
     ProcessStats process_stats = 9;

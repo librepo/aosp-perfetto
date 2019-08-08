@@ -44,6 +44,7 @@ package perfetto.protos;
 // Next id: 22.
 message TrackEvent {
   // Timestamp in microseconds (usually CLOCK_MONOTONIC).
+  // DEPRECATED. Use TracePacket's timestamp / timestamp_delta fields instead.
   oneof timestamp {
     // Delta timestamp value since the last TrackEvent or ThreadDescriptor. To
     // calculate the absolute timestamp value, sum up all delta values of the

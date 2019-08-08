@@ -82,6 +82,7 @@ TRACE_PROTOS = (
   'protos/perfetto/trace/profiling/profile_packet.proto',
   'protos/perfetto/trace/ps/process_stats.proto',
   'protos/perfetto/trace/ps/process_tree.proto',
+  'protos/perfetto/trace/sequence_defaults.proto',
   'protos/perfetto/trace/sys_stats/sys_stats.proto',
   'protos/perfetto/trace/system_info.proto',
   'protos/perfetto/trace/trace.proto',
@@ -146,9 +147,16 @@ def merge_protos(proto_paths, output_path):
   for use in uses:
     everything = use.group(0)
     indentation = use.group(1)
-    used_type = use.group(2)
+    used_types = use.group(2).split('.')
     field_number = use.group(3)
-    if used_type not in types:
+
+    is_known_type = True
+    for used_type in used_types:
+      if used_type not in types:
+        is_known_type = False
+        break
+
+    if not is_known_type:
       replacement = '{}// removed field with id {}'.format(
           indentation, field_number)
       substitutions.append((everything, replacement))
