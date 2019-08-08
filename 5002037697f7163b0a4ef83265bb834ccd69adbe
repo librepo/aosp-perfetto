@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4505b3a1_bec4cc94",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-08T16:37:45Z",
+      "side": 1,
+      "message": "\u003e What about if we see a second clock snapshot?\n\nWe\u0027d see that quite often (once per invalidation, which in Chrome happens quite frequently)\n\n\u003e \n\u003e ClockSnapshot clock_id\u003d65 timestamp\u003d1000 is_incremental\u003dtrue\n\u003e PacketA timestamp\u003d1 timestamp_clock_id\u003d65\n\u003e PacketB timestamp\u003d5 timestamp_clock_id\u003d65\n\u003e ClockSnapshot clock_id\u003d65 timestamp\u003d2000 is_incremental\u003dtrue\n\u003e PacketC timestamp\u003d1 timestamp_clock_id\u003d65\n\u003e \n\u003e Then are the computed times:\n\u003e PacketA 1001\n\u003e PacketB 1006\n\u003e PacketC 2001\n\u003e ?\n\nCorrect. That is precisely what I had in mind. Is there any other, possibly ambiguous, interpretation?",
+      "parentUuid": "37909f50_bf8808e1",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "5002037697f7163b0a4ef83265bb834ccd69adbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d446a92_f91a019b",
         "filename": "protos/perfetto/trace/clock_snapshot.proto",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2019-08-08T16:32:17Z",
       "side": 1,
       "message": "I guess we should forbid toggling the value of these two options for a given clock within the scope of a trace?",
+      "revId": "5002037697f7163b0a4ef83265bb834ccd69adbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "046b70e7_15112f0b",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-08T16:37:45Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m lukewarm on this, either:\n1. shout in the trace processor if this ever changes.\n2. Just apply the different policy on the next packets, as the semantic is well defined (but very weird).\n\nBoth work for me.",
+      "parentUuid": "6d446a92_f91a019b",
       "revId": "5002037697f7163b0a4ef83265bb834ccd69adbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
