@@ -46,6 +46,30 @@
       "revId": "4c0ced1b926ed27c6f214f20e350b4dec361ea31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203e5a69_5122fcca",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-08T16:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e413d461_8b7b9706",
+      "range": {
+        "startLine": 51,
+        "startChar": 30,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "4c0ced1b926ed27c6f214f20e350b4dec361ea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
