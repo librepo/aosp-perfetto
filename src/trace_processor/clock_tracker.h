@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <array>
+#include <map>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -30,44 +31,62 @@ namespace trace_processor {
 
 class TraceProcessorContext;
 
-enum ClockDomain : uint32_t {
-  kBootTime,   // Monotonic, counts also time in suspend mode.
-  kMonotonic,  // Monotonic, doesn't advance when the device is suspended.
-  kRealTime,   // Real time clock, can move backward (e.g. NTP adjustements).
-  kNumClockDomains
-};
+// TODO(primiano): we need to disambiguate sequence-scoped clock IDs.
+using ClockId = uint32_t;
 
 class ClockTracker {
  public:
+  // Max number of recursion attempts when trying to resolve a clock.
+  static constexpr size_t kRecursionLimit = 4;
+
   explicit ClockTracker(TraceProcessorContext*);
   virtual ~ClockTracker();
 
-  // Push a snapshot that tells what is the corresponding trace time for the
-  // given |clock_time_ns| in the given clock domain. This is typically called
-  // by the code that reads the ClockSnapshot packet.
-  void SyncClocks(ClockDomain, int64_t clock_time_ns, int64_t trace_time_ns);
+  // Starts a new snapshots. All Append() calls after this call will get the
+  // same snapshot id.
+  void NewSnapshot() { ++cur_snapshot_id_; }
+
+  // Appends a new snapshot for the given clock domain. This must be called
+  // after calling NewSnapshot().
+  // This is typically called by the code that reads the ClockSnapshot packet.
+  void Append(ClockId clock_id, int64_t timestamp_ns);
 
   // Converts the passed time in the given clock domain to the global trace
   // time (CLOCK_BOOTTIME for Android traces).
-  base::Optional<int64_t> ToTraceTime(ClockDomain, int64_t clock_time_ns);
+  base::Optional<int64_t> ToTraceTime(ClockId clock_id, int64_t ns) {
+    return ToTraceTime(clock_id, ns, 0, {});
+  }
 
-  int64_t GetFirstTimestamp(ClockDomain domain) const {
-    PERFETTO_DCHECK(!clocks_[domain].empty());
-    return clocks_[domain].front().clock_time_ns;
+  int64_t GetFirstTimestamp(ClockId clock_id) const {
+    auto it = clocks_.find(clock_id);
+    if (it == clocks_.end() || it->second.empty()) {
+      PERFETTO_DCHECK(false);
+      return 0;
+    }
+    return it->second.front().timestamp_ns;
   }
 
  private:
+  struct ClockSnapshot {
+    uint32_t snapshot_id;
+    int64_t timestamp_ns;
+  };
+
   ClockTracker(const ClockTracker&) = delete;
   ClockTracker& operator=(const ClockTracker&) = delete;
 
-  struct ClockSnapshot {
-    int64_t clock_time_ns;
-    int64_t trace_time_ns;
-  };
+  // Recursive overload.s
+  base::Optional<int64_t> ToTraceTime(
+      ClockId,
+      int64_t ns,
+      size_t depth,
+      std::array<ClockId, kRecursionLimit> clocks_seens);
 
   TraceProcessorContext* const context_;
   using ClockSnapshotVector = std::vector<ClockSnapshot>;
-  std::array<ClockSnapshotVector, kNumClockDomains> clocks_;
+  std::map<ClockId, ClockSnapshotVector> clocks_;
+  uint32_t cur_snapshot_id_ = 0;
+  ClockId trace_time_clock_id_ = 0;
 };
 
 }  // namespace trace_processor
