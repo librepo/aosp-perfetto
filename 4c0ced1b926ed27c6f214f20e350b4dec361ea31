@@ -22,6 +22,30 @@
       "revId": "4c0ced1b926ed27c6f214f20e350b4dec361ea31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e413d461_8b7b9706",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T16:22:24Z",
+      "side": 1,
+      "message": "(Otherwise you risk that it also matches \"badperfetto.dev\")",
+      "parentUuid": "700c41e8_9cd7c9b5",
+      "range": {
+        "startLine": 51,
+        "startChar": 30,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "4c0ced1b926ed27c6f214f20e350b4dec361ea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
