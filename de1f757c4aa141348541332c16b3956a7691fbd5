@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0c7809a_519fb9e8",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-08T18:21:12Z",
+      "side": 1,
+      "message": "Maybe do this instead in fuzzer_tests.sh with a comment explaining why (below).\nIf you do this here, every linux test (there is ~5 of them, tsan, msan, etc) will slow down by a minute or so for this.\nThe fuzzer bot instead is way faster than the others (it builds less and runs less stuff) so an extra slow down on that one bot would be less impactful.",
+      "revId": "de1f757c4aa141348541332c16b3956a7691fbd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
