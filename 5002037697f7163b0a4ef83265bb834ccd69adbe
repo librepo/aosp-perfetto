@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c8766b58_a7e6cd39",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T16:42:03Z",
+      "side": 1,
+      "message": "Maybe \"first packet after a ClockSnapshot\" makes this clearer in the comment.",
+      "parentUuid": "4505b3a1_bec4cc94",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "5002037697f7163b0a4ef83265bb834ccd69adbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d446a92_f91a019b",
         "filename": "protos/perfetto/trace/clock_snapshot.proto",
         "patchSetId": 4
