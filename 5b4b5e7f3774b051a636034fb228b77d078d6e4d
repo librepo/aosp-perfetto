@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f4d8ee9_b9b18d9e",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-08T08:57:18Z",
+      "side": 1,
+      "message": "nit: no trailing underscore for local vars :)",
+      "range": {
+        "startLine": 557,
+        "startChar": 27,
+        "endLine": 557,
+        "endChar": 56
+      },
+      "revId": "5b4b5e7f3774b051a636034fb228b77d078d6e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
