@@ -40,3 +40,5 @@ tools/diff_test_trace_processor.py \
 
 tools/diff_test_trace_processor.py \
   --test-type=metrics ${OUT_PATH}/trace_processor_shell
+
+tools/test_gen_amalgamated.py
