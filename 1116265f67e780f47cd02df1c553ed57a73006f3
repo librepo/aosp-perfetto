@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "840f6fa8_c1a8fdc2",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-08T16:10:38Z",
+      "side": 1,
+      "message": "Ahh I see what you mean.\nI always use the form TracePacket(s) or TracePacket-s because it makes Search with whole word + case sensitive easier.",
+      "parentUuid": "9389d4c9_668a0efa",
+      "range": {
+        "startLine": 42,
+        "startChar": 45,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "1116265f67e780f47cd02df1c553ed57a73006f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab4794ff_d31d6a32",
         "filename": "protos/perfetto/trace/clock_snapshot.proto",
         "patchSetId": 3
