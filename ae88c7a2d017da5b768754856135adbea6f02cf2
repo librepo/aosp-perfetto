@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2deb586a_7953b44a",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T16:45:18Z",
+      "side": 1,
+      "message": "nit: next_clock_id? (it\u0027s a bit confusing with |target|)",
+      "range": {
+        "startLine": 135,
+        "startChar": 14,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "ae88c7a2d017da5b768754856135adbea6f02cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660c0d1f_35dd256e",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T16:45:18Z",
+      "side": 1,
+      "message": "how about std::find here instead? If it doesn\u0027t exist (and we\u0027re not in a debug build) timestamps could get screwed up otherwise.",
+      "range": {
+        "startLine": 181,
+        "startChar": 24,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "ae88c7a2d017da5b768754856135adbea6f02cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "743c763e_0560d3bd",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T16:45:18Z",
+      "side": 1,
+      "message": "and then make it 64bit? sgtm :)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "ae88c7a2d017da5b768754856135adbea6f02cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d900fe09_ba35a555",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T16:45:18Z",
+      "side": 1,
+      "message": "nit: unit_ns",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "ae88c7a2d017da5b768754856135adbea6f02cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
