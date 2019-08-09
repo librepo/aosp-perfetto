@@ -1,0 +1,9 @@
+Code-Review+2: Hector Dearman <hjd@google.com>
+Code-Review-1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Autosubmit+1: Hector Dearman <hjd@google.com>
+Presubmit-Ready+1: Hector Dearman <hjd@google.com>
+Submitted-by: Hector Dearman <hjd@google.com>
+Submitted-at: Fri, 09 Aug 2019 14:11:57 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1096635
+Project: platform/external/perfetto
+Branch: refs/heads/master
