@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11746d18_f5339f03",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-09T13:31:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f913ef_ac15c53b",
+      "range": {
+        "startLine": 194,
+        "startChar": 61,
+        "endLine": 194,
+        "endChar": 64
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84c7ab3e_8c5cd64d",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "d82abdec38116545982980b8063184570669e388",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5c90f7_fad590e7",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-09T13:31:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84c7ab3e_8c5cd64d",
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "d82abdec38116545982980b8063184570669e388",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc2dd80_250e7989",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-09T13:31:48Z",
+      "side": 1,
+      "message": "I tried to implement the first option, so in theory the logMessageBody has now been added to the arguments",
+      "parentUuid": "1ae94002_3111e919",
+      "range": {
+        "startLine": 2192,
+        "startChar": 23,
+        "endLine": 2192,
+        "endChar": 38
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "4a29013b_4d8cdd8c",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-09T13:31:48Z",
+      "side": 1,
+      "message": "There are 17 places with this similar error. Should I do another CL in which I add \"    context_-\u003estorage-\u003eIncrementStats(stats::track_event_tokenizer_errors);\n\" before each log?",
+      "parentUuid": "56238105_da023b28",
+      "range": {
+        "startLine": 2207,
+        "startChar": 0,
+        "endLine": 2209,
+        "endChar": 28
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f458be9f_0c77aecd",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 1
@@ -135,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "1cc0ed96_8c416299",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-09T13:31:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f458be9f_0c77aecd",
+      "range": {
+        "startLine": 2224,
+        "startChar": 37,
+        "endLine": 2224,
+        "endChar": 46
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c2cbf2d_a3bf0ea6",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 1
@@ -149,6 +263,24 @@
       "revId": "d82abdec38116545982980b8063184570669e388",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b129b13_3dea8ce0",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-09T13:31:48Z",
+      "side": 1,
+      "message": "Sure, we can do that, but to keep each cl small enough I would do it in another CL (: Todo added!",
+      "parentUuid": "6c2cbf2d_a3bf0ea6",
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
