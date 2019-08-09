@@ -133,6 +133,10 @@ class ProtoTraceParser : public TraceParser {
   void ParseGpuCounterEvent(int64_t ts, ConstBytes);
   void ParseGpuRenderStageEvent(int64_t ts, ConstBytes);
   void ParseAndroidPackagesList(ConstBytes);
+  void ParseLogMessage(ConstBytes,
+                       ProtoIncrementalState::PacketSequenceState*,
+                       int64_t,
+                       uint32_t);
 
  private:
   TraceProcessorContext* context_;
