@@ -335,4 +335,14 @@ class DataSource : public DataSourceBase {
   thread_local perfetto::internal::DataSourceThreadLocalState* \
       perfetto::DataSource<X>::tls_state_ = nullptr
 
+// If a data source is used across multiple translation units, the declaring
+// header must use this macro.
+#define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(X)         \
+  template <>                                                  \
+  perfetto::internal::DataSourceStaticState                    \
+      perfetto::DataSource<X>::static_state_;                  \
+  template <>                                                  \
+  thread_local perfetto::internal::DataSourceThreadLocalState* \
+      perfetto::DataSource<X>::tls_state_
+
 #endif  // INCLUDE_PERFETTO_TRACING_DATA_SOURCE_H_
