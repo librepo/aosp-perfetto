@@ -43,6 +43,7 @@ export class VideoPanel implements m.ClassComponent {
           const elem = e.target as HTMLVideoElement;
           if (globals.state.scrubbingEnabled) {
             elem.currentTime = globals.frontendLocalState.vidTimestamp - offset;
+            globals.rafScheduler.scheduleFullRedraw();
           }
         },
       },
