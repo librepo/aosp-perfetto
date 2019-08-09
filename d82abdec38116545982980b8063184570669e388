@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "c5f913ef_ac15c53b",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T10:54:01Z",
+      "side": 1,
+      "message": "nit: log_message?",
+      "range": {
+        "startLine": 194,
+        "startChar": 61,
+        "endLine": 194,
+        "endChar": 64
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c7ab3e_8c5cd64d",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T10:54:01Z",
+      "side": 1,
+      "message": "Good catch :D",
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae94002_3111e919",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T10:54:01Z",
+      "side": 1,
+      "message": "I wonder if we should still add these args to args_tracker as well (similar to what we do for SourceLocations)... That way, they would later show up in the slice details panel in the UI if you click on a \"LogMessage\" slice.\n\nAlternatively, we could skip adding anything to slices for LogMessage events at all, i.e. move the call to this above \"args_callback\" and early-out from ParseTrackEvent() right after.\n\nYour choice :)",
+      "range": {
+        "startLine": 2192,
+        "startChar": 23,
+        "endLine": 2192,
+        "endChar": 38
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28a93271_d22763be",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 1
@@ -13,6 +76,30 @@
       "writtenOn": "2019-08-09T10:14:18Z",
       "side": 1,
       "message": "It\u0027s probably better to do something like:\n\ncontext_-\u003estorage-\u003eIncrementStats(stats::track_event_tokenizer_errors);\n\nhere. Main issue is to decide if this should be a warning or an error.",
+      "range": {
+        "startLine": 2207,
+        "startChar": 0,
+        "endLine": 2209,
+        "endChar": 28
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56238105_da023b28",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T10:54:01Z",
+      "side": 1,
+      "message": "I think we\u0027re ELOGing in these situations elsewhere, so this is probably not bad (people have been complaining we don\u0027t log enough if we fail to parse). Happy to add the stat, but we should do that in the other places where we\u0027re ELOGing too (e.g. SourceLocation above).",
+      "parentUuid": "28a93271_d22763be",
       "range": {
         "startLine": 2207,
         "startChar": 0,
@@ -42,6 +129,23 @@
         "endLine": 2224,
         "endChar": 46
       },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2cbf2d_a3bf0ea6",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T10:54:01Z",
+      "side": 1,
+      "message": "Can we \"abuse\" the tag_id for this for now? i.e. combine file + line number together into the a \"tag\" string (e.g. \"my_file.cc:21\"). We might have to strip the path from the file if we want to do this to avoid generating rather large tags.\n\nI agree that we should later generalize the logs table to support this better though.",
       "revId": "d82abdec38116545982980b8063184570669e388",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
