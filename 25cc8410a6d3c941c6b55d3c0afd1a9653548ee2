@@ -22,6 +22,30 @@
       "revId": "25cc8410a6d3c941c6b55d3c0afd1a9653548ee2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2286a7be_0e74b1e1",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T16:08:20Z",
+      "side": 1,
+      "message": "What I meant in the other comment is that TraceProcessor doesn\u0027t need to care if there\u0027s a one-off packet that forgot to specify NEEDS_INC_STATE. But we should still require packets to specify the NEEDS_INC_STATE flag, otherwise we can\u0027t detect that we should throw them out if there\u0027s no valid incremental state.\n\nI\u0027d just say something like \"Requires that any future packet emitted on the same sequence specifies the SEQ_NEEDS_INCREMENTAL_STATE flag.\"",
+      "parentUuid": "34da4c58_733bcdd2",
+      "range": {
+        "startLine": 3328,
+        "startChar": 44,
+        "endLine": 3328,
+        "endChar": 71
+      },
+      "revId": "25cc8410a6d3c941c6b55d3c0afd1a9653548ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
