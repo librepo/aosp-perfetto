@@ -68,6 +68,8 @@ class ArgsTable : public StorageTable {
           return SqliteTable::ColumnType::kBool;
         case Variadic::Type::kJson:
           return SqliteTable::ColumnType::kString;
+        case Variadic::Type::kBigString:
+          return SqliteTable::ColumnType::kString;
       }
       PERFETTO_FATAL("Not reached");  // For gcc
     }
