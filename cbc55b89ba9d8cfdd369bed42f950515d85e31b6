@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ede2a5d_63dca03e",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T14:30:55Z",
+      "side": 1,
+      "message": "optional nit: body_id?",
+      "range": {
+        "startLine": 2206,
+        "startChar": 11,
+        "endLine": 2206,
+        "endChar": 25
+      },
+      "revId": "cbc55b89ba9d8cfdd369bed42f950515d85e31b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd38b289_5edd81ed",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T14:30:55Z",
+      "side": 1,
+      "message": "this looks broken - should this be log_message_id?",
+      "range": {
+        "startLine": 2239,
+        "startChar": 40,
+        "endLine": 2239,
+        "endChar": 41
+      },
+      "revId": "cbc55b89ba9d8cfdd369bed42f950515d85e31b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

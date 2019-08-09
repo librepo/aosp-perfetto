@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "eaacd03b_db48cacb",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T14:30:55Z",
+      "side": 1,
+      "message": "follow-up patch sgtm!",
+      "parentUuid": "4a29013b_4d8cdd8c",
+      "range": {
+        "startLine": 2207,
+        "startChar": 0,
+        "endLine": 2209,
+        "endChar": 28
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f458be9f_0c77aecd",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 1
