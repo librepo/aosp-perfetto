@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34da4c58_733bcdd2",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T16:05:03Z",
+      "side": 1,
+      "message": "we should still mention that all packets on this sequence should specify this flag if you use TracePacketsDefault",
+      "range": {
+        "startLine": 3328,
+        "startChar": 44,
+        "endLine": 3328,
+        "endChar": 71
+      },
+      "revId": "25cc8410a6d3c941c6b55d3c0afd1a9653548ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
