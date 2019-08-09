@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "8dbadafe_695ba098",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T12:48:44Z",
+      "side": 1,
+      "message": "Going backwards in time seems weird, even with deltas.\n\nFor one-off absolute timestamps in between delta timestamps, we were thinking you can just choose a different clock_id. That is, you specify a custom delta-clock as \"timestamp_clock_id\" in TracePacketDefaults, and emit delta timestamps by default. If you have a packet that needs an absolute timestamp, you can set timestamp_clock_id for that one TracePacket explicitly to a different clock (e.g. built-in clock, like CLOCK_MONOTONIC).",
+      "parentUuid": "16e5588f_e9ea2783",
+      "range": {
+        "startLine": 3202,
+        "startChar": 23,
+        "endLine": 3202,
+        "endChar": 28
+      },
+      "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2391b55f_0540f67f",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 5
@@ -105,6 +129,30 @@
       "writtenOn": "2019-08-09T12:27:40Z",
       "side": 1,
       "message": "Should we say that all future packets on this sequence *must* use SEQ_NEEDS_INCREMENTAL_STATE? Otherwise the reader will have to maintain two sets of defaults (sequence defaults and global defaults). Or maybe it already needs to do that for old traces so maybe this is fine?",
+      "range": {
+        "startLine": 3327,
+        "startChar": 35,
+        "endLine": 3329,
+        "endChar": 25
+      },
+      "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8fe3476_c648764b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-09T12:48:44Z",
+      "side": 1,
+      "message": "True, we could be more conservative here and make this a requirement for any later packet. I\u0027d say TracePacketDefaults always override the global defaults for any future packet on this sequence (regardless of SEQ_NEEDS_INC_STATE).",
+      "parentUuid": "2391b55f_0540f67f",
       "range": {
         "startLine": 3327,
         "startChar": 35,
