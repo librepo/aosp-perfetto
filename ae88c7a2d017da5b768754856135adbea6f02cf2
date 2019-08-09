@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7101fec_30d3e69a",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-09T16:53:54Z",
+      "side": 1,
+      "message": "ah true, Done.",
+      "parentUuid": "2deb586a_7953b44a",
+      "range": {
+        "startLine": 135,
+        "startChar": 14,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "ae88c7a2d017da5b768754856135adbea6f02cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "660c0d1f_35dd256e",
         "filename": "src/trace_processor/clock_tracker.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-09T16:45:18Z",
       "side": 1,
       "message": "how about std::find here instead? If it doesn\u0027t exist (and we\u0027re not in a debug build) timestamps could get screwed up otherwise.",
+      "range": {
+        "startLine": 181,
+        "startChar": 24,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "ae88c7a2d017da5b768754856135adbea6f02cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30aedc00_565e6110",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-09T16:53:54Z",
+      "side": 1,
+      "message": "std::find is linear, lower_bound is logarithmic (snapshot ids are monotonic, so a linear search seems a waste).\nSadly std::binary_search returns a bool and not an iterator, which is what I want (I find it quite funny TBH \"please search 42 in this vector\" - \"yes\").\n\nOnce:\n1) the pathfinder says that there is a viable way from X-\u003eY via snapshot ID N\nAND\n2) We find snapshot ID N in the source clock domain\nThen\nwe must find snapshot ID N in the *target* clock domain as well (otherwise my logic is substantially flawed, which might be :) )",
+      "parentUuid": "660c0d1f_35dd256e",
       "range": {
         "startLine": 181,
         "startChar": 24,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8ff1a0ea_3af3ed8f",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-09T16:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743c763e_0560d3bd",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "ae88c7a2d017da5b768754856135adbea6f02cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d900fe09_ba35a555",
         "filename": "src/trace_processor/clock_tracker.h",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-09T16:45:18Z",
       "side": 1,
       "message": "nit: unit_ns",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "ae88c7a2d017da5b768754856135adbea6f02cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a32a448d_595b83a1",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-09T16:53:54Z",
+      "side": 1,
+      "message": "removed for now, moved the 1 inline into the ToNs",
+      "parentUuid": "d900fe09_ba35a555",
       "range": {
         "startLine": 120,
         "startChar": 12,
