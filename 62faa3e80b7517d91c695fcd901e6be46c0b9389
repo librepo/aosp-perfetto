@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "949148f6_deef578c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-09T13:00:01Z",
+      "side": 1,
+      "message": "Fair enough, makes sense. Agreed that keeping deltas non-negative is much saner overall.",
+      "parentUuid": "8dbadafe_695ba098",
+      "range": {
+        "startLine": 3202,
+        "startChar": 23,
+        "endLine": 3202,
+        "endChar": 28
+      },
+      "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2391b55f_0540f67f",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 5
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "True, we could be more conservative here and make this a requirement for any later packet. I\u0027d say TracePacketDefaults always override the global defaults for any future packet on this sequence (regardless of SEQ_NEEDS_INC_STATE).",
       "parentUuid": "2391b55f_0540f67f",
+      "range": {
+        "startLine": 3327,
+        "startChar": 35,
+        "endLine": 3329,
+        "endChar": 25
+      },
+      "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb68c4eb_996a72ff",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-09T13:00:01Z",
+      "side": 1,
+      "message": "Yeah, that would simplify the loader a bit.",
+      "parentUuid": "d8fe3476_c648764b",
       "range": {
         "startLine": 3327,
         "startChar": 35,
