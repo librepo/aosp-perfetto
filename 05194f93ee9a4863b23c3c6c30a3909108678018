@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7e948bc_634fe255",
+        "filename": "ui/src/common/search_data.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-09T14:32:05Z",
+      "side": 1,
+      "message": "Uint",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "05194f93ee9a4863b23c3c6c30a3909108678018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
