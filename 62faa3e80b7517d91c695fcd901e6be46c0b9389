@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be87fd96_dcaae5a1",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-09T18:49:47Z",
+      "side": 1,
+      "message": "TBH even 25 bits should be enough. Even if we have 1000 global clocks, assuming a state space left of (32 - 7) \u003d 25 bits, the probability of a collision would be, if I am doing the math right, 1000/ 2**25 \u003d 0.00002 (0.002%), which seems acceptable for a long time (until we get traces of network clusters I guess).\nOTOH 64 bit clock ids would mean extra 4 bytes per packet (if not using sequence defaults).\nI\u0027d probably stick with 32.\nWorst case updating to uint64 is a backwards compat change",
+      "parentUuid": "66e47b5e_2946022a",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e1f2a19_8725f950",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 5
@@ -68,6 +92,30 @@
       "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a004e0b_190b1dda",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-09T18:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df760a1_a0dee87e",
+      "range": {
+        "startLine": 3201,
+        "startChar": 11,
+        "endLine": 3201,
+        "endChar": 21
+      },
+      "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +178,30 @@
       "side": 1,
       "message": "Fair enough, makes sense. Agreed that keeping deltas non-negative is much saner overall.",
       "parentUuid": "8dbadafe_695ba098",
+      "range": {
+        "startLine": 3202,
+        "startChar": 23,
+        "endLine": 3202,
+        "endChar": 28
+      },
+      "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "280af012_cf8cb91e",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-09T18:49:47Z",
+      "side": 1,
+      "message": "Also it might subtly API break embedders (e.g. Studio generated code next time it rolls), although still fine ABI-wise.",
+      "parentUuid": "949148f6_deef578c",
       "range": {
         "startLine": 3202,
         "startChar": 23,
@@ -210,6 +282,30 @@
       "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e812de31_07574603",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-09T18:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb68c4eb_996a72ff",
+      "range": {
+        "startLine": 3327,
+        "startChar": 35,
+        "endLine": 3329,
+        "endChar": 25
+      },
+      "revId": "62faa3e80b7517d91c695fcd901e6be46c0b9389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
