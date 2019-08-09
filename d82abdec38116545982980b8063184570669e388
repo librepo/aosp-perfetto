@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28a93271_d22763be",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-09T10:14:18Z",
+      "side": 1,
+      "message": "It\u0027s probably better to do something like:\n\ncontext_-\u003estorage-\u003eIncrementStats(stats::track_event_tokenizer_errors);\n\nhere. Main issue is to decide if this should be a warning or an error.",
+      "range": {
+        "startLine": 2207,
+        "startChar": 0,
+        "endLine": 2209,
+        "endChar": 28
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f458be9f_0c77aecd",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-09T10:14:18Z",
+      "side": 1,
+      "message": "nit: contains",
+      "range": {
+        "startLine": 2224,
+        "startChar": 37,
+        "endLine": 2224,
+        "endChar": 46
+      },
+      "revId": "d82abdec38116545982980b8063184570669e388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
