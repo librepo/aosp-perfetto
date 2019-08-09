@@ -30,7 +30,8 @@ bool TreatedAsInteger(Variadic v) {
 
 PERFETTO_ALWAYS_INLINE
 bool TreatedAsString(Variadic v) {
-  return v.type == Variadic::Type::kString || v.type == Variadic::Type::kJson;
+  return v.type == Variadic::Type::kString || v.type == Variadic::Type::kJson ||
+         v.type == Variadic::Type::kBigString;
 }
 
 PERFETTO_ALWAYS_INLINE
@@ -47,11 +48,13 @@ int64_t AsInt64(Variadic v) {
 }
 
 PERFETTO_ALWAYS_INLINE
-StringId AsStringId(Variadic v) {
+NullTermStringView AsString(Variadic v, const TraceStorage* storage) {
   if (v.type == Variadic::Type::kString)
-    return v.string_value;
+    return storage->GetString(v.string_value);
   if (v.type == Variadic::Type::kJson)
-    return v.json_value;
+    return storage->GetString(v.json_value);
+  if (v.type == Variadic::Type::kBigString)
+    return storage->GetBigString(v.big_string_value);
   PERFETTO_FATAL("invalid Variadic type");
 }
 }  // namespace
@@ -129,7 +132,7 @@ void ArgsTable::ValueColumn::ReportResult(sqlite3_context* ctx,
         sqlite3_result_null(ctx);
         return;
       }
-      const char* str = storage_->GetString(AsStringId(value)).c_str();
+      const char* str = AsString(value, storage_).c_str();
       sqlite3_result_text(ctx, str, -1, sqlite_utils::kSqliteStatic);
       return;
     }
@@ -138,6 +141,7 @@ void ArgsTable::ValueColumn::ReportResult(sqlite3_context* ctx,
     case Variadic::Type::kUint:
     case Variadic::Type::kPointer:
     case Variadic::Type::kJson:
+    case Variadic::Type::kBigString:
       PERFETTO_FATAL("Unexpected column type");
   }
 }
@@ -189,7 +193,7 @@ void ArgsTable::ValueColumn::Filter(int op,
             if (!TreatedAsString(arg)) {
               return predicate(nullptr);
             }
-            return predicate(storage_->GetString(AsStringId(arg)).c_str());
+            return predicate(AsString(arg, storage_).c_str());
           });
       break;
     }
@@ -197,6 +201,7 @@ void ArgsTable::ValueColumn::Filter(int op,
     case Variadic::Type::kUint:
     case Variadic::Type::kPointer:
     case Variadic::Type::kJson:
+    case Variadic::Type::kBigString:
       PERFETTO_FATAL("Unexpected column type");
   }
 }
@@ -242,8 +247,8 @@ int ArgsTable::ValueColumn::CompareRefsAsc(uint32_t f, uint32_t s) const {
     // String column, returns string & json variadic values (as a string).
     case Variadic::Type::kString: {
       if (TreatedAsString(arg_f) && TreatedAsString(arg_s)) {
-        const auto& f_str = storage_->GetString(AsStringId(arg_f));
-        const auto& s_str = storage_->GetString(AsStringId(arg_s));
+        const auto& f_str = AsString(arg_f, storage_);
+        const auto& s_str = AsString(arg_s, storage_);
         return sqlite_utils::CompareValuesAsc(f_str, s_str);
       } else if (TreatedAsString(arg_f)) {
         return 1;  // second value treated as null
@@ -256,6 +261,7 @@ int ArgsTable::ValueColumn::CompareRefsAsc(uint32_t f, uint32_t s) const {
     case Variadic::Type::kUint:
     case Variadic::Type::kPointer:
     case Variadic::Type::kJson:
+    case Variadic::Type::kBigString:
       PERFETTO_FATAL("Unexpected column type");
   }
   PERFETTO_FATAL("Never reached");  // for gcc

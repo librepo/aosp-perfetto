@@ -176,12 +176,14 @@ class ArgsBuilder {
         return PrintUint64(variadic.pointer_value);
       case Variadic::kBool:
         return variadic.bool_value;
-      case Variadic::kJson:
+      case Variadic::kJson: {
         Json::Reader reader;
         Json::Value result;
-        reader.parse(storage_->GetString(variadic.string_value).c_str(),
-                     result);
+        reader.parse(storage_->GetString(variadic.json_value).c_str(), result);
         return result;
+      }
+      case Variadic::kBigString:
+        return storage_->GetBigString(variadic.big_string_value).c_str();
     }
     PERFETTO_FATAL("Not reached");  // For gcc.
   }

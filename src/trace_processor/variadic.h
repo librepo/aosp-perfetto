@@ -24,7 +24,7 @@ namespace trace_processor {
 
 // Variadic type representing value of different possible types.
 struct Variadic {
-  enum Type { kInt, kUint, kString, kReal, kPointer, kBool, kJson };
+  enum Type { kInt, kUint, kString, kReal, kPointer, kBool, kJson, kBigString };
 
   static Variadic Integer(int64_t int_value) {
     Variadic variadic;
@@ -83,6 +83,13 @@ struct Variadic {
     return variadic;
   }
 
+  static Variadic BigString(size_t big_string_value) {
+    Variadic variadic;
+    variadic.type = Type::kBigString;
+    variadic.big_string_value = big_string_value;
+    return variadic;
+  }
+
   // Used in tests.
   bool operator==(const Variadic& other) const {
     if (type == other.type) {
@@ -101,6 +108,8 @@ struct Variadic {
           return bool_value == other.bool_value;
         case kJson:
           return json_value == other.json_value;
+        case kBigString:
+          return big_string_value == other.big_string_value;
       }
     }
     return false;
@@ -115,6 +124,7 @@ struct Variadic {
     uint64_t pointer_value;
     bool bool_value;
     StringPool::Id json_value;
+    size_t big_string_value;
   };
 };
 

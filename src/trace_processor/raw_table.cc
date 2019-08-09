@@ -114,6 +114,11 @@ void RawTable::FormatSystraceArgs(NullTermStringView event_name,
         writer->AppendString(str.c_str(), str.size());
         break;
       }
+      case Variadic::kBigString: {
+        const auto& str = storage_->GetBigString(value.big_string_value);
+        writer->AppendString(str.c_str(), str.size());
+        break;
+      }
     }
   };
   auto write_value_at_index = [this, start_row](uint32_t arg_idx,
