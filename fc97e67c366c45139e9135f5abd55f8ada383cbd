@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "934aca64_d2b08594",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T22:26:31Z",
+      "side": 1,
+      "message": "Made this now into a long-lived TLS object that will be cleared with an explicit call to Clear() (not wired in yet in this patch).",
+      "parentUuid": "78838c2a_4cdba090",
+      "range": {
+        "startLine": 106,
+        "startChar": 44,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ef11636_2d36c450",
         "filename": "include/perfetto/tracing/data_source.h",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "12b6b318_13dce40f",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T22:26:31Z",
+      "side": 1,
+      "message": "Nope -- IncrementalStateType is by default \"void\" and you can\u0027t call \"new void\". That\u0027s we need the extra template indirection to make sure the default case doesn\u0027t generate any code.",
+      "parentUuid": "6ef11636_2d36c450",
+      "range": {
+        "startLine": 276,
+        "startChar": 8,
+        "endLine": 277,
+        "endChar": 80
+      },
+      "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "472ec1ec_b7e44fb9",
         "filename": "include/perfetto/tracing/data_source.h",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-12T17:27:45Z",
       "side": 1,
       "message": "if this is called only in one place, isn\u0027t easier to read something like:\n\n\nif (PERFETTO_UNLIKELY(!tls_inst.trace_writer)) {\n  ...\n  tls_inst-\u003eincremental_state.reset(new IncrementalStateType()); \n\n?",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 21
+      },
+      "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdedf4ed_efdcdca5",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T22:26:31Z",
+      "side": 1,
+      "message": "See above -- this is needed to handle the default case of no incremental data.",
+      "parentUuid": "472ec1ec_b7e44fb9",
       "range": {
         "startLine": 312,
         "startChar": 0,
@@ -91,6 +163,30 @@
       "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8729a0e3_9b0598e5",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T22:26:31Z",
+      "side": 1,
+      "message": "Agreed, I\u0027ve now moved this logic to the call sites. It\u0027s a few more reinterpret casts than I\u0027d like, but at least it\u0027s all encapsulated internally.",
+      "parentUuid": "a40362e9_d9a21428",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 2
+      },
+      "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
