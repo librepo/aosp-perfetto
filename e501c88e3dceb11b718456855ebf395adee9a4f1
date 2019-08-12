@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1c8fbb2_5f1a6f48",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:49:56Z",
+      "side": 1,
+      "message": "typo: hashing",
+      "range": {
+        "startLine": 44,
+        "startChar": 48,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e8b9d92_f4fc4816",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:49:56Z",
+      "side": 1,
+      "message": "Let\u0027s dump the timestamp too to help debugging?",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc55230_a6963969",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:49:56Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m guessing this will be really effective: we\u0027re most likely looking for the same set of paths again and again. It might be useful to cache the translation delta too, i.e., \"here\u0027s the delta to go from A to B as long as A is in the range [x, y]\".",
+      "range": {
+        "startLine": 158,
+        "startChar": 43,
+        "endLine": 158,
+        "endChar": 59
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0f85c96_bd178b21",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:49:56Z",
+      "side": 1,
+      "message": "typo: corresponding",
+      "range": {
+        "startLine": 190,
+        "startChar": 36,
+        "endLine": 190,
+        "endChar": 49
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ae40e8_db22d492",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:49:56Z",
+      "side": 1,
+      "message": "nit: SetTraceTimeClock?",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 19
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e775eba_4d6a3641",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:49:56Z",
+      "side": 1,
+      "message": "optional nit: could be a struct instead? It might make some of the operations a bit more verbose, but up to you.",
+      "range": {
+        "startLine": 136,
+        "startChar": 25,
+        "endLine": 136,
+        "endChar": 71
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff80dfb_f54c228d",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:49:56Z",
+      "side": 1,
+      "message": "s/other/predecessor/ or something to make the relationship clearer?",
+      "range": {
+        "startLine": 151,
+        "startChar": 31,
+        "endLine": 151,
+        "endChar": 36
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b99c05_29302575",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:49:56Z",
+      "side": 1,
+      "message": "Are these src and dest? Might want to give these names.",
+      "range": {
+        "startLine": 193,
+        "startChar": 21,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
