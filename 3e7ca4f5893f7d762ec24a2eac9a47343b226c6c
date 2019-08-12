@@ -22,6 +22,30 @@
       "revId": "3e7ca4f5893f7d762ec24a2eac9a47343b226c6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4dc3537_2001be6f",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T15:01:41Z",
+      "side": 1,
+      "message": "I\u0027ll fix in the  cl on top (aosp/1099157) so I don\u0027t have to re-run both in TH",
+      "parentUuid": "3161bd82_5197cad2",
+      "range": {
+        "startLine": 3326,
+        "startChar": 6,
+        "endLine": 3326,
+        "endChar": 31
+      },
+      "revId": "3e7ca4f5893f7d762ec24a2eac9a47343b226c6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
