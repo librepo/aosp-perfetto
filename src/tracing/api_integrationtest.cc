@@ -223,6 +223,61 @@ void MockDataSource::OnStop(const StopArgs& args) {
 // -------------
 // Test fixtures
 // -------------
+
+TEST_F(PerfettoApiTest, TrackEvent) {
+  perfetto::TrackEvent::Register(/* TODO: Categories here? */);
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("test");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Emit one complete track event.
+  perfetto::TrackEvent::Begin("test", "TestEvent");
+  perfetto::TrackEvent::End("test", "TestEvent");
+  perfetto::TrackEvent::Flush();
+
+  tracing_session->on_stop.Wait();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  ASSERT_GE(raw_trace.size(), 0u);
+
+  perfetto::protos::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), int(raw_trace.size())));
+  bool begin_found = false;
+  bool end_found = false;
+  for (const auto& packet : trace.packet()) {
+    if (!packet.has_track_event())
+      continue;
+    const auto& track_event = packet.track_event();
+    EXPECT_EQ(1u, track_event.category_iids().size());
+    EXPECT_GE(track_event.category_iids().Get(0), 1);
+    if (track_event.type() ==
+        perfetto::protos::TrackEvent_Type_TYPE_SLICE_BEGIN) {
+      EXPECT_FALSE(begin_found);
+      EXPECT_GE(track_event.legacy_event().name_iid(), 1);
+      begin_found = true;
+    } else if (track_event.type() ==
+               perfetto::protos::TrackEvent_Type_TYPE_SLICE_END) {
+      EXPECT_FALSE(end_found);
+      end_found = true;
+    }
+    // TODO: Verify timestamp.
+    // TODO: Verify interning.
+    // TODO: Verify process descriptor.
+    // TODO: Verify thread descriptor.
+  }
+  EXPECT_TRUE(begin_found);
+  EXPECT_TRUE(end_found);
+}
+
 TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
   auto* data_source = &data_sources_["my_data_source"];
 
