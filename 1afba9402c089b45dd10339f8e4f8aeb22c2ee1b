@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "0e15a05b_f707abf1",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T12:26:00Z",
+      "side": 1,
+      "message": "Be aware that this doesn\u0027t currently import correctly in trace processor, because we still expect track event timestamps to be in TrackEvent.",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c3e2e42_c5dd396f",
         "filename": "src/tracing/track_event.cc",
         "patchSetId": 7
