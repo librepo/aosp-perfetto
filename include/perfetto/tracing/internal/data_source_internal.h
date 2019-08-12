@@ -117,15 +117,42 @@ struct DataSourceStaticState {
   }
 };
 
+// An opaque pointer to per-thread, per-instance data source incremental state.
+class IncrementalState {
+  using Pointer = std::unique_ptr<void, void (*)(void*)>;
+
+ public:
+  IncrementalState() : state_(nullptr, nullptr) {}
+  IncrementalState(const IncrementalState&) = delete;
+
+  template <typename T>
+  T* get() {
+    return reinterpret_cast<T*>(state_.get());
+  }
+
+  template <typename T>
+  void reset(T* state) {
+    state_ = Pointer(reinterpret_cast<void*>(state),
+                     [](void* p) { delete reinterpret_cast<T*>(p); });
+  }
+
+  void reset() { state_.reset(); }
+
+ private:
+  Pointer state_;
+};
+
 // Per-DataSource-instance thread-local state.
 struct DataSourceInstanceThreadLocalState {
   void Reset() {
     trace_writer.reset();
+    incremental_state.reset();
     backend_id = 0;
     buffer_id = 0;
   }
 
   std::unique_ptr<TraceWriterBase> trace_writer;
+  IncrementalState incremental_state;
   TracingBackendId backend_id;
   BufferId buffer_id;
 };
