@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce9854cd_b5037080",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:27:45Z",
+      "side": 1,
+      "message": "maybe this should be  some base class that has a virtual Clear() method. Dunno depends on how we implement the rest. Fine for this CL I guess",
+      "range": {
+        "startLine": 106,
+        "startChar": 67,
+        "endLine": 106,
+        "endChar": 71
+      },
+      "revId": "4430b49c8f38858ed3de42f9e866090083d2e2b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5bff2f0_48fb2318",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 4

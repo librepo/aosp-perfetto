@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78838c2a_4cdba090",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:27:45Z",
+      "side": 1,
+      "message": "really like this. Only one thought (but I don\u0027t know how you\u0027ll fully use it, so take it with a grain of salt): shouldn\u0027t the IncrementalStateType be something that has a Clear() method.\nI was thinking something like having a base class with a virtual void Clear(), although virtual method is more documentational here and not really required by the template.\n\nOr we plan to handle clearing in some more automagic way and you\u0027ll destruct and recreate the IncementalStateType instance when it happens?",
+      "range": {
+        "startLine": 106,
+        "startChar": 44,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef11636_2d36c450",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:27:45Z",
+      "side": 1,
+      "message": "can we directly do the reset(new ...) here?",
+      "range": {
+        "startLine": 276,
+        "startChar": 8,
+        "endLine": 277,
+        "endChar": 80
+      },
+      "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "472ec1ec_b7e44fb9",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:27:45Z",
+      "side": 1,
+      "message": "if this is called only in one place, isn\u0027t easier to read something like:\n\n\nif (PERFETTO_UNLIKELY(!tls_inst.trace_writer)) {\n  ...\n  tls_inst-\u003eincremental_state.reset(new IncrementalStateType()); \n\n?",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 21
+      },
+      "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a40362e9_d9a21428",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:27:45Z",
+      "side": 1,
+      "message": "can\u0027t we use a unique_ptr directly below instead of re-wrapping it?\nThe name is IMHo a bit confusing, this looks like the class that the embedder is supposed to override, but then seems more a pointer wrapper?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 2
+      },
+      "revId": "fc97e67c366c45139e9135f5abd55f8ada383cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
