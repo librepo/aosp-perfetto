@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "501bd303_59b8439f",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-12T13:53:01Z",
+      "side": 1,
+      "message": "ELOGs are quite special in trace processor; because it\u0027s being embedded as a binary, we tend to avoid ELOGing and instead return util::Status or DLOG instead. Not sure what is more appropriate here. Thoughts?",
+      "range": {
+        "startLine": 225,
+        "startChar": 51,
+        "endLine": 229,
+        "endChar": 16
+      },
+      "revId": "53e780ead9b20c5ee437fab6c579a1b60b7cbc0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
