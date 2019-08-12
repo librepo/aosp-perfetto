@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c89091e_45de630c",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-12T14:19:25Z",
+      "side": 1,
+      "message": "Can just do *(end++) to save a line",
+      "range": {
+        "startLine": 80,
+        "startChar": 35,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "5554afb005958d1eefc0953a1df768b0f562a570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a9c657_bbe7098b",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-12T14:19:25Z",
+      "side": 1,
+      "message": "nit \u003d 0",
+      "range": {
+        "startLine": 99,
+        "startChar": 12,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "5554afb005958d1eefc0953a1df768b0f562a570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4c0f8f_9e93a9e4",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-12T14:19:25Z",
+      "side": 1,
+      "message": "nit \u003d 0",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 19
+      },
+      "revId": "5554afb005958d1eefc0953a1df768b0f562a570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d193fd_44284e82",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-12T14:19:25Z",
+      "side": 1,
+      "message": "You\u0027ll want to DCHECK that str_ptr !\u003d ptr because that would indicate the varint parsing failed.",
+      "range": {
+        "startLine": 185,
+        "startChar": 19,
+        "endLine": 187,
+        "endChar": 45
+      },
+      "revId": "5554afb005958d1eefc0953a1df768b0f562a570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8babe9f4_b6af3ac4",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-12T14:19:25Z",
+      "side": 1,
+      "message": "nit: \u003d 0",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 18
+      },
+      "revId": "5554afb005958d1eefc0953a1df768b0f562a570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
