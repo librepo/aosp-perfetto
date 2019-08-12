@@ -46,6 +46,30 @@
       "revId": "53e780ead9b20c5ee437fab6c579a1b60b7cbc0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4338057b_e891853f",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-12T16:58:08Z",
+      "side": 1,
+      "message": "Certainly. In fact, because now we are returning util::Status in most places, it\u0027s quite easy to make logging configurable - you\u0027d only need to change the top level shell.",
+      "parentUuid": "81530603_87f7a168",
+      "range": {
+        "startLine": 225,
+        "startChar": 51,
+        "endLine": 229,
+        "endChar": 16
+      },
+      "revId": "53e780ead9b20c5ee437fab6c579a1b60b7cbc0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
