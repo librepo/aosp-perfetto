@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "354b5975_9369939a",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c8fbb2_5f1a6f48",
+      "range": {
+        "startLine": 44,
+        "startChar": 48,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e8b9d92_f4fc4816",
         "filename": "src/trace_processor/clock_tracker.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f7bf141b_3d6c835f",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e8b9d92_f4fc4816",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc55230_a6963969",
         "filename": "src/trace_processor/clock_tracker.cc",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-12T13:49:56Z",
       "side": 1,
       "message": "Yeah, I\u0027m guessing this will be really effective: we\u0027re most likely looking for the same set of paths again and again. It might be useful to cache the translation delta too, i.e., \"here\u0027s the delta to go from A to B as long as A is in the range [x, y]\".",
+      "range": {
+        "startLine": 158,
+        "startChar": 43,
+        "endLine": 158,
+        "endChar": 59
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2218c0cd_bb5da64c",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:01:35Z",
+      "side": 1,
+      "message": "Yeah, tbh even simpler, I speculate most of the times we don\u0027t need to binary search at all, we only need to sync using the latest snapshot.",
+      "parentUuid": "1cc55230_a6963969",
       "range": {
         "startLine": 158,
         "startChar": 43,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b3377f10_bed02f0c",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f85c96_bd178b21",
+      "range": {
+        "startLine": 190,
+        "startChar": 36,
+        "endLine": 190,
+        "endChar": 49
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5ae40e8_db22d492",
         "filename": "src/trace_processor/clock_tracker.h",
         "patchSetId": 9
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2728c83e_7d7ff2b7",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ae40e8_db22d492",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 19
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e775eba_4d6a3641",
         "filename": "src/trace_processor/clock_tracker.h",
         "patchSetId": 9
@@ -128,6 +248,30 @@
       "writtenOn": "2019-08-12T13:49:56Z",
       "side": 1,
       "message": "optional nit: could be a struct instead? It might make some of the operations a bit more verbose, but up to you.",
+      "range": {
+        "startLine": 136,
+        "startChar": 25,
+        "endLine": 136,
+        "endChar": 71
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c29630_4a84ce07",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:01:35Z",
+      "side": 1,
+      "message": "The thing is if I make a struct then I have to start implementing all the various operator\u003c, \u003e, \u003d\u003d and so on, which makes it very annoying and error-prone.\nI wished c++ had something like python\u0027s namedtuple, that\u0027s really what I want.",
+      "parentUuid": "6e775eba_4d6a3641",
       "range": {
         "startLine": 136,
         "startChar": 25,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ef5f554c_b341c127",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:01:35Z",
+      "side": 1,
+      "message": "Gone for |prefix|. Done",
+      "parentUuid": "cff80dfb_f54c228d",
+      "range": {
+        "startLine": 151,
+        "startChar": 31,
+        "endLine": 151,
+        "endChar": 36
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69b99c05_29302575",
         "filename": "src/trace_processor/clock_tracker.h",
         "patchSetId": 9
@@ -183,6 +351,30 @@
       "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f647f51_d1115618",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-12T17:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b99c05_29302575",
+      "range": {
+        "startLine": 193,
+        "startChar": 21,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
