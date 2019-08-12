@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f607c1b6_cfc1ab96",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T12:21:06Z",
+      "side": 1,
+      "message": "In chromium, we\u0027ve been using an MRU cache for these to bound the size.\n\nAnd are we planning on supporting dynamic categories/event name strings eventually?",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de69f7dc_f96a1793",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T12:21:06Z",
+      "side": 1,
+      "message": "Will we only support a single category per event?",
+      "range": {
+        "startLine": 84,
+        "startChar": 39,
+        "endLine": 84,
+        "endChar": 47
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6642850b_90894eb5",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T12:21:06Z",
+      "side": 1,
+      "message": "nit: Do we not generate shorter forms like TrackEvent::TYPE_SLICE_END?",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ae9dd1_b2ac5627",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T12:21:06Z",
+      "side": 1,
+      "message": "I also noticed we need instant event support in TrackEvent::Type :)",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c3e2e42_c5dd396f",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T12:21:06Z",
+      "side": 1,
+      "message": "hm, is that true? - I think two different non-static strings can share the same address over time. So you can end up looking up the wrong string\u0027s ID in the interning table this way.",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18b9c2d_7882984a",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T12:21:06Z",
+      "side": 1,
+      "message": "This makes interning IDs very large. I\u0027d prefer incrementing a counter like chromium does :)\n\nAfterall, why store them in a map if you\u0027re using only the pointer anyway?",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78048ded_976afe94",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T12:21:06Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be necessary to write process descriptors on all threads/sequences. A single sequence per process would suffice (e.g. main thread / perfetto thread). At least that was the idea for chromium.",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 44
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
