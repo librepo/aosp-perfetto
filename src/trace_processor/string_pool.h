@@ -19,6 +19,7 @@
 
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/paged_memory.h"
+#include "perfetto/protozero/proto_utils.h"
 #include "src/trace_processor/null_term_string_view.h"
 
 #include <unordered_map>
@@ -103,6 +104,11 @@ class StringPool {
 
  private:
   using StringHash = uint64_t;
+  static constexpr size_t kBlockSize =
+      sizeof(void*) == 8
+          ? static_cast<size_t>(4ull * 1024ull * 1024ull * 1024ull) /* 4GB */
+          : 32ull * 1024ull * 1024ull /* 32MB */;
+
   struct Block {
     Block() : mem_(base::PagedMemory::Allocate(kBlockSize)) {}
     ~Block() = default;
@@ -119,9 +125,9 @@ class StringPool {
       return static_cast<uint8_t*>(mem_.Get()) + offset;
     }
 
-    uint8_t* TryInsert(base::StringView str);
+    const uint8_t* TryInsert(base::StringView str);
 
-    uint32_t OffsetOf(uint8_t* ptr) const {
+    uint32_t OffsetOf(const uint8_t* ptr) const {
       PERFETTO_DCHECK(Get(0) < ptr && ptr < Get(kBlockSize - 1));
       return static_cast<uint32_t>(ptr - Get(0));
     }
@@ -129,11 +135,6 @@ class StringPool {
     uint32_t pos() const { return pos_; }
 
    private:
-    static constexpr size_t kBlockSize =
-        sizeof(void*) == 8
-            ? static_cast<size_t>(4ull * 1024ull * 1024ull * 1024ull) /* 4GB */
-            : 32ull * 1024ull * 1024ull /* 32MB */;
-
     base::PagedMemory mem_;
     uint32_t pos_ = 0;
   };
@@ -141,14 +142,15 @@ class StringPool {
   friend class Iterator;
 
   // Number of bytes to reserve for size and null terminator.
-  static constexpr uint8_t kMetadataSize = 3;
+  // This is the upper limit on metadata size, actual size may be lower.
+  static constexpr uint8_t kMaxMetadataSize = 11;
 
   // Inserts the string with the given hash into the pool
   Id InsertString(base::StringView, uint64_t hash);
 
   // |ptr| should point to the start of the string metadata (i.e. the first byte
   // of the size).
-  Id PtrToId(uint8_t* ptr) const {
+  Id PtrToId(const uint8_t* ptr) const {
     // For a 64 bit architecture, the id is the offset of the pointer inside
     // the one and only 4GB block.
     if (sizeof(void*) == 8) {
@@ -165,7 +167,7 @@ class StringPool {
 
   // THe returned pointer points to the start of the string metadata (i.e. the
   // first byte of the size).
-  uint8_t* IdToPtr(Id id) const {
+  const uint8_t* IdToPtr(Id id) const {
     // For a 64 bit architecture, the pointer is simply the found by taking
     // the base of the 4GB block and adding the offset given by |id|.
     if (sizeof(void*) == 8) {
@@ -178,19 +180,22 @@ class StringPool {
 
   // |ptr| should point to the start of the string metadata (i.e. the first byte
   // of the size).
-  static uint16_t GetSize(uint8_t* ptr) {
-    // The size is simply memcpyed into the byte buffer when writing.
-    uint16_t size;
-    memcpy(&size, ptr, sizeof(uint16_t));
-    return size;
+  // Returns pointer to the start of the string.
+  static const uint8_t* ReadSize(const uint8_t* ptr, uint32_t* size) {
+    uint64_t value;
+    const uint8_t* str_ptr = protozero::proto_utils::ParseVarInt(
+        ptr, ptr + kMaxMetadataSize, &value);
+    PERFETTO_DCHECK(value < std::numeric_limits<uint32_t>::max());
+    *size = static_cast<uint32_t>(value);
+    return str_ptr;
   }
 
   // |ptr| should point to the start of the string metadata (i.e. the first byte
   // of the size).
-  static NullTermStringView GetFromPtr(uint8_t* ptr) {
-    // With the first two bytes being used for the size, the string starts from
-    // byte 3.
-    return NullTermStringView(reinterpret_cast<char*>(&ptr[2]), GetSize(ptr));
+  static NullTermStringView GetFromPtr(const uint8_t* ptr) {
+    uint32_t size;
+    const uint8_t* str_ptr = ReadSize(ptr, &size);
+    return NullTermStringView(reinterpret_cast<const char*>(str_ptr), size);
   }
 
   // The actual memory storing the strings.
