@@ -22,6 +22,30 @@
       "revId": "0a48dc5e471b970a5e317940bb869d62b6dd7500",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150542f6_7c4758c3",
+        "filename": "infra/ci/worker/perf_metrics_uploader.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-12T16:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229f3ed3_44190930",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "0a48dc5e471b970a5e317940bb869d62b6dd7500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
