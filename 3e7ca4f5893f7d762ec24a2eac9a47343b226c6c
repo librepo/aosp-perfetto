@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3161bd82_5197cad2",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T13:55:21Z",
+      "side": 1,
+      "message": "SEQ_INCREMENTAL_STATE_CLEARED",
+      "range": {
+        "startLine": 3326,
+        "startChar": 6,
+        "endLine": 3326,
+        "endChar": 31
+      },
+      "revId": "3e7ca4f5893f7d762ec24a2eac9a47343b226c6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
