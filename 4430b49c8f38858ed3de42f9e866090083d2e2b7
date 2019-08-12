@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5bff2f0_48fb2318",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T11:26:11Z",
+      "side": 1,
+      "message": "How\u0027s this going to work? will Trace() on each thread later check whether incremental state should be cleared and tell the data source instance to do so?",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "4430b49c8f38858ed3de42f9e866090083d2e2b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
