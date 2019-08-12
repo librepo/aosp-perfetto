@@ -22,6 +22,30 @@
       "revId": "53e780ead9b20c5ee437fab6c579a1b60b7cbc0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81530603_87f7a168",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-12T16:55:08Z",
+      "side": 1,
+      "message": "Happy to make it a DLOG (done!). Stopping import in this case doesn\u0027t seem right.\n\nFWIW, I heard some feedback recently that (particularly track event) importing could \"complain\" more when data is skipped during import - seemed like that would help when developing new producers that write the trace data format incorrectly. maybe we should investigate making logging more configurable in perfetto? :)",
+      "parentUuid": "501bd303_59b8439f",
+      "range": {
+        "startLine": 225,
+        "startChar": 51,
+        "endLine": 229,
+        "endChar": 16
+      },
+      "revId": "53e780ead9b20c5ee437fab6c579a1b60b7cbc0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
