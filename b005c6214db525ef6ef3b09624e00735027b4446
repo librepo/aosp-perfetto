@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e93675b3_420ed843",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "Do we have a naming schema for data sources?",
+      "range": {
+        "startLine": 122,
+        "startChar": 16,
+        "endLine": 122,
+        "endChar": 27
+      },
+      "revId": "b005c6214db525ef6ef3b09624e00735027b4446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

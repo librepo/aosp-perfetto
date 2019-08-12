@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b283366f_e5ded0d6",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "Definitely -- let\u0027s start with something dumb and bring over the smarts from Chrome.",
+      "parentUuid": "f607c1b6_cfc1ab96",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de69f7dc_f96a1793",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c9d478_1eca27ee",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "For now, I think let\u0027s default to one category and figure out later how to support multiple categories. We can still change the API then if we need to.\n\n(There\u0027s already a TODO for this in the .cc)",
+      "parentUuid": "de69f7dc_f96a1793",
+      "range": {
+        "startLine": 84,
+        "startChar": 39,
+        "endLine": 84,
+        "endChar": 47
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ca0bb71b_c156761a",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "Ah, we do -- I just missed that.",
+      "parentUuid": "6642850b_90894eb5",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71ae9dd1_b2ac5627",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-12T12:21:06Z",
       "side": 1,
       "message": "I also noticed we need instant event support in TrackEvent::Type :)",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34f87c38_a8e8fb0e",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "Oops, added here too :)",
+      "parentUuid": "71ae9dd1_b2ac5627",
       "range": {
         "startLine": 97,
         "startChar": 5,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "21d4de87_575dd2a9",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "Good to know. Let\u0027s stick to writing the new format here anyway.",
+      "parentUuid": "0e15a05b_f707abf1",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c3e2e42_c5dd396f",
         "filename": "src/tracing/track_event.cc",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf333ffa_6a96c6e2",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "Good point -- made static strings a hard requirement for now.",
+      "parentUuid": "0c3e2e42_c5dd396f",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ec5753a7_0956812c",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "Agreed \u0026 done.",
+      "parentUuid": "c18b9c2d_7882984a",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78048ded_976afe94",
         "filename": "src/tracing/track_event.cc",
         "patchSetId": 7
@@ -183,6 +351,30 @@
       "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eda623fc_87f7f304",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-12T16:19:13Z",
+      "side": 1,
+      "message": "That\u0027s true -- made this only describe the process on the main thread now.",
+      "parentUuid": "78048ded_976afe94",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 44
+      },
+      "revId": "1afba9402c089b45dd10339f8e4f8aeb22c2ee1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
