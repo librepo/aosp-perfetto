@@ -122,6 +122,14 @@ class HeapProfileTracker {
   // that had been stored using StoreAllocation and clear internal indices
   // for that dump.
   void FinalizeProfile(const InternLookup* lookup);
+
+  // Mutates the frame row in place and remaps it to a different string id.
+  // Used for symbolication.
+  // Must be called after FinalizeProfile.
+  void MutateFrameSymbols(SourceFrameId source_frame_id,
+                          SourceStringId function_name_id,
+                          const InternLookup* intern_lookup);
+
   // Only commit the allocations that had been stored using StoreAllocations.
   // This is only needed in tests, use FinalizeProfile instead.
   void CommitAllocations(const InternLookup* lookup);
@@ -172,6 +180,7 @@ class HeapProfileTracker {
                      TraceStorage::HeapProfileAllocations::Row>
       prev_free_;
 
+  bool is_finalized_;
   TraceProcessorContext* const context_;
   const StringId empty_;
 };
