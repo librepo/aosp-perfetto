@@ -17,3 +17,14 @@ export interface SearchSummary {
   tsEnds: Float64Array;
   count: Uint8Array;
 }
+
+export interface CurrentSearchResults {
+  nResults: SearchResult[];
+  leftCount: number;
+  rightCount: number;
+}
+
+export interface SearchResult {
+  trackId: string;
+  sliceId: string;
+}

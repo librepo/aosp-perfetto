@@ -114,6 +114,10 @@ export class TrackGroupPanel extends Panel<Attrs> {
     ctx.translate(this.shellWidth, 0);
     if (this.summaryTrack) {
       this.summaryTrack.render(ctx);
+
+      // TODO:(taylori): Uncomment when real search data exists.
+      // renderTrackTickmarks(ctx, this.summaryTrack.getHeight(),
+      // this.summaryTrack.id);
     }
     ctx.restore();
 
