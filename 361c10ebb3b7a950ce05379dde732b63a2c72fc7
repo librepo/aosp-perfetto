@@ -22,6 +22,30 @@
       "revId": "361c10ebb3b7a950ce05379dde732b63a2c72fc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7793f89_3222aaf6",
+        "filename": "src/trace_processor/proto_trace_parser_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-13T12:28:11Z",
+      "side": 1,
+      "message": "There\u0027s no importing of those yet for TrackEvents. I\u0027ll add that once we have the clock domain support.",
+      "parentUuid": "febdf459_0d9af01e",
+      "range": {
+        "startLine": 772,
+        "startChar": 11,
+        "endLine": 772,
+        "endChar": 36
+      },
+      "revId": "361c10ebb3b7a950ce05379dde732b63a2c72fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
