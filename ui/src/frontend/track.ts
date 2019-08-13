@@ -15,12 +15,13 @@
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
 
+
 import {globals} from './globals';
 
 /**
  * This interface forces track implementations to have some static properties.
  * Typescript does not have abstract static members, which is why this needs to
- * be in a seperate interface.
+ * be in a separate interface.
  */
 export interface TrackCreator {
   // Store the kind explicitly as a string as opposed to using class.kind in
@@ -45,6 +46,10 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
 
   data(): Data|undefined {
     return globals.trackDataStore.get(this.trackState.id) as Data;
+  }
+
+  get id(): string {
+    return this.trackState.id;
   }
 
   getHeight(): number {
