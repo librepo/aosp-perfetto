@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "1797e802_7e42f5af",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-13T11:17:53Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s definitely a pain. Luckily the spaceship operator will make things a bit easier in C++20, but this seems like a good compromise for now.",
+      "parentUuid": "d0c29630_4a84ce07",
+      "range": {
+        "startLine": 136,
+        "startChar": 25,
+        "endLine": 136,
+        "endChar": 71
+      },
+      "revId": "e501c88e3dceb11b718456855ebf395adee9a4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cff80dfb_f54c228d",
         "filename": "src/trace_processor/clock_tracker.h",
         "patchSetId": 9
