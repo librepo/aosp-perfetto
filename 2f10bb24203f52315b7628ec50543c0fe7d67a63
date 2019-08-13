@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc6ed2f_593e964d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-13T15:24:04Z",
+      "side": 1,
+      "message": "I\u0027d remove this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "2f10bb24203f52315b7628ec50543c0fe7d67a63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830d5ec4_7db0bb0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-13T15:24:04Z",
+      "side": 1,
+      "message": ".. because creating the extensionPort would succeed initially even if the extension wasn\u0027t available. We only discover it the port\u0027s onDisconnect listener if the connection couldn\u0027t be established.",
+      "range": {
+        "startLine": 12,
+        "startChar": 66,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "2f10bb24203f52315b7628ec50543c0fe7d67a63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4650456_da1ebc78",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-13T15:24:04Z",
+      "side": 1,
+      "message": "probably OK to set the availability to false either way, since we\u0027re disconnected from the extension even if there\u0027s no lastError",
+      "range": {
+        "startLine": 191,
+        "startChar": 10,
+        "endLine": 191,
+        "endChar": 16
+      },
+      "revId": "2f10bb24203f52315b7628ec50543c0fe7d67a63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
