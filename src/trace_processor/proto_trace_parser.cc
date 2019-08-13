@@ -255,8 +255,13 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
           context->storage->InternString("task.posted_from.file_name")),
       task_function_name_args_key_id_(
           context->storage->InternString("task.posted_from.function_name")),
+      data_name_id_(context->storage->InternString("data")),
       raw_chrome_metadata_event_id_(
           context->storage->InternString("chrome_event.metadata")),
+      raw_chrome_legacy_system_trace_event_id_(
+          context->storage->InternString("chrome_event.legacy_system_trace")),
+      raw_chrome_legacy_user_trace_event_id_(
+          context->storage->InternString("chrome_event.legacy_user_trace")),
       raw_legacy_event_id_(
           context->storage->InternString("track_event.legacy_event")),
       legacy_event_category_key_id_(
@@ -2240,8 +2245,8 @@ void ProtoTraceParser::ParseChromeBenchmarkMetadata(ConstBytes blob) {
 void ProtoTraceParser::ParseChromeEvents(ConstBytes blob) {
   TraceStorage* storage = context_->storage.get();
   protos::pbzero::ChromeEventBundle::Decoder bundle(blob.data, blob.size);
+  ArgsTracker args(context_);
   if (bundle.has_metadata()) {
-    ArgsTracker args(context_);
     RowId row_id = storage->mutable_raw_events()->AddRawEvent(
         0, raw_chrome_metadata_event_id_, 0, 0);
 
@@ -2267,7 +2272,42 @@ void ProtoTraceParser::ParseChromeEvents(ConstBytes blob) {
     }
   }
 
-  // TODO(khokhlov): parse legacy_ftrace_output and legacy_json_trace.
+  if (bundle.has_legacy_ftrace_output()) {
+    RowId row_id = storage->mutable_raw_events()->AddRawEvent(
+        0, raw_chrome_legacy_system_trace_event_id_, 0, 0);
+
+    std::string data;
+    for (auto it = bundle.legacy_ftrace_output(); it; ++it) {
+      data += it->as_string().ToStdString();
+    }
+    Variadic value =
+        Variadic::String(storage->InternString(base::StringView(data)));
+    args.AddArg(row_id, data_name_id_, data_name_id_, value);
+  }
+
+  if (bundle.has_legacy_json_trace()) {
+    for (auto it = bundle.legacy_json_trace(); it; ++it) {
+      protos::pbzero::ChromeLegacyJsonTrace::Decoder legacy_trace(
+          it->as_bytes().data, it->as_bytes().size);
+      StringId event_name_id;
+      switch (legacy_trace.type()) {
+        case protos::pbzero::ChromeLegacyJsonTrace::USER_TRACE:
+          event_name_id = raw_chrome_legacy_user_trace_event_id_;
+          break;
+        case protos::pbzero::ChromeLegacyJsonTrace::SYSTEM_TRACE:
+          event_name_id = raw_chrome_legacy_system_trace_event_id_;
+          break;
+        default:
+          PERFETTO_FATAL("Unexpected ChromeLegacyJsonTrace type");
+          return;
+      }
+      RowId row_id =
+          storage->mutable_raw_events()->AddRawEvent(0, event_name_id, 0, 0);
+      Variadic value =
+          Variadic::Json(storage->InternString(legacy_trace.data()));
+      args.AddArg(row_id, data_name_id_, data_name_id_, value);
+    }
+  }
 }
 
 void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
