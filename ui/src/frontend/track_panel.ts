@@ -218,6 +218,8 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     ctx.translate(TRACK_SHELL_WIDTH, 0);
 
     this.track.render(ctx);
+    // TODO:(taylori): Uncomment when real search data exists.
+    // renderTrackTickmarks(ctx, this.track.getHeight(), this.track.id);
 
     ctx.restore();
 
