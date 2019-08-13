@@ -22,6 +22,30 @@
       "revId": "007ed07ddf9b7bdf93dc55509a60a6e1c67cfba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a987f635_5df6c89e",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-13T12:23:20Z",
+      "side": 1,
+      "message": "done!",
+      "parentUuid": "ba07cfac_a028848a",
+      "range": {
+        "startLine": 147,
+        "startChar": 53,
+        "endLine": 147,
+        "endChar": 61
+      },
+      "revId": "007ed07ddf9b7bdf93dc55509a60a6e1c67cfba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
