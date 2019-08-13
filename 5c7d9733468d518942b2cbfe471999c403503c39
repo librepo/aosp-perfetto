@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2309f103_cb481f80",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-13T15:15:47Z",
+      "side": 0,
+      "message": "is there any way to make these URLs work? I guess not? :(",
+      "revId": "5c7d9733468d518942b2cbfe471999c403503c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
