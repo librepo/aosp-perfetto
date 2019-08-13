@@ -70,6 +70,30 @@
       "revId": "46ed05874a2899e09d1c878e93eb66c3c3407f29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46d5b119_5539c74d",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-13T13:09:30Z",
+      "side": 1,
+      "message": "Filed b/139342459 for it.",
+      "parentUuid": "666a892d_9cc574f4",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "46ed05874a2899e09d1c878e93eb66c3c3407f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
