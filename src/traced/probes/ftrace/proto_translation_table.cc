@@ -280,6 +280,7 @@ bool InferFtraceType(const std::string& type_and_name,
     *out = kFtraceStringPtr;
     return true;
   }
+
   if (Contains(type_and_name, "char * ")) {
     *out = kFtraceStringPtr;
     return true;
@@ -326,6 +327,29 @@ bool InferFtraceType(const std::string& type_and_name,
   if (Contains(type_and_name, "common_pid") && size == 4) {
     *out = kFtraceCommonPid32;
     return true;
+  }
+
+  // u?intX_t foo[N]
+  if (Match(type_and_name.c_str(), R"(u?int[0-9]+_t [a-zA-Z_]+\[[0-9]+\])")) {
+    if (base::StartsWith(type_and_name, "uint64_t") && size > 8) {
+      *out = kFtraceUint64;
+      return true;
+    } else if (base::StartsWith(type_and_name, "uint32_t") && size > 4) {
+      *out = kFtraceUint32;
+      return true;
+    } else if (base::StartsWith(type_and_name, "uint16_t") && size > 2) {
+      *out = kFtraceUint16;
+      return true;
+    } else if (base::StartsWith(type_and_name, "int64_t") && size > 8) {
+      *out = kFtraceInt64;
+      return true;
+    } else if (base::StartsWith(type_and_name, "int32_t") && size > 4) {
+      *out = kFtraceInt32;
+      return true;
+    } else if (base::StartsWith(type_and_name, "int16_t") && size > 2) {
+      *out = kFtraceInt16;
+      return true;
+    }
   }
 
   // Ints of various sizes:

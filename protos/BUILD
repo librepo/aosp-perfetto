@@ -607,6 +607,7 @@ pbzero_cc_proto_library(
 proto_library(
     name = "trace_ftrace",
     srcs = [
+        "perfetto/trace/ftrace/bcmdbg.proto",
         "perfetto/trace/ftrace/binder.proto",
         "perfetto/trace/ftrace/block.proto",
         "perfetto/trace/ftrace/cgroup.proto",
@@ -675,6 +676,7 @@ java_proto_library(
 proto_library(
     name = "trace_ftrace_zero",
     srcs = [
+        "perfetto/trace/ftrace/bcmdbg.proto",
         "perfetto/trace/ftrace/binder.proto",
         "perfetto/trace/ftrace/block.proto",
         "perfetto/trace/ftrace/cgroup.proto",

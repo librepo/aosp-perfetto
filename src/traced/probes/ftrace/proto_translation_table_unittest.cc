@@ -273,6 +273,9 @@ TEST(TranslationTableTest, InferFtraceType) {
   ASSERT_TRUE(InferFtraceType("char foo[64]", 64, false, &type));
   EXPECT_EQ(type, kFtraceFixedCString);
 
+  ASSERT_TRUE(InferFtraceType("uint64_t foo[8]", 64, false, &type));
+  EXPECT_EQ(type, kFtraceFixedCString);
+
   ASSERT_TRUE(InferFtraceType("u32 foo", 4, false, &type));
   EXPECT_EQ(type, kFtraceUint32);
 
@@ -299,7 +302,6 @@ TEST(TranslationTableTest, InferFtraceType) {
 
   ASSERT_TRUE(InferFtraceType("int common_pid", 4, false, &type));
   ASSERT_EQ(type, kFtraceCommonPid32);
-
   ASSERT_TRUE(InferFtraceType("char foo", 1, true, &type));
   ASSERT_EQ(type, kFtraceInt8);
 

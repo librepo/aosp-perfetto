@@ -500,6 +500,11 @@ bool CpuReader::ParseField(const Field& field,
       return true;
     case kUint64ToUint64:
       ReadIntoVarInt<uint64_t>(field_start, field_id, message);
+      if (PERFETTO_UNLIKELY(field.ftrace_size > 8)) {
+        for (size_t i = 1; i < field.ftrace_size / 8; ++i) {
+          ReadIntoVarInt<uint64_t>(field_start + i * 8, field_id, message);
+        }
+      }
       return true;
     case kInt8ToInt32:
     case kInt8ToInt64:
