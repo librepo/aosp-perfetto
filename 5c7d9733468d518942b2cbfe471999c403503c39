@@ -16,6 +16,24 @@
       "revId": "5c7d9733468d518942b2cbfe471999c403503c39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8afe8a02_5429b968",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-13T15:32:16Z",
+      "side": 0,
+      "message": "If it is really needed, I\u0027ll spend more time on it. It seems to not be parsed correctly..",
+      "parentUuid": "2309f103_cb481f80",
+      "revId": "5c7d9733468d518942b2cbfe471999c403503c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
