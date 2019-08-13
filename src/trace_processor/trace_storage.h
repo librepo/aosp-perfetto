@@ -835,6 +835,9 @@ class TraceStorage {
       rel_pcs_.emplace_back(row.rel_pc);
       return static_cast<int64_t>(names_.size()) - 1;
     }
+    void ChangeSymbolName(size_t row_idx, StringId name_id) {
+      names_[row_idx] = name_id;
+    }
 
     const std::deque<StringId>& names() const { return names_; }
     const std::deque<int64_t>& mappings() const { return mappings_; }
