@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40161aab_dfced50c",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1272193
+      },
+      "writtenOn": "2019-08-13T16:29:48Z",
+      "side": 1,
+      "message": "Can the deleter function of unique_ptr be null?",
+      "revId": "aa54c3caac8499deaf83b44912485dc22550e957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
