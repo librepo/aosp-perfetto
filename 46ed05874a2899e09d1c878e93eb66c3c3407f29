@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4019a76b_a4c5f4c9",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-13T11:19:54Z",
+      "side": 1,
+      "message": "If we do see a subsequent patch for this chunk, will it cause issues? IIRC we should silently drop it, but it might be worth double-checking.",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "46ed05874a2899e09d1c878e93eb66c3c3407f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
