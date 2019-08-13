@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "febdf459_0d9af01e",
+        "filename": "src/trace_processor/proto_trace_parser_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-13T11:28:31Z",
+      "side": 1,
+      "message": "Should we already use the new timestamps here?",
+      "range": {
+        "startLine": 772,
+        "startChar": 11,
+        "endLine": 772,
+        "endChar": 36
+      },
+      "revId": "361c10ebb3b7a950ce05379dde732b63a2c72fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
