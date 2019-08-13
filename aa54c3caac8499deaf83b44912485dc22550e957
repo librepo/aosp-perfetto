@@ -16,6 +16,24 @@
       "revId": "aa54c3caac8499deaf83b44912485dc22550e957",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701c6f36_44ce715c",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-13T16:47:26Z",
+      "side": 1,
+      "message": "Hmm, not clear from the spec so let\u0027s be on the safe side and make it non-null.",
+      "parentUuid": "40161aab_dfced50c",
+      "revId": "aa54c3caac8499deaf83b44912485dc22550e957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
