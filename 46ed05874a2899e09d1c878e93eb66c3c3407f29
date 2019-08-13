@@ -22,6 +22,30 @@
       "revId": "46ed05874a2899e09d1c878e93eb66c3c3407f29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87b5bc0_16352793",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-13T12:26:08Z",
+      "side": 1,
+      "message": "I don\u0027t think we check whether this flag is set when we attempt to apply patches (see TryPatchChunkContents). We only use that flag to avoid reading from the chunk. That is, right now a producer can patch random places in chunks we may have read already, because we don\u0027t verify that flag. I dunno if we should change that? Either way, seems like something we should address in a separate patch if we want to, since it\u0027d be a potential problem already right now.\n\nIf the TraceWriter behaves correctly, we will see a commit (incl. kChunkNeedsPatching flag) before the patch, so we still won\u0027t read past the second-to-last packet until the patch arrives.",
+      "parentUuid": "4019a76b_a4c5f4c9",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "46ed05874a2899e09d1c878e93eb66c3c3407f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
