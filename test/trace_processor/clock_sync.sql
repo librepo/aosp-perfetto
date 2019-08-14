@@ -1,0 +1,1 @@
+select ts, value from counters where name like 'gpu_counter%'

@@ -1,3 +1,5 @@
+clock_sync.py clock_sync.sql clock_sync.out
+
 # Smoke tests
 ../data/sfgate.json smoke.sql sfgate_smoke.out
 ../data/sfgate.json smoke_slices.sql sfgate_smoke_slices.out
