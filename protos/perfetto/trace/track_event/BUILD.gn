@@ -23,6 +23,7 @@ event_proto_names = [
   "log_message.proto",
   "task_execution.proto",
   "thread_descriptor.proto",
+  "track_descriptor.proto",
   "track_event.proto",
 ]
 
