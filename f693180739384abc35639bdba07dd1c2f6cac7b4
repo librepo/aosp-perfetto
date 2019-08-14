@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db6e15f7_d843e640",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-14T15:03:49Z",
+      "side": 1,
+      "message": "nit: track_event_defaults if it\u0027s not too late to change this?",
+      "range": {
+        "startLine": 3367,
+        "startChar": 30,
+        "endLine": 3367,
+        "endChar": 41
+      },
+      "revId": "f693180739384abc35639bdba07dd1c2f6cac7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e613fd69_693ff85d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 3563,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-14T15:03:49Z",
+      "side": 1,
+      "message": "Can the importer synthesize a default track if one isn\u0027t specified? Just wanting to make sure a trivial track event stream without anything extra can still be displayed as a timeline.",
+      "range": {
+        "startLine": 3561,
+        "startChar": 2,
+        "endLine": 3563,
+        "endChar": 24
+      },
+      "revId": "f693180739384abc35639bdba07dd1c2f6cac7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e354d849_685f8e2d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 3704,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-14T15:03:49Z",
+      "side": 1,
+      "message": "Sounds like this answers my question from before? Let\u0027s mention this over there too :)",
+      "range": {
+        "startLine": 3703,
+        "startChar": 40,
+        "endLine": 3704,
+        "endChar": 32
+      },
+      "revId": "f693180739384abc35639bdba07dd1c2f6cac7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056cdf0c_35def9ec",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-08-14T15:03:49Z",
+      "side": 1,
+      "message": "I assume this will help us apply the defaults more conveniently?",
+      "range": {
+        "startLine": 218,
+        "startChar": 41,
+        "endLine": 218,
+        "endChar": 65
+      },
+      "revId": "f693180739384abc35639bdba07dd1c2f6cac7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
