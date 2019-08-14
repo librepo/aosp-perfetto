@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53389c34_0543f418",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-14T00:34:16Z",
+      "side": 1,
+      "message": "These type of comment are usually after the value.  Move all the comments like these to after the values.",
+      "range": {
+        "startLine": 115,
+        "startChar": 35,
+        "endLine": 115,
+        "endChar": 46
+      },
+      "revId": "246a17692f0972139b1837ceec8a297e98913852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67da764d_dd91090a",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-14T00:34:16Z",
+      "side": 1,
+      "message": "This has to be unique to the buffers.  Otherwise, tracks will collide.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "246a17692f0972139b1837ceec8a297e98913852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634a9419_fac65352",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-14T00:34:16Z",
+      "side": 1,
+      "message": "This is the track name.  They should differ between buffer_id.",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "246a17692f0972139b1837ceec8a297e98913852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7476b17_e840a73f",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-14T00:34:16Z",
+      "side": 1,
+      "message": "Since there is limited BufferEventType, this can be a vector instead",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "246a17692f0972139b1837ceec8a297e98913852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1422e97c_16c940da",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-14T00:34:16Z",
+      "side": 1,
+      "message": "The reason for creating StringId using InternString is to avoid having a bunch of repeated string taking up tons of memory.  Internally, they basically create a hash map of string hash to StringId.  So there is really no reason to create a map from string to StringId.  If you can\u0027t avoid it, just call InternString when needed.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 66
+      },
+      "revId": "246a17692f0972139b1837ceec8a297e98913852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
