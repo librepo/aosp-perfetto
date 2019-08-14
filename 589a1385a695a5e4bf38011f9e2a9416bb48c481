@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dd6b04c_cfccec34",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-14T14:59:48Z",
+      "side": 1,
+      "message": "Why +1? The length of string + max metadata size should be sufficient?",
+      "range": {
+        "startLine": 48,
+        "startChar": 57,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "589a1385a695a5e4bf38011f9e2a9416bb48c481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b22adf5_2456b36f",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-14T14:59:48Z",
+      "side": 1,
+      "message": "I would just set this to be 6 given that the rest of the code assumes that size is a uint32",
+      "range": {
+        "startLine": 150,
+        "startChar": 46,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "589a1385a695a5e4bf38011f9e2a9416bb48c481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
