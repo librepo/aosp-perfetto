@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e356e17c_3771e19d",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-08-14T15:22:54Z",
+      "side": 1,
+      "message": "You are right, the null terminator size is already added to kMaxMetadataSize.\n\nFixed this and the corresponding check on line 67.",
+      "parentUuid": "9dd6b04c_cfccec34",
+      "range": {
+        "startLine": 48,
+        "startChar": 57,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "589a1385a695a5e4bf38011f9e2a9416bb48c481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b22adf5_2456b36f",
         "filename": "src/trace_processor/string_pool.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "589a1385a695a5e4bf38011f9e2a9416bb48c481",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d463636_e7d01737",
+        "filename": "src/trace_processor/string_pool.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-08-14T15:22:54Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "0b22adf5_2456b36f",
+      "range": {
+        "startLine": 150,
+        "startChar": 46,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "589a1385a695a5e4bf38011f9e2a9416bb48c481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
