@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76399319_dcddbcc8",
+        "filename": "ui/src/frontend/vertical_line_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-14T15:47:38Z",
+      "side": 1,
+      "message": "Forgot to delete?",
+      "revId": "525029845eef659c5d8e852db76ba1ce426757d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
