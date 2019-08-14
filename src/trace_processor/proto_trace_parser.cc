@@ -293,7 +293,8 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
           context->storage->InternString("legacy_event.flow_direction")),
       flow_direction_value_in_id_(context->storage->InternString("in")),
       flow_direction_value_out_id_(context->storage->InternString("out")),
-      flow_direction_value_inout_id_(context->storage->InternString("inout")) {
+      flow_direction_value_inout_id_(context->storage->InternString("inout")),
+      ion_change_bytes_id_(context->storage->InternString("change_bytes")) {
   for (const auto& name : BuildMeminfoCounterNames()) {
     meminfo_strs_id_.emplace_back(context->storage->InternString(name));
   }
@@ -761,8 +762,8 @@ void ProtoTraceParser::ParseSignalDeliver(int64_t ts,
                                           ConstBytes blob) {
   protos::pbzero::SignalDeliverFtraceEvent::Decoder sig(blob.data, blob.size);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  context_->event_tracker->PushInstant(ts, signal_deliver_id_, sig.sig(), utid,
-                                       RefType::kRefUtid);
+  context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, 0,
+                                  signal_deliver_id_, 0);
 }
 
 // This event has both the pid of the thread that sent the signal and the
@@ -772,8 +773,8 @@ void ProtoTraceParser::ParseSignalGenerate(int64_t ts, ConstBytes blob) {
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(
       static_cast<uint32_t>(sig.pid()));
-  context_->event_tracker->PushInstant(ts, signal_generate_id_, sig.sig(), utid,
-                                       RefType::kRefUtid);
+  context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, 0,
+                                  signal_generate_id_, 0);
 }
 
 void ProtoTraceParser::ParseLowmemoryKill(int64_t ts, ConstBytes blob) {
@@ -790,6 +791,8 @@ void ProtoTraceParser::ParseLowmemoryKill(int64_t ts, ConstBytes blob) {
   if (!opt_utid)
     return;
 
+  // TODO(lalitm): keep these as instants for now because its too hard to
+  // convert them to be slices.
   auto row_id = context_->event_tracker->PushInstant(
       ts, lmk_id_, 0, opt_utid.value(), RefType::kRefUtid, true);
 
@@ -847,13 +850,13 @@ void ProtoTraceParser::ParseIonHeapGrowOrShrink(int64_t ts,
                                        RefType::kRefNoRef);
 
   // Push the change counter.
-  // TODO(b/121331269): these should really be instant events. For now we
-  // manually reset them to 0 after 1ns.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  context_->event_tracker->PushCounter(ts, change_bytes, change_name_id, utid,
-                                       RefType::kRefUtid);
-  context_->event_tracker->PushCounter(ts + 1, 0, change_name_id, utid,
-                                       RefType::kRefUtid);
+  auto arg_fn = [this, change_bytes](ArgsTracker* tracker, RowId row_id) {
+    tracker->AddArg(row_id, ion_change_bytes_id_, ion_change_bytes_id_,
+                    Variadic::Integer(change_bytes));
+  };
+  context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, 0,
+                                  change_name_id, 0, arg_fn);
 
   // We are reusing the same function for ion_heap_grow and ion_heap_shrink.
   // It is fine as the arguments are the same, but we need to be sure that the
@@ -915,8 +918,8 @@ void ProtoTraceParser::ParseSchedWakeup(int64_t ts, ConstBytes blob) {
   uint32_t wakee_pid = static_cast<uint32_t>(sw.pid());
   StringId name_id = context_->storage->InternString(sw.comm());
   auto utid = context_->process_tracker->UpdateThreadName(wakee_pid, name_id);
-  context_->event_tracker->PushInstant(ts, sched_wakeup_name_id_, 0 /* value */,
-                                       utid, RefType::kRefUtid);
+  context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, 0,
+                                  sched_wakeup_name_id_, 0);
 }
 
 void ProtoTraceParser::ParseSchedWaking(int64_t ts, ConstBytes blob) {
