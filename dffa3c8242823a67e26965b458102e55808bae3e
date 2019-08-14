@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9774aad_8f2f5218",
+        "filename": "src/trace_processor/heap_profile_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-14T13:16:09Z",
+      "side": 1,
+      "message": "I\u0027d call this SymbolizeFrame or similar to better express intent.",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "dffa3c8242823a67e26965b458102e55808bae3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e49f86d_c8fc80a0",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-14T13:16:09Z",
+      "side": 1,
+      "message": "Just set_name to be consistent with rest of code.",
+      "range": {
+        "startLine": 839,
+        "startChar": 9,
+        "endLine": 839,
+        "endChar": 25
+      },
+      "revId": "dffa3c8242823a67e26965b458102e55808bae3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721d2506_8275982d",
+        "filename": "test/metrics/heap_profile.textproto",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-14T13:16:09Z",
+      "side": 1,
+      "message": "I think the correct word here is symbolization",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "dffa3c8242823a67e26965b458102e55808bae3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
