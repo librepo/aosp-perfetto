@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ba4d047_3b322a72",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-14T13:10:23Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird that you have to \"MakeSeqScopedClockId\" if IsSeqScopedClockId returns true (why \"make\" it seq scoped if it already is?).\n\nNot sure if there\u0027s a better naming? Maybe MakeSeqScopedClockId should become \"Bind..\"? Or IsSeqScopedClockId could become \"IsReservedSeqScopedClockId\"?",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "17378268981e5150b799276c7e2432a0906e6faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9dbacf_098c988f",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-14T13:10:23Z",
+      "side": 1,
+      "message": "Should we error out if this isn\u0027t set? (service was too old)",
+      "range": {
+        "startLine": 235,
+        "startChar": 18,
+        "endLine": 235,
+        "endChar": 44
+      },
+      "revId": "17378268981e5150b799276c7e2432a0906e6faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
