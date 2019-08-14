@@ -56,6 +56,7 @@ class FrontendApi {
     // Only redraw if something other than the frontendLocalState changed.
     for (const key in globals.state) {
       if (key !== 'frontendLocalState' && key !== 'visibleTracks' &&
+          key !== 'frontendLocalState2' &&
           oldState[key] !== globals.state[key]) {
         this.redraw();
         return;
