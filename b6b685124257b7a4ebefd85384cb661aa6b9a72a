@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "63dc16e4_b90134c5",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-14T13:12:36Z",
+      "side": 1,
+      "message": "Sorry forgot to send this comment.\n\nThe trade off is between high memory use for small traces vs inability to parse long strings. We preferred to err more on the side of reducing memory use as this is the first time we\u0027ve needed to parse big strings.\n\nI think we should do what Eric suggested and have a special block just for the big string if it doesn\u0027t fit in the block. Pretty much the whole code is already agnostic to block size so should be quite straightforward.",
+      "parentUuid": "72b7c2eb_ac9999c4",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "b6b685124257b7a4ebefd85384cb661aa6b9a72a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63646254_7ea0faa8",
         "filename": "src/trace_processor/string_pool.h",
         "patchSetId": 3
