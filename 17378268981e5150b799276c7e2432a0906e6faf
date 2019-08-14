@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ff4ae28_4aa44437",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-14T13:19:49Z",
+      "side": 1,
+      "message": "+1 to IsReservedSeqScopedClockId",
+      "parentUuid": "0ba4d047_3b322a72",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "17378268981e5150b799276c7e2432a0906e6faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff9dbacf_098c988f",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 4
