@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b4581f5_b599edc9",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T13:42:56Z",
+      "side": 1,
+      "message": "add \\n before (same below), so it\u0027s clear the deprecation refers to the line below",
+      "revId": "341df9401a58b94af40f84f588077e6fa6d08680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "668e9ed4_50964976",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T13:42:56Z",
+      "side": 1,
+      "message": "sequence, as we used this term elsewhere.\nMaybe put this in parentheses, something like \"(in most cases one sequence \u003d one thread)\"",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 11
+      },
+      "revId": "341df9401a58b94af40f84f588077e6fa6d08680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b873bc44_2895c3ee",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T13:42:56Z",
+      "side": 1,
+      "message": "In order to make this easier to  understand, I\u0027d say something like:\n\nFor very simple cases, this could be just the OS thread id. This would work with short traces but will likely run in collisions as TIDs are recycled by most OS kernels.\nIn production code the UUID is obtained hashing pid, tid and other fields (e.g. scope-related fields) or just generating a random value for each thread.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "341df9401a58b94af40f84f588077e6fa6d08680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bf990a_9e51f90d",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T13:42:56Z",
+      "side": 1,
+      "message": "I\u0027d say explicitly \"This is used by trace_packet_defaults.proto but is defined here because the fields must match ...\" or something similar.",
+      "revId": "341df9401a58b94af40f84f588077e6fa6d08680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
