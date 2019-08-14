@@ -2102,6 +2102,7 @@ message FtraceEvent {
     SysExitFtraceEvent sys_exit = 330;
     ZeroFtraceEvent zero = 331;
     GpuFrequencyFtraceEvent gpu_frequency = 332;
+    BcmdbgDataEventFtraceEvent bcmdbg_data_event = 333;
   }
 }
 
@@ -2643,6 +2644,15 @@ message MmVmscanKswapdSleepFtraceEvent {
 }
 
 // End of protos/perfetto/trace/ftrace/vmscan.proto
+
+// Begin of protos/perfetto/trace/ftrace/bcmdbg.proto
+
+message BcmdbgDataEventFtraceEvent {
+  optional uint32 ip_index = 1;
+  optional uint64 ppmucnt = 2;
+}
+
+// End of protos/perfetto/trace/ftrace/bcmdbg.proto
 
 // Begin of protos/perfetto/trace/interned_data/interned_data.proto
 

@@ -73,6 +73,7 @@ TRACE_PROTOS = (
   'protos/perfetto/trace/ftrace/systrace.proto',
   'protos/perfetto/trace/ftrace/task.proto',
   'protos/perfetto/trace/ftrace/vmscan.proto',
+  'protos/perfetto/trace/ftrace/bcmdbg.proto',
   'protos/perfetto/trace/interned_data/interned_data.proto',
   'protos/perfetto/trace/perfetto/perfetto_metatrace.proto',
   'protos/perfetto/trace/power/battery_counters.proto',
