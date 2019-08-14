@@ -5,6 +5,7 @@
 syntax = "proto2";
 option optimize_for = LITE_RUNTIME;
 
+import "perfetto/trace/ftrace/bcmdbg.proto";
 import "perfetto/trace/ftrace/binder.proto";
 import "perfetto/trace/ftrace/block.proto";
 import "perfetto/trace/ftrace/cgroup.proto";
@@ -395,5 +396,6 @@ message FtraceEvent {
     SysExitFtraceEvent sys_exit = 330;
     ZeroFtraceEvent zero = 331;
     GpuFrequencyFtraceEvent gpu_frequency = 332;
+    BcmdbgDataEventFtraceEvent bcmdbg_data_event = 333;
   }
 }

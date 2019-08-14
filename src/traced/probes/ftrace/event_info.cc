@@ -15,6 +15,16 @@ std::vector<Event> GetStaticEventInfo() {
   {
     events.emplace_back(Event{});
     Event* event = &events.back();
+    event->name = "bcmdbg_data_event";
+    event->group = "bcmdbg";
+    event->proto_field_id = 333;
+    event->fields.push_back(MakeField("ip_index", 1, ProtoSchemaType::kUint32));
+    event->fields.push_back(MakeField("ppmucnt", 2, ProtoSchemaType::kUint64));
+  }
+
+  {
+    events.emplace_back(Event{});
+    Event* event = &events.back();
     event->name = "binder_transaction";
     event->group = "binder";
     event->proto_field_id = 50;
