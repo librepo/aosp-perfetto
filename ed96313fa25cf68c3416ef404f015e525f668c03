@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ae506d_dbacffa1",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T16:41:03Z",
+      "side": 1,
+      "message": "can this go into include/perfetto/tracing/internal/ ?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "ed96313fa25cf68c3416ef404f015e525f668c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549dab49_7a6a5bfb",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T16:41:03Z",
+      "side": 1,
+      "message": "I think this is redundant, we lately ended up never using the \"inline\" keyword. IIRC practically  the compiler decides anyways (sutff like this gets inlined regardless) unless you use attribute(always_inline) or similar",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "ed96313fa25cf68c3416ef404f015e525f668c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb4ac28_3aad41ad",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T16:41:03Z",
+      "side": 1,
+      "message": "can we capture explicitly? It\u0027s too easy to capture other state without realizing in future CLs",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "ed96313fa25cf68c3416ef404f015e525f668c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a1e81d5_80c118d4",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T16:41:03Z",
+      "side": 1,
+      "message": "Initialize?",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "ed96313fa25cf68c3416ef404f015e525f668c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fbc021_06d52333",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T16:41:03Z",
+      "side": 1,
+      "message": "IMHO this should be inlined. base::GetXXXTime are all inline functions that call clock_gettime.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "ed96313fa25cf68c3416ef404f015e525f668c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dbc4ae0_1b40eb20",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T16:41:03Z",
+      "side": 1,
+      "message": "ditto. here and below",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "ed96313fa25cf68c3416ef404f015e525f668c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5936488_1ddb5ce1",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T16:41:03Z",
+      "side": 1,
+      "message": "if you .find() it\u0027s worth caching the iterator to avoid the 2nd lookup. something like:\n\nauto it \u003d incr_state-\u003elegacy_event_names.find(name);\nif (it !\u003d end) ... it-\u003esecond\n\nMaybe you can write a  templated GetOr() in the anonymous namespace given that you need it twice",
+      "range": {
+        "startLine": 59,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "revId": "ed96313fa25cf68c3416ef404f015e525f668c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a864b890_cc6ecd19",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T16:41:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "ed96313fa25cf68c3416ef404f015e525f668c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
