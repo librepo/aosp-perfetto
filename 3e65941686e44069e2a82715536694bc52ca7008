@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "129e8f73_02d923af",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-14T14:42:52Z",
+      "side": 1,
+      "message": "Done (also for other optional fields, but not for categories because they are repeated).",
+      "parentUuid": "e710dbf0_662ccf1e",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "3e65941686e44069e2a82715536694bc52ca7008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f3bad8e_0f64ca93",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "807be676_736c9d2d",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-14T14:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3bad8e_0f64ca93",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 21
+      },
+      "revId": "3e65941686e44069e2a82715536694bc52ca7008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76369b48_3be94854",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "3e65941686e44069e2a82715536694bc52ca7008",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24c00472_c93f58d9",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-14T14:42:52Z",
+      "side": 1,
+      "message": "Tried, but the code doesn\u0027t actually get much simpler. On proto level, it\u0027s hard to forbid mixing the two (can only add a comment about that, oneof doesn\u0027t work for repeated fields). So keeping this as-is.",
+      "parentUuid": "76369b48_3be94854",
+      "revId": "3e65941686e44069e2a82715536694bc52ca7008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
