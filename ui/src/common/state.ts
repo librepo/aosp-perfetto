@@ -164,11 +164,17 @@ export interface State {
   videoNoteIds: string[];
   scrubbingEnabled: boolean;
   flagPauseEnabled: boolean;
+
   /**
    * Trace recording
    */
   recordingInProgress: boolean;
   extensionInstalled: boolean;
+
+  /**
+   * Omnibox
+   */
+  omnibox: string;
 }
 
 export const defaultTraceTime = {
@@ -322,5 +328,6 @@ export function createEmptyState(): State {
     flagPauseEnabled: false,
     recordingInProgress: false,
     extensionInstalled: false,
+    omnibox: '',
   };
 }

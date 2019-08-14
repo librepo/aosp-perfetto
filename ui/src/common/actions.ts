@@ -413,6 +413,10 @@ export const StateActions = {
     state.bufferUsage = args.percentage;
   },
 
+  setOmnibox(state: StateDraft, args: {omnibox: string}): void {
+    state.omnibox = args.omnibox;
+  },
+
 };
 
 // When we are on the frontend side, we don't really want to execute the

@@ -101,6 +101,9 @@ function onKeyUp(e: Event) {
     globals.dispatch(Actions.executeQuery(
         {engineId: '0', queryId: 'command', query: txt.value}));
   }
+  if (mode === SEARCH) {
+    globals.dispatch(Actions.setOmnibox({omnibo: txt.value}));
+  }
 }
 
 class Omnibox implements m.ClassComponent {
