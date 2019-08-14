@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e710dbf0_662ccf1e",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T14:18:50Z",
+      "side": 1,
+      "message": "wrap in oneof name_field {} ? (not a huge deal if you can\u0027t for any reason)",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "3e65941686e44069e2a82715536694bc52ca7008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3bad8e_0f64ca93",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T14:18:50Z",
+      "side": 1,
+      "message": "I\u0027d also say \"to turn group of individual events on/off\" or something like that, to make clearer what that really is.",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 21
+      },
+      "revId": "3e65941686e44069e2a82715536694bc52ca7008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76369b48_3be94854",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-14T14:18:50Z",
+      "side": 1,
+      "message": "I\u0027d just bail out if an event has both iids and non-interned ids. imho makes the code below easier to reason about instead of trying to hanlde that.",
+      "revId": "3e65941686e44069e2a82715536694bc52ca7008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
