@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1c88c30_790061bd",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-08-15T11:04:38Z",
+      "side": 1,
+      "message": "Json::FastWriter outputs a newline in the end, so there\u0027s no need for an extra newline here.",
+      "parentUuid": "0d36d996_416daf61",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 12
+      },
+      "revId": "86faa068b0e31088bc09425bf15b1457edb86df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a973f199_d55d9c40",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "86faa068b0e31088bc09425bf15b1457edb86df2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc82aa1d_92e0822b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-08-15T11:04:38Z",
+      "side": 1,
+      "message": "Agree. It\u0027s not even twice, it\u0027s three times already.",
+      "parentUuid": "a973f199_d55d9c40",
+      "range": {
+        "startLine": 586,
+        "startChar": 34,
+        "endLine": 586,
+        "endChar": 49
+      },
+      "revId": "86faa068b0e31088bc09425bf15b1457edb86df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
