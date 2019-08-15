@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3695a53f_cd3c9180",
+        "filename": "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-15T13:40:46Z",
+      "side": 1,
+      "message": "nit: just \"Deprecated.\" - more obvious that way :)",
+      "range": {
+        "startLine": 105,
+        "startChar": 26,
+        "endLine": 105,
+        "endChar": 63
+      },
+      "revId": "0031cccfdfdf357700ee8b30bd153821404b4374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a3175fb_f99bb86d",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-15T13:40:46Z",
+      "side": 1,
+      "message": "nit: let\u0027s make this a \"continue;\" to skip these. crashing particularly on production builds feels a bit unsafe :)",
+      "range": {
+        "startLine": 2363,
+        "startChar": 6,
+        "endLine": 2363,
+        "endChar": 20
+      },
+      "revId": "0031cccfdfdf357700ee8b30bd153821404b4374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
