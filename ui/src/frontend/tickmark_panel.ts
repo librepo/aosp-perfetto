@@ -14,7 +14,6 @@
 
 import * as m from 'mithril';
 
-import {SearchSummary} from '../common/search_data';
 import {globals} from './globals';
 import {gridlines} from './gridline_helper';
 
@@ -23,15 +22,6 @@ import {TRACK_SHELL_WIDTH} from './track_constants';
 
 // This is used to display the summary of search results.
 export class TickmarkPanel extends Panel {
-  // TODO(taylori): Replace this with real data.
-  private all: number[] = [...Array.from<number>({length: 100}).keys()];
-  private data: SearchSummary = {
-    tsStarts: new Float64Array(this.all.filter(i => i % 2 === 0)),
-    tsEnds: new Float64Array(this.all.filter(i => i % 2 === 1)),
-    count: new Uint8Array(
-        Array.from({length: 50}, () => Math.floor(Math.random() * 10))),
-  };
-
   view() {
     return m('.tickbar');
   }
@@ -45,7 +35,7 @@ export class TickmarkPanel extends Panel {
       ctx.fillRect(xAndTime[0], 0, 1, size.height);
     }
 
-    const data = this.data;
+    const data = globals.searchSummary;
     const maxCount = Math.max(...data.count);
     const colorInterval = 40 / maxCount;
     for (let i = 0; i < data.tsStarts.length; i++) {
