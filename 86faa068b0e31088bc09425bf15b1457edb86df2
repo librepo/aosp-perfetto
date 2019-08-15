@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d36d996_416daf61",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-15T10:14:06Z",
+      "side": 1,
+      "message": "optional: why not keep the newline before?",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 12
+      },
+      "revId": "86faa068b0e31088bc09425bf15b1457edb86df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a973f199_d55d9c40",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-15T10:14:06Z",
+      "side": 1,
+      "message": "I wonder if we should integrate this into the loop in ExportRawEvents, so we don\u0027t have to loop over the table twice. (Would probably make sense to add a new helper method for dealing with the individual \"track_event.legacy_event\" events then though.)",
+      "range": {
+        "startLine": 586,
+        "startChar": 34,
+        "endLine": 586,
+        "endChar": 49
+      },
+      "revId": "86faa068b0e31088bc09425bf15b1457edb86df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
