@@ -67,7 +67,7 @@ class HeapProfileTracker {
     uint64_t start = 0;
     uint64_t end = 0;
     uint64_t load_bias = 0;
-    SourceStringId name_id = 0;
+    std::vector<SourceStringId> name_id;
   };
   using SourceMappingId = uint64_t;
 
@@ -140,6 +140,9 @@ class HeapProfileTracker {
  private:
   void AddAllocation(const SourceAllocation&,
                      const InternLookup* intern_lookup = nullptr);
+
+  base::Optional<StringId> ResolveMappingName(const SourceMapping&,
+                                              const InternLookup*);
 
   // Gets the row number of string / mapping / frame / callstack previously
   // added through AddString / AddMapping/ AddFrame / AddCallstack.

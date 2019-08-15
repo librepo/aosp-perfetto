@@ -47,6 +47,7 @@ constexpr auto kMappingLoadBias = 456;
 constexpr auto kCallstackId = 1ull << 34;
 
 static constexpr auto kFrameRelPc = 567;
+static constexpr char kMappingName[] = "[mapping]";
 static constexpr char kBuildIDName[] = "[build id]";
 static constexpr char kBuildIDHexName[] = "5b6275696c642069645d";
 
@@ -58,7 +59,7 @@ class HeapProfileTrackerDupTest : public ::testing::Test {
     context.storage.reset(new TraceStorage());
     context.heap_profile_tracker.reset(new HeapProfileTracker(&context));
 
-    mapping_name = context.storage->InternString("[mapping]");
+    mapping_name = context.storage->InternString(kMappingName);
     build = context.storage->InternString(kBuildIDName);
     frame_name = context.storage->InternString("[frame]");
   }
@@ -77,7 +78,7 @@ class HeapProfileTrackerDupTest : public ::testing::Test {
     first_frame.start = kMappingStart;
     first_frame.end = kMappingEnd;
     first_frame.load_bias = kMappingLoadBias;
-    first_frame.name_id = packet.mapping_name_id;
+    first_frame.name_id = {packet.mapping_name_id};
 
     context.heap_profile_tracker->AddMapping(packet.mapping_id, first_frame);
   }
@@ -207,7 +208,7 @@ TEST(HeapProfileTrackerTest, Functional) {
   mappings[0].start = 2;
   mappings[0].end = 3;
   mappings[0].load_bias = 0;
-  mappings[0].name_id = mapping_name_ids[0];
+  mappings[0].name_id = {mapping_name_ids[0]};
 
   mappings[1].build_id = build_id_ids[1];
   mappings[1].exact_offset = 1;
@@ -215,7 +216,7 @@ TEST(HeapProfileTrackerTest, Functional) {
   mappings[1].start = 2;
   mappings[1].end = 3;
   mappings[1].load_bias = 1;
-  mappings[1].name_id = mapping_name_ids[1];
+  mappings[1].name_id = {mapping_name_ids[1]};
 
   mappings[2].build_id = build_id_ids[2];
   mappings[2].exact_offset = 1;
@@ -223,7 +224,7 @@ TEST(HeapProfileTrackerTest, Functional) {
   mappings[2].start = 2;
   mappings[2].end = 3;
   mappings[2].load_bias = 2;
-  mappings[2].name_id = mapping_name_ids[2];
+  mappings[2].name_id = {mapping_name_ids[2]};
 
   const std::string function_names[] = {"fun1", "fun2", "fun3", "fun4"};
   uint32_t function_name_ids[base::ArraySize(function_names)];

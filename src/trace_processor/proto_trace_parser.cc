@@ -104,10 +104,9 @@ HeapProfileTracker::SourceMapping MakeSourceMapping(
   src_mapping.start = entry.start();
   src_mapping.end = entry.end();
   src_mapping.load_bias = entry.load_bias();
-  src_mapping.name_id = 0;
   for (auto path_string_id_it = entry.path_string_ids(); path_string_id_it;
        ++path_string_id_it)
-    src_mapping.name_id = path_string_id_it->as_uint32();
+    src_mapping.name_id.emplace_back(path_string_id_it->as_uint32());
   return src_mapping;
 }
 
