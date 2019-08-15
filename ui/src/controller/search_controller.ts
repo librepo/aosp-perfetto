@@ -13,7 +13,9 @@
 // limitations under the License.
 
 import {Engine} from '../common/engine';
+import {SearchSummary} from '../common/search_data';
 import {TimeSpan} from '../common/time';
+
 import {Controller} from './controller';
 import {App} from './globals';
 
@@ -26,46 +28,119 @@ export class SearchController extends Controller<'main'> {
   private engine: Engine;
   private app: App;
   private previousSpan: TimeSpan;
-  private queryInProgress: boolean;
+  private previousSearch: string;
+  private updateInProgress: boolean;
+  private setupInProgress: boolean;
 
   constructor(args: SearchControllerArgs) {
     super('main');
     this.engine = args.engine;
     this.app = args.app;
     this.previousSpan = new TimeSpan(0, 1);
-    this.queryInProgress = false;
+    this.previousSearch = '';
+    this.updateInProgress = false;
+    this.setupInProgress = true;
+    this.setup().finally(() => {
+      this.setupInProgress = false;
+      this.run();
+    });
+  }
+
+  private async setup() {
+    await this.query(`create virtual table search_window
+      using window;`);
+    await this.query(`create virtual table search_span
+      using span_join(sched PARTITIONED cpu, search_window);`);
   }
 
   run() {
+    if (this.setupInProgress || this.updateInProgress) {
+      return;
+    }
+
     const visibleState = this.app.state.frontendLocalState.visibleState;
-    if (visibleState === undefined) {
+    const omniboxState = this.app.state.frontendLocalState.omniboxState;
+    if (visibleState === undefined || omniboxState === undefined) {
       return;
     }
     const newSpan = new TimeSpan(visibleState.startSec, visibleState.endSec);
-    if (this.previousSpan.equals(newSpan)) {
+    const newSearch = omniboxState.omnibox;
+    if (this.previousSpan.equals(newSpan) &&
+        newSearch === this.previousSearch) {
       return;
     }
     this.previousSpan = newSpan;
-
-    if (this.queryInProgress) {
+    this.previousSearch = newSearch;
+    if (newSearch === '' || newSearch.length < 4) {
+      this.app.publish('Search', {
+        tsStarts: new Float64Array(0),
+        tsEnds: new Float64Array(0),
+        count: new Uint8Array(0),
+      });
       return;
     }
 
     const startNs = Math.round(newSpan.start * 1e9);
     const endNs = Math.round(newSpan.end * 1e9);
-    this.queryInProgress = true;
-    this.engine
-        .queryOneRow(`
-        select count(*) from sched
-        where ts > ${startNs} and ts < ${endNs};`)
-        .then(row => {
-          this.app.publish('Search', {
-            resultCount: row[0],
-          });
+    this.updateInProgress = true;
+    this.update(newSearch, startNs, endNs)
+        .then(summary => {
+          this.app.publish('Search', summary);
         })
         .finally(() => {
-          this.queryInProgress = false;
+          this.updateInProgress = false;
           this.run();
         });
+  }
+
+  onDestroy() {}
+
+  private async update(search: string, startNs: number, endNs: number):
+      Promise<SearchSummary> {
+    await this.query(`update search_window set
+      window_start=${startNs},
+      window_dur=${endNs - startNs},
+      quantum=1000000
+      where rowid = 0;`);
+
+    const rawUtidResult = await this.query(`select utid from thread join process
+      using(upid) where thread.name like "%${search}%" or process.name like "%${
+        search}%"`);
+
+    const utids = [...rawUtidResult.columns[0].longValues!];
+
+    const rawResult = await this.query(`
+        select
+        (quantum_ts * 1000000 + ${startNs})/1e9 as tsStart,
+        ((quantum_ts+1) * 1000000 + ${startNs})/1e9 as tsEnd,
+        min(count(*), 255) as count
+        from search_span
+        where utid in (${utids.join(',')})
+        group by quantum_ts
+        order by quantum_ts;`);
+
+    const numRows = +rawResult.numRecords;
+    const summary = {
+      tsStarts: new Float64Array(numRows),
+      tsEnds: new Float64Array(numRows),
+      count: new Uint8Array(numRows)
+    };
+
+    const columns = rawResult.columns;
+    for (let row = 0; row < numRows; row++) {
+      summary.tsStarts[row] = +columns[0].doubleValues![row];
+      summary.tsEnds[row] = +columns[1].doubleValues![row];
+      summary.count[row] = +columns[2].longValues![row];
+    }
+    return summary;
+  }
+
+  private async query(query: string) {
+    const result = await this.engine.query(query);
+    if (result.error) {
+      console.error(`Query error "${query}": ${result.error}`);
+      throw new Error(`Query error "${query}": ${result.error}`);
+    }
+    return result;
   }
 }
