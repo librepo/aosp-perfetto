@@ -36,6 +36,7 @@ StorageSchema HeapProfileFrameTable::CreateStorageSchema() {
       .AddStringColumn("name", &frames.names(), &storage_->string_pool())
       .AddNumericColumn("mapping", &frames.mappings())
       .AddNumericColumn("rel_pc", &frames.rel_pcs())
+      .AddNumericColumn("source_frame_id", &frames.source_frame_ids())
       .Build({"id"});
 }
 

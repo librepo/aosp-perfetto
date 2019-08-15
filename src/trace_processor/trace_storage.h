@@ -817,19 +817,22 @@ class TraceStorage {
   class HeapProfileFrames {
    public:
     struct Row {
+      int64_t source_frame_id;
       StringId name_id;
       int64_t mapping_row;
       int64_t rel_pc;
 
       bool operator==(const Row& other) const {
-        return std::tie(name_id, mapping_row, rel_pc) ==
-               std::tie(other.name_id, other.mapping_row, other.rel_pc);
+        return std::tie(source_frame_id, name_id, mapping_row, rel_pc) ==
+               std::tie(other.source_frame_id, other.name_id, other.mapping_row,
+                        other.rel_pc);
       }
     };
 
     uint32_t size() const { return static_cast<uint32_t>(names_.size()); }
 
     int64_t Insert(const Row& row) {
+      source_frame_ids_.emplace_back(row.source_frame_id);
       names_.emplace_back(row.name_id);
       mappings_.emplace_back(row.mapping_row);
       rel_pcs_.emplace_back(row.rel_pc);
@@ -841,11 +844,15 @@ class TraceStorage {
       names_[row_idx] = name_id;
     }
 
+    const std::deque<int64_t>& source_frame_ids() const {
+      return source_frame_ids_;
+    }
     const std::deque<StringId>& names() const { return names_; }
     const std::deque<int64_t>& mappings() const { return mappings_; }
     const std::deque<int64_t>& rel_pcs() const { return rel_pcs_; }
 
    private:
+    std::deque<int64_t> source_frame_ids_;
     std::deque<StringId> names_;
     std::deque<int64_t> mappings_;
     std::deque<int64_t> rel_pcs_;
@@ -1299,7 +1306,8 @@ struct hash<::perfetto::trace_processor::TraceStorage::HeapProfileFrames::Row> {
   using result_type = size_t;
 
   result_type operator()(const argument_type& r) const {
-    return std::hash<::perfetto::trace_processor::StringId>{}(r.name_id) ^
+    return std::hash<int64_t>{}(r.source_frame_id) ^
+           std::hash<::perfetto::trace_processor::StringId>{}(r.name_id) ^
            std::hash<int64_t>{}(r.mapping_row) ^ std::hash<int64_t>{}(r.rel_pc);
   }
 };

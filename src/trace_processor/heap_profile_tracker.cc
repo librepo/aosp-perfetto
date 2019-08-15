@@ -118,7 +118,8 @@ int64_t HeapProfileTracker::AddFrame(SourceFrameId id,
   }
   int64_t mapping_row = *maybe_mapping;
 
-  TraceStorage::HeapProfileFrames::Row row{str_id, mapping_row,
+  TraceStorage::HeapProfileFrames::Row row{static_cast<int64_t>(id), str_id,
+                                           mapping_row,
                                            static_cast<int64_t>(frame.rel_pc)};
 
   int64_t cur_row;
