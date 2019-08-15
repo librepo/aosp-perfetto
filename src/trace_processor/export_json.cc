@@ -104,24 +104,32 @@ class TraceFormatWriter {
     }
   }
 
+  void AddSystemTraceData(const std::string& data) {
+    system_trace_data_ += data;
+  }
+
  private:
   void WriteHeader() { fputs("{\"traceEvents\":[\n", output_); }
 
   void WriteFooter() {
-    if (metadata_.empty()) {
-      fputs("]}", output_);
-    } else {
-      fputs("],\n\"metadata\":", output_);
-      Json::FastWriter writer;
-      fputs(writer.write(metadata_).c_str(), output_);
-      fputs("\n}", output_);
+    Json::FastWriter writer;
+    fputs("]", output_);
+    if (!system_trace_data_.empty()) {
+      fputs(",\"systemTraceEvents\":\n", output_);
+      fputs(writer.write(Json::Value(system_trace_data_)).c_str(), output_);
     }
+    if (!metadata_.empty()) {
+      fputs(",\"metadata\":\n", output_);
+      fputs(writer.write(metadata_).c_str(), output_);
+    }
+    fputs("}", output_);
     fflush(output_);
   }
 
   FILE* output_;
   bool first_event_;
   Json::Value metadata_;
+  std::string system_trace_data_;
 };
 
 std::string PrintUint64(uint64_t x) {
@@ -564,6 +572,31 @@ ResultCode ExportRawEvents(const TraceStorage* storage,
   return kResultOk;
 }
 
+ResultCode ExportLegacyRawEvents(const TraceStorage* storage,
+                                 const ArgsBuilder& args_builder,
+                                 TraceFormatWriter* writer) {
+  base::Optional<StringId> raw_legacy_system_trace_event_id =
+      storage->string_pool().GetId("chrome_event.legacy_system_trace");
+  base::Optional<StringId> raw_legacy_user_trace_event_id =
+      storage->string_pool().GetId("chrome_event.legacy_user_trace");
+  if (!raw_legacy_system_trace_event_id || !raw_legacy_user_trace_event_id)
+    return kResultOk;
+
+  const auto& events = storage->raw_events();
+  for (uint32_t i = 0; i < events.raw_event_count(); ++i) {
+    if (events.name_ids()[i] == *raw_legacy_system_trace_event_id) {
+      Json::Value args = args_builder.GetArgs(events.arg_set_ids()[i]);
+      PERFETTO_DCHECK(args.isMember("data"));
+      writer->AddSystemTraceData(args["data"].asString());
+    } else if (events.name_ids()[i] == *raw_legacy_user_trace_event_id) {
+      Json::Value args = args_builder.GetArgs(events.arg_set_ids()[i]);
+      PERFETTO_DCHECK(args.isMember("data"));
+      writer->WriteCommonEvent(args["data"]);
+    }
+  }
+  return kResultOk;
+}
+
 ResultCode ExportChromeMetadata(const TraceStorage* storage,
                                 const ArgsBuilder& args_builder,
                                 TraceFormatWriter* writer) {
@@ -738,6 +771,10 @@ ResultCode ExportJson(const TraceStorage* storage, FILE* output) {
     return code;
 
   code = ExportRawEvents(storage, args_builder, &writer);
+  if (code != kResultOk)
+    return code;
+
+  code = ExportLegacyRawEvents(storage, args_builder, &writer);
   if (code != kResultOk)
     return code;
 
