@@ -51,16 +51,35 @@ void HeapProfileTracker::AddString(SourceStringId id, StringId str) {
   string_map_.emplace(id, str);
 }
 
+base::Optional<StringId> HeapProfileTracker::ResolveMappingName(
+    const SourceMapping& mapping,
+    const InternLookup* intern_lookup) {
+  if (mapping.name_id.size() == 1) {
+    return FindString(mapping.name_id[0], intern_lookup);
+  }
+  // We have multiple '/' separated elements
+  std::string full_name;
+  for (SourceStringId name_part_id : mapping.name_id) {
+    auto opt_name_id = FindString(name_part_id, intern_lookup);
+    if (!opt_name_id) {
+      return opt_name_id;
+    }
+    full_name += '/';
+    full_name += context_->storage->GetString(*opt_name_id).c_str();
+  }
+  return context_->storage->InternString(base::StringView(full_name));
+}
+
 int64_t HeapProfileTracker::AddMapping(SourceMappingId id,
                                        const SourceMapping& mapping,
                                        const InternLookup* intern_lookup) {
-  auto opt_name_id = FindString(mapping.name_id, intern_lookup);
-  if (!opt_name_id) {
+  auto maybe_name_id = ResolveMappingName(mapping, intern_lookup);
+  if (!maybe_name_id) {
     context_->storage->IncrementStats(stats::heapprofd_invalid_string_id);
     PERFETTO_DFATAL("Invalid string.");
     return -1;
   }
-  const StringId name_id = opt_name_id.value();
+  StringId name_id = *maybe_name_id;
 
   auto opt_build_id = FindString(mapping.build_id, intern_lookup);
   if (!opt_build_id) {
