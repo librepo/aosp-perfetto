@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfe9cf4a_49dd5ca0",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-15T12:25:55Z",
+      "side": 1,
+      "message": "This seems weirdly formatted but I guess that\u0027s just how it\u0027s supposed to be?",
+      "revId": "b52446c4159b322da608546083e4559f4c884b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b643343_1e2ce5ad",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-15T12:25:55Z",
+      "side": 1,
+      "message": "wrapper",
+      "revId": "b52446c4159b322da608546083e4559f4c884b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6528c684_afffcbd8",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-15T12:25:55Z",
+      "side": 1,
+      "message": "wrapper",
+      "revId": "b52446c4159b322da608546083e4559f4c884b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531e02ab_d02cea1b",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-15T12:25:55Z",
+      "side": 1,
+      "message": "debounce?",
+      "revId": "b52446c4159b322da608546083e4559f4c884b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb62bdac_6ff99e33",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-15T12:25:55Z",
+      "side": 1,
+      "message": "delete",
+      "revId": "b52446c4159b322da608546083e4559f4c884b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93aab712_c09ca992",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-15T12:25:55Z",
+      "side": 1,
+      "message": "I assumed this was for testing before you removed the old one?",
+      "revId": "b52446c4159b322da608546083e4559f4c884b22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
