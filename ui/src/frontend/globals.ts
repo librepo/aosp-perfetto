@@ -14,6 +14,7 @@
 
 import {assertExists} from '../base/logging';
 import {DeferredAction} from '../common/actions';
+import {SearchSummary} from '../common/search_data';
 import {createEmptyState, State} from '../common/state';
 
 import {FrontendLocalState} from './frontend_local_state';
@@ -68,6 +69,11 @@ class Globals {
   private _sliceDetails?: SliceDetails = undefined;
   private _isLoading = false;
   private _bufferUsage?: number = undefined;
+  searchSummary: SearchSummary = {
+    tsStarts: new Float64Array(0),
+    tsEnds: new Float64Array(0),
+    count: new Uint8Array(0),
+  };
 
   initialize(dispatch: Dispatch, controllerWorker: Worker) {
     this._dispatch = dispatch;
