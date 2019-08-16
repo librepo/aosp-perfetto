@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "196f94a3_dbd027f5",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-16T10:14:49Z",
+      "side": 1,
+      "message": "Does this compile if the preprocessor eliminated jsoncpp?",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 32
+      },
+      "revId": "910b7b10e61a316c87b3a88d01181fce1d057848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c069a22_0f2139d7",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-16T10:14:49Z",
+      "side": 1,
+      "message": "Should this be default?",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 36
+      },
+      "revId": "910b7b10e61a316c87b3a88d01181fce1d057848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
