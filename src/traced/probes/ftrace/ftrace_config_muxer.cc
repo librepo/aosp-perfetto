@@ -154,6 +154,9 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
         events.insert(GroupAndName("sched", "sched_cpu_hotplug"));
         events.insert(GroupAndName("sched", "sched_pi_setprio"));
         events.insert(GroupAndName("sched", "sched_process_exit"));
+        events.insert(GroupAndName("sched", "gpu_sched_enqueue"));
+        events.insert(GroupAndName("sched", "gpu_sched_submit"));
+        events.insert(GroupAndName("sched", "gpu_sched_complete"));
         AddEventGroup(table, "cgroup", &events);
         events.insert(GroupAndName("cgroup", "cgroup_transfer_tasks"));
         events.insert(GroupAndName("cgroup", "cgroup_setup_root"));

@@ -395,9 +395,9 @@ message FtraceEvent {
     SysExitFtraceEvent sys_exit = 330;
     ZeroFtraceEvent zero = 331;
     GpuFrequencyFtraceEvent gpu_frequency = 332;
-    // reserved field for gpu trace event with id 333;
-    // reserved field for gpu trace event with id 334;
-    // reserved field for gpu trace event with id 335;
+    GpuSchedEnqueueFtraceEvent gpu_sched_enqueue = 333;
+    GpuSchedSubmitFtraceEvent gpu_sched_submit = 334;
+    GpuSchedCompleteFtraceEvent gpu_sched_complete = 335;
     // reserved field for gpu trace event with id 336;
     // reserved field for gpu trace event with id 337;
     // reserved field for gpu trace event with id 338;

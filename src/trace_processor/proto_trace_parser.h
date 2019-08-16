@@ -63,6 +63,9 @@ class ProtoTraceParser : public TraceParser {
   void ParseCpuFreq(int64_t timestamp, ConstBytes);
   void ParseCpuIdle(int64_t timestamp, ConstBytes);
   void ParseGpuFreq(int64_t timestamp, ConstBytes);
+  void ParseGpuSchedEnqueue(int64_t timestamp, ConstBytes);
+  void ParseGpuSchedSubmit(int64_t timestamp, ConstBytes);
+  void ParseGpuSchedComplete(int64_t timestamp, ConstBytes);
   void ParsePrint(uint32_t cpu, int64_t timestamp, uint32_t pid, ConstBytes);
   void ParseZero(uint32_t cpu, int64_t timestamp, uint32_t pid, ConstBytes);
   void ParseSysStats(int64_t ts, ConstBytes);
@@ -148,6 +151,9 @@ class ProtoTraceParser : public TraceParser {
   const StringId cpu_freq_name_id_;
   const StringId cpu_idle_name_id_;
   const StringId gpu_freq_name_id_;
+  const StringId gpu_sched_enqueue_name_id_;
+  const StringId gpu_sched_submit_name_id_;
+  const StringId gpu_sched_complete_name_id_;
   const StringId comm_name_id_;
   const StringId num_forks_name_id_;
   const StringId num_irq_total_name_id_;

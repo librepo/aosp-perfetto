@@ -327,3 +327,6 @@ raw_syscalls/sys_enter
 raw_syscalls/sys_exit
 systrace/0
 power/gpu_frequency
+sched/gpu_sched_enqueue
+sched/gpu_sched_submit
+sched/gpu_sched_complete
