@@ -105,6 +105,9 @@ export function genConfig(uiCfg: RecordConfig): TraceConfig {
     procThreadAssociationFtrace = true;
     ftraceEvents.add('sched/sched_switch');
     ftraceEvents.add('power/suspend_resume');
+    ftraceEvents.add('sched/gpu_sched_enqueue');
+    ftraceEvents.add('sched/gpu_sched_submit');
+    ftraceEvents.add('sched/gpu_sched_complete');
     if (uiCfg.cpuLatency) {
       ftraceEvents.add('sched/sched_wakeup');
       ftraceEvents.add('sched/sched_wakeup_new');
