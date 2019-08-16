@@ -77,3 +77,23 @@ message SchedProcessWaitFtraceEvent {
   optional int32 pid = 2;
   optional int32 prio = 3;
 }
+message GpuSchedEnqueueFtraceEvent {
+  optional uint32 ctx_id = 1;
+  optional uint32 submission_id = 2;
+  optional uint32 job_id = 3;
+  optional uint32 priority = 4;
+}
+message GpuSchedSubmitFtraceEvent {
+  optional uint32 ctx_id = 1;
+  optional uint32 submission_id = 2;
+  optional uint32 job_id = 3;
+  optional uint32 priority = 4;
+  optional uint32 hwqueue_id = 5;
+}
+message GpuSchedCompleteFtraceEvent {
+  optional uint32 ctx_id = 1;
+  optional uint32 submission_id = 2;
+  optional uint32 job_id = 3;
+  optional uint32 priority = 4;
+  optional string msg = 5;
+}
