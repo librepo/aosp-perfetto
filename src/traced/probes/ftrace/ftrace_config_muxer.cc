@@ -138,6 +138,10 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
         events.insert(GroupAndName("sde", "sde_evtlog"));
         events.insert(GroupAndName("sde", "sde_encoder_underrun"));
         events.insert(GroupAndName("sde", "sde_cmd_release_bw"));
+        AddEventGroup(table, "gpu", &events);
+        events.insert(GroupAndName("gpu", "gpu_sched_enqueue"));
+        events.insert(GroupAndName("gpu", "gpu_sched_submit"));
+        events.insert(GroupAndName("gpu", "gpu_sched_complete"));
         continue;
       }
 
