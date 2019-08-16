@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e170bde0_0e1442ba",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-16T21:01:25Z",
+      "side": 1,
+      "message": "What I meant is to use the event type as the index.  Just make sure to resize if you see an ID \u003e size of vector.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 46
+      },
+      "revId": "04d83b5e2ab723989d7f44bc1309d34993860f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2084b561_e791ebb1",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-16T21:01:25Z",
+      "side": 1,
+      "message": "Use base::StringWriter.  There will be quite a few allocations using std:string this way.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 25
+      },
+      "revId": "04d83b5e2ab723989d7f44bc1309d34993860f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59210999_6e827490",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-16T21:01:25Z",
+      "side": 1,
+      "message": "Maybe I am just being picky, but I would like to see it formatted as something like\nlayer_name[buffer:123]",
+      "range": {
+        "startLine": 112,
+        "startChar": 31,
+        "endLine": 112,
+        "endChar": 39
+      },
+      "revId": "04d83b5e2ab723989d7f44bc1309d34993860f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab626d28_489f8ea6",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-16T21:01:25Z",
+      "side": 1,
+      "message": "The BufferEventType can just be the index",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "04d83b5e2ab723989d7f44bc1309d34993860f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
