@@ -331,8 +331,123 @@ util::Status ExtendMetricsProto(const std::string& extend_metrics_proto,
   return g_tp->ExtendMetricsProto(metric_proto.data(), metric_proto.size());
 }
 
+enum OutputFormat {
+  kBinaryProto,
+  kTextProto,
+  kJson,
+};
+
+std::string MessageToJson(const google::protobuf::Message& message,
+                          uint32_t indent);
+
+std::string FieldToJson(const google::protobuf::Message& message,
+                        const google::protobuf::FieldDescriptor* field_desc,
+                        int idx,
+                        uint32_t indent) {
+  using google::protobuf::FieldDescriptor;
+
+  const google::protobuf::Reflection* ref = message.GetReflection();
+  bool is_repeated = field_desc->is_repeated();
+  switch (field_desc->cpp_type()) {
+    case FieldDescriptor::CppType::CPPTYPE_BOOL:
+      return std::to_string(is_repeated
+                                ? ref->GetRepeatedBool(message, field_desc, idx)
+                                : ref->GetBool(message, field_desc));
+    case FieldDescriptor::CppType::CPPTYPE_ENUM:
+      return is_repeated
+                 ? ref->GetRepeatedEnum(message, field_desc, idx)->name()
+                 : ref->GetEnum(message, field_desc)->name();
+    case FieldDescriptor::CppType::CPPTYPE_FLOAT:
+      return std::to_string(
+          is_repeated
+              ? static_cast<double>(
+                    ref->GetRepeatedFloat(message, field_desc, idx))
+              : static_cast<double>(ref->GetFloat(message, field_desc)));
+    case FieldDescriptor::CppType::CPPTYPE_INT32:
+      return std::to_string(
+          is_repeated ? ref->GetRepeatedInt32(message, field_desc, idx)
+                      : ref->GetInt32(message, field_desc));
+    case FieldDescriptor::CppType::CPPTYPE_INT64:
+      return std::to_string(
+          is_repeated ? ref->GetRepeatedInt64(message, field_desc, idx)
+                      : ref->GetInt64(message, field_desc));
+    case FieldDescriptor::CppType::CPPTYPE_DOUBLE:
+      return std::to_string(
+          is_repeated ? ref->GetRepeatedDouble(message, field_desc, idx)
+                      : ref->GetDouble(message, field_desc));
+    case FieldDescriptor::CppType::CPPTYPE_STRING:
+      return '"' +
+             (is_repeated ? ref->GetRepeatedString(message, field_desc, idx)
+                          : ref->GetString(message, field_desc)) +
+             '"';
+    case FieldDescriptor::CppType::CPPTYPE_UINT32:
+      return std::to_string(
+          is_repeated ? ref->GetRepeatedUInt32(message, field_desc, idx)
+                      : ref->GetUInt32(message, field_desc));
+    case FieldDescriptor::CppType::CPPTYPE_UINT64:
+      return std::to_string(
+          is_repeated ? ref->GetRepeatedInt64(message, field_desc, idx)
+                      : ref->GetInt64(message, field_desc));
+    case FieldDescriptor::CppType::CPPTYPE_MESSAGE:
+      return MessageToJson(
+          is_repeated ? ref->GetRepeatedMessage(message, field_desc, idx)
+                      : ref->GetMessage(message, field_desc),
+          indent);
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
+std::string RepeatedFieldValuesToJson(
+    const google::protobuf::Message& message,
+    const google::protobuf::FieldDescriptor* field_desc,
+    uint32_t indent) {
+  const google::protobuf::Reflection* ref = message.GetReflection();
+  std::string ret;
+  for (int i = 0; i < ref->FieldSize(message, field_desc); ++i) {
+    if (i != 0) {
+      ret += ",";
+    }
+    ret += "\n" + std::string(indent, ' ') +
+           FieldToJson(message, field_desc, i, indent);
+  }
+  return ret;
+}
+
+std::string MessageFieldsToJson(const google::protobuf::Message& message,
+                                uint32_t indent) {
+  const google::protobuf::Reflection* ref = message.GetReflection();
+  std::vector<const google::protobuf::FieldDescriptor*> field_descs;
+  ref->ListFields(message, &field_descs);
+
+  std::string ret;
+  uint32_t next_field_idx = 0;
+  for (const google::protobuf::FieldDescriptor* field_desc : field_descs) {
+    if (next_field_idx++ != 0) {
+      ret += ",";
+    }
+    std::string value;
+    if (field_desc->is_repeated()) {
+      value = "[" + RepeatedFieldValuesToJson(message, field_desc, indent + 2) +
+              "\n" + std::string(indent, ' ') + "]";
+    } else {
+      value = FieldToJson(message, field_desc, 0, indent);
+    }
+    const std::string& name = field_desc->is_extension()
+                                  ? field_desc->full_name()
+                                  : field_desc->name();
+    ret += "\n" + std::string(indent, ' ') + "\"" + name + "\": " + value;
+  }
+  return ret;
+}
+
+std::string MessageToJson(const google::protobuf::Message& message,
+                          uint32_t indent) {
+  return "{" + MessageFieldsToJson(message, indent + 2) + "\n" +
+         std::string(indent, ' ') + "}";
+}
+
 int RunMetrics(const std::vector<std::string>& metric_names,
-               bool metrics_textproto,
+               OutputFormat format,
                const google::protobuf::DescriptorPool& pool) {
   std::vector<uint8_t> metric_result;
   util::Status status = g_tp->ComputeMetric(metric_names, &metric_result);
@@ -340,19 +455,32 @@ int RunMetrics(const std::vector<std::string>& metric_names,
     PERFETTO_ELOG("Error when computing metrics: %s", status.c_message());
     return 1;
   }
-  if (metrics_textproto) {
-    google::protobuf::DynamicMessageFactory factory(&pool);
-    auto* descriptor =
-        pool.FindMessageTypeByName("perfetto.protos.TraceMetrics");
-    std::unique_ptr<google::protobuf::Message> metrics(
-        factory.GetPrototype(descriptor)->New());
-    metrics->ParseFromArray(metric_result.data(),
-                            static_cast<int>(metric_result.size()));
-    std::string out;
-    google::protobuf::TextFormat::PrintToString(*metrics, &out);
-    fwrite(out.c_str(), sizeof(char), out.size(), stdout);
-  } else {
+  if (format == OutputFormat::kBinaryProto) {
     fwrite(metric_result.data(), sizeof(uint8_t), metric_result.size(), stdout);
+    return 0;
+  }
+
+  google::protobuf::DynamicMessageFactory factory(&pool);
+  auto* descriptor = pool.FindMessageTypeByName("perfetto.protos.TraceMetrics");
+  std::unique_ptr<google::protobuf::Message> metrics(
+      factory.GetPrototype(descriptor)->New());
+  metrics->ParseFromArray(metric_result.data(),
+                          static_cast<int>(metric_result.size()));
+
+  switch (format) {
+    case OutputFormat::kTextProto: {
+      std::string out;
+      google::protobuf::TextFormat::PrintToString(*metrics, &out);
+      fwrite(out.c_str(), sizeof(char), out.size(), stdout);
+      break;
+    }
+    case OutputFormat::kJson: {
+      auto out = MessageToJson(*metrics, 0) + "\n";
+      fwrite(out.c_str(), sizeof(char), out.size(), stdout);
+      break;
+    }
+    case OutputFormat::kBinaryProto:
+      PERFETTO_FATAL("Unsupported output format.");
   }
   return 0;
 }
@@ -1021,8 +1149,15 @@ int TraceProcessorMain(int argc, char** argv) {
       metrics[i] = basename;
     }
 
-    bool metrics_textproto = options.metric_output != "binary";
-    int ret = RunMetrics(std::move(metrics), metrics_textproto, pool);
+    OutputFormat format;
+    if (options.metric_output == "binary") {
+      format = OutputFormat::kBinaryProto;
+    } else if (options.metric_output == "json") {
+      format = OutputFormat::kJson;
+    } else {
+      format = OutputFormat::kTextProto;
+    }
+    int ret = RunMetrics(std::move(metrics), format, pool);
     if (!ret) {
       auto t_query = base::GetWallTimeNs() - t_run_start;
       ret = MaybePrintPerfFile(options.perf_file_path, t_load, t_query);
