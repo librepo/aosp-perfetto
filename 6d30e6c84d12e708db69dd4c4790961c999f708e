@@ -69,6 +69,40 @@
       "revId": "6d30e6c84d12e708db69dd4c4790961c999f708e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "501d14f9_59b9f1ee",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-16T10:57:50Z",
+      "side": 1,
+      "message": "Can we disable this by default for Android targets until we\u0027ve actually implemented support for it? Want to avoid non-functioning buttons in the UI in the meantime :)",
+      "revId": "6d30e6c84d12e708db69dd4c4790961c999f708e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7235562f_2cce00c3",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-16T10:57:50Z",
+      "side": 1,
+      "message": "We should be able to support explicit stop as well eventually (either via consumer port or via ctrl-c for perfetto shell). Maybe add a to-do for that :)",
+      "revId": "6d30e6c84d12e708db69dd4c4790961c999f708e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
