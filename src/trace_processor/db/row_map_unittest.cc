@@ -1,0 +1,109 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "src/trace_processor/db/row_map.h"
+
+#include <gmock/gmock.h>
+#include <gtest/gtest.h>
+
+namespace perfetto {
+namespace trace_processor {
+namespace {
+
+RowMap BitVectorRowMap() {
+  BitVector bv;
+  bv.Append(true);
+  bv.Append(false);
+  bv.Append(true);
+  bv.Append(true);
+  bv.Append(false);
+  bv.Append(true);
+  return RowMap(std::move(bv));
+}
+
+RowMap RowVectorRowMap() {
+  return RowMap(std::vector<uint32_t>{0u, 2u, 3u, 5u});
+}
+
+class RowMapUnittest : public ::testing::TestWithParam<RowMap> {};
+
+TEST_P(RowMapUnittest, Add) {
+  RowMap row_map = GetParam();
+  ASSERT_EQ(row_map.size(), 4u);
+
+  row_map.Add(10u);
+
+  ASSERT_EQ(row_map.size(), 5u);
+  ASSERT_EQ(row_map.Get(0u), 0u);
+  ASSERT_EQ(row_map.Get(1u), 2u);
+  ASSERT_EQ(row_map.Get(2u), 3u);
+  ASSERT_EQ(row_map.Get(3u), 5u);
+  ASSERT_EQ(row_map.Get(4u), 10u);
+  ASSERT_EQ(row_map.IndexOf(0u), 0u);
+  ASSERT_EQ(row_map.IndexOf(2u), 1u);
+  ASSERT_EQ(row_map.IndexOf(3u), 2u);
+  ASSERT_EQ(row_map.IndexOf(5u), 3u);
+  ASSERT_EQ(row_map.IndexOf(10u), 4u);
+}
+
+TEST_P(RowMapUnittest, ApplyBitVector) {
+  RowMap row_map = GetParam();
+
+  BitVector picker_bv;
+  picker_bv.Append(true);
+  picker_bv.Append(false);
+  picker_bv.Append(false);
+  picker_bv.Append(true);
+  RowMap picker(std::move(picker_bv));
+
+  row_map.Apply(picker);
+
+  ASSERT_EQ(row_map.size(), 2u);
+  ASSERT_EQ(row_map.Get(0u), 0u);
+  ASSERT_EQ(row_map.Get(1u), 5u);
+}
+
+TEST_P(RowMapUnittest, ApplyRowVector) {
+  RowMap row_map = GetParam();
+  RowMap picker(std::vector<uint32_t>{1u, 0u, 3u, 0u, 0u});
+
+  row_map.Apply(picker);
+
+  ASSERT_EQ(row_map.size(), 5u);
+  ASSERT_EQ(row_map.Get(0u), 2u);
+  ASSERT_EQ(row_map.Get(1u), 0u);
+  ASSERT_EQ(row_map.Get(2u), 5u);
+  ASSERT_EQ(row_map.Get(3u), 0u);
+  ASSERT_EQ(row_map.Get(4u), 0u);
+}
+
+TEST_P(RowMapUnittest, RemoveIf) {
+  RowMap row_map = GetParam();
+
+  row_map.RemoveIf([](uint32_t row) { return row == 2u || row == 5u; });
+
+  ASSERT_EQ(row_map.size(), 2u);
+  ASSERT_EQ(row_map.Get(0), 0u);
+  ASSERT_EQ(row_map.Get(1), 3u);
+}
+
+INSTANTIATE_TEST_CASE_P(RowMapUnittestInstatition,
+                        RowMapUnittest,
+                        testing::Values(BitVectorRowMap(), RowVectorRowMap()));
+
+}  // namespace
+}  // namespace trace_processor
+}  // namespace perfetto
