@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0ce2dbd_e936e431",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-16T11:26:17Z",
+      "side": 1,
+      "message": "Btw, do we still display the command when you select this? If so, we should probably display only the proto config text (No need to change right now, just something to keep in mind for future change. Eventually, when we move this choice up to the top of the dialog, we should also disable the non-chrome probes when you select this)",
+      "revId": "07d2b614a36b4b48539728aab7e547ee4db62aeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
