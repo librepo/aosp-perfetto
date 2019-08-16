@@ -169,6 +169,7 @@ export interface State {
    */
   recordingInProgress: boolean;
   extensionInstalled: boolean;
+  serialAndroidDeviceConnected: string|undefined;
 }
 
 export const defaultTraceTime = {
@@ -179,11 +180,22 @@ export const defaultTraceTime = {
 export declare type RecordMode =
     'STOP_WHEN_FULL' | 'RING_BUFFER' | 'LONG_TRACE';
 
+// 'Q','P','O' for Android, 'L' for Linux, 'C' for Chrome.
+export declare type TargetOs = 'Q' | 'P' | 'O' | 'C' | 'L';
+
+export function isAndroidTarget(target: TargetOs) {
+  return ['Q', 'P', 'O'].includes(target);
+}
+
+export function isChromeTarget(target: TargetOs) {
+  return target === 'O';
+}
+
 export interface RecordConfig {
   [key: string]: null|number|boolean|string|string[];
 
   // Global settings
-  targetOS: string;  // 'Q','P','O' for Android, 'L' for Linux
+  targetOS: TargetOs;
   mode: RecordMode;
   durationMs: number;
   bufferSizeMb: number;
@@ -322,5 +334,6 @@ export function createEmptyState(): State {
     flagPauseEnabled: false,
     recordingInProgress: false,
     extensionInstalled: false,
+    serialAndroidDeviceConnected: undefined,
   };
 }
