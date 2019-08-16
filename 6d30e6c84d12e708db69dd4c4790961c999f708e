@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98c05cb8_4d72d620",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-16T10:54:32Z",
+      "side": 1,
+      "message": "nit: can we put the comment on the line above the declaration? Just to make it easier to read.",
+      "revId": "6d30e6c84d12e708db69dd4c4790961c999f708e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33bd8322_cafa6f7b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-16T10:54:32Z",
+      "side": 1,
+      "message": "This comment needs to be the same as above or just remove it.",
+      "revId": "6d30e6c84d12e708db69dd4c4790961c999f708e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
