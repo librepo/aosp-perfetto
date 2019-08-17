@@ -54,6 +54,7 @@
 #include "perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "perfetto/trace/ftrace/ftrace_stats.pbzero.h"
 #include "perfetto/trace/ftrace/generic.pbzero.h"
+#include "perfetto/trace/ftrace/gpu.pbzero.h"
 #include "perfetto/trace/ftrace/kmem.pbzero.h"
 #include "perfetto/trace/ftrace/lowmemorykiller.pbzero.h"
 #include "perfetto/trace/ftrace/mm_event.pbzero.h"
@@ -219,6 +220,12 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
       cpu_freq_name_id_(context->storage->InternString("cpufreq")),
       cpu_idle_name_id_(context->storage->InternString("cpuidle")),
       gpu_freq_name_id_(context->storage->InternString("gpufreq")),
+      gpu_sched_enqueue_name_id_(
+          context->storage->InternString("gpu_sched_enqueue")),
+      gpu_sched_submit_name_id_(
+          context->storage->InternString("gpu_sched_submit")),
+      gpu_sched_complete_name_id_(
+          context->storage->InternString("gpu_sched_complete")),
       comm_name_id_(context->storage->InternString("comm")),
       num_forks_name_id_(context->storage->InternString("num_forks")),
       num_irq_total_name_id_(context->storage->InternString("num_irq_total")),
@@ -693,6 +700,18 @@ void ProtoTraceParser::ParseFtracePacket(
         ParseGpuFreq(ts, data);
         break;
       }
+      case protos::pbzero::FtraceEvent::kGpuSchedEnqueueFieldNumber: {
+        ParseGpuSchedEnqueue(ts, data);
+        break;
+      }
+      case protos::pbzero::FtraceEvent::kGpuSchedSubmitFieldNumber: {
+        ParseGpuSchedSubmit(ts, data);
+        break;
+      }
+      case protos::pbzero::FtraceEvent::kGpuSchedCompleteFieldNumber: {
+        ParseGpuSchedComplete(ts, data);
+        break;
+      }
       case protos::pbzero::FtraceEvent::kCpuIdleFieldNumber: {
         ParseCpuIdle(ts, data);
         break;
@@ -905,6 +924,98 @@ void ProtoTraceParser::ParseGpuFreq(int64_t ts, ConstBytes blob) {
   uint32_t new_freq = freq.state();
   context_->event_tracker->PushCounter(ts, new_freq, gpu_freq_name_id_, gpu,
                                        RefType::kRefGpuId);
+}
+
+void ProtoTraceParser::ParseGpuSchedEnqueue(int64_t ts, ConstBytes blob) {
+  protos::pbzero::GpuSchedEnqueueFtraceEvent::Decoder event(blob.data,
+                                                            blob.size);
+
+  auto args_cb = [this, &event](ArgsTracker* args_tracker, RowId row_id) {
+    TraceStorage* storage = context_->storage.get();
+
+    StringId str_id = storage->InternString("ctx_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.ctx_id()));
+
+    str_id = storage->InternString("submission_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.submission_id()));
+
+    str_id = storage->InternString("job_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.job_id()));
+
+    str_id = storage->InternString("priority");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.priority()));
+  };
+
+  context_->slice_tracker->Scoped(ts, event.ctx_id(), RefType::kRefGpuId, 0,
+                                  gpu_sched_enqueue_name_id_, 1000, args_cb);
+}
+
+void ProtoTraceParser::ParseGpuSchedSubmit(int64_t ts, ConstBytes blob) {
+  protos::pbzero::GpuSchedSubmitFtraceEvent::Decoder event(blob.data,
+                                                           blob.size);
+
+  auto args_cb = [this, &event](ArgsTracker* args_tracker, RowId row_id) {
+    TraceStorage* storage = context_->storage.get();
+
+    StringId str_id = storage->InternString("ctx_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.ctx_id()));
+
+    str_id = storage->InternString("submission_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.submission_id()));
+
+    str_id = storage->InternString("job_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.job_id()));
+
+    str_id = storage->InternString("priority");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.priority()));
+
+    str_id = storage->InternString("hwqueue_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.hwqueue_id()));
+  };
+
+  context_->slice_tracker->Scoped(ts, event.ctx_id(), RefType::kRefGpuId, 0,
+                                  gpu_sched_submit_name_id_, 1000, args_cb);
+}
+
+void ProtoTraceParser::ParseGpuSchedComplete(int64_t ts, ConstBytes blob) {
+  protos::pbzero::GpuSchedCompleteFtraceEvent::Decoder event(blob.data,
+                                                             blob.size);
+
+  auto args_cb = [this, &event](ArgsTracker* args_tracker, RowId row_id) {
+    TraceStorage* storage = context_->storage.get();
+
+    StringId str_id = storage->InternString("ctx_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.ctx_id()));
+
+    str_id = storage->InternString("submission_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.submission_id()));
+
+    str_id = storage->InternString("job_id");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.job_id()));
+
+    str_id = storage->InternString("priority");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::UnsignedInteger(event.priority()));
+
+    str_id = storage->InternString("msg");
+    args_tracker->AddArg(row_id, str_id, str_id,
+                         Variadic::String(storage->InternString(event.msg())));
+  };
+
+  context_->slice_tracker->Scoped(ts, event.ctx_id(), RefType::kRefGpuId, 0,
+                                  gpu_sched_complete_name_id_, 1000, args_cb);
 }
 
 PERFETTO_ALWAYS_INLINE
