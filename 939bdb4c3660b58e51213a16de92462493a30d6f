@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5162dcd_0da1b50e",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T06:28:29Z",
+      "side": 1,
+      "message": "maybe add a small TODO  / comment  saying what this does (or will) on top of std::vector\u003cbool\u003e and why we don\u0027t just use vector\u003cbool\u003e",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44f48dde_f3fc27fc",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T06:28:29Z",
+      "side": 1,
+      "message": "unless you need this way for other reasons I\u0027d prefer an explicit Copy() function. I am never 100% sure containers won\u0027t accidentally use this.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2be4cb5_d51244e2",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T06:28:29Z",
+      "side": 1,
+      "message": "GetNumBitsSet()? Otherwise feels you are setting something from the name",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab7bd43_da64f723",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T06:28:29Z",
+      "side": 1,
+      "message": "typo (d-\u003es) Resizes",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b37198_91df7b27",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T06:28:29Z",
+      "side": 1,
+      "message": "BitVector or bit vector",
+      "range": {
+        "startLine": 97,
+        "startChar": 17,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9771268_51cb93f5",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T06:28:29Z",
+      "side": 1,
+      "message": "\u003d false ?",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90875ac3_bcfcd28c",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T06:28:29Z",
+      "side": 1,
+      "message": "this name is too generic imho. Is this an And() operation? something like UpdateAND or BitwiseAnd() or something like that?",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d13caf8_2ae95575",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T06:28:29Z",
+      "side": 1,
+      "message": "imho  it\u0027s just easy (and perhaps more efficient) to do\nfor  (i \u003d min(size(), other.size()):\n  inner[i] \u0026\u003d other[i]\n\nIf std::vector\u003cbool\u003e is good enough the compiler should see through and emit AVX.\n(If not we should switch that to vector\u003cuint64_t\u003e and handle bit stuff ourselves in some later cl)",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
