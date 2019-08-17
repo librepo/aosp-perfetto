@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1083863_46589ce4",
+        "filename": "src/trace_processor/db/sparse_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T07:01:33Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "6e2739dda432fd2af614e217fa2292dc7ec2cf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c11d6c74_ed88c56e",
+        "filename": "src/trace_processor/db/sparse_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T07:01:33Z",
+      "side": 1,
+      "message": "hmm wait. If a value was previously NULL you can\u0027t just do data_[idx] \u003d val, becuase that would overwrite the wrong offset. Also isn\u0027t a SetBitsCount() call missing here?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "6e2739dda432fd2af614e217fa2292dc7ec2cf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bfab223_00b02be1",
+        "filename": "src/trace_processor/db/sparse_vector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-17T07:01:33Z",
+      "side": 1,
+      "message": "I can\u0027t tell if after this the intended result is\n10, 20, 30, 40\n\nor\n\n10, 20, NULL, 30\n\nI bet the former. BUt then I suspect you might have a bug in the impl because you don\u0027t in-order sort and push.\n\nIn other words I\u0027d expect\n ASSERT_EQ(sv.Get(3), base::Optional\u003cint64_t\u003e(40));\n\nbut I suspect that would fail",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "6e2739dda432fd2af614e217fa2292dc7ec2cf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
