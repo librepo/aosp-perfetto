@@ -63,6 +63,10 @@ export function hueForCpu(cpu: number): number {
   return (128 + (32 * cpu)) % 256;
 }
 
+export function hueForGpuCtx(ctxId: number): number {
+  return (128 + (32 * ctxId)) % 256;
+}
+
 export function colorForState(state: string): Color {
   switch (state) {
     case 'Running':
