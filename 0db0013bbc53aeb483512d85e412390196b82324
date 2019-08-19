@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a475bf0_df283440",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-19T21:25:55Z",
+      "side": 1,
+      "message": "+TracePacket",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfdda17a_cdcbffeb",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-19T21:25:55Z",
+      "side": 1,
+      "message": "We still want to look at the symbols in InternedData?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06fff095_1a1e2d94",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-19T21:25:55Z",
+      "side": 1,
+      "message": "this no longer sets success to false if this check fails.",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
