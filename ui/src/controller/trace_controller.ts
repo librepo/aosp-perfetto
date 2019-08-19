@@ -33,6 +33,7 @@ import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq/common';
 import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices/common';
 import {GPU_FREQ_TRACK_KIND} from '../tracks/gpu_freq/common';
+import {GPU_SCHED_TRACK_KIND} from '../tracks/gpu_sched/common';
 import {
   PROCESS_SCHEDULING_TRACK_KIND
 } from '../tracks/process_scheduling/common';
@@ -335,6 +336,25 @@ export class TraceController extends Controller<States> {
       }
     }
 
+    const gpuCtx = await engine.query(`
+      select distinct(ref)
+      from internal_slice
+      where ref_type = 'gpu' and name = "gpu_sched_enqueue"
+      order by ref asc;
+    `);
+
+    for (let idx = 0; idx < gpuCtx.numRecords; idx++) {
+      const ctxId = gpuCtx.columns[0].longValues![idx];
+      tracksToAdd.push({
+        engineId: this.engineId,
+        kind: GPU_SCHED_TRACK_KIND,
+        name: `Gpu Ctx ${ctxId}`,
+        trackGroup: SCROLLING_TRACK_GROUP,
+        config: {
+          ctxId,
+        }
+      });
+    }
 
     const counters = await engine.query(`
       select name, ref, ref_type
