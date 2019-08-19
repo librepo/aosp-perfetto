@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e6f7760_ba7c6554",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-19T15:16:33Z",
+      "side": 1,
+      "message": "Why is this disable-next-line needed? \nAlso r.e. the naming of the interfaces, we don\u0027t put I in front of the names of any other interfaces so to keep it consistent we shouldn\u0027t do that here either.\n\nEDIT: I just saw the TODO above, so feel free to ignore this for now.",
+      "revId": "a0dfed5cd8fbdf12a4c29b28f7f9d767d70c1d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1809afa5_8165e3f7",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-19T15:16:33Z",
+      "side": 1,
+      "message": "Either make this a global const outside of the class or a private readonly member variable. (slightly prefer the first option)",
+      "revId": "a0dfed5cd8fbdf12a4c29b28f7f9d767d70c1d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
