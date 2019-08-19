@@ -31,6 +31,8 @@ export class FrontendLocalState {
   perfDebug = false;
   hoveredUtid = -1;
   hoveredPid = -1;
+  hoveredSliceId = -1;
+  hoveredJobId = -1;
   hoveredTimestamp = -1;
   vidTimestamp = -1;
   showTimeSelectPreview = false;
@@ -83,6 +85,12 @@ export class FrontendLocalState {
   setHoveredUtidAndPid(utid: number, pid: number) {
     this.hoveredUtid = utid;
     this.hoveredPid = pid;
+    globals.rafScheduler.scheduleRedraw();
+  }
+
+  setHoveredSliceIdAndJobId(sliceId: number, jobId: number) {
+    this.hoveredSliceId = sliceId;
+    this.hoveredJobId = jobId;
     globals.rafScheduler.scheduleRedraw();
   }
 
