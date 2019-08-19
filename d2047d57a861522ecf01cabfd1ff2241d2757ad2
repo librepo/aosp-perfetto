@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2ecb7e8_ebd9e3ba",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "unnecessary?  You can Constraint{a,b,c}  (same below)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 76
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef5d6e0_8d85ab5c",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "can you clarify what\u0027s idx? is that the column index? relative to what?",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4efaf12_54e69a5f",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "maybe |storage|, |data| or |column_storage|",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 44
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a10242c_2416487f",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "what do we need Compare for? Can we use only operator\u003c ?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e479483_1bb6f1ec",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "typo Column",
+      "range": {
+        "startLine": 112,
+        "startChar": 55,
+        "endLine": 112,
+        "endChar": 61
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9e6221_5ae928e1",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "quite confused by this. is Column::IndexOf a wayto find a value in the col? How can you solve it by  just looking at the row_map, without looking at data_?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 59
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92b8a4ac_c142dd55",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "ApplyFilter to make it clearer it modifies the current column?",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2920ff3_982cb8a0",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "can\u0027t understand the \"but\" here? Isn\u0027t this \"and all RowMaps\" ?",
+      "range": {
+        "startLine": 26,
+        "startChar": 62,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "309f7ba9_3884a9f8",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "nit: columns",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ee693d_eb913d14",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "looks like this could just call the copy ctor above (if so, do that inline, so you have only one call)",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "febf7584_69108a06",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "table_?",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ca59cd_ddd68161",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "row_?",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7258ae0_a533eabb",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "IN which cases this is fine? Don\u0027t we use standard Left joins in most cases (e.g. thread and process, where process can be null) ?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 45
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067d91bb_d2d08020",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "GetColumnName",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e85b0d09_91fce363",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "+Get (GetColCount())",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38cc5654_c2bd8ce0",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "GetRowIterator() / IterateRows() / GetRows() (method names should be verbs unless they are trivial accessors)",
+      "range": {
+        "startLine": 89,
+        "startChar": 11,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1325b62_1d2a2188",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T09:01:18Z",
+      "side": 1,
+      "message": "I\u0027d say more \"These are only  used to implement the move operators\"",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 69
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
