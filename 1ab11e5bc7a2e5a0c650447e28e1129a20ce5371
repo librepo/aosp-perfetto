@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "def49f3e_5dfd2a29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-19T09:59:26Z",
+      "side": 1,
+      "message": "Perhaps worth saying there\u0027s no extra deps",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 69
+      },
+      "revId": "1ab11e5bc7a2e5a0c650447e28e1129a20ce5371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47494665_20abf96a",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-19T09:59:26Z",
+      "side": 1,
+      "message": "Can be removed now",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 34
+      },
+      "revId": "1ab11e5bc7a2e5a0c650447e28e1129a20ce5371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cba56ba3_1b7f8d1e",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-19T09:59:26Z",
+      "side": 1,
+      "message": "Do we need to quote these?",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 61
+      },
+      "revId": "1ab11e5bc7a2e5a0c650447e28e1129a20ce5371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8f34e0_b0deacbd",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-08-19T09:59:26Z",
+      "side": 1,
+      "message": "I think you need to escape these (e.g. how would you encode \u0027 \"string\" \u0027)",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 66
+      },
+      "revId": "1ab11e5bc7a2e5a0c650447e28e1129a20ce5371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
