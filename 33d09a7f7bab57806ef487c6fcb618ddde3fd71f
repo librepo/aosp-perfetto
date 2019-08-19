@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2387f9e_a725e15e",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-19T10:08:47Z",
+      "side": 1,
+      "message": "\"used by Android\u0027s Play Store\" ?\nOtherwise somehow feels like you are using tracing for play store updates :)",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "33d09a7f7bab57806ef487c6fcb618ddde3fd71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
