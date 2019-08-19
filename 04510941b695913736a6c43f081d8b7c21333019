@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f364a19_73b61622",
+        "filename": "src/trace_processor/metrics/android/heap_profile_callsite_stats.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-19T21:42:04Z",
+      "side": 1,
+      "message": "This is used outside of this repo and will break with the rename. Consider also changing the filename to match the new view name?",
+      "revId": "04510941b695913736a6c43f081d8b7c21333019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
