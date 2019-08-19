@@ -20,6 +20,7 @@ import {Actions} from '../common/actions';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {isAndroidTarget, TargetOs} from '../common/state';
 import {MAX_TIME, RecordMode} from '../common/state';
+import {Adb} from '../controller/adb';
 
 import {globals} from './globals';
 import {createPage} from './pages';
@@ -630,10 +631,6 @@ function Instructions(cssClass: string) {
 function recordingButtons() {
   const androidTarget = isAndroidTarget(globals.state.recordConfig.targetOS);
 
-  // TODO(nicomazz): Display the buttons (removing the following line) when the
-  // android target will be supported.
-  if (androidTarget) return [];
-
   // There are 2 cases in which the buttons are displayed:
   // 1. The target is an Android device.
   // 2. The target is Chrome and the extension is installed.
@@ -664,8 +661,13 @@ function recordingButtons() {
 // The connection must be done in the frontend. After it, the serial ID will be
 // inserted in the state, and the worker will be able to connect to the phone.
 async function connectAndroidDevice() {
-  console.log('This will be implemented soon!');
-  // TODO(nicomazz): This will be implemented in another CL.
+  const device = await new Adb().findDevice();
+
+  if (!device.serialNumber) {
+    console.error('serial number undefined');
+    return;
+  }
+  globals.dispatch(Actions.setAndroidDevice({serial: device.serialNumber}));
 }
 
 export const RecordPage = createPage({
