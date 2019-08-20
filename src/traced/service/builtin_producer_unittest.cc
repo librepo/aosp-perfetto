@@ -35,7 +35,7 @@ using ::testing::Return;
 
 class MockBuiltinProducer : public BuiltinProducer {
  public:
-  MockBuiltinProducer(base::TaskRunner* task_runner)
+  explicit MockBuiltinProducer(base::TaskRunner* task_runner)
       : BuiltinProducer(task_runner, /*lazy_stop_delay_ms=*/0) {}
 
   MOCK_METHOD2(SetAndroidProperty,

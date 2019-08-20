@@ -1384,7 +1384,7 @@ TEST_F(TracingServiceImplTest, WriteIntoFileAndStopOnMaxSize) {
 
   // Verify the contents of the file.
   std::string trace_raw;
-  ASSERT_TRUE(base::ReadFile(tmp_file.path().c_str(), &trace_raw));
+  ASSERT_TRUE(base::ReadFile(tmp_file.path(), &trace_raw));
   protos::Trace trace;
   ASSERT_TRUE(trace.ParseFromString(trace_raw));
 
@@ -1989,7 +1989,7 @@ TEST_F(TracingServiceImplTest, ResynchronizeTraceStreamUsingSyncMarker) {
   consumer->WaitForTracingDisabled();
 
   std::string trace_raw;
-  ASSERT_TRUE(base::ReadFile(tmp_file.path().c_str(), &trace_raw));
+  ASSERT_TRUE(base::ReadFile(tmp_file.path(), &trace_raw));
 
   const auto kMarkerSize = sizeof(TracingServiceImpl::kSyncMarker);
   const std::string kSyncMarkerStr(

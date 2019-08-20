@@ -103,14 +103,14 @@ std::string GetConfigPath() {
 
 std::string GetPerfettoPath() {
   std::string config = GetConfigPath();
-  if (config == "")
+  if (config.empty())
     return "";
   return config + "/perfetto";
 }
 
 std::string GetHistoryPath() {
   std::string perfetto = GetPerfettoPath();
-  if (perfetto == "")
+  if (perfetto.empty())
     return "";
   return perfetto + "/.trace_processor_shell_history";
 }
@@ -119,7 +119,7 @@ void SetupLineEditor() {
   linenoiseSetMultiLine(true);
   linenoiseHistorySetMaxLen(1000);
 
-  bool success = GetHistoryPath() != "";
+  bool success = !GetHistoryPath().empty();
   success = success && EnsureDir(GetConfigPath());
   success = success && EnsureDir(GetPerfettoPath());
   success = success && EnsureFile(GetHistoryPath());
@@ -216,7 +216,7 @@ bool PrintStats() {
 }
 
 int ExportTraceToDatabase(const std::string& output_name) {
-  PERFETTO_CHECK(output_name.find("'") == std::string::npos);
+  PERFETTO_CHECK(output_name.find(''') == std::string::npos);
   {
     base::ScopedFile fd(base::OpenFile(output_name, O_CREAT | O_RDWR, 0600));
     if (!fd) {
@@ -244,7 +244,7 @@ int ExportTraceToDatabase(const std::string& output_name) {
       "SELECT name FROM sqlite_master WHERE type='table'");
   for (uint32_t rows = 0; tables_it.Next(); rows++) {
     std::string table_name = tables_it.Get(0).string_value;
-    PERFETTO_CHECK(table_name.find("'") == std::string::npos);
+    PERFETTO_CHECK(table_name.find(''') == std::string::npos);
     std::string export_sql = "CREATE TABLE perfetto_export." + table_name +
                              " AS SELECT * FROM " + table_name;
 
@@ -440,7 +440,8 @@ int StartInteractiveShell(uint32_t column_width) {
       sscanf(line + 1, "%31s %1023s", command, arg);
       if (strcmp(command, "quit") == 0 || strcmp(command, "q") == 0) {
         break;
-      } else if (strcmp(command, "help") == 0) {
+      }
+      if (strcmp(command, "help") == 0) {
         PrintShellUsage();
       } else if (strcmp(command, "dump") == 0 && strlen(arg)) {
         if (ExportTraceToDatabase(arg) != 0)
@@ -995,7 +996,7 @@ int TraceProcessorMain(int argc, char** argv) {
       const std::string& metric_or_path = metrics[i];
 
       // If there is no extension, we assume it is a builtin metric.
-      auto ext_idx = metric_or_path.rfind(".");
+      auto ext_idx = metric_or_path.rfind('.');
       if (ext_idx == std::string::npos)
         continue;
 
@@ -1022,7 +1023,7 @@ int TraceProcessorMain(int argc, char** argv) {
     }
 
     bool metrics_textproto = options.metric_output != "binary";
-    int ret = RunMetrics(std::move(metrics), metrics_textproto, pool);
+    int ret = RunMetrics(metrics, metrics_textproto, pool);
     if (!ret) {
       auto t_query = base::GetWallTimeNs() - t_run_start;
       ret = MaybePrintPerfFile(options.perf_file_path, t_load, t_query);

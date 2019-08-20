@@ -64,7 +64,8 @@ void sqlite_str_split(sqlite3_context* context,
                                  : static_cast<int>(strlen(in));
       sqlite3_result_text(context, in, size, sqlite_utils::kSqliteTransient);
       return;
-    } else if (next == nullptr) {
+    }
+    if (next == nullptr) {
       break;
     }
     in = next + delimiter_len;

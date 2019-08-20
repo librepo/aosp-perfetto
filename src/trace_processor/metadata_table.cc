@@ -15,6 +15,8 @@
  */
 
 #include "src/trace_processor/metadata_table.h"
+
+#include <utility>
 #include "src/trace_processor/sqlite_utils.h"
 #include "src/trace_processor/storage_columns.h"
 #include "src/trace_processor/storage_schema.h"
@@ -63,7 +65,7 @@ MetadataTable::MetadataKeyTypeAccessor::~MetadataKeyTypeAccessor() = default;
 MetadataTable::ValueColumn::ValueColumn(std::string col_name,
                                         Variadic::Type type,
                                         const TraceStorage* storage)
-    : StorageColumn(col_name, false /* hidden */),
+    : StorageColumn(std::move(col_name), false /* hidden */),
       type_(type),
       storage_(storage) {
   PERFETTO_CHECK(type == Variadic::Type::kInt ||

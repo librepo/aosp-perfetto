@@ -131,9 +131,8 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
             scoped_lock.unlock();
             FlushPendingCommitDataRequests();
             return chunk;
-          } else {
-            return chunk;
           }
+          return chunk;
         }
       }
     }  // std::unique_lock<std::mutex>
@@ -284,7 +283,7 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
     auto weak_this = weak_ptr_factory_.GetWeakPtr();
     task_runner_->PostTask([weak_this, callback] {
       if (weak_this)
-        weak_this->FlushPendingCommitDataRequests(std::move(callback));
+        weak_this->FlushPendingCommitDataRequests(callback);
     });
     return;
   }

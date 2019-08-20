@@ -76,8 +76,8 @@ class DumpState {
   void DumpCallstacks(GlobalCallstackTrie* callsites);
 
  private:
-  void WriteMap(const Interned<Mapping> map);
-  void WriteFrame(const Interned<Frame> frame);
+  void WriteMap(const Interned<Mapping>& map);
+  void WriteFrame(const Interned<Frame>& frame);
   void WriteBuildIDString(const Interned<std::string>& str);
   void WriteMappingPathString(const Interned<std::string>& str);
   void WriteFunctionNameString(const Interned<std::string>& str);

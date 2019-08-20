@@ -16,11 +16,13 @@
 
 #include "src/trace_processor/storage_columns.h"
 
+#include <utility>
+
 namespace perfetto {
 namespace trace_processor {
 
 StorageColumn::StorageColumn(std::string col_name, bool hidden)
-    : col_name_(col_name), hidden_(hidden) {}
+    : col_name_(std::move(col_name)), hidden_(hidden) {}
 StorageColumn::~StorageColumn() = default;
 
 StringPoolAccessor::StringPoolAccessor(const std::deque<StringId>* deque,

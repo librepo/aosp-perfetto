@@ -43,14 +43,14 @@ class SqlStatsTable : public SqliteTable {
   // Implementation of the SQLite cursor interface.
   class Cursor : public SqliteTable::Cursor {
    public:
-    Cursor(SqlStatsTable* storage);
+    Cursor(SqlStatsTable* table);
     ~Cursor() override;
 
     // Implementation of SqliteTable::Cursor.
     int Filter(const QueryConstraints&, sqlite3_value**) override;
     int Next() override;
     int Eof() override;
-    int Column(sqlite3_context*, int N) override;
+    int Column(sqlite3_context*, int col) override;
 
    private:
     Cursor(Cursor&) = delete;

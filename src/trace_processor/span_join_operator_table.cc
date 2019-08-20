@@ -181,7 +181,7 @@ SpanJoinOperatorTable::ComputeSqlConstraintsForDefinition(
   for (size_t i = 0; i < qc.constraints().size(); i++) {
     const auto& cs = qc.constraints()[i];
     auto col_name = GetNameForGlobalColumnIndex(defn, cs.iColumn);
-    if (col_name == "")
+    if (col_name.empty())
       continue;
 
     if (col_name == kTsColumnName || col_name == kDurColumnName) {
@@ -238,7 +238,8 @@ util::Status SpanJoinOperatorTable::CreateTableDefinition(
     return util::ErrStatus(
         "SPAN_JOIN: Missing one of columns {ts, dur} in table %s",
         desc.name.c_str());
-  } else if (desc.IsPartitioned() && partition_idx >= cols.size()) {
+  }
+  if (desc.IsPartitioned() && partition_idx >= cols.size()) {
     return util::ErrStatus("SPAN_JOIN: Missing partition column %s in table %s",
                            desc.partition_col.c_str(), desc.name.c_str());
   }
@@ -257,16 +258,16 @@ std::string SpanJoinOperatorTable::GetNameForGlobalColumnIndex(
   size_t col_idx = static_cast<size_t>(global_column);
   if (col_idx == Column::kTimestamp)
     return kTsColumnName;
-  else if (col_idx == Column::kDuration)
+  if (col_idx == Column::kDuration)
     return kDurColumnName;
   else if (col_idx == Column::kPartition &&
            partitioning_ != PartitioningType::kNoPartitioning)
-    return defn.partition_col().c_str();
+    return defn.partition_col();
 
   const auto& locator = global_index_to_column_locator_[col_idx];
   if (locator.defn != &defn)
     return "";
-  return defn.columns()[locator.col_index].name().c_str();
+  return defn.columns()[locator.col_index].name();
 }
 
 SpanJoinOperatorTable::Cursor::Cursor(SpanJoinOperatorTable* table, sqlite3* db)
@@ -319,7 +320,8 @@ int SpanJoinOperatorTable::Cursor::Filter(const QueryConstraints& qc,
 bool SpanJoinOperatorTable::Cursor::IsOverlappingSpan() {
   if (!t1_.IsRealSlice() && !t2_.IsRealSlice()) {
     return false;
-  } else if (t1_.partition() != t2_.partition()) {
+  }
+  if (t1_.partition() != t2_.partition()) {
     return false;
   } else if (t1_.ts_end() <= t2_.ts_start() || t2_.ts_end() <= t1_.ts_start()) {
     return false;
@@ -328,7 +330,7 @@ bool SpanJoinOperatorTable::Cursor::IsOverlappingSpan() {
 }
 
 int SpanJoinOperatorTable::Cursor::Next() {
-  // TODO: Propagate error msg to the table.
+  // TODO(fmayer): Propagate error msg to the table.
   auto res = next_stepped_->Step();
   if (res.is_err())
     return res.err_code;
@@ -346,13 +348,13 @@ int SpanJoinOperatorTable::Cursor::Next() {
       res = partitioned->StepToNextPartition();
       if (PERFETTO_UNLIKELY(res.is_err()))
         return res.err_code;
-      else if (PERFETTO_UNLIKELY(res.is_eof()))
+      if (PERFETTO_UNLIKELY(res.is_eof()))
         continue;
 
       res = unpartitioned->StepToPartition(partitioned->partition());
       if (PERFETTO_UNLIKELY(res.is_err()))
         return res.err_code;
-      else if (PERFETTO_UNLIKELY(res.is_eof()))
+      if (PERFETTO_UNLIKELY(res.is_eof()))
         continue;
     }
 
@@ -360,13 +362,13 @@ int SpanJoinOperatorTable::Cursor::Next() {
     res = t1_.StepToPartition(partition);
     if (PERFETTO_UNLIKELY(res.is_err()))
       return res.err_code;
-    else if (PERFETTO_UNLIKELY(res.is_eof()))
+    if (PERFETTO_UNLIKELY(res.is_eof()))
       continue;
 
     res = t2_.StepToPartition(t1_.partition());
     if (PERFETTO_UNLIKELY(res.is_err()))
       return res.err_code;
-    else if (PERFETTO_UNLIKELY(res.is_eof()))
+    if (PERFETTO_UNLIKELY(res.is_eof()))
       continue;
 
     if (t1_.partition() != t2_.partition())
@@ -376,13 +378,13 @@ int SpanJoinOperatorTable::Cursor::Next() {
     res = t1_.StepUntil(ts);
     if (PERFETTO_UNLIKELY(res.is_err()))
       return res.err_code;
-    else if (PERFETTO_UNLIKELY(res.is_eof()))
+    if (PERFETTO_UNLIKELY(res.is_eof()))
       continue;
 
     res = t2_.StepUntil(t1_.ts_start());
     if (PERFETTO_UNLIKELY(res.is_err()))
       return res.err_code;
-    else if (PERFETTO_UNLIKELY(res.is_eof()))
+    if (PERFETTO_UNLIKELY(res.is_eof()))
       continue;
 
     // If we're in the case where we have shadow slices on both tables, try
@@ -411,7 +413,7 @@ int SpanJoinOperatorTable::Cursor::Next() {
       res = stepped->Step();
       if (PERFETTO_UNLIKELY(res.is_err()))
         return res.err_code;
-      else if (PERFETTO_UNLIKELY(res.is_eof()))
+      if (PERFETTO_UNLIKELY(res.is_eof()))
         continue;
     }
 

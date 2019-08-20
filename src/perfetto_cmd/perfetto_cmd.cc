@@ -29,6 +29,7 @@
 #include <iostream>
 #include <iterator>
 #include <sstream>
+#include <utility>
 
 #include <google/protobuf/io/zero_copy_stream_impl_lite.h>
 
@@ -64,7 +65,7 @@ uint32_t kOnTraceDataTimeoutMs = 3000;
 class LoggingErrorReporter : public ErrorReporter {
  public:
   LoggingErrorReporter(std::string file_name, const char* config)
-      : file_name_(file_name), config_(config) {}
+      : file_name_(std::move(file_name)), config_(config) {}
 
   void AddError(size_t row,
                 size_t column,
@@ -444,7 +445,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
 
   trace_config_.reset(new TraceConfig());
   if (parsed) {
-    *trace_config_proto.mutable_statsd_metadata() = std::move(statsd_metadata);
+    *trace_config_proto.mutable_statsd_metadata() = statsd_metadata;
     trace_config_->FromProto(trace_config_proto);
     trace_config_raw.clear();
   } else if (will_trace) {

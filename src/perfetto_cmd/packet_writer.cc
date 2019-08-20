@@ -65,7 +65,7 @@ size_t GetPreamble(size_t sz, Preamble* preamble) {
 
 class FilePacketWriter : public PacketWriter {
  public:
-  FilePacketWriter(FILE* fd);
+  explicit FilePacketWriter(FILE* fd);
   ~FilePacketWriter() override;
   bool WritePackets(const std::vector<TracePacket>& packets) override;
 
@@ -75,7 +75,7 @@ class FilePacketWriter : public PacketWriter {
 
 class ZipPacketWriter : public PacketWriter {
  public:
-  ZipPacketWriter(std::unique_ptr<PacketWriter>);
+  explicit ZipPacketWriter(std::unique_ptr<PacketWriter>);
   ~ZipPacketWriter() override;
   bool WritePackets(const std::vector<TracePacket>& packets) override;
 

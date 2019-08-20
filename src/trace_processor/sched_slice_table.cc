@@ -16,6 +16,8 @@
 
 #include "src/trace_processor/sched_slice_table.h"
 
+#include <utility>
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -94,7 +96,7 @@ uint32_t SchedSliceTable::EstimateQueryCost(const QueryConstraints& qc) {
 SchedSliceTable::EndStateColumn::EndStateColumn(
     std::string col_name,
     const std::deque<ftrace_utils::TaskState>* deque)
-    : StorageColumn(col_name, false), deque_(deque) {
+    : StorageColumn(std::move(col_name), false), deque_(deque) {
   for (uint16_t i = 0; i < state_strings_.size(); i++) {
     state_strings_[i] = ftrace_utils::TaskState(i).ToString();
   }
@@ -184,7 +186,8 @@ StorageColumn::Comparator SchedSliceTable::EndStateColumn::Sort(
       const auto& b = (*deque_)[s];
       if (!a.is_valid()) {
         return !b.is_valid() ? 0 : 1;
-      } else if (!b.is_valid()) {
+      }
+      if (!b.is_valid()) {
         return -1;
       }
       return sqlite_utils::CompareValuesAsc(a.raw_state(), b.raw_state());
@@ -195,7 +198,8 @@ StorageColumn::Comparator SchedSliceTable::EndStateColumn::Sort(
     const auto& b = (*deque_)[s];
     if (!a.is_valid()) {
       return !b.is_valid() ? 0 : -1;
-    } else if (!b.is_valid()) {
+    }
+    if (!b.is_valid()) {
       return 1;
     }
     return sqlite_utils::CompareValuesAsc(a.raw_state(), b.raw_state());

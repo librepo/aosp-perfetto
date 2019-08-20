@@ -1903,7 +1903,7 @@ void ProtoTraceParser::ParseLegacyEventAsRawEvent(
     StringId category_id,
     StringId name_id,
     const protos::pbzero::TrackEvent::LegacyEvent::Decoder& legacy_event,
-    SliceTracker::SetArgsCallback args_callback) {
+    const SliceTracker::SetArgsCallback& args_callback) {
   using LegacyEvent = protos::pbzero::TrackEvent::LegacyEvent;
 
   RowId row_id = context_->storage->mutable_raw_events()->AddRawEvent(
@@ -2466,7 +2466,7 @@ void ProtoTraceParser::ParseGpuRenderStageEvent(int64_t ts, ConstBytes blob) {
       protos::pbzero::GpuRenderStageEvent_Specifications_Description::Decoder
           hw_queue(it->data(), it->size());
       if (hw_queue.has_name()) {
-        // TODO: create vtrack for each HW queue when it's ready.
+        // TODO(fmayer): create vtrack for each HW queue when it's ready.
         gpu_hw_queue_ids_.emplace_back(
             context_->storage->InternString(hw_queue.name()));
       }

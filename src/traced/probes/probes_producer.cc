@@ -253,9 +253,9 @@ std::unique_ptr<ProbesDataSource> ProbesProducer::CreateFtraceDataSource(
   const BufferID buffer_id = static_cast<BufferID>(config.target_buffer());
   FtraceConfig ftrace_config;
   ftrace_config.ParseRawProto(config.ftrace_config_raw());
-  std::unique_ptr<FtraceDataSource> data_source(new FtraceDataSource(
-      ftrace_->GetWeakPtr(), session_id, std::move(ftrace_config),
-      endpoint_->CreateTraceWriter(buffer_id)));
+  std::unique_ptr<FtraceDataSource> data_source(
+      new FtraceDataSource(ftrace_->GetWeakPtr(), session_id, ftrace_config,
+                           endpoint_->CreateTraceWriter(buffer_id)));
   if (!ftrace_->AddDataSource(data_source.get())) {
     PERFETTO_ELOG(
         "Failed to setup tracing (too many concurrent sessions or ftrace is "

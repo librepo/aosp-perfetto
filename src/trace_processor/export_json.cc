@@ -32,7 +32,8 @@ using IndexMap = perfetto::trace_processor::TraceStorage::Stats::IndexMap;
 
 class TraceFormatWriter {
  public:
-  TraceFormatWriter(FILE* output) : output_(output), first_event_(true) {
+  explicit TraceFormatWriter(FILE* output)
+      : output_(output), first_event_(true) {
     WriteHeader();
   }
 
@@ -201,11 +202,11 @@ class ArgsBuilder {
     for (base::StringSplitter parts(key, '.'); parts.Next();) {
       std::string key_part = parts.cur_token();
       size_t bracketpos = key_part.find('[');
-      if (bracketpos == key_part.npos) {  // A single item
+      if (bracketpos == std::string::npos) {  // A single item
         target = &(*target)[key_part];
       } else {  // A list item
         target = &(*target)[key_part.substr(0, bracketpos)];
-        while (bracketpos != key_part.npos) {
+        while (bracketpos != std::string::npos) {
           std::string index = key_part.substr(
               bracketpos + 1, key_part.find(']', bracketpos) - bracketpos - 1);
           target = &(*target)[stoi(index)];
@@ -592,7 +593,7 @@ ResultCode ExportRawEvents(const TraceStorage* storage,
       writer->WriteCommonEvent(args["data"]);
     } else if (raw_chrome_metadata_event_id &&
                events.name_ids()[i] == *raw_chrome_metadata_event_id) {
-      Json::Value args = args_builder.GetArgs(events.arg_set_ids()[i]);
+      const Json::Value& args = args_builder.GetArgs(events.arg_set_ids()[i]);
       writer->MergeMetadata(args);
     }
   }

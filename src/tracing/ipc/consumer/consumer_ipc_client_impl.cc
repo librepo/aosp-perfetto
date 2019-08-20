@@ -318,7 +318,7 @@ void ConsumerIPCClientImpl::ObserveEvents(uint32_t enabled_event_types) {
   async_response.Bind(
       [this](ipc::AsyncResult<protos::ObserveEventsResponse> response) {
         // Skip empty response, which the service sends to close the stream.
-        if (!response->events().instance_state_changes().size()) {
+        if (response->events().instance_state_changes().empty()) {
           PERFETTO_DCHECK(!response.has_more());
           return;
         }

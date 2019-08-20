@@ -101,7 +101,7 @@ FilteredRowIndex StorageTable::CreateRangeIterator(
 
 std::pair<bool, bool> StorageTable::IsOrdered(
     const std::vector<QueryConstraints::OrderBy>& obs) {
-  if (obs.size() == 0)
+  if (obs.empty())
     return std::make_pair(true, false);
 
   if (obs.size() != 1)
@@ -132,7 +132,7 @@ std::vector<QueryConstraints::OrderBy> StorageTable::RemoveRedundantOrderBy(
 std::vector<uint32_t> StorageTable::CreateSortedIndexVector(
     FilteredRowIndex index,
     const std::vector<QueryConstraints::OrderBy>& obs) {
-  PERFETTO_DCHECK(obs.size() > 0);
+  PERFETTO_DCHECK(!obs.empty());
 
   // Retrieve the index created above from the index.
   std::vector<uint32_t> sorted_rows = index.ToRowVector();

@@ -37,7 +37,7 @@ struct ConfigOptions {
 };
 
 bool CreateConfigFromOptions(const ConfigOptions& options,
-                             perfetto::protos::TraceConfig* trace_config_proto);
+                             perfetto::protos::TraceConfig* config);
 
 }  // namespace perfetto
 
