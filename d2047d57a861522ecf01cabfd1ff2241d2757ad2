@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2ba793d_e087ff58",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ecb7e8_ebd9e3ba",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 76
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ef5d6e0_8d85ab5c",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5188f2_07882766",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef5d6e0_8d85ab5c",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "82ee82b3_a2b258bf",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4efaf12_54e69a5f",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 44
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a10242c_2416487f",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d0c63e_1b6a20f2",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a10242c_2416487f",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2a764d13_036c3c9e",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e479483_1bb6f1ec",
+      "range": {
+        "startLine": 112,
+        "startChar": 55,
+        "endLine": 112,
+        "endChar": 61
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a9e6221_5ae928e1",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "027a2c04_6aedd3dc",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a9e6221_5ae928e1",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 59
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92b8a4ac_c142dd55",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2019-08-19T09:01:18Z",
       "side": 1,
       "message": "ApplyFilter to make it clearer it modifies the current column?",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93dbb615_3b1a450b",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "It doesn\u0027t modify the current column? it just filters into the given RowMap.",
+      "parentUuid": "92b8a4ac_c142dd55",
       "range": {
         "startLine": 119,
         "startChar": 7,
@@ -209,6 +377,54 @@
     },
     {
       "key": {
+        "uuid": "bfa20ffd_f9347726",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309f7ba9_3884a9f8",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71c5ff49_84b8f62d",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2920ff3_982cb8a0",
+      "range": {
+        "startLine": 26,
+        "startChar": 62,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ee693d_eb913d14",
         "filename": "src/trace_processor/db/table.cc",
         "patchSetId": 2
@@ -220,6 +436,30 @@
       "writtenOn": "2019-08-19T09:01:18Z",
       "side": 1,
       "message": "looks like this could just call the copy ctor above (if so, do that inline, so you have only one call)",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8760ea3a_950ad341",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be inefficient because we\u0027d copy twice?",
+      "parentUuid": "c4ee693d_eb913d14",
       "range": {
         "startLine": 43,
         "startChar": 1,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "b5246bcb_4e3895dc",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "febf7584_69108a06",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87ca59cd_ddd68161",
         "filename": "src/trace_processor/db/table.h",
         "patchSetId": 2
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "d0184884_410e2f47",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87ca59cd_ddd68161",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7258ae0_a533eabb",
         "filename": "src/trace_processor/db/table.h",
         "patchSetId": 2
@@ -289,6 +577,30 @@
       "writtenOn": "2019-08-19T09:01:18Z",
       "side": 1,
       "message": "IN which cases this is fine? Don\u0027t we use standard Left joins in most cases (e.g. thread and process, where process can be null) ?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 45
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d5b3d0_71a6e8e0",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "As discussed.",
+      "parentUuid": "d7258ae0_a533eabb",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "59fc0e01_36cd9f6a",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "067d91bb_d2d08020",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e85b0d09_91fce363",
         "filename": "src/trace_processor/db/table.h",
         "patchSetId": 2
@@ -344,6 +680,30 @@
       "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c720efe_13b32dcf",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e85b0d09_91fce363",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "b4777520_8d74ef4c",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38cc5654_c2bd8ce0",
+      "range": {
+        "startLine": 89,
+        "startChar": 11,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1325b62_1d2a2188",
         "filename": "src/trace_processor/db/table.h",
         "patchSetId": 2
@@ -381,6 +765,30 @@
       "writtenOn": "2019-08-19T09:01:18Z",
       "side": 1,
       "message": "I\u0027d say more \"These are only  used to implement the move operators\"",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 69
+      },
+      "revId": "d2047d57a861522ecf01cabfd1ff2241d2757ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1833645_f57393dc",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T19:16:39Z",
+      "side": 1,
+      "message": "Not really? Move operators are independent of this.",
+      "parentUuid": "b1325b62_1d2a2188",
       "range": {
         "startLine": 104,
         "startChar": 5,
