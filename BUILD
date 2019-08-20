@@ -471,7 +471,6 @@ cc_library(
     ],
     deps = [
         "//third_party/perfetto:gen_merged_sql_metrics",
-        "//third_party/perfetto/google:jsoncpp",
         "//third_party/perfetto/protos:common_zero_cc_proto",
         "//third_party/perfetto/protos:config_zero_cc_proto",
         "//third_party/perfetto/protos:metrics_android_zero_cc_proto",
@@ -981,7 +980,6 @@ cc_binary(
     ],
     deps = [
         "//third_party/perfetto:gen_merged_sql_metrics",
-        "//third_party/perfetto/google:jsoncpp",
         "//third_party/perfetto/google:perfetto_version",
         "//third_party/perfetto/protos:common_cc_proto",
         "//third_party/perfetto/protos:common_zero_cc_proto",

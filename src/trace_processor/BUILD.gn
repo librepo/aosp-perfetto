@@ -207,7 +207,6 @@ source_set("lib") {
       "json_trace_utils.cc",
       "json_trace_utils.h",
     ]
-    deps += [ "../../gn:jsoncpp" ]
   }
 }
 
@@ -225,6 +224,9 @@ source_set("trace_processor_shell") {
       "../../gn:linenoise",
       "../../gn/standalone:gen_git_revision",
     ]
+  }
+  if (perfetto_build_standalone || build_with_chromium) {
+    deps += [ "../../gn:jsoncpp" ]
   }
 
   sources = [
