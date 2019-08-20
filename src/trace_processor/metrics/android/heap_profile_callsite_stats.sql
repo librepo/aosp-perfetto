@@ -28,11 +28,11 @@ GROUP BY 1, 2;
 -- For each callsite ID traverse all frames to the root.
 CREATE TABLE flattened_callsite AS
 WITH RECURSIVE callsite_parser(callsite_id, current_id, position) AS (
-  SELECT id, id, 0 FROM heap_profile_callsite
+  SELECT id, id, 0 FROM stack_profile_callsite
   UNION
   SELECT callsite_id, parent_id, position + 1
-  FROM callsite_parser JOIN heap_profile_callsite ON heap_profile_callsite.id = current_id
-  WHERE heap_profile_callsite.depth > 0
+  FROM callsite_parser JOIN stack_profile_callsite ON stack_profile_callsite.id = current_id
+  WHERE stack_profile_callsite.depth > 0
 )
 SELECT *
 FROM callsite_parser;
@@ -44,25 +44,25 @@ CREATE VIEW frames_by_callsite_id AS
 SELECT
   callsite_id,
   position,
-  HeapProfileCallsiteStats_Frame(
-    'name', heap_profile_frame.name,
-    'mapping_name', heap_profile_mapping.name
+  StackProfileCallsiteStats_Frame(
+    'name', stack_profile_frame.name,
+    'mapping_name', stack_profile_mapping.name
   ) AS frame_proto
 FROM flattened_callsite
-CROSS JOIN heap_profile_callsite
-CROSS JOIN heap_profile_frame
-CROSS JOIN heap_profile_mapping
+CROSS JOIN stack_profile_callsite
+CROSS JOIN stack_profile_frame
+CROSS JOIN stack_profile_mapping
 WHERE
-  flattened_callsite.current_id = heap_profile_callsite.id
-  AND heap_profile_callsite.frame_id = heap_profile_frame.id
-  AND heap_profile_frame.mapping = heap_profile_mapping.id
+  flattened_callsite.current_id = stack_profile_callsite.id
+  AND stack_profile_callsite.frame_id = stack_profile_frame.id
+  AND stack_profile_frame.mapping = stack_profile_mapping.id
 ORDER BY callsite_id, position;
 
 -- Map callsite ID to proto.
 CREATE TABLE callsites_by_id AS
 SELECT
   callsite_id,
-  HeapProfileCallsiteStats_Callsite('frame', RepeatedField(frame_proto))
+  StackProfileCallsiteStats_Callsite('frame', RepeatedField(frame_proto))
     AS callsite_proto
 FROM frames_by_callsite_id
 GROUP BY callsite_id;
@@ -83,7 +83,7 @@ CREATE VIEW callsite_stats_proto AS
 SELECT
   upid,
   RepeatedField(
-    HeapProfileCallsiteStats_CallsiteStats(
+    StackProfileCallsiteStats_CallsiteStats(
       'callsite', callsite_proto,
       'total_count', total_count,
       'total_bytes', total_size,
@@ -95,7 +95,7 @@ FROM callsite_stats
 GROUP BY 1;
 
 CREATE VIEW instance_stats_view AS
-SELECT HeapProfileCallsiteStats_InstanceStats(
+SELECT StackProfileCallsiteStats_InstanceStats(
     'pid', process.pid,
     'process_name', process.name,
     'callsite_stats', repeated_callsite_stats
@@ -103,7 +103,7 @@ SELECT HeapProfileCallsiteStats_InstanceStats(
 FROM callsite_stats_proto JOIN process USING (upid);
 
 CREATE VIEW heap_profile_callsite_stats_output AS
-SELECT HeapProfileCallsiteStats(
+SELECT StackProfileCallsiteStats(
   'instance_stats',
   (SELECT RepeatedField(instance_stats_proto) FROM instance_stats_view)
 );
