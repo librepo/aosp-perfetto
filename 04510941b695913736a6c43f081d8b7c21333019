@@ -16,6 +16,24 @@
       "revId": "04510941b695913736a6c43f081d8b7c21333019",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0420e37_beca1c46",
+        "filename": "src/trace_processor/metrics/android/heap_profile_callsite_stats.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-08-20T20:57:05Z",
+      "side": 1,
+      "message": "I didn\u0027t realize that this was actually referencing heap_profile_allocation as well; in that case I think it makes sense to keep the old view name. WDYT?",
+      "parentUuid": "6f364a19_73b61622",
+      "revId": "04510941b695913736a6c43f081d8b7c21333019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
