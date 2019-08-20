@@ -307,7 +307,7 @@ class TraceSorter {
 
   // This method passes any events older than window_size_ns to the
   // parser to be parsed and then stored.
-  void SortAndExtractEventsBeyondWindow(int64_t windows_size_ns);
+  void SortAndExtractEventsBeyondWindow(int64_t window_size_ns);
 
   inline Queue* GetQueue(size_t index) {
     if (PERFETTO_UNLIKELY(index >= queues_.size()))

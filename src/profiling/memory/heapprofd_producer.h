@@ -119,7 +119,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   void OnTracingSetup() override;
   void Flush(FlushRequestID,
              const DataSourceInstanceID* data_source_ids,
-             size_t num_data_sources) override;
+             size_t num_ids) override;
   void ClearIncrementalState(const DataSourceInstanceID* /*data_source_ids*/,
                              size_t /*num_data_sources*/) override {}
 
@@ -218,7 +218,9 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
 
   void FinishDataSourceFlush(FlushRequestID flush_id);
   bool DumpProcessesInDataSource(DataSourceInstanceID id);
-  void DumpProcessState(DataSource* ds, pid_t pid, ProcessState* process);
+  void DumpProcessState(DataSource* data_source,
+                        pid_t pid,
+                        ProcessState* process);
 
   void DoContinuousDump(DataSourceInstanceID id, uint32_t dump_interval);
 

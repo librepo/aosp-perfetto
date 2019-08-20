@@ -80,7 +80,8 @@ util::Status SystraceTraceParser::Parse(std::unique_ptr<uint8_t[]> owned_buf,
       if (base::Contains(buffer, R"(</script>)")) {
         state_ = kEndOfSystrace;
         break;
-      } else if (!base::StartsWith(buffer, "#")) {
+      }
+      if (!base::StartsWith(buffer, "#")) {
         ParseSingleSystraceEvent(buffer);
       }
     }
@@ -134,7 +135,7 @@ util::Status SystraceTraceParser::ParseSingleSystraceEvent(
   std::string args_str = SubstrTrim(buffer, fn_idx + 2, buffer.size());
 
   std::unordered_map<std::string, std::string> args;
-  for (base::StringSplitter ss(args_str.c_str(), ' '); ss.Next();) {
+  for (base::StringSplitter ss(args_str, ' '); ss.Next();) {
     std::string key;
     std::string value;
     for (base::StringSplitter inner(ss.cur_token(), '='); inner.Next();) {

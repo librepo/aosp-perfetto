@@ -37,7 +37,7 @@ void* LoadLibraryOnce() {
   // stable ABI, hence the version of the library in the system and the code in
   // ToT can diverge.
   const char* env_var = getenv("PERFETTO_ENABLE_ANDROID_INTERNAL_LIB");
-  if (!env_var || strcmp(env_var, "1")) {
+  if (!env_var || strcmp(env_var, "1") != 0) {
     PERFETTO_ELOG(
         "android_internal functions can be used only with in-tree builds of "
         "perfetto.");

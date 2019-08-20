@@ -76,10 +76,10 @@ class ProtoBuilder {
                             double value,
                             bool is_inside_repeated = false);
   util::Status AppendString(const std::string& field_name,
-                            base::StringView value,
+                            base::StringView data,
                             bool is_inside_repeated = false);
   util::Status AppendBytes(const std::string& field_name,
-                           const uint8_t* data,
+                           const uint8_t* ptr,
                            size_t size,
                            bool is_inside_repeated = false);
 
@@ -170,7 +170,7 @@ struct RunMetricContext {
 // This function implements the RUN_METRIC SQL function.
 void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv);
 
-util::Status ComputeMetrics(TraceProcessor* impl,
+util::Status ComputeMetrics(TraceProcessor* tp,
                             const std::vector<std::string> metrics_to_compute,
                             const std::vector<SqlMetricFile>& metrics,
                             const ProtoDescriptor& root_descriptor,

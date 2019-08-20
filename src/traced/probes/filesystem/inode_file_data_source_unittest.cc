@@ -27,6 +27,8 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
+#include <utility>
+
 namespace perfetto {
 namespace {
 
@@ -70,7 +72,7 @@ class InodeFileDataSourceTest : public ::testing::Test {
   std::unique_ptr<TestInodeFileDataSource> GetInodeFileDataSource(
       DataSourceConfig cfg) {
     return std::unique_ptr<TestInodeFileDataSource>(new TestInodeFileDataSource(
-        cfg, &task_runner_, 0, &static_file_map_, &cache_,
+        std::move(cfg), &task_runner_, 0, &static_file_map_, &cache_,
         std::unique_ptr<NullTraceWriter>(new NullTraceWriter)));
   }
 

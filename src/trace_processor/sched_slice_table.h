@@ -37,7 +37,7 @@ class SchedSliceTable : public StorageTable {
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override;
 
  private:
-  uint32_t EstimateQueryCost(const QueryConstraints& cs);
+  uint32_t EstimateQueryCost(const QueryConstraints& qc);
 
   class EndStateColumn : public StorageColumn {
    public:

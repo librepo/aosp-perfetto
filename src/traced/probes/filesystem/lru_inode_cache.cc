@@ -27,7 +27,7 @@ InodeMapValue* LRUInodeCache::Get(const InodeKey& k) {
   // Bump this item to the front of the cache.
   // We can borrow both elements of the pair stored in the list because
   // insert does not need them.
-  Insert(map_it, std::move(list_entry->first), std::move(list_entry->second));
+  Insert(map_it, list_entry->first, std::move(list_entry->second));
   return &list_.begin()->second;
 }
 

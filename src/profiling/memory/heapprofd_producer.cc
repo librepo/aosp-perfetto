@@ -17,6 +17,7 @@
 #include "src/profiling/memory/heapprofd_producer.h"
 
 #include <algorithm>
+#include <utility>
 
 #include <inttypes.h>
 #include <signal.h>
@@ -129,7 +130,7 @@ void HeapprofdProducer::SetTargetProcess(pid_t target_pid,
                                          std::string target_cmdline,
                                          base::ScopedFile inherited_socket) {
   target_process_.pid = target_pid;
-  target_process_.cmdline = target_cmdline;
+  target_process_.cmdline = std::move(target_cmdline);
   inherited_fd_ = std::move(inherited_socket);
 }
 
@@ -441,7 +442,8 @@ void HeapprofdProducer::StartDataSource(DataSourceInstanceID id,
       SignalRunningProcesses(&data_source);
   }
 
-  const auto continuous_dump_config = heapprofd_config.continuous_dump_config();
+  const auto& continuous_dump_config =
+      heapprofd_config.continuous_dump_config();
   uint32_t dump_interval = continuous_dump_config.dump_interval_ms();
   if (dump_interval) {
     auto weak_producer = weak_factory_.GetWeakPtr();
@@ -836,11 +838,11 @@ void HeapprofdProducer::PostAllocRecord(AllocRecord alloc_rec) {
 
 void HeapprofdProducer::PostFreeRecord(FreeRecord free_rec) {
   // Once we can use C++14, this should be std::moved into the lambda instead.
-  FreeRecord* raw_free_rec = new FreeRecord(std::move(free_rec));
+  FreeRecord* raw_free_rec = new FreeRecord(free_rec);
   auto weak_this = weak_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this, raw_free_rec] {
     if (weak_this)
-      weak_this->HandleFreeRecord(std::move(*raw_free_rec));
+      weak_this->HandleFreeRecord(*raw_free_rec);
     delete raw_free_rec;
   });
 }

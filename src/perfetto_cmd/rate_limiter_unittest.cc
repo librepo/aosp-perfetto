@@ -112,7 +112,7 @@ TEST(RateLimiterTest, LoadFromNoFileFails) {
 TEST(RateLimiterTest, LoadFromGarbageFails) {
   NiceMock<MockRateLimiter> limiter;
 
-  WriteGarbageToFile(limiter.GetStateFilePath().c_str());
+  WriteGarbageToFile(limiter.GetStateFilePath());
 
   PerfettoCmdState output{};
   ASSERT_FALSE(limiter.LoadState(&output));
@@ -214,7 +214,7 @@ TEST(RateLimiterTest, DropBox_FailedToLoadState) {
   args.allow_user_build_tracing = true;
   args.is_dropbox = true;
 
-  WriteGarbageToFile(limiter.GetStateFilePath().c_str());
+  WriteGarbageToFile(limiter.GetStateFilePath());
 
   EXPECT_CALL(limiter, LoadState(_));
   EXPECT_CALL(limiter, SaveState(_));

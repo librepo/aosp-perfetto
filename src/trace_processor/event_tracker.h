@@ -40,7 +40,7 @@ class EventTracker {
 
   // This method is called when a sched switch event is seen in the trace.
   virtual void PushSchedSwitch(uint32_t cpu,
-                               int64_t timestamp,
+                               int64_t ts,
                                uint32_t prev_pid,
                                base::StringView prev_comm,
                                int32_t prev_prio,

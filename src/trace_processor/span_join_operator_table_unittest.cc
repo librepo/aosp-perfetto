@@ -50,7 +50,7 @@ class SpanJoinOperatorTableTest : public ::testing::Test {
     ASSERT_EQ(sqlite3_step(stmt_.get()), SQLITE_DONE);
   }
 
-  void AssertNextRow(const std::vector<int64_t> elements) {
+  void AssertNextRow(const std::vector<int64_t>& elements) {
     ASSERT_EQ(sqlite3_step(stmt_.get()), SQLITE_ROW);
     for (size_t i = 0; i < elements.size(); ++i) {
       ASSERT_EQ(sqlite3_column_int64(stmt_.get(), static_cast<int>(i)),

@@ -608,12 +608,13 @@ util::Status ComputeMetrics(TraceProcessor* tp,
         "SELECT * FROM " + sql_metric.output_table_name.value() + ";";
     PERFETTO_DLOG("Executing output query: %s", output_query.c_str());
 
-    auto it = tp->ExecuteQuery(output_query.c_str());
+    auto it = tp->ExecuteQuery(output_query);
     auto has_next = it.Next();
     util::Status status = it.Status();
     if (!status.ok()) {
       return status;
-    } else if (!has_next) {
+    }
+    if (!has_next) {
       return util::ErrStatus("Output table %s should have at least one row",
                              sql_metric.output_table_name.value().c_str());
     } else if (it.ColumnCount() != 1) {

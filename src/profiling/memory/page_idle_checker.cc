@@ -119,11 +119,10 @@ uint64_t GetLastPageShare(uint64_t addr, size_t size) {
   if (last_page_size == 0) {
     // Address ends at a page boundary, the whole last page is idle.
     return base::kPageSize;
-  } else {
-    // Address does not end at a page boundary, only a subset of the last
-    // page should be attributed to this allocation.
-    return last_page_size;
   }
+  // Address does not end at a page boundary, only a subset of the last
+  // page should be attributed to this allocation.
+  return last_page_size;
 }
 
 }  // namespace profiling

@@ -69,7 +69,7 @@ constexpr size_t kUnwindBatchSize = 1000;
 // We do not care about deterministic destructor order.
 #pragma GCC diagnostic ignored "-Wglobal-constructors"
 #pragma GCC diagnostic ignored "-Wexit-time-destructors"
-static std::vector<std::string> kSkipMaps{"heapprofd_client.so"};
+std::vector<std::string> kSkipMaps{"heapprofd_client.so"};
 #pragma GCC diagnostic pop
 
 std::unique_ptr<unwindstack::Regs> CreateFromRawData(unwindstack::ArchEnum arch,
@@ -209,7 +209,7 @@ bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
   std::vector<unwindstack::FrameData> frames = unwinder.ConsumeFrames();
   for (unwindstack::FrameData& fd : frames) {
     std::string build_id;
-    if (fd.map_name != "") {
+    if (!fd.map_name.empty()) {
       unwindstack::MapInfo* map_info = metadata->maps.Find(fd.pc);
       if (map_info)
         build_id = map_info->GetBuildID();
@@ -338,7 +338,7 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
     rec.data_source_instance_id = data_source_instance_id;
     // We need to copy this, so we can return the memory to the shmem buffer.
     memcpy(&rec.free_batch, msg.free_header, sizeof(*msg.free_header));
-    delegate->PostFreeRecord(std::move(rec));
+    delegate->PostFreeRecord(rec);
   } else {
     PERFETTO_DFATAL_OR_ELOG("Invalid record type.");
   }
@@ -370,7 +370,7 @@ void UnwindingWorker::HandleHandoffSocket(HandoffData handoff_data) {
       std::move(sock),
       std::move(metadata),
       std::move(handoff_data.shmem),
-      std::move(handoff_data.client_config),
+      handoff_data.client_config,
   };
   client_data_.emplace(peer_pid, std::move(client_data));
 }

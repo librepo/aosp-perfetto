@@ -674,7 +674,8 @@ bool TraceBuffer::ReadNextTracePacket(
           *sequence_properties = {trusted_producer_id, trusted_uid, writer_id};
           *previous_packet_on_sequence_dropped = previous_packet_dropped;
           return true;
-        } else if (result == ReadPacketResult::kFailedEmptyPacket) {
+        }
+        if (result == ReadPacketResult::kFailedEmptyPacket) {
           // We can ignore and skip empty packets.
           PERFETTO_DCHECK(packet->slices().empty());
           continue;

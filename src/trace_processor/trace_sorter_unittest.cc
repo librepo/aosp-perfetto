@@ -38,7 +38,8 @@ using ::testing::NiceMock;
 
 class MockTraceParser : public ProtoTraceParser {
  public:
-  MockTraceParser(TraceProcessorContext* context) : ProtoTraceParser(context) {}
+  explicit MockTraceParser(TraceProcessorContext* context)
+      : ProtoTraceParser(context) {}
 
   MOCK_METHOD4(MOCK_ParseFtracePacket,
                void(uint32_t cpu,
@@ -65,7 +66,7 @@ class MockTraceParser : public ProtoTraceParser {
 
 class MockTraceStorage : public TraceStorage {
  public:
-  MockTraceStorage() : TraceStorage() {}
+  MockTraceStorage() {}
 
   MOCK_METHOD1(InternString, StringId(base::StringView view));
 };

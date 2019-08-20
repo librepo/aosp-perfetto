@@ -151,7 +151,7 @@ class SystraceParser {
  private:
   void ParseSystracePoint(int64_t ts,
                           uint32_t pid,
-                          systrace_utils::SystraceTracePoint event);
+                          systrace_utils::SystraceTracePoint point);
 
   TraceProcessorContext* const context_;
   const StringId lmk_id_;

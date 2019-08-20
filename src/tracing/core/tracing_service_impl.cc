@@ -117,8 +117,8 @@ uid_t geteuid() {
 // Format (by bit range):
 // [   31 ][         30 ][             29:20 ][            19:10 ][        9:0]
 // [unused][has flush id][num chunks to patch][num chunks to move][producer id]
-static int32_t EncodeCommitDataRequest(ProducerID producer_id,
-                                       const CommitDataRequest& req_untrusted) {
+int32_t EncodeCommitDataRequest(ProducerID producer_id,
+                                const CommitDataRequest& req_untrusted) {
   uint32_t cmov = static_cast<uint32_t>(req_untrusted.chunks_to_move_size());
   uint32_t cpatch = static_cast<uint32_t>(req_untrusted.chunks_to_patch_size());
   uint32_t has_flush_id = req_untrusted.flush_request_id() != 0;
@@ -605,7 +605,7 @@ void TracingServiceImpl::ChangeTraceConfig(ConsumerEndpointImpl* consumer,
     // Find the updated producer_filter in the new config.
     std::vector<std::string> new_producer_name_filter;
     bool found_data_source = false;
-    for (auto it : updated_cfg.data_sources()) {
+    for (const auto& it : updated_cfg.data_sources()) {
       if (cfg_data_source.config().name() == it.config().name()) {
         new_producer_name_filter = it.producer_name_filter();
         found_data_source = true;
@@ -1136,7 +1136,7 @@ void TracingServiceImpl::NotifyFlushDoneForProducer(
         auto callback = std::move(pending_flush.callback);
         task_runner_->PostTask([weak_this, tsid, callback]() {
           if (weak_this) {
-            weak_this->CompleteFlush(tsid, std::move(callback),
+            weak_this->CompleteFlush(tsid, callback,
                                      /*success=*/true);
           }
         });
@@ -1165,9 +1165,10 @@ void TracingServiceImpl::OnFlushTimeout(TracingSessionID tsid,
   CompleteFlush(tsid, std::move(callback), success);
 }
 
-void TracingServiceImpl::CompleteFlush(TracingSessionID tsid,
-                                       ConsumerEndpoint::FlushCallback callback,
-                                       bool success) {
+void TracingServiceImpl::CompleteFlush(
+    TracingSessionID tsid,
+    const ConsumerEndpoint::FlushCallback& callback,
+    bool success) {
   TracingSession* tracing_session = GetTracingSession(tsid);
   if (tracing_session) {
     // Producers may not have been able to flush all their data, even if they
@@ -1234,7 +1235,8 @@ void TracingServiceImpl::ScrapeSharedMemoryBuffers(
   for (size_t page_idx = 0; page_idx < abi->num_pages(); page_idx++) {
     uint32_t layout = abi->GetPageLayout(page_idx);
 
-    uint32_t used_chunks = abi->GetUsedChunks(layout);  // Returns a bitmap.
+    uint32_t used_chunks =
+        perfetto::SharedMemoryABI::GetUsedChunks(layout);  // Returns a bitmap.
     // Skip empty pages.
     if (used_chunks == 0)
       continue;
@@ -1832,8 +1834,8 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
   }
   // TODO(primiano): Add tests for registration ordering
   // (data sources vs consumers).
-  // TODO: This logic is duplicated in ChangeTraceConfig, consider refactoring
-  // it. Meanwhile update both.
+  // TODO(fmayer): This logic is duplicated in ChangeTraceConfig, consider
+  // refactoring it. Meanwhile update both.
   if (!cfg_data_source.producer_name_filter().empty()) {
     if (std::find(cfg_data_source.producer_name_filter().begin(),
                   cfg_data_source.producer_name_filter().end(),
@@ -2813,7 +2815,7 @@ void TracingServiceImpl::ProducerEndpointImpl::SetupDataSource(
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this, ds_id, config] {
     if (weak_this)
-      weak_this->producer_->SetupDataSource(ds_id, std::move(config));
+      weak_this->producer_->SetupDataSource(ds_id, config);
   });
 }
 
@@ -2824,7 +2826,7 @@ void TracingServiceImpl::ProducerEndpointImpl::StartDataSource(
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this, ds_id, config] {
     if (weak_this)
-      weak_this->producer_->StartDataSource(ds_id, std::move(config));
+      weak_this->producer_->StartDataSource(ds_id, config);
   });
 }
 

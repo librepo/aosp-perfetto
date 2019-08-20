@@ -392,7 +392,7 @@ class ParserDelegate {
   const FieldDescriptorProto* FindFieldByName(
       Token key,
       Token value,
-      std::set<FieldDescriptorProto::Type> valid_field_types) {
+      const std::set<FieldDescriptorProto::Type>& valid_field_types) {
     const std::string field_name = key.ToStdString();
     const FieldDescriptorProto* field_descriptor = nullptr;
     for (const auto& f : descriptor()->field()) {

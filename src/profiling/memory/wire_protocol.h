@@ -133,7 +133,7 @@ struct WireMessage {
   size_t payload_size;
 };
 
-bool SendWireMessage(SharedRingBuffer* buf, const WireMessage& msg);
+bool SendWireMessage(SharedRingBuffer* shmem, const WireMessage& msg);
 
 // Parse message received over the wire.
 // |buf| has to outlive |out|.

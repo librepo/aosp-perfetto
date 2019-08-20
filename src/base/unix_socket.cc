@@ -206,10 +206,7 @@ bool UnixSocketRaw::Connect(const std::string& socket_name) {
 
   int res = PERFETTO_EINTR(
       connect(*fd_, reinterpret_cast<sockaddr*>(&addr), addr_size));
-  if (res && errno != EINPROGRESS)
-    return false;
-
-  return true;
+  return !(res && errno != EINPROGRESS);
 }
 
 void UnixSocketRaw::Shutdown() {

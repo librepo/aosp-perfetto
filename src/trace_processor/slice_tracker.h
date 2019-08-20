@@ -103,7 +103,7 @@ class SliceTracker {
                                       RefType ref_type,
                                       StringId category,
                                       StringId name,
-                                      SetArgsCallback args_callback);
+                                      const SetArgsCallback& args_callback);
   base::Optional<uint32_t> CompleteSlice(StackMapKey stack_key);
 
   void MaybeCloseStack(int64_t end_ts, SlicesStack*);
