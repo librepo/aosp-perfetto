@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47a8dfb6_b4db76f2",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-20T13:46:35Z",
+      "side": 1,
+      "message": "nit: space",
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38017b0a_a82a44e1",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-20T13:46:35Z",
+      "side": 1,
+      "message": "I suggest a slightly smaller font size because at the moment it doesn\u0027t have much space in the button",
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e6d745_22049f5f",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-20T13:46:35Z",
+      "side": 1,
+      "message": "If you\u0027re going to change the font size with the viewport, you probably need to change the padding too",
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad18702_0a53d202",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-20T13:46:35Z",
+      "side": 1,
+      "message": "lowercase the",
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "997454cb_7efb50bd",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-20T13:46:35Z",
+      "side": 1,
+      "message": "Use recInProgress since you have defined that",
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "003c70ab_39035b10",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-20T13:46:35Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69390474_61fd82e7",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-20T13:46:35Z",
+      "side": 1,
+      "message": "Remove if empty or it will still take up space",
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8220c335_da62bc61",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-20T13:46:35Z",
+      "side": 1,
+      "message": "Can this style be set in the css?",
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
