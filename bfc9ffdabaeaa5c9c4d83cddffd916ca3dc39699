@@ -70,6 +70,98 @@
     },
     {
       "key": {
+        "uuid": "a7f1313d_6b08c9a7",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T14:18:52Z",
+      "side": 1,
+      "message": "How about instead \"To trace Chrome from within the Perfetto UI, you need to install our \u003ca href..\u003eChrome extension\u003c/a\u003e and then reload this page.\" :)",
+      "range": {
+        "startLine": 563,
+        "startChar": 9,
+        "endLine": 565,
+        "endChar": 43
+      },
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9fe186_d13a648e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T14:18:52Z",
+      "side": 1,
+      "message": "(if we add a code snippet we could change this to: \"run the following command from the build output directory.\")",
+      "range": {
+        "startLine": 570,
+        "startChar": 21,
+        "endLine": 570,
+        "endChar": 50
+      },
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7db9249_5e3fb972",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T14:18:52Z",
+      "side": 1,
+      "message": "For chrome, we could still show the txt config proto that\u0027s used for the tracing session :)\n\nprobably should do the same for linux, or show a working code snippet for linux as well (e.g. without \"adb shell\", but using perfetto_cmd directly). I think in the past, we were just showing the android snippet regardless, right?",
+      "range": {
+        "startLine": 618,
+        "startChar": 6,
+        "endLine": 618,
+        "endChar": 27
+      },
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e160ffa0_ea94085d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T14:18:52Z",
+      "side": 1,
+      "message": "I noticed that this selection isn\u0027t persisted across page reloads. Is that expected? (Is it technically possible to do that?) Happy to leave it for a future patch, but maybe add a TODO :)",
+      "range": {
+        "startLine": 676,
+        "startChar": 38,
+        "endLine": 676,
+        "endChar": 46
+      },
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "997454cb_7efb50bd",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
