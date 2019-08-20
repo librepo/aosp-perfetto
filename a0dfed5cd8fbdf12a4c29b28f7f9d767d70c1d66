@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cd93a712_c8e53f73",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T09:33:25Z",
+      "side": 1,
+      "message": "You could name the interfaces simply \"Adb\" and \"AdbStream\", and the \"real\" implementations \"AdbImpl\" and \"AdbStreamImpl\". That\u0027s what we tend to do in cpp at least :)",
+      "parentUuid": "32202216_97b3a91b",
+      "revId": "a0dfed5cd8fbdf12a4c29b28f7f9d767d70c1d66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1809afa5_8165e3f7",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 5

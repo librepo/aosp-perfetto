@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af7c51ff_a7a74782",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T09:33:25Z",
+      "side": 1,
+      "message": "Can we use object instead of any here?",
+      "revId": "0410914719aff1d388d80dafdc9792ec02a61857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72814637_85c2f8ed",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T09:33:25Z",
+      "side": 1,
+      "message": "AdbMsg?",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "0410914719aff1d388d80dafdc9792ec02a61857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd6a0cf_6c6a8523",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T09:33:25Z",
+      "side": 1,
+      "message": "Can we send the non-text binary encoded version of this to perfetto (without \"--txt\" in the cmd line)? That way, we could support pre-Q perfetto cmd versions (--txt was only added in Q if I recall correctly).",
+      "range": {
+        "startLine": 97,
+        "startChar": 41,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "0410914719aff1d388d80dafdc9792ec02a61857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecadedd8_76e823fc",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T09:33:25Z",
+      "side": 1,
+      "message": "typo: stream",
+      "range": {
+        "startLine": 131,
+        "startChar": 54,
+        "endLine": 131,
+        "endChar": 59
+      },
+      "revId": "0410914719aff1d388d80dafdc9792ec02a61857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0db4d6_37646562",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T09:33:25Z",
+      "side": 1,
+      "message": "typo: sent",
+      "range": {
+        "startLine": 133,
+        "startChar": 54,
+        "endLine": 133,
+        "endChar": 58
+      },
+      "revId": "0410914719aff1d388d80dafdc9792ec02a61857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1baf9f71_d898224e",
+        "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T09:33:25Z",
+      "side": 1,
+      "message": "Should we also add some tests that make sure the right \"actions\" happen on the mockAdb? Eg. That EnableTracing calls mockAdb.shell with the right params?",
+      "revId": "0410914719aff1d388d80dafdc9792ec02a61857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
