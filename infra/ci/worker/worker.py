@@ -177,6 +177,10 @@ def main():
       logging.error('Exception in worker loop:\n%s', traceback.format_exc())
     if sigterm.is_set():
       break
+    if artifacts_uploader.poll() is not None:
+      logging.error('%s terminated unexpectedly with code %d. Restarting it.',
+                    cmd[0], artifacts_uploader.returncode)
+      artifacts_uploader = subprocess.Popen(cmd)
     time.sleep(5)
 
   # The use case here is the VM being terminated by the GCE infrastructure.
