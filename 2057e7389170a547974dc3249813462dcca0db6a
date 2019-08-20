@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c539f294_6eb47800",
+        "filename": "infra/ci/worker/artifacts_uploader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-20T17:16:52Z",
+      "side": 1,
+      "message": "Why does this need to be list(...)? This is only used once below in imap_unordered, which takes and iterable.",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "2057e7389170a547974dc3249813462dcca0db6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
