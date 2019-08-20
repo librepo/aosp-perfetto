@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5592e82c_de62ea98",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5162dcd_0da1b50e",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44f48dde_f3fc27fc",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7ea25851_43da9575",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f48dde_f3fc27fc",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2be4cb5_d51244e2",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e940bb_9732498e",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2be4cb5_d51244e2",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "40e6274e_570659fa",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6b37198_91df7b27",
+      "range": {
+        "startLine": 97,
+        "startChar": 17,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "668e7a5e_bd5da7cf",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab7bd43_da64f723",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9771268_51cb93f5",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c88257c_14d495d3",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9771268_51cb93f5",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "be50a006_a21f3672",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:00:11Z",
+      "side": 1,
+      "message": "See comment below",
+      "parentUuid": "90875ac3_bcfcd28c",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d13caf8_2ae95575",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2019-08-17T06:28:29Z",
       "side": 1,
       "message": "imho  it\u0027s just easy (and perhaps more efficient) to do\nfor  (i \u003d min(size(), other.size()):\n  inner[i] \u0026\u003d other[i]\n\nIf std::vector\u003cbool\u003e is good enough the compiler should see through and emit AVX.\n(If not we should switch that to vector\u003cuint64_t\u003e and handle bit stuff ourselves in some later cl)",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db62b0d3_4ff6dee8",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:00:11Z",
+      "side": 1,
+      "message": "I think this function is doing something different to what you are suggesting.\n\nThis function updates only the set bits of the bitvector and completely ignores the non set bits. As the DCHECK above suggests, other.size() \u003d\u003d SetBitsCount().\n\nWe could change this to just be And but I need to look at how the downstream CLs change because of this.",
+      "parentUuid": "7d13caf8_2ae95575",
       "range": {
         "startLine": 108,
         "startChar": 4,
