@@ -22,6 +22,30 @@
       "revId": "2057e7389170a547974dc3249813462dcca0db6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f4eba2_677ab2cf",
+        "filename": "infra/ci/worker/artifacts_uploader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-20T17:22:02Z",
+      "side": 1,
+      "message": "I can\u0027t figure out the source of the race, so I am pre-filling the list and not generating it while iterating.",
+      "parentUuid": "c539f294_6eb47800",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "2057e7389170a547974dc3249813462dcca0db6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
