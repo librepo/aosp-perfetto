@@ -51,6 +51,7 @@ def upload_one_file(fpath):
   http = get_http_obj()
   relpath = os.path.relpath(fpath, os.getenv('ARTIFACTS_DIR'))
   logging.debug('Uploading %s', relpath)
+  assert(os.path.exists(fpath))
   fsize = os.path.getsize(fpath)
   mime_type = mimetypes.guess_type(fpath)[0] or 'application/octet-stream'
   mm = ''
@@ -59,10 +60,22 @@ def upload_one_file(fpath):
     with open(fpath, 'rb') as f:
       mm = mmap.mmap(f.fileno(), fsize, access=mmap.ACCESS_READ)
   uri = 'https://%s.storage.googleapis.com/%s' % (GCS_ARTIFACTS, relpath)
-  resp, _ = http.request(uri, method='PUT', headers=hdr, body=mm)
+  resp, res = http.request(uri, method='PUT', headers=hdr, body=mm)
   if fsize > 0:
     mm.close()
-  return fsize if resp.status == 200 else -1
+  if resp.status != 200:
+    logging.error('HTTP request failed with code %d : %s', resp.status, res)
+    return -1
+  return fsize
+
+
+def upload_one_file_with_retries(fpath):
+  for retry in [0.1, 0.5, 3]:
+    res = upload_one_file(fpath)
+    if res >= 0:
+      return res
+    logging.warn('Upload of %s failed, retrying in %s seconds', fpath, retry)
+    time.sleep(retry)
 
 
 def list_files(path):
@@ -93,13 +106,14 @@ def scan_and_uplod_artifacts(pool, remove_after_upload=False):
     total_size = 0
     uploads = 0
     failures = 0
-    for upl_size in pool.imap_unordered(upload_one_file, list_files(dirpath)):
+    files = list(list_files(dirpath))
+    for upl_size in pool.imap_unordered(upload_one_file_with_retries, files):
       uploads += 1 if upl_size >= 0 else 0
       failures += 1 if upl_size < 0 else 0
       total_size += max(upl_size, 0)
+
     logging.info('Uploaded artifacts for %s: %d files, %s failures, %d KB',
                  job_id, uploads, failures, total_size / 1e3)
-
     scan_and_upload_perf_folder(job_id, dirpath)
     if remove_after_upload:
       subprocess.call(['sudo', 'rm', '-rf', dirpath])
