@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7784d048_0712d7ff",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-20T17:14:26Z",
+      "side": 1,
+      "message": "I have a stash with this patch, but it seems there are problems in the receiving end.. I add a todo, and I\u0027ll fix it in another small CL (:",
+      "parentUuid": "ffd6a0cf_6c6a8523",
+      "range": {
+        "startLine": 97,
+        "startChar": 41,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "0410914719aff1d388d80dafdc9792ec02a61857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecadedd8_76e823fc",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 6
