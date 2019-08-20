@@ -46,6 +46,30 @@
       "revId": "2057e7389170a547974dc3249813462dcca0db6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26fa7c2_92d074ce",
+        "filename": "infra/ci/worker/artifacts_uploader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-20T17:23:35Z",
+      "side": 1,
+      "message": "Ok, makes sense. SGTM.",
+      "parentUuid": "37f4eba2_677ab2cf",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "2057e7389170a547974dc3249813462dcca0db6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
