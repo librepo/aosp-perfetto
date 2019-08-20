@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1139b77a_2d609181",
+        "filename": "src/trace_processor/db/sparse_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T18:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1083863_46589ce4",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "6e2739dda432fd2af614e217fa2292dc7ec2cf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c11d6c74_ed88c56e",
         "filename": "src/trace_processor/db/sparse_vector.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0c980e75_2e4ead04",
+        "filename": "src/trace_processor/db/sparse_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T18:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c11d6c74_ed88c56e",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "6e2739dda432fd2af614e217fa2292dc7ec2cf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bfab223_00b02be1",
         "filename": "src/trace_processor/db/sparse_vector_unittest.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "6e2739dda432fd2af614e217fa2292dc7ec2cf4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c98b798_a260d187",
+        "filename": "src/trace_processor/db/sparse_vector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T18:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bfab223_00b02be1",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "6e2739dda432fd2af614e217fa2292dc7ec2cf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
