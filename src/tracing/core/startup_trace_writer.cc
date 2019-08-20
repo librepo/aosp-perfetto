@@ -34,7 +34,7 @@ namespace perfetto {
 
 namespace {
 
-static constexpr ChunkID kFirstChunkId = 0;
+constexpr ChunkID kFirstChunkId = 0;
 
 SharedMemoryABI::Chunk NewChunk(SharedMemoryArbiterImpl* arbiter,
                                 WriterID writer_id,
@@ -60,7 +60,8 @@ SharedMemoryABI::Chunk NewChunk(SharedMemoryArbiterImpl* arbiter,
 
 class LocalBufferReader {
  public:
-  LocalBufferReader(std::unique_ptr<protozero::ScatteredHeapBuffer> buffer)
+  explicit LocalBufferReader(
+      std::unique_ptr<protozero::ScatteredHeapBuffer> buffer)
       : buffer_(std::move(buffer)),
         buffer_slices_(buffer_->slices()),
         cur_slice_(buffer_slices_.begin()) {}
@@ -134,7 +135,7 @@ class LocalBufferCommitter {
  public:
   LocalBufferCommitter(std::unique_ptr<LocalBufferReader> local_buffer_reader,
                        std::unique_ptr<std::vector<uint32_t>> packet_sizes,
-                       base::WeakPtr<SharedMemoryArbiterImpl> arbiter,
+                       const base::WeakPtr<SharedMemoryArbiterImpl>& arbiter,
                        WriterID writer_id,
                        BufferID target_buffer,
                        size_t chunks_per_batch,

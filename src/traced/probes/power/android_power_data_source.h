@@ -37,7 +37,7 @@ class AndroidPowerDataSource : public ProbesDataSource {
  public:
   static constexpr int kTypeId = 5;
 
-  AndroidPowerDataSource(DataSourceConfig,
+  AndroidPowerDataSource(const DataSourceConfig&,
                          base::TaskRunner*,
                          TracingSessionID,
                          std::unique_ptr<TraceWriter> writer);

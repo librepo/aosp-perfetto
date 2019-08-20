@@ -16,6 +16,8 @@
 
 #include "src/trace_processor/args_table.h"
 
+#include <utility>
+
 #include "src/trace_processor/sqlite_utils.h"
 
 namespace perfetto {
@@ -91,7 +93,7 @@ int ArgsTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
 ArgsTable::ValueColumn::ValueColumn(std::string col_name,
                                     Variadic::Type type,
                                     const TraceStorage* storage)
-    : StorageColumn(col_name, false /* hidden */),
+    : StorageColumn(std::move(col_name), false /* hidden */),
       type_(type),
       storage_(storage) {
   PERFETTO_CHECK(type == Variadic::Type::kInt ||
@@ -217,7 +219,8 @@ int ArgsTable::ValueColumn::CompareRefsAsc(uint32_t f, uint32_t s) const {
     case Variadic::Type::kInt: {
       if (TreatedAsInteger(arg_f) && TreatedAsInteger(arg_s)) {
         return sqlite_utils::CompareValuesAsc(AsInt64(arg_f), AsInt64(arg_s));
-      } else if (TreatedAsInteger(arg_f)) {
+      }
+      if (TreatedAsInteger(arg_f)) {
         return 1;  // second value treated as null
       } else if (TreatedAsInteger(arg_s)) {
         return -1;  // first value treated as null
@@ -231,7 +234,8 @@ int ArgsTable::ValueColumn::CompareRefsAsc(uint32_t f, uint32_t s) const {
           arg_s.type == Variadic::Type::kReal) {
         return sqlite_utils::CompareValuesAsc(arg_f.real_value,
                                               arg_s.real_value);
-      } else if (arg_f.type == Variadic::Type::kReal) {
+      }
+      if (arg_f.type == Variadic::Type::kReal) {
         return 1;  // second value treated as null
       } else if (arg_s.type == Variadic::Type::kReal) {
         return -1;  // first value treated as null
@@ -245,7 +249,8 @@ int ArgsTable::ValueColumn::CompareRefsAsc(uint32_t f, uint32_t s) const {
         const auto& f_str = storage_->GetString(AsStringId(arg_f));
         const auto& s_str = storage_->GetString(AsStringId(arg_s));
         return sqlite_utils::CompareValuesAsc(f_str, s_str);
-      } else if (TreatedAsString(arg_f)) {
+      }
+      if (TreatedAsString(arg_f)) {
         return 1;  // second value treated as null
       } else if (TreatedAsString(arg_s)) {
         return -1;  // first value treated as null

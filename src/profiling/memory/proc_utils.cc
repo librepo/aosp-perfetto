@@ -78,7 +78,8 @@ bool NormalizeCmdLine(char* cmdline, size_t size, std::string* name) {
     PERFETTO_DLOG("cmdline ends in /");
     errno = EINVAL;
     return false;
-  } else if (start == nullptr) {
+  }
+  if (start == nullptr) {
     start = cmdline;
   } else {
     // Skip the /.

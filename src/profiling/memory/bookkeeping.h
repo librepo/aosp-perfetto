@@ -189,7 +189,7 @@ class GlobalCallstackTrie {
   GlobalCallstackTrie(const GlobalCallstackTrie&) = delete;
   GlobalCallstackTrie& operator=(const GlobalCallstackTrie&) = delete;
 
-  Node* CreateCallsite(const std::vector<FrameData>& locs);
+  Node* CreateCallsite(const std::vector<FrameData>& callstack);
   static void DecrementNode(Node* node);
   static void IncrementNode(Node* node);
 

@@ -17,6 +17,7 @@
 #include "src/traced/probes/ftrace/ftrace_config_muxer.h"
 
 #include <memory>
+#include <utility>
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
@@ -82,8 +83,8 @@ class MockProtoTranslationTable : public ProtoTranslationTable {
                             FtracePageHeaderSpec ftrace_page_header_spec)
       : ProtoTranslationTable(ftrace_procfs,
                               events,
-                              common_fields,
-                              ftrace_page_header_spec) {}
+                              std::move(common_fields),
+                              std::move(ftrace_page_header_spec)) {}
   MOCK_METHOD1(GetOrCreateEvent, Event*(const GroupAndName& group_and_name));
   MOCK_CONST_METHOD1(GetEvent,
                      const Event*(const GroupAndName& group_and_name));

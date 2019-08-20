@@ -83,7 +83,7 @@ TEST_F(ProcessStatsDataSourceTest, WriteOnceProcess) {
   ASSERT_EQ(trace.size(), 1);
   auto ps_tree = trace[0].process_tree();
   ASSERT_EQ(ps_tree.processes_size(), 1);
-  auto first_process = ps_tree.processes(0);
+  const auto& first_process = ps_tree.processes(0);
   ASSERT_EQ(first_process.pid(), 42);
   ASSERT_EQ(first_process.ppid(), 17);
   ASSERT_THAT(first_process.cmdline(), ElementsAreArray({"foo", "bar", "baz"}));
@@ -174,7 +174,7 @@ TEST_F(ProcessStatsDataSourceTest, IncrementalStateClear) {
     // emitted.
     ASSERT_TRUE(packet.incremental_state_cleared());
 
-    auto ps_tree = packet.process_tree();
+    const auto& ps_tree = packet.process_tree();
     ASSERT_EQ(ps_tree.processes_size(), 1);
     ASSERT_EQ(ps_tree.processes(0).pid(), 42);
     ASSERT_EQ(ps_tree.processes(0).ppid(), 17);
@@ -212,7 +212,7 @@ TEST_F(ProcessStatsDataSourceTest, IncrementalStateClear) {
     auto packet = trace[1];
     ASSERT_TRUE(packet.incremental_state_cleared());
 
-    auto ps_tree = packet.process_tree();
+    const auto& ps_tree = packet.process_tree();
     ASSERT_EQ(ps_tree.processes_size(), 1);
     ASSERT_EQ(ps_tree.processes(0).pid(), 42);
     ASSERT_EQ(ps_tree.processes(0).ppid(), 18);

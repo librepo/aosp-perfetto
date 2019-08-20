@@ -46,25 +46,25 @@ class ProtoTraceParser : public TraceParser {
   ~ProtoTraceParser() override;
 
   // TraceParser implementation.
-  void ParseTracePacket(int64_t timestamp,
+  void ParseTracePacket(int64_t ts,
                         TraceSorter::TimestampedTracePiece) override;
   void ParseFtracePacket(uint32_t cpu,
-                         int64_t timestamp,
+                         int64_t ts,
                          TraceSorter::TimestampedTracePiece) override;
 
   void ParseProcessTree(ConstBytes);
-  void ParseProcessStats(int64_t timestamp, ConstBytes);
-  void ParseSchedSwitch(uint32_t cpu, int64_t timestamp, ConstBytes);
-  void ParseSchedWakeup(int64_t timestamp, ConstBytes);
-  void ParseSchedWaking(int64_t timestamp, ConstBytes);
-  void ParseSchedProcessFree(int64_t timestamp, ConstBytes);
-  void ParseTaskNewTask(int64_t timestamp, uint32_t source_tid, ConstBytes);
+  void ParseProcessStats(int64_t ts, ConstBytes);
+  void ParseSchedSwitch(uint32_t cpu, int64_t ts, ConstBytes);
+  void ParseSchedWakeup(int64_t ts, ConstBytes);
+  void ParseSchedWaking(int64_t ts, ConstBytes);
+  void ParseSchedProcessFree(int64_t ts, ConstBytes);
+  void ParseTaskNewTask(int64_t ts, uint32_t source_tid, ConstBytes);
   void ParseTaskRename(ConstBytes);
-  void ParseCpuFreq(int64_t timestamp, ConstBytes);
-  void ParseCpuIdle(int64_t timestamp, ConstBytes);
-  void ParseGpuFreq(int64_t timestamp, ConstBytes);
-  void ParsePrint(uint32_t cpu, int64_t timestamp, uint32_t pid, ConstBytes);
-  void ParseZero(uint32_t cpu, int64_t timestamp, uint32_t pid, ConstBytes);
+  void ParseCpuFreq(int64_t ts, ConstBytes);
+  void ParseCpuIdle(int64_t ts, ConstBytes);
+  void ParseGpuFreq(int64_t ts, ConstBytes);
+  void ParsePrint(uint32_t cpu, int64_t ts, uint32_t pid, ConstBytes);
+  void ParseZero(uint32_t cpu, int64_t ts, uint32_t pid, ConstBytes);
   void ParseSysStats(int64_t ts, ConstBytes);
   void ParseRssStat(int64_t ts, uint32_t pid, ConstBytes);
   void ParseIonHeapGrowOrShrink(int64_t ts,
@@ -82,15 +82,15 @@ class ProtoTraceParser : public TraceParser {
   void ParseAndroidLogPacket(ConstBytes);
   void ParseAndroidLogEvent(ConstBytes);
   void ParseAndroidLogStats(ConstBytes);
-  void ParseGenericFtrace(int64_t timestamp,
+  void ParseGenericFtrace(int64_t ts,
                           uint32_t cpu,
-                          uint32_t pid,
-                          ConstBytes view);
+                          uint32_t tid,
+                          ConstBytes blob);
   void ParseTypedFtraceToRaw(uint32_t ftrace_id,
-                             int64_t timestamp,
+                             int64_t ts,
                              uint32_t cpu,
-                             uint32_t pid,
-                             ConstBytes view);
+                             uint32_t tid,
+                             ConstBytes blob);
   void ParseTraceStats(ConstBytes);
   void ParseFtraceStats(ConstBytes);
   void ParseProfilePacket(int64_t ts,
@@ -112,7 +112,7 @@ class ProtoTraceParser : public TraceParser {
       StringId category_id,
       StringId name_id,
       const protos::pbzero::TrackEvent::LegacyEvent::Decoder& legacy_event,
-      SliceTracker::SetArgsCallback args_callback);
+      const SliceTracker::SetArgsCallback& args_callback);
   void ParseDebugAnnotationArgs(
       ConstBytes debug_annotation,
       ProtoIncrementalState::PacketSequenceState* sequence_state,

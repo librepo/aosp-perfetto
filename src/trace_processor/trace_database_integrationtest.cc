@@ -52,7 +52,7 @@ class TraceProcessorIntegrationTest : public ::testing::Test {
   }
 
   TraceProcessor::Iterator Query(const std::string& query) {
-    return processor_->ExecuteQuery(query.c_str());
+    return processor_->ExecuteQuery(query);
   }
 
  private:

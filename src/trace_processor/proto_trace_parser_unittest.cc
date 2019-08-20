@@ -70,7 +70,8 @@ using ::testing::UnorderedElementsAreArray;
 
 class MockEventTracker : public EventTracker {
  public:
-  MockEventTracker(TraceProcessorContext* context) : EventTracker(context) {}
+  explicit MockEventTracker(TraceProcessorContext* context)
+      : EventTracker(context) {}
   virtual ~MockEventTracker() = default;
 
   MOCK_METHOD9(PushSchedSwitch,
@@ -103,7 +104,7 @@ class MockEventTracker : public EventTracker {
 
 class MockProcessTracker : public ProcessTracker {
  public:
-  MockProcessTracker(TraceProcessorContext* context)
+  explicit MockProcessTracker(TraceProcessorContext* context)
       : ProcessTracker(context) {}
 
   MOCK_METHOD3(SetProcessMetadata,
@@ -122,7 +123,7 @@ class MockProcessTracker : public ProcessTracker {
 // the interactions with string interning/lookup to be overridden/inspected.
 class MockTraceStorage : public TraceStorage {
  public:
-  MockTraceStorage() : TraceStorage() {
+  MockTraceStorage() {
     ON_CALL(*this, InternString(_))
         .WillByDefault(Invoke([this](base::StringView str) {
           return TraceStorage::InternString(str);
@@ -139,7 +140,8 @@ class MockTraceStorage : public TraceStorage {
 
 class MockArgsTracker : public ArgsTracker {
  public:
-  MockArgsTracker(TraceProcessorContext* context) : ArgsTracker(context) {}
+  explicit MockArgsTracker(TraceProcessorContext* context)
+      : ArgsTracker(context) {}
 
   MOCK_METHOD4(AddArg,
                void(RowId row_id, StringId flat_key, StringId key, Variadic));
@@ -148,7 +150,8 @@ class MockArgsTracker : public ArgsTracker {
 
 class MockSliceTracker : public SliceTracker {
  public:
-  MockSliceTracker(TraceProcessorContext* context) : SliceTracker(context) {}
+  explicit MockSliceTracker(TraceProcessorContext* context)
+      : SliceTracker(context) {}
 
   MOCK_METHOD6(Begin,
                base::Optional<uint32_t>(int64_t timestamp,

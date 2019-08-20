@@ -93,7 +93,7 @@ TEST(PacketWriter, FilePacketWriter) {
       for_testing->set_str("abc");
     }));
 
-    EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+    EXPECT_TRUE(writer->WritePackets(packets));
   }
 
   fseek(f, 0, SEEK_SET);
@@ -121,7 +121,7 @@ TEST(PacketWriter, ZipPacketWriter) {
       for_testing->set_str("abc");
     }));
 
-    EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+    EXPECT_TRUE(writer->WritePackets(packets));
   }
 
   std::string s;
@@ -192,7 +192,7 @@ TEST(PacketWriter, ZipPacketWriter_ShouldCompress) {
       for (const TracePacket& packet : packets)
         uncompressed_size += packet.size();
 
-      EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+      EXPECT_TRUE(writer->WritePackets(packets));
     }
   }
 
@@ -250,7 +250,7 @@ TEST(PacketWriter, ZipPacketWriter_ShouldSplitPackets) {
         for_testing->set_str(s.data(), s.size());
       }));
 
-      EXPECT_TRUE(writer->WritePackets(std::move(packets)));
+      EXPECT_TRUE(writer->WritePackets(packets));
     }
   }
 

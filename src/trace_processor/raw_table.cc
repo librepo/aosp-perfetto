@@ -148,7 +148,8 @@ void RawTable::FormatSystraceArgs(NullTermStringView event_name,
     write_arg(SS::kNextPidFieldNumber - 1, write_value);
     write_arg(SS::kNextPrioFieldNumber - 1, write_value);
     return;
-  } else if (event_name == "sched_wakeup") {
+  }
+  if (event_name == "sched_wakeup") {
     using SW = protos::pbzero::SchedWakeupFtraceEvent;
     write_arg(SW::kCommFieldNumber - 1, write_value);
     write_arg(SW::kPidFieldNumber - 1, write_value);

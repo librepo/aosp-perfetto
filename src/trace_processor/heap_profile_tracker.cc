@@ -72,7 +72,7 @@ int64_t HeapProfileTracker::AddMapping(SourceMappingId id,
   NullTermStringView raw_build_id_str =
       context_->storage->GetString(raw_build_id);
   StringId build_id = empty_;
-  if (raw_build_id_str.size() > 0) {
+  if (!raw_build_id_str.empty()) {
     std::string hex_build_id =
         ToHex(raw_build_id_str.c_str(), raw_build_id_str.size());
     build_id = context_->storage->InternString(base::StringView(hex_build_id));
@@ -234,7 +234,7 @@ void HeapProfileTracker::AddAllocation(const SourceAllocation& alloc,
 }
 
 void HeapProfileTracker::StoreAllocation(SourceAllocation alloc) {
-  pending_allocs_.emplace_back(std::move(alloc));
+  pending_allocs_.emplace_back(alloc);
 }
 
 void HeapProfileTracker::CommitAllocations(const InternLookup* intern_lookup) {

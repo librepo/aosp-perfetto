@@ -49,7 +49,7 @@ using ::testing::StrEq;
 // ------------------------------
 // Declarations of helper classes
 // ------------------------------
-static constexpr auto kWaitEventTimeout = std::chrono::seconds(5);
+constexpr auto kWaitEventTimeout = std::chrono::seconds(5);
 
 struct WaitableTestEvent {
   std::mutex mutex_;
@@ -163,7 +163,7 @@ class PerfettoApiTest : public ::testing::Test {
   void TearDown() override { instance = nullptr; }
 
   template <typename DataSourceType>
-  TestDataSourceHandle* RegisterDataSource(std::string name) {
+  TestDataSourceHandle* RegisterDataSource(const std::string& name) {
     EXPECT_EQ(data_sources_.count(name), 0);
     TestDataSourceHandle* handle = &data_sources_[name];
     perfetto::DataSourceDescriptor dsd;

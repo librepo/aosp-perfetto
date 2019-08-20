@@ -85,7 +85,7 @@ inline bool ReadAndAdvance(const char** ptr, const char* end, T* out) {
 
 }  // namespace
 
-AndroidLogDataSource::AndroidLogDataSource(DataSourceConfig ds_config,
+AndroidLogDataSource::AndroidLogDataSource(const DataSourceConfig& ds_config,
                                            base::TaskRunner* task_runner,
                                            TracingSessionID session_id,
                                            std::unique_ptr<TraceWriter> writer)
@@ -360,7 +360,7 @@ bool AndroidLogDataSource::ParseBinaryEvent(
   if (!ReadAndAdvance(&buf, end, &eid))
     return false;
 
-  // TODO test events with 0 arguments. DNS.
+  // TODO(fmayer): test events with 0 arguments. DNS.
 
   const EventFormat* fmt = GetEventFormat(eid);
   if (!fmt) {

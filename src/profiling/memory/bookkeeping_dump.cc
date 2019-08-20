@@ -47,7 +47,7 @@ void WriteFixedInternings(TraceWriter* trace_writer) {
   interned_string->set_str(kEmptyString, 0);
 }
 
-void DumpState::WriteMap(const Interned<Mapping> map) {
+void DumpState::WriteMap(const Interned<Mapping>& map) {
   auto map_it_and_inserted = intern_state_->dumped_mappings_.emplace(map.id());
   if (map_it_and_inserted.second) {
     for (const Interned<std::string>& str : map->path_components)
@@ -68,7 +68,7 @@ void DumpState::WriteMap(const Interned<Mapping> map) {
   }
 }
 
-void DumpState::WriteFrame(Interned<Frame> frame) {
+void DumpState::WriteFrame(const Interned<Frame>& frame) {
   WriteMap(frame->mapping);
   WriteFunctionNameString(frame->function_name);
   bool inserted;

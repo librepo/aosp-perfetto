@@ -82,8 +82,8 @@ class TraceBufferTest : public testing::Test {
             &packet,
             sequence_properties ? sequence_properties
                                 : &ignored_sequence_properties,
-            previous_packet_dropped ? previous_packet_dropped
-                                    : &ignored_previous_packet_dropped)) {
+            *previous_packet_dropped ? previous_packet_dropped
+                                     : &ignored_previous_packet_dropped)) {
       return fragments;
     }
     for (const Slice& slice : packet.slices())

@@ -126,7 +126,7 @@ void ConsumerIPCService::Flush(const protos::FlushRequest& req,
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   auto callback = [weak_this, it](bool success) {
     if (weak_this)
-      weak_this->OnFlushCallback(success, std::move(it));
+      weak_this->OnFlushCallback(success, it);
   };
   GetConsumerForCurrentRequest()->service_endpoint->Flush(req.timeout_ms(),
                                                           std::move(callback));
@@ -184,7 +184,7 @@ void ConsumerIPCService::ObserveEvents(const protos::ObserveEventsRequest& req,
 
   // If no events are to be observed, close the stream immediately so that the
   // client can clean up.
-  if (req.events_to_observe().size() == 0)
+  if (req.events_to_observe().empty())
     remote_consumer->CloseObserveEventsResponseStream();
 }
 
@@ -199,7 +199,7 @@ void ConsumerIPCService::QueryServiceState(
   auto callback = [weak_this, it](bool success,
                                   const TracingServiceState& svc_state) {
     if (weak_this)
-      weak_this->OnQueryServiceCallback(success, svc_state, std::move(it));
+      weak_this->OnQueryServiceCallback(success, svc_state, it);
   };
   remote_consumer->service_endpoint->QueryServiceState(callback);
 }

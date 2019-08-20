@@ -179,7 +179,7 @@ void TypedProtoDecoderBase::ParseAllFields() {
     Field* fld = &fields_[field_id];
     if (PERFETTO_LIKELY(!fld->valid())) {
       // This is the first time we see this field.
-      *fld = std::move(res.field);
+      *fld = res.field;
     } else {
       // Repeated field case.
       // In this case we need to:
@@ -197,7 +197,7 @@ void TypedProtoDecoderBase::ParseAllFields() {
         PERFETTO_DCHECK(size_ < capacity_);
       }
       fields_[size_++] = *fld;
-      *fld = std::move(res.field);
+      *fld = res.field;
     }
   }
   read_ptr_ = res.next;

@@ -46,9 +46,9 @@ constexpr auto kMappingLoadBias = 456;
 // values.
 constexpr auto kCallstackId = 1ull << 34;
 
-static constexpr auto kFrameRelPc = 567;
-static constexpr char kBuildIDName[] = "[build id]";
-static constexpr char kBuildIDHexName[] = "5b6275696c642069645d";
+constexpr auto kFrameRelPc = 567;
+constexpr char kBuildIDName[] = "[build id]";
+constexpr char kBuildIDHexName[] = "5b6275696c642069645d";
 
 using ::testing::ElementsAre;
 

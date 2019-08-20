@@ -77,7 +77,7 @@ uint32_t CounterDefinitionsTable::EstimateCost(const QueryConstraints& qc) {
   // exaclty one row for sure so make the cost 1.
   if (eq_name && eq_ref && eq_ref_type)
     return 1;
-  else if (eq_name && eq_ref)
+  if (eq_name && eq_ref)
     return 10;
   else if (eq_name)
     return 100;

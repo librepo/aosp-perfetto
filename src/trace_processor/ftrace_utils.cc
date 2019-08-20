@@ -28,7 +28,7 @@ namespace ftrace_utils {
 
 namespace {
 struct FtraceTime {
-  FtraceTime(int64_t ns)
+  explicit FtraceTime(int64_t ns)
       : secs(ns / 1000000000LL), micros((ns - secs * 1000000000LL) / 1000) {}
 
   const int64_t secs;
@@ -53,7 +53,8 @@ TaskState::TaskState(const char* state_str) {
       // No other character should be encountered after '+'.
       invalid_char = true;
       break;
-    } else if (c == '+') {
+    }
+    if (c == '+') {
       state_ |= kMaxState;
       continue;
     }
@@ -69,10 +70,9 @@ TaskState::TaskState(const char* state_str) {
         // We should not encounter R if we already have set other atoms.
         invalid_char = true;
         break;
-      } else {
-        is_runnable = true;
-        continue;
       }
+      is_runnable = true;
+      continue;
     }
 
     if (c == 'S')

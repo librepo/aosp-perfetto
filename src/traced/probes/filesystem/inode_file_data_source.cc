@@ -56,7 +56,7 @@ std::string DbgFmt(const std::vector<std::string>& values) {
 
 class StaticMapDelegate : public FileScanner::Delegate {
  public:
-  StaticMapDelegate(
+  explicit StaticMapDelegate(
       std::map<BlockDeviceID, std::unordered_map<Inode, InodeMapValue>>* map)
       : map_(map) {}
   ~StaticMapDelegate() {}
@@ -101,7 +101,7 @@ void InodeFileDataSource::FillInodeEntry(InodeFileMap* destination,
 }
 
 InodeFileDataSource::InodeFileDataSource(
-    DataSourceConfig ds_config,
+    const DataSourceConfig& ds_config,
     base::TaskRunner* task_runner,
     TracingSessionID session_id,
     std::map<BlockDeviceID, std::unordered_map<Inode, InodeMapValue>>*
@@ -253,7 +253,7 @@ void InodeFileDataSource::OnInodes(
                 PERFETTO_DLOG("Giving up filesystem scan.");
                 return;
               }
-              weak_this.get()->FindMissingInodes();
+              weak_this->FindMissingInodes();
             },
             scan_delay_ms_);
       }
@@ -388,7 +388,7 @@ void InodeFileDataSource::FindMissingInodes() {
   for (auto& p : missing_inodes_)
     AddRootsForBlockDevice(p.first, &roots);
 
-  PERFETTO_DCHECK(file_scanner_.get() == nullptr);
+  PERFETTO_DCHECK(file_scanner_ == nullptr);
   auto weak_this = GetWeakPtr();
   PERFETTO_DLOG("Starting scan of %s", DbgFmt(roots).c_str());
   file_scanner_ = std::unique_ptr<FileScanner>(new FileScanner(

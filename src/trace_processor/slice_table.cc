@@ -80,7 +80,7 @@ uint32_t SliceTable::EstimateCost(const QueryConstraints& qc) {
   // ref + ref_type + ts + depth is a unique key. others are estimates.
   if (eq_ref && eq_ref_type && eq_ts && eq_depth)
     return 1;
-  else if (eq_ref && eq_ref_type && eq_ts)
+  if (eq_ref && eq_ref_type && eq_ts)
     return 10;
   else if (eq_ts && eq_name)
     return 10;

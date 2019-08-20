@@ -208,11 +208,8 @@ bool SharedMemoryABI::TryPartitionPage(size_t page_idx, PageLayout layout) {
   uint32_t expected_layout = 0;  // Free page.
   uint32_t next_layout = (layout << kLayoutShift) & kLayoutMask;
   PageHeader* phdr = page_header(page_idx);
-  if (!phdr->layout.compare_exchange_strong(expected_layout, next_layout,
-                                            std::memory_order_acq_rel)) {
-    return false;
-  }
-  return true;
+  return phdr->layout.compare_exchange_strong(expected_layout, next_layout,
+                                              std::memory_order_acq_rel);
 }
 
 uint32_t SharedMemoryABI::GetFreeChunks(size_t page_idx) {

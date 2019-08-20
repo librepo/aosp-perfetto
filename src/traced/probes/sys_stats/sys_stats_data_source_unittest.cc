@@ -215,7 +215,7 @@ class SysStatsDataSourceTest : public ::testing::Test {
     return instance;
   }
 
-  void Poller(SysStatsDataSource* ds, std::function<void()> checkpoint) {
+  void Poller(SysStatsDataSource* ds, const std::function<void()>& checkpoint) {
     if (ds->tick_for_testing())
       checkpoint();
     else

@@ -144,7 +144,7 @@ class PERFETTO_EXPORT Message {
   }
 
   void AppendString(uint32_t field_id, const char* str);
-  void AppendBytes(uint32_t field_id, const void* value, size_t size);
+  void AppendBytes(uint32_t field_id, const void* src, size_t size);
 
   // Append raw bytes for a field, using the supplied |ranges| to
   // copy from |num_ranges| individual buffers.

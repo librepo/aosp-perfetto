@@ -18,6 +18,7 @@
 #include <unistd.h>
 #include <array>
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include <getopt.h>
@@ -140,7 +141,7 @@ int StartChildHeapprofd(pid_t target_pid,
   base::UnixTaskRunner task_runner;
   base::Watchdog::GetInstance()->Start();  // crash on exceedingly long tasks
   HeapprofdProducer producer(HeapprofdMode::kChild, &task_runner);
-  producer.SetTargetProcess(target_pid, target_cmdline,
+  producer.SetTargetProcess(target_pid, std::move(target_cmdline),
                             std::move(inherited_sock_fd));
   producer.ConnectWithRetries(GetProducerSocket());
   producer.ScheduleActiveDataSourceWatchdog();
