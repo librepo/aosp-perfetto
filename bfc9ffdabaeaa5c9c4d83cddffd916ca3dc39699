@@ -93,6 +93,30 @@
     },
     {
       "key": {
+        "uuid": "aa1c50ef_cdc2d7d3",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-20T14:19:30Z",
+      "side": 1,
+      "message": "(argh, strike the \"within\".. not necessary :))",
+      "parentUuid": "a7f1313d_6b08c9a7",
+      "range": {
+        "startLine": 563,
+        "startChar": 9,
+        "endLine": 565,
+        "endChar": 43
+      },
+      "revId": "bfc9ffdabaeaa5c9c4d83cddffd916ca3dc39699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee9fe186_d13a648e",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
