@@ -19,6 +19,7 @@
 #include <ctype.h>
 #include <string.h>
 #include <algorithm>
+#include <utility>
 
 #include "perfetto/base/logging.h"
 
@@ -155,7 +156,7 @@ SqliteTable::Column::Column(size_t index,
                             std::string name,
                             ColumnType type,
                             bool hidden)
-    : index_(index), name_(name), type_(type), hidden_(hidden) {}
+    : index_(index), name_(std::move(name)), type_(type), hidden_(hidden) {}
 
 SqliteTable::Schema::Schema(std::vector<Column> columns,
                             std::vector<size_t> primary_keys)

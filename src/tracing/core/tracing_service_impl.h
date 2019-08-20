@@ -537,7 +537,7 @@ class TracingServiceImpl : public TracingService {
   void DisableTracingNotifyConsumerAndFlushFile(TracingSession*);
   void PeriodicFlushTask(TracingSessionID, bool post_next_only);
   void CompleteFlush(TracingSessionID tsid,
-                     ConsumerEndpoint::FlushCallback callback,
+                     const ConsumerEndpoint::FlushCallback& callback,
                      bool success);
   void ScrapeSharedMemoryBuffers(TracingSession* tracing_session,
                                  ProducerEndpointImpl* producer);

@@ -58,7 +58,7 @@ std::set<GroupAndName> ReadEventsInGroupFromFs(
 
 std::pair<std::string, std::string> EventToStringGroupAndName(
     const std::string& event) {
-  auto slash_pos = event.find("/");
+  auto slash_pos = event.find('/');
   if (slash_pos == std::string::npos)
     return std::make_pair("", event);
   return std::make_pair(event.substr(0, slash_pos),
@@ -392,11 +392,7 @@ size_t ComputeCpuBufferSizeInPages(size_t requested_buffer_size_kb) {
 
 FtraceConfigMuxer::FtraceConfigMuxer(FtraceProcfs* ftrace,
                                      ProtoTranslationTable* table)
-    : ftrace_(ftrace),
-      table_(table),
-      current_state_(),
-      filters_(),
-      configs_() {}
+    : ftrace_(ftrace), table_(table) {}
 FtraceConfigMuxer::~FtraceConfigMuxer() = default;
 
 FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
@@ -573,7 +569,7 @@ void FtraceConfigMuxer::UpdateAtrace(const FtraceConfig& request) {
     args.push_back(category);
   if (!request.atrace_apps().empty()) {
     args.push_back("-a");
-    std::string arg = "";
+    std::string arg;
     for (const auto& app : request.atrace_apps()) {
       arg += app;
       if (app != request.atrace_apps().back())

@@ -15,6 +15,7 @@
  */
 
 #include <limits>
+#include <utility>
 
 #include <stdint.h>
 
@@ -63,7 +64,7 @@ base::Optional<uint32_t> SliceTracker::Begin(int64_t timestamp,
 
   MaybeCloseStack(timestamp, &stacks_[{ref, ref_type}]);
   return StartSlice(timestamp, kPendingDuration, ref, ref_type, category, name,
-                    args_callback);
+                    std::move(args_callback));
 }
 
 base::Optional<uint32_t> SliceTracker::Scoped(int64_t timestamp,
@@ -83,7 +84,7 @@ base::Optional<uint32_t> SliceTracker::Scoped(int64_t timestamp,
   PERFETTO_DCHECK(duration >= 0);
   MaybeCloseStack(timestamp, &stacks_[{ref, ref_type}]);
   return StartSlice(timestamp, duration, ref, ref_type, category, name,
-                    args_callback);
+                    std::move(args_callback));
 }
 
 base::Optional<uint32_t> SliceTracker::StartSlice(
@@ -93,7 +94,7 @@ base::Optional<uint32_t> SliceTracker::StartSlice(
     RefType ref_type,
     StringId category,
     StringId name,
-    SetArgsCallback args_callback) {
+    const SetArgsCallback& args_callback) {
   auto* stack = &stacks_[{ref, ref_type}];
   auto* slices = context_->storage->mutable_nestable_slices();
 

@@ -18,6 +18,7 @@
 
 #include <inttypes.h>
 #include <unordered_map>
+#include <utility>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
@@ -99,7 +100,7 @@ util::Status FuchsiaTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
                            data.get() + size);
     return util::OkStatus();
   }
-  if (leftover_bytes_.size() > 0) {
+  if (!leftover_bytes_.empty()) {
     // There is a record starting from leftover bytes.
     if (leftover_bytes_.size() < 8) {
       // Header was previously incomplete, but we have enough now.
@@ -506,7 +507,7 @@ void FuchsiaTraceTokenizer::ParseRecord(TraceBlobView tbv) {
 void FuchsiaTraceTokenizer::RegisterProvider(uint32_t provider_id,
                                              std::string name) {
   std::unique_ptr<ProviderInfo> provider(new ProviderInfo());
-  provider->name = name;
+  provider->name = std::move(name);
   current_provider_ = provider.get();
   providers_[provider_id] = std::move(provider);
 }

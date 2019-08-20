@@ -220,8 +220,7 @@ std::shared_ptr<Client> Client::CreateAndHandshake(
   // note: the shared_ptr will retain a copy of the unhooked_allocator
   return std::allocate_shared<Client>(unhooked_allocator, std::move(sock),
                                       client_config, std::move(shmem.value()),
-                                      std::move(sampler), getpid(),
-                                      FindMainThreadStack());
+                                      sampler, getpid(), FindMainThreadStack());
 }
 
 Client::Client(base::UnixSocketRaw sock,
@@ -231,7 +230,7 @@ Client::Client(base::UnixSocketRaw sock,
                pid_t pid_at_creation,
                const char* main_thread_stack_base)
     : client_config_(client_config),
-      sampler_(std::move(sampler)),
+      sampler_(sampler),
       sock_(std::move(sock)),
       main_thread_stack_base_(main_thread_stack_base),
       shmem_(std::move(shmem)),

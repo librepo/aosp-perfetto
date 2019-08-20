@@ -58,7 +58,7 @@ class AndroidLogDataSource : public ProbesDataSource {
   };
   static constexpr int kTypeId = 6;
 
-  AndroidLogDataSource(DataSourceConfig,
+  AndroidLogDataSource(const DataSourceConfig&,
                        base::TaskRunner*,
                        TracingSessionID,
                        std::unique_ptr<TraceWriter> writer);

@@ -79,7 +79,7 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
 void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   connected_ = false;
-  PERFETTO_DFATAL("Producer::OnDisconnect not implemented");  // TODO.
+  PERFETTO_DFATAL("Producer::OnDisconnect not implemented");  // TODO(fmayer): .
 }
 
 void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
@@ -162,7 +162,7 @@ void TracingMuxerImpl::ConsumerImpl::OnDisconnect() {
   // the consumer vector.
   connected_ = false;
 
-  // TODO notify the client somehow.
+  // TODO(fmayer): notify the client somehow.
 }
 
 void TracingMuxerImpl::ConsumerImpl::OnTracingDisabled() {
@@ -355,7 +355,7 @@ void TracingMuxerImpl::TracingSessionImpl::ReadTrace(ReadTraceCallback cb) {
   auto* muxer = muxer_;
   auto session_id = session_id_;
   muxer->task_runner_->PostTask([muxer, session_id, cb] {
-    muxer->ReadTracingSessionData(session_id, std::move(cb));
+    muxer->ReadTracingSessionData(session_id, cb);
   });
 }
 
@@ -717,7 +717,8 @@ void TracingMuxerImpl::StartTracingSession(TracingSessionGlobalID session_id) {
                                       std::move(consumer->trace_fd_));
   }
 
-  // TODO implement support for the deferred-start + fast-triggering case.
+  // TODO(fmayer): implement support for the deferred-start + fast-triggering
+  // case.
 }
 
 void TracingMuxerImpl::StopTracingSession(TracingSessionGlobalID session_id) {

@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#include <utility>
 #include <vector>
 
 #include <gmock/gmock.h>
@@ -27,7 +28,7 @@ namespace {
 
 class SetFlagOnDestruct {
  public:
-  SetFlagOnDestruct(bool* flag) : flag_(flag) {}
+  explicit SetFlagOnDestruct(bool* flag) : flag_(flag) {}
   ~SetFlagOnDestruct() { *flag_ = true; }
 
   bool* flag_;
@@ -47,7 +48,7 @@ TEST(NoDestructorTest, DoesNotDestruct) {
 class NonTrivial {
  public:
   NonTrivial(std::vector<int> v, std::unique_ptr<int> p)
-      : vec_(v), ptr_(std::move(p)) {}
+      : vec_(std::move(v)), ptr_(std::move(p)) {}
 
   std::vector<int> vec_;
   std::unique_ptr<int> ptr_;

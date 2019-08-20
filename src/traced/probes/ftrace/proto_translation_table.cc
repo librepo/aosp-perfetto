@@ -20,6 +20,7 @@
 #include <sys/utsname.h>
 
 #include <algorithm>
+#include <utility>
 
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/protozero/proto_utils.h"
@@ -301,7 +302,8 @@ bool InferFtraceType(const std::string& type_and_name,
     if (size == 4) {
       *out = kFtraceInode32;
       return true;
-    } else if (size == 8) {
+    }
+    if (size == 8) {
       *out = kFtraceInode64;
       return true;
     }
@@ -311,7 +313,8 @@ bool InferFtraceType(const std::string& type_and_name,
     if (size == 4) {
       *out = kFtraceDevId32;
       return true;
-    } else if (size == 8) {
+    }
+    if (size == 8) {
       *out = kFtraceDevId64;
       return true;
     }
@@ -332,7 +335,8 @@ bool InferFtraceType(const std::string& type_and_name,
   if (size == 1 && is_signed) {
     *out = kFtraceInt8;
     return true;
-  } else if (size == 1 && !is_signed) {
+  }
+  if (size == 1 && !is_signed) {
     *out = kFtraceUint8;
     return true;
   } else if (size == 2 && is_signed) {
@@ -461,7 +465,7 @@ ProtoTranslationTable::ProtoTranslationTable(
       events_(BuildEventsVector(events)),
       largest_id_(events_.size() - 1),
       common_fields_(std::move(common_fields)),
-      ftrace_page_header_spec_(ftrace_page_header_spec) {
+      ftrace_page_header_spec_(std::move(ftrace_page_header_spec)) {
   for (const Event& event : events) {
     group_and_name_to_event_[GroupAndName(event.group, event.name)] =
         &events_.at(event.ftrace_event_id);

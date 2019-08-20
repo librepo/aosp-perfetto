@@ -73,7 +73,7 @@ TEST(InternerStringTest, Copy) {
   {
     Interned<std::string> interned_str = interner.Intern("foo");
     {
-      Interned<std::string> interned_str2(interned_str);
+      const Interned<std::string>& interned_str2(interned_str);
       ASSERT_EQ(interner.entry_count_for_testing(), 1);
       ASSERT_EQ(interned_str2.data(), "foo");
     }
@@ -100,7 +100,7 @@ TEST(InternerStringTest, CopyAssign) {
   {
     Interned<std::string> interned_str = interner.Intern("foo");
     {
-      Interned<std::string> interned_str2 = interned_str;
+      const Interned<std::string>& interned_str2 = interned_str;
       ASSERT_EQ(interner.entry_count_for_testing(), 1);
       ASSERT_EQ(interned_str2.data(), "foo");
     }

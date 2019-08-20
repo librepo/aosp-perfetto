@@ -55,7 +55,7 @@ std::string GetNameFromTypeAndName(const std::string& type_and_name);
 
 // Allow gtest to pretty print FtraceEvent::Field.
 ::std::ostream& operator<<(::std::ostream& os, const FtraceEvent::Field&);
-void PrintTo(const FtraceEvent::Field& args, ::std::ostream* os);
+void PrintTo(const FtraceEvent::Field& field, ::std::ostream* os);
 
 // Parses only the body (i.e. contents of format) of an ftrace event format
 // file, e.g.

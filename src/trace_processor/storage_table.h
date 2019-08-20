@@ -40,7 +40,7 @@ class StorageTable : public SqliteTable {
     int Filter(const QueryConstraints& qc, sqlite3_value** argv) override;
     int Next() override;
     int Eof() override;
-    int Column(sqlite3_context*, int N) override;
+    int Column(sqlite3_context*, int raw_col) override;
 
    private:
     std::unique_ptr<RowIterator> iterator_;

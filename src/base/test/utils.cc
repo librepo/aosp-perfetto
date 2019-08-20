@@ -48,7 +48,7 @@ std::string GetTestDataPath(const std::string& path) {
   buf[bytes] = 0;
   std::string self_path = std::string(buf);
   // Cut binary name.
-  self_path = self_path.substr(0, self_path.find_last_of("/"));
+  self_path = self_path.substr(0, self_path.find_last_of('/'));
   return self_path + "/../../test/data/" + path;
 #else
   // TODO(hjd): Implement on MacOS/Windows

@@ -82,7 +82,7 @@ class TraceProcessorImpl : public TraceProcessor {
 // The pointer implementation of TraceProcessor::Iterator.
 class TraceProcessor::IteratorImpl {
  public:
-  IteratorImpl(TraceProcessorImpl* impl,
+  IteratorImpl(TraceProcessorImpl* trace_processor,
                sqlite3* db,
                ScopedStmt,
                uint32_t column_count,

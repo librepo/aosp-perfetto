@@ -31,7 +31,8 @@ using ::testing::SaveArg;
 
 class MockSliceTracker : public SliceTracker {
  public:
-  MockSliceTracker(TraceProcessorContext* context) : SliceTracker(context) {}
+  explicit MockSliceTracker(TraceProcessorContext* context)
+      : SliceTracker(context) {}
   virtual ~MockSliceTracker() = default;
 
   MOCK_METHOD6(Begin,

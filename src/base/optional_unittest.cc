@@ -63,8 +63,8 @@ class TestObject {
         move_ctors_count_(other.move_ctors_count_) {}
 
   TestObject(TestObject&& other)
-      : foo_(std::move(other.foo_)),
-        bar_(std::move(other.bar_)),
+      : foo_(other.foo_),
+        bar_(other.bar_),
         state_(State::MOVE_CONSTRUCTED),
         move_ctors_count_(other.move_ctors_count_ + 1) {
     other.state_ = State::MOVED_FROM;
@@ -125,7 +125,7 @@ class NonTriviallyDestructible {
 class DeletedDefaultConstructor {
  public:
   DeletedDefaultConstructor() = delete;
-  DeletedDefaultConstructor(int foo) : foo_(foo) {}
+  explicit DeletedDefaultConstructor(int foo) : foo_(foo) {}
 
   int foo() const { return foo_; }
 
@@ -286,7 +286,7 @@ TEST(OptionalTest, ValueConstructor) {
 TEST(OptionalTest, MoveConstructor) {
   {
     constexpr Optional<float> first(0.1f);
-    constexpr Optional<float> second(std::move(first));
+    constexpr Optional<float> second(first);
 
     EXPECT_TRUE(second.has_value());
     EXPECT_EQ(second.value(), 0.1f);
@@ -330,7 +330,7 @@ TEST(OptionalTest, MoveConstructor) {
 
   {
     Optional<DeletedMove> first(in_place, 42);
-    Optional<DeletedMove> second(std::move(first));
+    Optional<DeletedMove> second(first);
 
     EXPECT_TRUE(second.has_value());
     EXPECT_EQ(42, second->foo());
@@ -354,7 +354,7 @@ TEST(OptionalTest, MoveConstructor) {
 TEST(OptionalTest, MoveValueConstructor) {
   {
     constexpr float value = 0.1f;
-    constexpr Optional<float> o(std::move(value));
+    constexpr Optional<float> o(value);
 
     EXPECT_TRUE(o);
     EXPECT_EQ(0.1f, o.value());
@@ -362,7 +362,7 @@ TEST(OptionalTest, MoveValueConstructor) {
 
   {
     float value = 0.1f;
-    Optional<float> o(std::move(value));
+    Optional<float> o(value);
 
     EXPECT_TRUE(o);
     EXPECT_EQ(0.1f, o.value());
@@ -554,7 +554,7 @@ TEST(OptionalTest, ForwardConstructor) {
 
   {
     struct Test {
-      Test(int) {}  // NOLINT(runtime/explicit)
+      explicit Test(int) {}  // NOLINT(runtime/explicit)
     };
     // If T is convertible from U, it is not marked as explicit.
     static_assert(std::is_convertible<int, Test>::value,
@@ -753,7 +753,7 @@ TEST(OptionalTest, AssignObject_rvalue) {
   {
     Optional<DeletedMove> a(in_place, 42);
     Optional<DeletedMove> b;
-    b = std::move(a);
+    b = a;
 
     EXPECT_TRUE(!!a);
     EXPECT_TRUE(!!b);
@@ -763,7 +763,7 @@ TEST(OptionalTest, AssignObject_rvalue) {
   {
     Optional<DeletedMove> a(in_place, 42);
     Optional<DeletedMove> b(in_place, 1);
-    b = std::move(a);
+    b = a;
 
     EXPECT_TRUE(!!a);
     EXPECT_TRUE(!!b);
@@ -1924,7 +1924,7 @@ TEST(OptionalTest, MakeOptional) {
     EXPECT_EQ(32.f, *o);
 
     float value = 3.f;
-    o = base::make_optional(std::move(value));
+    o = base::make_optional(value);
     EXPECT_TRUE(o);
     EXPECT_EQ(3.f, *o);
   }

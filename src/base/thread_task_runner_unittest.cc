@@ -97,7 +97,8 @@ TEST_F(ThreadTaskRunnerTest, MovableOwnership) {
 // including those that have been moved-from.
 class DestructorThreadChecker {
  public:
-  DestructorThreadChecker(ThreadChecker checker) : checker_(checker) {}
+  explicit DestructorThreadChecker(const ThreadChecker& checker)
+      : checker_(checker) {}
   DestructorThreadChecker(const DestructorThreadChecker&) = default;
   DestructorThreadChecker& operator=(const DestructorThreadChecker&) = default;
   DestructorThreadChecker(DestructorThreadChecker&&) = default;

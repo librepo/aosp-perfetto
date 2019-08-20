@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <fstream>
 #include <functional>
+#include <utility>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_splitter.h"
@@ -263,7 +264,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   InitializeSqlite(db);
   CreateBuiltinTables(db);
   CreateBuiltinViews(db);
-  db_.reset(std::move(db));
+  db_.reset(db);
 
   context_.config = cfg;
   context_.storage.reset(new TraceStorage());
@@ -390,7 +391,7 @@ util::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
     return util::OkStatus();
   }
 
-  auto sep_idx = path.rfind("/");
+  auto sep_idx = path.rfind('/');
   std::string basename =
       sep_idx == std::string::npos ? path : path.substr(sep_idx + 1);
 
@@ -460,7 +461,7 @@ TraceProcessor::IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,
       db_(db),
       stmt_(std::move(stmt)),
       column_count_(column_count),
-      status_(status),
+      status_(std::move(status)),
       sql_stats_row_(sql_stats_row) {}
 
 TraceProcessor::IteratorImpl::~IteratorImpl() {

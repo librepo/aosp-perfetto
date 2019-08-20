@@ -41,7 +41,8 @@ void FilteredRowIndex::IntersectRows(std::vector<uint32_t> rows) {
     auto end = std::lower_bound(begin, rows.end(), end_row_);
     rows_.insert(rows_.end(), begin, end);
     return;
-  } else if (mode_ == kRowVector) {
+  }
+  if (mode_ == kRowVector) {
     std::vector<uint32_t> intersected;
     std::set_intersection(rows_.begin(), rows_.end(), rows.begin(), rows.end(),
                           std::back_inserter(intersected));

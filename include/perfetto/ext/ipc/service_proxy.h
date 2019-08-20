@@ -73,7 +73,7 @@ class ServiceProxy {
   // Called by ClientImpl.
   // |reply_args| == nullptr means request failure.
   void EndInvoke(RequestID,
-                 std::unique_ptr<ProtoMessage> reply_arg,
+                 std::unique_ptr<ProtoMessage> result,
                  bool has_more);
 
   // Called by ClientImpl.

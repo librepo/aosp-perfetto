@@ -30,7 +30,7 @@ namespace {
 
 std::string RunTemplateReplace(
     const std::string& str,
-    std::unordered_map<std::string, std::string> subs) {
+    const std::unordered_map<std::string, std::string>& subs) {
   std::string out;
   EXPECT_EQ(TemplateReplace(str, subs, &out), 0);
   return out;
