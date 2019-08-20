@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b68723b_3c6d8e19",
+        "filename": "src/trace_processor/db/row_map.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b7ed0aa_747149f8",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dce7d2e_90b3cc76",
         "filename": "src/trace_processor/db/row_map.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-17T06:55:48Z",
       "side": 1,
       "message": "not sure you should rely  on the fact that the lambda is called sequentially. Can you use the passed arg instead?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c4a711_990ddd18",
+        "filename": "src/trace_processor/db/row_map.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "Unfortunately not. I need the actual index rather than the row to update the bitvector.\n\nAs a parallel, if we did switch BitVector to And instead of UpdateSetBits, maybe we could do something better here.",
+      "parentUuid": "9dce7d2e_90b3cc76",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bf1c9a8b_e7e64a1f",
+        "filename": "src/trace_processor/db/row_map.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f46a511f_a8667d36",
+      "range": {
+        "startLine": 50,
+        "startChar": 65,
+        "endLine": 50,
+        "endChar": 66
+      },
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c89eceb_c4f11ab0",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f8ef4a12_97cefc9d",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c89eceb_c4f11ab0",
+      "range": {
+        "startLine": 30,
+        "startChar": 60,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7362ad84_27b0f82e",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 3
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "028f6c36_0fc28424",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7362ad84_27b0f82e",
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "939576f2_e023dbb9",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 3
@@ -125,6 +239,24 @@
       "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014de893_f044049d",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "939576f2_e023dbb9",
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "01c77fb4_d2bbe3ac",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32cc6eed_49cb92fa",
+      "range": {
+        "startLine": 96,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a10756b_e8785acb",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 3
@@ -162,6 +318,30 @@
       "writtenOn": "2019-08-17T06:55:48Z",
       "side": 1,
       "message": "why the \u0027!\u0027? Don\u0027t you want to keep it if p(i) returns true?",
+      "range": {
+        "startLine": 104,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d445fa80_7f1998e0",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "We\u0027re removing rows where p(i) returns true. This is to match the behavior of remove_if.",
+      "parentUuid": "2a10756b_e8785acb",
       "range": {
         "startLine": 104,
         "startChar": 27,
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "7e903562_47d8b35e",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef659dd0_28892b2c",
+      "range": {
+        "startLine": 115,
+        "startChar": 14,
+        "endLine": 115,
+        "endChar": 16
+      },
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fda3a38_ecaa821a",
         "filename": "src/trace_processor/db/row_map_unittest.cc",
         "patchSetId": 3
@@ -208,6 +412,24 @@
       "writtenOn": "2019-08-17T06:55:48Z",
       "side": 1,
       "message": "we definitely  need  a test case that  covers Apply() for all 4 possible cases. That\u0027s the most likely thing that can be screwed up here.",
+      "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f6fc2b_b07118a7",
+        "filename": "src/trace_processor/db/row_map_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-20T17:34:26Z",
+      "side": 1,
+      "message": "We do cover all the 4 cases - we have two value parameters and two test-cases.",
+      "parentUuid": "3fda3a38_ecaa821a",
       "revId": "2fc667fdfeed624d51e7435046fcf9fe21319ed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
