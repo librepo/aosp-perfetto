@@ -1,0 +1,574 @@
+import {Adb, AdbMsg, AdbStream, CmdType} from './adb_interfaces';
+
+const textEncoder = new TextEncoder();
+const textDecoder = new TextDecoder();
+
+const VERSION_WITH_CHECKSUM = 0x01000000;
+const VERSION_NO_CHECKSUM = 0x01000001;
+const DEFAULT_MAX_PAYLOAD_BYTES = 256 * 1024;
+
+enum AdbState {
+  DISCONNECTED = 0,
+  AUTH_STEP1 = 1,
+  AUTH_STEP2 = 2,
+  AUTH_STEP3 = 3,
+  CONNECTED = 2,
+}
+
+enum AuthCmd {
+  TOKEN = 1,
+  SIGNATURE = 2,
+  RSAPUBLICKEY = 3,
+}
+
+/*
+This class is a typescript basic implementation of adb that only supports shell
+command. It is used to send the start tracing command to the connected android
+device, and to automatically pull the trace after the end of the recording.
+It works through the webUSB API.
+A brief description of how it works is the following:
+ - All starts with findAndConnect, that shows a dialog with a list of connected
+   devices. Once one is selected the authentication begins. The authentication
+   has to pass different steps, as described in the "handeAuthentication"
+   method.
+ - A Message handler loop is executed to keep receiving the messages, and mimic
+   a sort of listener.
+ - All the messages received from the device are passed to "onMessage" that is
+   implemented as a state machine.
+ - When a new shell is established, it becomes an AdbStream, and is kept in the
+   "streams" map. Each time a message from the device is for a specific
+   previously opened stream, the "onMessage" function will forward it to the
+   stream (identified by a number).
+*/
+export class AdbImpl implements Adb {
+  private onConnected = () => {};
+  private filter = {
+    classCode: 255,    // USB vendor specific code
+    subclassCode: 66,  // Android vendor specific subclass
+    protocolCode: 1    // Adb protocol
+  };
+  private state: AdbState = AdbState.DISCONNECTED;
+  streams = new Map<number, AdbStream>();
+  private lastStreamId = 0;
+  private dev!: USBDevice;
+  private devProps = '';
+  private key?: CryptoKeyPair;
+  private usbReadEndpoint = -1;
+  private usbWriteEpEndpoint = -1;
+  private maxPayload = DEFAULT_MAX_PAYLOAD_BYTES;
+
+  // Devices after Dec 2017 don't use checksum. This will be auto-detected
+  // during the connection.
+  private useChecksum = false;
+
+  async findDevice() {
+    return navigator.usb.requestDevice({filters: [this.filter]});
+  }
+
+  async findAndConnect() {
+    this.connect(await this.findDevice());
+  }
+
+  async connect(device: USBDevice): Promise<void> {
+    this.dev = device;
+    await this.dev.open();
+    this.key = await AdbImpl.initKey();
+
+    const {cfgValue, usbIfaceNumber} = this.findInterfaceAndEndpoint();
+
+    console.assert(usbIfaceNumber >= 0);
+    console.assert(this.usbReadEndpoint >= 0 && this.usbWriteEpEndpoint >= 0);
+
+    await this.dev.selectConfiguration(cfgValue);
+    await this.dev.claimInterface(usbIfaceNumber);
+
+    // USB connected, now let's authenticate.
+    const VERSION =
+        this.useChecksum ? VERSION_WITH_CHECKSUM : VERSION_NO_CHECKSUM;
+    this.state = AdbState.AUTH_STEP1;
+    await this.send('CNXN', VERSION, this.maxPayload, 'host:1:UsbADB');
+
+    // This will start a message handler loop.
+    this.receiveDeviceMessages();
+
+    // The promise will be resolved after the handshake.
+    return new Promise<void>((resolve, _) => this.onConnected = resolve);
+  }
+
+  findInterfaceAndEndpoint() {
+    let cfgValue = -1;
+    let usbIfaceNumber = -1;
+    let endpoints = undefined;
+
+    for (const cfg of this.dev.configurations) {
+      for (const ifc of cfg.interfaces) {
+        for (const alt of ifc.alternates) {
+          if (alt.interfaceClass === this.filter.classCode &&
+              alt.interfaceSubclass === this.filter.subclassCode &&
+              alt.interfaceProtocol === this.filter.protocolCode) {
+            cfgValue = cfg.configurationValue;
+            usbIfaceNumber = ifc.interfaceNumber;
+            endpoints = alt.endpoints;
+            break;
+          }  // if (alternate)
+        }    // for (interface.alternates)
+      }      // for (configuration.interfaces)
+    }        // for (configurations)
+
+    console.assert(endpoints !== undefined);
+
+    this.usbReadEndpoint = this.findEndpointNumber(endpoints!, 'in');
+    this.usbWriteEpEndpoint = this.findEndpointNumber(endpoints!, 'out');
+
+    // The device filter provided to usb.requestDevice() should ensure that the
+    // device exposes a matching interface.
+    console.assert(usbIfaceNumber >= 0);
+    console.assert(this.usbReadEndpoint >= 0 && this.usbWriteEpEndpoint >= 0);
+
+    return {cfgValue, usbIfaceNumber};
+  }
+
+  findEndpointNumber(
+      endpoints: USBEndpoint[], direction: 'out'|'in', type = 'bulk'): number {
+    const ep =
+        endpoints.find((ep) => ep.type === type && ep.direction === direction);
+
+    if (ep) return ep.endpointNumber;
+
+    throw Error(`Cannot find ${direction} endpoint`);
+  }
+
+  receiveDeviceMessages() {
+    // TODO(nicomazz): find the best way to stop this.
+    try {
+      this.recv().then(msg => {
+        this.onMessage(msg);
+        this.receiveDeviceMessages();
+      });
+    } catch (e) {
+      console.log('exception on recv: ', e);
+    }
+  }
+
+  async onMessage(msg: AdbMsg) {
+    if (!this.key) throw Error('ADB key not initialized');
+
+    if (msg.cmd === 'AUTH' && msg.arg0 === AuthCmd.TOKEN) {
+      this.handleAuthentication(msg);
+    } else if (msg.cmd === 'CNXN') {
+      console.assert(
+          [AdbState.AUTH_STEP2, AdbState.AUTH_STEP3].includes(this.state));
+      this.state = AdbState.CONNECTED;
+      this.handleConnectedMessage(msg);
+    } else if (this.state === AdbState.CONNECTED && [
+                 'OKAY',
+                 'WRTE',
+                 'CLSE'
+               ].indexOf(msg.cmd) >= 0) {
+      const stream = this.streams.get(msg.arg1);
+      if (!stream) {
+        console.warn(`Received message ${msg} for unknown stream ${msg.arg1}`);
+        return;
+      }
+      stream.onMessage(msg);
+    } else {
+      console.error(
+          `Unexpected message ${msg.toString()} in state ${this.state}}`);
+    }
+  }
+
+  async handleAuthentication(msg: AdbMsg) {
+    if (!this.key) throw Error('ADB key not initialized');
+
+    console.assert(msg.cmd === 'AUTH' && msg.arg0 === AuthCmd.TOKEN);
+    const authToken = msg.data;
+
+    if (this.state === AdbState.AUTH_STEP1) {
+      // During this step, we send back the token received signed with our
+      // private key. If the device has previously received our public key, the
+      // dialog will not be displayed. Otherwise we will receive another message
+      // ending up in AUTH_STEP2.
+      this.state = AdbState.AUTH_STEP2;
+      // TODO(primiano): This is wrong and will always fail. Unfortunately
+      // crypto.subtle.sign assumes the input data needs hashing, which is not
+      // the case for ADB, where the 20 bytes should be treated as already
+      // hashed. Here we need to wrap the token witha PKCS1 padding and then do
+      // a doPrivate() operation on the private key to sign.
+      const signedToken = await crypto.subtle.sign(
+          'RSASSA-PKCS1-v1_5', this.key.privateKey, authToken);
+      await this.send(
+          'AUTH', AuthCmd.SIGNATURE, 0, new Uint8Array(signedToken));
+    }
+
+    else if (this.state === AdbState.AUTH_STEP2) {
+      // During this step, we send our public key. The dialog will appear, and
+      // if the user chooses to remember our public key, it will be
+      // saved, so that the next time we will only pass through AUTH_STEP1.
+      this.state = AdbState.AUTH_STEP3;
+      const encodedPubKey = await encodePubKey(this.key.publicKey);
+      await this.send('AUTH', AuthCmd.RSAPUBLICKEY, 0, encodedPubKey);
+    }
+  }
+
+  // TODO(nicomazz): write unit test. (Mock the on connected callback and check
+  // if it has been called)
+  private handleConnectedMessage(msg: AdbMsg) {
+    console.assert(msg.cmd === 'CNXN');
+
+    // TODO (nicomazz): Each time a message is sent, we should check that its
+    // size is under maxPayload bytes.
+    this.maxPayload = msg.arg1;
+    console.debug('Max payload (not handled yet): ', this.maxPayload);
+
+    this.devProps = textDecoder.decode(msg.data);
+    console.debug('Device authenticated: ', this.devProps);
+
+    const deviceVersion = msg.arg0;
+
+    if (![VERSION_WITH_CHECKSUM, VERSION_NO_CHECKSUM].includes(deviceVersion)) {
+      console.error('Version ', msg.arg0, ' not supported!');
+    }
+    this.useChecksum = deviceVersion === VERSION_WITH_CHECKSUM;
+
+    this.state = AdbState.CONNECTED;
+    // This will resolve the promise returned by "onConnect"
+    this.onConnected();
+    this.onConnected = () => {};
+  }
+
+  async shell(cmd: string): Promise<AdbStream> {
+    return this.openStream('shell:' + cmd);
+  }
+
+  async openStream(svc: string): Promise<AdbStream> {
+    const stream = new AdbStreamImpl(this, ++this.lastStreamId);
+    this.streams.set(stream.localStreamId, stream);
+    console.debug(`Starting stream ${stream.localStreamId} for ${svc}`);
+    this.send('OPEN', stream.localStreamId, 0, svc);
+
+    //  The stream will resolve this promise once it receives the
+    //  acknowledgement message from the device.
+    return new Promise<AdbStream>((resolve, _) => {
+      stream.onConnect = () => resolve(stream);
+    });
+  }
+
+  async send(
+      cmd: CmdType, arg0: number, arg1: number, data?: Uint8Array|string) {
+    this.sendMsg(AdbMsgImpl.create(
+        {cmd, arg0, arg1, data, useChecksum: this.useChecksum}));
+  }
+
+  async sendMsg(msg: AdbMsgImpl) {
+    await this.sendRaw(msg.generateMessageBuffer());
+    if (msg.data.byteLength > 0) await this.sendRaw(msg.data);
+  }
+
+  async recv(): Promise<AdbMsgImpl> {
+    const res = await this.recvRaw(ADB_MSG_SIZE);
+    console.assert(res.status === 'ok');
+    const msg = AdbMsgImpl.decode(res.data!);
+
+    let bytesLeft = msg.dataLen;
+    let bytesReceived = 0;
+    while (bytesLeft > 0) {
+      const resp = await this.recvRaw(bytesLeft);
+      for (let i = 0; i < resp.data!.byteLength; i++) {
+        msg.data[bytesReceived++] = resp.data!.getUint8(i);
+      }
+      bytesLeft -= resp.data!.byteLength;
+    }
+    // TODO(nicomazz): Check this.
+    // console.assert(Adb.checksum(msg.data) === msg.dataChecksum);
+    return msg;
+  }
+
+  static async initKey(): Promise<CryptoKeyPair> {
+    const KEY_SIZE = 2048;
+
+    const keySpec = {
+      name: 'RSASSA-PKCS1-v1_5',
+      modulusLength: KEY_SIZE,
+      publicExponent: new Uint8Array([0x01, 0x00, 0x01]),
+      hash: {name: 'SHA-1'},
+    };
+
+    const key = await crypto.subtle.generateKey(
+        keySpec, /*extractable=*/ true, ['sign', 'verify']);
+
+    return key;
+  }
+
+  static checksum(data: Uint8Array): number {
+    let res = 0;
+    for (let i = 0; i < data.byteLength; i++) res += data[i];
+    return res & 0xFFFFFFFF;
+  }
+
+  async sendRaw(buf: Uint8Array) {
+    return this.dev.transferOut(this.usbWriteEpEndpoint, buf.buffer);
+  }
+
+  async recvRaw(dataLen: number): Promise<USBInTransferResult> {
+    return this.dev.transferIn(this.usbReadEndpoint, dataLen);
+  }
+}
+
+enum AdbStreamState {
+  WAITING_INITIAL_OKAY = 0,
+  CONNECTED = 1,
+  WRITING = 2,
+  CLOSED = 3
+}
+
+/*
+An AdbStream is instantiated after the creation of a shell to the device. Thanks
+to this, we can send commands and receive their output. The message receiving is
+done in the main adb class, and the messages are forwarded to an instance of
+this class based on a stream id match. Also streams have an initialization flow:
+  1. WAITING_INITIAL_OKAY: waiting for first "OKAY" message. Once received, the
+     next state will be "CONNECTED".
+  2. CONNECTED: ready to receive or send messages.
+  3. WRITING: this is needed because we must receive an ack after sending each
+     message (so, before sending the next one). For this reason, many subsequent
+     "write" calls will result in different messages in the writeQueue. After
+     each new acknowledgement ('OKAY') a new one will be send. When the queue is
+     empty, the state will return to CONNECTED
+  4. For shell commands, the stream is closed after the command completed. In
+     this case the state will become CLOSED.
+*/
+export class AdbStreamImpl implements AdbStream {
+  private adb: AdbImpl;
+  localStreamId: number;
+  private remoteStreamId = -1;
+  private state: AdbStreamState = AdbStreamState.WAITING_INITIAL_OKAY;
+  private writeQueue: Uint8Array[] = [];
+
+  private sendInProgress = false;
+
+  onData: AdbStreamReadCallback = (_, __) => {};
+  onConnect = () => {};
+  onClose = () => {};
+
+  constructor(adb: AdbImpl, localStreamId: number) {
+    this.adb = adb;
+    this.localStreamId = localStreamId;
+  }
+
+  close() {
+    console.assert(
+        this.state === AdbStreamState.CONNECTED ||
+        this.state === AdbStreamState.WRITING);
+
+    if (this.writeQueue.length > 0) {
+      console.error('Dropping queued messages due to steam closing.');
+    }
+
+    this.adb.send('CLSE', this.localStreamId, this.remoteStreamId);
+    this.doClose();
+  }
+
+  async write(msg: string|Uint8Array) {
+    const raw = (typeof msg === 'string') ? textEncoder.encode(msg) : msg;
+    if (this.state === AdbStreamState.WRITING || this.sendInProgress) {
+      console.debug('queueing');
+      this.writeQueue.push(raw);
+      return;
+    }
+    console.assert(this.state === AdbStreamState.CONNECTED);
+    this.sendInProgress = true;
+    await this.adb.send('WRTE', this.localStreamId, this.remoteStreamId, raw);
+    this.sendInProgress = false;
+    this.state = AdbStreamState.WRITING;
+  }
+
+
+  private doClose() {
+    this.state = AdbStreamState.CLOSED;
+    this.adb.streams.delete(this.localStreamId);
+    this.onClose();
+  }
+
+  onMessage(msg: AdbMsgImpl) {
+    console.assert(msg.arg1 === this.localStreamId);
+    if (this.state === AdbStreamState.WAITING_INITIAL_OKAY &&
+        msg.cmd === 'OKAY') {
+      this.remoteStreamId = msg.arg0;
+      this.state = AdbStreamState.CONNECTED;
+      this.onConnect();
+    } else if (this.state === AdbStreamState.CONNECTED && msg.cmd === 'WRTE') {
+      console.debug('RX', msg.toString());
+      this.adb.send('OKAY', this.localStreamId, this.remoteStreamId);
+      this.onData(msg.dataStr, msg.data);
+    } else if (this.state === AdbStreamState.WRITING && msg.cmd === 'OKAY') {
+      this.state = AdbStreamState.CONNECTED;
+      const queuedMsg = this.writeQueue.shift();
+      console.debug('Q?', !!queuedMsg);
+      if (queuedMsg !== undefined) this.write(queuedMsg);
+    } else if (msg.cmd === 'CLSE') {
+      console.debug(`Closing stream ${this.localStreamId}`);
+      this.doClose();
+    } else {
+      console.error(
+          `Unexpected stream msg ${msg.toString()} in state ${this.state}`);
+    }
+  }
+}
+
+interface AdbStreamReadCallback {
+  (str: string, raw: Uint8Array): void;
+}
+
+const ADB_MSG_SIZE = 6 * 4;  // 6 * int32.
+
+
+
+class AdbMsgImpl implements AdbMsg {
+  cmd: CmdType;
+  arg0: number;
+  arg1: number;
+  data: Uint8Array;
+  dataLen: number;
+  dataChecksum: number;
+
+  useChecksum: boolean;
+
+  constructor(
+      cmd: CmdType, arg0: number, arg1: number, dataLen: number,
+      dataChecksum: number, useChecksum = false) {
+    console.assert(cmd.length === 4);
+    this.cmd = cmd;
+    this.arg0 = arg0;
+    this.arg1 = arg1;
+    this.dataLen = dataLen;
+    this.data = new Uint8Array(dataLen);
+    this.dataChecksum = dataChecksum;
+    this.useChecksum = useChecksum;
+  }
+
+
+  static create({cmd, arg0, arg1, data, useChecksum = false}: {
+    cmd: CmdType; arg0: number; arg1: number;
+    data?: Uint8Array | string;
+    useChecksum?: boolean;
+  }): AdbMsgImpl {
+    const encodedData = this.encodeData(data);
+    const msg =
+        new AdbMsgImpl(cmd, arg0, arg1, encodedData.length, 0, useChecksum);
+    msg.data = encodedData;
+    return msg;
+  }
+
+  get dataStr() {
+    return textDecoder.decode(this.data);
+  }
+
+  toString() {
+    return `${this.cmd} [${this.arg0},${this.arg1}] ${this.dataStr}`;
+  }
+
+
+  /*
+A brief description of the message can be find here:
+https://android.googlesource.com/platform/system/core/+/master/adb/protocol.txt
+
+struct amessage {
+    uint32_t command;    // command identifier constant
+    uint32_t arg0;       // first argument
+    uint32_t arg1;       // second argument
+    uint32_t data_length;// length of payload (0 is allowed)
+    uint32_t data_check; // checksum of data payload
+    uint32_t magic;      // command ^ 0xffffffff
+};
+*/
+  static decode(dv: DataView): AdbMsgImpl {
+    console.assert(dv.byteLength === ADB_MSG_SIZE);
+    const cmd = textDecoder.decode(dv.buffer.slice(0, 4)) as CmdType;
+    const cmdNum = dv.getUint32(0, true);
+    const arg0 = dv.getUint32(4, true);
+    const arg1 = dv.getUint32(8, true);
+    const dataLen = dv.getUint32(12, true);
+    const dataChecksum = dv.getUint32(16, true);
+    const cmdChecksum = dv.getUint32(20, true);
+    console.assert(cmdNum === (cmdChecksum ^ 0xFFFFFFFF));
+    return new AdbMsgImpl(cmd, arg0, arg1, dataLen, dataChecksum);
+  }
+
+  // TODO(nicomazz): write unit test for this.
+  generateMessageBuffer(): Uint8Array {
+    const buf = new Uint8Array(ADB_MSG_SIZE);
+    const dv = new DataView(buf.buffer);
+    const cmdBytes: Uint8Array = textEncoder.encode(this.cmd);
+    const rawMsg = AdbMsgImpl.encodeData(this.data);
+    const checksum = this.useChecksum ? AdbImpl.checksum(rawMsg) : 0;
+    for (let i = 0; i < 4; i++) {
+      dv.setUint8(i, cmdBytes[i]);
+    }
+    dv.setUint32(4, this.arg0, true);
+    dv.setUint32(8, this.arg1, true);
+    dv.setUint32(12, rawMsg.byteLength, true);
+    dv.setUint32(16, checksum, true);
+    dv.setUint32(20, dv.getUint32(0, true) ^ 0xFFFFFFFF, true);
+    return buf;
+  }
+
+  static encodeData(data?: Uint8Array|string): Uint8Array {
+    if (typeof data === 'undefined') return new Uint8Array([]);
+    if (typeof data === 'string') return textEncoder.encode(data + '\0');
+    return data;
+  }
+}
+
+
+function base64StringToArray(s: string) {
+  const decoded = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+  return [...decoded].map(char => char.charCodeAt(0));
+}
+
+// RSA Public keys are encoded in a rather unique way. It's a base64 encoded
+// struct of 524 bytes in total as follows (see
+// libcrypto_utils/android_pubkey.c):
+// typedef struct RSAPublicKey {
+//   // Modulus length. This must be ANDROID_PUBKEY_MODULUS_SIZE.
+//   uint32_t modulus_size_words;
+//
+//   // Precomputed montgomery parameter: -1 / n[0] mod 2^32
+//   uint32_t n0inv;
+//
+//   // RSA modulus as a little-endian array.
+//   uint8_t modulus[ANDROID_PUBKEY_MODULUS_SIZE];
+//
+//   // Montgomery parameter R^2 as a little-endian array of little-endian
+//   words. uint8_t rr[ANDROID_PUBKEY_MODULUS_SIZE];
+//
+//   // RSA modulus: 3 or 65537
+//   uint32_t exponent;
+// } RSAPublicKey;
+//
+// However, the Montgomery params (n0inv and rr) are not really used, see
+// comment in android_pubkey_decode() ("Note that we don't extract the
+// montgomery parameters...")
+async function encodePubKey(key: CryptoKey) {
+  const ANDROID_PUBKEY_MODULUS_SIZE = 2048;
+  const MODULUS_SIZE_BYTES = ANDROID_PUBKEY_MODULUS_SIZE / 8;
+  const expPubKey = await crypto.subtle.exportKey('jwk', key);
+  const nArr = base64StringToArray(expPubKey.n as string).reverse();
+  const eArr = base64StringToArray(expPubKey.e as string).reverse();
+  console.log(nArr, eArr);
+
+  const arr = new Uint8Array(3 * 4 + 2 * MODULUS_SIZE_BYTES);
+  const dv = new DataView(arr.buffer);
+  dv.setUint32(0, MODULUS_SIZE_BYTES / 4, true);
+  dv.setUint32(4, 0 /*n0inv*/, true);
+  for (let i = 0; i < MODULUS_SIZE_BYTES; i++) {
+    dv.setUint8(8 + i, nArr[i]);
+  }
+  for (let i = 0; i < MODULUS_SIZE_BYTES; i++) {
+    dv.setUint8(8 + MODULUS_SIZE_BYTES + i, 0 /*rr*/);
+  }
+  for (let i = 0; i < 4; i++) {
+    dv.setUint8(8 + (2 * MODULUS_SIZE_BYTES) + i, eArr[i]);
+  }
+  return btoa(String.fromCharCode(...new Uint8Array(dv.buffer))) +
+      ' perfetto@webusb';
+}
