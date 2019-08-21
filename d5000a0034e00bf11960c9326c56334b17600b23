@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2079a0ff_966b6dae",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T17:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e5cfee_028c1b8f",
+      "range": {
+        "startLine": 32,
+        "startChar": 66,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "d5000a0034e00bf11960c9326c56334b17600b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70b4d618_6e548773",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 8
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e86b9281_32576ceb",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T17:08:25Z",
+      "side": 1,
+      "message": "Actually, the version with the await (this one) is not the same as the previous one with \".then(..\". I reverted this change",
+      "parentUuid": "70b4d618_6e548773",
+      "revId": "d5000a0034e00bf11960c9326c56334b17600b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c4fded6_8af67b85",
         "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
         "patchSetId": 8
@@ -56,6 +98,24 @@
       "revId": "d5000a0034e00bf11960c9326c56334b17600b23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2707a2d4_7d61b1c9",
+        "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T17:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c4fded6_8af67b85",
+      "revId": "d5000a0034e00bf11960c9326c56334b17600b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
