@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "958b4d37_c430de1d",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-21T20:04:45Z",
+      "side": 1,
+      "message": "move the \u003ddefault in the .cc file. There\u0027s not need to cause it to be inlined.\n\u003ddefault here will cause each .cc file that includes and uses this class to have a different instantiation of the dtor.\n\n\u003ddefault in the .cc file will create one instantiation in total",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "9f358a7924c7009502d21a9c16e22d2a6431adb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ed474a_b8fadbeb",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-21T20:04:45Z",
+      "side": 1,
+      "message": "this could be TraceProcessorContext* const context_;\n\nto document the fact that is initialzied by the constructor",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "9f358a7924c7009502d21a9c16e22d2a6431adb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76438ac8_3b11bb66",
+        "filename": "src/trace_processor/proto_trace_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-21T20:04:45Z",
+      "side": 1,
+      "message": "We deliberately keep includes from generated headers on a different group spaced by \\n, so we can quickly eyeball autogen includes from source code includes",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "9f358a7924c7009502d21a9c16e22d2a6431adb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
