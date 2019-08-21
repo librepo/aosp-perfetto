@@ -87,8 +87,8 @@ BUILD_DEPS_HOST = [
 
   # Keep in sync with Android's //external/googletest/README.version.
   ('buildtools/googletest.zip',
-   'https://github.com/google/googletest/archive/ff07a5de0e81580547f1685e101194ed1a4fcd56.zip',
-   'c7edec7d7e6db1fc37a20710de9c4d89e3a3893b',
+   'https://github.com/google/googletest/archive/90a443f9c2437ca8a682a1ac625eba64e1d74a8a.zip',
+   '6c43f82591a160ae074effe55de531d41b90d85b',
    'all'
   ),
 
