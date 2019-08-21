@@ -18,8 +18,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/pipe.h"

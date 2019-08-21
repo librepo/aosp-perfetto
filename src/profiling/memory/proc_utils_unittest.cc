@@ -16,8 +16,7 @@
 
 #include "src/profiling/memory/proc_utils.h"
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/ext/base/utils.h"
 
