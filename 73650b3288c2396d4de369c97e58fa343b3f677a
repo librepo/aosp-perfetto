@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5980e454_098f265c",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52e8b03_79dd8837",
+      "range": {
+        "startLine": 3,
+        "startChar": 8,
+        "endLine": 3,
+        "endChar": 9
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f80edb4_8f4b54c6",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2b2afa0f_c89f6e14",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f80edb4_8f4b54c6",
+      "range": {
+        "startLine": 6,
+        "startChar": 6,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53dadf9a_069642d4",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c7c203_ce3db709",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53dadf9a_069642d4",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "5774163f_e4bdc6ec",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e84ac3_e673146d",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09550289_8d541ebd",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -131,6 +221,30 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "182e8e21_0828802e",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09550289_8d541ebd",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "99ce392c_e1d380a4",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f37fa2b7_ad4dacd4",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ce57a48_8dfc200b",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -180,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "dde4b4d2_2310adc3",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce57a48_8dfc200b",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37e03822_f5c6e4e1",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -197,6 +359,24 @@
     },
     {
       "key": {
+        "uuid": "ca497ead_19d84605",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e03822_f5c6e4e1",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c87e059_397a97ca",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -211,6 +391,24 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc55212_fdb859a4",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c87e059_397a97ca",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +435,30 @@
     },
     {
       "key": {
+        "uuid": "24dff60e_0a24222f",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6925ced0_63177e42",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35896d48_32bcabc0",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -260,6 +482,30 @@
     },
     {
       "key": {
+        "uuid": "788a6250_a85bf5ca",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35896d48_32bcabc0",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0451c17_a20ab5ad",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -277,6 +523,24 @@
     },
     {
       "key": {
+        "uuid": "1670a27a_1da14cf1",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0451c17_a20ab5ad",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9d219f9_40955e2f",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -291,6 +555,24 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f4a1ef_b73dde36",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d219f9_40955e2f",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -317,6 +599,30 @@
     },
     {
       "key": {
+        "uuid": "eec58713_baf8f94e",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db2c6014_fba5cb32",
+      "range": {
+        "startLine": 146,
+        "startChar": 17,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1c98042_5a38f414",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -340,6 +646,30 @@
     },
     {
       "key": {
+        "uuid": "020f7299_6fd3b1d8",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c98042_5a38f414",
+      "range": {
+        "startLine": 144,
+        "startChar": 12,
+        "endLine": 148,
+        "endChar": 26
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57f176f1_4c7e25af",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -351,6 +681,30 @@
       "writtenOn": "2019-08-20T16:14:07Z",
       "side": 1,
       "message": "what does this mean? if it fails, how come the auth succeeds?",
+      "range": {
+        "startLine": 150,
+        "startChar": 43,
+        "endLine": 150,
+        "endChar": 59
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f62e2f3c_2beac4c2",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "This is a primiano\u0027s todo. I need to fix this part: this is one of the reasons why this is still a WIP..",
+      "parentUuid": "57f176f1_4c7e25af",
       "range": {
         "startLine": 150,
         "startChar": 43,
@@ -383,6 +737,30 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14404a4b_b7fd0db5",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "530e6500_94029f3f",
+      "range": {
+        "startLine": 153,
+        "startChar": 17,
+        "endLine": 154,
+        "endChar": 60
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -455,6 +833,78 @@
     },
     {
       "key": {
+        "uuid": "d9027544_9c7e129c",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f00a67_ef6e52d5",
+      "range": {
+        "startLine": 163,
+        "startChar": 40,
+        "endLine": 163,
+        "endChar": 65
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6172eb2_8741d71f",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88204315_5909a840",
+      "range": {
+        "startLine": 163,
+        "startChar": 21,
+        "endLine": 163,
+        "endChar": 27
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94f51176_2077571a",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0875e6f3_d329b113",
+      "range": {
+        "startLine": 163,
+        "startChar": 67,
+        "endLine": 163,
+        "endChar": 69
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcfce11a_e196e76e",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -475,6 +925,30 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abc11d9_4bc7aee4",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfce11a_e196e76e",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -501,6 +975,30 @@
     },
     {
       "key": {
+        "uuid": "3f316127_3a6d6093",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b958b466_52400621",
+      "range": {
+        "startLine": 177,
+        "startChar": 47,
+        "endLine": 177,
+        "endChar": 72
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "450cc5c4_669d460d",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -515,6 +1013,24 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132bfb96_8fe961be",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "450cc5c4_669d460d",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -541,6 +1057,30 @@
     },
     {
       "key": {
+        "uuid": "16dd9359_dac7bdc6",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e5fc4b_2062d3a3",
+      "range": {
+        "startLine": 202,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 14
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afcab61e_40fdedb8",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -561,6 +1101,30 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c58a2e_875ea66c",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcab61e_40fdedb8",
+      "range": {
+        "startLine": 213,
+        "startChar": 10,
+        "endLine": 213,
+        "endChar": 13
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -587,6 +1151,30 @@
     },
     {
       "key": {
+        "uuid": "a57fd201_b0c59e2d",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e2cdd6_c5bc4e26",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 23
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a6205a8_9331591f",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -601,6 +1189,24 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c5166c_893144e9",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "I added a comment with how the message struct looks like. The only \"documentation\" is https://android.googlesource.com/platform/system/core/+/master/adb/protocol.txt, but is very vague.",
+      "parentUuid": "7a6205a8_9331591f",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -627,6 +1233,30 @@
     },
     {
       "key": {
+        "uuid": "baa33131_d58fa972",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5edf654_53d18680",
+      "range": {
+        "startLine": 294,
+        "startChar": 13,
+        "endLine": 294,
+        "endChar": 22
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee8d8e66_393239ce",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -644,6 +1274,24 @@
     },
     {
       "key": {
+        "uuid": "8f05e259_2b96b4b4",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "I would say drop them, but also implementing the other option is not difficult... What do you think?",
+      "parentUuid": "ee8d8e66_393239ce",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8d486d5_d232d890",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -655,6 +1303,30 @@
       "writtenOn": "2019-08-20T16:14:07Z",
       "side": 1,
       "message": "should we change states before adb.send? What if we write() again before adb.send() above is finished - should we queue that one? Maybe we need two states, \"WRITING\" and \"WROTE\"?",
+      "range": {
+        "startLine": 325,
+        "startChar": 4,
+        "endLine": 325,
+        "endChar": 40
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9b8389b_46af4587",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Instead of adding a state, I added a boolean. Since js is \"single thread\", this should be fine, right?\nI think that adding a new state would add more complexity to the onMessage",
+      "parentUuid": "e8d486d5_d232d890",
       "range": {
         "startLine": 325,
         "startChar": 4,
@@ -713,6 +1385,30 @@
     },
     {
       "key": {
+        "uuid": "c64f6f23_a3c84aec",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67efa9f4_337eeb11",
+      "range": {
+        "startLine": 408,
+        "startChar": 9,
+        "endLine": 408,
+        "endChar": 21
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e550551_9fc44203",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -733,6 +1429,30 @@
       "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0864e208_16f4cd3f",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T11:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e550551_9fc44203",
+      "range": {
+        "startLine": 436,
+        "startChar": 37,
+        "endLine": 436,
+        "endChar": 38
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
