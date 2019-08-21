@@ -375,6 +375,30 @@
       "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52716e15_9e9ce5ee",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-21T18:55:56Z",
+      "side": 1,
+      "message": "Comment needs to be expanded. I can\u0027t tell  what this function really does. My reasoning by looking at the code was:\n\nCur bit  |   other bit  |   result\n0 0 : 0\n0 0 : 0\n0 1 : 0\n1 1 : 1\n\nwhich looks like an AND?",
+      "parentUuid": "db62b0d3_4ff6dee8",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
