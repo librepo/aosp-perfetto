@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb35abd5_8124083d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T09:49:07Z",
+      "side": 1,
+      "message": "nit: period :)",
+      "range": {
+        "startLine": 565,
+        "startChar": 43,
+        "endLine": 565,
+        "endChar": 44
+      },
+      "revId": "7d643b9edbb8bd5720cbee5fa59bce2d00237714",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
