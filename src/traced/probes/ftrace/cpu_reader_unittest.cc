@@ -18,10 +18,9 @@
 
 #include <sys/stat.h>
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
 #include "src/traced/probes/ftrace/event_info.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/utils.h"
@@ -318,7 +317,7 @@ TEST(ParsePageHeaderTest, WithOverrun) {
     CpuReader::PageHeader parsed = ret.value();
 
     ASSERT_EQ(parsed.timestamp, 0x0001A26777DBF33Eull);  // first 8 bytes
-    ASSERT_EQ(parsed.size, 0x0ff0);                      // 4080
+    ASSERT_EQ(parsed.size, 0x0ff0u);                     // 4080
     ASSERT_TRUE(parsed.lost_events);
 
     // pointer advanced past the header (8+4 bytes)
@@ -333,7 +332,7 @@ TEST(ParsePageHeaderTest, WithOverrun) {
     CpuReader::PageHeader parsed = ret.value();
 
     ASSERT_EQ(parsed.timestamp, 0x0001A26777DBF33Eull);  // first 8 bytes
-    ASSERT_EQ(parsed.size, 0x0ff0);                      // 4080
+    ASSERT_EQ(parsed.size, 0x0ff0u);                     // 4080
     ASSERT_TRUE(parsed.lost_events);
 
     // pointer advanced past the header (8+8 bytes)

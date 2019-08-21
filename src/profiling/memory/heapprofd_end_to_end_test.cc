@@ -18,8 +18,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/pipe.h"
@@ -247,10 +246,10 @@ class HeapprofdEndToEnd : public ::testing::TestWithParam<bool> {
         if (dump.pid() != pid)
           continue;
         for (const auto& sample : dump.samples()) {
-          EXPECT_EQ(sample.self_allocated() % alloc_size, 0);
-          EXPECT_EQ(sample.self_freed() % alloc_size, 0);
+          EXPECT_EQ(sample.self_allocated() % alloc_size, 0u);
+          EXPECT_EQ(sample.self_freed() % alloc_size, 0u);
           EXPECT_THAT(sample.self_allocated() - sample.self_freed(),
-                      AnyOf(Eq(0), Eq(alloc_size)));
+                      AnyOf(Eq(0u), Eq(alloc_size)));
         }
       }
     }
@@ -301,10 +300,10 @@ class HeapprofdEndToEnd : public ::testing::TestWithParam<bool> {
         profile_packets++;
       }
     }
-    EXPECT_GT(profile_packets, 0);
-    EXPECT_GT(samples, 0);
-    EXPECT_GT(last_allocated, 0);
-    EXPECT_GT(last_freed, 0);
+    EXPECT_GT(profile_packets, 0u);
+    EXPECT_GT(samples, 0u);
+    EXPECT_GT(last_allocated, 0u);
+    EXPECT_GT(last_freed, 0u);
   }
 
   void ValidateOnlyPID(TestHelper* helper, uint64_t pid) {
@@ -316,7 +315,7 @@ class HeapprofdEndToEnd : public ::testing::TestWithParam<bool> {
         dumps++;
       }
     }
-    EXPECT_GT(dumps, 0);
+    EXPECT_GT(dumps, 0u);
   }
 };
 
@@ -485,7 +484,7 @@ TEST_P(HeapprofdEndToEnd, NativeStartup) {
       const auto& dumps = packet.profile_packet().process_dumps();
       ASSERT_EQ(dumps.size(), 1);
       const protos::ProfilePacket_ProcessHeapSamples& dump = dumps.Get(0);
-      EXPECT_EQ(dump.pid(), pid);
+      EXPECT_EQ(static_cast<pid_t>(dump.pid()), pid);
       profile_packets++;
       for (const auto& sample : dump.samples()) {
         samples++;
@@ -494,10 +493,10 @@ TEST_P(HeapprofdEndToEnd, NativeStartup) {
       }
     }
   }
-  EXPECT_EQ(profile_packets, 1);
-  EXPECT_GT(samples, 0);
-  EXPECT_GT(total_allocated, 0);
-  EXPECT_GT(total_freed, 0);
+  EXPECT_EQ(profile_packets, 1u);
+  EXPECT_GT(samples, 0u);
+  EXPECT_GT(total_allocated, 0u);
+  EXPECT_GT(total_freed, 0u);
 }
 
 TEST_P(HeapprofdEndToEnd, NativeStartupDenormalizedCmdline) {
@@ -566,7 +565,7 @@ TEST_P(HeapprofdEndToEnd, NativeStartupDenormalizedCmdline) {
       const auto& dumps = packet.profile_packet().process_dumps();
       ASSERT_EQ(dumps.size(), 1);
       const protos::ProfilePacket_ProcessHeapSamples& dump = dumps.Get(0);
-      EXPECT_EQ(dump.pid(), pid);
+      EXPECT_EQ(static_cast<pid_t>(dump.pid()), pid);
       profile_packets++;
       for (const auto& sample : dump.samples()) {
         samples++;
@@ -575,10 +574,10 @@ TEST_P(HeapprofdEndToEnd, NativeStartupDenormalizedCmdline) {
       }
     }
   }
-  EXPECT_EQ(profile_packets, 1);
-  EXPECT_GT(samples, 0);
-  EXPECT_GT(total_allocated, 0);
-  EXPECT_GT(total_freed, 0);
+  EXPECT_EQ(profile_packets, 1u);
+  EXPECT_GT(samples, 0u);
+  EXPECT_GT(total_allocated, 0u);
+  EXPECT_GT(total_freed, 0u);
 }
 
 TEST_P(HeapprofdEndToEnd, DiscoverByName) {
@@ -643,7 +642,7 @@ TEST_P(HeapprofdEndToEnd, DiscoverByName) {
       const auto& dumps = packet.profile_packet().process_dumps();
       ASSERT_EQ(dumps.size(), 1);
       const protos::ProfilePacket_ProcessHeapSamples& dump = dumps.Get(0);
-      EXPECT_EQ(dump.pid(), pid);
+      EXPECT_EQ(static_cast<pid_t>(dump.pid()), pid);
       profile_packets++;
       for (const auto& sample : dump.samples()) {
         samples++;
@@ -652,10 +651,10 @@ TEST_P(HeapprofdEndToEnd, DiscoverByName) {
       }
     }
   }
-  EXPECT_EQ(profile_packets, 1);
-  EXPECT_GT(samples, 0);
-  EXPECT_GT(total_allocated, 0);
-  EXPECT_GT(total_freed, 0);
+  EXPECT_EQ(profile_packets, 1u);
+  EXPECT_GT(samples, 0u);
+  EXPECT_GT(total_allocated, 0u);
+  EXPECT_GT(total_freed, 0u);
 }
 
 TEST_P(HeapprofdEndToEnd, DiscoverByNameDenormalizedCmdline) {
@@ -720,7 +719,7 @@ TEST_P(HeapprofdEndToEnd, DiscoverByNameDenormalizedCmdline) {
       const auto& dumps = packet.profile_packet().process_dumps();
       ASSERT_EQ(dumps.size(), 1);
       const protos::ProfilePacket_ProcessHeapSamples& dump = dumps.Get(0);
-      EXPECT_EQ(dump.pid(), pid);
+      EXPECT_EQ(static_cast<pid_t>(dump.pid()), pid);
       profile_packets++;
       for (const auto& sample : dump.samples()) {
         samples++;
@@ -729,10 +728,10 @@ TEST_P(HeapprofdEndToEnd, DiscoverByNameDenormalizedCmdline) {
       }
     }
   }
-  EXPECT_EQ(profile_packets, 1);
-  EXPECT_GT(samples, 0);
-  EXPECT_GT(total_allocated, 0);
-  EXPECT_GT(total_freed, 0);
+  EXPECT_EQ(profile_packets, 1u);
+  EXPECT_GT(samples, 0u);
+  EXPECT_GT(total_allocated, 0u);
+  EXPECT_GT(total_freed, 0u);
 }
 
 TEST_P(HeapprofdEndToEnd, ReInit) {
@@ -944,7 +943,7 @@ TEST_P(HeapprofdEndToEnd, NativeProfilingActiveAtProcessExit) {
       const auto& dumps = packet.profile_packet().process_dumps();
       ASSERT_EQ(dumps.size(), 1);
       const protos::ProfilePacket_ProcessHeapSamples& dump = dumps.Get(0);
-      EXPECT_EQ(dump.pid(), pid);
+      EXPECT_EQ(static_cast<pid_t>(dump.pid()), pid);
       profile_packets++;
       for (const auto& sample : dump.samples()) {
         samples++;
@@ -952,9 +951,9 @@ TEST_P(HeapprofdEndToEnd, NativeProfilingActiveAtProcessExit) {
       }
     }
   }
-  EXPECT_EQ(profile_packets, 1);
-  EXPECT_GT(samples, 0);
-  EXPECT_GT(total_allocated, 0);
+  EXPECT_EQ(profile_packets, 1u);
+  EXPECT_GT(samples, 0u);
+  EXPECT_GT(total_allocated, 0u);
 }
 
 // This test only works when run on Android using an Android Q version of
