@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eff1eb9_44418e68",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-21T20:54:39Z",
+      "side": 1,
+      "message": "Do we want these as args or should we expose this as a slice subclass instead? If you want to query these parameters, I would recommend the latter",
+      "range": {
+        "startLine": 125,
+        "startChar": 57,
+        "endLine": 129,
+        "endChar": 62
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a170317_5413e220",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-21T20:54:39Z",
+      "side": 1,
+      "message": "Would be good to have a small comment here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc5561c0_f8b68a93",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-21T20:54:39Z",
+      "side": 1,
+      "message": "Can we make this a private using instead or put it in the cc file? Making this public is asking for trouble for other people to accidentally depend on this.",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ee5d7f_6fe93d81",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-21T20:54:39Z",
+      "side": 1,
+      "message": "Given that the memory footprint of this class is minimal, I would just do this in the constructor to save yourself an if check on every event.",
+      "range": {
+        "startLine": 466,
+        "startChar": 40,
+        "endLine": 468,
+        "endChar": 50
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
