@@ -16,8 +16,8 @@
 
 #include "perfetto/ext/base/unix_task_runner.h"
 
-#include <gtest/gtest.h>
 #include <thread>
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/file_utils.h"
