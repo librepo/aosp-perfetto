@@ -165,7 +165,8 @@ TEST_P(SharedMemoryArbiterImplTest, WriterIDsAllocation) {
   }
 
   // This should run the Register/UnregisterTraceWriter calls expected above.
-  task_runner_->RunUntilCheckpoint("last_unregistered", 15000);
+  // This seems to take abnormally long time under arm qemu + asan.
+  task_runner_->RunUntilCheckpoint("last_unregistered", 60000);
 }
 
 // Verify that getting a new chunk doesn't stall when kDrop policy is chosen.
