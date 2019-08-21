@@ -399,6 +399,30 @@
       "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066d63e6_dd8bc3f8",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-21T18:58:25Z",
+      "side": 1,
+      "message": "Ahh I think I got what it really does after reading the 3rd time. This really deserves a comment with an example.\nAlso would be nice if the comment said what we use it for.",
+      "parentUuid": "52716e15_9e9ce5ee",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "939bdb4c3660b58e51213a16de92462493a30d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
