@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5e5cfee_028c1b8f",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T16:59:54Z",
+      "side": 1,
+      "message": "nit: which (somehow got dropped)",
+      "range": {
+        "startLine": 32,
+        "startChar": 66,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "d5000a0034e00bf11960c9326c56334b17600b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b4d618_6e548773",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T16:59:54Z",
+      "side": 1,
+      "message": "Actually I think this might be problematic due to call stack depth limits of js. We may need to do something else here, maybe this needs to be a loop afterall?",
+      "revId": "d5000a0034e00bf11960c9326c56334b17600b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4fded6_8af67b85",
+        "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T16:59:54Z",
+      "side": 1,
+      "message": "Can we move these two lines up underneath enableTracing too?",
+      "revId": "d5000a0034e00bf11960c9326c56334b17600b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

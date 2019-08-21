@@ -648,6 +648,30 @@
     },
     {
       "key": {
+        "uuid": "27ac96d2_555398cb",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T16:59:54Z",
+      "side": 1,
+      "message": "Let\u0027s update this documentation too then :)",
+      "parentUuid": "31150679_99995a44",
+      "range": {
+        "startLine": 332,
+        "startChar": 5,
+        "endLine": 332,
+        "endChar": 12
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99d78095_49c77cc8",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 5
