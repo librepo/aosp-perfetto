@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e2a8c7f_26eeb6c7",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-21T22:15:28Z",
+      "side": 1,
+      "message": "We would want to query these at some point, but can we make this change in another CL?\nLalit, do you have example of slice subclass we can use?",
+      "parentUuid": "5eff1eb9_44418e68",
+      "range": {
+        "startLine": 125,
+        "startChar": 57,
+        "endLine": 129,
+        "endChar": 62
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a170317_5413e220",
         "filename": "src/trace_processor/graphics_frame_event_parser.h",
         "patchSetId": 12
