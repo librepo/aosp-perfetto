@@ -15,7 +15,7 @@
 #include <random>
 
 #include <benchmark/benchmark.h>
-#include <gtest/gtest.h>
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/ext/base/time.h"
 #include "perfetto/ext/traced/traced.h"

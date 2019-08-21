@@ -15,11 +15,11 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <stdlib.h>
 #include <sys/system_properties.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/base/logging.h"
 #include "perfetto/tracing/core/data_source_config.h"

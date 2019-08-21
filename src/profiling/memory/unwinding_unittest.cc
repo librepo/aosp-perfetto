@@ -19,8 +19,7 @@
 #include "src/profiling/memory/client.h"
 #include "src/profiling/memory/wire_protocol.h"
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
+#include "test/gtest_and_gmock.h"
 
 #include <cxxabi.h>
 #include <fcntl.h>
@@ -41,7 +40,7 @@ TEST(UnwindingTest, StackOverlayMemoryOverlay) {
       std::make_shared<FDMemory>(std::move(proc_mem)));
   StackOverlayMemory memory(mem, 0u, fake_stack, 1);
   uint8_t buf[1] = {};
-  ASSERT_EQ(memory.Read(0u, buf, 1), 1);
+  ASSERT_EQ(memory.Read(0u, buf, 1), 1u);
   ASSERT_EQ(buf[0], 120);
 }
 
@@ -55,7 +54,7 @@ TEST(UnwindingTest, StackOverlayMemoryNonOverlay) {
       std::make_shared<FDMemory>(std::move(proc_mem)));
   StackOverlayMemory memory(mem, 0u, fake_stack, 1);
   uint8_t buf[1] = {1};
-  ASSERT_EQ(memory.Read(reinterpret_cast<uint64_t>(&value), buf, 1), 1);
+  ASSERT_EQ(memory.Read(reinterpret_cast<uint64_t>(&value), buf, 1), 1u);
   ASSERT_EQ(buf[0], value);
 }
 
