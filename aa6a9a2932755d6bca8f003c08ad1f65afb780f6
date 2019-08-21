@@ -163,6 +163,30 @@
       "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1283a27_41840b7c",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-21T21:39:11Z",
+      "side": 1,
+      "message": "The two possible perf issues would be in the startup time of the trace processor and the memory footprint.\n\n1. For startup time, there\u0027s a lot of other classes which are significantly more heavyweight so I wouldn\u0027t worry about the parsing classes unless there was a significant change in how parsing classes are structured.\n2. For memory, given that we\u0027re ingesting millions of events, I can\u0027t imagine that the parsing classes would be any more than the rounding error when compared to that.\n\nOverall, this just feels a bit premature to optimize.",
+      "parentUuid": "bfa57020_3df25ad7",
+      "range": {
+        "startLine": 466,
+        "startChar": 40,
+        "endLine": 468,
+        "endChar": 50
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
