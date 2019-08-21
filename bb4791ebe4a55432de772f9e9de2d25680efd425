@@ -16,6 +16,24 @@
       "revId": "bb4791ebe4a55432de772f9e9de2d25680efd425",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5dff59c_1029f13f",
+        "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-21T13:35:26Z",
+      "side": 1,
+      "message": "Done in the other cl on top of this (so that we don\u0027t have to wait for all the tests again)",
+      "parentUuid": "365419b5_9065c6d9",
+      "revId": "bb4791ebe4a55432de772f9e9de2d25680efd425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
