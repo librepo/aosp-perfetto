@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c43409b3_31cec9db",
+        "filename": "src/trace_processor/db/sparse_vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-21T19:14:46Z",
+      "side": 1,
+      "message": "you have to do this only  if the value was previously null though. Otherwise you push everything by one.\n\nYou need a test that covers something like:\nSparseVector\u003cint\u003e x;\nx.Append(1);\nx.Append(2);\nx.Append(3);\nx.Append(4);\n\nx.Set(1, 22)\n\nand check that now it\u0027s 1,22,3,4\n\ninsteaad if  you intend this to be only a set form null -\u003e non-\u003enull you need a (D)CHECK at very least",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "d2784d68bc5a12b0f0633af1140217acdbab7cc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
