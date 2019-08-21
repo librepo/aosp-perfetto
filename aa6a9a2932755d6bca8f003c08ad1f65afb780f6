@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3f0e5856_eaef7dbb",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-21T22:23:25Z",
+      "side": 1,
+      "message": "Ideally we\u0027d just do this in this CL because switching in the future would be more trouble than just fixing it now; it really shouldn\u0027t be too much extra effort.\n\nWe do have a couple of examples which is used by Chrome right now - ThreadSlices and VirtualTrackSlices\n\nI\u0027ve set up a meeting with mikaelpessa and zzyiwei tomorrow to discuss how this will look in practice.",
+      "parentUuid": "9e2a8c7f_26eeb6c7",
+      "range": {
+        "startLine": 125,
+        "startChar": 57,
+        "endLine": 129,
+        "endChar": 62
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a170317_5413e220",
         "filename": "src/trace_processor/graphics_frame_event_parser.h",
         "patchSetId": 12
