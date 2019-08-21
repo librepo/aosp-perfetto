@@ -14,8 +14,7 @@
  * limitations under the License.
  */
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/ext/base/optional.h"
 #include "src/trace_processor/clock_tracker.h"

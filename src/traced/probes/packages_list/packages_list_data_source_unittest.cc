@@ -16,8 +16,8 @@
 
 #include "src/traced/probes/packages_list/packages_list_data_source.h"
 
-#include <gtest/gtest.h>
 #include <stdio.h>
+#include "test/gtest_and_gmock.h"
 
 #include <set>
 #include <string>

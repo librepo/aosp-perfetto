@@ -19,8 +19,7 @@
 #include "src/profiling/memory/client.h"
 #include "src/profiling/memory/wire_protocol.h"
 
-#include <gmock/gmock.h>
-#include <gtest/gtest.h>
+#include "test/gtest_and_gmock.h"
 
 #include <cxxabi.h>
 #include <fcntl.h>

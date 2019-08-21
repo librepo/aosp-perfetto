@@ -16,7 +16,7 @@
 
 #include "src/profiling/memory/page_idle_checker.h"
 
-#include <gtest/gtest.h>
+#include "test/gtest_and_gmock.h"
 
 #include "perfetto/ext/base/utils.h"
 
