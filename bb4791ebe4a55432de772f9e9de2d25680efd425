@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "365419b5_9065c6d9",
+        "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T09:56:57Z",
+      "side": 1,
+      "message": "can we move these above stream.onData and add an expectation that sendMessage hasn\u0027t been called yet at that point (but only after you write to the stream)?",
+      "revId": "bb4791ebe4a55432de772f9e9de2d25680efd425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
