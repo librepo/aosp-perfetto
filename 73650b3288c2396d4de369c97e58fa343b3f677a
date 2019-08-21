@@ -717,6 +717,30 @@
     },
     {
       "key": {
+        "uuid": "ccdd4610_04282270",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "sounds good :)",
+      "parentUuid": "f62e2f3c_2beac4c2",
+      "range": {
+        "startLine": 150,
+        "startChar": 43,
+        "endLine": 150,
+        "endChar": 59
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "530e6500_94029f3f",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -1292,6 +1316,24 @@
     },
     {
       "key": {
+        "uuid": "3d382347_d6e7ef93",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "Happy to go with dropping for now, we can always change this later if it turns out to be a problem :)\n\nLet\u0027s clear the writeQueue here then (and maybe add a comment why).",
+      "parentUuid": "8f05e259_2b96b4b4",
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8d486d5_d232d890",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 3
@@ -1327,6 +1369,30 @@
       "side": 1,
       "message": "Instead of adding a state, I added a boolean. Since js is \"single thread\", this should be fine, right?\nI think that adding a new state would add more complexity to the onMessage",
       "parentUuid": "e8d486d5_d232d890",
+      "range": {
+        "startLine": 325,
+        "startChar": 4,
+        "endLine": 325,
+        "endChar": 40
+      },
+      "revId": "73650b3288c2396d4de369c97e58fa343b3f677a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97deba12_0c0f8a81",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "We still have to deal with other interleavings of messages from the device vs. the responses we expect to our own writes. I think we have to handle WRTEs from the device regardless of the state we\u0027re in (CONNECTED vs WRITING).\n\n-- Maybe we shouldn\u0027t even have a WRITING state (just stay in CONNECTED forever after moving out of WAITING_INITIAL_ACK, and instead just a bool flag for \"I\u0027m expecting a write response\" (i.e. sendInProgress), so that, when you receive the OKAY, you can assert that you were \"expecting a write response\" and continue sending the next message from the writeQueue.",
+      "parentUuid": "f9b8389b_46af4587",
       "range": {
         "startLine": 325,
         "startChar": 4,

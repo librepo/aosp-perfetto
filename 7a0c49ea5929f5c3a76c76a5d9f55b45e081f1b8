@@ -1,0 +1,481 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8de2d8be_a0e213ea",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "add a comment above this:\n\n// Authentication steps, see AdbImpl\u0027s handleAuthentication().",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed2e5b87_70afd0c6",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "nit: basic TypeScript",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8acfac2_1006ca01",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "nit: commands",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6fe992_5ebed082",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "The connection with the device is initiated by findAndCollection, which ..",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440c13e5_32ca1129",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "I\u0027d strike this :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 70,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae18f9a7_fda25a6a",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "I\u0027d replace this with something like the following and move it up underneath the \"All starts with findAndConnect ..\" point:\n\n\"AdbImpl tracks the state of the authentication via a state machine (see AdbState).\"",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c00d325_31bb3fa2",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "I remember that this will (fail in some way?) when an adb server is communicating with this device already. Can we display some sort of toast to the user if this is the case (\"Failed to connect to device, please make sure adb server is not running (\u0027adb kill-server\u0027).\")?\n\n(Also add a TODO to try resetting the usb device \u0026 claiming it before adb server can.)",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d59de2e_82ec1a13",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "I\u0027d move these lines above the findEndpointNumber() calls, since those would throw an exception before we can get here",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459449c2_eb349dae",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "do you need to await here, or can we just drop this promise on the floor? (same for this.send in the other if below, we could make handleAuthentication a regular non-async method then)",
+      "range": {
+        "startLine": 199,
+        "startChar": 6,
+        "endLine": 199,
+        "endChar": 11
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dda79f9_9d2b31a8",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "do we need to await here?",
+      "range": {
+        "startLine": 258,
+        "startChar": 3,
+        "endLine": 258,
+        "endChar": 4
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08011309_9db1cce3",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "Hm, I think we either have to do this operation in a single sendRaw()/transferOut() call, or we need to add buffering of outgoing data on this level too.\n\nBasically, consider this:\n(1) You want to write some data to a stream, so the stream calls send() with some data.\n(2) At ~the same time, you receive a message from the device (e.g. WRTE to the same stream), which ends up being handled in onMessage() - and its handler also wants to send() a reply to this message, so also calls send().\n\nEven though you\u0027re single-threaded, the paths for (1) and (2) can still interleave on the thread at any \"await\" point (or callback). So assume now that (1) only got to line 263 here, i.e. it wrote the message header, but not yet any of the data. At this point, (1) enters the await. During the await, we receive the device message for (2), and (2) calls send() for the reply, thus will also write the message header for the response.\n\nWe\u0027ll end up having written:\n[header for 1] [header for 2] [data for 1] [data for 2]\n\ninstead of:\n[header for 1] [data for 1] [header for 2] [data for 2]\n\nMaybe we can solve this simply by concat-ing msg.generateMessageBuffer() and msg.data before calling sendRaw()?",
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e7f880_99771eda",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "strike",
+      "range": {
+        "startLine": 327,
+        "startChar": 32,
+        "endLine": 327,
+        "endChar": 48
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d205d5a4_ff2cbca5",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "Messages are received",
+      "range": {
+        "startLine": 326,
+        "startChar": 56,
+        "endLine": 327,
+        "endChar": 4
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3cdfad9_26b571a1",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "maybe we don\u0027t need this state afterall, see below :)",
+      "range": {
+        "startLine": 332,
+        "startChar": 5,
+        "endLine": 332,
+        "endChar": 12
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d78095_49c77cc8",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "sent",
+      "range": {
+        "startLine": 335,
+        "startChar": 57,
+        "endLine": 335,
+        "endChar": 61
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6736694f_96de0a52",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 336,
+        "startChar": 45,
+        "endLine": 336,
+        "endChar": 46
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4516b86d_de735f3f",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "nit: \"CLOSED: ..\" (to be consistent in style)\n\nMaybe change this to \"CLOSED: entered when the device closes the stream or close() is called. For shell commands, the stream is closed after the command completed.\"",
+      "range": {
+        "startLine": 337,
+        "startChar": 5,
+        "endLine": 337,
+        "endChar": 8
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe1e5406_8f306bb7",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "probably also need: || this.state \u003d\u003d\u003d AdbStreamState.WAITING_INITIAL_OKAY",
+      "range": {
+        "startLine": 373,
+        "startChar": 68,
+        "endLine": 373,
+        "endChar": 69
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be0284a7_57692c60",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "nit: found",
+      "range": {
+        "startLine": 472,
+        "startChar": 42,
+        "endLine": 472,
+        "endChar": 46
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f629590d_b2bc7311",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "ah, didn\u0027t realize this only decodes the header. Maybe rename this decodeHeader() then. Or move the decoding of the \"data\" field into this as well.",
+      "range": {
+        "startLine": 484,
+        "startChar": 9,
+        "endLine": 484,
+        "endChar": 15
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6a744e_50f481c3",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-21T13:31:06Z",
+      "side": 1,
+      "message": "nit: encode or encodeMessage? .. maybe even make this return both the message header and the data in the same Uint8Array (see comment in AdbImpl.sendMsg)",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 23
+      },
+      "revId": "7a0c49ea5929f5c3a76c76a5d9f55b45e081f1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
