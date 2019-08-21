@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "4cf173ee_45a82f00",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-21T21:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a170317_5413e220",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc5561c0_f8b68a93",
         "filename": "src/trace_processor/graphics_frame_event_parser.h",
         "patchSetId": 12
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "6ced2fce_88a564db",
+        "filename": "src/trace_processor/graphics_frame_event_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-21T21:25:02Z",
+      "side": 1,
+      "message": "Moved to cc.",
+      "parentUuid": "dc5561c0_f8b68a93",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18ee5d7f_6fe93d81",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 12
@@ -82,6 +130,30 @@
       "writtenOn": "2019-08-21T20:54:39Z",
       "side": 1,
       "message": "Given that the memory footprint of this class is minimal, I would just do this in the constructor to save yourself an if check on every event.",
+      "range": {
+        "startLine": 466,
+        "startChar": 40,
+        "endLine": 468,
+        "endChar": 50
+      },
+      "revId": "aa6a9a2932755d6bca8f003c08ad1f65afb780f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa57020_3df25ad7",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-21T21:25:02Z",
+      "side": 1,
+      "message": "Sure. You\u0027re not worried about this creating a performance issue as these classes grow?",
+      "parentUuid": "18ee5d7f_6fe93d81",
       "range": {
         "startLine": 466,
         "startChar": 40,
