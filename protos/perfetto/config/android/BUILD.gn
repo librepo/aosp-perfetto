@@ -40,3 +40,12 @@ protozero_library("zero") {
   sources = protos_
   generator_plugin_options = "wrapper_namespace=pbzero"
 }
+
+protozero_cpp_library("cpp") {
+  deps = [
+    "../../common:cpp",
+  ]
+  proto_in_dir = "$perfetto_root_path/protos"
+  proto_out_dir = "$perfetto_root_path/protos"
+  sources = protos_
+}
