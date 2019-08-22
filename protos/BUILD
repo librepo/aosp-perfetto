@@ -101,12 +101,10 @@ proto_library(
         "perfetto/config/android/packages_list_config.proto",
         "perfetto/config/chrome/chrome_config.proto",
         "perfetto/config/data_source_config.proto",
-        "perfetto/config/ftrace/ftrace_config.proto",
         "perfetto/config/gpu/gpu_counter_config.proto",
         "perfetto/config/inode_file/inode_file_config.proto",
         "perfetto/config/power/android_power_config.proto",
         "perfetto/config/process_stats/process_stats_config.proto",
-        "perfetto/config/profiling/heapprofd_config.proto",
         "perfetto/config/sys_stats/sys_stats_config.proto",
         "perfetto/config/test_config.proto",
         "perfetto/config/trace_config.proto",
@@ -119,6 +117,8 @@ proto_library(
     ],
     deps = [
         "//third_party/perfetto/protos:common",
+        "//third_party/perfetto/protos:config_ftrace",
+        "//third_party/perfetto/protos:config_profiling",
     ],
 )
 
@@ -130,6 +130,59 @@ cc_proto_library(
     ],
     deps = [
         "//third_party/perfetto/protos:config",
+    ],
+)
+
+# GN target: //protos/perfetto/config/ftrace:lite_gen
+proto_library(
+    name = "config_ftrace",
+    srcs = [
+        "perfetto/config/ftrace/ftrace_config.proto",
+    ],
+    has_services = 1,
+    cc_api_version = 2,
+    cc_generic_services = 1,
+    visibility = [
+        "//visibility:public",
+    ],
+)
+
+# GN target: //protos/perfetto/config/ftrace:lite_gen
+cc_proto_library(
+    name = "config_ftrace_cc_proto",
+    visibility = [
+        "//visibility:public",
+    ],
+    deps = [
+        "//third_party/perfetto/protos:config_ftrace",
+    ],
+)
+
+# GN target: //protos/perfetto/config/ftrace:lite_gen
+java_proto_library(
+    name = "config_ftrace_java_proto",
+    visibility = [
+        "//visibility:public",
+    ],
+    deps = [
+        "//third_party/perfetto/protos:config_ftrace",
+    ],
+)
+
+# GN target: //protos/perfetto/config/ftrace:zero_gen
+proto_library(
+    name = "config_ftrace_zero",
+    srcs = [
+        "perfetto/config/ftrace/ftrace_config.proto",
+    ],
+)
+
+# GN target: //protos/perfetto/config/ftrace:zero_gen
+pbzero_cc_proto_library(
+    name = "config_ftrace_zero_cc_proto",
+    src_proto_library = "//third_party/perfetto/protos:config_ftrace_zero",
+    deps = [
+        "//third_party/perfetto:libprotozero",
     ],
 )
 
@@ -180,6 +233,59 @@ java_proto_library(
     ],
 )
 
+# GN target: //protos/perfetto/config/profiling:lite_gen
+proto_library(
+    name = "config_profiling",
+    srcs = [
+        "perfetto/config/profiling/heapprofd_config.proto",
+    ],
+    has_services = 1,
+    cc_api_version = 2,
+    cc_generic_services = 1,
+    visibility = [
+        "//visibility:public",
+    ],
+)
+
+# GN target: //protos/perfetto/config/profiling:lite_gen
+cc_proto_library(
+    name = "config_profiling_cc_proto",
+    visibility = [
+        "//visibility:public",
+    ],
+    deps = [
+        "//third_party/perfetto/protos:config_profiling",
+    ],
+)
+
+# GN target: //protos/perfetto/config/profiling:lite_gen
+java_proto_library(
+    name = "config_profiling_java_proto",
+    visibility = [
+        "//visibility:public",
+    ],
+    deps = [
+        "//third_party/perfetto/protos:config_profiling",
+    ],
+)
+
+# GN target: //protos/perfetto/config/profiling:zero_gen
+proto_library(
+    name = "config_profiling_zero",
+    srcs = [
+        "perfetto/config/profiling/heapprofd_config.proto",
+    ],
+)
+
+# GN target: //protos/perfetto/config/profiling:zero_gen
+pbzero_cc_proto_library(
+    name = "config_profiling_zero_cc_proto",
+    src_proto_library = "//third_party/perfetto/protos:config_profiling_zero",
+    deps = [
+        "//third_party/perfetto:libprotozero",
+    ],
+)
+
 # GN target: //protos/perfetto/config:zero_gen
 proto_library(
     name = "config_zero",
@@ -188,18 +294,18 @@ proto_library(
         "perfetto/config/android/packages_list_config.proto",
         "perfetto/config/chrome/chrome_config.proto",
         "perfetto/config/data_source_config.proto",
-        "perfetto/config/ftrace/ftrace_config.proto",
         "perfetto/config/gpu/gpu_counter_config.proto",
         "perfetto/config/inode_file/inode_file_config.proto",
         "perfetto/config/power/android_power_config.proto",
         "perfetto/config/process_stats/process_stats_config.proto",
-        "perfetto/config/profiling/heapprofd_config.proto",
         "perfetto/config/sys_stats/sys_stats_config.proto",
         "perfetto/config/test_config.proto",
         "perfetto/config/trace_config.proto",
     ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
+        "//third_party/perfetto/protos:config_ftrace_zero",
+        "//third_party/perfetto/protos:config_profiling_zero",
     ],
 )
 
@@ -398,6 +504,8 @@ proto_library(
     deps = [
         "//third_party/perfetto/protos:common",
         "//third_party/perfetto/protos:config",
+        "//third_party/perfetto/protos:config_ftrace",
+        "//third_party/perfetto/protos:config_profiling",
         "//third_party/perfetto/protos:trace_android",
         "//third_party/perfetto/protos:trace_chrome",
         "//third_party/perfetto/protos:trace_filesystem",
@@ -908,6 +1016,8 @@ proto_library(
     deps = [
         "//third_party/perfetto/protos:common",
         "//third_party/perfetto/protos:config",
+        "//third_party/perfetto/protos:config_ftrace",
+        "//third_party/perfetto/protos:config_profiling",
     ],
 )
 
@@ -1346,6 +1456,8 @@ proto_library(
     ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
+        "//third_party/perfetto/protos:config_ftrace_zero",
+        "//third_party/perfetto/protos:config_profiling_zero",
         "//third_party/perfetto/protos:config_zero",
         "//third_party/perfetto/protos:trace_android_zero",
         "//third_party/perfetto/protos:trace_chrome_zero",

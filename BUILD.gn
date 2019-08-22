@@ -46,6 +46,9 @@ group("all") {
   testonly = true  # allow to build also test targets
   deps = [
     ":perfetto_unittests",
+    "protos/perfetto/common:cpp",
+    "protos/perfetto/config:cpp",
+    "src/protozero/protoc_plugin:cpp_obj_plugin($host_toolchain)",
     "src/protozero/protoc_plugin:protozero_plugin($host_toolchain)",
   ]
   if (perfetto_build_standalone || perfetto_build_with_android ||
@@ -73,7 +76,6 @@ group("all") {
         "src/tracing:consumer_api_test",
         "test/configs",
         "tools/ftrace_proto_gen:ftrace_proto_gen",
-        "tools/proto_to_cpp",
         "tools/protoprofile",
         "tools/trace_to_text",
         "tools/trace_to_text:trace_to_text_lite_host($host_toolchain)",
