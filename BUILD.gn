@@ -46,6 +46,8 @@ group("all") {
   testonly = true  # allow to build also test targets
   deps = [
     ":perfetto_unittests",
+    "protos/perfetto/common:cpp",
+    "protos/perfetto/config:cpp",
     "src/protozero/protoc_plugin:cpp_obj_plugin($host_toolchain)",
     "src/protozero/protoc_plugin:protozero_plugin($host_toolchain)",
   ]
