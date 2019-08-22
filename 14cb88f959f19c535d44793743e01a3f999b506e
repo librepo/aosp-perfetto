@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de3265ec_47c01729",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "nit: path?",
+      "range": {
+        "startLine": 245,
+        "startChar": 9,
+        "endLine": 245,
+        "endChar": 12
+      },
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca39fda_bc7b4c43",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "nit: DISCONNECTED?",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9888cdde_4aa0d7a5",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "nit: BOUND",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 8
+      },
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a93214_1990c256",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "This will be another interesting part of this patch :)\n\nI mention it below, but one thing that\u0027s a bit tricky is that one request can receive multiple responses (has_more), which might not fit too well with this.\n\nMaybe an alternative is to save an explicit callback into this.pendingRequest, e.g. inside invoke():\n\nconst requestId \u003d this.request_id++;\nconst frame \u003d ...;\nthis.pendingRequest[request_id] \u003d (responseProto, has_more) \u003d\u003e decodeResponse(method, responseProto, has_more);\nthis.sendFrame(..);",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0260db_84367d2e",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "some commands receive more than a single response frame (e.g. ReadBuffers). To handle those, you could do two things:\na) resolve the promise only after all responses were received (has_more is false).\nb) provide an explicit callback instead of returning a promise, and call that callback multiple times, forwarding the has_more param.\n\nb) would allow you to stream the data back to the trace processor in chunks (eventually)",
+      "range": {
+        "startLine": 129,
+        "startChar": 44,
+        "endLine": 129,
+        "endChar": 63
+      },
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e59520_a017abe7",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "need to set requestId for this frame too",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 40
+      },
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea8dfc1_95e76a62",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "probably also should resolve the promise from this.pendingRequest for the frame sent in bind() (if you continue to save a callback for that into pendingRequest).",
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4808ecc0_1356e407",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "I\u0027d also clear this entry out of pendingRequest (once has_more of the reply is false)",
+      "range": {
+        "startLine": 169,
+        "startChar": 13,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c0af23_fca7474e",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "should this be a private field and moved to the top of the class?",
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fbb4cdb_de6145cb",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T14:08:00Z",
+      "side": 1,
+      "message": "nit: array",
+      "range": {
+        "startLine": 204,
+        "startChar": 51,
+        "endLine": 204,
+        "endChar": 71
+      },
+      "revId": "14cb88f959f19c535d44793743e01a3f999b506e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
