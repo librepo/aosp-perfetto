@@ -22,6 +22,30 @@
       "revId": "83dcc8cb027c8ffbc4beb4ecab8e919eb3220bd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82aec054_8b22d9e4",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T08:43:14Z",
+      "side": 1,
+      "message": "Yup, makes sense :)",
+      "parentUuid": "9bde46ae_6e984fdd",
+      "range": {
+        "startLine": 105,
+        "startChar": 16,
+        "endLine": 105,
+        "endChar": 22
+      },
+      "revId": "83dcc8cb027c8ffbc4beb4ecab8e919eb3220bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
