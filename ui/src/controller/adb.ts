@@ -238,11 +238,15 @@ export class AdbImpl implements Adb {
     this.onConnected = () => {};
   }
 
-  async shell(cmd: string): Promise<AdbStream> {
+  shell(cmd: string): Promise<AdbStream> {
     return this.openStream('shell:' + cmd);
   }
 
-  async openStream(svc: string): Promise<AdbStream> {
+  socket(cmd: string): Promise<AdbStream> {
+    return this.openStream('local:' + cmd);
+  }
+
+  openStream(svc: string): Promise<AdbStream> {
     const stream = new AdbStreamImpl(this, ++this.lastStreamId);
     this.streams.set(stream.localStreamId, stream);
     console.debug(`Starting stream ${stream.localStreamId} for ${svc}`);
