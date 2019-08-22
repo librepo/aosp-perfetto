@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb31f1e5_3489f73c",
+        "filename": "protos/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T17:11:01Z",
+      "side": 1,
+      "message": "why not for chrome?",
+      "range": {
+        "startLine": 624,
+        "startChar": 25,
+        "endLine": 624,
+        "endChar": 31
+      },
+      "revId": "226c47cc1469c5f46df8d749c47917013a703051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
