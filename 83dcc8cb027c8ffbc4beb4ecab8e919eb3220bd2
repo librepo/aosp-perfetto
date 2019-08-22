@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bde46ae_6e984fdd",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-22T08:36:01Z",
+      "side": 1,
+      "message": "note for the future: in chrome this won\u0027t work for renderers and we\u0027ll need some SetCurrentProcessId() or some alternative mechanism to establish mappings.\nNo action for this CL, we\u0027ll figure out a solution once we get there.",
+      "range": {
+        "startLine": 105,
+        "startChar": 16,
+        "endLine": 105,
+        "endChar": 22
+      },
+      "revId": "83dcc8cb027c8ffbc4beb4ecab8e919eb3220bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
