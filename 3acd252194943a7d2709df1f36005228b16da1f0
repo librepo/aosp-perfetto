@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9190aff_896fed40",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-22T23:26:52Z",
+      "side": 1,
+      "message": "nit:",
+      "revId": "3acd252194943a7d2709df1f36005228b16da1f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
