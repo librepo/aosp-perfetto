@@ -22,6 +22,30 @@
       "revId": "226c47cc1469c5f46df8d749c47917013a703051",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0f7afd_1e5c6e47",
+        "filename": "protos/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-22T18:11:44Z",
+      "side": 1,
+      "message": "chrome is special, it\u0027s the only non [lazy\u003dtrue] and hence is directly part of the \"config\" target.\n\nAt some point will try to clean that as well but it\u0027s trickier as we discussed in the past, because we want to avoid unnecessary marshall/unmarshall in chrome, as we do it already for mojo.",
+      "parentUuid": "cb31f1e5_3489f73c",
+      "range": {
+        "startLine": 624,
+        "startChar": 25,
+        "endLine": 624,
+        "endChar": 31
+      },
+      "revId": "226c47cc1469c5f46df8d749c47917013a703051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
