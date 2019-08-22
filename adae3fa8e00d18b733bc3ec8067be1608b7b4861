@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "839f357a_68d66e8e",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-08-22T07:33:31Z",
+      "side": 1,
+      "message": "We should probably remove this here again as well, since we can\u0027t allow connections from this origin in the manifest. wdyt?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "adae3fa8e00d18b733bc3ec8067be1608b7b4861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
