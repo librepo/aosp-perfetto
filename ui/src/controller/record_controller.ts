@@ -38,7 +38,7 @@ import {
 } from '../common/state';
 
 import {AdbImpl} from './adb';
-import {AdbRecordController} from './adb_record_controller';
+import {AdbSocketController} from './adb_socket_controller';
 import {
   ConsumerPortResponse,
   GetTraceStatsResponse,
@@ -418,7 +418,7 @@ export class RecordController extends Controller<'main'> {
   private traceBuffer = '';
   private bufferUpdateInterval: ReturnType<typeof setTimeout>|undefined;
 
-  private adbRecordController = new AdbRecordController(
+  private adbRecordController = new AdbSocketController(
       new AdbImpl(), this.onConsumerPortMessage.bind(this));
   constructor(args: {app: App, extensionPort: MessagePort}) {
     super('main');

@@ -198,6 +198,7 @@ node_bin("protos_to_js") {
   inputs += [
     "../protos/perfetto/config/perfetto_config.proto",
     "../protos/perfetto/ipc/consumer_port.proto",
+    "../src/ipc/wire_protocol.proto",
   ]
   outputs = [
     "$ui_gen_dir/protos.js",
