@@ -84,6 +84,29 @@
     },
     {
       "key": {
+        "uuid": "bdb14936_d586be76",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-23T18:27:38Z",
+      "side": 1,
+      "message": "kilo/mega/giga/terabit?\nBus speed tends to be express as bits for example.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35e6aa9b_12e53bb3",
         "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
         "patchSetId": 3
@@ -116,6 +139,24 @@
       "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b129341_77350216",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-23T18:27:38Z",
+      "side": 1,
+      "message": "I am not sure why we would need this.  They describe the meaning to the a counter, but they aren\u0027t really units.  You can\u0027t convert between them or to another unit that is not in the list.",
+      "parentUuid": "b12af8ba_d89921a9",
+      "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

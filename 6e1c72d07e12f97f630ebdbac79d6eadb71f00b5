@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d0304e9_85e2d507",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-23T18:27:38Z",
+      "side": 1,
+      "message": "I thought hertz will be expressed as second in the denominator.  Although I suppose it doesn\u0027t hurt to include them.  It just means we may need code in Gapid to convert between hertz and second.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "6e1c72d07e12f97f630ebdbac79d6eadb71f00b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
