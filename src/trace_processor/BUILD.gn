@@ -195,6 +195,7 @@ source_set("lib") {
     "../protozero",
     "db:lib",
     "metrics:lib",
+    "tables:lib",
   ]
   public_deps = [
     "../../include/perfetto/trace_processor",
@@ -280,6 +281,7 @@ source_set("unittests") {
     "../base",
     "../protozero",
     "db:unittests",
+    "tables:unittests",
   ]
   if (perfetto_build_standalone || build_with_chromium) {
     sources += [
