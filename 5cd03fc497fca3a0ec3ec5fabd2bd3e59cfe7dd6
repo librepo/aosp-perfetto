@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "33d93b5c_334fc453",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-08-23T17:04:41Z",
+      "side": 1,
+      "message": "there could be multiple numerators, so keep it repeated so that we have the flexibility",
+      "parentUuid": "6371c863_f382cd13",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f53fb79_04c64357",
         "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "13706bd9_bbbaff5b",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-08-23T17:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f53fb79_04c64357",
+      "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35e6aa9b_12e53bb3",
         "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12af8ba_d89921a9",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-08-23T17:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e6aa9b_12e53bb3",
+      "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
