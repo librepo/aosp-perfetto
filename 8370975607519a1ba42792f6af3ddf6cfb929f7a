@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52182097_d2731713",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-23T23:46:37Z",
+      "side": 1,
+      "message": "As I mentioned in the description, I just want to reduce churn in this CL and unblock work on the SqliteWrapperTable. A lot of the code here will end up being deleted anyway so won\u0027t need to moved.",
+      "parentUuid": "95a632ce_6e5e3019",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 22
+      },
+      "revId": "8370975607519a1ba42792f6af3ddf6cfb929f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a98e4a02_e0228afe",
         "filename": "src/trace_processor/sqlite/BUILD.gn",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8370975607519a1ba42792f6af3ddf6cfb929f7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc3c4c2_658e260f",
+        "filename": "src/trace_processor/sqlite/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-23T23:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a98e4a02_e0228afe",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "8370975607519a1ba42792f6af3ddf6cfb929f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
