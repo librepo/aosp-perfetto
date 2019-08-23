@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f659981_077d0b0c",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-08-23T00:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973e0a32_8524cada",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 4
+      },
+      "revId": "9f002f0958a2d4f68df8cfdac04603c1cfadbc62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adb76bbb_ce2a98f7",
         "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
         "patchSetId": 2
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "af4b251b_352de82c",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-08-23T00:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adb76bbb_ce2a98f7",
+      "revId": "9f002f0958a2d4f68df8cfdac04603c1cfadbc62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aca2f0e7_6f980a42",
         "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
         "patchSetId": 2
@@ -80,6 +122,30 @@
       "revId": "9f002f0958a2d4f68df8cfdac04603c1cfadbc62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4de873_dbfe4268",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-08-23T00:41:50Z",
+      "side": 1,
+      "message": "Added what Chris suggested.",
+      "parentUuid": "aca2f0e7_6f980a42",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 14
+      },
+      "revId": "9f002f0958a2d4f68df8cfdac04603c1cfadbc62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
