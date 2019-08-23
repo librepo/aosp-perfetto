@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95a632ce_6e5e3019",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-23T08:32:21Z",
+      "side": 1,
+      "message": "shouldn\u0027t we move also these and sqlite_utils.h under sqlite?",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 22
+      },
+      "revId": "8370975607519a1ba42792f6af3ddf6cfb929f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98e4a02_e0228afe",
+        "filename": "src/trace_processor/sqlite/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-23T08:32:21Z",
+      "side": 1,
+      "message": "why lib and not just \"sqlite\"? So you can refer to this using \"sqlite\"?\nIIRC we introduced \"lib\" in trace_processor just to distinguish it from the executable, it\u0027s not a general pattern we should use everywhere",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "8370975607519a1ba42792f6af3ddf6cfb929f7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
