@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2f4c1af_b3ac4f3f",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-23T02:25:56Z",
+      "side": 1,
+      "message": "whereas",
+      "range": {
+        "startLine": 74,
+        "startChar": 72,
+        "endLine": 74,
+        "endChar": 78
+      },
+      "revId": "ef18ad15aa8b22f533c5fd7b6df21db4bf4fe6c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171da370_34add8c6",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-23T02:25:56Z",
+      "side": 1,
+      "message": "other",
+      "range": {
+        "startLine": 74,
+        "startChar": 57,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "ef18ad15aa8b22f533c5fd7b6df21db4bf4fe6c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e910755_dbd9b3eb",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-23T02:25:56Z",
+      "side": 1,
+      "message": "instead of agument passing there is also https://en.wikipedia.org/wiki/X_Macro, I don\u0027t know if you want to go there.",
+      "range": {
+        "startLine": 104,
+        "startChar": 40,
+        "endLine": 104,
+        "endChar": 44
+      },
+      "revId": "ef18ad15aa8b22f533c5fd7b6df21db4bf4fe6c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a25d11_2dee8b46",
+        "filename": "src/trace_processor/tables/macros_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-23T02:25:56Z",
+      "side": 1,
+      "message": "Defining the root table is a bit weird, you have to know you can pass void and omit PERFETTO_TP_PARENT_TABLE_SCHEMA",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 69
+      },
+      "revId": "ef18ad15aa8b22f533c5fd7b6df21db4bf4fe6c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
