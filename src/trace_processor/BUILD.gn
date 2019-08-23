@@ -195,6 +195,7 @@ source_set("lib") {
     "../protozero",
     "db:lib",
     "metrics:lib",
+    "tables:lib",
   ]
   public_deps = [
     "../../include/perfetto/trace_processor",
