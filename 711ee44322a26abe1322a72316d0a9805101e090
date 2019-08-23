@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1032481f_a8f7f83f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-23T23:33:36Z",
+      "side": 1,
+      "message": "Nit: here and below - GPU -\u003e Gpu. Our coding style prefers only first letter to be capital in class names regardless of whether it is an abbreviation.",
+      "range": {
+        "startLine": 267,
+        "startChar": 8,
+        "endLine": 267,
+        "endChar": 17
+      },
+      "revId": "711ee44322a26abe1322a72316d0a9805101e090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e5eff5_f853fb93",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-23T23:33:36Z",
+      "side": 1,
+      "message": "Here and below: right now, rendering base::Optional\u003cint_type\u003e is tricky for trace processor. As part of the refactor, I am removing this limitation but for now can we keep this as a uint64_t and just use numeric_limits\u003cint_type\u003e::max() as null?",
+      "range": {
+        "startLine": 271,
+        "startChar": 28,
+        "endLine": 271,
+        "endChar": 63
+      },
+      "revId": "711ee44322a26abe1322a72316d0a9805101e090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686819f1_6d5da6e3",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-23T23:33:36Z",
+      "side": 1,
+      "message": "Is context_id going to be sorted for sure? I\u0027m not sure if this method makes sense as I don\u0027t have the parsing code.",
+      "range": {
+        "startLine": 314,
+        "startChar": 5,
+        "endLine": 324,
+        "endChar": 0
+      },
+      "revId": "711ee44322a26abe1322a72316d0a9805101e090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
