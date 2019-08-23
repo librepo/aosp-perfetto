@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "973e0a32_8524cada",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-23T00:28:55Z",
+      "side": 1,
+      "message": "add \"reserved 4\" to ensure we don\u0027t try to use the field number",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 4
+      },
+      "revId": "9f002f0958a2d4f68df8cfdac04603c1cfadbc62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adb76bbb_ce2a98f7",
         "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
         "patchSetId": 2
@@ -13,6 +36,29 @@
       "writtenOn": "2019-08-23T00:20:02Z",
       "side": 1,
       "message": "we\u0027ve seen counters with derived units BYTES/VERTEX BYTES/PIXEL etc\n\nWATT,JOULE,VOLT -- for power counters when we eventually get them\nCELSIUS\n\nI assume you will do HERTZ as NONE/SECOND",
+      "revId": "9f002f0958a2d4f68df8cfdac04603c1cfadbc62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca2f0e7_6f980a42",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-08-23T00:28:55Z",
+      "side": 1,
+      "message": "Some other units to consider:\nday, celcisus, farenheit, kevin, milliwatt, watt, killwatt, megawatt, volt, kilo/mega/giga/terabit.",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 14
+      },
       "revId": "9f002f0958a2d4f68df8cfdac04603c1cfadbc62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
