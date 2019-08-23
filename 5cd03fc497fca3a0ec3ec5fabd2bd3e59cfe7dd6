@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6371c863_f382cd13",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-08-23T16:32:27Z",
+      "side": 1,
+      "message": "why repeated?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f53fb79_04c64357",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-08-23T16:32:27Z",
+      "side": 1,
+      "message": "Needs a \"percent\" unit as a lot of counters are percent values.",
+      "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e6aa9b_12e53bb3",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-08-23T16:32:27Z",
+      "side": 1,
+      "message": "Triangle?",
+      "revId": "5cd03fc497fca3a0ec3ec5fabd2bd3e59cfe7dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
