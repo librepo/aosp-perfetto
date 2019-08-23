@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {ungzip} from 'pako';
+// import {ungzip} from 'pako';
 import {Message, Method, rpc, RPCImplCallback} from 'protobufjs';
 
 import {Actions} from '../common/actions';
@@ -27,7 +27,7 @@ import {
   FtraceConfig,
   ProcessStatsConfig,
   SysStatsConfig,
-  TraceConfig,
+  TraceConfig
 } from '../common/protos';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
@@ -36,9 +36,10 @@ import {
   MAX_TIME,
   RecordConfig
 } from '../common/state';
+import {perfetto} from '../gen/protos';
 
 import {AdbImpl} from './adb';
-import {AdbRecordController} from './adb_record_controller';
+import {AdbSocketController} from './adb_socket_controller';
 import {
   ConsumerPortResponse,
   GetTraceStatsResponse,
@@ -50,7 +51,7 @@ import {Controller} from './controller';
 import {App, globals} from './globals';
 
 type RPCImplMethod = (Method|rpc.ServiceMethod<Message<{}>, Message<{}>>);
-
+type ISlice = perfetto.protos.ReadBuffersResponse.ISlice;
 export function uint8ArrayToBase64(buffer: Uint8Array): string {
   return btoa(String.fromCharCode.apply(null, Array.from(buffer)));
 }
@@ -415,11 +416,14 @@ export class RecordController extends Controller<'main'> {
   private extensionPort: MessagePort;
   private recordingInProgress = false;
   private consumerPort: ConsumerPort;
-  private traceBuffer = '';
   private bufferUpdateInterval: ReturnType<typeof setTimeout>|undefined;
 
-  private adbRecordController = new AdbRecordController(
+  private adbRecordController = new AdbSocketController(
       new AdbImpl(), this.onConsumerPortMessage.bind(this));
+
+  partialPackage: ISlice[] = [];
+  tracePackets: perfetto.protos.TracePacket[] = [];
+
   constructor(args: {app: App, extensionPort: MessagePort}) {
     super('main');
     this.app = args.app;
@@ -483,15 +487,17 @@ export class RecordController extends Controller<'main'> {
     this.consumerPort.readBuffers({});
   }
 
-  onConsumerPortMessage({data}: {data: ConsumerPortResponse}) {
+  onConsumerPortMessage({data}: {data: ConsumerPortResponse}, hasMore = true) {
     if (data === undefined) return;
 
     // TODO(nicomazz): Add error handling.
     if (isReadBuffersResponse(data)) {
-      if (!data.slices) return;
-      this.traceBuffer += data.slices[0].data;
+      if (data.slices) {
+        this.handleSlices(data.slices);
+      }
+      // this.traceBuffer += data.slices[0].data;
       // TODO(nicomazz): Stream the chunks directly in the trace processor.
-      if (data.slices[0].lastSliceForPacket) this.openTraceInUI();
+      if (!hasMore) this.openTraceInUI();
     } else if (isEnableTracingResponse(data)) {
       this.readBuffers();
     } else if (isGetTraceStatsResponse(data)) {
@@ -502,11 +508,53 @@ export class RecordController extends Controller<'main'> {
     }
   }
 
+  handleSlices(slices: ISlice[]) {
+    for (const slice of slices) {
+      this.partialPackage.push(slice);
+      if (slice.lastSliceForPacket) {
+        try {
+          const tracePacket = this.generateTracePacket(this.partialPackage);
+          this.tracePackets.push(tracePacket);
+        } catch (e) {
+          console.error('catched while trying to generate tracePacket', e);
+        } finally {
+          this.partialPackage = [];
+        }
+      }
+    }
+  }
+
+  generateTracePacket(slices: ISlice[]): perfetto.protos.TracePacket {
+    let bufferSize = 0;
+    for (const slice of slices) bufferSize += slice.data!.length;
+    console.log('tracePacket size: ', bufferSize);
+    const fullBuffer = new Uint8Array(bufferSize);
+    let written = 0;
+    for (const slice of slices) {
+      const data = slice.data!;
+      for (let i = 0; i < data.length; i++) fullBuffer[written + i] = data[i];
+      written += data.length;
+    }
+    const packet = perfetto.protos.TracePacket.decode(fullBuffer);
+    return packet;
+  }
+
+  generateFinalTrace(tracePackets: perfetto.protos.TracePacket[]):
+      perfetto.protos.Trace {
+    return new perfetto.protos.Trace({packet: tracePackets});
+  }
+
   openTraceInUI() {
     this.consumerPort.freeBuffers({});
-    const trace = ungzip(this.stringToArrayBuffer(this.traceBuffer));
-    globals.dispatch(Actions.openTraceFromBuffer({buffer: trace.buffer}));
-    this.traceBuffer = '';
+    const finalTrace = this.generateFinalTrace(this.tracePackets);
+    this.tracePackets = [];
+    const finalTraceBuffer = perfetto.protos.Trace.encode(finalTrace).finish();
+    globals.dispatch(
+        Actions.openTraceFromBuffer({buffer: finalTraceBuffer.buffer}));
+
+    //  const trace = ungzip(this.stringToArrayBuffer(this.traceBuffer));
+    //  globals.dispatch(Actions.openTraceFromBuffer({buffer: trace.buffer}));
+    //  this.traceBuffer = '';
   }
 
   stringToArrayBuffer(str: string): Uint8Array {
