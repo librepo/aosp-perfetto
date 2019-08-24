@@ -79,6 +79,10 @@ config("public_config") {
   } else if (perfetto_force_dlog == "off") {
     defines += [ "PERFETTO_FORCE_DLOG=0" ]
   }
+
+  if (perfetto_build_with_ipc_layer) {
+    defines += [ "PERFETTO_BUILD_WITH_IPC" ]
+  }
 }
 
 config("asan_instrumentation") {
