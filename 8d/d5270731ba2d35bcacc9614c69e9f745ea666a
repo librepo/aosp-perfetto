@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Primiano Tucci <primiano@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Sat, 24 Aug 2019 06:53:36 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1108414
+Project: platform/external/perfetto
+Branch: refs/heads/master
