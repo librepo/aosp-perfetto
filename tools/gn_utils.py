@@ -147,6 +147,27 @@ def label_to_target_name_with_path(label):
   name = re.sub(r'[^a-zA-Z0-9_]', '_', name)
   return name
 
+def gen_buildflags(gn_args, target_file=None):
+    """Generates the perfetto_build_flags.h for the given config.
+
+    target_dir (optional): the path, relative to the repo root, where the
+        generated perfetto_build_flags.h header will be copied into.
+        If None, only the contents of the generated header are returned, leaving
+        the filesystem untouched (for --check).
+    """
+    buildflags_target = '//gn:gen_buildflags'
+    tmp_out = prepare_out_directory(gn_args, 'tmp.gen_buildflags')
+    build_targets(tmp_out, [buildflags_target], quiet=True)
+    src = os.path.join(tmp_out, 'gen','build_config', 'perfetto_build_flags.h')
+    with open(src, 'r') as f:
+        contents = f.read()
+    shutil.rmtree(tmp_out)
+    if target_file is not None:
+        target_file = os.path.join(repo_root(), target_file)
+        with open(target_file, 'w') as f:
+            f.write(contents)
+    return contents
+
 def check_or_commit_generated_files(tmp_files, check):
     """Checks that gen files are unchanged or renames them to the final location
 
