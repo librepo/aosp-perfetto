@@ -15,16 +15,11 @@
 import("gn/perfetto.gni")
 import("gn/test.gni")
 
-if (perfetto_build_standalone || perfetto_build_with_android) {
+if (perfetto_root_path == "//") {
   import("//gn/standalone/android.gni")
-} else {
-  import("//build/config/android/config.gni")
-}
-
-# For use_libfuzzer.
-if (perfetto_build_standalone || perfetto_build_with_android) {
   import("//gn/standalone/sanitizers/vars.gni")
 } else {
+  import("//build/config/android/config.gni")
   import("//build/config/sanitizers/sanitizers.gni")
 }
 
@@ -253,23 +248,6 @@ if (perfetto_build_standalone || perfetto_build_with_android) {
     ]
   }
 
-  # Client library target for the Android tree.
-  # Still in experimental stage and not API stable yet.
-  # See "libperfetto_client_example" (in Android.bp.extras) for an example
-  # on how to use the Perfetto Client API from the android tree.
-  static_library("libperfetto_client_experimental") {
-    complete_static_lib = true
-    deps = [
-      "gn:default_deps",
-      "src/tracing",
-      "src/tracing:client_api",
-      "src/tracing:platform_posix",
-    ]
-    sources = [
-      "include/perfetto/tracing.h",
-    ]
-  }
-
   if (perfetto_build_with_android) {
     executable("trace_to_text") {
       testonly = true
@@ -297,7 +275,34 @@ if (perfetto_build_standalone || perfetto_build_with_android) {
   }  # if (perfetto_build_with_android)
 }  # if (perfetto_build_standalone || perfetto_build_with_android)
 
-if (perfetto_build_with_embedder) {
+if (!build_with_chromium) {
+  # Client library target.
+  # Still in experimental stage and not API stable yet.
+  # See "libperfetto_client_example" (in Android.bp.extras) for an example
+  # on how to use the Perfetto Client API from the android tree.
+
+  if (perfetto_build_with_android) {
+    client_lib_target_type = "static_library"
+  } else {
+    client_lib_target_type = "source_set"
+  }
+  target(client_lib_target_type, "libperfetto_client_experimental") {
+    deps = [
+      "gn:default_deps",
+      "src/tracing",
+      "src/tracing:client_api",
+      "src/tracing:platform_posix",
+    ]
+    sources = [
+      "include/perfetto/tracing.h",
+    ]
+    if (client_lib_target_type == "static_library") {
+      complete_static_lib = true
+    }
+  }
+}
+
+if (perfetto_build_with_embedder && !perfetto_build_generator) {
   if (build_with_chromium) {
     lib_target_type = "component"
   } else {
