@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1582defb_e5082d96",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-08-26T19:25:01Z",
+      "side": 1,
+      "message": "Suggestion: Can we write these out to a tempfile.mkdtemp folder instead of adjacent to the buildfiles? That way there\u0027s no need for relying on .gitignore, and there\u0027d be less issues like editors getting filesystem modification notifications for super-short-lived files.",
+      "revId": "fa3f88a9759c633471ad6e891bdbca763fefd590",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
