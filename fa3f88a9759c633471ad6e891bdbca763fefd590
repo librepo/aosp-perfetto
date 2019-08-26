@@ -34,6 +34,24 @@
       "revId": "fa3f88a9759c633471ad6e891bdbca763fefd590",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "087db6f8_fad7c3b5",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-08-26T20:43:16Z",
+      "side": 1,
+      "message": "shutil.move should work; it wouldn\u0027t be atomic but I don\u0027t think that really matters in this case (the \"commit\" case is rare, and would anyway go through CI tests so any corruption would be detected).",
+      "parentUuid": "960487eb_aa9eb9c3",
+      "revId": "fa3f88a9759c633471ad6e891bdbca763fefd590",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
