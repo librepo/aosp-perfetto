@@ -37,6 +37,7 @@ proto_sources = [
 # Protozero generated stubs, for writers.
 protozero_library("zero") {
   deps = [
+    ":minimal_zero",
     "../config:zero",
     "android:zero",
     "chrome:zero",
@@ -51,7 +52,7 @@ protozero_library("zero") {
     "sys_stats:zero",
     "track_event:zero",
   ]
-  sources = proto_sources_minimal + proto_sources
+  sources = proto_sources
   proto_in_dir = "$perfetto_root_path/protos"
   proto_out_dir = "$perfetto_root_path/protos"
   generator_plugin_options = "wrapper_namespace=pbzero"
@@ -101,6 +102,16 @@ proto_library("minimal_lite") {
   sources = proto_sources_minimal
   proto_in_dir = "$perfetto_root_path/protos"
   proto_out_dir = "$perfetto_root_path/protos"
+}
+
+protozero_library("minimal_zero") {
+  deps = [
+    "../config:zero",
+  ]
+  sources = proto_sources_minimal
+  proto_in_dir = "$perfetto_root_path/protos"
+  proto_out_dir = "$perfetto_root_path/protos"
+  generator_plugin_options = "wrapper_namespace=pbzero"
 }
 
 # Used by the traced service for packet sanitization.
