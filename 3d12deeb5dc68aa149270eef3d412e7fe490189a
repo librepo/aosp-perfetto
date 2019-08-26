@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dcc711ad_a208a61c",
+        "filename": "include/perfetto/base/export.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-26T19:34:36Z",
+      "side": 1,
+      "message": "\u003e We may be leaking Chrome terms here, I don\u0027t know if \"component build\" has much context outside of Chrome. \n\nI saw that in v8, that\u0027s what triggered this :)\nhttps://cs.chromium.org/chromium/src/v8/BUILD.gn?type\u003dcs\u0026q\u003df:v8/.*BUILD.gn+component\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d3476\n\nI guess this is going to be arcane to people regarldess of the name IMHO, at least I figured we can make it more obvious to chrome peeps.",
+      "parentUuid": "64d192b1_4462a020",
+      "range": {
+        "startLine": 22,
+        "startChar": 23,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "3d12deeb5dc68aa149270eef3d412e7fe490189a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "593cf2b0_e44c229f",
         "filename": "include/perfetto/base/logging.h",
         "patchSetId": 8
@@ -36,6 +60,24 @@
       "writtenOn": "2019-08-26T19:17:48Z",
       "side": 1,
       "message": "Mainly just a question: Is there any reason why we can\u0027t directly treat DLOG on/off as a PERFETTO_BUILDFLAG as well, rather than having this indirection? i.e. #if PERFETTO_BUILDFLAG(PERFETTO_DCHECK_IS_ON) everywhere.",
+      "revId": "3d12deeb5dc68aa149270eef3d412e7fe490189a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01e62335_2e088697",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-26T19:34:36Z",
+      "side": 1,
+      "message": "So the thing is somebody in my team wanted to be able to override DLOG and force it on/off regardless of DCHECK.\n\nWe can\u0027t have a flag for PERFETTO_DCHECK_IS_ON because that depends on NDEBUG, which is not a build flag and comes from the compiler.\nNot sure if this is what you meant\n\nP.S. PERFETTO_DLOG_IS_ON() is used only from within this file.",
+      "parentUuid": "593cf2b0_e44c229f",
       "revId": "3d12deeb5dc68aa149270eef3d412e7fe490189a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
