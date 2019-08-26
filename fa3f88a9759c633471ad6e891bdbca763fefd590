@@ -16,6 +16,24 @@
       "revId": "fa3f88a9759c633471ad6e891bdbca763fefd590",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960487eb_aa9eb9c3",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-26T19:38:49Z",
+      "side": 1,
+      "message": "The thing is that if I use tempfile than I can\u0027t use os.rename, because /tmp is typically mounted on a different filesystem (tmpfs) and cross-fs rename doesn\u0027t work.\nI could use out/tmp but then the handling logic would get more complex, imho for little benefit",
+      "parentUuid": "1582defb_e5082d96",
+      "revId": "fa3f88a9759c633471ad6e891bdbca763fefd590",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
