@@ -10,7 +10,8 @@
 #include "perfetto/protozero/field.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
-#include "third_party/pprof/profile.pb.h"
+
+#include "protos/third_party/pprof/profile.pb.h"
 
 namespace perfetto {
 namespace protoprofile {
