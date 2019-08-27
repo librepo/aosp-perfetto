@@ -42,6 +42,7 @@ if (!build_with_chromium) {
     deps = [
       ":protozero",
     ]
+    complete_static_lib = true
   }
 }
 

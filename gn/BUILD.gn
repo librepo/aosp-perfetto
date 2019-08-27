@@ -14,7 +14,7 @@
 
 import("perfetto.gni")
 import("proto_library.gni")
-if (perfetto_build_standalone || perfetto_build_with_android) {
+if (perfetto_root_path == "//") {
   import("//gn/standalone/sanitizers/vars.gni")
 } else {
   import("//build/config/sanitizers/sanitizers.gni")
@@ -92,13 +92,13 @@ config("asan_instrumentation") {
 }
 
 config("gtest_config") {
-  if (perfetto_build_with_embedder) {
+  if (perfetto_build_with_embedder && !perfetto_build_generator) {
     include_dirs = [ "//testing/gtest/include" ]
   }
 }
 
 config("gmock_config") {
-  if (perfetto_build_with_embedder) {
+  if (perfetto_build_with_embedder && !perfetto_build_generator) {
     include_dirs = [ "//testing/gmock/include" ]
   }
 }
@@ -111,7 +111,7 @@ group("gtest_and_gmock") {
     ":gmock_config",
   ]
 
-  if (perfetto_build_standalone || perfetto_build_with_android) {
+  if (perfetto_root_path == "//") {
     public_deps = [
       "//buildtools:gmock",
       "//buildtools:gtest",
@@ -127,7 +127,7 @@ group("gtest_and_gmock") {
 group("gtest_main") {
   testonly = true
 
-  if (perfetto_build_standalone || perfetto_build_with_android) {
+  if (perfetto_root_path == "//") {
     public_deps = [
       "//buildtools:gtest_main",
     ]
