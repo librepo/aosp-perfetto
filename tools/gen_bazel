@@ -54,24 +54,28 @@ header = """# Copyright (C) 2019 The Android Open Source Project
 
 # Arguments for the GN output directory.
 # host_os="linux" is to generate the right build files from Mac OS.
+# TODO build_with_embedder should be true or not here?
 gn_args = ' '.join([
     'host_os="linux"',
     'is_debug=false',
     'perfetto_build_generator=true',
+    'monolithic_binaries=true',
     'target_os="linux"',
 ])
 
 # Default targets to translate to the blueprint file.
 default_targets = [
   '//:trace_processor_shell',
+  '//:traced',
   '//src/protozero:libprotozero',
+  '//src/ipc:ipc',
   '//src/trace_processor:trace_processor',
   '//tools/trace_to_text:trace_to_text_host(//gn/standalone/toolchain:gcc_like_host)',
   '//tools/trace_to_text:libpprofbuilder',
   '//protos/perfetto/config:merged_config_gen',
   '//protos/perfetto/trace:merged_trace_gen',
   '//protos/perfetto/trace_processor:lite_gen',
-  '//protos/perfetto/metrics:lite_gen'
+  '//protos/perfetto/metrics:lite_gen',
 ]
 
 # Aliases to add to the BUILD file.
@@ -86,34 +90,30 @@ buildflags_dir = 'include/perfetto/base/build_configs/bazel'
 
 
 def enable_sqlite(module):
-  module.deps.add(Label('//third_party/sqlite'))
-  module.deps.add(Label('//third_party/sqlite:sqlite_ext_percentile'))
+  module.deps.add('PERFETTO_3P_DEPS.sqlite')
+  module.deps.add('PERFETTO_3P_DEPS.sqlite_ext_percentile')
 
 
 def enable_jsoncpp(module):
-  module.deps.add(Label('//third_party/perfetto/google:jsoncpp'))
+  module.deps.add('PERFETTO_3P_DEPS.jsoncpp')
 
 
 def enable_linenoise(module):
-  module.deps.add(Label('//third_party/perfetto/google:linenoise'))
-
-
-def enable_gtest_prod(module):
-  module.deps.add(Label('//third_party/perfetto/google:gtest_prod'))
+  module.deps.add('PERFETTO_3P_DEPS.linenoise')
 
 
 def enable_protobuf_full(module):
-  module.deps.add(Label('//third_party/protobuf:libprotoc_legacy'))
-  module.deps.add(Label('//third_party/protobuf:protobuf_legacy'))
+  module.deps.add('PERFETTO_3P_DEPS.protoc_lib')
+  module.deps.add('PERFETTO_3P_DEPS.protobuf_lite')
 
 
 def enable_perfetto_version(module):
-  module.deps.add(Label('//third_party/perfetto/google:perfetto_version'))
+  pass
+  # module.deps.add('PERFETTO_3P_DEPS.perfetto_version')
 
 
 def enable_zlib(module):
-  module.deps.add(Label('//third_party/zlib:zlibsystem'))
-
+  module.deps.add('PERFETTO_3P_DEPS.zlib')
 
 def disable_module(module):
   pass
@@ -147,7 +147,7 @@ def is_public_header(label):
   """
   Returns if this is a c++ header file that is part of the API.
   Args:
-      label: Label to evaluate
+      label: label to evaluate
   """
   # TODO(135923303): Remove the pprof builder once the long-term solution lands
   return label.endswith('.h') and (
@@ -156,46 +156,11 @@ def is_public_header(label):
     label == '//tools/trace_to_text/symbolizer.h')
 
 
-@functools.total_ordering
-class Label(object):
-  """Represents a label in BUILD file terminology. This class wraps a string
-  label to allow for correct comparision of labels for sorting.
-
-  Args:
-      label: The string rerepsentation of the label.
-  """
-
-  def __init__(self, label):
-    self.label = label
-
-  def is_absolute(self):
-    return self.label.startswith('//')
-
-  def dirname(self):
-    return self.label.split(':')[0] if ':' in self.label else self.label
-
-  def basename(self):
-    return self.label.split(':')[1] if ':' in self.label else ''
-
-  def __eq__(self, other):
-    return self.label == other.label
-
-  def __lt__(self, other):
-    return (
-        self.is_absolute(),
-        self.dirname(),
-        self.basename()
-    ) < (
-        other.is_absolute(),
-        other.dirname(),
-        other.basename()
-    )
-
-  def __str__(self):
-    return self.label
-
-  def __hash__(self):
-    return hash(self.label)
+def proto_dep(dep_name):
+  if dep_name.startswith('src_'):
+    return 'PERFETTO_ROOT + ":%s"' % dep_name
+  else:
+    return 'PERFETTO_ROOT + "protos:%s"' % dep_name
 
 
 class Writer(object):
@@ -224,7 +189,10 @@ class Writer(object):
         return
       self.line('{} = ['.format(key), indent=1)
       for v in sorted(list(value)) if sort else value:
-        self.line('"{}",'.format(v), indent=2)
+        if re.match('^(PERFETTO_3P_DEPS)|(PERFETTO_ROOT)', v):
+          self.line('{},'.format(v), indent=2)
+        else:
+          self.line('"{}",'.format(v), indent=2)
       self.line('],', indent=1)
     elif isinstance(value, basestring):
       self.line('{} = "{}",'.format(key, value), indent=1)
@@ -239,10 +207,11 @@ class Target(object):
   """In-memory representation of a BUILD target."""
 
   def __init__(self, type, name, gn_name=None):
-    assert type in ('cc_binary', 'cc_library', 'cc_proto_library',
-                    'proto_library', 'filegroup', 'alias',
-                    'pbzero_cc_proto_library', 'genrule',
-                    'transitive_descriptor_set', 'java_proto_library' )
+    assert type in ('perfetto_cc_binary', 'perfetto_cc_library',
+                    'perfetto_cc_proto_library', 'perfetto_cc_ipc_library',
+                    'perfetto_proto_library', 'filegroup', 'alias',
+                    'perfetto_cc_protozero_library', 'genrule',
+                    'transitive_descriptor_set', 'perfetto_java_proto_library' )
     self.type = type
     self.name = name
     self.srcs = set()
@@ -250,7 +219,7 @@ class Target(object):
     self.deps = set()
     self.visibility = set()
     self.gn_name = gn_name
-    self.cc_proto_fields = False
+    # self.cc_proto_fields = False
     self.src_proto_library = None
     self.outs = set()
     self.cmd = None
@@ -265,13 +234,13 @@ class Target(object):
     writer.variable('srcs', self.srcs)
     writer.variable('hdrs', self.hdrs)
 
-    if self.cc_proto_fields:
-      assert(self.type == 'proto_library')
-      if self.srcs:
-        writer.variable('has_services', 1)
-      writer.variable('cc_api_version', 2)
-      if self.srcs:
-        writer.variable('cc_generic_services', 1)
+    # if self.cc_proto_fields:
+    #   assert(self.type == 'proto_library')
+    #   if self.srcs:
+    #     writer.variable('has_services', 1)
+    #   writer.variable('cc_api_version', 2)
+    #   if self.srcs:
+    #     writer.variable('cc_generic_services', 1)
 
     writer.variable('src_proto_library', self.src_proto_library)
 
@@ -311,7 +280,7 @@ class Build(object):
           'package(default_visibility = ["//visibility:public"])')
     else:
       writer.line(
-          'package(default_visibility = ["//third_party/perfetto:__subpackages__"])')
+          'package(default_visibility = [PERFETTO_ROOT + ":__subpackages__"])')
     writer.newline()
     writer.line('licenses(["notice"])  # Apache 2.0')
     writer.newline()
@@ -340,17 +309,19 @@ class BuildGenerator(object):
 
   def create_build_for_targets(self, targets):
     """Generate a BUILD for a list of GN targets and aliases."""
-    self.build = Build(public=True)
+    hdr = []
+    hdr += ['load("@perfetto//:build_defs.bzl", "PERFETTO_ROOT")']
+    hdr += ['load("@perfetto//:build_defs.bzl", "PERFETTO_3P_DEPS")']
+    hdr += ['load("@perfetto//:build_defs.bzl", "perfetto_cc_library")']
+    hdr += ['load("@perfetto//:build_defs.bzl", "perfetto_cc_binary")']
+    self.build = Build(public=True, header_lines=hdr)
 
-    proto_cc_import = 'load("//tools/build_defs/proto/cpp:cc_proto_library.bzl", "cc_proto_library")'
-    descriptor_set_import = 'load("//tools/build_defs/proto:descriptor_set.bzl", "transitive_descriptor_set")'
-    pbzero_cc_import = 'load("//third_party/perfetto/google:build_defs.bzl", "pbzero_cc_proto_library")'
-    self.proto_build = Build(public=False,
-                             header_lines=[
-                               proto_cc_import,
-                               descriptor_set_import,
-                               pbzero_cc_import,
-                             ])
+    hdr += ['load("@perfetto//:build_defs.bzl", "perfetto_proto_library")']
+    hdr += ['load("@perfetto//:build_defs.bzl", "perfetto_cc_ipc_library")']
+    hdr += ['load("@perfetto//:build_defs.bzl", "perfetto_cc_proto_library")']
+    hdr += ['load("@perfetto//:build_defs.bzl", "perfetto_cc_protozero_library")']
+    hdr += ['load("@perfetto//:build_defs.bzl", "perfetto_java_proto_library")']
+    self.proto_build = Build(public=False, header_lines=hdr)
 
     for target in targets:
       self.create_target(target)
@@ -386,8 +357,8 @@ class BuildGenerator(object):
         visibility: Whether the module is visible with respect to the target.
     """
     for src in module_desc.get('sources', []):
-      label = Label(gn_utils.label_to_path(src))
-      if target.type == 'cc_library' and is_public_header(src):
+      label = gn_utils.label_to_path(src)
+      if target.type == 'perfetto_cc_library' and is_public_header(src):
         target.hdrs.add(label)
       else:
         target.srcs.add(label)
@@ -423,29 +394,29 @@ class BuildGenerator(object):
       self.apply_module_sources_to_target(target, dep_desc)
     elif dep_desc['type'] == 'action':
       args = dep_desc['args']
-      if "gen_merged_sql_metrics" in dep_name:
+      if 'gen_merged_sql_metrics' in dep_name:
         dep_target = self.create_merged_sql_metrics_target(dep_name)
-        target.deps.add(Label("//third_party/perfetto:" + dep_target.name))
+        target.deps.add('PERFETTO_ROOT + ":cc_merged_sql_metrics"')
 
-        if target.type == 'cc_library' or target.type == 'cc_binary':
+        if (target.type == 'perfetto_cc_library' or
+            target.type == 'perfetto_cc_binary'):
           target.srcs.update(dep_target.outs)
       elif '/protoc' in args[0]:
-        result = self.create_proto_target(dep_name);
+        result = self.create_proto_target(dep_name)
         if result is None:
           return
         (proto_target, cc_target) = result
-        if target.type == 'proto_library':
+        if target.type == 'perfetto_proto_library':
           dep_target_name = proto_target.name
         else:
           dep_target_name = cc_target.name
-        target.deps.add(
-            Label("//third_party/perfetto/protos:" + dep_target_name))
+        target.deps.add(proto_dep(dep_target_name))
       else:
         raise Error('Unsupported action in target %s: %s' % (dep_target_name,
                                                             args))
     elif dep_desc['type'] == 'static_library':
       dep_target = self.create_target(dep_name)
-      target.deps.add(Label("//third_party/perfetto:" + dep_target.name))
+      target.deps.add('PERFETTO_ROOT + ":%s"' % dep_target.name)
     elif dep_desc['type'] == 'group':
       for inner_name in self.resolve_dependencies(dep_name):
         self.apply_module_dependency(target, inner_name)
@@ -467,7 +438,7 @@ class BuildGenerator(object):
       gn_name=gn_target_name_no_toolchain,
     )
     target.outs.update(
-      Label(src[src.index('gen/') + len('gen/'):])
+      src[src.index('gen/') + len('gen/'):]
       for src in target_desc.get('outputs', [])
     )
     target.cmd = '$(location gen_merged_sql_metrics_py) --cpp_out=$@ $(SRCS)'
@@ -475,7 +446,7 @@ class BuildGenerator(object):
       'gen_merged_sql_metrics_py',
     ])
     target.srcs.update(
-      Label(gn_utils.label_to_path(src))
+      gn_utils.label_to_path(src)
       for src in target_desc.get('inputs', [])
       if src not in self.action_generated_files
     )
@@ -488,33 +459,42 @@ class BuildGenerator(object):
 
     gn_target_name_no_toolchain = gn_utils.label_without_toolchain(
         gn_target_name)
-    stripped_path = gn_target_name_no_toolchain.replace("protos/perfetto/", "")
+    stripped_path = gn_target_name_no_toolchain.replace('protos/perfetto/', '')
 
     is_descriptor = any('descriptor_set_out' in arg for arg in args)
     if is_descriptor:
       return None
 
-    is_pbzero = any("pbzero" in arg for arg in args)
+    is_pbzero = any('pbzero' in arg for arg in args)
+    is_ipc = any('ipc_plugin' in arg for arg in args)
     is_proto_lite = not is_pbzero and not is_descriptor
 
     pretty_target_name = gn_utils.label_to_target_name_with_path(stripped_path)
-    pretty_target_name = pretty_target_name.replace("_lite_gen", "")
-    pretty_target_name = pretty_target_name.replace("_zero_gen", "_zero")
+    pretty_target_name = pretty_target_name.replace('_lite_gen', '')
+    pretty_target_name = pretty_target_name.replace('_ipc_gen', '')
+    pretty_target_name = pretty_target_name.replace('_zero_gen', '')
     proto_target_name = pretty_target_name
 
     proto_target = Target(
-      'proto_library',
+      'perfetto_proto_library',
       proto_target_name,
       gn_name=gn_target_name_no_toolchain
     )
-    proto_target.cc_proto_fields = is_proto_lite
+
+    sources = target_desc.get('sources', [])
+    if all(x.startswith('//protos/') for x in sources):
+      build_file = self.proto_build
+    else:
+      assert(all(x.startswith('//src/') for x in sources))
+      build_file = self.build
+
     proto_target.srcs.update([
-      Label(gn_utils.label_to_path(src).replace('protos/', ''))
-      for src in target_desc.get('sources', [])
+      re.sub('^protos/','', gn_utils.label_to_path(src))
+      for src in sources
     ])
-    if is_proto_lite:
-      proto_target.visibility.add("//visibility:public")
-    self.proto_build.add_target(proto_target)
+    # if is_proto_lite:
+    #   proto_target.visibility.add('//visibility:public')
+    build_file.add_target(proto_target)
 
     for dep_name in self.resolve_dependencies(gn_target_name):
       self.apply_module_dependency(proto_target, dep_name)
@@ -522,45 +502,50 @@ class BuildGenerator(object):
     if is_pbzero:
       # Remove all the protozero srcs from the proto_library.
       proto_target.srcs.difference_update(
-          [src for src in proto_target.srcs if not src.label.endswith('.proto')])
+          [src for src in proto_target.srcs if not src.endswith('.proto')])
 
-      # Remove all the non-proto deps from the proto_library and add to the cc
-      # library.
-      cc_deps = [
-        dep for dep in proto_target.deps
-        if not dep.label.startswith('//third_party/perfetto/protos')
-      ]
-      proto_target.deps.difference_update(cc_deps)
-
-      cc_target_name = proto_target.name + "_cc_proto"
-      cc_target = Target('pbzero_cc_proto_library', cc_target_name,
+      # Assert that proto deps don't have deps to non-proto targets.
+      non_proto_deps = [x for x in proto_target.deps if 'protos:' not in x]
+      assert(len(non_proto_deps) == 0)
+      # proto_target.deps.difference_update(cc_deps)
+      cc_target_name = proto_target.name + '_zero'
+      cc_target = Target('perfetto_cc_protozero_library', cc_target_name,
                          gn_name=gn_target_name_no_toolchain)
 
-      cc_target.deps.add(Label('//third_party/perfetto:libprotozero'))
-      cc_target.deps.update(cc_deps)
+      cc_target.deps.add(proto_dep(proto_target.name))
+      # cc_target.deps.update(cc_deps)
+      build_file.add_target(cc_target)
+    elif is_ipc:
+      # Remove all the protozero srcs from the proto_library.
+      proto_target.srcs.difference_update(
+          [src for src in proto_target.srcs if not src.endswith('.proto')])
 
-      # Add the proto_library to the cc_target.
-      cc_target.src_proto_library = \
-          "//third_party/perfetto/protos:" + proto_target.name
+      # Assert that proto deps don't have deps to non-proto targets.
+      non_proto_deps = [x for x in proto_target.deps if x.endswith('_gen')]
+      assert(len(non_proto_deps) == 0)
+      # proto_target.deps.difference_update(cc_deps)
+      cc_target_name = proto_target.name + '_ipc'
+      cc_target = Target('perfetto_cc_ipc_library', cc_target_name,
+                         gn_name=gn_target_name_no_toolchain)
 
-      self.proto_build.add_target(cc_target)
+      cc_target.deps.add(proto_dep(proto_target.name))
+      # cc_target.deps.update(cc_deps)
+      build_file.add_target(cc_target)
     else:
-      cc_target_name = proto_target.name + "_cc_proto"
-      cc_target = Target('cc_proto_library',
+      cc_target_name = proto_target.name + '_cc'
+      cc_target = Target('perfetto_cc_proto_library',
                         cc_target_name, gn_name=gn_target_name_no_toolchain)
-      cc_target.visibility.add("//visibility:public")
-      cc_target.deps.add(
-          Label("//third_party/perfetto/protos:" + proto_target.name))
-      self.proto_build.add_target(cc_target)
+      # cc_target.visibility.add('//visibility:public')
+      cc_target.deps.add(proto_dep(proto_target.name))
+      build_file.add_target(cc_target)
 
-      java_target_name = proto_target.name + "_java_proto"
-      java_target = Target('java_proto_library',
+      java_target_name = proto_target.name + '_java'
+      java_target = Target('perfetto_java_proto_library',
                            java_target_name,
                            gn_name=gn_target_name_no_toolchain)
-      java_target.visibility.add("//visibility:public")
-      java_target.deps.add(
-          Label("//third_party/perfetto/protos:" + proto_target.name))
-      self.proto_build.add_target(java_target)
+      # java_target.visibility.add('//visibility:public')
+      java_target.deps.add(proto_dep(proto_target.name))
+      build_file.add_target(java_target)
 
     return (proto_target, cc_target)
 
@@ -586,11 +571,11 @@ class BuildGenerator(object):
         raise Error('Unsupported action in target %s: %s' % (gn_target_name,
                                                             args))
     elif target_desc['type'] == 'executable':
-      target_type = 'cc_binary'
+      target_type = 'perfetto_cc_binary'
     elif target_desc['type'] == 'static_library':
-      target_type = 'cc_library'
+      target_type = 'perfetto_cc_library'
     elif target_desc['type'] == 'source_set':
-      target_type = 'filegroup'
+      target_type = 'perfetto_cc_library'
     else:
       raise Error('Unknown target type: %s' % target_desc['type'])
 
@@ -599,7 +584,7 @@ class BuildGenerator(object):
     target_name = alias_targets.get(label_no_toolchain, target_name_path)
     target = Target(target_type, target_name, gn_name=label_no_toolchain)
     target.srcs.update(
-        Label(gn_utils.label_to_path(src))
+        gn_utils.label_to_path(src)
         for src in target_desc.get('sources', [])
         if src not in self.action_generated_files
     )
