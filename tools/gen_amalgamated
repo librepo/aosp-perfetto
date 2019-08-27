@@ -46,6 +46,7 @@ default_targets = [
 # line).
 gn_args = ' '.join([
     'is_debug=false',
+    'perfetto_build_generator=true',
     'perfetto_build_with_embedder=true',
     'perfetto_enable_ipc=true'
 ])
