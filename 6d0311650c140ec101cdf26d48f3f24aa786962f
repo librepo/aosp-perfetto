@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27ecd87f_30aa4beb",
+        "filename": "protos/perfetto/trace/chrome/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-27T20:19:56Z",
+      "side": 0,
+      "message": "these seemed unnecessary, none of those .proto depend on these other ones. I think they are a leftover  from the split",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "6d0311650c140ec101cdf26d48f3f24aa786962f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
