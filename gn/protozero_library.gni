@@ -12,45 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("perfetto.gni")
+# This file used to contain the definition of protozero_library.gni
+# That has been moved into //gn/proto_library.gni. Use that for all new code.
+# This source is here only to deal with legacy paths in other repos.
 import("proto_library.gni")
-
-# Equivalent to proto_library (generation of .h/.cc from .proto files) but
-# enables also generation using the protozero plugin.
-# The generated files will have the .pbzero.{cc,h} suffix, as opposed to the
-# .pb.{cc,h} of the official proto library.
-template("protozero_library") {
-  proto_library(target_name) {
-    perfetto_root_path = invoker.perfetto_root_path
-
-    generate_cc = false
-    generate_python = false
-    generator_plugin_label =
-        perfetto_root_path + "src/protozero/protoc_plugin:protozero_plugin"
-    generator_plugin_suffixes = [ "pbzero.h" ]
-    if (build_with_chromium) {
-      component_build_force_source_set = true
-    }
-
-    if (defined(invoker.deps)) {
-      deps = invoker.deps
-    } else {
-      deps = []
-    }
-
-    deps += [ perfetto_root_path + "src/protozero" ]
-
-    forward_variables_from(invoker,
-                           [
-                             "defines",
-                             "generator_plugin_options",
-                             "include_dirs",
-                             "proto_in_dir",
-                             "proto_out_dir",
-                             "sources",
-                             "testonly",
-                             "visibility",
-                             "generate_descriptor",
-                           ])
-  }
-}
