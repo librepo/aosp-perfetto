@@ -53,7 +53,7 @@ $ tools/ninja -C out/mac_release/ long_trace.cfg.protobuf
 # Alternatively, the more verbose variant:
 $ protoc=$(pwd)/out/mac_release/gcc_like_host/protoc
 $ protoc --encode=perfetto.protos.TraceConfig \
-        -I$(pwd)/protos \
+        -I$(pwd) \
         $(pwd)/protos/perfetto/config/perfetto_config.proto \
         < /test/configs/long_trace.cfg \
         > /tmp/long_trace.cfg.protobuf

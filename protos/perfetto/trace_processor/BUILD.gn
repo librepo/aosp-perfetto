@@ -23,15 +23,15 @@ proto_library("lite") {
   foreach(source, trace_processor_protos) {
     sources += [ "$source.proto" ]
   }
-  proto_in_dir = "$perfetto_root_path/protos"
-  proto_out_dir = "$perfetto_root_path/protos"
+  proto_in_dir = perfetto_root_path
+  proto_out_dir = perfetto_root_path
 }
 
 protozero_library("metrics_impl_zero") {
   sources = [
     "metrics_impl.proto",
   ]
-  proto_in_dir = "$perfetto_root_path/protos"
-  proto_out_dir = "$perfetto_root_path/protos"
+  proto_in_dir = perfetto_root_path
+  proto_out_dir = perfetto_root_path
   generator_plugin_options = "wrapper_namespace=pbzero"
 }
