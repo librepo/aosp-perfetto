@@ -23,8 +23,8 @@ proto_library("lite") {
     "../../common:lite",
   ]
   generate_python = false
-  proto_in_dir = "$perfetto_root_path/protos"
-  proto_out_dir = "$perfetto_root_path/protos"
+  proto_in_dir = perfetto_root_path
+  proto_out_dir = perfetto_root_path
   sources = protos_
 }
 
@@ -32,8 +32,8 @@ protozero_library("zero") {
   deps = [
     "../../common:zero",
   ]
-  proto_in_dir = "$perfetto_root_path/protos"
-  proto_out_dir = "$perfetto_root_path/protos"
+  proto_in_dir = perfetto_root_path
+  proto_out_dir = perfetto_root_path
   sources = protos_
   generator_plugin_options = "wrapper_namespace=pbzero"
 }

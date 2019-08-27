@@ -1385,6 +1385,37 @@ java_proto_library(
     ],
 )
 
+# GN target: //protos/perfetto/trace:minimal_zero_gen
+proto_library(
+    name = "trace_minimal_zero",
+    srcs = [
+        "perfetto/trace/clock_snapshot.proto",
+        "perfetto/trace/system_info.proto",
+        "perfetto/trace/trigger.proto",
+    ],
+    deps = [
+        "//third_party/perfetto/protos:common_zero",
+        "//third_party/perfetto/protos:config_android_zero",
+        "//third_party/perfetto/protos:config_ftrace_zero",
+        "//third_party/perfetto/protos:config_gpu_zero",
+        "//third_party/perfetto/protos:config_inode_file_zero",
+        "//third_party/perfetto/protos:config_power_zero",
+        "//third_party/perfetto/protos:config_process_stats_zero",
+        "//third_party/perfetto/protos:config_profiling_zero",
+        "//third_party/perfetto/protos:config_sys_stats_zero",
+        "//third_party/perfetto/protos:config_zero",
+    ],
+)
+
+# GN target: //protos/perfetto/trace:minimal_zero_gen
+pbzero_cc_proto_library(
+    name = "trace_minimal_zero_cc_proto",
+    src_proto_library = "//third_party/perfetto/protos:trace_minimal_zero",
+    deps = [
+        "//third_party/perfetto:libprotozero",
+    ],
+)
+
 # GN target: //protos/perfetto/trace/perfetto:lite_gen
 proto_library(
     name = "trace_perfetto",
@@ -1788,13 +1819,10 @@ pbzero_cc_proto_library(
 proto_library(
     name = "trace_zero",
     srcs = [
-        "perfetto/trace/clock_snapshot.proto",
-        "perfetto/trace/system_info.proto",
         "perfetto/trace/test_event.proto",
         "perfetto/trace/trace.proto",
         "perfetto/trace/trace_packet.proto",
         "perfetto/trace/trace_packet_defaults.proto",
-        "perfetto/trace/trigger.proto",
     ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
@@ -1813,6 +1841,7 @@ proto_library(
         "//third_party/perfetto/protos:trace_ftrace_zero",
         "//third_party/perfetto/protos:trace_gpu_zero",
         "//third_party/perfetto/protos:trace_interned_data_zero",
+        "//third_party/perfetto/protos:trace_minimal_zero",
         "//third_party/perfetto/protos:trace_perfetto_zero",
         "//third_party/perfetto/protos:trace_power_zero",
         "//third_party/perfetto/protos:trace_profiling_zero",
