@@ -532,8 +532,8 @@ def make_genrules_for_action(blueprint, desc, target_name):
 
     # In GN builds the proto path is always relative to the output directory
     # (out/tmp.xxx).
-    assert args.proto_path.startswith('../../')
-    cmd += [ '--proto_path=%s/%s' % (tree_path, args.proto_path[6:])]
+    assert args.proto_path == '../../'
+    cmd += [ '--proto_path=%s' % tree_path ]
 
     namespaces = ['pb']
     if args.plugin:

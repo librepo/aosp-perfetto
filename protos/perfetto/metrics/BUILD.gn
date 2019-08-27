@@ -24,8 +24,8 @@ proto_library("lite") {
     "android:lite",
   ]
   generate_python = false
-  proto_in_dir = "$perfetto_root_path/protos"
-  proto_out_dir = "$perfetto_root_path/protos"
+  proto_in_dir = perfetto_root_path
+  proto_out_dir = perfetto_root_path
   sources = common_sources
 }
 
@@ -33,16 +33,16 @@ protozero_library("zero") {
   deps = [
     "android:zero",
   ]
-  proto_in_dir = "$perfetto_root_path/protos"
-  proto_out_dir = "$perfetto_root_path/protos"
+  proto_in_dir = perfetto_root_path
+  proto_out_dir = perfetto_root_path
   sources = common_sources
   generator_plugin_options = "wrapper_namespace=pbzero"
 }
 
 if (perfetto_build_standalone) {
   proto_descriptor("descriptor") {
-    proto_in_dir = "$perfetto_root_path/protos"
-    proto_out_dir = "$perfetto_root_path/protos"
+    proto_in_dir = perfetto_root_path
+    proto_out_dir = perfetto_root_path
     sources = common_sources
     generate_descriptor = "metrics.descriptor"
   }
