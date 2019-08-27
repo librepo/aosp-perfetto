@@ -14,7 +14,7 @@
 
 import("perfetto.gni")
 import("proto_library.gni")
-if (perfetto_build_standalone || perfetto_build_with_android) {
+if (perfetto_root_path == "//") {
   import("//gn/standalone/sanitizers/vars.gni")
 } else {
   import("//build/config/sanitizers/sanitizers.gni")
@@ -69,7 +69,7 @@ config("public_config") {
       defines += [ "PERFETTO_BUILD_WITH_CHROMIUM" ]
     }  # if (build_with_chromium)
 
-    if (is_component_build) {
+    if (defined(is_component_build) && is_component_build) {
       defines += [ "PERFETTO_BUILD_AS_COMPONENT" ]
     }  # if (is_component_build)
   }  # if (build_with_embedder)
@@ -91,32 +91,25 @@ config("asan_instrumentation") {
   }
 }
 
-config("gtest_config") {
-  if (perfetto_build_with_embedder) {
-    include_dirs = [ "//testing/gtest/include" ]
-  }
-}
-
-config("gmock_config") {
-  if (perfetto_build_with_embedder) {
-    include_dirs = [ "//testing/gmock/include" ]
+if (perfetto_root_path != "//") {
+  config("gtest_and_gmock_embedder_config") {
+    include_dirs = [
+      "//testing/gtest/include",
+      "//testing/gmock/include",
+    ]
   }
 }
 
 group("gtest_and_gmock") {
   testonly = true
 
-  public_configs = [
-    ":gtest_config",
-    ":gmock_config",
-  ]
-
-  if (perfetto_build_standalone || perfetto_build_with_android) {
+  if (perfetto_root_path == "//") {
     public_deps = [
       "//buildtools:gmock",
       "//buildtools:gtest",
     ]
   } else {
+    public_configs = [ ":gtest_and_gmock_embedder_config" ]
     public_deps = [
       "//testing/gmock",
       "//testing/gtest",
@@ -127,7 +120,7 @@ group("gtest_and_gmock") {
 group("gtest_main") {
   testonly = true
 
-  if (perfetto_build_standalone || perfetto_build_with_android) {
+  if (perfetto_root_path == "//") {
     public_deps = [
       "//buildtools:gtest_main",
     ]
@@ -143,11 +136,11 @@ group("gtest_main") {
 }
 
 group("sqlite") {
-  if (perfetto_build_standalone || perfetto_build_with_android) {
+  if (perfetto_root_path == "//") {
     public_deps = [
       "//buildtools:sqlite",
     ]
-  } else if (build_with_chromium) {
+  } else {
     public_deps = [
       "//third_party/sqlite:sqlite",
     ]
@@ -185,12 +178,12 @@ group("protobuf_lite") {
 # For now JsonCpp is supported only in standalone and Chrome builds,
 # not in Android.
 group("jsoncpp") {
-  if (perfetto_build_standalone) {
+  if (perfetto_root_path == "//") {
     public_configs = [ "//buildtools:jsoncpp_config" ]
     public_deps = [
       "//buildtools:jsoncpp",
     ]
-  } else if (build_with_chromium) {
+  } else {
     public_deps = [
       "//third_party/jsoncpp:jsoncpp",
     ]
@@ -198,12 +191,12 @@ group("jsoncpp") {
 }
 
 group("zlib") {
-  if (perfetto_build_standalone || perfetto_build_with_android) {
+  if (perfetto_root_path == "//") {
     public_configs = [ "//buildtools:zlib_config" ]
     public_deps = [
       "//buildtools:zlib",
     ]
-  } else if (build_with_chromium) {
+  } else {
     public_configs = [ "//third_party/zlib:zlib_config" ]
     public_deps = [
       "//third_party/zlib",
