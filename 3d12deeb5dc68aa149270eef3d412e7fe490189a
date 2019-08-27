@@ -123,6 +123,24 @@
       "revId": "3d12deeb5dc68aa149270eef3d412e7fe490189a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7df9a760_d7de52c3",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-27T05:05:43Z",
+      "side": 1,
+      "message": "Ahh I see what you mean now.\nYes you are right, PERFETTO_DCHECK_IS_ON (which is used elsewhere, as opposite to DLOG_IS_ON) could be a buildflag itself.\nIt\u0027s a more of a bit widespread change (there are a double callsites). I added a todo and will do in a separate cl.",
+      "parentUuid": "74ca8241_ca31a07a",
+      "revId": "3d12deeb5dc68aa149270eef3d412e7fe490189a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
