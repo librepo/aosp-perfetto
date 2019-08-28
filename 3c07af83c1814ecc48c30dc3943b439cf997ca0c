@@ -16,6 +16,24 @@
       "revId": "3c07af83c1814ecc48c30dc3943b439cf997ca0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51daef5f_6f7ab576",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-28T14:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8bd0b8f_69d4b089",
+      "revId": "3c07af83c1814ecc48c30dc3943b439cf997ca0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
