@@ -22,6 +22,30 @@
       "revId": "8e62744aa4a111e0a947e1562e1b691d5a39f0db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0782530_bebff340",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-28T13:02:50Z",
+      "side": 1,
+      "message": "Yup it\u0027s a GN intrinsic.[1]\nI took this from chromium\u0027s equivalent [2]\n \n[1] https://gn.googlesource.com/gn/+/master/docs/reference.md#var_response_file_contents\n[2] https://cs.chromium.org/chromium/src/build/buildflag_header.gni?q\u003dwrite_buildflag+f:%5C.gni\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d98",
+      "parentUuid": "f840b7f4_88cfd511",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "8e62744aa4a111e0a947e1562e1b691d5a39f0db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
