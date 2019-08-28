@@ -368,7 +368,7 @@ class AmalgamatedProject(object):
         if not os.path.exists(header_name):
             if self._compute_deps_only:
                 return
-            raise Error('Header file %s not found' % source_name)
+            raise Error('Header file %s not found' % header_name)
         with open(header_name) as f:
             self.header.append(
                 '// %s begin header: %s' % (tool_name, header_name))
