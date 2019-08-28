@@ -45,6 +45,54 @@
       "revId": "098180d9fd410ebe97e14a7b9d1034d4acef5099",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c47453_1024d47c",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-28T23:10:56Z",
+      "side": 1,
+      "message": "They are for multiline ifs",
+      "parentUuid": "1c8f7ed4_ce6bc46b",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 235,
+        "endChar": 16
+      },
+      "revId": "098180d9fd410ebe97e14a7b9d1034d4acef5099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8218789_a242b77e",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-28T23:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adffcf78_2f28fc71",
+      "range": {
+        "startLine": 235,
+        "startChar": 58,
+        "endLine": 235,
+        "endChar": 59
+      },
+      "revId": "098180d9fd410ebe97e14a7b9d1034d4acef5099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
