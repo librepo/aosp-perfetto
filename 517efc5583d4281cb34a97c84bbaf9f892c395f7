@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01d3692a_f4f78c6c",
+        "filename": "docs/long-traces.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T12:38:09Z",
+      "side": 0,
+      "message": "nit: either revert the change to remove whitespace or consistently remove all in this file",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "517efc5583d4281cb34a97c84bbaf9f892c395f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

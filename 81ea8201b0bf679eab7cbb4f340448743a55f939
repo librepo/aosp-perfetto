@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f04402a3_6b2526a2",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T12:38:09Z",
+      "side": 1,
+      "message": "Should we create a bug for this so we don\u0027t forget?",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 37
+      },
+      "revId": "81ea8201b0bf679eab7cbb4f340448743a55f939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
