@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d278c352_05964efb",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T14:25:34Z",
+      "side": 1,
+      "message": "Nit RowId row_id",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 6
+      },
+      "revId": "e58016204002281a8d4773e57b84e7ccd35c27b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5114815_c4658944",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T14:25:34Z",
+      "side": 1,
+      "message": "nit table_and_row",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "e58016204002281a8d4773e57b84e7ccd35c27b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
