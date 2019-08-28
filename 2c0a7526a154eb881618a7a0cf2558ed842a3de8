@@ -22,6 +22,30 @@
       "revId": "2c0a7526a154eb881618a7a0cf2558ed842a3de8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87109eba_58a33904",
+        "filename": "test/trace_processor/graphics_frame_events.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-28T16:55:48Z",
+      "side": 1,
+      "message": "Cool. Fixed.",
+      "parentUuid": "7a031bb2_11d5055d",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 67
+      },
+      "revId": "2c0a7526a154eb881618a7a0cf2558ed842a3de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
