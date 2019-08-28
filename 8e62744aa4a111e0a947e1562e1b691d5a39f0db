@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f840b7f4_88cfd511",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T12:27:29Z",
+      "side": 1,
+      "message": "How does this even work? I see no reference to response_file_contents or response_file_name anywhere? Does GN support writing to file automagically?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "8e62744aa4a111e0a947e1562e1b691d5a39f0db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
