@@ -925,11 +925,6 @@ proto_library(
         "perfetto/trace/chrome/chrome_metadata.proto",
         "perfetto/trace/chrome/chrome_trace_event.proto",
     ],
-    deps = [
-        "//third_party/perfetto/protos:trace_interned_data_zero",
-        "//third_party/perfetto/protos:trace_profiling_zero",
-        "//third_party/perfetto/protos:trace_track_event_zero",
-    ],
 )
 
 # GN target: //protos/perfetto/trace/chrome:zero_gen
@@ -1221,8 +1216,8 @@ proto_library(
         "perfetto/trace/interned_data/interned_data.proto",
     ],
     deps = [
-        "//third_party/perfetto/protos:trace_profiling_zero",
-        "//third_party/perfetto/protos:trace_track_event_zero",
+        "//third_party/perfetto/protos:trace_profiling",
+        "//third_party/perfetto/protos:trace_track_event",
     ],
 )
 
@@ -1443,9 +1438,11 @@ proto_library(
         "//third_party/perfetto/protos:trace_interned_data_zero",
         "//third_party/perfetto/protos:trace_perfetto_zero",
         "//third_party/perfetto/protos:trace_power_zero",
+        "//third_party/perfetto/protos:trace_profiling",
         "//third_party/perfetto/protos:trace_profiling_zero",
         "//third_party/perfetto/protos:trace_ps_zero",
         "//third_party/perfetto/protos:trace_sys_stats_zero",
+        "//third_party/perfetto/protos:trace_track_event",
         "//third_party/perfetto/protos:trace_track_event_zero",
     ],
 )
