@@ -1,0 +1,8 @@
+{
+  "name": "custom_utils",
+  "browser": {
+    "./index.js": "./index-browser.js"
+  },
+  "description": "Utils function",
+  "version": "0.0.1"
+}
