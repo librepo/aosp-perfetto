@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "038cc80e_fba6e3c9",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-28T16:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97c4a979_25044d55",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "db5e635e9fbe54b28da1b430ff1cc92bed9a8486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b3d9ad1_735e6b5c",
         "filename": "src/trace_processor/graphics_frame_event_parser.cc",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-28T12:22:39Z",
       "side": 1,
       "message": "We should log this as a stat as it indicates the trace writer has a bug/the trace is corrupt",
+      "range": {
+        "startLine": 84,
+        "startChar": 56,
+        "endLine": 85,
+        "endChar": 45
+      },
+      "revId": "db5e635e9fbe54b28da1b430ff1cc92bed9a8486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974e388e_0faa210d",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-28T16:30:29Z",
+      "side": 1,
+      "message": "Like this?",
+      "parentUuid": "0b3d9ad1_735e6b5c",
       "range": {
         "startLine": 84,
         "startChar": 56,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "f55100c9_d6e69e7e",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-28T16:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef6b09a_afd3bacc",
+      "revId": "db5e635e9fbe54b28da1b430ff1cc92bed9a8486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d25c5bc_f67bc238",
         "filename": "src/trace_processor/graphics_frame_event_parser.cc",
         "patchSetId": 15
@@ -85,6 +151,30 @@
       "revId": "db5e635e9fbe54b28da1b430ff1cc92bed9a8486",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29713804_eb4cae93",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-28T16:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d25c5bc_f67bc238",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 65
+      },
+      "revId": "db5e635e9fbe54b28da1b430ff1cc92bed9a8486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +221,54 @@
       "revId": "db5e635e9fbe54b28da1b430ff1cc92bed9a8486",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b7fde9_7990d3b3",
+        "filename": "test/trace_processor/graphics_frame_events.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-28T16:30:29Z",
+      "side": 1,
+      "message": "Done. It did require me to do an extra select for it to work though. I assume it got confused between the two definitions of layer_name.",
+      "parentUuid": "453bce50_a315e01b",
+      "range": {
+        "startLine": 1,
+        "startChar": 36,
+        "endLine": 1,
+        "endChar": 50
+      },
+      "revId": "db5e635e9fbe54b28da1b430ff1cc92bed9a8486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b52ae9a4_82a28dd9",
+        "filename": "test/trace_processor/graphics_frame_events.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1491351
+      },
+      "writtenOn": "2019-08-28T16:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f637295_43052ad1",
+      "range": {
+        "startLine": 1,
+        "startChar": 26,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "db5e635e9fbe54b28da1b430ff1cc92bed9a8486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
