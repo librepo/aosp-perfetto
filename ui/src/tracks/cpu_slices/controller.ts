@@ -98,8 +98,8 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     };
     const cols = rawResult.columns;
     for (let row = 0; row < numRows; row++) {
-      const bucket = +cols[0].longValues![row];
-      summary.utilizations[bucket] = +cols[1].doubleValues![row];
+      const bucket = +cols[0].longValues[row];
+      summary.utilizations[bucket] = +cols[1].doubleValues[row];
     }
     return summary;
   }
@@ -130,11 +130,11 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
 
     const cols = rawResult.columns;
     for (let row = 0; row < numRows; row++) {
-      const startSec = fromNs(+cols[0].longValues![row]);
+      const startSec = fromNs(+cols[0].longValues[row]);
       slices.starts[row] = startSec;
-      slices.ends[row] = startSec + fromNs(+cols[1].longValues![row]);
-      slices.utids[row] = +cols[2].longValues![row];
-      slices.ids[row] = +cols[3].longValues![row];
+      slices.ends[row] = startSec + fromNs(+cols[1].longValues[row]);
+      slices.utids[row] = +cols[2].longValues[row];
+      slices.ids[row] = +cols[3].longValues[row];
     }
     if (numRows === LIMIT) {
       slices.end = slices.ends[slices.ends.length - 1];

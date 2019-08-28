@@ -52,7 +52,7 @@ class VsyncTrackController extends TrackController<Config, Data> {
     };
     const cols = rawResult.columns;
     for (let i = 0; i < rowCount; i++) {
-      const startSec = fromNs(+cols[0].longValues![i]);
+      const startSec = fromNs(+cols[0].longValues[i]);
       result.vsyncs[i] = startSec;
     }
     return result;

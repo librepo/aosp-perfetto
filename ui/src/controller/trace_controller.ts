@@ -298,7 +298,7 @@ export class TraceController extends Controller<States> {
           trackGroup: SCROLLING_TRACK_GROUP,
           config: {
             cpu,
-            maximumValue: +maxCpuFreq.columns[0].doubleValues![0],
+            maximumValue: +maxCpuFreq.columns[0].doubleValues[0],
           }
         });
       }
@@ -327,7 +327,7 @@ export class TraceController extends Controller<States> {
           trackGroup: SCROLLING_TRACK_GROUP,
           config: {
             gpu,
-            maximumValue: +maxGpuFreq.columns[0].doubleValues![0],
+            maximumValue: +maxGpuFreq.columns[0].doubleValues[0],
           }
         });
       }
@@ -349,9 +349,9 @@ export class TraceController extends Controller<States> {
     const counterUpids: CounterMap = new Array();
     const counterUtids: CounterMap = new Array();
     for (let i = 0; i < counters.numRecords; i++) {
-      const name = counters.columns[0].stringValues![i];
-      const ref = +counters.columns[1].longValues![i];
-      const refType = counters.columns[2].stringValues![i];
+      const name = counters.columns[0].stringValues[i];
+      const ref = +counters.columns[1].longValues[i];
+      const refType = counters.columns[2].stringValues[i];
       if (refType === 'upid') {
         const el = counterUpids[ref];
         el === undefined ? counterUpids[ref] = [name] :
@@ -383,8 +383,8 @@ export class TraceController extends Controller<States> {
 
     const utidToMaxDepth = new Map<number, number>();
     for (let i = 0; i < maxDepthQuery.numRecords; i++) {
-      const utid = maxDepthQuery.columns[0].longValues![i] as number;
-      const maxDepth = maxDepthQuery.columns[1].longValues![i] as number;
+      const utid = maxDepthQuery.columns[0].longValues[i] as number;
+      const maxDepth = maxDepthQuery.columns[1].longValues[i] as number;
       utidToMaxDepth.set(utid, maxDepth);
     }
 
@@ -433,7 +433,7 @@ export class TraceController extends Controller<States> {
       const hasSchedEvents = !!row.totalDur;
       const threadSched =
           await engine.query(`select count(1) from sched where utid = ${utid}`);
-      const threadHasSched = threadSched.columns[0].longValues![0] > 0;
+      const threadHasSched = threadSched.columns[0].longValues[0] > 0;
 
       const maxDepth = utid === null ? undefined : utidToMaxDepth.get(utid);
       if (maxDepth === undefined &&
@@ -530,7 +530,7 @@ export class TraceController extends Controller<States> {
     }
 
     const logCount = await engine.query(`select count(1) from android_logs`);
-    if (logCount.columns[0].longValues![0] > 0) {
+    if (logCount.columns[0].longValues[0] > 0) {
       tracksToAdd.push({
         engineId: this.engineId,
         kind: ANDROID_LOGS_TRACK_KIND,
@@ -556,11 +556,11 @@ export class TraceController extends Controller<States> {
     const threadRows = await assertExists(this.engine).query(sqlQuery);
     const threads: ThreadDesc[] = [];
     for (let i = 0; i < threadRows.numRecords; i++) {
-      const utid = threadRows.columns[0].longValues![i] as number;
-      const tid = threadRows.columns[1].longValues![i] as number;
-      const pid = threadRows.columns[2].longValues![i] as number;
-      const threadName = threadRows.columns[3].stringValues![i];
-      const procName = threadRows.columns[4].stringValues![i];
+      const utid = threadRows.columns[0].longValues[i] as number;
+      const tid = threadRows.columns[1].longValues[i] as number;
+      const pid = threadRows.columns[2].longValues[i] as number;
+      const threadName = threadRows.columns[3].stringValues[i];
+      const procName = threadRows.columns[4].stringValues[i];
       threads.push({utid, tid, threadName, pid, procName});
     }  // for (record ...)
     globals.publish('Threads', threads);
@@ -587,8 +587,8 @@ export class TraceController extends Controller<States> {
           'group by cpu order by cpu');
       const schedData: {[key: string]: QuantizedLoad} = {};
       for (let i = 0; i < schedRows.numRecords; i++) {
-        const load = schedRows.columns[0].doubleValues![i];
-        const cpu = schedRows.columns[1].longValues![i] as number;
+        const load = schedRows.columns[0].doubleValues[i];
+        const cpu = schedRows.columns[1].longValues[i] as number;
         schedData[cpu] = {startSec, endSec, load};
         hasSchedOverview = true;
       }  // for (record ...)
@@ -612,9 +612,9 @@ export class TraceController extends Controller<States> {
 
     const slicesData: {[key: string]: QuantizedLoad[]} = {};
     for (let i = 0; i < sliceSummaryQuery.numRecords; i++) {
-      const bucket = sliceSummaryQuery.columns[0].longValues![i] as number;
-      const upid = sliceSummaryQuery.columns[1].longValues![i] as number;
-      const load = sliceSummaryQuery.columns[2].doubleValues![i];
+      const bucket = sliceSummaryQuery.columns[0].longValues[i] as number;
+      const upid = sliceSummaryQuery.columns[1].longValues[i] as number;
+      const load = sliceSummaryQuery.columns[2].doubleValues[i];
 
       const startSec = traceTime.start + stepSec * bucket;
       const endSec = startSec + stepSec;

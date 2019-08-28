@@ -42,8 +42,8 @@ class CounterTrackController extends TrackController<Config, Data> {
       select max(value), min(value) from
         counters where name = '${this.config.name}'
         and ref = ${this.config.ref}`);
-      this.maximumValueSeen = +result.columns[0].doubleValues![0];
-      this.minimumValueSeen = +result.columns[1].doubleValues![0];
+      this.maximumValueSeen = +result.columns[0].doubleValues[0];
+      this.minimumValueSeen = +result.columns[1].doubleValues[0];
       await this.query(
         `create virtual table ${this.tableName('window')} using window;`);
 
@@ -126,8 +126,8 @@ class CounterTrackController extends TrackController<Config, Data> {
 
     const cols = rawResult.columns;
     for (let row = 0; row < numRows; row++) {
-      const startSec = fromNs(+cols[0].longValues![row]);
-      const value = +cols[1].doubleValues![row];
+      const startSec = fromNs(+cols[0].longValues[row]);
+      const value = +cols[1].doubleValues[row];
       data.timestamps[row] = startSec;
       data.values[row] = value;
     }

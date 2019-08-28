@@ -69,7 +69,7 @@ export abstract class Engine {
   async queryOneRow(query: string): Promise<number[]> {
     const result = await this.query(query);
     const res: number[] = [];
-    result.columns.map(c => res.push(+c.longValues![0]));
+    result.columns.map(c => res.push(+c.longValues[0]));
     return res;
   }
 
@@ -78,7 +78,7 @@ export abstract class Engine {
     if (!this._numCpus) {
       const result = await this.query(
           'select count(distinct(cpu)) as cpuCount from sched;');
-      this._numCpus = +result.columns[0].longValues![0];
+      this._numCpus = +result.columns[0].longValues[0];
     }
     return this._numCpus;
   }
@@ -87,7 +87,7 @@ export abstract class Engine {
     if (!this._numGpus) {
       const result = await this.query(
           'select count(distinct(arg_set_id)) as gpuCount from counters where name = "gpufreq";');
-      this._numGpus = +result.columns[0].longValues![0];
+      this._numGpus = +result.columns[0].longValues[0];
     }
     return this._numGpus;
   }
@@ -96,7 +96,7 @@ export abstract class Engine {
   // in engine.
   async getNumberOfProcesses(): Promise<number> {
     const result = await this.query('select count(*) from process;');
-    return +result.columns[0].longValues![0];
+    return +result.columns[0].longValues[0];
   }
 
   async getTraceTimeBounds(): Promise<TimeSpan> {

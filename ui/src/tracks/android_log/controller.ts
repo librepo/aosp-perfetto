@@ -54,10 +54,10 @@ class AndroidLogTrackController extends TrackController<Config, Data> {
     };
     const cols = rawResult.columns;
     for (let i = 0; i < rowCount; i++) {
-      result.timestamps[i] = fromNs(+cols[0].longValues![i]);
-      const prio = Math.min(+cols[1].longValues![i], 7);
+      result.timestamps[i] = fromNs(+cols[0].longValues[i]);
+      const prio = Math.min(+cols[1].longValues[i], 7);
       result.priorities[i] |= (1 << prio);
-      result.numEvents += +cols[2].longValues![i];
+      result.numEvents += +cols[2].longValues[i];
     }
     return result;
   }

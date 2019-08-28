@@ -128,13 +128,13 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
 
     for (let row = 0; row < numRows; row++) {
       const cols = rawResult.columns;
-      const startSec = fromNs(+cols[0].longValues![row]);
+      const startSec = fromNs(+cols[0].longValues[row]);
       slices.starts[row] = startSec;
-      slices.ends[row] = startSec + fromNs(+cols[1].longValues![row]);
-      slices.depths[row] = +cols[2].longValues![row];
-      slices.categories[row] = internString(cols[3].stringValues![row]);
-      slices.titles[row] = internString(cols[4].stringValues![row]);
-      slices.slice_ids[row] = +cols[5].longValues![row];
+      slices.ends[row] = startSec + fromNs(+cols[1].longValues[row]);
+      slices.depths[row] = +cols[2].longValues[row];
+      slices.categories[row] = internString(cols[3].stringValues[row]);
+      slices.titles[row] = internString(cols[4].stringValues[row]);
+      slices.slice_ids[row] = +cols[5].longValues[row];
     }
     return slices;
   }

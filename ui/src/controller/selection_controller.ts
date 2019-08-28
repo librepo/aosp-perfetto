@@ -56,14 +56,14 @@ export class SelectionController extends Controller<'main'> {
         if (result.numRecords === 1 && selection &&
             selection.kind === selectedSliceKind &&
             selection.id === selectedSlice) {
-          const ts = result.columns[0].longValues![0] as number;
+          const ts = result.columns[0].longValues[0] as number;
           const timeFromStart = fromNs(ts) - globals.state.traceTime.startSec;
-          const dur = fromNs(result.columns[1].longValues![0] as number);
-          const priority = result.columns[2].longValues![0] as number;
-          const endState = result.columns[3].stringValues![0];
+          const dur = fromNs(result.columns[1].longValues[0] as number);
+          const priority = result.columns[2].longValues[0] as number;
+          const endState = result.columns[3].stringValues[0];
           const selected:
               SliceDetails = {ts: timeFromStart, dur, priority, endState};
-          const utid = result.columns[4].longValues![0];
+          const utid = result.columns[4].longValues[0];
           this.schedulingDetails(ts, utid).then(wakeResult => {
             Object.assign(selected, wakeResult);
             globals.publish('SliceDetails', selected);
@@ -84,11 +84,11 @@ export class SelectionController extends Controller<'main'> {
         if (result.numRecords === 1 && selection &&
             selection.kind === selectedSliceKind &&
             selection.id === selectedSlice) {
-          const ts = result.columns[0].longValues![0] as number;
+          const ts = result.columns[0].longValues[0] as number;
           const timeFromStart = fromNs(ts) - globals.state.traceTime.startSec;
-          const name = result.columns[2].stringValues![0];
-          const dur = fromNs(result.columns[1].longValues![0] as number);
-          const category = result.columns[3].stringValues![0];
+          const name = result.columns[2].stringValues[0];
+          const dur = fromNs(result.columns[1].longValues[0] as number);
+          const category = result.columns[3].stringValues[0];
           // TODO(nicomazz): Add arguments and thread timestamps
           const selected:
               SliceDetails = {ts: timeFromStart, dur, category, name};

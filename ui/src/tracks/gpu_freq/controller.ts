@@ -40,7 +40,7 @@ class GpuFreqTrackController extends TrackController<Config, Data> {
       select max(value) from
         counters where name = 'gpufreq'
         and ref = ${this.config.gpu}`);
-      this.maximumValueSeen = +result.columns[0].doubleValues![0];
+      this.maximumValueSeen = +result.columns[0].doubleValues[0];
 
       await this.query(
         `create virtual table ${this.tableName('window')} using window;`);
@@ -131,10 +131,10 @@ class GpuFreqTrackController extends TrackController<Config, Data> {
 
     const cols = freqResult.columns;
     for (let row = 0; row < numRows; row++) {
-      const startSec = fromNs(+cols[0].longValues![row]);
+      const startSec = fromNs(+cols[0].longValues[row]);
       data.tsStarts[row] = startSec;
-      data.tsEnds[row] = startSec + fromNs(+cols[1].longValues![row]);
-      data.freqKHz[row] = +cols[2].doubleValues![row];
+      data.tsEnds[row] = startSec + fromNs(+cols[1].longValues[row]);
+      data.freqKHz[row] = +cols[2].doubleValues[row];
     }
 
     return data;

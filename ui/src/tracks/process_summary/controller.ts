@@ -46,7 +46,7 @@ class ProcessSummaryTrackController extends TrackController<Config, Data> {
       if (this.config.upid) {
         const threadQuery = await this.query(
             `select utid from thread where upid=${this.config.upid}`);
-        utids = threadQuery.columns[0].longValues! as number[];
+        utids = threadQuery.columns[0].longValues as number[];
       }
 
       const processSliceView = this.tableName('process_slice_view');
@@ -105,8 +105,8 @@ class ProcessSummaryTrackController extends TrackController<Config, Data> {
     };
     const cols = rawResult.columns;
     for (let row = 0; row < numRows; row++) {
-      const bucket = +cols[0].longValues![row];
-      summary.utilizations[bucket] = +cols[1].doubleValues![row];
+      const bucket = +cols[0].longValues[row];
+      summary.utilizations[bucket] = +cols[1].doubleValues[row];
     }
     return summary;
   }

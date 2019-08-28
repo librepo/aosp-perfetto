@@ -83,10 +83,10 @@ async function updateLogEntries(
     };
   }
 
-  const timestamps = rowsResult.columns[0].longValues! as number[];
-  const priorities = rowsResult.columns[1].longValues! as number[];
-  const tags = rowsResult.columns[2].stringValues!;
-  const messages = rowsResult.columns[3].stringValues!;
+  const timestamps = rowsResult.columns[0].longValues as number[];
+  const priorities = rowsResult.columns[1].longValues as number[];
+  const tags = rowsResult.columns[2].stringValues;
+  const messages = rowsResult.columns[3].stringValues;
 
   return {
     offset: pagination.start,

@@ -184,10 +184,10 @@ class ThreadStateTrackController extends TrackController<Config, Data> {
 
     for (let row = 0; row < numRows; row++) {
       const cols = result.columns;
-      const start = fromNs(+cols[0].longValues![row]);
+      const start = fromNs(+cols[0].longValues[row]);
       summary.starts[row] = start;
-      summary.ends[row] = start + fromNs(+cols[1].doubleValues![row]);
-      summary.state[row] = internString(cols[3].stringValues![row]);
+      summary.ends[row] = start + fromNs(+cols[1].doubleValues[row]);
+      summary.state[row] = internString(cols[3].stringValues[row]);
     }
 
     return summary;

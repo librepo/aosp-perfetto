@@ -53,14 +53,14 @@ const COLUMN_TYPE_LONG = RawQueryResult.ColumnDesc.Type.LONG;
 function getCell(result: RawQueryResult, column: number, row: number): number|
     string|null {
   const values = result.columns[column];
-  if (values.isNulls![row]) return null;
+  if (values.isNulls[row]) return null;
   switch (result.columnDescriptors[column].type) {
     case COLUMN_TYPE_LONG:
-      return +values.longValues![row];
+      return +values.longValues[row];
     case COLUMN_TYPE_DOUBLE:
-      return +values.doubleValues![row];
+      return +values.doubleValues[row];
     case COLUMN_TYPE_STR:
-      return values.stringValues![row];
+      return values.stringValues[row];
     default:
       throw new Error('Unhandled type!');
   }
@@ -140,12 +140,12 @@ export function*
     assertTrue(i !== -1, `Expected column "${key}" (cols ${allColumns})`);
 
     const column = raw.columns[i];
-    const isNulls = column.isNulls!;
+    const isNulls = column.isNulls;
     const columnType = raw.columnDescriptors[i].type;
 
     if (columnSpec === NUM || columnSpec === STR) {
       for (let j = 0; j < raw.numRecords; j++) {
-        assertFalse(column.isNulls![i], `Unexpected null in ${key} row ${j}`);
+        assertFalse(column.isNulls[i], `Unexpected null in ${key} row ${j}`);
       }
     }
 
@@ -163,17 +163,17 @@ export function*
     let accessor;
     switch (columnType) {
       case COLUMN_TYPE_LONG: {
-        const values = column.longValues!;
+        const values = column.longValues;
         accessor = (i: number) => isNulls[i] ? null : +values[i];
         break;
       }
       case COLUMN_TYPE_DOUBLE: {
-        const values = column.doubleValues!;
+        const values = column.doubleValues;
         accessor = (i: number) => isNulls[i] ? null : values[i];
         break;
       }
       case COLUMN_TYPE_STR: {
-        const values = column.stringValues!;
+        const values = column.stringValues;
         accessor = (i: number) => isNulls[i] ? null : values[i];
         break;
       }
