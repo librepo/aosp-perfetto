@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c8f7ed4_ce6bc46b",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T12:29:38Z",
+      "side": 1,
+      "message": "nit: brackets unnecessary.",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 235,
+        "endChar": 16
+      },
+      "revId": "098180d9fd410ebe97e14a7b9d1034d4acef5099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adffcf78_2f28fc71",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T12:29:38Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 235,
+        "startChar": 58,
+        "endLine": 235,
+        "endChar": 59
+      },
+      "revId": "098180d9fd410ebe97e14a7b9d1034d4acef5099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
