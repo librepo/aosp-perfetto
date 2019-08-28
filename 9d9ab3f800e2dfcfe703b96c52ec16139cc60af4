@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "301c0642_b1f6a06d",
+        "filename": "protos/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-28T14:18:46Z",
+      "side": 1,
+      "message": "well spotted",
+      "parentUuid": "d1fe4a8c_8983f645",
+      "range": {
+        "startLine": 1218,
+        "startChar": 12,
+        "endLine": 1220,
+        "endChar": 58
+      },
+      "revId": "9d9ab3f800e2dfcfe703b96c52ec16139cc60af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f6c029c_55c23313",
         "filename": "protos/BUILD",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7062693b_7232c0f8",
+        "filename": "protos/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-28T14:18:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f6c029c_55c23313",
+      "range": {
+        "startLine": 1440,
+        "startChar": 57,
+        "endLine": 1445,
+        "endChar": 58
+      },
+      "revId": "9d9ab3f800e2dfcfe703b96c52ec16139cc60af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23519762_65b12624",
         "filename": "protos/perfetto/trace/interned_data/BUILD.gn",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-28T12:46:15Z",
       "side": 1,
       "message": "Change these to @TYPE@?",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "9d9ab3f800e2dfcfe703b96c52ec16139cc60af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925cee81_4ccd09e4",
+        "filename": "protos/perfetto/trace/interned_data/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-28T14:18:46Z",
+      "side": 1,
+      "message": "well spotted, done.",
+      "parentUuid": "23519762_65b12624",
       "range": {
         "startLine": 21,
         "startChar": 10,
