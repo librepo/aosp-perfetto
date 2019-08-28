@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1fe4a8c_8983f645",
+        "filename": "protos/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T12:46:15Z",
+      "side": 1,
+      "message": "Something has gone wrong here. These should still be depending on the zero targets not the lite ones.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 12,
+        "endLine": 1220,
+        "endChar": 58
+      },
+      "revId": "9d9ab3f800e2dfcfe703b96c52ec16139cc60af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6c029c_55c23313",
+        "filename": "protos/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T12:46:15Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 1440,
+        "startChar": 57,
+        "endLine": 1445,
+        "endChar": 58
+      },
+      "revId": "9d9ab3f800e2dfcfe703b96c52ec16139cc60af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23519762_65b12624",
+        "filename": "protos/perfetto/trace/interned_data/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-28T12:46:15Z",
+      "side": 1,
+      "message": "Change these to @TYPE@?",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "9d9ab3f800e2dfcfe703b96c52ec16139cc60af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
