@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30985b6a_86eeec83",
+        "filename": "ui/src/base/utils/index-browser.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-29T17:38:27Z",
+      "side": 1,
+      "message": "Can you do:\n\nexport const _TextDecoder \u003d TextDecoder;\n\n?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 48
+      },
+      "revId": "27d38cb331ec978aa77200ed83fed81279fa3dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e1a10d_a57e673c",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-29T17:38:27Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "27d38cb331ec978aa77200ed83fed81279fa3dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f1e4c9_e24c6122",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-29T17:38:27Z",
+      "side": 1,
+      "message": "Could you remove this and the other debug logging, thanks!",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 26
+      },
+      "revId": "27d38cb331ec978aa77200ed83fed81279fa3dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74441912_144a399a",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-29T17:38:27Z",
+      "side": 1,
+      "message": "Please stash the crypto stuff somewhere and don\u0027t commit it here if it\u0027s not being used currently.\n\nYou can leave a note in the source code where to find it,\nTODO(nicomazz): ... See https://android-review.googlesource.com/c/platform/external/perfetto/+/1105354/\n\nfor eaxmple.",
+      "range": {
+        "startLine": 580,
+        "startChar": 15,
+        "endLine": 580,
+        "endChar": 41
+      },
+      "revId": "27d38cb331ec978aa77200ed83fed81279fa3dbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
