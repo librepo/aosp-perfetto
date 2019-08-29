@@ -46,6 +46,30 @@
       "revId": "81ea8201b0bf679eab7cbb4f340448743a55f939",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c85b4101_88b114e5",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:28:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e734dd69_41b61510",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 37
+      },
+      "revId": "81ea8201b0bf679eab7cbb4f340448743a55f939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
