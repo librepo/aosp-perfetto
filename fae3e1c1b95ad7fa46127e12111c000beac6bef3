@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f319d989_2eb35acb",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-29T18:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b4010c_86e13b06",
+      "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "215a8560_fc550199",
         "filename": "protos/perfetto/trace/BUILD.gn",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-29T17:13:01Z",
       "side": 1,
       "message": "Pedantic: Does the \"perfetto_\" prefix really add anything here?",
+      "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e2f337_e9d5555e",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-29T18:20:44Z",
+      "side": 1,
+      "message": "This becomes a global target in the android tree so:\n1. Yes to disambiguate, trace_protos within the context of all of android is a big generic.\n2. There are already existing dependencies to this: https://cs.corp.google.com/search/?q\u003dperfetto_trace_protos+-f:/perfetto/",
+      "parentUuid": "215a8560_fc550199",
       "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7bce5426_a7c3dc4b",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-29T18:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e421e27e_11efeb0a",
+      "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad66fe08_afd8294a",
         "filename": "src/traced/service/BUILD.gn",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428881a2_32d5cda2",
+        "filename": "src/traced/service/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-29T18:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad66fe08_afd8294a",
+      "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
