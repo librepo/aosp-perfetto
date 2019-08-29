@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e962d78_9a94cfd1",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-29T12:11:50Z",
+      "side": 1,
+      "message": "nit: three",
+      "range": {
+        "startLine": 79,
+        "startChar": 41,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "c5a7a1d07fa82ce9e37fe824f692abef5728cf94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
