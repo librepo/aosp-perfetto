@@ -363,42 +363,6 @@ java_proto_library(
     ],
 )
 
-# GN target: //protos/perfetto/config:merged_config_gen
-proto_library(
-    name = "config_merged_config_gen",
-    srcs = [
-        "perfetto/config/perfetto_config.proto",
-    ],
-    has_services = 1,
-    cc_api_version = 2,
-    cc_generic_services = 1,
-    visibility = [
-        "//visibility:public",
-    ],
-)
-
-# GN target: //protos/perfetto/config:merged_config_gen
-cc_proto_library(
-    name = "config_merged_config_gen_cc_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:config_merged_config_gen",
-    ],
-)
-
-# GN target: //protos/perfetto/config:merged_config_gen
-java_proto_library(
-    name = "config_merged_config_gen_java_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:config_merged_config_gen",
-    ],
-)
-
 # GN target: //protos/perfetto/config/power:lite_gen
 proto_library(
     name = "config_power",
@@ -648,69 +612,6 @@ pbzero_cc_proto_library(
     ],
 )
 
-# GN target: //protos/perfetto/metrics:lite_gen
-proto_library(
-    name = "metrics",
-    srcs = [
-        "perfetto/metrics/metrics.proto",
-    ],
-    has_services = 1,
-    cc_api_version = 2,
-    cc_generic_services = 1,
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:metrics_android",
-    ],
-)
-
-# GN target: //protos/perfetto/metrics/android:lite_gen
-proto_library(
-    name = "metrics_android",
-    srcs = [
-        "perfetto/metrics/android/batt_metric.proto",
-        "perfetto/metrics/android/cpu_metric.proto",
-        "perfetto/metrics/android/heap_profile_callsite_stats.proto",
-        "perfetto/metrics/android/ion_metric.proto",
-        "perfetto/metrics/android/lmk_metric.proto",
-        "perfetto/metrics/android/mem_metric.proto",
-        "perfetto/metrics/android/mem_unagg_metric.proto",
-        "perfetto/metrics/android/package_list.proto",
-        "perfetto/metrics/android/powrails_metric.proto",
-        "perfetto/metrics/android/process_growth.proto",
-        "perfetto/metrics/android/startup_metric.proto",
-    ],
-    has_services = 1,
-    cc_api_version = 2,
-    cc_generic_services = 1,
-    visibility = [
-        "//visibility:public",
-    ],
-)
-
-# GN target: //protos/perfetto/metrics/android:lite_gen
-cc_proto_library(
-    name = "metrics_android_cc_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:metrics_android",
-    ],
-)
-
-# GN target: //protos/perfetto/metrics/android:lite_gen
-java_proto_library(
-    name = "metrics_android_java_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:metrics_android",
-    ],
-)
-
 # GN target: //protos/perfetto/metrics/android:zero_gen
 proto_library(
     name = "metrics_android_zero",
@@ -735,28 +636,6 @@ pbzero_cc_proto_library(
     src_proto_library = "//third_party/perfetto/protos:metrics_android_zero",
     deps = [
         "//third_party/perfetto:libprotozero",
-    ],
-)
-
-# GN target: //protos/perfetto/metrics:lite_gen
-cc_proto_library(
-    name = "metrics_cc_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:metrics",
-    ],
-)
-
-# GN target: //protos/perfetto/metrics:lite_gen
-java_proto_library(
-    name = "metrics_java_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:metrics",
     ],
 )
 
@@ -1230,42 +1109,6 @@ pbzero_cc_proto_library(
     ],
 )
 
-# GN target: //protos/perfetto/trace:merged_trace_gen
-proto_library(
-    name = "trace_merged_trace_gen",
-    srcs = [
-        "perfetto/trace/perfetto_trace.proto",
-    ],
-    has_services = 1,
-    cc_api_version = 2,
-    cc_generic_services = 1,
-    visibility = [
-        "//visibility:public",
-    ],
-)
-
-# GN target: //protos/perfetto/trace:merged_trace_gen
-cc_proto_library(
-    name = "trace_merged_trace_gen_cc_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:trace_merged_trace_gen",
-    ],
-)
-
-# GN target: //protos/perfetto/trace:merged_trace_gen
-java_proto_library(
-    name = "trace_merged_trace_gen_java_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:trace_merged_trace_gen",
-    ],
-)
-
 # GN target: //protos/perfetto/trace:minimal_lite_gen
 proto_library(
     name = "trace_minimal",
@@ -1559,44 +1402,6 @@ pbzero_cc_proto_library(
     src_proto_library = "//third_party/perfetto/protos:trace_power_zero",
     deps = [
         "//third_party/perfetto:libprotozero",
-    ],
-)
-
-# GN target: //protos/perfetto/trace_processor:lite_gen
-proto_library(
-    name = "trace_processor",
-    srcs = [
-        "perfetto/trace_processor/raw_query.proto",
-        "perfetto/trace_processor/sched.proto",
-        "perfetto/trace_processor/trace_processor.proto",
-    ],
-    has_services = 1,
-    cc_api_version = 2,
-    cc_generic_services = 1,
-    visibility = [
-        "//visibility:public",
-    ],
-)
-
-# GN target: //protos/perfetto/trace_processor:lite_gen
-cc_proto_library(
-    name = "trace_processor_cc_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:trace_processor",
-    ],
-)
-
-# GN target: //protos/perfetto/trace_processor:lite_gen
-java_proto_library(
-    name = "trace_processor_java_proto",
-    visibility = [
-        "//visibility:public",
-    ],
-    deps = [
-        "//third_party/perfetto/protos:trace_processor",
     ],
 )
 
