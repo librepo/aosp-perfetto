@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60f68f20_b8bf9caa",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4773,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T14:26:41Z",
+      "side": 1,
+      "message": "We\u0027re going to need to add jsoncpp as a dependency here if we want to use the JSON code here.",
+      "range": {
+        "startLine": 4771,
+        "startChar": 1,
+        "endLine": 4773,
+        "endChar": 57
+      },
+      "revId": "0d1f037302567ba0ea21f5b644d3b5048cff88b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9f8900_53967fe4",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T14:26:41Z",
+      "side": 1,
+      "message": "Why is this only under build_with_android? Surely other configurations would want to use this too (I can imagine G3 wanting this).",
+      "range": {
+        "startLine": 55,
+        "startChar": 57,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "0d1f037302567ba0ea21f5b644d3b5048cff88b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "640064ab_e58820cd",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T14:26:41Z",
+      "side": 1,
+      "message": "nit: to prevent the UI being built",
+      "range": {
+        "startLine": 127,
+        "startChar": 55,
+        "endLine": 128,
+        "endChar": 7
+      },
+      "revId": "0d1f037302567ba0ea21f5b644d3b5048cff88b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72647cc_efb249c5",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T14:26:41Z",
+      "side": 1,
+      "message": "Why do we need this if we assert at the top of the file?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "0d1f037302567ba0ea21f5b644d3b5048cff88b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
