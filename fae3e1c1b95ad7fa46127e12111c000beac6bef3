@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b4010c_86e13b06",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-08-29T17:13:01Z",
+      "side": 1,
+      "message": "spelling nit: harmless",
+      "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215a8560_fc550199",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-08-29T17:13:01Z",
+      "side": 1,
+      "message": "Pedantic: Does the \"perfetto_\" prefix really add anything here?",
+      "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e421e27e_11efeb0a",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-08-29T17:13:01Z",
+      "side": 1,
+      "message": "Spelling nit: visible",
+      "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad66fe08_afd8294a",
+        "filename": "src/traced/service/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-08-29T17:13:01Z",
+      "side": 1,
+      "message": "Spelling nit: implementation",
+      "revId": "fae3e1c1b95ad7fa46127e12111c000beac6bef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
