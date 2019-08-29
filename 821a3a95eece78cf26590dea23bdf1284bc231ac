@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "276715ae_e52833ce",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94eb15e7_5191aaa4",
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e171585b_8d6aceb4",
         "filename": "src/trace_processor/tables/macros.h",
         "patchSetId": 14
@@ -39,6 +57,30 @@
       "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e9472c_e7d6cf78",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Added an example above this.",
+      "parentUuid": "e171585b_8d6aceb4",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "b4c2d9c7_a29edd68",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Macro users need to pass this when defining a root table.",
+      "parentUuid": "11db4f89_0ea28029",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "421578ed_6ad9ae20",
         "filename": "src/trace_processor/tables/macros.h",
         "patchSetId": 14
@@ -85,6 +151,30 @@
       "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6fd751_fc29294e",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421578ed_6ad9ae20",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "1f13492b_7c4edd13",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7664744_9389aa89",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84cfef53_60ba5260",
         "filename": "src/trace_processor/tables/macros.h",
         "patchSetId": 14
@@ -131,6 +245,30 @@
       "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b95e25_00f73e03",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84cfef53_60ba5260",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "4eba2271_1251f020",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca34c0b_46f5b0d3",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a01a5910_e0528537",
         "filename": "src/trace_processor/tables/macros.h",
         "patchSetId": 14
@@ -177,6 +339,30 @@
       "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9496858_6484c4b8",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01a5910_e0528537",
+      "range": {
+        "startLine": 44,
+        "startChar": 45,
+        "endLine": 44,
+        "endChar": 55
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "02b00bdc_fce2231c",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f33d22b_46a742bf",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaab99be_aad3d82b",
         "filename": "src/trace_processor/tables/macros.h",
         "patchSetId": 14
@@ -223,6 +433,30 @@
       "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c1c972f_c50a7d3f",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaab99be_aad3d82b",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "420c74d1_9558a473",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb1f9796_8993721d",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fb41342_d8f5cd65",
         "filename": "src/trace_processor/tables/macros_internal.h",
         "patchSetId": 14
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "9772a1d1_46725b81",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb41342_d8f5cd65",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 79
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "815ee521_1008578a",
         "filename": "src/trace_processor/tables/macros_unittest.cc",
         "patchSetId": 14
@@ -292,6 +574,30 @@
       "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd093d4e_cd7dc142",
+        "filename": "src/trace_processor/tables/macros_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T10:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "815ee521_1008578a",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "821a3a95eece78cf26590dea23bdf1284bc231ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
