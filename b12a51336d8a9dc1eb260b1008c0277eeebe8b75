@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f019ddaf_ea95671e",
+        "filename": "src/trace_processor/cpu_profile_stack_sample_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T17:24:32Z",
+      "side": 1,
+      "message": "nit: CpuProfileStackSampleTable we consistently don\u0027t capitalise class names even when they are acronyms.",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "b12a51336d8a9dc1eb260b1008c0277eeebe8b75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e14dbc35_3f8b1060",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T17:24:32Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 1103,
+        "startChar": 8,
+        "endLine": 1103,
+        "endChar": 30
+      },
+      "revId": "b12a51336d8a9dc1eb260b1008c0277eeebe8b75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
