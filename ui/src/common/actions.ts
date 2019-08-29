@@ -418,7 +418,6 @@ export const StateActions = {
   setVisibleTraceTime(state: StateDraft, args: VisibleState): void {
     state.frontendLocalState.visibleState = args;
   },
-
 };
 
 // When we are on the frontend side, we don't really want to execute the
