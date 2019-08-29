@@ -16,9 +16,11 @@
 export interface Adb {
   connect(device: USBDevice): Promise<void>;
   shell(cmd: string): Promise<AdbStream>;
+  socket(cmd: string): Promise<AdbStream>;
 }
 
 export interface AdbStream {
+  write(msg: string|Uint8Array): Promise<void>;
   onMessage(message: AdbMsg): void;
   onData: (str: string, raw: Uint8Array) => void;
   onConnect: VoidCallback;
@@ -32,6 +34,9 @@ export class MockAdb implements Adb {
   shell(_: string): Promise<AdbStream> {
     return Promise.resolve(new MockAdbStream());
   }
+  socket(_: string): Promise<AdbStream> {
+    return Promise.resolve(new MockAdbStream());
+  }
 }
 
 export class MockAdbStream implements AdbStream {
@@ -39,6 +44,9 @@ export class MockAdbStream implements AdbStream {
   onConnect = () => {};
   onClose = () => {};
   onMessage = (_: AdbMsg) => {};
+  write(_: string|Uint8Array): Promise<void> {
+    return Promise.resolve();
+  }
 }
 
 export declare type CmdType =
