@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b59103f1_b1487cf8",
+        "filename": "src/trace_processor/cpu_profile_stack_sample_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-29T15:21:18Z",
+      "side": 1,
+      "message": "+lalitm has been working on macros to make this easier.",
+      "revId": "d647c5d17bc8a251f233b26a7ab118a2c4131e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b62b72b_20262d05",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-08-29T15:21:18Z",
+      "side": 1,
+      "message": "Do you want to log + increase a stats counter here?",
+      "range": {
+        "startLine": 1530,
+        "startChar": 9,
+        "endLine": 1530,
+        "endChar": 27
+      },
+      "revId": "d647c5d17bc8a251f233b26a7ab118a2c4131e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
