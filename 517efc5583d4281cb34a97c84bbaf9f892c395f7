@@ -22,6 +22,30 @@
       "revId": "517efc5583d4281cb34a97c84bbaf9f892c395f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f57f563a_f582d03e",
+        "filename": "docs/long-traces.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-29T06:54:14Z",
+      "side": 0,
+      "message": "I left only the ones after `bool write_into_file` and similar. Unfortunately the semantic is different ad we need those there",
+      "parentUuid": "01d3692a_f4f78c6c",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "517efc5583d4281cb34a97c84bbaf9f892c395f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
