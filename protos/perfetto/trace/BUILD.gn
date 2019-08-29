@@ -120,3 +120,14 @@ if (perfetto_build_standalone) {
     ]
   }
 }
+
+if (perfetto_build_with_android) {
+  # This target exports perfetto trace protos in the Android build system,
+  # allowing both host and device targets to implement custom parsers based on
+  # our protos.
+  static_library("perfetto_trace_protos") {
+    deps = [
+      ":lite",
+    ]
+  }
+}
