@@ -22,6 +22,30 @@
       "revId": "c5a7a1d07fa82ce9e37fe824f692abef5728cf94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b12fc4a_3e75be36",
+        "filename": "src/trace_processor/tables/macros.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-29T12:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e962d78_9a94cfd1",
+      "range": {
+        "startLine": 79,
+        "startChar": 41,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "c5a7a1d07fa82ce9e37fe824f692abef5728cf94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
