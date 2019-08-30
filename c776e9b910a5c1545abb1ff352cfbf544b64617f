@@ -16,6 +16,24 @@
       "revId": "c776e9b910a5c1545abb1ff352cfbf544b64617f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f279c1a_ee260042",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-08-30T09:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af25d440_4713afb0",
+      "revId": "c776e9b910a5c1545abb1ff352cfbf544b64617f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
