@@ -22,6 +22,30 @@
       "revId": "b6949857a904baaffdb2dca49a0b4e73cb28dd57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64f921cd_e1cc376e",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-30T13:55:50Z",
+      "side": 1,
+      "message": "Correct. But I didn\u0027t want to rely on passing in a StringPool to make the constructor more obvious. With a StringPool, imho it\u0027s easier to mess this up (by passing another string pool rather than the TraceStorage\u0027s one).",
+      "parentUuid": "d528030d_a6a1e000",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "b6949857a904baaffdb2dca49a0b4e73cb28dd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
