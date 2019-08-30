@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d20b5215_8510ee3d",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-30T14:30:30Z",
+      "side": 1,
+      "message": "nit: ws",
+      "revId": "2243e3d10f9617b21e287d6b54d0708946e2d8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53aedfce_2700d1c9",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-30T14:30:30Z",
+      "side": 1,
+      "message": "nit: ws",
+      "revId": "2243e3d10f9617b21e287d6b54d0708946e2d8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
