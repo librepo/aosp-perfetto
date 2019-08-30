@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c14eda38_bb5623f0",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-30T15:01:21Z",
+      "side": 1,
+      "message": "Putting any whitespace causes clang-format to remove so keeping as is.",
+      "parentUuid": "d20b5215_8510ee3d",
+      "revId": "2243e3d10f9617b21e287d6b54d0708946e2d8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53aedfce_2700d1c9",
         "filename": "include/perfetto/trace_processor/basic_types.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-30T14:30:30Z",
       "side": 1,
       "message": "nit: ws",
+      "revId": "2243e3d10f9617b21e287d6b54d0708946e2d8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fe53fd_8d17f2a9",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-30T15:01:21Z",
+      "side": 1,
+      "message": "Putting any whitespace causes clang-format to remove so keeping as is.",
+      "parentUuid": "53aedfce_2700d1c9",
       "revId": "2243e3d10f9617b21e287d6b54d0708946e2d8ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
