@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d528030d_a6a1e000",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-08-30T13:54:17Z",
+      "side": 1,
+      "message": "Is this just to lookup strings in the string interning table?",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "b6949857a904baaffdb2dca49a0b4e73cb28dd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
