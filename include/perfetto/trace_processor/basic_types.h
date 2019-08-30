@@ -20,6 +20,7 @@
 #include <assert.h>
 #include <stdarg.h>
 #include <stdint.h>
+#include <functional>
 #include <string>
 
 #include "perfetto/base/export.h"
@@ -34,16 +35,73 @@ struct PERFETTO_EXPORT SqlValue {
   // Represents the type of the value.
   enum Type {
     kNull = 0,
-    kString,
     kLong,
     kDouble,
+    kString,
     kBytes,
   };
+
+  SqlValue() = default;
+  explicit SqlValue(const char* value)
+      : string_value(value), type(Type::kString) {}
+  explicit SqlValue(int64_t value) : long_value(value), type(Type::kLong) {}
 
   double AsDouble() {
     assert(type == kDouble);
     return double_value;
   }
+
+  bool operator==(const SqlValue& value) const {
+    // TODO(lalitm): this is almost the same as what SQLite does with the
+    // exception of comparisions between long and double - we choose (for
+    // performance reasons) to omit comparisions between them.
+    if (type != value.type)
+      return false;
+
+    switch (type) {
+      case Type::kNull:
+        return false;
+      case Type::kLong:
+        return long_value == value.long_value;
+      case Type::kDouble:
+        return std::equal_to<double>()(double_value, value.double_value);
+      case Type::kString:
+        return strcmp(string_value, value.string_value) == 0;
+      case Type::kBytes: {
+        return bytes_count == value.bytes_count &&
+               memcmp(bytes_value, value.bytes_value, bytes_count) == 0;
+      }
+    }
+  }
+  bool operator<(const SqlValue& value) const {
+    // TODO(lalitm): this is almost the same as what SQLite does with the
+    // exception of comparisions between long and double - we choose (for
+    // performance reasons) to omit comparisions between them.
+    if (type != value.type)
+      return type < value.type;
+
+    switch (type) {
+      case Type::kNull:
+        return false;
+      case Type::kLong:
+        return long_value < value.long_value;
+      case Type::kDouble:
+        return double_value < value.double_value;
+      case Type::kString:
+        return strcmp(string_value, value.string_value) < 0;
+      case Type::kBytes: {
+        size_t bytes = std::min(bytes_count, value.bytes_count);
+        int ret = memcmp(bytes_value, value.bytes_value, bytes);
+        return ret < 0 || (ret == 0 && bytes_count < value.bytes_count);
+      }
+    }
+  }
+  bool operator!=(const SqlValue& value) const { return !(*this == value); }
+  bool operator>=(const SqlValue& value) const { return !(*this < value); }
+  bool operator<=(const SqlValue& value) const { return !(value < *this); }
+  bool operator>(const SqlValue& value) const { return value < *this; }
+
+  bool is_null() const { return type == Type::kNull; }
 
   // Up to 1 of these fields can be accessed depending on |type|.
   union {
