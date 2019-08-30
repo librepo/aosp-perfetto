@@ -22,6 +22,30 @@
       "revId": "0f32f8511ed62624e6c40121d3f3be9312f59e78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12678787_1931a579",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-08-30T14:57:12Z",
+      "side": 1,
+      "message": "Dug into SQLite source code as we should try and stay as consistent with it as possible - https://github.com/sqlite/sqlite/blob/8085d53d3c5f853c592cb2ffdb7e49a219c962be/src/vdbeaux.c#L4167\n\nIt just checks !\u003c and !\u003e. This should be equivalent to equal_to so would prefer to stick with what we have.\n\nAlso https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/ puts me off doing anything else.",
+      "parentUuid": "883ec322_a12760ca",
+      "range": {
+        "startLine": 78,
+        "startChar": 15,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "0f32f8511ed62624e6c40121d3f3be9312f59e78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
