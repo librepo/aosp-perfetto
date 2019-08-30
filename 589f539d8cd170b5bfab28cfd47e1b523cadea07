@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76c40f82_3f15e1a9",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-30T15:30:40Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be a separate div because it puts it on a new line",
+      "revId": "589f539d8cd170b5bfab28cfd47e1b523cadea07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85e7fc04_c5546471",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-08-30T15:30:40Z",
+      "side": 1,
+      "message": "nit:space",
+      "revId": "589f539d8cd170b5bfab28cfd47e1b523cadea07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
