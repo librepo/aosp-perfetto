@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80ef8dc_6c636293",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-08-31T10:43:06Z",
+      "side": 1,
+      "message": "imho is more maintainable if you implement one int compare(\u0026other) method and then do\n\noperator\u003d\u003d(other) { return compare(...) \u003d\u003d 0)\noperator\u003c(other) { return compare(...) \u003c 0)",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "20da25d48c93775c2d89efae5c210a436eaa0564",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
