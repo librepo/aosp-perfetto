@@ -57,7 +57,7 @@ def main():
   output = sys.stdout if args.output == '-' else open(args.output, 'wb')
   if not protoc_path:
     directory = os.path.dirname(__file__)
-    protoc_path = os.path.join(directory, 'gcc_like_host', 'protoc')
+    protoc_path = os.path.join('.', 'protoc')
   run(encode_or_decode, protoc_path, proto_name, root, input, output)
   return 0
 

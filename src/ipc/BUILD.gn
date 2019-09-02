@@ -22,7 +22,12 @@ import("../../gn/test.gni")
 # projects should be depending on our IPC layer.
 assert(enable_perfetto_ipc)
 
-source_set("ipc") {
+group("ipc") {
+  public_deps = [ ":perfetto_ipc" ]
+}
+
+static_library("perfetto_ipc") {
+  complete_static_lib = true
   public_configs = [ "../../gn:default_config" ]
   public_deps = [
     "../../include/perfetto/ext/ipc",

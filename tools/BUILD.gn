@@ -21,6 +21,7 @@ assert(enable_perfetto_tools)
 group("tools") {
   testonly = true
   deps = [
+    ":copy_protoc",
     ":idle_alloc",
     ":protoc_helper",
     "ftrace_proto_gen",
@@ -55,7 +56,7 @@ if (is_linux && enable_perfetto_heapprofd) {
 copy("protoc_helper") {
   testonly = true
   deps = [
-    "../gn:protoc($host_toolchain)",
+    ":copy_protoc",
   ]
   sources = [
     "protoc_helper.py",
@@ -72,4 +73,29 @@ executable("idle_alloc") {
   sources = [
     "idle_alloc.cc",
   ]
+}
+
+# The protoc binary can end up in out/protoc or out/gcc_like_host/protoc
+# depending on host vs target builds. This rules always copies the protoc binary
+# in out/ so it can always be referred to by scripts as out/protoc.
+protoc_target = "../gn:protoc($host_toolchain)"
+if (current_toolchain != host_toolchain) {
+  copy("copy_protoc") {
+    testonly = true
+    deps = [
+      protoc_target,
+    ]
+    host_out_dir = get_label_info(protoc_target, "root_out_dir")
+    sources = [
+      "$host_out_dir/protoc",
+    ]
+    outputs = [
+      "$root_out_dir/protoc",
+    ]
+  }
+} else {
+  # Nothing to do, in this case protoc is already built in the root out dir.
+  group("copy_protoc") {
+    public_deps = [ protoc_target ]
+  }
 }
