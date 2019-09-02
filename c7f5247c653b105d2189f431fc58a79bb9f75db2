@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ca6e8a4_44afb343",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-02T12:43:41Z",
+      "side": 1,
+      "message": "I take it that you\u0027d prefer we keep an explicit count of appended varints, and crash/otherwise if it exceeds the capacity (and limit the capacity to a constant for the lifetime of a buffer)? That sounds reasonable. Will do in next revision.",
+      "parentUuid": "06989469_d4208720",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4948193e_5b08a89a",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "2ec40950_216bd7e2",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-02T12:43:41Z",
+      "side": 1,
+      "message": "Using this comment to discuss the general topic of decoding error-handling (holding off on replying to individual comments below).\n\nWhat do you think we should do on the decoding side? Do error-checking for all possible errors, push back an error code to the caller? Or silently drop malformed parts of the buffer in release builds?",
+      "parentUuid": "4948193e_5b08a89a",
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "987e67a5_f569185e",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -53,6 +95,30 @@
       "writtenOn": "2019-09-02T11:06:44Z",
       "side": 1,
       "message": "You mentioned this in the doc but I wasn\u0027t sure of the motivation, is this split from RepeatedFieldIterator for speed or simplicity or something else?",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebbf8829_1f707e44",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-02T12:43:41Z",
+      "side": 1,
+      "message": "The iteration logic is different (wrt the decoder storage). In the case of a normal repeated field, the decoder stores the individual values as individual fields, in the packed case, all values are in a single length-delimited decoder field. Also, the latter needs the wire type of elements to be able to decode them.\n\nWe could merge them, but it\u0027d involve making RepeatedFieldIterator templated.",
+      "parentUuid": "987e67a5_f569185e",
       "range": {
         "startLine": 160,
         "startChar": 6,
@@ -85,6 +151,30 @@
       "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00e85bc_97e16cff",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-02T12:43:41Z",
+      "side": 1,
+      "message": "Should be (constructor calls operator++, which notices that next_ \u003d\u003d data_end), but I\u0027ll add a test.",
+      "parentUuid": "3303b4e0_fa86d1a5",
+      "range": {
+        "startLine": 172,
+        "startChar": 43,
+        "endLine": 172,
+        "endChar": 56
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +316,30 @@
     },
     {
       "key": {
+        "uuid": "ea5a3649_af664214",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-02T12:43:41Z",
+      "side": 1,
+      "message": "Wire type does not imply cpp_type, for example fixed32 wire type can be: {int32, uint32, float}.\n\nWe could instead parameterise by an enum representing the proto type, but ultimately we\u0027ll still need to unpack it into two mostly orthogonal concepts:\n* how to parse the bytes\n* what cpp type to cast the returned value to\n\nI don\u0027t expect this class to be instantiated by hand, and the proto plugin has enough knowledge to set both types, so having both as separate type parameters seems fine.",
+      "parentUuid": "c68cefa4_32fd3641",
+      "range": {
+        "startLine": 255,
+        "startChar": 39,
+        "endLine": 255,
+        "endChar": 67
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d75910a_1f9c739a",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 6
@@ -249,6 +363,30 @@
     },
     {
       "key": {
+        "uuid": "37351acf_6e7aa6fe",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-02T12:43:41Z",
+      "side": 1,
+      "message": "I\u0027m not exactly sure what you\u0027re suggesting (please also see the reply on the template parameters of the packed repeated iterator), could you please clarify?",
+      "parentUuid": "9d75910a_1f9c739a",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 192,
+        "endChar": 25
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1afe1d67_8e9de1d5",
         "filename": "src/protozero/test/protozero_conformance_unittest.cc",
         "patchSetId": 6
@@ -260,6 +398,30 @@
       "writtenOn": "2019-09-02T11:06:44Z",
       "side": 1,
       "message": "Would be great to have some tests for invalid/odd packed encoding\n(e.g. zero length, size is a bad multiple for fixed encodings, varint which doesn\u0027t match size etc).",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c0dbae_9c5d1f95",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-02T12:43:41Z",
+      "side": 1,
+      "message": "(I presume the comment is mostly for the decoder tests)\nExplicit zero length case - makes sense, I\u0027ll add one to the encoder \u0026 decoder.\n\nOtherwise - it becomes a question of how much error-checking the protozero decoders do, and my assumption so far was that there are no guarantees that invalid input is parsed correctly. WDYT? primiano@?",
+      "parentUuid": "1afe1d67_8e9de1d5",
       "range": {
         "startLine": 133,
         "startChar": 0,
