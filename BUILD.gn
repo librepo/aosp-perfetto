@@ -115,6 +115,13 @@ if (perfetto_build_standalone) {
   ]
 }
 
+if (is_perfetto_build_generator) {
+  all_targets += [
+    "src/protozero/protoc_plugin:protozero_plugin",
+    "src/ipc/protoc_plugin:ipc_plugin",
+  ]
+}
+
 group("all") {
   testonly = true  # allow to build also test targets
   deps = all_targets

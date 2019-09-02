@@ -165,19 +165,19 @@ group("gtest_main") {
 }
 
 # protoc compiler library, for building protoc plugins on the host.
-if (current_toolchain == host_toolchain) {
+# if (current_toolchain == host_toolchain) {
   group("protoc_lib") {
     public_deps = [
-      "${perfetto_protobuf_target_prefix}:protoc_lib",
+      "${perfetto_protobuf_target_prefix}:protoc_lib($host_toolchain)",
     ]
   }
 
   group("protoc") {
     public_deps = [
-      "${perfetto_protobuf_target_prefix}:protoc",
+      "${perfetto_protobuf_target_prefix}:protoc($host_toolchain)",
     ]
   }
-}
+# }
 
 group("protobuf_full") {
   testonly = true
