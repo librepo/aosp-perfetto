@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01435f1c_0b03c9b0",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T10:41:16Z",
+      "side": 1,
+      "message": "Eventually, we should replace this with QueryServiceState and DataSourceDescriptors (https://cs.chromium.org/chromium/src/third_party/perfetto/protos/perfetto/ipc/consumer_port.proto?q\u003dconsumerport\u0026ss\u003dchromium\u0026l\u003d108) :)",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "d1ad42b35ae7390d472df01049df1cef86e98ec1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
