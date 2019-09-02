@@ -59,6 +59,17 @@ class Table;
 // Represents a named, strongly typed list of data.
 class Column {
  public:
+  // Create an int64 Column.
+  // Note: |name| must be a long lived string.
+  Column(const char* name,
+         const std::deque<int64_t>* storage,
+         Table* table,
+         uint32_t col_idx,
+         uint32_t row_map_idx)
+      : Column(name, ColumnType::kInt64, table, col_idx, row_map_idx) {
+    data_.int64 = storage;
+  }
+
   // Create an nullable int64 Column.
   // Note: |name| must be a long lived string.
   Column(const char* name,
@@ -66,7 +77,7 @@ class Column {
          Table* table,
          uint32_t col_idx,
          uint32_t row_map_idx)
-      : Column(name, ColumnType::kInt64, table, col_idx, row_map_idx) {
+      : Column(name, ColumnType::kNullInt64, table, col_idx, row_map_idx) {
     data_.int64_sv = storage;
   }
 
@@ -75,12 +86,12 @@ class Column {
   // TODO(lalitm): change this to a std::deque instead as StringIds already
   // have the concept of nullability in them.
   Column(const char* name,
-         const SparseVector<StringPool::Id>* storage,
+         const std::deque<StringPool::Id>* storage,
          Table* table,
          uint32_t col_idx,
          uint32_t row_map_idx)
       : Column(name, ColumnType::kString, table, col_idx, row_map_idx) {
-    data_.string_sv = storage;
+    data_.string = storage;
   }
 
   // Create a Column has the same name and is backed by the same data as
@@ -105,18 +116,14 @@ class Column {
   SqlValue Get(uint32_t row) const {
     auto idx = row_map().Get(row);
     switch (type_) {
-      case ColumnType::kInt64: {
+      case ColumnType::kInt64:
+        return SqlValue::Long((*data_.int64)[idx]);
+      case ColumnType::kNullInt64: {
         auto opt_value = data_.int64_sv->Get(idx);
         return opt_value ? SqlValue::Long(*opt_value) : SqlValue();
       }
       case ColumnType::kString: {
-        auto opt_id = data_.string_sv->Get(idx);
-        // We DCHECK here because although we are using SparseVector, the null
-        // info is handled by the StringPool rather than by the SparseVector.
-        // The value returned by the SparseVector should always be non-null.
-        // TODO(lalitm): remove this check when we support std::deque<StringId>.
-        PERFETTO_DCHECK(opt_id.has_value());
-        auto str = string_pool_->Get(*opt_id).c_str();
+        auto str = string_pool_->Get((*data_.string)[idx]).c_str();
         return str == nullptr ? SqlValue() : SqlValue::String(str);
       }
       case ColumnType::kId:
@@ -132,6 +139,7 @@ class Column {
       // by first checking the type of the column and comparing explicitly
       // based on that type.
       case ColumnType::kInt64:
+      case ColumnType::kNullInt64:
       case ColumnType::kString: {
         for (uint32_t i = 0; i < row_map().size(); i++) {
           if (Get(i) == value)
@@ -176,6 +184,7 @@ class Column {
   SqlValue::Type type() const {
     switch (type_) {
       case ColumnType::kInt64:
+      case ColumnType::kNullInt64:
       case ColumnType::kId:
         return SqlValue::Type::kLong;
       case ColumnType::kString:
@@ -190,6 +199,7 @@ class Column {
   enum ColumnType {
     // Standard primitive types.
     kInt64,
+    kNullInt64,
     kString,
 
     // Types generated on the fly.
@@ -214,10 +224,13 @@ class Column {
   ColumnType type_ = ColumnType::kInt64;
   union {
     // Valid when |type_| == ColumnType::kInt64.
-    const SparseVector<int64_t>* int64_sv = nullptr;
+    const std::deque<int64_t>* int64 = nullptr;
+
+    // Valid when |type_| == ColumnType::kInt64.
+    const SparseVector<int64_t>* int64_sv;
 
     // Valid when |type_| == ColumnType::kString.
-    const SparseVector<StringPool::Id>* string_sv;
+    const std::deque<StringPool::Id>* string;
   } data_;
 };
 
