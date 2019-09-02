@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f611cd3b_d6bef726",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-02T17:08:02Z",
+      "side": 1,
+      "message": "Yeah imho this should:\n\nOption 1:\n- make WC assumption that the write is going to take 10 bytes (or whatver is the largest varint one can write)\n- CHECK (both in debug and release) if we are about to go over that.\ncrashes are the only way we get feedback on some assumption going wrong.\n\nOption 2:\n- dynamically fallback on a heap-based buffer and keep expanding that.\n\nmaybe I\u0027d do Option2 if that\u0027s not too bad.\n\nThinking more maybe we can have jsut one PackedVarInt class is stack-allocated by default and falls back on heap once the capacity is exceeded? That or just fail.",
+      "parentUuid": "0ca6e8a4_44afb343",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4948193e_5b08a89a",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Just so we\u0027re clear: At least in release mode you have to handle all possible errors without crashing. This code handles untrusted input in situations (trace_extracter, ui.perfetto.dev) where it is undesirable for the whole process to die (and because of that it is fuzzed* which will detect these situations). In debug mode there is the option of DCHECKing in addition/instead of the handling you already have to do for release mode - I\u0027m personally not a fan of this:\n- You have to write the error handling code in any case for the release build\n- You end up in a situation where you are trying to debug a failure in the release binary but the trace won\u0027t even open in the debug binary due to these DCHECKs.\n- When you do hit them the bug is most often in the writer code so having the stack trace of the reading code doesn\u0027t add as much value as it normally does.\n- People who later edit the code are tempted to add incorrect CHECKs\n...but I can see the arguments for having the DCHECKs also.\n\nIn terms of how to handle the error in release mode:\n- Silently dropping is fine.\n- Setting an error flag on the FieldIterator is also fine.\n- I\u0027m not sure I would bother distinguishing between the various error conditions. \n\n*Although I guess we need to add a packed field to the fuzzer.",
       "parentUuid": "2ec40950_216bd7e2",
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaae48df_a00d76d5",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-02T17:08:02Z",
+      "side": 1,
+      "message": "What I\u0027d do is graceul fail, maybe add an ELOG (up to you), definitely log it into trace_processor\u0027s stats. \nThose are printed out by trace processor (and one day surfaced in the ui)",
+      "parentUuid": "4a692812_6a98316d",
       "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
