@@ -16,6 +16,8 @@ source_set("tables") {
   sources = [
     "macros.h",
     "macros_internal.h",
+    "slice_tables.h",
+    "track_tables.h",
   ]
   deps = [
     "../../../gn:default_deps",
