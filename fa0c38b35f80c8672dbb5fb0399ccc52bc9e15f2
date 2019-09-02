@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3adc01e_c760b647",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:26:12Z",
+      "side": 1,
+      "message": "I think resizing the vector up front then directly indexing is normally better than emplace_back. It may even be possible to do this while preserving the excess capacity. go/minimize-pointer-following",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "fa0c38b35f80c8672dbb5fb0399ccc52bc9e15f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
