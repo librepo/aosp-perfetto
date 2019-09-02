@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06989469_d4208720",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "This seems unfortunate, even more so than in FixedSizeBuffer since here you will almost always be able to exceed the capacity and it will look like it\u0027s working until you happen to have large (/negative) varints or exceed 10x the capacity. I would be interested in Primiano\u0027s opinion but it seems like a big foot gun.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4948193e_5b08a89a",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "DCHECKs in this function seem to be triggerable by bad input - I would probably avoid these (even as DCHECKs). When they occur they are symptoms of bugs in very different parts of the code base and you have to correctly handle the error case anyway for the release build.",
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "987e67a5_f569185e",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "You mentioned this in the doc but I wasn\u0027t sure of the motivation, is this split from RepeatedFieldIterator for speed or simplicity or something else?",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3303b4e0_fa86d1a5",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "Is this correct it there is an empty packed field?",
+      "range": {
+        "startLine": 172,
+        "startChar": 43,
+        "endLine": 172,
+        "endChar": 56
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b71c2cbf_72313b77",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "It seems like (next_ \u003d\u003d data_end_) \u003d\u003d (!valid_)?\nCan we avoid the double if by just having the next_ \u003d\u003d data_end_ check?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50d2b2f1_dd804dd1",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "This should never be hit. It\u0027s a post condition or ParseVarInt",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 62
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b46fed44_65107f31",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "If we failed to ParseVarInt we haven\u0027t made progress (new_pos \u003d\u003d next_) and will end up stuck in a loop here?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55d1aec9_dc8cc57e",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "In release builds if we hit this condition do we continue iterating forever?\n(Since the if above is on next_ \u003d\u003d data_end_)",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa92319_f561288e",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "Can we do this check once up front?\nSomething like:\n\nif (wire_type \u003d\u003d kFixed32) {\n  valid_ \u003d size % 4 \u003d\u003d 0; \n}\n\nin the constructor",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c68cefa4_32fd3641",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "How come you have to specify both of these? It seems like each \nwire_type has a cpp_type analog which is most appropriate:\n{fixed32, int32} -\u003e int32_t\n{fixed64, int64} -\u003e int64_t",
+      "range": {
+        "startLine": 255,
+        "startChar": 39,
+        "endLine": 255,
+        "endChar": 67
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d75910a_1f9c739a",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "This discards a lot of type information. If we get the type from here each we won\u0027t have to duplicate the cpp_type in each reading location.",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 192,
+        "endChar": 25
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afe1d67_8e9de1d5",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-02T11:06:44Z",
+      "side": 1,
+      "message": "Would be great to have some tests for invalid/odd packed encoding\n(e.g. zero length, size is a bad multiple for fixed encodings, varint which doesn\u0027t match size etc).",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
