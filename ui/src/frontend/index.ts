@@ -27,7 +27,7 @@ import {
   LogExists,
   LogExistsKey
 } from '../common/logs';
-import {SearchSummary} from '../common/search_data';
+import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 
 import {globals, QuantizedLoad, SliceDetails, ThreadDesc} from './globals';
 import {HomePage} from './home_page';
@@ -129,6 +129,12 @@ class FrontendApi {
 
   publishSearch(args: SearchSummary) {
     globals.searchSummary = args;
+    this.redraw();
+  }
+
+  publishSearchResult(args: CurrentSearchResults) {
+    globals.currentSearchResults = args;
+    this.redraw();
   }
 
   publishRecordingLog(args: {logs: string}) {
