@@ -22,6 +22,30 @@
       "revId": "fa0c38b35f80c8672dbb5fb0399ccc52bc9e15f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17a8320_9bf80db8",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-02T12:41:15Z",
+      "side": 1,
+      "message": "Good idea! Done thanks!",
+      "parentUuid": "a3adc01e_c760b647",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "fa0c38b35f80c8672dbb5fb0399ccc52bc9e15f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
