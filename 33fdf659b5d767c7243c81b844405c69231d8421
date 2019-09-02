@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2059d0a_85b225e1",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T11:12:16Z",
+      "side": 1,
+      "message": "nit: Can we sort this so that disabled-by-default-* categories appear at the end? :)",
+      "range": {
+        "startLine": 486,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 21
+      },
+      "revId": "33fdf659b5d767c7243c81b844405c69231d8421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
