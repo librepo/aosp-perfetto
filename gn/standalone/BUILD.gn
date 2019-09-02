@@ -85,6 +85,12 @@ config("default") {
       "-fcolor-diagnostics",
       "-fdiagnostics-show-template-tree",
     ]
+
+    if (is_fuzzer) {
+      # This is enabled by default (even without -W[all|extra|everything]) and
+      # breaks out OSSFuzz build.
+      cflags += [ "-Wno-implicit-int-float-conversion" ]
+    }
   }
 
   if (is_lto) {
