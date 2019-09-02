@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0c9c9c40_dd675a63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-09-02T13:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a475bf0_df283440",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfdda17a_cdcbffeb",
         "filename": "tools/trace_to_text/profile_visitor.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "0db0013bbc53aeb483512d85e412390196b82324",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289bdc00_ee7f4ded",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-09-02T13:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfdda17a_cdcbffeb",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2a64364e_a8a9e2ee",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-09-02T13:28:39Z",
+      "side": 1,
+      "message": "Will it not always result in a leftover in the rolling list (which will result in truncated heap dump and returning false?)",
+      "parentUuid": "06fff095_1a1e2d94",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d701a798_8ccc1a67",
         "filename": "tools/trace_to_text/profile_visitor.cc",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-19T21:27:25Z",
       "side": 1,
       "message": "I do not think we should use bitwise operators as logical ones.",
+      "range": {
+        "startLine": 159,
+        "startChar": 12,
+        "endLine": 159,
+        "endChar": 14
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076e81d5_f85a1190",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-09-02T13:28:39Z",
+      "side": 1,
+      "message": "Do we want to short-circuit this? Why not?",
+      "parentUuid": "d701a798_8ccc1a67",
       "range": {
         "startLine": 159,
         "startChar": 12,
