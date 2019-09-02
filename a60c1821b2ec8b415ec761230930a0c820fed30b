@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85189ddc_f9237f25",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T08:42:57Z",
+      "side": 1,
+      "message": "can we make this smaller / remove the padding here completely? Seems like a lot right now :)\n\nhttps://storage.googleapis.com/perfetto-ci-artifacts/20190830160531--cls-1110574-9--ui-clang-x86_64-release/ui/index.html#!/record?p\u003dinstructions",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b05e06_d6397ca1",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T08:42:57Z",
+      "side": 1,
+      "message": "I think we\u0027ll also need a \"disconnect\" or \"switch device\" button eventually. maybe add a TODO for now? :)",
+      "range": {
+        "startLine": 760,
+        "startChar": 19,
+        "endLine": 760,
+        "endChar": 39
+      },
+      "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a804e5_d3141774",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T08:42:57Z",
+      "side": 1,
+      "message": "can we also find the name of the device (e.g. Nexus 5X) and show that in front of the serial? :)\n\nActually, thinking about this some more: An alternative would be discovering the OS / perfetto version as well and replacing the \"Target platform\" select box with a text like \"Connected target: Nexus 5X (Android Q, serial #)\". To change platforms, we\u0027d then require the user to click \"disconnect\" first. Probably best to leave this for another patch though :)",
+      "range": {
+        "startLine": 784,
+        "startChar": 55,
+        "endLine": 784,
+        "endChar": 65
+      },
+      "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01292950_9322309d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T08:42:57Z",
+      "side": 1,
+      "message": "// TODO(nicomazz): Only show the probes available on the selected target platform/device.\n\n(I\u0027d start with \"chrome\" and hide all probes but the chrome probe - and exclude them from the generated config - if you select it.)",
+      "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
