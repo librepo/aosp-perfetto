@@ -14,9 +14,11 @@
 
 import * as m from 'mithril';
 
+import {searchSegment} from '../base/binary_search';
 import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
 import {EngineConfig} from '../common/state';
+import {toNs} from '../common/time';
 
 import {globals} from './globals';
 
@@ -34,6 +36,9 @@ const PLACEHOLDER = {
 let selResult = 0;
 let numResults = 0;
 let mode: Mode = SEARCH;
+let currentSearchIndex = -1;
+let displayStepThrough = false;
+let prevOmniBox: string|undefined = undefined;
 
 function clearOmniboxResults(e: Event) {
   globals.queryResults.delete(QUERY_ID);
@@ -73,7 +78,8 @@ function onKeyDown(e: Event) {
 
 function onKeyUp(e: Event) {
   e.stopPropagation();
-  const key = (e as KeyboardEvent).key;
+  const event = (e as KeyboardEvent);
+  const key = event.key;
   const txt = e.target as HTMLInputElement;
   if (key === 'ArrowUp' || key === 'ArrowDown') {
     selResult += (key === 'ArrowUp') ? -1 : 1;
@@ -97,7 +103,66 @@ function onKeyUp(e: Event) {
     globals.dispatch(Actions.executeQuery(
         {engineId: '0', queryId: 'command', query: txt.value}));
   }
+  if (mode === SEARCH && !event.shiftKey && key === 'Enter') {
+    currentSearchIndex = Math.min(
+        currentSearchIndex + 1,
+        globals.currentSearchResults.sliceIds.length - 1);
+    // Jump to the first result in the visible window.
+    const startNs = toNs(globals.frontendLocalState.visibleWindowTime.start);
+    const endNs = toNs(globals.frontendLocalState.visibleWindowTime.end);
+    const currentTs = globals.currentSearchResults.tsStarts[currentSearchIndex];
+    if (currentTs < startNs || currentTs > endNs) {
+      const [, larger] =
+          searchSegment(globals.currentSearchResults.tsStarts, startNs);
+      currentSearchIndex = larger;
+    }
+    // TODO: If currentSearchIndex == -1 then there is no result in the
+    // window. Show an arrow pointing toward the direction of the results.
+    displaySearchResults();
+  }
+  if (mode === SEARCH && event.shiftKey && key === 'Enter') {
+    currentSearchIndex = Math.max(currentSearchIndex - 1, 0);
+    // Jump to the last result in the visible window.
+    const startNs = toNs(globals.frontendLocalState.visibleWindowTime.start);
+    const endNs = toNs(globals.frontendLocalState.visibleWindowTime.end);
+    const currentTs = globals.currentSearchResults.tsStarts[currentSearchIndex];
+    if (currentTs < startNs || currentTs > endNs) {
+      const [smaller,] = 
+        searchSegment(globals.currentSearchResults.tsStarts, endNs);
+      currentSearchIndex = smaller;
+    }
+    // TODO: If currentSearchIndex == -1 then there is no result in the
+    // window. Show an arrow pointing toward the direction of the results.
+    displaySearchResults();
+  }
 }
+
+function displaySearchResults() {
+  const current = globals.currentSearchResults;
+  if (current === undefined) return;
+  if (globals.frontendLocalState.omnibox !== prevOmniBox) {
+    currentSearchIndex = -1;
+  }
+  if (globals.frontendLocalState.omnibox === '') {
+    displayStepThrough = false;
+    return;
+  }
+  displayStepThrough = true;
+
+  const currentId = globals.currentSearchResults.sliceIds[currentSearchIndex];
+  if (currentId === undefined) {
+    globals.dispatch(Actions.deselect({}));
+  } else {
+    globals.dispatch(Actions.selectSlice({
+      utid: globals.currentSearchResults.utids[currentSearchIndex],
+      id: currentId
+    }));
+  }
+  // TODO(taylori): Here we should zoom to an appropriate level.
+  globals.rafScheduler.scheduleFullRedraw();
+  prevOmniBox = globals.frontendLocalState.omnibox;
+}
+
 
 class Omnibox implements m.ClassComponent {
   oncreate(vnode: m.VnodeDOM) {
@@ -108,6 +173,7 @@ class Omnibox implements m.ClassComponent {
   }
 
   view() {
+    displaySearchResults();
     const msgTTL = globals.state.status.timestamp + 1 - Date.now() / 1e3;
     let enginesAreBusy = false;
     for (const engine of Object.values(globals.state.engines)) {
@@ -139,10 +205,47 @@ class Omnibox implements m.ClassComponent {
         `.omnibox${commandMode ? '.command-mode' : ''}`,
         m('input', {
           placeholder: PLACEHOLDER[mode],
-          oninput:
-              m.withAttr('value', v => globals.frontendLocalState.omnibox = v),
+          oninput: m.withAttr(
+              'value',
+              v => {
+                globals.frontendLocalState.omnibox = v;
+                if (v === '') {
+                  displayStepThrough = false;
+                  globals.rafScheduler.scheduleFullRedraw();
+                }
+              }),
           value: globals.frontendLocalState.omnibox,
         }),
+        displayStepThrough ?
+            m(
+                '.stepthrough',
+                m('.current',
+                  `${
+                      globals.currentSearchResults.totalResults === 0 ?
+                          '0 / 0' :
+                          `${currentSearchIndex + 1} / ${
+                              globals.currentSearchResults.totalResults}`}`),
+                m('button',
+                  {
+                    disabled: currentSearchIndex <= 0,
+                    onclick: () => {
+                      currentSearchIndex--;
+                      displaySearchResults();
+                    }
+                  },
+                  m('i.material-icons.left', 'keyboard_arrow_left')),
+                m('button',
+                  {
+                    disabled: currentSearchIndex ===
+                        globals.currentSearchResults.totalResults - 1,
+                    onclick: () => {
+                      currentSearchIndex++;
+                      displaySearchResults();
+                    }
+                  },
+                  m('i.material-icons.right', 'keyboard_arrow_right')),
+                ) :
+            '',
         m('.omnibox-results', results));
   }
 }

@@ -13,11 +13,11 @@
 // limitations under the License.
 
 import {Engine} from '../common/engine';
-import {SearchSummary} from '../common/search_data';
-import {TimeSpan} from '../common/time';
+import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+import {TimeSpan, toNs} from '../common/time';
 
 import {Controller} from './controller';
-import {App} from './globals';
+import {App, globals} from './globals';
 
 export interface SearchControllerArgs {
   engine: Engine;
@@ -91,6 +91,14 @@ export class SearchController extends Controller<'main'> {
           this.updateInProgress = false;
           this.run();
         });
+    this.specificSearch(newSearch)
+        .then(searchResults => {
+          this.app.publish('SearchResult', searchResults);
+        })
+        .finally(() => {
+          this.updateInProgress = false;
+          this.run();
+        });
   }
 
   onDestroy() {}
@@ -134,6 +142,45 @@ export class SearchController extends Controller<'main'> {
     }
     return summary;
   }
+
+  private async specificSearch(search: string) {
+    const rawUtidResult = await this.query(`select utid from thread join process
+    using(upid) where thread.name like "%${search}%" or process.name like "%${
+        search}%"`);
+
+    const utids = [...rawUtidResult.columns[0].longValues!];
+
+    await this.query(`update search_window set
+    window_start=${toNs(globals.state.traceTime.startSec)},
+    window_dur=${
+        toNs(
+            globals.state.traceTime.endSec - globals.state.traceTime.startSec)},
+    quantum=0
+    where rowid = 0;`);
+
+    const rawResult = await this.query(`
+    select row_id, ts, utid
+    from search_span
+    where utid in (${utids.join(',')}) order by ts`);
+
+    const numRows = +rawResult.numRecords;
+
+    const searchResults: CurrentSearchResults = {
+      sliceIds: new Float64Array(numRows),
+      tsStarts: new Float64Array(numRows),
+      utids: new Float64Array(numRows),
+      totalResults: +numRows,
+    };
+
+    const columns = rawResult.columns;
+    for (let row = 0; row < numRows; row++) {
+      searchResults.sliceIds[row] = +columns[0].longValues![row];
+      searchResults.tsStarts[row] = +columns[1].longValues![row];
+      searchResults.utids[row] = +columns[2].longValues![row];
+    }
+    return searchResults;
+  }
+
 
   private async query(query: string) {
     const result = await this.engine.query(query);
