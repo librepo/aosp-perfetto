@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "19eb9bd4_151c1eac",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-02T10:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1b05e06_d6397ca1",
+      "range": {
+        "startLine": 760,
+        "startChar": 19,
+        "endLine": 760,
+        "endChar": 39
+      },
+      "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a804e5_d3141774",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 9
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "570d88ff_d28de431",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-02T10:53:20Z",
+      "side": 1,
+      "message": "Todo added",
+      "parentUuid": "59a804e5_d3141774",
+      "range": {
+        "startLine": 784,
+        "startChar": 55,
+        "endLine": 784,
+        "endChar": 65
+      },
+      "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01292950_9322309d",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 9
@@ -82,6 +130,24 @@
       "writtenOn": "2019-09-02T08:42:57Z",
       "side": 1,
       "message": "// TODO(nicomazz): Only show the probes available on the selected target platform/device.\n\n(I\u0027d start with \"chrome\" and hide all probes but the chrome probe - and exclude them from the generated config - if you select it.)",
+      "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8434a621_1a558305",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-02T10:53:20Z",
+      "side": 1,
+      "message": "Should I also reset the record config once the target has been changed?",
+      "parentUuid": "01292950_9322309d",
       "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
