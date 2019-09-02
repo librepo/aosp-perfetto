@@ -151,6 +151,24 @@
       "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2449816f_d74745d5",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T10:55:29Z",
+      "side": 1,
+      "message": "I\u0027d probably just hide/exclude the irrelevant probes, but leave the toggles where they were before, so that if you accidentally change to the wrong target you don\u0027t have to reselect everything. wdyt?",
+      "parentUuid": "8434a621_1a558305",
+      "revId": "a60c1821b2ec8b415ec761230930a0c820fed30b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
