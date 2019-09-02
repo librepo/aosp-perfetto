@@ -67,6 +67,20 @@ class MacroTable : public Table {
   Table* parent_ = nullptr;
 };
 
+template <typename T>
+struct MacroTableHelper {
+  using Backing = std::deque<T>;
+  static void Append(Backing* b, T data) { b->emplace_back(std::move(data)); }
+};
+
+template <typename T>
+struct MacroTableHelper<base::Optional<T>> {
+  using Backing = SparseVector<T>;
+  static void Append(Backing* b, base::Optional<T> data) {
+    b->Append(std::move(data));
+  }
+};
+
 }  // namespace macros_internal
 
 // Basic helper macros.
@@ -112,7 +126,8 @@ class MacroTable : public Table {
 #define PERFETTO_TP_TYPE_NAME_COMMA(type, name) type name,
 
 // Defines the member variable in the Table.
-#define PERFETTO_TP_TABLE_MEMBER(type, name) SparseVector<type> name##_;
+#define PERFETTO_TP_TABLE_MEMBER(type, name) \
+  macros_internal::MacroTableHelper<type>::Backing name##_;
 
 // Constructs the column in the Table constructor.
 #define PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN(type, name)        \
@@ -120,7 +135,8 @@ class MacroTable : public Table {
                         row_maps_.size() - 1);
 
 // Inserts the a value into the corresponding column
-#define PERFETTO_TP_COLUMN_APPEND(type, name) name##_.Append(name);
+#define PERFETTO_TP_COLUMN_APPEND(type, name) \
+  macros_internal::MacroTableHelper<type>::Append(&name##_, std::move(name));
 
 // Defines the accessor for a column.
 #define PERFETTO_TP_TABLE_COL_ACCESSOR(type, name)             \
@@ -144,7 +160,8 @@ class MacroTable : public Table {
       PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN);   \
     }                                                                         \
                                                                               \
-    /* Expands to Insert(col_type1 col1, col_type2 col2, ...) */              \
+    /* Expands to Insert(col_type1 col1, base::Optional<col_type2> col2, ...) \
+     */                                                                       \
     uint32_t Insert(PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_TYPE_NAME_COMMA) \
                         std::nullptr_t = nullptr) {                           \
       uint32_t id;                                                            \
@@ -167,7 +184,7 @@ class MacroTable : public Table {
     }                                                                         \
                                                                               \
     /* Expands to                                                             \
-     * const SparseVector<col1_type>& col1() { return col1_; }                \
+     * const std::deque<col1_type>& col1() { return col1_; }                  \
      * const SparseVector<col2_type>& col2() { return col2_; }                \
      * ...                                                                    \
      */                                                                       \
@@ -181,7 +198,7 @@ class MacroTable : public Table {
                                                                               \
     parent_class_name* parent_;                                               \
     /* Expands to                                                             \
-     * SparseVector<col1_type> col1_;                                         \
+     * std::deque<col1_type> col1_;                                           \
      * SparseVector<col2_type> col2_;                                         \
      * ...                                                                    \
      */                                                                       \
