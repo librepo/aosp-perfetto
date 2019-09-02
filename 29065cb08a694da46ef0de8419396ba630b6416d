@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a9b4b61_0bc693b5",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T14:32:29Z",
+      "side": 1,
+      "message": "do we also need to abort the current tracing session if one is active?",
+      "range": {
+        "startLine": 410,
+        "startChar": 60,
+        "endLine": 410,
+        "endChar": 69
+      },
+      "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f302612b_d854b900",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T14:32:29Z",
+      "side": 1,
+      "message": "nit: \"Show \"disabled-by-default\" categories last.\"",
+      "range": {
+        "startLine": 493,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 16
+      },
+      "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6fe7ed8_baff981f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-02T14:32:29Z",
+      "side": 1,
+      "message": "I dunno if hiding the other probes alone is enough - maybe we also need to exclude them when generating the config? i.e. what happens if I select a few ftrace categories and then switch to chrome, which hides the ftrace probe? will the generated config still contain the ftrace data source?",
+      "range": {
+        "startLine": 859,
+        "startChar": 42,
+        "endLine": 859,
+        "endChar": 53
+      },
+      "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
