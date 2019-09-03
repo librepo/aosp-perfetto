@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ccf652b_6ffbf4e6",
+        "filename": "bazel/deps.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-09-03T21:10:31Z",
+      "side": 1,
+      "message": "If you want embedders to call perfetto_deps, these should all use the \"maybe repository\" thingie that only creates the repositories if they don\u0027t already exist. Something like:\n\ndef _maybe(repo_rule, name, **kwargs):\n    if name not in native.existing_rules():\n        repo_rule(name \u003d name, **kwargs)\n\n_maybe(\n    http_archive,\n    name \u003d ...\n)\n\nsee for example https://github.com/bazelbuild/rules_go/blob/master/go/private/repositories.bzl",
+      "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd20fcd_a53f6888",
+        "filename": "bazel/deps.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-09-03T21:10:31Z",
+      "side": 1,
+      "message": "\"//bazel:sqlite.BUILD\"",
+      "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
