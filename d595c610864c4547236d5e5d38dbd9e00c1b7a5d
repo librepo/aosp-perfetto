@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3ea35bd_07d43764",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-03T13:24:31Z",
+      "side": 1,
+      "message": "I was uploading while changing the description. (path 5 had the proper description) Updated now (:",
+      "parentUuid": "f7f475dc_8ed8eb6f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "d595c610864c4547236d5e5d38dbd9e00c1b7a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed76db28_df56e598",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "536488f2_989045cc",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-03T13:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed76db28_df56e598",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "d595c610864c4547236d5e5d38dbd9e00c1b7a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c038439_3276ef96",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-03T13:00:42Z",
       "side": 1,
       "message": "should we also update the selection in the \u003cselect\u003e to match this device?\n\n(also: what if the user aborts the selection? can/should we revert the selection back to what was selected before?)",
+      "range": {
+        "startLine": 845,
+        "startChar": 8,
+        "endLine": 845,
+        "endChar": 16
+      },
+      "revId": "d595c610864c4547236d5e5d38dbd9e00c1b7a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3a693b_770eed80",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-03T13:24:31Z",
+      "side": 1,
+      "message": "The \u003cselect\u003e selection is not updated! Regarding the abort selection handling, I don\u0027t think it is so easy and clean.. do we really need it?",
+      "parentUuid": "0c038439_3276ef96",
       "range": {
         "startLine": 845,
         "startChar": 8,
