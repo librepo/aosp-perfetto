@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e00c14a7_9e0c2da8",
+        "filename": "infra/ci/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T21:03:23Z",
+      "side": 1,
+      "message": "This won\u0027t work because it wil fail when running the tests.\nYou have to either:\n1. introduce a compile-only test script (e.g. test/ci/linux_compile.sh)\n2. Add a PERFETTO_BUILD_ONLY\u003dTRUE var and use that in the linux_tests.sh",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 6
+      },
+      "revId": "6305905773d466b0d767475fa9e57690e8aea962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
