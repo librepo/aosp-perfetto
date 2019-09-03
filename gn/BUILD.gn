@@ -168,13 +168,13 @@ group("gtest_main") {
 if (current_toolchain == host_toolchain) {
   group("protoc_lib") {
     public_deps = [
-      "${perfetto_protobuf_target_prefix}:protoc_lib",
+      "${perfetto_protobuf_target_prefix}:protoc_lib($host_toolchain)",
     ]
   }
 
   group("protoc") {
     public_deps = [
-      "${perfetto_protobuf_target_prefix}:protoc",
+      "${perfetto_protobuf_target_prefix}:protoc($host_toolchain)",
     ]
   }
 }

@@ -27,6 +27,7 @@ import sys
 
 
 BUILDFLAGS_TARGET = '//gn:gen_buildflags'
+LINKER_UNIT_TYPES = ('executable', 'shared_library', 'static_library')
 
 
 def _check_command_output(cmd, cwd):
@@ -184,3 +185,136 @@ def check_or_commit_generated_files(tmp_files, check):
         else:
             os.rename(tmp_file, target_file)
     return res
+
+
+class GnParser(object):
+    class Target(object):
+        def __init__(self, name, type):
+            self.name = name
+            self.type = type
+            self.proto_plugin = None  # Only for type == 'proto_source_set'
+            self.is_builtin = False
+            self.cflags = set()
+            # self.configs = set()
+            self.defines = set()
+            self.deps = set()
+            self.include_dirs = set()
+            self.ldflags = set()
+            self.source_sets = set()
+            self.sources = set()
+            self.proto_deps = set()
+            # Only for type == 'action'
+            self.inputs = set()
+            self.outputs = set()
+            self.script = None
+            self.args = []
+
+        def __repr__(self):
+            dictz = {k:(list(v) if isinstance(v, set) else v) for (k,v) in self.__dict__.iteritems()}
+            return json.dumps(dictz, indent=4)
+
+        def update(self, other):
+            # for key in ('cflags', 'configs', 'defines', 'include_dirs', 'ldflags', 'source_sets'):
+            for key in ('cflags', 'deps', 'defines', 'include_dirs', 'ldflags', 'source_sets', 'proto_deps'):
+                self.__dict__[key].update(other.__dict__.get(key, []))
+
+
+    def __init__(self, gn_desc):
+        self.gn_desc_ = gn_desc
+        self.targets_ = {}
+        self.actions_ = {}
+        self.linker_units_ = {}
+        self.source_sets_ = {}
+        self.proto_source_sets_ = {}  # Depend on each other, plubing agnostic
+        self.proto_libs_ = {}  # Depend only on one source set, have plugin
+        # from pprint import pprint
+        # for gn_target_name, desc in self.gn_desc_.iteritems():
+        #   if desc['type'] in ('executable', 'shared_library'):
+        #     target = self.flatten_target(gn_target_name)
+        #     print('\n\n', gn_target_name)
+        #     pprint(target)
+
+
+    def is_proto_target(self, target):
+        gen_desc = self.gn_desc_.get(target.name + '_gen')
+        if gen_desc is None or gen_desc['type'] != 'action':
+            return None
+        args = gen_desc.get('args', [])
+        if '/protoc' not in args[0]:
+            return None
+        for arg in args:
+            if arg.startswith('--plugin='):
+                # |arg| at this point looks like:
+                #  --plugin=protoc-gen-plugin=gcc_like_host/protozero_plugin
+                # or
+                #  --plugin=protoc-gen-plugin=protozero_plugin
+                return arg.split('=')[-1].split('/')[-1].replace('_plugin', '')
+        return 'lite'
+
+
+    def flatten_target(self, name):
+        target = self.targets_.get(name)
+        if target is not None:
+            return target
+        desc = self.gn_desc_[name]
+        target = GnParser.Target(name, desc['type'])
+        self.targets_[name] = target
+
+        # We should never have GN targets directly depend on buidtools. They should
+        # hop via //gn, so we can give generators an opportunity to override them.
+        assert(not name.startswith('//buildtools'))
+
+        # Don't descend further into third-party targets. Genrators are supposed to
+        # either ignore them or route them to other externally-provided targets.
+        if name.startswith('//gn'):
+            target.is_builtin = True
+            return target
+
+        proto_target_type = self.is_proto_target(target)
+        if proto_target_type is not None:
+            self.proto_libs_[target.name] = target
+            target.type = 'proto_library'
+            target.proto_plugin = proto_target_type
+            proto_desc = self.gn_desc_[target.name + '_gen']
+            target.sources.update(proto_desc.get('sources', []))
+            assert(all(x.endswith('.proto') for x in target.sources))
+        elif target.type == 'source_set':
+            self.source_sets_[name] = target
+            target.sources.update(desc.get('sources', []))
+        elif target.type in LINKER_UNIT_TYPES:
+            self.linker_units_[name] = target
+            target.sources.update(desc.get('sources', []))
+        elif target.type == 'action':
+            self.actions_[name] = target
+            target.inputs.update(desc['inputs'])
+            outs = [re.sub('^//out/[^/]+/gen/', '', x) for x in desc['outputs']]
+            target.outputs.update(outs)
+            target.script = desc['script']
+            # Args are typically relative to the root build dir (../../xx
+            # because root build dir is typically out/xxx/).
+            target.args = [re.sub('^../../', '//', x) for x in desc['args']]
+
+        target.cflags.update(desc.get('cflags', []) + desc.get('cflags_cc', []))
+        target.ldflags.update(desc.get('ldflags', []))
+        target.defines.update(desc.get('defines', []))
+        target.include_dirs.update(desc.get('include_dirs', []))
+
+        for dep_name in desc.get('deps', []):
+            dep = self.flatten_target(dep_name)
+            if dep.is_builtin:
+                target.deps.add(dep_name)
+                continue
+            if dep.type == 'proto_library':
+                target.proto_deps.add(dep_name)
+                target.proto_deps.update(dep.proto_deps)
+            if dep.type == 'source_set':
+                target.source_sets.add(dep_name)
+                target.update(dep)  # Bubble up source set's cflags/ldflags etc.
+            if dep.type == 'group':
+                target.update(dep)  # Bubble up groups's cflags/ldflags etc.
+            if dep.type == 'action':
+                target.deps.add(dep_name)
+            elif dep.type in LINKER_UNIT_TYPES:
+                target.deps.add(dep_name)
+
+        return target
