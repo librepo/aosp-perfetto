@@ -110,14 +110,14 @@ export class AdbRecordController {
   }
 
   tracingEndedSuccessfully(response: string): boolean {
-    return response.includes('starting tracing') &&
-        !response.includes(' 0 ms') && response.includes('Wrote ');
+    return !response.includes(' 0 ms') && response.includes('Wrote ');
   }
 
   async findDevice() {
-    const targetSerial = globals.state.serialAndroidDeviceConnected;
+    const deviceConnected = globals.state.androidDeviceConnected;
+    if (!deviceConnected) return undefined;
     const devices = await navigator.usb.getDevices();
-    return devices.find(d => d.serialNumber === targetSerial);
+    return devices.find(d => d.serialNumber === deviceConnected.serial);
   }
 
   async readBuffers() {
