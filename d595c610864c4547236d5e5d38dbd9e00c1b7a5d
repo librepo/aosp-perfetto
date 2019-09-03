@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7f475dc_8ed8eb6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-03T13:00:42Z",
+      "side": 1,
+      "message": "WebUSB?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "d595c610864c4547236d5e5d38dbd9e00c1b7a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed76db28_df56e598",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-03T13:00:42Z",
+      "side": 1,
+      "message": "nit: getPairedDevices to make it clear that these were previously paired devices as opposed to devices available for pairing :)",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "d595c610864c4547236d5e5d38dbd9e00c1b7a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c038439_3276ef96",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-03T13:00:42Z",
+      "side": 1,
+      "message": "should we also update the selection in the \u003cselect\u003e to match this device?\n\n(also: what if the user aborts the selection? can/should we revert the selection back to what was selected before?)",
+      "range": {
+        "startLine": 845,
+        "startChar": 8,
+        "endLine": 845,
+        "endChar": 16
+      },
+      "revId": "d595c610864c4547236d5e5d38dbd9e00c1b7a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
