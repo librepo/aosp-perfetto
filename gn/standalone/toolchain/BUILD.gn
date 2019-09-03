@@ -19,6 +19,18 @@ import("llvm.gni")
 # Note: is_android is true also on mac when building with target_os = "android".
 
 declare_args() {
+  if (current_cpu == host_cpu && current_os == host_os) {
+    target_triplet = ""
+  } else if (!is_android) {
+    if (current_os == "linux" && current_cpu == "arm64") {
+      target_triplet = "aarch64-linux-gnu"
+    } else {
+      assert(false, "Unknown target triplet for ${current_os}-${current_cpu}")
+    }
+  }
+}
+
+declare_args() {
   if (is_clang) {
     if (is_system_compiler) {
       cc = "\$CC "
@@ -30,6 +42,9 @@ declare_args() {
       cc = "clang"
       cxx = "clang++"
     }
+  } else if (target_triplet != "") {
+    cc = "${target_triplet}-gcc"
+    cxx = "${target_triplet}-g++"
   } else {
     cc = "gcc"
     cxx = "g++"
