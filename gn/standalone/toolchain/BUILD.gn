@@ -78,8 +78,17 @@ stamp = "touch"
 template("gcc_like_toolchain") {
   toolchain(target_name) {
     ar = invoker.ar
-    cc = invoker.cc
-    cxx = invoker.cxx
+    toolprefix = ""
+    if ((invoker.cpu != host_cpu || invoker.os != host_os) && !is_android) {
+      assert(!is_clang, "We do not support clang cross-compilation")
+      h = "${host_cpu}-${host_os}"
+      i = "${invoker.cpu}-${invoker.os}"
+      assert(invoker.cpu == "arm64" && invoker.os == "linux",
+             "No support for cross-compilation from '${h}' to '${i}'")
+      toolprefix = "aarch64-linux-gnu-"
+    }
+    cc = "${toolprefix}${invoker.cc}"
+    cxx = "${toolprefix}${invoker.cxx}"
     lib_switch = "-l"
     lib_dir_switch = "-L"
     ld_arg = ""
