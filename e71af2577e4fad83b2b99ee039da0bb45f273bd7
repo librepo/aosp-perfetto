@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c526712c_3bef5373",
+        "filename": "bazel/deps.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T21:32:01Z",
+      "side": 1,
+      "message": "Ah good point, done",
+      "parentUuid": "3ccf652b_6ffbf4e6",
+      "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fd20fcd_a53f6888",
         "filename": "bazel/deps.bzl",
         "patchSetId": 15
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-03T21:10:31Z",
       "side": 1,
       "message": "\"//bazel:sqlite.BUILD\"",
+      "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3cbfe4_653d02c8",
+        "filename": "bazel/deps.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T21:32:01Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem to work. Whaat I really want to point at is perfetto/bazel/sqlite.BUILD\n// should point to the root of the perfetto repository, so //:bazel/sqlite.BUILD seems legit?\n\nIf I do //bazel:sqlite.BUILD i get:\n\nUnable to load package for //bazel:linenoise.BUILD: BUILD file not found in any of the following directories.\n - /Users/primiano/code/perfetto/bazel",
+      "parentUuid": "4fd20fcd_a53f6888",
       "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
