@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c4d154df_fdcf1719",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-03T10:00:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "834b63ae_de919791",
+      "range": {
+        "startLine": 410,
+        "startChar": 60,
+        "endLine": 410,
+        "endChar": 69
+      },
+      "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f302612b_d854b900",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
@@ -140,6 +164,30 @@
       "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f134961a_526eec9b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-03T10:00:49Z",
+      "side": 1,
+      "message": "Alright, let\u0027s keep this as-is then and address this if it turns out to be a problem later :)",
+      "parentUuid": "a3a00114_0ac422ff",
+      "range": {
+        "startLine": 859,
+        "startChar": 42,
+        "endLine": 859,
+        "endChar": 53
+      },
+      "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
