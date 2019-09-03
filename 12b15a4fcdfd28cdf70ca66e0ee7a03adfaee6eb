@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2e660e8_9556d978",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1555071
+      },
+      "writtenOn": "2019-09-03T12:22:57Z",
+      "side": 1,
+      "message": "Sure thing. This is my first time working with GN so was hoping for some guidance :)",
+      "parentUuid": "5478467a_d97f41e3",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "12b15a4fcdfd28cdf70ca66e0ee7a03adfaee6eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f8d721d_245b3bf5",
         "filename": "tools/build_all_configs.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-03T11:59:30Z",
       "side": 1,
       "message": "can you really want to support all the possible sanitizers?\nI don\u0027t think sanitizers work without clang. We don\u0027t test that configuration so I\u0027m pretty sure it won\u0027t JustWork(tm)\n \nI\u0027d probably just add another couple of entires to LINUX_BUILD_CONFIGS",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 66
+      },
+      "revId": "12b15a4fcdfd28cdf70ca66e0ee7a03adfaee6eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ff29c2_b87d481e",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1555071
+      },
+      "writtenOn": "2019-09-03T12:22:57Z",
+      "side": 1,
+      "message": "On line 77: pseudo `if build.is_clang \u003d\u003d true: continue`\n\nSo we *only* add the arm cross-compilation to GCC targets, which are `linux_gcc_debug_arm64` and `linux_gcc_release_arm64`",
+      "parentUuid": "0f8d721d_245b3bf5",
       "range": {
         "startLine": 80,
         "startChar": 11,
