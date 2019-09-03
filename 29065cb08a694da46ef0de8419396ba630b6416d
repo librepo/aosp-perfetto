@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "834b63ae_de919791",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-03T09:38:18Z",
+      "side": 1,
+      "message": "Yes. I\u0027m planning a huge refactor regarding how this is done. I will do it in a following CL (:",
+      "parentUuid": "9a9b4b61_0bc693b5",
+      "range": {
+        "startLine": 410,
+        "startChar": 60,
+        "endLine": 410,
+        "endChar": 69
+      },
+      "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f302612b_d854b900",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2619ab45_7511acd9",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-03T09:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f302612b_d854b900",
+      "range": {
+        "startLine": 493,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 16
+      },
+      "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6fe7ed8_baff981f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-02T14:32:29Z",
       "side": 1,
       "message": "I dunno if hiding the other probes alone is enough - maybe we also need to exclude them when generating the config? i.e. what happens if I select a few ftrace categories and then switch to chrome, which hides the ftrace probe? will the generated config still contain the ftrace data source?",
+      "range": {
+        "startLine": 859,
+        "startChar": 42,
+        "endLine": 859,
+        "endChar": 53
+      },
+      "revId": "29065cb08a694da46ef0de8419396ba630b6416d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a00114_0ac422ff",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-03T09:38:18Z",
+      "side": 1,
+      "message": "Yes, it still contains the categories. The other option is to clear the config each time the target is changed, but I don\u0027t think it is a good option, as we already discussed..\n\nAfter all, when the target is chrome, the extension takes only the chome categories, and not the other settings, so even if they are still be there, there are no problems.\n\nWhat do you think?",
+      "parentUuid": "f6fe7ed8_baff981f",
       "range": {
         "startLine": 859,
         "startChar": 42,
