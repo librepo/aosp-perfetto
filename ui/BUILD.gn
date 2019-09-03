@@ -82,6 +82,7 @@ template("node_bin") {
     args += [
               "--path=$nodejs_bin",
               "node",
+              "--max_old_space_size=4096",
               rebase_path("node_modules/.bin/$_node_cmd", root_build_dir),
             ] + invoker.args
   }
@@ -201,6 +202,8 @@ node_bin("protos_to_js") {
   inputs += [
     "../protos/perfetto/config/perfetto_config.proto",
     "../protos/perfetto/ipc/consumer_port.proto",
+    "../protos/perfetto/trace/trace.proto",
+    "../src/ipc/wire_protocol.proto",
   ]
   outputs = [
     "$ui_gen_dir/protos.js",
