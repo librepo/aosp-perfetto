@@ -16,10 +16,12 @@ import("../../gn/perfetto.gni")
 
 action_foreach("configs") {
   testonly = true
-  script = "$root_out_dir/protoc_helper"
+  script = "../../tools/protoc_helper.py"
 
   deps = [
-    "../../tools:protoc_helper",
+    "../../protos/perfetto/config:merged_config",
+    "../../protos/perfetto/trace:merged_trace",
+    "../../tools:copy_protoc",
   ]
 
   sources = [
@@ -44,7 +46,7 @@ action_foreach("configs") {
 
   args = [
     "encode",
-    "--root=" + rebase_path(perfetto_root_path, ""),
+    "--protoc=./protoc",  # //tools:copy_protoc copies it into root_build_dir.
     "--input={{source}}",
     "--output={{source_file_part}}.protobuf",
   ]
