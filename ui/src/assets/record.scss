@@ -91,6 +91,12 @@
       flex-direction: column;
       justify-content: space-evenly;
 
+      .target {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+      }
+
       label , select {
         font-weight: 100;
         margin: 3px;
@@ -98,6 +104,19 @@
         font-size: 17px;
         font-family: 'Roboto', sans-serif;
         align-items: center;
+      }
+      i {
+        margin: 3px;
+        padding: 5px;
+        align-items: center;
+        @include transition();
+        border: 1px solid #eee;
+        outline: none;
+        border-radius: 100px;
+        &:hover, &:active {
+          box-shadow: 0 0 6px #ccc;
+          background-color: hsl(88, 50%, 84%);
+        }
       }
     }
   }
