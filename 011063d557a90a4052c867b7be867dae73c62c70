@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "097e671d_895e3cfc",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T13:50:47Z",
+      "side": 1,
+      "message": "Ah I like this approach. I\u0027d just call this gcc_prefix (or something that makes it clear it\u0027s specific to gcc), so it can be forced from the outside form testing, e.g.\n\nis_clang \u003d false\ngcc_prefix \u003d \"whatever-x86\"",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "011063d557a90a4052c867b7be867dae73c62c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aac277bf_1ce5d473",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T13:50:47Z",
+      "side": 1,
+      "message": "I\u0027d add a hyphen here, i.e.\n\n\"aarch64-linux-gnu-\"\n\nso below you can avoid the extra switch",
+      "range": {
+        "startLine": 26,
+        "startChar": 41,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "011063d557a90a4052c867b7be867dae73c62c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8205be2d_631d4cd6",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T13:50:47Z",
+      "side": 1,
+      "message": "here I\u0027d put a\nassert(gcc_prefix \u003d\u003d \"\" || is_clang \u003d\u003d false, \"gcc_prefix can bee used only when is_clang \u003d false\")",
+      "revId": "011063d557a90a4052c867b7be867dae73c62c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a2a9a5_4ef0e0fc",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T13:50:47Z",
+      "side": 1,
+      "message": "you can keep only one branch here and do:\n\nelse {\ncc \u003d \"${gcc_prefix}gcc\"\ncxx \u003d \"${gcc_prefix}g++\"\n}",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "011063d557a90a4052c867b7be867dae73c62c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
