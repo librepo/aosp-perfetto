@@ -69,6 +69,24 @@
       "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0f776d_2e703b5d",
+        "filename": "bazel/deps.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-09-03T22:46:11Z",
+      "side": 1,
+      "message": "Ahh, got it. Maybe consider adding an empty BUILD file in /bazel? I haven\u0027t seen referring to files in subdirs like that, but I suppose it\u0027s legit...",
+      "parentUuid": "6a3cbfe4_653d02c8",
+      "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
