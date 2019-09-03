@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "7e39e561_ed482821",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-03T09:43:33Z",
+      "side": 1,
+      "message": "No, this is the only places that checks the IDs.",
+      "parentUuid": "2a64364e_a8a9e2ee",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d701a798_8ccc1a67",
         "filename": "tools/trace_to_text/profile_visitor.cc",
         "patchSetId": 5
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Do we want to short-circuit this? Why not?",
       "parentUuid": "d701a798_8ccc1a67",
+      "range": {
+        "startLine": 159,
+        "startChar": 12,
+        "endLine": 159,
+        "endChar": 14
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aee37fd_eba2f6e8",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-03T09:43:33Z",
+      "side": 1,
+      "message": "Just because it might be confusing, but it seems that\u0027s more personal preference, either is fine with me.",
+      "parentUuid": "076e81d5_f85a1190",
       "range": {
         "startLine": 159,
         "startChar": 12,
