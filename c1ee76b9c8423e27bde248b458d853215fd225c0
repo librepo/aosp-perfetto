@@ -69,6 +69,30 @@
       "revId": "c1ee76b9c8423e27bde248b458d853215fd225c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73803b3d_7a59fe00",
+        "filename": "protos/perfetto/common/track_event_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T11:25:30Z",
+      "side": 1,
+      "message": "+1\n\nAlso at some point we should figure out the enbaled-by-default vs not (but maybe in another cl)",
+      "parentUuid": "0b772a11_6c9ad5b1",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "c1ee76b9c8423e27bde248b458d853215fd225c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
