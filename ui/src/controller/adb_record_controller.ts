@@ -115,9 +115,10 @@ export class AdbRecordController {
   }
 
   async findDevice() {
-    const targetSerial = globals.state.serialAndroidDeviceConnected;
+    const deviceConnected = globals.state.androidDeviceConnected;
+    if (!deviceConnected) return undefined;
     const devices = await navigator.usb.getDevices();
-    return devices.find(d => d.serialNumber === targetSerial);
+    return devices.find(d => d.serialNumber === deviceConnected.serial);
   }
 
   async readBuffers() {
