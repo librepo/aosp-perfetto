@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e9b77d8_3646fb61",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "I\u0027d swap the args to make it consistent with std::array\nAlso clarify 128 is #elements not #bytes",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3fa996e_3dac476c",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "nit: casing, should be kBytesPerElement. Also maybe add a comment this is a w.c. estimation",
+      "range": {
+        "startLine": 51,
+        "startChar": 26,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd92e733_37ccc1c7",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "I thought you had to first reinterpret_cast\u003cptrdiff_t\u003e and then static_cast.\nBut if this works, hey, nvm.",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c3b805_2c95824e",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "begin_? or storage_? So it\u0027s clear which one is the start of the buffer.\nimho data_ and ptr_ are a bit confusing.\n\nAlso why this is const uint8_t* and the other is not?  (the 2nd const makes sense to me, I\u0027m objecting only the first)\n\nIf you write into that, surely it isn\u0027t going to be const?",
+      "range": {
+        "startLine": 69,
+        "startChar": 23,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b6668f_10bb1f67",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "ditto kBytesPerElement",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 43
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25e4a77_17a28656",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "this other template seems a bit overkill.\nIMHO this entire class should be templated on T, e.g.:\n\ntemplate \u003ctypename T\u003e\n...\nstatic constexpr size_t kBytesPerElement \u003d sizeof(T)\n\nvoid Append(T value) {\n  static_assert(std::is_integral\u003cT\u003e::value() \u0026\u0026 sizeof(T) \u003d\u003d 4 || 8)\n}",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1802ef29_56b9f4ab",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "Can you do\nmemcpy(reinterpret_cast\u003cT*\u003e(ptr_), \u0026value, sizeof(T))?\n\n(reinterpret_cast will give hints about alignment guarantees to the compiler)\n\nEffectively it will generate the same code, but it\u0027s safer.\n\nSee https://cs.chromium.org/chromium/src/base/bit_cast.h?type\u003dcs\u0026q\u003df:bit+memcpy\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d54 for the full rationale, where I learned this years ago.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa9b51f9_8f52fcbf",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "why this one has dataa_ and data_end_ but the one aabove doesn\u0027t?\nPlz be consistent.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97b0dc0_a0d06a29",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "this should become PackedFixedSizeBuffer\u003cuint32_t\u003e, same below",
+      "range": {
+        "startLine": 105,
+        "startChar": 28,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1917ca6f_fbf90be7",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "kCapacity",
+      "range": {
+        "startLine": 111,
+        "startChar": 26,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f176ea_4120163b",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "this needs to be aligned or it will crash on arm and perform poorly on , because then you assume it\u0027s aligned.\nIMHO this should be\n\nalignas(uint64_t) uint8_t storage_[kCapacity]",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b10855_82513fca",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "both parse_error and valid seems overkill (in general, for this class). \ncan valid_ just be based on ptr_ pos ?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2d217c_39c61c4b",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "Imho this is too much code for what you are handling, I\u0027d\n\nif ((wire_type \u003d\u003d ProtoWireType::kFixed32 \u0026\u0026 (size % 4)) ||  wire_type \u003d\u003d ProtoWireType::kFixed64 \u0026\u0026 (size % 8)) {\n valid_ \u003d false;\n return\n}\n\nAlthough I am not sure you need this check here. Don\u0027t you do the same check below because you need for varint?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3e0d1e_eace2d14",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "(D)CHECK(valid_) ?\n\nAlso, can valid_ just be based on ptr_ \u003e data_end_ instead of having to track another state field?\n\nWhat I\u0027d do is:\n\nDCHECK(next_ \u003c\u003d data_end_);\nif (next_ \u003e\u003d data_end_) {\n    next_ \u003d dat_end_+1;\n    return *this;\n}",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba294b6b_9203874e",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "memcpy for the same reasons of the other comment.\nAlso think on if/how you guaranatee thata the storage is aligned.\nIMHO it should always be passed as aligned,but you need to propagate it through (i.e. you can\u0027t just take a const uint8_t* in the ctor or you need to CHECK the ptr is aligned before storing and casting before passing to memcpy)",
+      "range": {
+        "startLine": 218,
+        "startChar": 34,
+        "endLine": 218,
+        "endChar": 67
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aaf2e7a_a949ad02",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-03T12:55:49Z",
+      "side": 1,
+      "message": "nit: you are already in namespace protozero (here and elsewhere in this file)",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 13
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
