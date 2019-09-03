@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42b5f62a_03b08d51",
+        "filename": "protos/perfetto/common/data_source_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-03T10:13:30Z",
+      "side": 1,
+      "message": "sounds like it should be. [lazy \u003d true] means the generated C++ class for DataSourceDescriptor will treat this field as a binary blob. Which makes sense because traced (perfetto service) doesn\u0027t need to write or read this field.",
+      "parentUuid": "66991ad1_db5aafc0",
+      "range": {
+        "startLine": 52,
+        "startChar": 60,
+        "endLine": 52,
+        "endChar": 64
+      },
+      "revId": "c1ee76b9c8423e27bde248b458d853215fd225c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b772a11_6c9ad5b1",
         "filename": "protos/perfetto/common/track_event_descriptor.proto",
         "patchSetId": 1
