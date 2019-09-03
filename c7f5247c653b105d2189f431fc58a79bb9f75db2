@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "431f24ba_31f87b6c",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "Went with the explicit count \u0026 CHECK. Note: I\u0027m against spilling onto the heap as the default behaviour. I think by default the callers should work with constant size buffers. But I can see the use for it as well, so I think it\u0027s a good idea to separate buffer \u0026 storage types.\n\nNow, if we wanted to have the possibility of dynamically growing capacity, we need to change the approach with mixing packed_buffer \u0026 storage types. Note that currently, the storage capacity must be constant. We\u0027ll need to preserve the storage type if we want dynamic storage.",
+      "parentUuid": "f611cd3b_d6bef726",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4948193e_5b08a89a",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -144,6 +168,24 @@
     },
     {
       "key": {
+        "uuid": "0590cff3_d3a0ed64",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "Thank you Hector for pointing the expectations out, I\u0027d definitely forgotten to make the release build robust against invalid input.\n\nAlso added error state to the iterator. Not entirely liking how easy it\u0027ll be to forget to check (and that it doesn\u0027t fit into the \"for(auto it\u003d...)\" pattern as a result), but no great ideas for that at this point in time.",
+      "parentUuid": "aaae48df_a00d76d5",
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "987e67a5_f569185e",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -179,6 +221,30 @@
       "side": 1,
       "message": "The iteration logic is different (wrt the decoder storage). In the case of a normal repeated field, the decoder stores the individual values as individual fields, in the packed case, all values are in a single length-delimited decoder field. Also, the latter needs the wire type of elements to be able to decode them.\n\nWe could merge them, but it\u0027d involve making RepeatedFieldIterator templated.",
       "parentUuid": "987e67a5_f569185e",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d6b5da7_68d6e779",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "Having thought about this a bit more, I think we\u0027d have to do dynamic polymorphism (i.e. runtime dispatch) if we wanted a single type for the iterator.",
+      "parentUuid": "ebbf8829_1f707e44",
       "range": {
         "startLine": 160,
         "startChar": 6,
@@ -285,6 +351,30 @@
     },
     {
       "key": {
+        "uuid": "d265d60c_bd12de98",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "now there\u0027s a case where we need both (if we\u0027re cutting a varint buffer iteration short).",
+      "parentUuid": "b71c2cbf_72313b77",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50d2b2f1_dd804dd1",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -308,6 +398,30 @@
     },
     {
       "key": {
+        "uuid": "f750167e_be4da5f4",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50d2b2f1_dd804dd1",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 62
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b46fed44_65107f31",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -328,6 +442,30 @@
       "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447d17d6_9ba26eb2",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b46fed44_65107f31",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -374,6 +512,54 @@
       "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f00f0b_d44e2bc2",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa92319_f561288e",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "699a6db9_750582f1",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "55d1aec9_dc8cc57e",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -515,6 +701,30 @@
       "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daee394d_30fcd785",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T01:42:39Z",
+      "side": 1,
+      "message": "Added some extra encoder/decoder tests for edge cases.",
+      "parentUuid": "15c0dbae_9c5d1f95",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
