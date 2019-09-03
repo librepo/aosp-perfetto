@@ -43,7 +43,7 @@ class Table {
 
     // Returns the value at the current row for column |col_idx|.
     SqlValue Get(uint32_t col_idx) {
-      return table_->columns_[col_idx].Get(row_);
+      return table_->columns_[col_idx].GetSqlValue(row_);
     }
 
    private:
