@@ -68,6 +68,13 @@ export class AdbOverWebUsb implements Adb {
     return navigator.usb.requestDevice({filters: [this.filter]});
   }
 
+  async getDevicesAvailable() {
+    return navigator.usb.getDevices();
+  }
+
+  // TODO(nicomazz): Handle the case in which the interface is busy (e.g. the
+  // real adb is using it). It is possible to resetting the usb device and
+  // claiming it before adb server does.
   async connect(device: USBDevice): Promise<void> {
     this.dev = device;
     this.key = await AdbOverWebUsb.initKey();
