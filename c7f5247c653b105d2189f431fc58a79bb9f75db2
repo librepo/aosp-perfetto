@@ -186,6 +186,24 @@
     },
     {
       "key": {
+        "uuid": "8f7b28e6_f090bd86",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T17:45:16Z",
+      "side": 1,
+      "message": "as discussed with Primiano, passing in a bool ptr to the packed field getter now, which should be harder to ignore/misuse.",
+      "parentUuid": "0590cff3_d3a0ed64",
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "987e67a5_f569185e",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -254,6 +272,30 @@
       "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cbb8b32_8b1d55f1",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-03T17:45:16Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "4d6b5da7_68d6e779",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
