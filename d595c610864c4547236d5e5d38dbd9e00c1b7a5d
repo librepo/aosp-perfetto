@@ -140,6 +140,30 @@
       "revId": "d595c610864c4547236d5e5d38dbd9e00c1b7a5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06e29525_c118a905",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-03T13:47:38Z",
+      "side": 1,
+      "message": "I\u0027d say yes to both :)",
+      "parentUuid": "1e3a693b_770eed80",
+      "range": {
+        "startLine": 845,
+        "startChar": 8,
+        "endLine": 845,
+        "endChar": 16
+      },
+      "revId": "d595c610864c4547236d5e5d38dbd9e00c1b7a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
