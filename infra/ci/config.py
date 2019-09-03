@@ -85,6 +85,36 @@ JOB_CONFIGS = {
                                  'cc="gcc-7" cxx="g++-7"',
         'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
     },
+    'linux-gcc8-x86_64-release': {
+        'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_clang=false ' +
+                                 'use_custom_libcxx=false ' +
+                                 'cc="gcc-8" cxx="g++-8"',
+        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+    },
+    'linux-gcc9-x86_64-release': {
+        'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_clang=false ' +
+                                 'use_custom_libcxx=false ' +
+                                 'cc="gcc-9" cxx="g++-9"',
+        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+    },
+    'linux-gcc8-arm64-release': {
+        'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_clang=false ' +
+                                 'use_custom_libcxx=false ' +
+                                 'target_os="linux" ' +
+                                 'target_cpu="arm64" ' +
+                                 'cc="aarch64-linux-gnu-gcc-8" ' +
+                                 'cxx="aarch64-linux-gnu-g++-8"',
+        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+    },
+    'linux-gcc9-arm64-release': {
+        'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_clang=false ' +
+                                 'use_custom_libcxx=false ' +
+                                 'target_os="linux" ' +
+                                 'target_cpu="arm64" ' +
+                                 'cc="aarch64-linux-gnu-gcc-9" ' +
+                                 'cxx="aarch64-linux-gnu-g++-9"',
+        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+    },
     'android-clang-arm-release': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false target_os="android" ' +
                                  'target_cpu="arm"',

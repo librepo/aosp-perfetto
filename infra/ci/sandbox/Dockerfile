@@ -25,7 +25,10 @@ RUN set -ex; \
     apt-get update; \
     apt-get -y install python git curl sudo lz4 tar ccache tini libpulse0 \
                        libgl1 libxml2; \
-    apt-get -y -t testing install gcc-7 g++-7 clang; \
+    apt-get -y -t testing install gcc g++ clang \
+                                  gcc-{7,8,9} g++-{7,8,9} clang-{7,8} \
+                                  gcc-{8,9}-aarch64-linux-gnu \
+                                  g++-{8,9}-aarch64-linux-gnu; \
     curl https://bootstrap.pypa.io/get-pip.py | python -; \
     pip install --quiet protobuf; \
     rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*; \
@@ -38,4 +41,3 @@ COPY init.sh /ci/init.sh
 VOLUME [ "/ci/cache", "/ci/ramdisk", "/ci/artifacts" ]
 ENTRYPOINT [ "tini", "-g", "--" ]
 CMD [ "bash", "/ci/init.sh" ]
-
