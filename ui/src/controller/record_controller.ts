@@ -43,6 +43,7 @@ import {
   ConsumerPortResponse,
   GetTraceStatsResponse,
   isEnableTracingResponse,
+  isError,
   isGetTraceStatsResponse,
   isReadBuffersResponse,
 } from './consumer_port_types';
@@ -493,7 +494,6 @@ export class RecordController extends Controller<'main'> {
   onConsumerPortMessage({data}: {data: ConsumerPortResponse}) {
     if (data === undefined) return;
 
-    // TODO(nicomazz): Add error handling.
     if (isReadBuffersResponse(data)) {
       if (!data.slices) return;
       this.traceBuffer += data.slices[0].data;
@@ -506,6 +506,8 @@ export class RecordController extends Controller<'main'> {
       if (percentage) {
         globals.publish('BufferUsage', {percentage});
       }
+    } else if (isError(data)) {
+      this.handleError(data.message);
     }
   }
 
@@ -537,6 +539,11 @@ export class RecordController extends Controller<'main'> {
     return used / total;
   }
 
+  handleError(message: string) {
+    globals.dispatch(
+        Actions.setLastRecordingError({error: message.substr(0, 200)}));
+    globals.dispatch(Actions.stopRecording({}));
+  }
   // Depending on the recording target, different implementation of the
   // consumer_port will be used.
   // - Chrome target: This forwards the messages that have to be sent

@@ -25,8 +25,12 @@ export interface EnableTracingResponse extends
 export interface GetTraceStatsResponse extends
     Typed, perfetto.protos.IGetTraceStatsResponse {}
 
-export type ConsumerPortResponse =
-    EnableTracingResponse|ReadBuffersResponse|GetTraceStatsResponse;
+export interface ConsumerPortError extends Typed {
+  message: string;
+}
+
+export type ConsumerPortResponse = EnableTracingResponse|ReadBuffersResponse|
+    GetTraceStatsResponse|ConsumerPortError;
 
 export function isReadBuffersResponse(obj: Typed): obj is ReadBuffersResponse {
   return obj.type === 'ReadBuffersResponse';
@@ -40,4 +44,8 @@ export function isEnableTracingResponse(obj: Typed):
 export function isGetTraceStatsResponse(obj: Typed):
     obj is GetTraceStatsResponse {
   return obj.type === 'GetTraceStatsResponse';
+}
+
+export function isError(obj: Typed): obj is ConsumerPortError {
+  return obj.type === 'ConsumerPortError';
 }
