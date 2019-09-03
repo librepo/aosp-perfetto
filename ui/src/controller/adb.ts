@@ -68,6 +68,10 @@ export class AdbOverWebUsb implements Adb {
     return navigator.usb.requestDevice({filters: [this.filter]});
   }
 
+  async getPairedDevices() {
+    return navigator.usb.getDevices();
+  }
+
   async connect(device: USBDevice): Promise<void> {
     this.dev = device;
     this.key = await AdbOverWebUsb.initKey();

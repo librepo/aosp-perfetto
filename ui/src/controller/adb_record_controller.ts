@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {Adb, AdbStream} from './adb_interfaces';
-
 import {ConsumerPortResponse, ReadBuffersResponse} from './consumer_port_types';
 import {globals} from './globals';
 import {toPbtxt} from './record_controller';
@@ -44,8 +43,9 @@ export class AdbRecordController {
     this.mainControllerCallback({data: message});
   }
 
-  sendErrorMessage(msg: string) {
-    console.error('Error in adb record controller: ', msg);
+  sendErrorMessage(message: string) {
+    console.error('Error in adb record controller: ', message);
+    this.sendMessage({type: 'ConsumerPortError', message});
   }
 
   handleCommand(method: string, params: Uint8Array) {
@@ -86,7 +86,7 @@ export class AdbRecordController {
       await this.startRecording(configProto);
 
     } catch (e) {
-      this.sendErrorMessage(`Error in enableTracing: ${e.name} ${e.message}`);
+      this.sendErrorMessage(e.message);
     }
   }
 
@@ -101,7 +101,7 @@ export class AdbRecordController {
     recordShell.onData = (str, _) => response += str;
     recordShell.onClose = () => {
       if (!this.tracingEndedSuccessfully(response)) {
-        this.sendErrorMessage(`Error in enableTracing, output: ${response}`);
+        this.sendErrorMessage(response);
         this.state = AdbState.READY;
         return;
       }
@@ -110,14 +110,14 @@ export class AdbRecordController {
   }
 
   tracingEndedSuccessfully(response: string): boolean {
-    return response.includes('starting tracing') &&
-        !response.includes(' 0 ms') && response.includes('Wrote ');
+    return !response.includes(' 0 ms') && response.includes('Wrote ');
   }
 
   async findDevice() {
-    const targetSerial = globals.state.serialAndroidDeviceConnected;
+    const deviceConnected = globals.state.androidDeviceConnected;
+    if (!deviceConnected) return undefined;
     const devices = await navigator.usb.getDevices();
-    return devices.find(d => d.serialNumber === targetSerial);
+    return devices.find(d => d.serialNumber === deviceConnected.serial);
   }
 
   async readBuffers() {
