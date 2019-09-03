@@ -33,6 +33,7 @@ import {HomePage} from './home_page';
 import {openBufferWithLegacyTraceViewer} from './legacy_trace_viewer';
 import {postMessageHandler} from './post_message_handler';
 import {RecordPage} from './record_page';
+import {updateAvailableAdbDevices} from './record_page';
 import {Router} from './router';
 import {ViewerPage} from './viewer_page';
 
@@ -221,6 +222,8 @@ function main() {
         });
     fetchChromeTracingCategoriesFromExtension(extensionPort);
   }
+
+  updateAvailableAdbDevices();
 
   // This forwards the messages from the controller to the extension
   extensionLocalChannel.port2.onmessage = ({data}) => {
