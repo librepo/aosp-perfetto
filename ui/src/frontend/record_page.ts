@@ -19,6 +19,7 @@ import * as m from 'mithril';
 import {Actions} from '../common/actions';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
+  AdbRecordingTarget,
   isAndroidTarget,
   isChromeTarget,
   isLinuxTarget,
@@ -489,8 +490,18 @@ function ChromeCategoriesSelection() {
   // pages.
   const categories = globals.state.chromeCategories;
   if (!categories) return [];
+
+  // Show "disabled-by-default" categories last.
   const categoriesMap = new Map<string, string>();
-  categories.forEach(cat => categoriesMap.set(cat, cat));
+  const disabledByDefaultCategories: string[] = [];
+  categories.forEach(cat => {
+    if (cat.startsWith('disabled')) {
+      disabledByDefaultCategories.push(cat);
+    } else {
+      categoriesMap.set(cat, cat);
+    }
+  });
+  disabledByDefaultCategories.forEach(cat => categoriesMap.set(cat, cat));
   return m(Dropdown, {
     title: 'Additional Chrome categories',
     cssClass: '.multicolumn.two-columns.chrome-categories',
@@ -578,23 +589,49 @@ function RecordHeader() {
 }
 
 function RecordingPlatformSelection() {
-  const onOsChange = (os: TargetOs) => {
+  if (globals.state.serialAndroidDeviceConnected ||
+      globals.state.recordingInProgress) {
+    return [];
+  }
+
+  const onTargetChange = (target: string) => {
+    if (target === 'MORE') {
+      addAndroidDevice();
+      return;
+    }
+    const adbDevice =
+        globals.state.availableDevices.find(d => d.serial === target);
+    globals.dispatch(Actions.setAndroidDevice({target: adbDevice}));
+
     const traceCfg = produce(globals.state.recordConfig, draft => {
-      draft.targetOS = os;
+      if (adbDevice) {
+        draft.targetOS = adbDevice.os as TargetOs;
+      } else {
+        draft.targetOS = target as TargetOs;
+      }
     });
     globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
   };
 
+  const availableAndroidDevices = globals.state.availableDevices;
+  const choices: m.Children[] = [];
+  availableAndroidDevices.forEach(
+      d => choices.push(m('option', {value: d.serial}, d.name)));
+
   return m(
       'label',
       'Target platform:',
-      m('select',
-        {onchange: m.withAttr('value', onOsChange)},
-        m('option', {value: 'Q'}, 'Android Q+'),
-        m('option', {value: 'P'}, 'Android P'),
-        m('option', {value: 'O'}, 'Android O-'),
-        m('option', {value: 'C'}, 'Chrome'),
-        m('option', {value: 'L'}, 'Linux desktop')));
+      m(
+          'select',
+          {onchange: m.withAttr('value', onTargetChange)},
+          m('option', {value: 'Q'}, 'Android Q+'),
+          m('option', {value: 'P'}, 'Android P'),
+          m('option', {value: 'O'}, 'Android O-'),
+          m('option', {value: 'C'}, 'Chrome'),
+          m('option', {value: 'L'}, 'Linux desktop'),
+          ...choices,
+          m('option', {value: 'MORE'}, 'Add device'),
+          ));
 }
 
 function Instructions(cssClass: string) {
@@ -683,8 +720,10 @@ function RecordingSnippet() {
   // We don't need commands to start tracing on chrome
   if (isChromeTarget(targetOs)) {
     return globals.state.extensionInstalled ?
-        m('label', `To trace Chrome from the Perfetto UI you just have to press
-         'Start Recording'.`) :
+        m('div',
+          m('label',
+            `To trace Chrome from the Perfetto UI you just have to press
+         'Start Recording'.`)) :
         [];
   }
   return m(
@@ -724,14 +763,13 @@ function getRecordCommand(targetOs: TargetOs) {
 
 function recordingButtons() {
   const state = globals.state;
-  const deviceConnected = state.serialAndroidDeviceConnected !== undefined;
+  const realDeviceTarget = state.androidDeviceConnected !== undefined;
+  const recInProgress = state.recordingInProgress;
 
-  const connectAndroidButton =
-      m(`button${deviceConnected ? '.selected' : ''}`,
-        {onclick: async () => connectAndroidDevice()},
-        'Connect Device');
+  const refreshAndroidDevices =
+      m(`button`, {onclick: updateAvailableAdbDevices}, 'Refresh Devices');
   const startButton =
-      m(`button${state.recordingInProgress ? '.selected' : ''}`,
+      m(`button${recInProgress ? '.selected' : ''}`,
         {onclick: onStartRecordingPressed},
         'Start Recording');
   const showCmdButton =
@@ -744,22 +782,18 @@ function recordingButtons() {
         },
         'Show Command');
   const stopButton =
-      m(`button${state.recordingInProgress ? '' : '.disabled'}`,
+      m(`button${recInProgress ? '' : '.disabled'}`,
         {onclick: () => globals.dispatch(Actions.stopRecording({}))},
         'Stop Recording');
 
-  const recInProgress = state.recordingInProgress;
   const buttons: m.Children = [];
 
   const targetOs = state.recordConfig.targetOS;
   if (isAndroidTarget(targetOs)) {
     buttons.push(showCmdButton);
-    if (deviceConnected) {
-      buttons.push(startButton);
-    } else {
-      buttons.push(connectAndroidButton);
-      // TODO(nicomazz): Add a disconnect button.
-    }
+    if (!recInProgress) buttons.push(refreshAndroidDevices);
+    if (realDeviceTarget) buttons.push(startButton);
+    // TODO(nicomazz): Support stop recording on Android devices.
   } else if (isChromeTarget(targetOs) && state.extensionInstalled) {
     buttons.push(startButton);
     if (recInProgress) buttons.push(stopButton);
@@ -797,19 +831,49 @@ function recordingLog() {
 // The connection must be done in the frontend. After it, the serial ID will
 // be inserted in the state, and the worker will be able to connect to the
 // correct device.
-async function connectAndroidDevice() {
+async function addAndroidDevice() {
   const device = await new AdbOverWebUsb().findDevice();
 
   if (!device.serialNumber) {
     console.error('serial number undefined');
     return;
   }
-  globals.dispatch(Actions.setAndroidDevice({serial: device.serialNumber}));
+  // After the user has selected a device with the chrome UI, it will be
+  // available when listing all the available device from WebUSB. Therefore,
+  // we update the list of available devices.
+  const devices = await updateAvailableAdbDevices();
+  const selected = devices.find(d => d.serial === device.serialNumber);
+  globals.dispatch(Actions.setAndroidDevice({target: selected}));
 }
 
-// TODO(nicomazz): Only show the probes available on the selected target
-// platform/device.
+export async function updateAvailableAdbDevices() {
+  const devices = await new AdbOverWebUsb().getDevicesAvailable();
+
+  const availableAdbDevices: AdbRecordingTarget[] = [];
+  devices.forEach(d => {
+    if (d.productName && d.serialNumber) {
+      // TODO(nicomazz): At this stage, we can't know the OS version, so we
+      // assume it is 'Q'. This can create problems with devices with an old
+      // version of perfetto. The os detection should be done after the adb
+      // connection, from adb_record_controller
+      availableAdbDevices.push(
+          {name: d.productName, serial: d.serialNumber, os: 'Q'});
+    }
+  });
+
+  globals.dispatch(Actions.setAvailableDevices({devices: availableAdbDevices}));
+  return availableAdbDevices;
+}
+
 function recordMenu(routePage: string) {
+  const targetOS = globals.state.recordConfig.targetOS;
+  const chromeProbe =
+      m('a[href="#!/record?p=chrome"]',
+        m(`li${routePage === 'chrome' ? '.active' : ''}`,
+          m('i.material-icons', 'laptop_chromebook'),
+          m('.title', 'Chrome'),
+          m('.sub', 'Chrome traces')));
+
   return m(
       '.record-menu',
       {onclick: () => globals.rafScheduler.scheduleFullRedraw()},
@@ -826,7 +890,7 @@ function recordMenu(routePage: string) {
             m('.title', 'Instructions'),
             m('.sub', 'Generate config and instructions')))),
       m('header', 'Probes'),
-      m('ul',
+      m('ul', isChromeTarget(targetOS) ? [chromeProbe] : [
         m('a[href="#!/record?p=cpu"]',
           m(`li${routePage === 'cpu' ? '.active' : ''}`,
             m('i.material-icons', 'subtitles'),
@@ -852,16 +916,13 @@ function recordMenu(routePage: string) {
             m('i.material-icons', 'android'),
             m('.title', 'Android apps & svcs'),
             m('.sub', 'atrace and logcat'))),
-        m('a[href="#!/record?p=chrome"]',
-          m(`li${routePage === 'chrome' ? '.active' : ''}`,
-            m('i.material-icons', 'laptop_chromebook'),
-            m('.title', 'Chrome'),
-            m('.sub', 'Chrome traces'))),
+        chromeProbe,
         m('a[href="#!/record?p=advanced"]',
           m(`li${routePage === 'advanced' ? '.active' : ''}`,
             m('i.material-icons', 'settings'),
             m('.title', 'Advanced settings'),
-            m('.sub', 'Complicated stuff for wizards')))));
+            m('.sub', 'Complicated stuff for wizards')))
+      ]));
 }
 
 

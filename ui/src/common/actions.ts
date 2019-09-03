@@ -18,6 +18,7 @@ import {assertExists} from '../base/logging';
 import {ConvertTrace} from '../controller/trace_converter';
 
 import {
+  AdbRecordingTarget,
   createEmptyState,
   LogsPagination,
   OmniboxState,
@@ -407,9 +408,15 @@ export const StateActions = {
     state.bufferUsage = args.percentage;
   },
 
-  setAndroidDevice(state: StateDraft, args: {serial: string}): void {
-    state.serialAndroidDeviceConnected = args.serial;
-  },
+  setAndroidDevice(state: StateDraft, args: {target?: AdbRecordingTarget}):
+      void {
+        state.androidDeviceConnected = args.target;
+      },
+
+  setAvailableDevices(state: StateDraft, args: {devices: AdbRecordingTarget[]}):
+      void {
+        state.availableDevices = args.devices;
+      },
 
   setOmnibox(state: StateDraft, args: OmniboxState): void {
     state.frontendLocalState.omniboxState = args;
