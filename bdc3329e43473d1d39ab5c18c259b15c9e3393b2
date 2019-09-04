@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b788203_b1822a8d",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-04T16:37:08Z",
+      "side": 1,
+      "message": "If you change this to be a relative path - \u0027../common/time\u0027\nthen that will fix the error I\u0027m seeing\n\"Uncaught ReferenceError: time$1 is not defined\"",
+      "revId": "bdc3329e43473d1d39ab5c18c259b15c9e3393b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
