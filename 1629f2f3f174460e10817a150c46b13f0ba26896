@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0049bb10_2f59af36",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-04T10:59:16Z",
+      "side": 1,
+      "message": "might be worth decoupling this a bit more, e.g. define an enum for the different states (AUTHORIZING, RECORDING, ..) and converting that into a user-friendly string in the frontend.\n\nMore generally, since ConsumerPort doesn\u0027t really deal with these sorts of errors / statuses yet, maybe we should separate the ConsumerPort API a bit more from the \"recorder controller\" API (since there seems to be a need for the latter). Happy to leave this for a future patch though. For example, we could have a message type hierarchy like this:\n - RecordControllerMessage\n   - RecordControllerStateChange\n   - RecordControllerError\n   - ConsumerPortMessage\n     - EnableTracing\n     - EnableTracingResponse\n     - DisableTracing\n     - ...\n\nWhat do you think? :)",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 68
+      },
+      "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2de7f1_d11ad4fd",
+        "filename": "ui/src/controller/consumer_port_types.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-04T10:59:16Z",
+      "side": 1,
+      "message": "nit: RecordControllerError? (to make it clear this isn\u0027t a ConsumerPort message)",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63de2245_a06920ef",
+        "filename": "ui/src/controller/consumer_port_types.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-04T10:59:16Z",
+      "side": 1,
+      "message": "RecordControllerStateChange (see comment above)?",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050b66fe_12c70448",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-04T10:59:16Z",
+      "side": 1,
+      "message": "nit: empty line before :)",
+      "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
