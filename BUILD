@@ -93,6 +93,7 @@ cc_library(
     ],
     hdrs = [
         "include/perfetto/base/build_config.h",
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
         "include/perfetto/base/compiler.h",
         "include/perfetto/base/copyable_ptr.h",
         "include/perfetto/base/export.h",
@@ -211,6 +212,7 @@ cc_library(
     ],
     hdrs = [
         "include/perfetto/base/build_config.h",
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
         "include/perfetto/base/compiler.h",
         "include/perfetto/base/copyable_ptr.h",
         "include/perfetto/base/export.h",
@@ -459,6 +461,7 @@ cc_library(
     ],
     hdrs = [
         "include/perfetto/base/build_config.h",
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
         "include/perfetto/base/compiler.h",
         "include/perfetto/base/copyable_ptr.h",
         "include/perfetto/base/export.h",
@@ -787,6 +790,9 @@ cc_binary(
         "src/trace_processor/window_operator_table.cc",
         "src/trace_processor/window_operator_table.h",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
     deps = [
         "//third_party/perfetto:gen_merged_sql_metrics",
         "//third_party/perfetto/google:jsoncpp",
@@ -1084,6 +1090,9 @@ cc_binary(
         "tools/trace_to_text/trace_to_text.h",
         "tools/trace_to_text/utils.cc",
         "tools/trace_to_text/utils.h",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
     deps = [
         "//third_party/perfetto:gen_merged_sql_metrics",

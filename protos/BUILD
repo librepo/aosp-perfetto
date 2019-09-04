@@ -84,6 +84,9 @@ proto_library(
         "perfetto/common/tracing_service_state.proto",
         "perfetto/common/track_event_descriptor.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/common:zero_gen
@@ -170,6 +173,9 @@ proto_library(
         "perfetto/config/android/android_log_config.proto",
         "perfetto/config/android/packages_list_config.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
     ],
@@ -237,6 +243,9 @@ proto_library(
     srcs = [
         "perfetto/config/ftrace/ftrace_config.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/config/ftrace:zero_gen
@@ -290,6 +299,9 @@ proto_library(
     srcs = [
         "perfetto/config/gpu/gpu_counter_config.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/config/gpu:zero_gen
@@ -342,6 +354,9 @@ proto_library(
     name = "config_inode_file_zero",
     srcs = [
         "perfetto/config/inode_file/inode_file_config.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
 )
 
@@ -443,6 +458,9 @@ proto_library(
     srcs = [
         "perfetto/config/power/android_power_config.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/config/power:zero_gen
@@ -496,6 +514,9 @@ proto_library(
     srcs = [
         "perfetto/config/process_stats/process_stats_config.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/config/process_stats:zero_gen
@@ -548,6 +569,9 @@ proto_library(
     name = "config_profiling_zero",
     srcs = [
         "perfetto/config/profiling/heapprofd_config.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
 )
 
@@ -605,6 +629,9 @@ proto_library(
     srcs = [
         "perfetto/config/sys_stats/sys_stats_config.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
     ],
@@ -627,6 +654,9 @@ proto_library(
         "perfetto/config/data_source_config.proto",
         "perfetto/config/test_config.proto",
         "perfetto/config/trace_config.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
@@ -729,6 +759,9 @@ proto_library(
         "perfetto/metrics/android/process_growth.proto",
         "perfetto/metrics/android/startup_metric.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/metrics/android:zero_gen
@@ -767,6 +800,9 @@ proto_library(
     name = "metrics_zero",
     srcs = [
         "perfetto/metrics/metrics.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
     deps = [
         "//third_party/perfetto/protos:metrics_android_zero",
@@ -867,6 +903,9 @@ proto_library(
         "perfetto/trace/android/graphics_frame_event.proto",
         "perfetto/trace/android/packages_list.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
     ],
@@ -927,6 +966,9 @@ proto_library(
         "perfetto/trace/chrome/chrome_metadata.proto",
         "perfetto/trace/chrome/chrome_trace_event.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/chrome:zero_gen
@@ -979,6 +1021,9 @@ proto_library(
     name = "trace_filesystem_zero",
     srcs = [
         "perfetto/trace/filesystem/inode_file_map.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
 )
 
@@ -1099,6 +1144,9 @@ proto_library(
         "perfetto/trace/ftrace/vmscan.proto",
         "perfetto/trace/ftrace/workqueue.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/ftrace:zero_gen
@@ -1156,6 +1204,9 @@ proto_library(
     srcs = [
         "perfetto/trace/gpu/gpu_counter_event.proto",
         "perfetto/trace/gpu/gpu_render_stage_event.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
@@ -1216,6 +1267,9 @@ proto_library(
     name = "trace_interned_data_zero",
     srcs = [
         "perfetto/trace/interned_data/interned_data.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
     deps = [
         "//third_party/perfetto/protos:trace_profiling_zero",
@@ -1326,6 +1380,9 @@ proto_library(
         "perfetto/trace/system_info.proto",
         "perfetto/trace/trigger.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
         "//third_party/perfetto/protos:config_android_zero",
@@ -1422,6 +1479,9 @@ proto_library(
         "perfetto/trace/trace_packet.proto",
         "perfetto/trace/trace_packet_defaults.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
         "//third_party/perfetto/protos:config_android_zero",
@@ -1500,6 +1560,9 @@ proto_library(
     srcs = [
         "perfetto/trace/perfetto/perfetto_metatrace.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/perfetto:zero_gen
@@ -1555,6 +1618,9 @@ proto_library(
         "perfetto/trace/power/battery_counters.proto",
         "perfetto/trace/power/power_rails.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/power:zero_gen
@@ -1609,6 +1675,9 @@ proto_library(
     name = "trace_processor_metrics_impl_zero",
     srcs = [
         "perfetto/trace_processor/metrics_impl.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
 )
 
@@ -1667,6 +1736,9 @@ proto_library(
         "perfetto/trace/profiling/profile_common.proto",
         "perfetto/trace/profiling/profile_packet.proto",
     ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/profiling:zero_gen
@@ -1721,6 +1793,9 @@ proto_library(
     srcs = [
         "perfetto/trace/ps/process_stats.proto",
         "perfetto/trace/ps/process_tree.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
 )
 
@@ -1777,6 +1852,9 @@ proto_library(
     name = "trace_sys_stats_zero",
     srcs = [
         "perfetto/trace/sys_stats/sys_stats.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
     deps = [
         "//third_party/perfetto/protos:common_zero",
@@ -1845,6 +1923,9 @@ proto_library(
         "perfetto/trace/track_event/task_execution.proto",
         "perfetto/trace/track_event/thread_descriptor.proto",
         "perfetto/trace/track_event/track_event.proto",
+    ],
+    hdrs = [
+        "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
     ],
 )
 
