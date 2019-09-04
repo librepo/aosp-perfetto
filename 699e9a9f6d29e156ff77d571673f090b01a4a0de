@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f0d4de3_c27274a3",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-04T11:36:46Z",
+      "side": 1,
+      "message": "I did it this way to keep it consistent between the root/non-root tables but makes sense.\n\nDone.",
+      "parentUuid": "c6a50f0f_baa5b9d7",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "699e9a9f6d29e156ff77d571673f090b01a4a0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c8e57f9_28529d04",
         "filename": "src/trace_processor/tables/slice_tables.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "699e9a9f6d29e156ff77d571673f090b01a4a0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52189c35_ec88c0a2",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-04T11:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8e57f9_28529d04",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "699e9a9f6d29e156ff77d571673f090b01a4a0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
