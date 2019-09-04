@@ -13,10 +13,10 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {fromNs} from 'src/common/time';
 
 import {globals} from './globals';
 import {gridlines} from './gridline_helper';
-
 import {Panel, PanelSize} from './panel';
 import {TRACK_SHELL_WIDTH} from './track_constants';
 
@@ -53,5 +53,17 @@ export class TickmarkPanel extends Panel {
           Math.ceil(rectEnd - rectStart),
           size.height);
     }
+    const index = globals.frontendLocalState.searchIndex;
+    const startSec = fromNs(globals.currentSearchResults.tsStarts[index]);
+    const triangleStart =
+        Math.max(timeScale.timeToPx(startSec), 0) + TRACK_SHELL_WIDTH;
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.moveTo(triangleStart, size.height);
+    ctx.lineTo(triangleStart - 3, 0);
+    ctx.lineTo(triangleStart + 3, 0);
+    ctx.lineTo(triangleStart, size.height);
+    ctx.fill();
+    ctx.closePath();
   }
 }
