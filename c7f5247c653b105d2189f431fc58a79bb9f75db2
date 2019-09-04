@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "b9883d8c_309fa37b",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-04T15:22:28Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "431f24ba_31f87b6c",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4948193e_5b08a89a",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 6
@@ -652,6 +676,30 @@
     },
     {
       "key": {
+        "uuid": "85c7749d_3737cba4",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-04T15:22:28Z",
+      "side": 1,
+      "message": "resolving.",
+      "parentUuid": "ea5a3649_af664214",
+      "range": {
+        "startLine": 255,
+        "startChar": 39,
+        "endLine": 255,
+        "endChar": 67
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d75910a_1f9c739a",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 6
@@ -696,6 +744,30 @@
       "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c91db21_b3b0f8c9",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-04T15:22:28Z",
+      "side": 1,
+      "message": "resolving.",
+      "parentUuid": "37351acf_6e7aa6fe",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 192,
+        "endChar": 25
+      },
+      "revId": "c7f5247c653b105d2189f431fc58a79bb9f75db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

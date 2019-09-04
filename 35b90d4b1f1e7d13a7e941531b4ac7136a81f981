@@ -661,6 +661,30 @@
     },
     {
       "key": {
+        "uuid": "92b24db5_70b198d3",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-04T15:22:28Z",
+      "side": 1,
+      "message": "The operator++ in the constructor (below) won\u0027t be reached due to the return.\n\nThis does the total size buffer check, which can be done straight away in the fixed width case, and allows us to avoid having to do those checks on every increment.\n\nI still don\u0027t fully understand the question.",
+      "parentUuid": "806143a1_0ccac13d",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc3e0d1e_eace2d14",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 7
@@ -767,6 +791,30 @@
       "side": 1,
       "message": "Yeah I\u0027ve done this misake (Asuming proto bytes were aligned) sooo many times :)\nmemcpy the invidivual variable is good enough. At the end memcpy becomes a bunch of register shift operations, and cpu are really fast with that.",
       "parentUuid": "38f05dac_4355929f",
+      "range": {
+        "startLine": 218,
+        "startChar": 34,
+        "endLine": 218,
+        "endChar": 67
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3ac8b2c_19048e73",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-04T15:22:28Z",
+      "side": 1,
+      "message": "While on the topic - noting that it worked anyway on aarch64 since it seems like it now supports unaligned mem access with simple instructions.",
+      "parentUuid": "a0fec6a6_9c39be1d",
       "range": {
         "startLine": 218,
         "startChar": 34,
