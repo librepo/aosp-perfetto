@@ -73,7 +73,7 @@ test('enableTracing', async () => {
 
   await adbController.enableTracing(mockIntArray);
   expect(adbShell).toBeCalledWith('CMD');
-  expect(sendMessage).toHaveBeenCalledTimes(0);
+  expect(sendMessage).toHaveBeenCalledTimes(2);  // 2 send status
   expect(findDevice).toHaveBeenCalledTimes(1);
   expect(connectToDevice).toHaveBeenCalledTimes(1);
 
