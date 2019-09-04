@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "609fc53e_ebf1df83",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-04T12:10:23Z",
+      "side": 1,
+      "message": "I\u0027ll do a cl for that (:",
+      "parentUuid": "0049bb10_2f59af36",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 68
+      },
+      "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc2de7f1_d11ad4fd",
         "filename": "ui/src/controller/consumer_port_types.ts",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d99a6d9_1829b5f3",
+        "filename": "ui/src/controller/consumer_port_types.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-04T12:10:23Z",
+      "side": 1,
+      "message": "Done it, and removed them from here (since they are not a consumer port thing)",
+      "parentUuid": "cc2de7f1_d11ad4fd",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5ae9e546_093ac39c",
+        "filename": "ui/src/controller/consumer_port_types.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-04T12:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63de2245_a06920ef",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "050b66fe_12c70448",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 13
@@ -85,6 +157,24 @@
       "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f6e6f7_bd74cf0e",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-04T12:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "050b66fe_12c70448",
+      "revId": "1629f2f3f174460e10817a150c46b13f0ba26896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
