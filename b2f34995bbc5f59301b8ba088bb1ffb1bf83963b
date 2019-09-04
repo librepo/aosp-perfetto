@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d0349cc_3b373fd6",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "not a huge deal but I usually see cast to intptr_t when doing pointer arith.\n(Same below)",
+      "range": {
+        "startLine": 65,
+        "startChar": 48,
+        "endLine": 65,
+        "endChar": 57
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227d13fb_f1e819eb",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "imho element_size_ is more consistent and readable (thinking to the usual STL\u0027s size(), capacity())",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea9b4684_adbcea87",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "why don\u0027t you directly call the template argument StorageUnitType? Not sure I follow the need of this rename.\nReminds me of a fun technical drawing lesson in high school, many years ago, when the prof started with lesson with \"Let\u0027s take a point A and call it B\" (true story) :)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 38
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ebd40c2_2cc17759",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "*(write_ptr_++) \u003d value ?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae8b90ae_3e36def2",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "nit add \\n",
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d5ce2b_d3e3ffa6",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "imho there are too many layers here that make the code harder to reason about.\nReached this point you have\n1. The buffer type telling what\u0027s the unit type (uint8 for varint, uint32/64 for fixed)\n2. The buffer type telling the #units per element\n3. The # max element \n\nI think you can avoid the concept of \"storage unit\" and make everything simpler as follows:\n- Make it so that the Buffer type provides *one* Type (not unit + units-per-element). Call it PackedBuffer::ElementType (I\u0027m not too attached to this name, it\u0027s just for this comment).\n- So, mentally, 1 element \u003d 1 ElementType, for the sake of storage\n- Then, for PackedFixedSizeBuffer, you have already the ElementType (uint32,uint64 etc)\n_ For the VarInt case, I\u0027d do:\n  using ElementType \u003d std::array\u003cuint8_t, 10\u003e\n- Then this class (and the rest of the code) becomes imho way easier to read and reason about.\n- here you end up just writing:\n  std::array\u003cPackedBuffer::ElementType, MaxNumElements\u003e storage_\n  or just PackedBuffer::ElementType storage_[MaxNumElements];\n  whatever you prefer",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 61
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "819ddfd9_5135671f",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "error_ptr ?",
+      "range": {
+        "startLine": 164,
+        "startChar": 36,
+        "endLine": 164,
+        "endChar": 50
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ea7f06_7885fe0b",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "I wouldn\u0027t clear it. If you clear it you can\u0027t reuse the same bool for several invocations on different packed fields, which is what I ultimately intend to do. I\u0027m thinking something like:\n\nbool had_errors \u003d false;\n\nfor (auto it \u003d msg.field1(\u0026had_errors); it; ++it) {...}\n...\nfor (auto it \u003d msg.field2(\u0026had_errors); it; ++it) {...}\n..\nif (had_errors)\n  boom()",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12bbcbe_8204706c",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "if instead of valid_ you simply used the assumption valid \u003d\u003d\u003d read_ptr_ \u003e data_end_ you could avoid one branch here, because this would read as:\n\nif (PERFETTO_UNLIKELY(read_ptr_ \u003e\u003d data_end_)) {\n      read_ptr_ \u003d data_end_ + 1;\n      return *this;\n}\n\nand below \nbool valid() const { return read_ptr_ \u003c\u003d data_end_; }",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 5
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c4a6d4c_70ecc6e7",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "if you call it kStep it fits in one line ;)",
+      "range": {
+        "startLine": 213,
+        "startChar": 23,
+        "endLine": 213,
+        "endChar": 33
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26a02d60_cb847547",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "nit: (here and below) plz add \\n to separate comments from prievious lines, otherwise it\u0027s harder to figure out if they refer to the prior line or not.",
+      "range": {
+        "startLine": 233,
+        "startChar": 32,
+        "endLine": 233,
+        "endChar": 33
+      },
+      "revId": "b2f34995bbc5f59301b8ba088bb1ffb1bf83963b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

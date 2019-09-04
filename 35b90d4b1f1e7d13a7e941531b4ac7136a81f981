@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "3d0fb072_3d322918",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "To me is more about doc/readability than const correctness.\nIf I see const uint8_t* I think \"okay, we\u0027re never going to write to this data_ thing\", but in reality we are (via the other pointer)",
+      "parentUuid": "c130e415_7c238a4f",
+      "range": {
+        "startLine": 69,
+        "startChar": 23,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3b6668f_10bb1f67",
         "filename": "include/perfetto/protozero/packed_repeated_fields.h",
         "patchSetId": 7
@@ -613,6 +637,30 @@
     },
     {
       "key": {
+        "uuid": "806143a1_0ccac13d",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "What I was asking is: don\u0027t you do some similar checks below in operator++? Do you really need these checks here given that you call ++(*this) below? In the WC you would fine while iterating that you are beyond the buffer.\nNot a huge deal though.",
+      "parentUuid": "67aecad1_26ea102f",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc3e0d1e_eace2d14",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 7
@@ -695,6 +743,30 @@
       "side": 1,
       "message": "oh oh oh, I\u0027ve overlooked alignment here, thanks for highlighting\n\nWe\u0027re just iterating over the bytes in the serialized protobuf, so there\u0027s no alignment guarantees on the packed field elements. So we need to use memcpy to allow for unaligned access.\n\nWe could memcpy the whole block of memory while constructing the iterator, but I\u0027m not sure it\u0027s warranted until/unless we find per-element memcpy to be particularly slow.",
       "parentUuid": "ba294b6b_9203874e",
+      "range": {
+        "startLine": 218,
+        "startChar": 34,
+        "endLine": 218,
+        "endChar": 67
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0fec6a6_9c39be1d",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T08:59:35Z",
+      "side": 1,
+      "message": "Yeah I\u0027ve done this misake (Asuming proto bytes were aligned) sooo many times :)\nmemcpy the invidivual variable is good enough. At the end memcpy becomes a bunch of register shift operations, and cpu are really fast with that.",
+      "parentUuid": "38f05dac_4355929f",
       "range": {
         "startLine": 218,
         "startChar": 34,
