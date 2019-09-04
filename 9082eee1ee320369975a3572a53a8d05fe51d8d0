@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4723eda8_816bbcfb",
+        "filename": "src/trace_processor/sched_slice_table_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-04T10:29:19Z",
+      "side": 0,
+      "message": "out of curiosity, how come you don\u0027t need these anymore?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "9082eee1ee320369975a3572a53a8d05fe51d8d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
