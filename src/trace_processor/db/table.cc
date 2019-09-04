@@ -90,8 +90,9 @@ Table Table::Sort(const std::vector<Order>& od) const {
   std::sort(idx.begin(), idx.end(), [this, &od](uint32_t a, uint32_t b) {
     for (const Order& o : od) {
       const Column& col = columns_[o.col_idx];
-      int cmp =
-          col.Get(a) < col.Get(b) ? -1 : (col.Get(b) < col.Get(a) ? 1 : 0);
+      int cmp = col.GetSqlValue(a) < col.GetSqlValue(b)
+                    ? -1
+                    : (col.GetSqlValue(b) < col.GetSqlValue(a) ? 1 : 0);
       if (cmp != 0)
         return o.desc ? cmp > 0 : cmp < 0;
     }
@@ -135,7 +136,7 @@ Table Table::LookupJoin(JoinKey left, const Table& other, JoinKey right) {
   // in the right table.
   std::vector<uint32_t> indices(size_);
   for (uint32_t i = 0; i < size_; ++i) {
-    SqlValue val = left_col.Get(i);
+    SqlValue val = left_col.GetSqlValue(i);
     PERFETTO_CHECK(val.type != SqlValue::Type::kNull);
     indices[i] = right_col.IndexOf(val).value();
   }
