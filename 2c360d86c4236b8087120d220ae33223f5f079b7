@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a401c1c_e69f5b26",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2569,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-04T10:17:48Z",
+      "side": 1,
+      "message": "nit: you shouldn\u0027t need this check irrc",
+      "range": {
+        "startLine": 2569,
+        "startChar": 0,
+        "endLine": 2569,
+        "endChar": 33
+      },
+      "revId": "2c360d86c4236b8087120d220ae33223f5f079b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a150f9_0405bebf",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-04T10:17:48Z",
+      "side": 1,
+      "message": "Is it logically possible on the producer side to emit ExtraData without having a name? This feels a bit defensive to me.",
+      "range": {
+        "startLine": 2572,
+        "startChar": 42,
+        "endLine": 2573,
+        "endChar": 31
+      },
+      "revId": "2c360d86c4236b8087120d220ae33223f5f079b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
