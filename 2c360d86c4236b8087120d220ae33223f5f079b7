@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7809fc98_534e3e74",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2569,
+      "author": {
+        "id": 1553731
+      },
+      "writtenOn": "2019-09-04T18:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a401c1c_e69f5b26",
+      "range": {
+        "startLine": 2569,
+        "startChar": 0,
+        "endLine": 2569,
+        "endChar": 33
+      },
+      "revId": "2c360d86c4236b8087120d220ae33223f5f079b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0a150f9_0405bebf",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "2c360d86c4236b8087120d220ae33223f5f079b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e99805b0_88b70aca",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1553731
+      },
+      "writtenOn": "2019-09-04T18:34:50Z",
+      "side": 1,
+      "message": "Looks like you are correct. I ran an experiment to try emitting extra data without a name and it appears to get omitted.",
+      "parentUuid": "b0a150f9_0405bebf",
+      "range": {
+        "startLine": 2572,
+        "startChar": 42,
+        "endLine": 2573,
+        "endChar": 31
+      },
+      "revId": "2c360d86c4236b8087120d220ae33223f5f079b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
