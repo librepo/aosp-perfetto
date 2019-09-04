@@ -78,7 +78,8 @@ void ArgsTracker::Flush() {
         storage->mutable_instants()->set_arg_set_id(row, set_id);
         break;
       case TableId::kNestableSlices:
-        storage->mutable_nestable_slices()->set_arg_set_id(row, set_id);
+        storage->mutable_nestable_slices()->mutable_arg_set_id()->Set(row,
+                                                                      set_id);
         break;
       // Special case: overwrites the metadata table row.
       case TableId::kMetadataTable:

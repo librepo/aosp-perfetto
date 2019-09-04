@@ -125,10 +125,14 @@ class MacroTable : public Table {
 #define PERFETTO_TP_COLUMN_APPEND(type, name) name##_.Append(std::move(name));
 
 // Defines the accessor for a column.
-#define PERFETTO_TP_TABLE_COL_ACCESSOR(type, name)           \
-  const TypedColumn<type>& name() const {                    \
-    return static_cast<const TypedColumn<type>&>(            \
-        columns_[static_cast<uint32_t>(ColumnIndex::name)]); \
+#define PERFETTO_TP_TABLE_COL_ACCESSOR(type, name)            \
+  const TypedColumn<type>& name() const {                     \
+    return static_cast<const TypedColumn<type>&>(             \
+        columns_[static_cast<uint32_t>(ColumnIndex::name)]);  \
+  }                                                           \
+  TypedColumn<type>* mutable_##name() {                       \
+    return static_cast<TypedColumn<type>*>(                   \
+        &columns_[static_cast<uint32_t>(ColumnIndex::name)]); \
   }
 
 // Definition used as the parent of root tables.
@@ -175,8 +179,10 @@ class MacroTable : public Table {
     }                                                                         \
                                                                               \
     /* Expands to                                                             \
-     * const SparseVector<col1_type>& col1() { return col1_; }                \
-     * const SparseVector<col2_type>& col2() { return col2_; }                \
+     * const TypedColumn<col1_type>& col1() { return columns_[1]; }           \
+     * TypedColumn<col1_type>* mutable_col1() { return &columns_[1]; }        \
+     * const TypedColumn<col2_type>& col2() { return columns_[2]; }           \
+     * TypedColumn<col2_type>* mutable_col2() { return &columns_[2]; }        \
      * ...                                                                    \
      */                                                                       \
     PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_TABLE_COL_ACCESSOR)              \

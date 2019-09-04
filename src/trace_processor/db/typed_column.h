@@ -28,6 +28,7 @@ struct TypedColumn : public Column {
   using StoredType = T;
 
   T operator[](uint32_t row) const { return *GetTyped<T>(row); }
+  void Set(uint32_t row, T value) { return SetTyped(row, value); }
 };
 
 template <typename T>
@@ -35,15 +36,33 @@ struct TypedColumn<base::Optional<T>> : public Column {
   using StoredType = T;
 
   base::Optional<T> operator[](uint32_t row) const { return GetTyped<T>(row); }
+  void Set(uint32_t row, T value) { return SetTyped(row, value); }
 };
 
 template <>
 struct TypedColumn<StringPool::Id> : public Column {
   using StoredType = StringPool::Id;
 
-  NullTermStringView operator[](uint32_t row) const {
+  StringPool::Id operator[](uint32_t row) const {
+    return GetTyped<StringPool::Id, StringPool::Id>(row);
+  }
+  NullTermStringView GetString(uint32_t row) const {
     return GetTyped<StringPool::Id, NullTermStringView>(row);
   }
+  void Set(uint32_t row, StringPool::Id value) { SetTyped(row, value); }
+};
+
+template <>
+struct TypedColumn<RefType> : public Column {
+  using StoredType = RefType;
+
+  RefType operator[](uint32_t row) const {
+    return GetTyped<RefType, RefType>(row);
+  }
+  NullTermStringView GetString(uint32_t row) const {
+    return GetTyped<RefType, NullTermStringView>(row);
+  }
+  void Set(uint32_t row, RefType value) { SetTyped(row, value); }
 };
 
 }  // namespace trace_processor

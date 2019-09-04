@@ -48,7 +48,6 @@
 #include "src/trace_processor/proto_trace_tokenizer.h"
 #include "src/trace_processor/raw_table.h"
 #include "src/trace_processor/sched_slice_table.h"
-#include "src/trace_processor/slice_table.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/span_join_operator_table.h"
 #include "src/trace_processor/sql_stats_table.h"
@@ -165,8 +164,10 @@ void CreateBuiltinViews(sqlite3* db) {
                "CREATE VIEW slice AS "
                "SELECT "
                "  *, "
+               "  id as slice_id, "
+               "  type as ref_type, "
                "  category as cat, "
-               "  CASE ref_type "
+               "  CASE type "
                "    WHEN 'utid' THEN ref "
                "    ELSE NULL "
                "  END AS utid "
@@ -285,7 +286,6 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   ArgsTable::RegisterTable(*db_, context_.storage.get());
   ProcessTable::RegisterTable(*db_, context_.storage.get());
   SchedSliceTable::RegisterTable(*db_, context_.storage.get());
-  SliceTable::RegisterTable(*db_, context_.storage.get());
   SqlStatsTable::RegisterTable(*db_, context_.storage.get());
   ThreadTable::RegisterTable(*db_, context_.storage.get());
   CounterDefinitionsTable::RegisterTable(*db_, context_.storage.get());
@@ -305,6 +305,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   TrackTable::RegisterTable(*db_, context_.storage.get());
 
   // New style db-backed tables.
+  DbSqliteTable::RegisterTable(*db_, &context_.storage->nestable_slices(),
+                               "internal_slice");
   DbSqliteTable::RegisterTable(*db_, &context_.storage->gpu_slice_table(),
                                "gpu_slice");
   DbSqliteTable::RegisterTable(*db_, &context_.storage->gpu_track_table(),

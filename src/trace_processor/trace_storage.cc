@@ -27,6 +27,15 @@ namespace trace_processor {
 
 namespace {
 
+void MaybeUpdateMinMaxColumn(const TypedColumn<int64_t>& col,
+                             int64_t* min_value,
+                             int64_t* max_value) {
+  if (col.size() == 0)
+    return;
+  *min_value = std::min(*min_value, col[0]);
+  *max_value = std::max(*max_value, col[col.size() - 1]);
+}
+
 template <typename T>
 void MaybeUpdateMinMax(T begin_it,
                        T end_it,
@@ -118,8 +127,7 @@ std::pair<int64_t, int64_t> TraceStorage::GetTraceTimestampBoundsNs() const {
                     counter_values_.timestamps().end(), &start_ns, &end_ns);
   MaybeUpdateMinMax(instants_.timestamps().begin(),
                     instants_.timestamps().end(), &start_ns, &end_ns);
-  MaybeUpdateMinMax(nestable_slices_.start_ns().begin(),
-                    nestable_slices_.start_ns().end(), &start_ns, &end_ns);
+  MaybeUpdateMinMaxColumn(slices_table_.ts(), &start_ns, &end_ns);
   MaybeUpdateMinMax(android_log_.timestamps().begin(),
                     android_log_.timestamps().end(), &start_ns, &end_ns);
   MaybeUpdateMinMax(raw_events_.timestamps().begin(),
@@ -128,9 +136,8 @@ std::pair<int64_t, int64_t> TraceStorage::GetTraceTimestampBoundsNs() const {
                     heap_profile_allocations_.timestamps().end(), &start_ns,
                     &end_ns);
 
-  if (start_ns == std::numeric_limits<int64_t>::max()) {
+  if (start_ns == std::numeric_limits<int64_t>::max())
     return std::make_pair(0, 0);
-  }
   return std::make_pair(start_ns, end_ns);
 }
 

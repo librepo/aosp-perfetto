@@ -101,7 +101,7 @@ TEST(TableMacrosUnittest, InsertChild) {
   ASSERT_EQ(cpu_slice.depth()[0], 1);
   ASSERT_EQ(cpu_slice.cpu()[0], 4);
   ASSERT_EQ(cpu_slice.priority()[0], 1024);
-  ASSERT_EQ(cpu_slice.end_state()[0], "R");
+  ASSERT_EQ(cpu_slice.end_state().GetString(0), "R");
 }
 
 }  // namespace

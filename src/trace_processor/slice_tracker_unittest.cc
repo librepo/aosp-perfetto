@@ -42,10 +42,10 @@ inline void PrintTo(const SliceInfo& info, ::std::ostream* os) {
   *os << "SliceInfo{" << info.start << ", " << info.duration << "}";
 }
 
-std::vector<SliceInfo> ToSliceInfo(const TraceStorage::NestableSlices& slices) {
+std::vector<SliceInfo> ToSliceInfo(const tables::SliceTable& slices) {
   std::vector<SliceInfo> infos;
-  for (size_t i = 0; i < slices.slice_count(); i++) {
-    infos.emplace_back(SliceInfo{slices.start_ns()[i], slices.durations()[i]});
+  for (uint32_t i = 0; i < slices.size(); i++) {
+    infos.emplace_back(SliceInfo{slices.ts()[i], slices.dur()[i]});
   }
   return infos;
 }
@@ -58,16 +58,16 @@ TEST(SliceTrackerTest, OneSliceDetailed) {
   tracker.Begin(2 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0 /*cat*/, 1 /*name*/);
   tracker.End(10 /*ts*/, 42 /*ref*/, RefType::kRefUtid, 0 /*cat*/, 1 /*name*/);
 
-  auto slices = context.storage->nestable_slices();
-  EXPECT_EQ(slices.slice_count(), 1u);
-  EXPECT_EQ(slices.start_ns()[0], 2);
-  EXPECT_EQ(slices.durations()[0], 8);
-  EXPECT_EQ(slices.categories()[0], 0u);
-  EXPECT_EQ(slices.names()[0], 1u);
-  EXPECT_EQ(slices.refs()[0], 42);
-  EXPECT_EQ(slices.types()[0], kRefUtid);
-  EXPECT_EQ(slices.depths()[0], 0);
-  EXPECT_EQ(slices.arg_set_ids()[0], kInvalidArgSetId);
+  const auto& slices = context.storage->nestable_slices();
+  EXPECT_EQ(slices.size(), 1u);
+  EXPECT_EQ(slices.ts()[0], 2);
+  EXPECT_EQ(slices.dur()[0], 8);
+  EXPECT_EQ(slices.category()[0], 0u);
+  EXPECT_EQ(slices.name()[0], 1u);
+  EXPECT_EQ(slices.ref()[0], 42);
+  EXPECT_EQ(slices.type()[0], kRefUtid);
+  EXPECT_EQ(slices.depth()[0], 0);
+  EXPECT_EQ(slices.arg_set_id()[0], kInvalidArgSetId);
 }
 
 TEST(SliceTrackerTest, OneSliceWithArgs) {
@@ -86,16 +86,16 @@ TEST(SliceTrackerTest, OneSliceWithArgs) {
                                      /*value=*/Variadic::Integer(20));
               });
 
-  auto slices = context.storage->nestable_slices();
-  EXPECT_EQ(slices.slice_count(), 1u);
-  EXPECT_EQ(slices.start_ns()[0], 2);
-  EXPECT_EQ(slices.durations()[0], 8);
-  EXPECT_EQ(slices.categories()[0], 0u);
-  EXPECT_EQ(slices.names()[0], 1u);
-  EXPECT_EQ(slices.refs()[0], 42);
-  EXPECT_EQ(slices.types()[0], kRefUtid);
-  EXPECT_EQ(slices.depths()[0], 0);
-  auto set_id = slices.arg_set_ids()[0];
+  const auto& slices = context.storage->nestable_slices();
+  EXPECT_EQ(slices.size(), 1u);
+  EXPECT_EQ(slices.ts()[0], 2);
+  EXPECT_EQ(slices.dur()[0], 8);
+  EXPECT_EQ(slices.category()[0], 0u);
+  EXPECT_EQ(slices.name()[0], 1u);
+  EXPECT_EQ(slices.ref()[0], 42);
+  EXPECT_EQ(slices.type()[0], kRefUtid);
+  EXPECT_EQ(slices.depth()[0], 0);
+  auto set_id = slices.arg_set_id()[0];
 
   auto args = context.storage->args();
   EXPECT_EQ(args.set_ids()[0], set_id);
@@ -118,30 +118,30 @@ TEST(SliceTrackerTest, TwoSliceDetailed) {
   tracker.End(5 /*ts*/, 42 /*ref*/, RefType::kRefUtid);
   tracker.End(10 /*ts*/, 42 /*ref*/, RefType::kRefUtid);
 
-  auto slices = context.storage->nestable_slices();
+  const auto& slices = context.storage->nestable_slices();
 
-  EXPECT_EQ(slices.slice_count(), 2u);
+  EXPECT_EQ(slices.size(), 2u);
 
-  size_t idx = 0;
-  EXPECT_EQ(slices.start_ns()[idx], 2);
-  EXPECT_EQ(slices.durations()[idx], 8);
-  EXPECT_EQ(slices.categories()[idx], 0u);
-  EXPECT_EQ(slices.names()[idx], 1u);
-  EXPECT_EQ(slices.refs()[idx], 42);
-  EXPECT_EQ(slices.types()[idx], kRefUtid);
-  EXPECT_EQ(slices.depths()[idx++], 0);
+  uint32_t idx = 0;
+  EXPECT_EQ(slices.ts()[idx], 2);
+  EXPECT_EQ(slices.dur()[idx], 8);
+  EXPECT_EQ(slices.category()[idx], 0u);
+  EXPECT_EQ(slices.name()[idx], 1u);
+  EXPECT_EQ(slices.ref()[idx], 42);
+  EXPECT_EQ(slices.type()[idx], kRefUtid);
+  EXPECT_EQ(slices.depth()[idx++], 0);
 
-  EXPECT_EQ(slices.start_ns()[idx], 3);
-  EXPECT_EQ(slices.durations()[idx], 2);
-  EXPECT_EQ(slices.categories()[idx], 0u);
-  EXPECT_EQ(slices.names()[idx], 2u);
-  EXPECT_EQ(slices.refs()[idx], 42);
-  EXPECT_EQ(slices.types()[idx], kRefUtid);
-  EXPECT_EQ(slices.depths()[idx], 1);
+  EXPECT_EQ(slices.ts()[idx], 3);
+  EXPECT_EQ(slices.dur()[idx], 2);
+  EXPECT_EQ(slices.category()[idx], 0u);
+  EXPECT_EQ(slices.name()[idx], 2u);
+  EXPECT_EQ(slices.ref()[idx], 42);
+  EXPECT_EQ(slices.type()[idx], kRefUtid);
+  EXPECT_EQ(slices.depth()[idx], 1);
 
-  EXPECT_EQ(slices.parent_stack_ids()[0], 0);
-  EXPECT_EQ(slices.stack_ids()[0], slices.parent_stack_ids()[1]);
-  EXPECT_NE(slices.stack_ids()[1], 0);
+  EXPECT_EQ(slices.parent_stack_id()[0], 0);
+  EXPECT_EQ(slices.stack_id()[0], slices.parent_stack_id()[1]);
+  EXPECT_NE(slices.stack_id()[1], 0);
 }
 
 TEST(SliceTrackerTest, Scoped) {
@@ -211,12 +211,12 @@ TEST(SliceTrackerTest, DifferentRefTypes) {
   EXPECT_THAT(slices,
               ElementsAre(SliceInfo{0, 10}, SliceInfo{2, 6}, SliceInfo{3, 4}));
 
-  EXPECT_EQ(context.storage->nestable_slices().types()[0], RefType::kRefUtid);
-  EXPECT_EQ(context.storage->nestable_slices().types()[1], RefType::kRefUpid);
-  EXPECT_EQ(context.storage->nestable_slices().types()[2], RefType::kRefUpid);
-  EXPECT_EQ(context.storage->nestable_slices().depths()[0], 0);
-  EXPECT_EQ(context.storage->nestable_slices().depths()[1], 0);
-  EXPECT_EQ(context.storage->nestable_slices().depths()[2], 1);
+  EXPECT_EQ(context.storage->nestable_slices().type()[0], RefType::kRefUtid);
+  EXPECT_EQ(context.storage->nestable_slices().type()[1], RefType::kRefUpid);
+  EXPECT_EQ(context.storage->nestable_slices().type()[2], RefType::kRefUpid);
+  EXPECT_EQ(context.storage->nestable_slices().depth()[0], 0);
+  EXPECT_EQ(context.storage->nestable_slices().depth()[1], 0);
+  EXPECT_EQ(context.storage->nestable_slices().depth()[2], 1);
 }
 
 }  // namespace
