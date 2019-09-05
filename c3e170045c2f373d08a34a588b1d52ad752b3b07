@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "550ccfed_9a2c7758",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-05T07:43:28Z",
+      "side": 1,
+      "message": "imo \"Get\" was enough, the return type  is non-ambiguous",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "c3e170045c2f373d08a34a588b1d52ad752b3b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a090f2dd_6d5a24b8",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-05T07:43:28Z",
+      "side": 1,
+      "message": "maybe the thing to say here is that we want the base Column class to be type-erased?",
+      "range": {
+        "startLine": 25,
+        "startChar": 59,
+        "endLine": 25,
+        "endChar": 61
+      },
+      "revId": "c3e170045c2f373d08a34a588b1d52ad752b3b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
