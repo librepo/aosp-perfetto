@@ -35,6 +35,7 @@ export class AdbRecordController implements RpcConsumerPort {
   private state = AdbState.READY;
   private adb: Adb;
   private device: USBDevice|undefined = undefined;
+  private recordShell?: AdbStream;
 
   constructor(adb: Adb, consumerPortListener: ConsumerPortListener) {
     this.consumerPortListener = consumerPortListener;
@@ -62,8 +63,7 @@ export class AdbRecordController implements RpcConsumerPort {
         this.readBuffers();
         break;
       case 'DisableTracing':
-        // TODO(nicomazz): Implement disable tracing. The adb shell stream
-        // should be stopped somehow.
+        this.disableTracing();
         break;
       case 'FreeBuffers':  // no-op
       case 'GetTraceStats':
@@ -104,10 +104,10 @@ export class AdbRecordController implements RpcConsumerPort {
   async startRecording(configProto: Uint8Array) {
     this.state = AdbState.RECORDING;
     const recordCommand = this.generateStartTracingCommand(configProto);
-    const recordShell: AdbStream = await this.adb.shell(recordCommand);
+    this.recordShell = await this.adb.shell(recordCommand);
     let response = '';
-    recordShell.onData = (str, _) => response += str;
-    recordShell.onClose = () => {
+    this.recordShell.onData = (str, _) => response += str;
+    this.recordShell.onClose = () => {
       if (!this.tracingEndedSuccessfully(response)) {
         this.sendErrorMessage(response);
         this.state = AdbState.READY;
@@ -153,8 +153,20 @@ export class AdbRecordController implements RpcConsumerPort {
 
       this.sendMessage(
           this.generateChunkReadResponse(decoded, /* last */ true));
+      this.adb.disconnect();
       this.state = AdbState.READY;
     };
+  }
+
+  async disableTracing() {
+    console.assert(this.recordShell !== undefined);
+    if (!this.recordShell) return;
+    this.recordShell.onClose = () => {
+      this.sendErrorMessage('Recording interrupted by the user.');
+      this.adb.disconnect();
+    };
+    this.recordShell.close();
+    this.state = AdbState.READY;
   }
 
   generateChunkReadResponse(data: string, last = false): ReadBuffersResponse {

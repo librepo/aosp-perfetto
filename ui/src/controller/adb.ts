@@ -100,6 +100,15 @@ export class AdbOverWebUsb implements Adb {
     return new Promise<void>((resolve, _) => this.onConnected = resolve);
   }
 
+  async disconnect(): Promise<void> {
+    if (!this.dev) {
+      console.error('adb disconnect() called with no device connected');
+      return;
+    }
+    this.dev.close();
+    this.dev = undefined;
+  }
+
   async startAuthentication() {
     // USB connected, now let's authenticate.
     const VERSION =
@@ -363,7 +372,6 @@ export class AdbStreamImpl implements AdbStream {
     }
 
     this.adb.send('CLSE', this.localStreamId, this.remoteStreamId);
-    this.doClose();
   }
 
   async write(msg: string|Uint8Array) {
