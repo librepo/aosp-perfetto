@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f350435_860305a8",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T14:19:46Z",
+      "side": 1,
+      "message": "btw, another thing for the backlog: while a recording is in progress, we should probably disable all UI controls but the cancel/stop buttons (somehow) :)",
+      "range": {
+        "startLine": 773,
+        "startChar": 18,
+        "endLine": 773,
+        "endChar": 41
+      },
+      "revId": "f5bc4d2c98d725ea5172ea3f21a80723fce4da07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbb7849_8996f237",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T14:19:46Z",
+      "side": 1,
+      "message": "sounds like this is more of a \"cancel\" function right now. I think we should have that in addition to stop, but have a separate \"cancel recording\" button for that - and also support that in chrome later :)\n\nWhen we \"cancel\", we shouldn\u0027t grab the trace from the phone/chrome, but instead discard the trace data and make it so you can change the configuration \u0026 then click \"start\" again.",
+      "range": {
+        "startLine": 794,
+        "startChar": 55,
+        "endLine": 794,
+        "endChar": 59
+      },
+      "revId": "f5bc4d2c98d725ea5172ea3f21a80723fce4da07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b112fdc8_82e7effa",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T14:19:46Z",
+      "side": 1,
+      "message": "I\u0027d move the stop / cancel button(s) underneath the buffer status progress bar",
+      "range": {
+        "startLine": 797,
+        "startChar": 36,
+        "endLine": 797,
+        "endChar": 40
+      },
+      "revId": "f5bc4d2c98d725ea5172ea3f21a80723fce4da07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
