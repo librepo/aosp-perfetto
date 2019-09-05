@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "63379678_d9b5b81b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-05T10:38:30Z",
+      "side": 1,
+      "message": "Mention TestFtraceProducer",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "b76a41a0be111ea17e4d796f0cdb4cdde2066049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e6c0fe9_144c3d79",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 1
