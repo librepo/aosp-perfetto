@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "638fed99_00c5bab4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-09-05T18:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cab1d054_63a6a3e6",
+      "range": {
+        "startLine": 614,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 5
+      },
+      "revId": "731e012b4b78d62054da05e906e7767e63ae91c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1eeeb7d_8295b43d",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7e66c339_7eeeae0f",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-09-05T18:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1eeeb7d_8295b43d",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 623,
+        "endChar": 37
+      },
+      "revId": "731e012b4b78d62054da05e906e7767e63ae91c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c9674e8_03e576a6",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-05T09:51:05Z",
       "side": 1,
       "message": "bounds checking: \u0026\u0026 maybe_callsite_is \u003c callsites.size()",
+      "range": {
+        "startLine": 629,
+        "startChar": 11,
+        "endLine": 629,
+        "endChar": 33
+      },
+      "revId": "731e012b4b78d62054da05e906e7767e63ae91c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3996152_4b1c4f63",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-09-05T18:08:54Z",
+      "side": 1,
+      "message": "Do we really want/need more than DCHECKs here? Like, shouldn\u0027t the data inserted into these structs always be valid or there\u0027d be a bug in ProtoTraceParser etc?",
+      "parentUuid": "6c9674e8_03e576a6",
       "range": {
         "startLine": 629,
         "startChar": 11,
