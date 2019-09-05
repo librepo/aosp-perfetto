@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8ad5cd0_b5013a52",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "In my todo list! (:",
+      "parentUuid": "6f350435_860305a8",
+      "range": {
+        "startLine": 773,
+        "startChar": 18,
+        "endLine": 773,
+        "endChar": 41
+      },
+      "revId": "f5bc4d2c98d725ea5172ea3f21a80723fce4da07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcbb7849_8996f237",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c7d7755a_dba93c14",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "Now it is implemented as a proper stop, that fetches the data. In another cl I will implement the cancel (in a general way: stopping and dropping the data)",
+      "parentUuid": "fcbb7849_8996f237",
+      "range": {
+        "startLine": 794,
+        "startChar": 55,
+        "endLine": 794,
+        "endChar": 59
+      },
+      "revId": "f5bc4d2c98d725ea5172ea3f21a80723fce4da07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b112fdc8_82e7effa",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "f5bc4d2c98d725ea5172ea3f21a80723fce4da07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c18f112_9665fd4a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "in my todo list for another cl (:",
+      "parentUuid": "b112fdc8_82e7effa",
+      "range": {
+        "startLine": 797,
+        "startChar": 36,
+        "endLine": 797,
+        "endChar": 40
+      },
+      "revId": "f5bc4d2c98d725ea5172ea3f21a80723fce4da07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

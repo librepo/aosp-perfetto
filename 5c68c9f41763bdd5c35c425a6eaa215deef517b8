@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f5a8537_5715f89a",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b60e52_eb33b427",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 22
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0e31bdb_d5c88c37",
         "filename": "ui/src/controller/adb.ts",
         "patchSetId": 2
@@ -71,6 +95,77 @@
     },
     {
       "key": {
+        "uuid": "a978f3c8_2b4f62f4",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0e31bdb_d5c88c37",
+      "range": {
+        "startLine": 251,
+        "startChar": 31,
+        "endLine": 251,
+        "endChar": 32
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55f9032a_7bc45b25",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10088961_5dba3966",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "590e1d8a_c4de8706",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "remove undefined",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f36bdbd0_097543e3",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 2
@@ -114,6 +209,54 @@
       "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d4698b_fc1f79cd",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f36bdbd0_097543e3",
+      "range": {
+        "startLine": 168,
+        "startChar": 57,
+        "endLine": 168,
+        "endChar": 58
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f2c2faa_aa95e15e",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T22:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71bbb1b7_81882f22",
+      "range": {
+        "startLine": 168,
+        "startChar": 39,
+        "endLine": 168,
+        "endChar": 41
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
