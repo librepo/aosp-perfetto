@@ -28,14 +28,16 @@ namespace tables {
 #define PERFETTO_TP_TRACK_TABLE_DEF(NAME, PARENT, C) \
   NAME(TrackTable)                                   \
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                  \
-  C(StringPool::Id, name)
+  C(StringPool::Id, name)                            \
+  C(TrackScope, scope)                               \
+  C(base::Optional<uint32_t>, scope_upid)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
 
 #define PERFETTO_TP_GPU_TRACKS_DEF(NAME, PARENT, C) \
   NAME(GpuTrackTable)                               \
   PARENT(PERFETTO_TP_TRACK_TABLE_DEF, C)            \
-  C(StringPool::Id, scope)                          \
+  C(StringPool::Id, gpu_scope)                      \
   C(base::Optional<int64_t>, context_id)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_GPU_TRACKS_DEF);

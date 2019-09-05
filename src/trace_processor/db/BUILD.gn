@@ -20,6 +20,7 @@ source_set("lib") {
     "bit_vector.h",
     "column.cc",
     "column.h",
+    "custom_types.h",
     "row_map.cc",
     "row_map.h",
     "sparse_vector.h",
