@@ -2,7 +2,6 @@
   "include": [
     "src/**/*.ts"
   ],
-  "exclude": [],
   "rules": {
     "array-type": [true, "array-simple"],
     "arrow-return-shorthand": true,
@@ -67,5 +66,8 @@
        "check-decl",
        "check-operator"
     ]
+  },
+  "jsRules" :{
+    "no-empty": true
   }
 }
