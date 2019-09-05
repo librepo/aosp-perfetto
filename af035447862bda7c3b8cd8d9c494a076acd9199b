@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6624f6cc_7c00fd22",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T21:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70dbbebb_e8628375",
+      "range": {
+        "startLine": 147,
+        "startChar": 15,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "af035447862bda7c3b8cd8d9c494a076acd9199b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f9d93c3_212da511",
         "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "af035447862bda7c3b8cd8d9c494a076acd9199b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecba0e74_133b7bf4",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T21:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9d93c3_212da511",
+      "revId": "af035447862bda7c3b8cd8d9c494a076acd9199b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "af035447862bda7c3b8cd8d9c494a076acd9199b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069b324c_64591023",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T21:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8da1a0_f278130b",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "revId": "af035447862bda7c3b8cd8d9c494a076acd9199b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
