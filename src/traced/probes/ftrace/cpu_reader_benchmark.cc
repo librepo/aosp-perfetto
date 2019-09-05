@@ -300,6 +300,9 @@ using perfetto::protos::pbzero::FtraceEventBundle;
 using protozero::ScatteredStreamWriter;
 using protozero::ScatteredStreamWriterNullDelegate;
 
+// TODO(rsavitski): add benchmark with sched_compact enabled (though its
+// performance is even more dependent on the specifics of the tracing page
+// stream).
 static void BM_ParsePageFullOfSchedSwitch(benchmark::State& state) {
   const ExamplePage* test_case = &g_full_page_sched_switch;
 
@@ -314,10 +317,18 @@ static void BM_ParsePageFullOfSchedSwitch(benchmark::State& state) {
   filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 
+  perfetto::SchedCompactSessionState sched_compact_session =
+      perfetto::SchedCompactSessionState::ConstructDisabledForTest();
+  perfetto::SchedCompactBundleState sched_compact_bundle;
   FtraceMetadata metadata{};
   while (state.KeepRunning()) {
     writer.Reset(&stream);
-    CpuReader::ParsePage(page.get(), &filter, &writer, table, &metadata);
+    const uint8_t* parse_pos = page.get();
+    auto page_header =
+        CpuReader::ParsePageHeader(&parse_pos, table->page_header_size_len());
+    CpuReader::ParsePage(page.get(), parse_pos, &page_header.value(), &filter,
+                         table, &sched_compact_session, &sched_compact_bundle,
+                         &writer, &metadata);
     metadata.Clear();
   }
 }

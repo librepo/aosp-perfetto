@@ -139,6 +139,8 @@ source_set("ftrace") {
     "ftrace_stats.h",
     "proto_translation_table.cc",
     "proto_translation_table.h",
+    "sched_compact.cc",
+    "sched_compact.h",
   ]
 }
 
