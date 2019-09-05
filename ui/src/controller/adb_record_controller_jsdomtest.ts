@@ -14,13 +14,28 @@
 
 import {dingus} from 'dingusjs';
 
+import {perfetto} from '../gen/protos';
 import {AdbStream, MockAdb, MockAdbStream} from './adb_interfaces';
 import {AdbRecordController} from './adb_record_controller';
+import {ConsumerPortListener} from './record_controller_interfaces';
 
-const mainCallback = jest.fn();
+function generateMockConsumerPortListener(): ConsumerPortListener {
+  return {
+    onConsumerPortResponse: jest.fn(),
+    onError: jest.fn(),
+    onStatus: jest.fn()
+  };
+}
+const mainCallback = generateMockConsumerPortListener();
 const adbMock = new MockAdb();
 const adbController = new AdbRecordController(adbMock, mainCallback);
 const mockIntArray = new Uint8Array();
+
+const enableTracingRequest = new perfetto.protos.EnableTracingRequest();
+enableTracingRequest.traceConfig = new perfetto.protos.TraceConfig();
+const enableTracingRequestProto =
+    perfetto.protos.EnableTracingRequest.encode(enableTracingRequest).finish();
+
 
 test('handleCommand', () => {
   adbController.findDevice = () => {
@@ -44,7 +59,7 @@ test('handleCommand', () => {
 });
 
 test('enableTracing', async () => {
-  const mainCallback = jest.fn();
+  const mainCallback = generateMockConsumerPortListener();
   const adbMock = new MockAdb();
   const adbController = new AdbRecordController(adbMock, mainCallback);
 
@@ -71,13 +86,11 @@ test('enableTracing', async () => {
 
   adbController.generateStartTracingCommand = (_) => 'CMD';
 
-  await adbController.enableTracing(mockIntArray);
+  await adbController.enableTracing(enableTracingRequestProto);
   expect(adbShell).toBeCalledWith('CMD');
   expect(findDevice).toHaveBeenCalledTimes(1);
   expect(connectToDevice).toHaveBeenCalledTimes(1);
-  // Two messages: RecordControllerStatus asking for allow the debug, and
-  // another status to clear that message.
-  expect(sendMessage).toHaveBeenCalledTimes(2);
+  expect(sendMessage).toHaveBeenCalledTimes(0);
 
 
   stream.onData('starting tracing Wrote 123 bytes', mockIntArray);
