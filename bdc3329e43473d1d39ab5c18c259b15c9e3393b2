@@ -16,6 +16,24 @@
       "revId": "bdc3329e43473d1d39ab5c18c259b15c9e3393b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8350e8b6_80aa61de",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-05T09:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b788203_b1822a8d",
+      "revId": "bdc3329e43473d1d39ab5c18c259b15c9e3393b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
