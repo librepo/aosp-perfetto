@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {stringToUint8Array} from '../controller/record_controller';
 import {ChromeTracingController} from './chrome_tracing_controller';
 
 let chromeTraceController: ChromeTracingController|undefined = undefined;
@@ -24,14 +25,21 @@ chrome.runtime.onConnectExternal.addListener(port => {
 });
 
 function onUIMessage(
-    message: {method: string, traceConfig: Uint8Array},
-    port: chrome.runtime.Port) {
+    message: {method: string, requestData: string}, port: chrome.runtime.Port) {
   if (message.method === 'ExtensionVersion') {
     port.postMessage({version: chrome.runtime.getManifest().version});
     return;
   }
-  // In the future, more targets will be supported.
-  if (chromeTraceController) chromeTraceController.onMessage(message);
+  console.assert(chromeTraceController !== undefined);
+  if (!chromeTraceController) return;
+  // This conversion from string to Uint8Array is needed because passing
+  // arraybuffers through a chrome.runtime.port seems to be not well supported.
+  // (the ArrayBuffer is converted in an object with keys like "0","1",.., so it
+  // is not an ArrayBuffer anymore).
+  const requestDataArray: Uint8Array = message.requestData ?
+      stringToUint8Array(message.requestData) :
+      new Uint8Array();
+  chromeTraceController.handleCommand(message.method, requestDataArray);
 }
 
 function enableOnlyOnPerfettoHost() {
