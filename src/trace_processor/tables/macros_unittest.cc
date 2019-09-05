@@ -49,12 +49,12 @@ TEST(TableMacrosUnittest, InsertParent) {
   TestEventTable event(&pool, nullptr);
   TestSliceTable slice(&pool, &event);
 
-  uint32_t id = event.Insert(100, 0);
+  uint32_t id = event.Insert(TestEventTable::Row(100, 0));
   ASSERT_EQ(id, 0u);
   ASSERT_EQ(event.ts()[0], 100);
   ASSERT_EQ(event.arg_set_id()[0], 0);
 
-  id = slice.Insert(200, 123, 10, 0);
+  id = slice.Insert(TestSliceTable::Row(200, 123, 10, 0));
   ASSERT_EQ(id, 1u);
 
   ASSERT_EQ(event.ts()[1], 200);
@@ -64,7 +64,7 @@ TEST(TableMacrosUnittest, InsertParent) {
   ASSERT_EQ(slice.dur()[0], 10);
   ASSERT_EQ(slice.depth()[0], 0);
 
-  id = slice.Insert(210, 456, base::nullopt, 0);
+  id = slice.Insert(TestSliceTable::Row(210, 456, base::nullopt, 0));
   ASSERT_EQ(id, 2u);
 
   ASSERT_EQ(event.ts()[2], 210);
@@ -81,11 +81,12 @@ TEST(TableMacrosUnittest, InsertChild) {
   TestSliceTable slice(&pool, &event);
   TestCpuSliceTable cpu_slice(&pool, &slice);
 
-  event.Insert(100, 0);
-  slice.Insert(200, 123, 10, 0);
+  event.Insert(TestEventTable::Row(100, 0));
+  slice.Insert(TestSliceTable::Row(200, 123, 10, 0));
 
   auto reason = pool.InternString("R");
-  uint32_t id = cpu_slice.Insert(205, 456, 5, 1, 4, 1024, reason);
+  uint32_t id =
+      cpu_slice.Insert(TestCpuSliceTable::Row(205, 456, 5, 1, 4, 1024, reason));
   ASSERT_EQ(id, 2u);
   ASSERT_EQ(event.ts()[2], 205);
   ASSERT_EQ(event.arg_set_id()[2], 456);
