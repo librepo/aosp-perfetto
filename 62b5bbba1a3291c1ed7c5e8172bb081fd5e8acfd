@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9fdb076_aaaab1cc",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-05T14:27:36Z",
+      "side": 1,
+      "message": "Currently it shows the ts when hovering the track shell, ideally the label would never move further left than the start of the trace.",
+      "revId": "62b5bbba1a3291c1ed7c5e8172bb081fd5e8acfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
