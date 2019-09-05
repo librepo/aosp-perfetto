@@ -19,12 +19,15 @@
 namespace perfetto {
 namespace trace_processor {
 
-BitVector::BitVector(uint32_t count, bool value) : inner_(count, value) {}
-
-BitVector::BitVector(std::vector<bool> inner) : inner_(std::move(inner)) {}
+BitVector::BitVector(uint32_t count, bool value) {
+  Resize(count, value);
+}
 
 BitVector BitVector::Copy() const {
-  return BitVector(inner_);
+  BitVector bv;
+  bv.inner_ = inner_;
+  bv.size_ = size_;
+  return bv;
 }
 
 }  // namespace trace_processor
