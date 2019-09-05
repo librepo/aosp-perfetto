@@ -27,6 +27,22 @@
 
 namespace perfetto {
 namespace profiling {
+namespace {
+int HeapTrackerLogFD() {
+  static int fd =
+      open("/data/local/tmp/heaptracker.log", O_WRONLY | O_CREAT | O_TRUNC);
+  return fd;
+}
+std::string ToHex(const std::string& build_id) {
+  std::string hex_build_id(2 * build_id.size() + 1, ' ');
+  for (size_t i = 0; i < build_id.size(); ++i)
+    snprintf(&(hex_build_id[2 * i]), 3, "%02hhx", build_id[i]);
+  // Remove the trailing nullbyte.
+  hex_build_id.resize(2 * build_id.size());
+  return hex_build_id;
+}
+
+}  // namespace
 
 void HeapTracker::RecordMalloc(const std::vector<FrameData>& callstack,
                                uint64_t address,
@@ -34,6 +50,20 @@ void HeapTracker::RecordMalloc(const std::vector<FrameData>& callstack,
                                uint64_t alloc_size,
                                uint64_t sequence_number,
                                uint64_t timestamp) {
+  dprintf(HeapTrackerLogFD(), "%p RecordMalloc [", static_cast<void*>(this));
+  for (const FrameData& loc : callstack) {
+    dprintf(HeapTrackerLogFD(),
+            "%s %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64
+            " %s %s %" PRIu64 ",",
+            ToHex(loc.build_id).c_str(), loc.frame.map_exact_offset,
+            loc.frame.map_elf_start_offset, loc.frame.map_start,
+            loc.frame.map_end, loc.frame.map_load_bias,
+            ToHex(loc.frame.map_name).c_str(),
+            ToHex(loc.frame.function_name).c_str(), loc.frame.rel_pc);
+  }
+  fsync(HeapTrackerLogFD());
+
+  dprintf(HeapTrackerLogFD(), "]\n");
   auto it = allocations_.find(address);
   if (it != allocations_.end()) {
     Allocation& alloc = it->second;
@@ -144,6 +174,16 @@ uint64_t HeapTracker::GetMaxForTesting(const std::vector<FrameData>& stack) {
   }
   const CallstackAllocations& alloc = it->second;
   return alloc.value.retain_max.max;
+}
+
+void HeapTracker::RecordFree(uint64_t address,
+                             uint64_t sequence_number,
+                             uint64_t timestamp) {
+  dprintf(HeapTrackerLogFD(),
+          "%p RecordFree %" PRIu64 " %" PRIu64 " %" PRIu64 "\n",
+          reinterpret_cast<void*>(this), address, sequence_number, timestamp);
+  fsync(HeapTrackerLogFD());
+  RecordOperation(sequence_number, {address, timestamp});
 }
 
 GlobalCallstackTrie::Node* GlobalCallstackTrie::GetOrCreateChild(

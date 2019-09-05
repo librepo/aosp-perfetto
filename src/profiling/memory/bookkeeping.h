@@ -292,9 +292,7 @@ class HeapTracker {
 
   void RecordFree(uint64_t address,
                   uint64_t sequence_number,
-                  uint64_t timestamp) {
-    RecordOperation(sequence_number, {address, timestamp});
-  }
+                  uint64_t timestamp);
 
   uint64_t committed_timestamp() { return committed_timestamp_; }
   uint64_t max_timestamp() { return max_timestamp_; }
