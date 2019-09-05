@@ -15,8 +15,11 @@
 import {Adb, AdbStream} from './adb_interfaces';
 import {ConsumerPortResponse, ReadBuffersResponse} from './consumer_port_types';
 import {globals} from './globals';
-
-import {uint8ArrayToBase64, extractTraceConfig} from './record_controller';
+import {
+  extractDurationFromTraceConfig,
+  extractTraceConfig,
+  uint8ArrayToBase64
+} from './record_controller';
 import {Consumer, RpcConsumerPort} from './record_controller_interfaces';
 
 
@@ -34,6 +37,7 @@ export class AdbConsumerPort implements RpcConsumerPort {
   private state = AdbState.READY;
   private adb: Adb;
   private device: USBDevice|undefined = undefined;
+  private recordShell?: AdbStream;
 
   constructor(adb: Adb, consumerPortListener: Consumer) {
     this.consumerPortListener = consumerPortListener;
@@ -61,8 +65,7 @@ export class AdbConsumerPort implements RpcConsumerPort {
         this.readBuffers();
         break;
       case 'DisableTracing':
-        // TODO(nicomazz): Implement disable tracing. The adb shell stream
-        // should be stopped somehow.
+        this.disableTracing();
         break;
       case 'FreeBuffers':  // no-op
       case 'GetTraceStats':
@@ -93,8 +96,9 @@ export class AdbConsumerPort implements RpcConsumerPort {
       }
 
       await this.startRecording(traceConfigProto);
-      this.sendStatus('Recording in progress...');
-
+      const duration = extractDurationFromTraceConfig(traceConfigProto);
+      this.sendStatus(`Recording in progress${
+          duration ? ' for ' + duration.toString() + ' ms' : ''}...`);
     } catch (e) {
       this.sendErrorMessage(e.message);
     }
@@ -103,10 +107,10 @@ export class AdbConsumerPort implements RpcConsumerPort {
   async startRecording(configProto: Uint8Array) {
     this.state = AdbState.RECORDING;
     const recordCommand = this.generateStartTracingCommand(configProto);
-    const recordShell: AdbStream = await this.adb.shell(recordCommand);
+    this.recordShell = await this.adb.shell(recordCommand);
     let response = '';
-    recordShell.onData = (str, _) => response += str;
-    recordShell.onClose = () => {
+    this.recordShell.onData = (str, _) => response += str;
+    this.recordShell.onClose = () => {
       if (!this.tracingEndedSuccessfully(response)) {
         this.sendErrorMessage(response);
         this.state = AdbState.READY;
@@ -152,8 +156,23 @@ export class AdbConsumerPort implements RpcConsumerPort {
 
       this.sendMessage(
           this.generateChunkReadResponse(decoded, /* last */ true));
+      this.adb.disconnect();
       this.state = AdbState.READY;
     };
+  }
+
+  async disableTracing() {
+    console.assert(this.recordShell !== undefined);
+    if (!this.recordShell) return;
+    const pid =
+        await this.adb.shellOutput(`ps -A | grep perfetto  | awk '{print $2}'`);
+    if (!pid) {
+      console.log('Perfetto pid not found');
+      return;
+    }
+    // Killing the process in this way still save the output file.
+    const killOutput = await this.adb.shellOutput(`kill -SIGINT ${pid}`);
+    console.assert(killOutput === undefined);
   }
 
   generateChunkReadResponse(data: string, last = false): ReadBuffersResponse {
