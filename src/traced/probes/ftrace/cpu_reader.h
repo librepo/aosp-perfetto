@@ -36,6 +36,7 @@
 #include "perfetto/protozero/message_handle.h"
 #include "src/traced/probes/ftrace/ftrace_metadata.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
+#include "src/traced/probes/ftrace/sched_compact.h"
 
 namespace perfetto {
 
@@ -60,8 +61,9 @@ class CpuReader {
     bool lost_events;
   };
 
-  CpuReader(const ProtoTranslationTable* table,
-            size_t cpu,
+  CpuReader(size_t cpu,
+            const ProtoTranslationTable* table,
+            const SchedCompactSessionState* sched_compact_session_state,
             base::ScopedFile trace_fd);
   ~CpuReader();
 
@@ -160,11 +162,16 @@ class CpuReader {
   // run time (e.g. field offset and size) information necessary to do this.
   // The table is initialized once at start time by the ftrace controller
   // which passes it to the CpuReader which passes it here.
-  static size_t ParsePage(const uint8_t* ptr,
-                          const EventFilter*,
-                          protos::pbzero::FtraceEventBundle*,
-                          const ProtoTranslationTable* table,
-                          FtraceMetadata*);
+  static size_t ParsePage(
+      const uint8_t* start_of_page,
+      const uint8_t* start_of_payload,
+      const PageHeader* page_header,
+      const EventFilter* filter,
+      const ProtoTranslationTable* table,
+      const SchedCompactSessionState* sched_compact_session_state,
+      SchedCompactBundleState* sched_compact_bundle_state,
+      FtraceEventBundle* bundle,
+      FtraceMetadata* metadata);
 
   // Parse a single raw ftrace event beginning at |start| and ending at |end|
   // and write it into the provided bundle as a proto.
@@ -186,6 +193,15 @@ class CpuReader {
                          protozero::Message* message,
                          FtraceMetadata* metadata);
 
+  // Parse a sched_switch event according to pre-validated format, and buffer
+  // the individual fields in the given compact encoding batch.
+  static void ParseSchedSwitchCompact(
+      const uint8_t* start,
+      uint64_t timestamp,
+      const SchedCompactSessionState* session_state,
+      SchedCompactBundleState* bundle_state,
+      FtraceMetadata* metadata);
+
  private:
   CpuReader(const CpuReader&) = delete;
   CpuReader& operator=(const CpuReader&) = delete;
@@ -200,8 +216,9 @@ class CpuReader {
       bool first_batch_in_cycle,
       const std::set<FtraceDataSource*>& started_data_sources);
 
-  const ProtoTranslationTable* const table_;
   const size_t cpu_;
+  const ProtoTranslationTable* const table_;
+  const SchedCompactSessionState* const sched_compact_session_state_;
   base::ScopedFile trace_fd_;
 };
 

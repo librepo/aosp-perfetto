@@ -17,11 +17,8 @@
 #include "src/traced/probes/ftrace/cpu_reader.h"
 
 #include <signal.h>
-
 #include <dirent.h>
-#include <map>
-#include <queue>
-#include <string>
+
 #include <utility>
 
 #include "perfetto/base/build_config.h"
@@ -32,15 +29,19 @@
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
-
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/ftrace/generic.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
-
 namespace {
+
+// If the sched_compact buffer accumulates more unique strings, the reader will
+// flush it to reset the interning state (and make it cheap again).
+// This is not an exact cap, since we check only at tracing page boundaries.
+// TODO(rsavitski): consider making part of sched_compact config.
+constexpr size_t kSchedCompactInternerThreshold = 64;
 
 // For further documentation of these constants see the kernel source:
 // linux/include/linux/ring_buffer.h
@@ -102,6 +103,29 @@ bool ReadDataLoc(const uint8_t* start,
   return true;
 }
 
+template <typename T>
+T ReadValue(const uint8_t* ptr) {
+  T t;
+  memcpy(&t, reinterpret_cast<const void*>(ptr), sizeof(T));
+  return t;
+}
+
+// Reads a signed ftrace value as an int64_t, sign extending if necessary.
+static int64_t ReadSignedFtraceValue(const uint8_t* ptr,
+                                     FtraceFieldType ftrace_type) {
+  if (ftrace_type == kFtraceInt32) {
+    int32_t value;
+    memcpy(&value, reinterpret_cast<const void*>(ptr), sizeof(value));
+    return int64_t(value);
+  }
+  if (ftrace_type == kFtraceInt64) {
+    int64_t value;
+    memcpy(&value, reinterpret_cast<const void*>(ptr), sizeof(value));
+    return value;
+  }
+  PERFETTO_FATAL("unexpected ftrace type");
+}
+
 bool SetBlocking(int fd, bool is_blocking) {
   int flags = fcntl(fd, F_GETFL, 0);
   flags = (is_blocking) ? (flags & ~O_NONBLOCK) : (flags | O_NONBLOCK);
@@ -112,10 +136,15 @@ bool SetBlocking(int fd, bool is_blocking) {
 
 using protos::pbzero::GenericFtraceEvent;
 
-CpuReader::CpuReader(const ProtoTranslationTable* table,
-                     size_t cpu,
-                     base::ScopedFile trace_fd)
-    : table_(table), cpu_(cpu), trace_fd_(std::move(trace_fd)) {
+CpuReader::CpuReader(
+    size_t cpu,
+    const ProtoTranslationTable* table,
+    const SchedCompactSessionState* sched_compact_session_state,
+    base::ScopedFile trace_fd)
+    : cpu_(cpu),
+      table_(table),
+      sched_compact_session_state_(sched_compact_session_state),
+      trace_fd_(std::move(trace_fd)) {
   PERFETTO_CHECK(trace_fd_);
   PERFETTO_CHECK(SetBlocking(*trace_fd_, false));
 }
@@ -229,26 +258,67 @@ size_t CpuReader::ReadAndProcessBatch(
     }
   }  // end of metatrace::FTRACE_CPU_READ_BATCH
 
-  // Parse the pages and write to the trace for of all relevant data
+  // Parse the pages and write to the trace for all relevant data
   // sources.
-  for (size_t i = 0; i < pages_read; i++) {
-    uint8_t* curr_page = parsing_buf + (i * base::kPageSize);
-    for (FtraceDataSource* data_source : started_data_sources) {
-      auto packet = data_source->trace_writer()->NewTracePacket();
-      auto* bundle = packet->set_ftrace_events();
-      auto* metadata = data_source->mutable_metadata();
-      auto* filter = data_source->event_filter();
+  if (pages_read == 0)
+    return pages_read;
 
-      // Note: The fastpath in proto_trace_parser.cc speculates on the fact
-      // that the cpu field is the first field of the proto message. If this
-      // changes, change proto_trace_parser.cc accordingly.
-      bundle->set_cpu(static_cast<uint32_t>(cpu_));
+  for (FtraceDataSource* data_source : started_data_sources) {
+    // Begin an FtraceEventBundle, and allocate the buffer for compact scheduler
+    // events (which will be unused if the compact option isn't enabled).
+    SchedCompactBundleState sched_compact;
+    auto packet = data_source->trace_writer()->NewTracePacket();
+    auto* bundle = packet->set_ftrace_events();
+    auto* metadata = data_source->mutable_metadata();
+    auto* filter = data_source->event_filter();
 
-      size_t evt_size = ParsePage(curr_page, filter, bundle, table_, metadata);
+    // Note: The fastpath in proto_trace_parser.cc speculates on the fact
+    // that the cpu field is the first field of the proto message. If this
+    // changes, change proto_trace_parser.cc accordingly.
+    bundle->set_cpu(static_cast<uint32_t>(cpu_));
+
+    for (size_t i = 0; i < pages_read; i++) {
+      const uint8_t* curr_page = parsing_buf + (i * base::kPageSize);
+      const uint8_t* curr_page_end = curr_page + base::kPageSize;
+      const uint8_t* parse_pos = curr_page;
+      base::Optional<PageHeader> page_header =
+          ParsePageHeader(&parse_pos, table_->page_header_size_len());
+      PERFETTO_DCHECK(page_header.has_value() && parse_pos < curr_page_end);
+      if (!page_header.has_value() || parse_pos >= curr_page_end)
+        break;
+
+      // Start a new bundle if either:
+      // * The page we're about to read indicates that there was a kernel ring
+      //   buffer overrun since our last read from that per-cpu buffer. We have
+      //   a single |lost_events| field per bundle, so start a new one.
+      // * The sched_compact buffer is holding more unique interned strings than
+      //   a threshold (making processing of each compact event more expensive).
+      //   Flush the buffer to reset the interning state.
+      if (page_header->lost_events ||
+          (sched_compact_session_state_->enabled() &&
+           sched_compact.interned_switch_comms_size() >
+               kSchedCompactInternerThreshold)) {
+        if (sched_compact_session_state_->enabled())
+          sched_compact.WriteAndReset(bundle);
+        packet->Finalize();
+        packet = data_source->trace_writer()->NewTracePacket();
+        bundle = packet->set_ftrace_events();
+        bundle->set_cpu(static_cast<uint32_t>(cpu_));
+        if (page_header->lost_events)
+          bundle->set_lost_events(true);
+      }
+
+      size_t evt_size = ParsePage(curr_page, parse_pos, &page_header.value(),
+                                  filter, table_, sched_compact_session_state_,
+                                  &sched_compact, bundle, metadata);
       PERFETTO_DCHECK(evt_size);
-      bundle->set_lost_events(metadata->lost_events);
     }
-  }
+
+    if (sched_compact_session_state_->enabled()) {
+      sched_compact.WriteAndReset(bundle);
+    }
+  }  // for (FtraceDataSource* data_source : started_data_sources)
+
   return pages_read;
 }
 
@@ -309,22 +379,20 @@ base::Optional<CpuReader::PageHeader> CpuReader::ParsePageHeader(
 // binary ftrace events. See |ParsePageHeader| for the format of the earlier.
 //
 // This method is deliberately static so it can be tested independently.
-size_t CpuReader::ParsePage(const uint8_t* ptr,
-                            const EventFilter* filter,
-                            FtraceEventBundle* bundle,
-                            const ProtoTranslationTable* table,
-                            FtraceMetadata* metadata) {
-  const uint8_t* const start_of_page = ptr;
-  const uint8_t* const end_of_page = ptr + base::kPageSize;
-
-  auto page_header = ParsePageHeader(&ptr, table->page_header_size_len());
-  if (!page_header.has_value())
-    return 0;
-
-  // ParsePageHeader advances |ptr| to point past the end of the header.
-
-  metadata->lost_events = static_cast<uint32_t>(page_header->lost_events);
+size_t CpuReader::ParsePage(
+    const uint8_t* start_of_page,
+    const uint8_t* start_of_payload,
+    const PageHeader* page_header,
+    const EventFilter* filter,
+    const ProtoTranslationTable* table,
+    const SchedCompactSessionState* sched_compact_session_state,
+    SchedCompactBundleState* sched_compact_bundle_state,
+    FtraceEventBundle* bundle,
+    FtraceMetadata* metadata) {
+  const uint8_t* const end_of_page = start_of_page + base::kPageSize;
+  const uint8_t* ptr = start_of_payload;
   const uint8_t* const end = ptr + page_header->size;
+
   if (end > end_of_page)
     return 0;
 
@@ -396,7 +464,17 @@ size_t CpuReader::ParsePage(const uint8_t* ptr,
         uint16_t ftrace_event_id;
         if (!ReadAndAdvance<uint16_t>(&ptr, end, &ftrace_event_id))
           return 0;
-        if (filter->IsEventEnabled(ftrace_event_id)) {
+
+        // Special-cased handling of some scheduler events when compact format
+        // is enabled.
+        if (sched_compact_session_state->enabled() &&
+            ftrace_event_id ==
+                sched_compact_session_state->sched_switch()->event_id) {
+          ParseSchedSwitchCompact(start, timestamp, sched_compact_session_state,
+                                  sched_compact_bundle_state, metadata);
+
+        } else if (filter->IsEventEnabled(ftrace_event_id)) {
+          // Parse all other types of enabled events.
           protos::pbzero::FtraceEvent* event = bundle->add_event();
           event->set_timestamp(timestamp);
           if (!ParseEvent(ftrace_event_id, start, next, table, event, metadata))
@@ -408,7 +486,7 @@ size_t CpuReader::ParsePage(const uint8_t* ptr,
       }
     }
   }
-  return static_cast<size_t>(ptr - start_of_page);
+  return static_cast<size_t>(ptr - start_of_payload);
 }
 
 // |start| is the start of the current event.
@@ -440,7 +518,8 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
       message->BeginNestedMessage<protozero::Message>(info.proto_field_id);
 
   // Parse generic event.
-  if (info.proto_field_id == protos::pbzero::FtraceEvent::kGenericFieldNumber) {
+  if (PERFETTO_UNLIKELY(info.proto_field_id ==
+                        protos::pbzero::FtraceEvent::kGenericFieldNumber)) {
     nested->AppendString(GenericFtraceEvent::kEventNameFieldNumber, info.name);
     for (const Field& field : info.fields) {
       auto generic_field = nested->BeginNestedMessage<protozero::Message>(
@@ -554,6 +633,40 @@ bool CpuReader::ParseField(const Field& field,
       return true;
   }
   PERFETTO_FATAL("Not reached");  // For gcc
+}
+
+// Parse a sched_switch event according to pre-validated format, and buffer the
+// individual fields in the current compact batch. See the code populating
+// |SchedSwitchFormat| for the assumptions made around the format, which this
+// code is closely tied to.
+// static
+void CpuReader::ParseSchedSwitchCompact(
+    const uint8_t* start,
+    uint64_t timestamp,
+    const SchedCompactSessionState* session_state,
+    SchedCompactBundleState* bundle_state,
+    FtraceMetadata* metadata) {
+  const SchedSwitchFormat* const format = session_state->sched_switch();
+
+  bundle_state->AppendSwitchTimestamp(timestamp);
+
+  int32_t next_pid = ReadValue<int32_t>(start + format->next_pid_offset);
+  bundle_state->switch_next_pid()->Append(next_pid);
+  metadata->AddPid(next_pid);
+
+  int32_t next_prio = ReadValue<int32_t>(start + format->next_prio_offset);
+  bundle_state->switch_next_prio()->Append(next_prio);
+
+  // Varint encoding of int32 and int64 is the same, so treat the value as
+  // int64 after reading.
+  int64_t prev_state = ReadSignedFtraceValue(start + format->prev_state_offset,
+                                             format->prev_state_type);
+  bundle_state->switch_prev_state()->Append(prev_state);
+
+  // next_comm
+  const char* comm_ptr =
+      reinterpret_cast<const char*>(start + format->next_comm_offset);
+  bundle_state->InternSwitchNextComm(comm_ptr);
 }
 
 }  // namespace perfetto

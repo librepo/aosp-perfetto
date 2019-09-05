@@ -24,6 +24,7 @@
 #include <algorithm>
 
 #include "perfetto/ext/base/utils.h"
+#include "protos/perfetto/trace/ftrace/sched.pbzero.h"
 #include "src/traced/probes/ftrace/atrace_wrapper.h"
 
 namespace perfetto {
@@ -415,6 +416,13 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
     // (up to hundreds of ms).
     SetupClock(request);
     SetupBufferSize(request);
+
+    // Prepare state related to compact scheduler event encoding (if requested).
+    // Reject config if there were errors setting up (regardless of whether it
+    // was requested to be enabled).
+    if (!SetupSchedCompact(request)) {
+      return 0;
+    }
   } else {
     // Did someone turn ftrace off behind our back? If so give up.
     if (!active_configs_.empty() && !is_ftrace_enabled)
@@ -520,6 +528,7 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
     ftrace_->ClearTrace();
     if (current_state_.atrace_on)
       DisableAtrace();
+    current_state_.sched_compact.MarkDisabled();
   }
 
   return true;
@@ -560,6 +569,15 @@ void FtraceConfigMuxer::SetupBufferSize(const FtraceConfig& request) {
 
 size_t FtraceConfigMuxer::GetPerCpuBufferSizePages() {
   return current_state_.cpu_buffer_size_pages;
+}
+
+// Mutates |current_state_.sched_compact| to corespond to the compact scheduling
+// event configuration for this tracing session.
+// Returns true if there were errors setting up the state, regardless of whether
+// the compact format was enabled.
+bool FtraceConfigMuxer::SetupSchedCompact(const FtraceConfig& request) {
+  const Event* switch_event = table_->GetEvent({"sched", "sched_switch"});
+  return current_state_.sched_compact.SetupSession(request, switch_event);
 }
 
 void FtraceConfigMuxer::UpdateAtrace(const FtraceConfig& request) {
