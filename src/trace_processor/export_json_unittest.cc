@@ -72,8 +72,9 @@ TEST(ExportJsonTest, StorageWithOneSlice) {
   UniqueTid utid = storage.AddEmptyThread(kThreadID);
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(
-      kTimestamp, kDuration, utid, RefType::kRefUtid, cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(kTimestamp, kDuration, utid,
+                                            RefType::kRefUtid, cat_id, name_id,
+                                            0, 0, 0, kInvalidArgSetId);
   storage.mutable_thread_slices()->AddThreadSlice(
       0, kThreadTimestamp, kThreadDuration, kThreadInstructionCount,
       kThreadInstructionDelta);
@@ -117,8 +118,9 @@ TEST(ExportJsonTest, StorageWithOneUnfinishedSlice) {
   UniqueTid utid = storage.AddEmptyThread(kThreadID);
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(
-      kTimestamp, kDuration, utid, RefType::kRefUtid, cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(kTimestamp, kDuration, utid,
+                                            RefType::kRefUtid, cat_id, name_id,
+                                            0, 0, 0, kInvalidArgSetId);
   storage.mutable_thread_slices()->AddThreadSlice(
       0, kThreadTimestamp, kThreadDuration, kThreadInstructionCount,
       kThreadInstructionDelta);
@@ -179,8 +181,8 @@ TEST(ExportJsonTest, WrongRefType) {
   TraceStorage storage;
   StringId cat_id = storage.InternString("cat");
   StringId name_id = storage.InternString("name");
-  storage.mutable_nestable_slices()->AddSlice(0, 0, 0, RefType::kRefCpuId,
-                                              cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(0, 0, 0, RefType::kRefCpuId, cat_id,
+                                            name_id, 0, 0, 0, kInvalidArgSetId);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -344,8 +346,9 @@ TEST(ExportJsonTest, StorageWithArgs) {
   UniqueTid utid = storage.AddEmptyThread(0);
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
-                                              cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(0, 0, utid, RefType::kRefUtid,
+                                            cat_id, name_id, 0, 0, 0,
+                                            kInvalidArgSetId);
 
   StringId arg_key_id =
       storage.InternString(base::StringView("task.posted_from.file_name"));
@@ -355,7 +358,7 @@ TEST(ExportJsonTest, StorageWithArgs) {
   arg.key = arg_key_id;
   arg.value = Variadic::String(arg_value_id);
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
-  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_nestable_slices()->mutable_arg_set_id()->Set(0, 1);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -383,8 +386,9 @@ TEST(ExportJsonTest, StorageWithListArgs) {
   UniqueTid utid = storage.AddEmptyThread(0);
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
-                                              cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(0, 0, utid, RefType::kRefUtid,
+                                            cat_id, name_id, 0, 0, 0,
+                                            kInvalidArgSetId);
 
   StringId arg_flat_key_id =
       storage.InternString(base::StringView("debug.draw_duration_ms"));
@@ -401,7 +405,7 @@ TEST(ExportJsonTest, StorageWithListArgs) {
   arg1.key = arg_key1_id;
   arg1.value = Variadic::Real(kValues[1]);
   storage.mutable_args()->AddArgSet({arg0, arg1}, 0, 2);
-  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_nestable_slices()->mutable_arg_set_id()->Set(0, 1);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -432,8 +436,9 @@ TEST(ExportJsonTest, StorageWithMultiplePointerArgs) {
   UniqueTid utid = storage.AddEmptyThread(0);
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
-                                              cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(0, 0, utid, RefType::kRefUtid,
+                                            cat_id, name_id, 0, 0, 0,
+                                            kInvalidArgSetId);
 
   StringId arg_key0_id = storage.InternString(base::StringView("arg0"));
   StringId arg_key1_id = storage.InternString(base::StringView("arg1"));
@@ -446,7 +451,7 @@ TEST(ExportJsonTest, StorageWithMultiplePointerArgs) {
   arg1.key = arg_key1_id;
   arg1.value = Variadic::Pointer(kValue1);
   storage.mutable_args()->AddArgSet({arg0, arg1}, 0, 2);
-  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_nestable_slices()->mutable_arg_set_id()->Set(0, 1);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -475,8 +480,9 @@ TEST(ExportJsonTest, StorageWithObjectListArgs) {
   UniqueTid utid = storage.AddEmptyThread(0);
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
-                                              cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(0, 0, utid, RefType::kRefUtid,
+                                            cat_id, name_id, 0, 0, 0,
+                                            kInvalidArgSetId);
 
   StringId arg_flat_key_id = storage.InternString(base::StringView("a.b"));
   StringId arg_key0_id = storage.InternString(base::StringView("a[0].b"));
@@ -490,7 +496,7 @@ TEST(ExportJsonTest, StorageWithObjectListArgs) {
   arg1.key = arg_key1_id;
   arg1.value = Variadic::Integer(kValues[1]);
   storage.mutable_args()->AddArgSet({arg0, arg1}, 0, 2);
-  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_nestable_slices()->mutable_arg_set_id()->Set(0, 1);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -520,8 +526,9 @@ TEST(ExportJsonTest, StorageWithNestedListArgs) {
   UniqueTid utid = storage.AddEmptyThread(0);
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
-                                              cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(0, 0, utid, RefType::kRefUtid,
+                                            cat_id, name_id, 0, 0, 0,
+                                            kInvalidArgSetId);
 
   StringId arg_flat_key_id = storage.InternString(base::StringView("a"));
   StringId arg_key0_id = storage.InternString(base::StringView("a[0][0]"));
@@ -535,7 +542,7 @@ TEST(ExportJsonTest, StorageWithNestedListArgs) {
   arg1.key = arg_key1_id;
   arg1.value = Variadic::Integer(kValues[1]);
   storage.mutable_args()->AddArgSet({arg0, arg1}, 0, 2);
-  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_nestable_slices()->mutable_arg_set_id()->Set(0, 1);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -565,8 +572,9 @@ TEST(ExportJsonTest, StorageWithLegacyJsonArgs) {
   UniqueTid utid = storage.AddEmptyThread(0);
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(0, 0, utid, RefType::kRefUtid,
-                                              cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(0, 0, utid, RefType::kRefUtid,
+                                            cat_id, name_id, 0, 0, 0,
+                                            kInvalidArgSetId);
 
   StringId arg_key_id = storage.InternString(base::StringView("a"));
   StringId arg_value_id = storage.InternString(base::StringView("{\"b\":123}"));
@@ -575,7 +583,7 @@ TEST(ExportJsonTest, StorageWithLegacyJsonArgs) {
   arg.key = arg_key_id;
   arg.value = Variadic::Json(arg_value_id);
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
-  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_nestable_slices()->mutable_arg_set_id()->Set(0, 1);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -602,8 +610,9 @@ TEST(ExportJsonTest, InstantEvent) {
   TraceStorage storage;
   StringId cat_id = storage.InternString(base::StringView(kCategory));
   StringId name_id = storage.InternString(base::StringView(kName));
-  storage.mutable_nestable_slices()->AddSlice(
-      kTimestamp, 0, 0, RefType::kRefNoRef, cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(kTimestamp, 0, 0,
+                                            RefType::kRefNoRef, cat_id, name_id,
+                                            0, 0, 0, kInvalidArgSetId);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -640,16 +649,16 @@ TEST(ExportJsonTest, AsyncEvent) {
   TrackId track_id = storage.mutable_tracks()->AddTrack(name_id);
   storage.mutable_virtual_tracks()->AddVirtualTrack(
       track_id, VirtualTrackScope::kProcess, upid);
-  storage.mutable_nestable_slices()->AddSlice(kTimestamp, kDuration, track_id,
-                                              RefType::kRefTrack, cat_id,
-                                              name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(kTimestamp, kDuration, track_id,
+                                            RefType::kRefTrack, cat_id, name_id,
+                                            0, 0, 0, kInvalidArgSetId);
   StringId arg_key_id = storage.InternString(base::StringView(kArgName));
   TraceStorage::Args::Arg arg;
   arg.flat_key = arg_key_id;
   arg.key = arg_key_id;
   arg.value = Variadic::Integer(kArgValue);
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
-  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_nestable_slices()->mutable_arg_set_id()->Set(0, 1);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -701,9 +710,9 @@ TEST(ExportJsonTest, AsyncEventWithThreadTimestamp) {
   TrackId track_id = storage.mutable_tracks()->AddTrack(name_id);
   storage.mutable_virtual_tracks()->AddVirtualTrack(
       track_id, VirtualTrackScope::kProcess, upid);
-  auto slice_id = storage.mutable_nestable_slices()->AddSlice(
+  auto slice_id = storage.mutable_nestable_slices()->Insert(
       kTimestamp, kDuration, track_id, RefType::kRefTrack, cat_id, name_id, 0,
-      0, 0);
+      0, 0, kInvalidArgSetId);
   storage.mutable_virtual_track_slices()->AddVirtualTrackSlice(
       slice_id, kThreadTimestamp, kThreadDuration, 0, 0);
 
@@ -756,9 +765,9 @@ TEST(ExportJsonTest, UnfinishedAsyncEvent) {
   TrackId track_id = storage.mutable_tracks()->AddTrack(name_id);
   storage.mutable_virtual_tracks()->AddVirtualTrack(
       track_id, VirtualTrackScope::kProcess, upid);
-  auto slice_id = storage.mutable_nestable_slices()->AddSlice(
+  auto slice_id = storage.mutable_nestable_slices()->Insert(
       kTimestamp, kDuration, track_id, RefType::kRefTrack, cat_id, name_id, 0,
-      0, 0);
+      0, 0, kInvalidArgSetId);
   storage.mutable_virtual_track_slices()->AddVirtualTrackSlice(
       slice_id, kThreadTimestamp, kThreadDuration, 0, 0);
 
@@ -799,15 +808,16 @@ TEST(ExportJsonTest, AsyncInstantEvent) {
   TrackId track_id = storage.mutable_tracks()->AddTrack(name_id);
   storage.mutable_virtual_tracks()->AddVirtualTrack(
       track_id, VirtualTrackScope::kProcess, upid);
-  storage.mutable_nestable_slices()->AddSlice(
-      kTimestamp, 0, track_id, RefType::kRefTrack, cat_id, name_id, 0, 0, 0);
+  storage.mutable_nestable_slices()->Insert(kTimestamp, 0, track_id,
+                                            RefType::kRefTrack, cat_id, name_id,
+                                            0, 0, 0, kInvalidArgSetId);
   StringId arg_key_id = storage.InternString(base::StringView("arg_name"));
   TraceStorage::Args::Arg arg;
   arg.flat_key = arg_key_id;
   arg.key = arg_key_id;
   arg.value = Variadic::Integer(kArgValue);
   storage.mutable_args()->AddArgSet({arg}, 0, 1);
-  storage.mutable_nestable_slices()->set_arg_set_id(0, 1);
+  storage.mutable_nestable_slices()->mutable_arg_set_id()->Set(0, 1);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");

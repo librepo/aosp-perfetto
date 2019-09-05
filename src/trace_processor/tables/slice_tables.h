@@ -23,6 +23,22 @@ namespace perfetto {
 namespace trace_processor {
 namespace tables {
 
+#define PERFETTO_TP_SLICE_TABLE_DEF(NAME, PARENT, C) \
+  NAME(SliceTable)                                   \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                  \
+  C(int64_t, ts)                                     \
+  C(int64_t, dur)                                    \
+  C(int64_t, ref)                                    \
+  C(RefType, type)                                   \
+  C(StringPool::Id, category)                        \
+  C(StringPool::Id, name)                            \
+  C(uint8_t, depth)                                  \
+  C(int64_t, stack_id)                               \
+  C(int64_t, parent_stack_id)                        \
+  C(ArgSetId, arg_set_id)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_SLICE_TABLE_DEF);
+
 #define PERFETTO_TP_GPU_SLICES_DEF(NAME, PARENT, C) \
   NAME(GpuSliceTable)                               \
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                 \

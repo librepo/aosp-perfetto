@@ -26,6 +26,7 @@ source_set("lib") {
     "table.cc",
     "table.h",
     "typed_column.h",
+    "types.h",
   ]
   deps = [
     "../:common",

@@ -24,6 +24,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/row_map.h"
 #include "src/trace_processor/db/sparse_vector.h"
+#include "src/trace_processor/db/types.h"
 #include "src/trace_processor/string_pool.h"
 
 namespace perfetto {
@@ -59,10 +60,21 @@ class Table;
 // Represents a named, strongly typed list of data.
 class Column {
  public:
+  // Create a nullable uint8 Column.
+  // Note: |name| must be a long lived string.
+  Column(const char* name,
+         SparseVector<uint8_t>* storage,
+         Table* table,
+         uint32_t col_idx,
+         uint32_t row_map_idx)
+      : Column(name, ColumnType::kUint8, table, col_idx, row_map_idx) {
+    data_.uint8_sv = storage;
+  }
+
   // Create a nullable uint32 Column.
   // Note: |name| must be a long lived string.
   Column(const char* name,
-         const SparseVector<uint32_t>* storage,
+         SparseVector<uint32_t>* storage,
          Table* table,
          uint32_t col_idx,
          uint32_t row_map_idx)
@@ -73,7 +85,7 @@ class Column {
   // Create a nullable int64 Column.
   // Note: |name| must be a long lived string.
   Column(const char* name,
-         const SparseVector<int64_t>* storage,
+         SparseVector<int64_t>* storage,
          Table* table,
          uint32_t col_idx,
          uint32_t row_map_idx)
@@ -86,12 +98,23 @@ class Column {
   // TODO(lalitm): investigate changing this to a std::deque instead as
   // StringIds already have the concept of nullability in them.
   Column(const char* name,
-         const SparseVector<StringPool::Id>* storage,
+         SparseVector<StringPool::Id>* storage,
          Table* table,
          uint32_t col_idx,
          uint32_t row_map_idx)
       : Column(name, ColumnType::kString, table, col_idx, row_map_idx) {
     data_.string_sv = storage;
+  }
+
+  // Create a nullable reftype Column.
+  // Note: |name| must be a long lived string.
+  Column(const char* name,
+         SparseVector<RefType>* storage,
+         Table* table,
+         uint32_t col_idx,
+         uint32_t row_map_idx)
+      : Column(name, ColumnType::kRefType, table, col_idx, row_map_idx) {
+    data_.reftype_sv = storage;
   }
 
   // Create a Column has the same name and is backed by the same data as
@@ -122,9 +145,11 @@ class Column {
       // TODO(lalitm): investigate whether we could make this more efficient
       // by first checking the type of the column and comparing explicitly
       // based on that type.
+      case ColumnType::kUint8:
       case ColumnType::kUint32:
       case ColumnType::kInt64:
-      case ColumnType::kString: {
+      case ColumnType::kString:
+      case ColumnType::kRefType: {
         for (uint32_t i = 0; i < row_map().size(); i++) {
           if (Get(i) == value)
             return i;
@@ -162,15 +187,18 @@ class Column {
   // Returns the JoinKey for this Column.
   JoinKey join_key() const { return JoinKey{col_idx_}; }
 
+  uint32_t size() const { return row_map().size(); }
   const RowMap& row_map() const;
   const char* name() const { return name_; }
 
   SqlValue::Type type() const {
     switch (type_) {
+      case ColumnType::kUint8:
       case ColumnType::kUint32:
       case ColumnType::kInt64:
       case ColumnType::kId:
         return SqlValue::Type::kLong;
+      case ColumnType::kRefType:
       case ColumnType::kString:
         return SqlValue::Type::kString;
     }
@@ -180,32 +208,71 @@ class Column {
  protected:
   enum ColumnType {
     // Standard primitive types.
+    kUint8,
     kUint32,
     kInt64,
     kString,
+    kRefType,
 
     // Types generated on the fly.
     kId,
   };
 
   // See the bottom of this header file for the explicit instantiations of these
-  // function.
+  // functions.
   template <typename T>
   base::Optional<T> GetTyped(uint32_t row) const;
-  NullTermStringView GetString(uint32_t row) const;
+  NullTermStringView GetStringIdString(uint32_t row) const;
+  NullTermStringView GetRefTypeString(uint32_t row) const;
+
+  void SetTyped(uint32_t row, uint8_t value) {
+    PERFETTO_DCHECK(type_ == ColumnType::kUint8);
+    auto idx = row_map().Get(row);
+    data_.uint8_sv->Set(idx, value);
+  }
+
+  void SetTyped(uint32_t row, uint32_t value) {
+    PERFETTO_DCHECK(type_ == ColumnType::kUint32);
+    auto idx = row_map().Get(row);
+    data_.uint32_sv->Set(idx, value);
+  }
+
+  void SetTyped(uint32_t row, int64_t value) {
+    PERFETTO_DCHECK(type_ == ColumnType::kInt64);
+    auto idx = row_map().Get(row);
+    data_.int64_sv->Set(idx, value);
+  }
+
+  void SetTyped(uint32_t row, StringPool::Id value) {
+    PERFETTO_DCHECK(type_ == ColumnType::kString);
+    auto idx = row_map().Get(row);
+    data_.string_sv->Set(idx, value);
+  }
+
+  void SetTyped(uint32_t row, RefType value) {
+    PERFETTO_DCHECK(type_ == ColumnType::kRefType);
+    auto idx = row_map().Get(row);
+    data_.reftype_sv->Set(idx, value);
+  }
 
   const StringPool* string_pool_ = nullptr;
 
   ColumnType type_ = ColumnType::kInt64;
   union {
     // Valid when |type_| == ColumnType::kUint32.
-    const SparseVector<uint32_t>* uint32_sv;
+    SparseVector<uint8_t>* uint8_sv;
+
+    // Valid when |type_| == ColumnType::kUint32.
+    SparseVector<uint32_t>* uint32_sv;
 
     // Valid when |type_| == ColumnType::kInt64.
-    const SparseVector<int64_t>* int64_sv = nullptr;
+    SparseVector<int64_t>* int64_sv = nullptr;
+
+    // Valid when |type_| == ColumnType::kRefType.
+    SparseVector<RefType>* reftype_sv;
 
     // Valid when |type_| == ColumnType::kString.
-    const SparseVector<StringPool::Id>* string_sv;
+    SparseVector<StringPool::Id>* string_sv;
   } data_;
 
  private:
@@ -226,8 +293,15 @@ class Column {
   uint32_t row_map_idx_ = 0;
 };
 
-// The below Get* functions need to be defined out of line as GCC does not
-// allow explicit specialisation inside a class scope.
+// The below Get* and Set* functions need to be defined out of line as GCC does
+// not allow explicit specialisation inside a class scope.
+template <>
+inline base::Optional<uint8_t> Column::GetTyped<uint8_t>(uint32_t row) const {
+  PERFETTO_DCHECK(type_ == ColumnType::kUint8);
+  auto idx = row_map().Get(row);
+  return data_.uint8_sv->Get(idx);
+}
+
 template <>
 inline base::Optional<uint32_t> Column::GetTyped<uint32_t>(uint32_t row) const {
   PERFETTO_DCHECK(type_ == ColumnType::kUint32);
@@ -250,21 +324,50 @@ inline base::Optional<StringPool::Id> Column::GetTyped<StringPool::Id>(
   return data_.string_sv->Get(idx);
 }
 
-inline NullTermStringView Column::GetString(uint32_t row) const {
-  auto opt_id = GetTyped<StringPool::Id>(row);
-  // We DCHECK here because although we are using SparseVector, the null
-  // info is handled by the StringPool rather than by the SparseVector.
-  // The value returned by the SparseVector should always be non-null.
-  // TODO(lalitm): investigate removing this check if/when we support
-  // std::deque<StringId>.
-  PERFETTO_DCHECK(opt_id.has_value());
-  return string_pool_->Get(*opt_id);
+template <>
+inline base::Optional<RefType> Column::GetTyped<RefType>(uint32_t row) const {
+  PERFETTO_DCHECK(type_ == ColumnType::kRefType);
+  auto idx = row_map().Get(row);
+  return data_.reftype_sv->Get(idx);
+}
+
+inline NullTermStringView Column::GetStringIdString(uint32_t row) const {
+  return string_pool_->Get(*GetTyped<StringPool::Id>(row));
+}
+
+inline NullTermStringView Column::GetRefTypeString(uint32_t row) const {
+  auto ref_type = *GetTyped<RefType>(row);
+  switch (ref_type) {
+    case RefType::kRefNoRef:
+      return NullTermStringView();
+    case RefType::kRefUtid:
+      return "utid";
+    case RefType::kRefCpuId:
+      return "cpu";
+    case RefType::kRefGpuId:
+      return "gpu";
+    case RefType::kRefIrq:
+      return "irq";
+    case RefType::kRefSoftIrq:
+      return "softirq";
+    case RefType::kRefUpid:
+      return "upid";
+    case RefType::kRefTrack:
+      return "track";
+    case RefType::kRefMax:
+      PERFETTO_FATAL("Unknown ref type");
+  }
+  PERFETTO_FATAL("For GCC");
 }
 
 // This function needs to be defined out of line as it relies on the explicit
 // specialisations defined above (which are themselves out of line).
 inline SqlValue Column::Get(uint32_t row) const {
   switch (type_) {
+    case ColumnType::kUint8: {
+      auto opt_value = GetTyped<uint8_t>(row);
+      return opt_value ? SqlValue::Long(*opt_value) : SqlValue();
+    }
     case ColumnType::kUint32: {
       auto opt_value = GetTyped<uint32_t>(row);
       return opt_value ? SqlValue::Long(*opt_value) : SqlValue();
@@ -274,7 +377,11 @@ inline SqlValue Column::Get(uint32_t row) const {
       return opt_value ? SqlValue::Long(*opt_value) : SqlValue();
     }
     case ColumnType::kString: {
-      auto str = GetString(row).c_str();
+      auto str = GetStringIdString(row).c_str();
+      return str == nullptr ? SqlValue() : SqlValue::String(str);
+    }
+    case ColumnType::kRefType: {
+      auto str = GetRefTypeString(row).c_str();
       return str == nullptr ? SqlValue() : SqlValue::String(str);
     }
     case ColumnType::kId:

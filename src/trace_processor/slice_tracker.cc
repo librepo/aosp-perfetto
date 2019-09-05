@@ -103,10 +103,10 @@ base::Optional<uint32_t> SliceTracker::StartSlice(
     return base::nullopt;
   }
   int64_t parent_stack_id =
-      depth == 0 ? 0 : slices->stack_ids()[stack->back().first];
+      depth == 0 ? 0 : slices->stack_id()[stack->back().first];
   uint32_t slice_idx =
-      slices->AddSlice(timestamp, duration, ref, ref_type, category, name,
-                       depth, 0, parent_stack_id);
+      slices->Insert(timestamp, duration, ref, ref_type, category, name, depth,
+                     0, parent_stack_id, kInvalidArgSetId);
   stack->emplace_back(std::make_pair(slice_idx, ArgsTracker(context_)));
 
   if (args_callback) {
@@ -114,7 +114,7 @@ base::Optional<uint32_t> SliceTracker::StartSlice(
         &stack->back().second,
         TraceStorage::CreateRowId(TableId::kNestableSlices, slice_idx));
   }
-  slices->set_stack_id(slice_idx, GetStackHash(*stack));
+  slices->mutable_stack_id()->Set(slice_idx, GetStackHash(*stack));
   return slice_idx;
 }
 
@@ -165,13 +165,13 @@ base::Optional<uint32_t> SliceTracker::End(int64_t timestamp,
 
   // If we are trying to close mismatching slices (e.g., slices that began
   // before tracing started), bail out.
-  if (!category.is_null() && slices->categories()[slice_idx] != category)
+  if (!category.is_null() && slices->category()[slice_idx] != category)
     return base::nullopt;
-  if (!name.is_null() && slices->names()[slice_idx] != name)
+  if (!name.is_null() && slices->name()[slice_idx] != name)
     return base::nullopt;
 
-  PERFETTO_DCHECK(slices->durations()[slice_idx] == kPendingDuration);
-  slices->set_duration(slice_idx, timestamp - slices->start_ns()[slice_idx]);
+  PERFETTO_DCHECK(slices->dur()[slice_idx] == kPendingDuration);
+  slices->mutable_dur()->Set(slice_idx, timestamp - slices->ts()[slice_idx]);
 
   if (args_callback) {
     args_callback(
@@ -207,8 +207,8 @@ void SliceTracker::MaybeCloseStack(int64_t ts, SlicesStack* stack) {
   for (int i = static_cast<int>(stack->size()) - 1; i >= 0; i--) {
     uint32_t slice_idx = (*stack)[static_cast<size_t>(i)].first;
 
-    int64_t start_ts = slices.start_ns()[slice_idx];
-    int64_t dur = slices.durations()[slice_idx];
+    int64_t start_ts = slices.ts()[slice_idx];
+    int64_t dur = slices.dur()[slice_idx];
     int64_t end_ts = start_ts + dur;
     if (dur == kPendingDuration) {
       pending_dur_descendent = true;
@@ -246,10 +246,8 @@ int64_t SliceTracker::GetStackHash(const SlicesStack& stack) {
   s.reserve(stack.size() * sizeof(uint64_t) * 2);
   for (size_t i = 0; i < stack.size(); i++) {
     uint32_t slice_idx = stack[i].first;
-    s.append(reinterpret_cast<const char*>(&slices.categories()[slice_idx]),
-             sizeof(slices.categories()[slice_idx]));
-    s.append(reinterpret_cast<const char*>(&slices.names()[slice_idx]),
-             sizeof(slices.names()[slice_idx]));
+    s.append(std::to_string(slices.category()[slice_idx].id));
+    s.append(std::to_string(slices.name()[slice_idx].id));
   }
   constexpr uint64_t kMask = uint64_t(-1) >> 1;
   return static_cast<int64_t>((std::hash<std::string>{}(s)) & kMask);

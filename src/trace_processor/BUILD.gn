@@ -110,8 +110,6 @@ source_set("lib") {
     "row_iterators.h",
     "sched_slice_table.cc",
     "sched_slice_table.h",
-    "slice_table.cc",
-    "slice_table.h",
     "slice_tracker.cc",
     "slice_tracker.h",
     "span_join_operator_table.cc",

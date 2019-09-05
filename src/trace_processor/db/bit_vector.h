@@ -79,9 +79,11 @@ class BitVector {
     // TODO(lalitm): improve the performance of this method by investigating
     // AVX instructions.
     uint32_t offset = 0;
-    for (uint32_t i = NextSet(0); i < size(); i = NextSet(i + 1), ++offset) {
+    auto e = inner_.end();
+    auto it = std::find(inner_.begin(), e, true);
+    for (; it != e; it = std::find(it + 1, e, true), ++offset) {
       if (offset == n)
-        return i;
+        return static_cast<uint32_t>(std::distance(inner_.begin(), it));
     }
     PERFETTO_FATAL("Index out of bounds");
   }
