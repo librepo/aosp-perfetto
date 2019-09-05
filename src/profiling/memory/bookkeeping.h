@@ -210,10 +210,14 @@ class GlobalCallstackTrie {
   Node root_{MakeRootFrame(), ++next_callstack_id_};
 };
 
+int HeapTrackerLogFD();
+
 // Snapshot for memory allocations of a particular process. Shares callsites
 // with other processes.
 class HeapTracker {
  public:
+  HeapTracker();
+  ~HeapTracker();
   struct CallstackMaxAllocations {
     uint64_t max;
     uint64_t cur;
@@ -257,6 +261,8 @@ class HeapTracker {
 
   template <typename F>
   void GetCallstackAllocations(F fn) {
+    dprintf(HeapTrackerLogFD(), "%p GetCallstackAllocations\n",
+            static_cast<void*>(this));
     // There are two reasons we remove the unused callstack allocations on the
     // next iteration of Dump:
     // * We need to remove them after the callstacks were dumped, which
@@ -283,6 +289,8 @@ class HeapTracker {
 
   template <typename F>
   void GetAllocations(F fn) {
+    dprintf(HeapTrackerLogFD(), "%p GetAllocations\n",
+            static_cast<void*>(this));
     for (const auto& addr_and_allocation : allocations_) {
       const Allocation& alloc = addr_and_allocation.second;
       fn(addr_and_allocation.first, alloc.sample_size, alloc.alloc_size,
@@ -292,9 +300,7 @@ class HeapTracker {
 
   void RecordFree(uint64_t address,
                   uint64_t sequence_number,
-                  uint64_t timestamp) {
-    RecordOperation(sequence_number, {address, timestamp});
-  }
+                  uint64_t timestamp);
 
   uint64_t committed_timestamp() { return committed_timestamp_; }
   uint64_t max_timestamp() { return max_timestamp_; }
