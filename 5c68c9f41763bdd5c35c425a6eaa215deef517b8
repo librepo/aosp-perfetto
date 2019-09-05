@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18b60e52_eb33b427",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T16:31:52Z",
+      "side": 1,
+      "message": "hm, can we check that this is the error we expect and only ignore it in that case (otherwise still log or throw it further)",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 22
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0e31bdb_d5c88c37",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T16:31:52Z",
+      "side": 1,
+      "message": "nit: specify return type",
+      "range": {
+        "startLine": 251,
+        "startChar": 31,
+        "endLine": 251,
+        "endChar": 32
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10088961_5dba3966",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T16:31:52Z",
+      "side": 1,
+      "message": "hm, this is tricky to name.. maybe \"shellOutputAsString\". or maybe instead we could just have a method on AbdStream, so that you can write:\n\nlet shell \u003d await adb.shell(\u0027my_command\u0027)\nlet output \u003d await shell.outputAsString()\n\ndunno, your choice :P",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f36bdbd0_097543e3",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T16:31:52Z",
+      "side": 1,
+      "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 168,
+        "startChar": 57,
+        "endLine": 168,
+        "endChar": 58
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71bbb1b7_81882f22",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T16:31:52Z",
+      "side": 1,
+      "message": "maybe we should only consider the \"shell\" user\u0027s processes. We don\u0027t want to kill any other ongoing tracing session (there might be one started by other consumers on the device)",
+      "range": {
+        "startLine": 168,
+        "startChar": 39,
+        "endLine": 168,
+        "endChar": 41
+      },
+      "revId": "5c68c9f41763bdd5c35c425a6eaa215deef517b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
