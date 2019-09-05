@@ -22,13 +22,29 @@ import {
   GetTraceStatsResponse,
   ReadBuffersResponse
 } from '../controller/consumer_port_types';
+import {extractTraceConfig} from '../controller/record_controller';
+import {
+  Consumer,
+  RpcConsumerPort
+} from '../controller/record_controller_interfaces';
 import {perfetto} from '../gen/protos';
 
 import {DevToolsSocket} from './devtools_socket';
 
 const CHUNK_SIZE: number = 1024 * 1024 * 64;
 
-export class ChromeTracingController {
+export class ChromeTracingController implements RpcConsumerPort {
+  consumerPortListener: Consumer = {
+    onConsumerPortResponse: (message: ConsumerPortResponse) =>
+        this.uiPort.postMessage(message),
+
+    onError: (error: string) =>
+        this.uiPort.postMessage({type: 'ChromeExtensionError', error}),
+
+    onStatus: (status) =>
+        this.uiPort.postMessage({type: 'ChromeExtensionStatus', status})
+  };
+
   private streamHandle: string|undefined = undefined;
   private uiPort: chrome.runtime.Port;
   private api: ProtocolProxyApi.ProtocolApi;
@@ -45,18 +61,10 @@ export class ChromeTracingController {
     this.api.Tracing.on('bufferUsage', this.onBufferUsage.bind(this));
   }
 
-  sendMessage(message: ConsumerPortResponse) {
-    this.uiPort.postMessage(message);
-  }
-
-  sendErrorMessage(error: string) {
-    this.uiPort.postMessage({type: 'ErrorResponse', result: {error}});
-  }
-
-  onMessage(request: {method: string, traceConfig: Uint8Array}) {
-    switch (request.method) {
+  handleCommand(methodName: string, requestData: Uint8Array) {
+    switch (methodName) {
       case 'EnableTracing':
-        this.enableTracing(request);
+        this.enableTracing(requestData);
         break;
       case 'FreeBuffers':
         this.freeBuffers();
@@ -74,19 +82,25 @@ export class ChromeTracingController {
         this.getCategories();
         break;
       default:
-        this.sendErrorMessage('Action not recognised');
-        console.log('Received not recognized message: ', request.method);
+        this.consumerPortListener.onError('Action not recognized');
+        console.log('Received not recognized message: ', methodName);
         break;
     }
   }
 
-  enableTracing(request: {method: string, traceConfig: Uint8Array}) {
+  enableTracing(enableTracingRequest: Uint8Array) {
     this.resetState();
-    const traceConfig = TraceConfig.decode(new Uint8Array(request.traceConfig));
+    const traceConfigProto = extractTraceConfig(enableTracingRequest);
+    if (!traceConfigProto) {
+      this.consumerPortListener.onError('Invalid trace config');
+      return;
+    }
+    const traceConfig = TraceConfig.decode(traceConfigProto);
     const chromeConfig = this.extractChromeConfig(traceConfig);
     this.handleStartTracing(chromeConfig);
   }
 
+  // TODO(nicomazz): write unit test for this
   extractChromeConfig(perfettoConfig: TraceConfig):
       Protocol.Tracing.TraceConfig {
     for (const ds of perfettoConfig.dataSources) {
@@ -102,13 +116,13 @@ export class ChromeTracingController {
 
   freeBuffers() {
     this.devtoolsSocket.detach();
-    this.sendMessage({type: 'FreeBuffersResponse'});
+    this.consumerPortListener.onConsumerPortResponse(
+        {type: 'FreeBuffersResponse'});
   }
 
   async readBuffers(offset = 0) {
-    // TODO(nicomazz): Add error handling also in the frontend.
     if (!this.devtoolsSocket.isAttached() || this.streamHandle === undefined) {
-      this.sendErrorMessage('No tracing session to read from');
+      this.consumerPortListener.onError('No tracing session to read from');
       return;
     }
 
@@ -124,14 +138,15 @@ export class ChromeTracingController {
       slices:
           [{data: chunk as unknown as Uint8Array, lastSliceForPacket: res.eof}]
     };
-    this.sendMessage(response);
+    this.consumerPortListener.onConsumerPortResponse(response);
     if (res.eof) return;
     this.readBuffers(offset + res.data.length);
   }
 
   async disableTracing() {
     await this.api.Tracing.end();
-    this.sendMessage({type: 'DisableTracingResponse'});
+    this.consumerPortListener.onConsumerPortResponse(
+        {type: 'DisableTracingResponse'});
   }
 
   getTraceStats() {
@@ -147,7 +162,7 @@ export class ChromeTracingController {
       type: 'GetTraceStatsResponse',
       traceStats: stats
     };
-    this.sendMessage(response);
+    this.consumerPortListener.onConsumerPortResponse(response);
   }
 
   getCategories() {
@@ -174,7 +189,8 @@ export class ChromeTracingController {
 
   onTracingComplete(params: Protocol.Tracing.TracingCompleteEvent) {
     this.streamHandle = params.stream;
-    this.sendMessage({type: 'EnableTracingResponse'});
+    this.consumerPortListener.onConsumerPortResponse(
+        {type: 'EnableTracingResponse'});
   }
 
   onBufferUsage(params: Protocol.Tracing.BufferUsageEvent) {
