@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5502bab5_ef56d6c3",
+        "filename": "ui/src/controller/record_controller_interfaces.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-05T15:36:19Z",
+      "side": 1,
+      "message": "I think this is okay however an explicit method (getConsumerPortListener()) may be (even) better to enforce that users are not allowed to set this (except at construction).",
+      "parentUuid": "49a66fd6_fa408949",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54c46dfd_0ff463c1",
         "filename": "ui/src/controller/record_controller_interfaces.ts",
         "patchSetId": 3
