@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70dbbebb_e8628375",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-05T15:30:56Z",
+      "side": 1,
+      "message": "nit: spilt into",
+      "range": {
+        "startLine": 147,
+        "startChar": 15,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "af035447862bda7c3b8cd8d9c494a076acd9199b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9d93c3_212da511",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-05T15:30:56Z",
+      "side": 1,
+      "message": "nit:",
+      "revId": "af035447862bda7c3b8cd8d9c494a076acd9199b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8da1a0_f278130b",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-05T15:30:56Z",
+      "side": 1,
+      "message": "These seem general enough they could go in ui/src/base",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "revId": "af035447862bda7c3b8cd8d9c494a076acd9199b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
