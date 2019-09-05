@@ -100,6 +100,15 @@ export class AdbOverWebUsb implements Adb {
     return new Promise<void>((resolve, _) => this.onConnected = resolve);
   }
 
+  async disconnect(): Promise<void> {
+    if (!this.dev) {
+      console.error('adb disconnect() called with no device connected');
+      return;
+    }
+    this.dev.close();
+    this.dev = undefined;
+  }
+
   async startAuthentication() {
     // USB connected, now let's authenticate.
     const VERSION =
@@ -140,18 +149,17 @@ export class AdbOverWebUsb implements Adb {
   }
 
   receiveDeviceMessages() {
-    // TODO(nicomazz): find the best (and correct) way to stop this.
-    try {
-      this.recv().then(msg => {
-        this.onMessage(msg);
-        this.receiveDeviceMessages();
-      });
-    } catch (e) {
-      // Then the usb connection is not available anymore, the recv will throw
-      // an exception here.
-      // TODO(nicomazz): Propagate this unconnected state to the UI.
-      console.log('exception on recv: ', e);
-    }
+    this.recv()
+        .then(msg => {
+          this.onMessage(msg);
+          this.receiveDeviceMessages();
+        })
+        .catch(e => {
+          if (e.message !== 'InvalidStateError') {
+            console.error(`Exception in recv: ${e.name}. error: ${e.message}`);
+          }
+        });  // This will be caught when the device is not
+             // connected anymore.
   }
 
   async onMessage(msg: AdbMsg) {
@@ -241,6 +249,16 @@ export class AdbOverWebUsb implements Adb {
     //  acknowledgement message from the device.
     return new Promise<AdbStream>((resolve, _) => {
       stream.onConnect = () => resolve(stream);
+    });
+  }
+
+  async shellOutputAsString(cmd: string): Promise<string> {
+    const shell = await this.shell(cmd);
+
+    return new Promise<string>((resolve, _) => {
+      let result = '';
+      shell.onData = (str, _) => result += str;
+      shell.onClose = () => resolve(result);
     });
   }
 
@@ -363,7 +381,6 @@ export class AdbStreamImpl implements AdbStream {
     }
 
     this.adb.send('CLSE', this.localStreamId, this.remoteStreamId);
-    this.doClose();
   }
 
   async write(msg: string|Uint8Array) {
