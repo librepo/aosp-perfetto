@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d719a628_c97142a8",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T10:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e43b316_54040fa6",
+      "revId": "641207acd261cf06af048ffe2871b7405336548e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cf3ecc0_08a34643",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "641207acd261cf06af048ffe2871b7405336548e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812127d9_5be7f0d6",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T10:46:07Z",
+      "side": 1,
+      "message": "It\u0027s in my todo list (:",
+      "parentUuid": "0cf3ecc0_08a34643",
+      "revId": "641207acd261cf06af048ffe2871b7405336548e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
