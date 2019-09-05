@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "643aafca_59f0e4b4",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T14:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe23aed8_a1afca9e",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6541cb47_0135a4e1",
         "filename": "ui/src/chrome_extension/index.ts",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2d4c25_8a1ce439",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T14:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6541cb47_0135a4e1",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f90d1f22_e5f8c7e6",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T14:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b63c82e_d284bc98",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6a7d9a3_2490d2cd",
         "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "863edf88_b17d717a",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T14:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a7d9a3_2490d2cd",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +233,54 @@
       "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35118135_3c64689b",
+        "filename": "ui/src/controller/record_controller_interfaces.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T14:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c46dfd_0ff463c1",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e269e13_a4392371",
+        "filename": "ui/src/controller/record_controller_interfaces.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-05T14:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c46dfd_0ff463c1",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
