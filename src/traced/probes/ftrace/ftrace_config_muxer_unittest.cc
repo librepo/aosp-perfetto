@@ -203,6 +203,9 @@ TEST_F(FtraceConfigMuxerTest, AddGenericEvent) {
               WriteToFile("/root/events/power/cpu_frequency/enable", "1"));
   EXPECT_CALL(*mock_table, GetEvent(GroupAndName("power", "cpu_frequency")))
       .Times(AnyNumber());
+  // unrelated sched_switch lookup by sched_compact code
+  EXPECT_CALL(*mock_table, GetEvent(GroupAndName("sched", "sched_switch")))
+      .Times(AnyNumber());
 
   Event event_to_return;
   event_to_return.name = "cpu_frequency";

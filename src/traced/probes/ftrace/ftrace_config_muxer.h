@@ -24,6 +24,7 @@
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
+#include "src/traced/probes/ftrace/sched_compact.h"
 
 namespace perfetto {
 
@@ -31,16 +32,14 @@ namespace perfetto {
 // Given a number of FtraceConfig's we need to find the best union of all
 // the settings to make everyone happy while also watching out for anybody
 // messing with the ftrace settings at the same time as us.
-
+//
 // Specifically FtraceConfigMuxer takes in a *requested* FtraceConfig
 // (|SetupConfig|), makes a best effort attempt to modify the ftrace
 // debugfs files to honor those settings without interrupting other perfetto
 // traces already in progress or other users of ftrace, then returns an
 // FtraceConfigId representing that config or zero on failure.
-
-// To see which settings we actually managed to set you can call |GetConfig|
-// and when you are finished with a config you can signal that with
-// |RemoveConfig|.
+//
+// When you are finished with a config you can signal that with |RemoveConfig|.
 class FtraceConfigMuxer {
  public:
   // The FtraceConfigMuxer and ProtoTranslationTable
@@ -56,7 +55,6 @@ class FtraceConfigMuxer {
   // (if you enable an atrace category we try to give you the matching events).
   // If someone else is tracing we won't touch atrace (since it resets the
   // buffer).
-  // To see the config you ended up with use |GetConfig|.
   FtraceConfigId SetupConfig(const FtraceConfig& request);
 
   // Activate ftrace for the given config (if not already active).
@@ -67,6 +65,13 @@ class FtraceConfigMuxer {
   bool RemoveConfig(FtraceConfigId);
 
   const EventFilter* GetEventFilter(FtraceConfigId id);
+
+  // Returns a pointer to the sched compact configuration for the current
+  // tracing session (if any). Can be assumed to be constant until the tracing
+  // session is stopped.
+  const SchedCompactSessionState* GetSchedCompactSessionState() {
+    return &current_state_.sched_compact;
+  }
 
   // Returns the current per-cpu buffer size, as configured by this muxer
   // (without consulting debugfs). Constant for a given tracing session.
@@ -90,8 +95,7 @@ class FtraceConfigMuxer {
  private:
   struct FtraceState {
     EventFilter ftrace_events;
-    std::set<std::string> atrace_categories;
-    std::set<std::string> atrace_apps;
+    SchedCompactSessionState sched_compact;
     bool tracing_on = false;
     bool atrace_on = false;
     size_t cpu_buffer_size_pages = 0;
@@ -102,6 +106,7 @@ class FtraceConfigMuxer {
 
   void SetupClock(const FtraceConfig& request);
   void SetupBufferSize(const FtraceConfig& request);
+  bool SetupSchedCompact(const FtraceConfig& request);
   void UpdateAtrace(const FtraceConfig& request);
   void DisableAtrace();
 
