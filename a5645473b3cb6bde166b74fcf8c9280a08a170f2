@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe23aed8_a1afca9e",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T13:03:59Z",
+      "side": 1,
+      "message": "should we use it though? We could supply a ConsumerPortListener that calls uiPort.postMessage() as appropriate, right?",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6541cb47_0135a4e1",
+        "filename": "ui/src/chrome_extension/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T13:03:59Z",
+      "side": 1,
+      "message": "How about \"ChromeProxyRecordController sends the request data as string because chrome.runtime.port doesn\u0027t support ArrayBuffers.\"\n\nBit more concise and points to ChromeProxyRecordController where you can have a more elaborate comment :)",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b63c82e_d284bc98",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T13:03:59Z",
+      "side": 1,
+      "message": "maybe a better name is AdbConsumerPort (and ChromeExtensionConsumerPort instead of ChromeProxyRecordController), since this isn\u0027t a subclass of RecordController?",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a7d9a3_2490d2cd",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T13:03:59Z",
+      "side": 1,
+      "message": "maybe add a class comment above describing what this does :)",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a66fd6_fa408949",
+        "filename": "ui/src/controller/record_controller_interfaces.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T13:03:59Z",
+      "side": 1,
+      "message": "I dunno how JS interfaces work, but is it normal to have instance variables declared in an interface? +hjd@ might know more :)",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c46dfd_0ff463c1",
+        "filename": "ui/src/controller/record_controller_interfaces.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-05T13:03:59Z",
+      "side": 1,
+      "message": "maybe just \"Consumer\"? (I think that\u0027s what we called the client-side of ConsumerPort elsewhere in perfetto)",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "a5645473b3cb6bde166b74fcf8c9280a08a170f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
