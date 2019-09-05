@@ -685,6 +685,30 @@
     },
     {
       "key": {
+        "uuid": "9db6f20b_44068462",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-05T08:02:08Z",
+      "side": 1,
+      "message": "I was just trying to figure out if we could avoid extra code and extra checks.\nI was under the assumption that: (i) if the buffer size is malformed and (ii) you omit these checks then the code in operator++ at some point  would detect the same error condition (just a bit later).\nNot a huge deal, not worth going back and forth on this. We can discuss in person later if you are curious.",
+      "parentUuid": "92b24db5_70b198d3",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "35b90d4b1f1e7d13a7e941531b4ac7136a81f981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc3e0d1e_eace2d14",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 7
