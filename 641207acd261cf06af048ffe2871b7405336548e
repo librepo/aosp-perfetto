@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e43b316_54040fa6",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-05T09:17:40Z",
+      "side": 1,
+      "message": "Since this isn\u0027t a button it doesn\u0027t change the cursor from default to pointer to indicate it is a button.\nI suggest either putting this inside \u003cbutton\u003e or adding cursor styling in the CSS.",
+      "revId": "641207acd261cf06af048ffe2871b7405336548e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf3ecc0_08a34643",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-05T09:17:40Z",
+      "side": 1,
+      "message": "At some point you should add a record icon here too.",
+      "revId": "641207acd261cf06af048ffe2871b7405336548e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
