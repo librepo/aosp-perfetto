@@ -40,7 +40,8 @@
 namespace perfetto {
 namespace protos {
 class FtraceConfig;
-}
+class FtraceConfig_SchedCompactConfig;
+}  // namespace protos
 }  // namespace perfetto
 
 namespace perfetto {
@@ -48,6 +49,36 @@ class FtraceConfig;
 
 class PERFETTO_EXPORT FtraceConfig {
  public:
+  class PERFETTO_EXPORT SchedCompactConfig {
+   public:
+    SchedCompactConfig();
+    ~SchedCompactConfig();
+    SchedCompactConfig(SchedCompactConfig&&) noexcept;
+    SchedCompactConfig& operator=(SchedCompactConfig&&);
+    SchedCompactConfig(const SchedCompactConfig&);
+    SchedCompactConfig& operator=(const SchedCompactConfig&);
+    bool operator==(const SchedCompactConfig&) const;
+    bool operator!=(const SchedCompactConfig& other) const {
+      return !(*this == other);
+    }
+
+    // Raw proto decoding.
+    void ParseRawProto(const std::string&);
+    // Conversion methods from/to the corresponding protobuf types.
+    void FromProto(const perfetto::protos::FtraceConfig_SchedCompactConfig&);
+    void ToProto(perfetto::protos::FtraceConfig_SchedCompactConfig*) const;
+
+    bool enabled() const { return enabled_; }
+    void set_enabled(bool value) { enabled_ = value; }
+
+   private:
+    bool enabled_{};
+
+    // Allows to preserve unknown protobuf fields for compatibility
+    // with future versions of .proto files.
+    std::string unknown_fields_;
+  };
+
   FtraceConfig();
   ~FtraceConfig();
   FtraceConfig(FtraceConfig&&) noexcept;
@@ -106,12 +137,16 @@ class PERFETTO_EXPORT FtraceConfig {
   uint32_t drain_period_ms() const { return drain_period_ms_; }
   void set_drain_period_ms(uint32_t value) { drain_period_ms_ = value; }
 
+  const SchedCompactConfig& sched_compact() const { return *sched_compact_; }
+  SchedCompactConfig* mutable_sched_compact() { return sched_compact_.get(); }
+
  private:
   std::vector<std::string> ftrace_events_;
   std::vector<std::string> atrace_categories_;
   std::vector<std::string> atrace_apps_;
   uint32_t buffer_size_kb_{};
   uint32_t drain_period_ms_{};
+  ::perfetto::base::CopyablePtr<SchedCompactConfig> sched_compact_;
 
   // Allows to preserve unknown protobuf fields for compatibility
   // with future versions of .proto files.

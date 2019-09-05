@@ -29,4 +29,8 @@ message FtraceConfig {
   // *Per-CPU* buffer size.
   optional uint32 buffer_size_kb = 10;
   optional uint32 drain_period_ms = 11;
+
+  // TODO(rsavitski): 2019/08/05: warning: unstable, do not use.
+  message SchedCompactConfig { optional bool enabled = 1; }
+  optional SchedCompactConfig sched_compact = 12;
 }
