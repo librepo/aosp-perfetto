@@ -31,7 +31,10 @@ namespace macros_internal {
 // pointer to this class will always be null.
 class RootParentTable : public Table {
  public:
-  uint32_t Insert(std::nullptr_t) { PERFETTO_FATAL("Should not be called"); }
+  struct Row {
+    Row(std::nullptr_t) {}
+  };
+  uint32_t Insert(const Row&) { PERFETTO_FATAL("Should not be called"); }
 };
 
 // The parent class for all macro generated tables.
@@ -108,9 +111,22 @@ class MacroTable : public Table {
   PERFETTO_TP_ALL_COLUMNS(PERFETTO_TP_PARENT_DEF(DEF), FN)
 
 // Basic macros for extracting column info from a schema.
-#define PERFETTO_TP_TYPE_COMMA(type, name) type,
 #define PERFETTO_TP_NAME_COMMA(type, name) name,
 #define PERFETTO_TP_TYPE_NAME_COMMA(type, name) type name,
+
+// Consturctor parameters of Table::Row.
+// We name this name_c to avoid a clash with the field names of
+// Table::Row.
+#define PERFETTO_TP_ROW_CONSTRUCTOR(type, name) type name##_c = {},
+
+// Initializes the members of Table::Row.
+#define PERFETTO_TP_ROW_INITIALIZER(type, name) name = name##_c;
+
+// Defines the variable in Table::Row.
+#define PERFETTO_TP_ROW_DEFINITION(type, name) type name = {};
+
+// Defines the parent row field in Insert.
+#define PERFETTO_TP_PARENT_ROW_INSERT(type, name) row.name,
 
 // Defines the member variable in the Table.
 #define PERFETTO_TP_TABLE_MEMBER(type, name) \
@@ -122,7 +138,8 @@ class MacroTable : public Table {
                         row_maps_.size() - 1);
 
 // Inserts the a value into the corresponding column
-#define PERFETTO_TP_COLUMN_APPEND(type, name) name##_.Append(std::move(name));
+#define PERFETTO_TP_COLUMN_APPEND(type, name) \
+  name##_.Append(std::move(row.name));
 
 // Defines the accessor for a column.
 #define PERFETTO_TP_TABLE_COL_ACCESSOR(type, name)           \
@@ -136,64 +153,87 @@ class MacroTable : public Table {
   NAME(macros_internal::RootParentTable)
 
 // For more general documentation, see PERFETTO_TP_TABLE in macros.h.
-#define PERFETTO_TP_TABLE_INTERNAL(class_name, parent_class_name, DEF)        \
-  class class_name : public macros_internal::MacroTable {                     \
-   public:                                                                    \
-    class_name(const StringPool* pool, parent_class_name* parent)             \
-        : macros_internal::MacroTable(pool, parent), parent_(parent) {        \
-      /* Expands to                                                           \
-       * columns_.emplace_back("col1", col1_, this, columns_.size(),          \
-       *                       row_maps_.size() - 1);                         \
-       * columns_.emplace_back("col2", col2_, this, columns_.size(),          \
-       *                       row_maps_.size() - 1);                         \
-       * ...                                                                  \
-       */                                                                     \
-      PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN);   \
-    }                                                                         \
-                                                                              \
-    /* Expands to Insert(col_type1 col1, base::Optional<col_type2> col2, ...) \
-     */                                                                       \
-    uint32_t Insert(PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_TYPE_NAME_COMMA) \
-                        std::nullptr_t = nullptr) {                           \
-      uint32_t id;                                                            \
-      if (parent_ == nullptr) {                                               \
-        id = size();                                                          \
-      } else {                                                                \
-        /* Expands to parent_->Insert(parent_col_1, parent_col_2, ...) */     \
-        id = parent_->Insert(                                                 \
-            PERFETTO_TP_PARENT_COLUMNS(DEF, PERFETTO_TP_NAME_COMMA) nullptr); \
-      }                                                                       \
-      UpdateRowMapsAfterParentInsert();                                       \
-                                                                              \
-      /* Expands to                                                           \
-       * col1_.Append(col1);                                                  \
-       * col2_.Append(col2);                                                  \
-       * ...                                                                  \
-       */                                                                     \
-      PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_COLUMN_APPEND);              \
-      return id;                                                              \
-    }                                                                         \
-                                                                              \
-    /* Expands to                                                             \
-     * const SparseVector<col1_type>& col1() { return col1_; }                \
-     * const SparseVector<col2_type>& col2() { return col2_; }                \
-     * ...                                                                    \
-     */                                                                       \
-    PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_TABLE_COL_ACCESSOR)              \
-                                                                              \
-   private:                                                                   \
-    enum class ColumnIndex : uint32_t {                                       \
-      id, /* Expands to col1, col2, ... */                                    \
-      PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_NAME_COMMA) kNumCols           \
-    };                                                                        \
-                                                                              \
-    parent_class_name* parent_;                                               \
-    /* Expands to                                                             \
-     * SparseVector<col1_type> col1_;                                         \
-     * SparseVector<col2_type> col2_;                                         \
-     * ...                                                                    \
-     */                                                                       \
-    PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_MEMBER)                  \
+#define PERFETTO_TP_TABLE_INTERNAL(class_name, parent_class_name, DEF)         \
+  class class_name : public macros_internal::MacroTable {                      \
+   public:                                                                     \
+    struct Row {                                                               \
+      /* Expands to Row(col_type1 col1_c, base::Optional<col_type2> col2_c,    \
+       * ...)                                                                  \
+       */                                                                      \
+      Row(PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_ROW_CONSTRUCTOR)            \
+              std::nullptr_t = nullptr){                                       \
+          /* Expands to                                                        \
+           * col1 = col1_c;                                                    \
+           * col2 = col2_c;                                                    \
+           * ...                                                               \
+           */                                                                  \
+          PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_ROW_INITIALIZER)}           \
+                                                                               \
+      /* Expands to                                                            \
+       * col_type1 col1 = {};                                                  \
+       * base::Optional<col_type2> col2 = {};                                  \
+       * ...                                                                   \
+       */                                                                      \
+      PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_ROW_DEFINITION)                 \
+    };                                                                         \
+                                                                               \
+    class_name(const StringPool* pool, parent_class_name* parent)              \
+        : macros_internal::MacroTable(pool, parent), parent_(parent) {         \
+      /* Expands to                                                            \
+       * columns_.emplace_back("col1", col1_, this, columns_.size(),           \
+       *                       row_maps_.size() - 1);                          \
+       * columns_.emplace_back("col2", col2_, this, columns_.size(),           \
+       *                       row_maps_.size() - 1);                          \
+       * ...                                                                   \
+       */                                                                      \
+      PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN);    \
+    }                                                                          \
+                                                                               \
+    /* Expands to Insert(col_type1 col1, base::Optional<col_type2> col2, ...)  \
+     */                                                                        \
+    uint32_t Insert(const Row& row) {                                          \
+      uint32_t id;                                                             \
+      if (parent_ == nullptr) {                                                \
+        id = size();                                                           \
+      } else {                                                                 \
+        /* Expands to parent_->Insert(ParentTable::Row{row.parent_col_1,       \
+         * row.parent_col_2, ...})                                             \
+         */                                                                    \
+        id =                                                                   \
+            parent_->Insert(parent_class_name::Row(PERFETTO_TP_PARENT_COLUMNS( \
+                DEF, PERFETTO_TP_PARENT_ROW_INSERT) nullptr));                 \
+      }                                                                        \
+      UpdateRowMapsAfterParentInsert();                                        \
+                                                                               \
+      /* Expands to                                                            \
+       * col1_.Append(row.col1);                                               \
+       * col2_.Append(row.col2);                                               \
+       * ...                                                                   \
+       */                                                                      \
+      PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_COLUMN_APPEND);               \
+      return id;                                                               \
+    }                                                                          \
+                                                                               \
+    /* Expands to                                                              \
+     * const SparseVector<col1_type>& col1() { return col1_; }                 \
+     * const SparseVector<col2_type>& col2() { return col2_; }                 \
+     * ...                                                                     \
+     */                                                                        \
+    PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_TABLE_COL_ACCESSOR)               \
+                                                                               \
+   private:                                                                    \
+    enum class ColumnIndex : uint32_t {                                        \
+      id, /* Expands to col1, col2, ... */                                     \
+      PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_NAME_COMMA) kNumCols            \
+    };                                                                         \
+                                                                               \
+    parent_class_name* parent_;                                                \
+    /* Expands to                                                              \
+     * SparseVector<col1_type> col1_;                                          \
+     * SparseVector<col2_type> col2_;                                          \
+     * ...                                                                     \
+     */                                                                        \
+    PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_MEMBER)                   \
   }
 
 }  // namespace trace_processor
