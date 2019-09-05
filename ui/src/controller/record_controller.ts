@@ -34,45 +34,45 @@ import {
   isAndroidTarget,
   isChromeTarget,
   MAX_TIME,
-  RecordConfig
+  RecordConfig,
+  TargetOs
 } from '../common/state';
+import {perfetto} from '../gen/protos';
 
 import {AdbOverWebUsb} from './adb';
 import {AdbRecordController} from './adb_record_controller';
+import {ChromeProxyRecordController} from './chrome_proxy_record_controller';
 import {
   ConsumerPortResponse,
   GetTraceStatsResponse,
   isEnableTracingResponse,
   isGetTraceStatsResponse,
   isReadBuffersResponse,
-  Typed,
 } from './consumer_port_types';
 import {Controller} from './controller';
 import {App, globals} from './globals';
+import {
+  ConsumerPortListener,
+  RpcConsumerPort
+} from './record_controller_interfaces';
 
 type RPCImplMethod = (Method|rpc.ServiceMethod<Message<{}>, Message<{}>>);
 
-export interface RecordControllerError extends Typed {
-  message: string;
-}
-
-export interface RecordControllerStatus extends Typed {
-  status: string;
-}
-
-export type RecordControllerMessage =
-    RecordControllerError|RecordControllerStatus;
-
-function isError(obj: Typed): obj is RecordControllerError {
-  return obj.type === 'RecordControllerError';
-}
-
-function isStatus(obj: Typed): obj is RecordControllerStatus {
-  return obj.type === 'RecordControllerStatus';
-}
-
 export function uint8ArrayToBase64(buffer: Uint8Array): string {
-  return btoa(String.fromCharCode.apply(null, Array.from(buffer)));
+  return btoa(uint8ArrayToString(buffer));
+}
+
+export function uint8ArrayToString(buffer: Uint8Array): string {
+  return String.fromCharCode.apply(null, Array.from(buffer));
+}
+
+export function stringToUint8Array(str: string): Uint8Array {
+  const buf = new ArrayBuffer(str.length);
+  const bufView = new Uint8Array(buf);
+  for (let i = 0, strLen = str.length; i < strLen; i++) {
+    bufView[i] = str.charCodeAt(i);
+  }
+  return bufView;
 }
 
 export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
@@ -436,7 +436,22 @@ export function toPbtxt(configBuffer: Uint8Array): string {
   return [...message(json, 0)].join('');
 }
 
-export class RecordController extends Controller<'main'> {
+export function extractTraceConfig(enableTracingRequest: Uint8Array):
+    Uint8Array|undefined {
+  try {
+    const enableTracingObject =
+        perfetto.protos.EnableTracingRequest.decode(enableTracingRequest);
+    if (!enableTracingObject.traceConfig) return undefined;
+    return perfetto.protos.TraceConfig.encode(enableTracingObject.traceConfig)
+        .finish();
+  } catch (e) {  // This catch is for possible proto encoding/decoding issues.
+    console.error('Error extracting the config: ', e.message);
+    return undefined;
+  }
+}
+
+export class RecordController extends Controller<'main'> implements
+    ConsumerPortListener {
   private app: App;
   private config: RecordConfig|null = null;
   private extensionPort: MessagePort;
@@ -445,14 +460,14 @@ export class RecordController extends Controller<'main'> {
   private traceBuffer = '';
   private bufferUpdateInterval: ReturnType<typeof setTimeout>|undefined;
 
-  private adbRecordController = new AdbRecordController(
-      new AdbOverWebUsb(), this.onConsumerPortMessage.bind(this));
+  // We have a different controller for each targetOS. The correct one will be
+  // created when needed, and stored here.
+  private controllers = new Map<TargetOs, RpcConsumerPort>();
   constructor(args: {app: App, extensionPort: MessagePort}) {
     super('main');
     this.app = args.app;
     this.consumerPort = ConsumerPort.create(this.rpcImpl.bind(this));
     this.extensionPort = args.extensionPort;
-    this.extensionPort.onmessage = this.onConsumerPortMessage.bind(this);
   }
 
   run() {
@@ -510,13 +525,11 @@ export class RecordController extends Controller<'main'> {
     this.consumerPort.readBuffers({});
   }
 
-  onConsumerPortMessage({data}: {
-    data: ConsumerPortResponse|RecordControllerMessage
-  }) {
+  onConsumerPortResponse(data: ConsumerPortResponse) {
     if (data === undefined) return;
-
     if (isReadBuffersResponse(data)) {
       if (!data.slices) return;
+      // TODO(nicomazz): handle this as intended by consumer_port.proto.
       this.traceBuffer += data.slices[0].data;
       // TODO(nicomazz): Stream the chunks directly in the trace processor.
       if (data.slices[0].lastSliceForPacket) this.openTraceInUI();
@@ -527,77 +540,76 @@ export class RecordController extends Controller<'main'> {
       if (percentage) {
         globals.publish('BufferUsage', {percentage});
       }
-    } else if (isError(data)) {
-      this.handleError(data.message);
-    } else if (isStatus(data)) {
-      this.handleStatus(data.status);
+    } else {
+      console.error('Unrecognized consumer port response:', data);
     }
   }
 
   openTraceInUI() {
     this.consumerPort.freeBuffers({});
     globals.dispatch(Actions.setRecordingStatus({status: undefined}));
-    const trace = ungzip(this.stringToArrayBuffer(this.traceBuffer));
+    const trace = ungzip(stringToUint8Array(this.traceBuffer));
     globals.dispatch(Actions.openTraceFromBuffer({buffer: trace.buffer}));
     this.traceBuffer = '';
-  }
-
-  stringToArrayBuffer(str: string): Uint8Array {
-    const buf = new ArrayBuffer(str.length);
-    const bufView = new Uint8Array(buf);
-    for (let i = 0, strLen = str.length; i < strLen; i++) {
-      bufView[i] = str.charCodeAt(i);
-    }
-    return bufView;
   }
 
 
   getBufferUsagePercentage(data: GetTraceStatsResponse): number {
     if (!data.traceStats || !data.traceStats.bufferStats) return 0.0;
-    let used = 0.0, total = 0.0;
+    let maximumUsage = 0;
     for (const buffer of data.traceStats.bufferStats) {
-      used += buffer.bytesWritten as number;
-      total += buffer.bufferSize as number;
+      const used = buffer.bytesWritten as number;
+      const total = buffer.bufferSize as number;
+      maximumUsage = Math.max(maximumUsage, used / total);
     }
-    if (total === 0.0) return 0;
-    return used / total;
+    return maximumUsage;
   }
 
-  handleError(message: string) {
+  onError(message: string) {
     globals.dispatch(
         Actions.setLastRecordingError({error: message.substr(0, 150)}));
     globals.dispatch(Actions.stopRecording({}));
   }
 
-  handleStatus(message: string) {
+  onStatus(message: string) {
     globals.dispatch(Actions.setRecordingStatus({status: message}));
   }
 
   // Depending on the recording target, different implementation of the
   // consumer_port will be used.
   // - Chrome target: This forwards the messages that have to be sent
-  // to the extension to the frontend. This is necessary because this controller
-  // is running in a separate worker, that can't directly send messages to the
-  // extension.
+  // to the extension to the frontend. This is necessary because this
+  // controller is running in a separate worker, that can't directly send
+  // messages to the extension.
   // - Android device target: WebUSB is used to communicate using the adb
-  // protocol. Actually, there is no full consumer_port implementation, but only
-  // the support to start tracing and fetch the file.
+  // protocol. Actually, there is no full consumer_port implementation, but
+  // only the support to start tracing and fetch the file.
+  getTargetController(target: TargetOs): RpcConsumerPort {
+    let controller = this.controllers.get(target);
+    if (controller) return controller;
+
+    if (isChromeTarget(target)) {
+      controller = new ChromeProxyRecordController(this.extensionPort, this);
+    } else if (isAndroidTarget(target)) {
+      // TODO(nicomazz): create the correct controller also based on the
+      // selected android device.
+      controller = new AdbRecordController(new AdbOverWebUsb(), this);
+    }
+
+    if (!controller) throw Error(`Unknown target: ${target}`);
+
+    this.controllers.set(target, controller);
+    return controller;
+  }
+
   private rpcImpl(
       method: RPCImplMethod, requestData: Uint8Array,
       _callback: RPCImplCallback) {
-    const target = this.app.state.recordConfig.targetOS;
-    if (isChromeTarget(target) && method !== null && method.name !== null &&
-        this.config !== null) {
-      this.extensionPort.postMessage(
-          {method: method.name, traceConfig: requestData});
-    } else if (isAndroidTarget(target)) {
-      // TODO(nicomazz): In theory requestData should contain the configuration
-      // proto, but in practice there are missing fields. As a temporary
-      // workaround I'm directly passing the configuration.
-      this.adbRecordController.handleCommand(
-          method.name, genConfigProto(this.config!));
-    } else {
-      console.error(`Target ${target} not supported!`);
+    try {
+      this.getTargetController(this.app.state.recordConfig.targetOS)
+          .handleCommand(method.name, requestData);
+    } catch (e) {
+      console.error(`error invoking ${method}: ${e.message}`);
     }
   }
 }
