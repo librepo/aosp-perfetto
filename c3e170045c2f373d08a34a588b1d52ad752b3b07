@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7f7d5a2_9c02ff71",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-05T11:32:26Z",
+      "side": 1,
+      "message": "I changed this because originally Get was also used instead of operator[] in TypedColumn but now can be changed back.\n\nDone.",
+      "parentUuid": "550ccfed_9a2c7758",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "c3e170045c2f373d08a34a588b1d52ad752b3b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a090f2dd_6d5a24b8",
         "filename": "src/trace_processor/db/typed_column.h",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "c3e170045c2f373d08a34a588b1d52ad752b3b07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e53158a_28e05e65",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-05T11:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a090f2dd_6d5a24b8",
+      "range": {
+        "startLine": 25,
+        "startChar": 59,
+        "endLine": 25,
+        "endChar": 61
+      },
+      "revId": "c3e170045c2f373d08a34a588b1d52ad752b3b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
