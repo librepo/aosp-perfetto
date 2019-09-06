@@ -16,6 +16,24 @@
       "revId": "62b5bbba1a3291c1ed7c5e8172bb081fd5e8acfd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e14fe6d_dfdc1b0a",
+        "filename": "ui/src/frontend/time_selection_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T14:50:40Z",
+      "side": 1,
+      "message": "Oops, Thanks! Done.",
+      "parentUuid": "b9fdb076_aaaab1cc",
+      "revId": "62b5bbba1a3291c1ed7c5e8172bb081fd5e8acfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
