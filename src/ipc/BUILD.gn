@@ -31,6 +31,7 @@ source_set("ipc") {
   deps = [
     ":wire_protocol",
     "../../gn:default_deps",
+    "../../gn:protobuf_lite",
     "../base",
   ]
   sources = [
@@ -93,4 +94,13 @@ ipc_library("test_messages") {
   ]
   proto_in_dir = perfetto_root_path
   proto_out_dir = perfetto_root_path
+}
+
+# This is used by Bazel BUILD rules.
+static_library("perfetto_ipc") {
+  complete_static_lib = true
+  deps = [
+    ":ipc",
+    "../../gn:default_deps",
+  ]
 }

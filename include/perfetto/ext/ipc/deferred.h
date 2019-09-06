@@ -21,6 +21,8 @@
 #include <memory>
 #include <utility>
 
+#include <google/protobuf/message_lite.h>
+
 #include "perfetto/ext/ipc/async_result.h"
 #include "perfetto/ext/ipc/basic_types.h"
 
