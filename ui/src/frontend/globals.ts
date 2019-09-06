@@ -74,6 +74,7 @@ class Globals {
     sliceIds: new Float64Array(0),
     tsStarts: new Float64Array(0),
     utids: new Float64Array(0),
+    trackIds: new Uint16Array(0),
     totalResults: 0,
   };
   searchSummary: SearchSummary = {
@@ -202,6 +203,7 @@ class Globals {
       sliceIds: new Float64Array(0),
       tsStarts: new Float64Array(0),
       utids: new Float64Array(0),
+      trackIds: new Uint16Array(0),
       totalResults: 0,
     };
   }

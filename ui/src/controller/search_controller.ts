@@ -86,6 +86,7 @@ export class SearchController extends Controller<'main'> {
         sliceIds: new Float64Array(0),
         tsStarts: new Float64Array(0),
         utids: new Float64Array(0),
+        trackIds: new Uint16Array(0),
         totalResults: 0,
       });
       return;
@@ -178,7 +179,7 @@ export class SearchController extends Controller<'main'> {
     where rowid = 0;`);
 
     const rawResult = await this.query(`
-    select row_id, ts, utid
+    select row_id, ts, utid, cpu
     from search_result_span
     where utid in (${utids.join(',')}) order by ts`);
 
@@ -188,6 +189,7 @@ export class SearchController extends Controller<'main'> {
       sliceIds: new Float64Array(numRows),
       tsStarts: new Float64Array(numRows),
       utids: new Float64Array(numRows),
+      trackIds: new Uint16Array(numRows),
       totalResults: +numRows,
     };
 
@@ -196,6 +198,9 @@ export class SearchController extends Controller<'main'> {
       searchResults.sliceIds[row] = +columns[0].longValues![row];
       searchResults.tsStarts[row] = +columns[1].longValues![row];
       searchResults.utids[row] = +columns[2].longValues![row];
+      // TODO(hjd): Look up  track ids.
+      const cpu = +columns[3].longValues![row];
+      searchResults.trackIds[row] = cpu + 1;
     }
     return searchResults;
   }
