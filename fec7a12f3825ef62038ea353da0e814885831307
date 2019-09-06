@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32bf45d7_a6f74906",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T13:43:17Z",
+      "side": 1,
+      "message": "nit: does this belong to the bullet point? It seems orphaned.",
+      "range": {
+        "startLine": 296,
+        "startChar": 9,
+        "endLine": 296,
+        "endChar": 57
+      },
+      "revId": "fec7a12f3825ef62038ea353da0e814885831307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f63a05b3_e9c24b6b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T13:43:17Z",
+      "side": 1,
+      "message": "This seems like if any trace session had compact sched enabled they all end up with the data?",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 5
+      },
+      "revId": "fec7a12f3825ef62038ea353da0e814885831307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f76a8a_debbf855",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T13:43:17Z",
+      "side": 1,
+      "message": "Should this be above SetupBufferSize/SetupClock? I think if we fail to setup SchedCompact we may leave the buffer size set to a large value forever.",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 5
+      },
+      "revId": "fec7a12f3825ef62038ea353da0e814885831307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3605ec29_37d4e43d",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T13:43:17Z",
+      "side": 1,
+      "message": "This state is global, it is the expected state of kernel ftrace given some number of active configs. For example if you have two configs:\n\nConfig A:\nftrace_event: \"foo/foo1\"\nbuffer_size: 10000\n\nConfig B:\nftrace_event: \"bar/bar1\"\nbuffer_size: 20000\n\nAnd they are activated in this order then FtraceState should be:\n\nftrace_events: \"foo/foo1\", \"bar/bar1\" # We want to enable the union all desired events.\nbuffer_size: 10000 # First buffer size wins as we can\u0027t resize the buffer once we start tracing.\n\nHowever just because an event is enabled here doesn\u0027t end up in all ongoing traces: that is handled by the std::map\u003cFtraceConfigId, EventFilter\u003e filters_; below which records which events each ongoing trace wants.\n\nMy brief skim of SchedCompactSessionState seems to suggest that at least some of that state is per-config rather than global - but I may be misunderstanding something.",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "fec7a12f3825ef62038ea353da0e814885831307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1b4551_663c89d3",
+        "filename": "src/traced/probes/ftrace/sched_compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T13:43:17Z",
+      "side": 1,
+      "message": "Some of this could happen once at startup in proto_translation_table rather than each time we setup a session. It does split up the code a bit but it also makes a cleaner split between static stuff we setup up front and dynamic data we\u0027re writing/resetting each bundle",
+      "revId": "fec7a12f3825ef62038ea353da0e814885831307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb20df8_15926a9f",
+        "filename": "src/traced/probes/ftrace/sched_compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T13:43:17Z",
+      "side": 1,
+      "message": "Should we reset the state here?\nI\u0027m not sure if it is possible to end up with some data written into the fields without calling WriteAndReset",
+      "revId": "fec7a12f3825ef62038ea353da0e814885831307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
