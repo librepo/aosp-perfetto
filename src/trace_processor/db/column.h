@@ -22,6 +22,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/db/custom_types.h"
 #include "src/trace_processor/db/row_map.h"
 #include "src/trace_processor/db/sparse_vector.h"
 #include "src/trace_processor/string_pool.h"
@@ -96,6 +97,10 @@ class Column {
         auto str = GetStringPoolString(row).c_str();
         return str == nullptr ? SqlValue() : SqlValue::String(str);
       }
+      case ColumnType::kTrackScope: {
+        auto str = GetTrackScope(row).c_str();
+        return str == nullptr ? SqlValue() : SqlValue::String(str);
+      }
       case ColumnType::kId:
         return SqlValue::Long(row_map().Get(row));
     }
@@ -110,7 +115,8 @@ class Column {
       // based on that type.
       case ColumnType::kUint32:
       case ColumnType::kInt64:
-      case ColumnType::kString: {
+      case ColumnType::kString:
+      case ColumnType::kTrackScope: {
         for (uint32_t i = 0; i < row_map().size(); i++) {
           if (Get(i) == value)
             return i;
@@ -136,6 +142,7 @@ class Column {
     switch (type_) {
       case ColumnType::kUint32:
       case ColumnType::kInt64:
+      case ColumnType::kTrackScope:
       case ColumnType::kId:
         return SqlValue::Type::kLong;
       case ColumnType::kString:
@@ -169,6 +176,9 @@ class Column {
     kInt64,
     kString,
 
+    // Custom types.
+    kTrackScope,
+
     // Types generated on the fly.
     kId,
   };
@@ -182,6 +192,17 @@ class Column {
 
   NullTermStringView GetStringPoolString(uint32_t row) const {
     return string_pool_->Get(*GetTyped<StringPool::Id>(row));
+  }
+
+  NullTermStringView GetTrackScope(uint32_t row) const {
+    auto scope = *GetTyped<TrackScope>(row);
+    switch (scope) {
+      case TrackScope::kGlobal:
+        return nullptr;
+      case TrackScope::kProcess:
+        return "process";
+    }
+    PERFETTO_FATAL("For GCC");
   }
 
   // type_ is used to cast sparse_vector_ to the correct type.
@@ -209,6 +230,8 @@ class Column {
       return ColumnType::kInt64;
     } else if (std::is_same<T, StringPool::Id>::value) {
       return ColumnType::kString;
+    } else if (std::is_same<T, TrackScope>::value) {
+      return ColumnType::kTrackScope;
     } else {
       PERFETTO_FATAL("Unsupported type of column");
     }
