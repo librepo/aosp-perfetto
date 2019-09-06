@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c63704ab_73485b9d",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-06T08:54:41Z",
+      "side": 1,
+      "message": "nit: move this up into the catch:\n\n        .catch(e \u003d\u003e {\n          // Ignore InvalidStateError since that error, it is always thrown after the device disconnects.\n          if (e.message !\u003d\u003d \u0027InvalidStateError\u0027) {\n            console.error(`Exception in recv: ${e.name}. error: ${e.message}`);\n          }\n        });",
+      "range": {
+        "startLine": 161,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 34
+      },
+      "revId": "b0a88fa8e67c93ef04ba9f78e968d5466fca3ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46279b5c_43325b15",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-06T08:54:41Z",
+      "side": 1,
+      "message": "nit: how about \"ps -u shell\" instead of \"ps -A | grep shell\" ;)",
+      "range": {
+        "startLine": 161,
+        "startChar": 33,
+        "endLine": 161,
+        "endChar": 44
+      },
+      "revId": "b0a88fa8e67c93ef04ba9f78e968d5466fca3ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1becb9_374129f9",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-06T08:54:41Z",
+      "side": 1,
+      "message": "in this case, maybe we should return some error status to the UI and cancel the session? (fine to do this in a separate patch)",
+      "revId": "b0a88fa8e67c93ef04ba9f78e968d5466fca3ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eecea7fc_bd01f393",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-06T08:54:41Z",
+      "side": 1,
+      "message": "nit: \"Perfetto stops and finalizes the tracing session on SIGINT.\"",
+      "range": {
+        "startLine": 166,
+        "startChar": 7,
+        "endLine": 166,
+        "endChar": 65
+      },
+      "revId": "b0a88fa8e67c93ef04ba9f78e968d5466fca3ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4012d270_32e2d11b",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-06T08:54:41Z",
+      "side": 1,
+      "message": "why is this undefined? I thought it should be a string always.",
+      "range": {
+        "startLine": 169,
+        "startChar": 34,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "b0a88fa8e67c93ef04ba9f78e968d5466fca3ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
