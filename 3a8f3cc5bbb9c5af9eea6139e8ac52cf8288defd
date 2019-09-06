@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d2186b5_105fa531",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T13:35:25Z",
+      "side": 1,
+      "message": "Looking at the patch on top of this: I\u0027m not clear whether users are expected to set this to true *and* add \"sched/sched_switch\" to ftrace_events or just set this to true and we\u0027ll enable sched_switch our selves.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "3a8f3cc5bbb9c5af9eea6139e8ac52cf8288defd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
