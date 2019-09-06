@@ -235,7 +235,8 @@ executable("trace_processor_shell") {
   deps = [
     ":lib",
     "../../gn:default_deps",
-    "../../gn:protobuf_full",
+    # "../../gn:protobuf_full",
+    "../../gn:protoc_lib",
     "../base",
     "metrics:lib",
   ]

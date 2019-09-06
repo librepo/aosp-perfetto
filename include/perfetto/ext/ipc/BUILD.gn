@@ -15,6 +15,7 @@
 source_set("ipc") {
   public_deps = [
     "../base",
+    "../../../../gn:protobuf_lite",
   ]
   sources = [
     "async_result.h",
