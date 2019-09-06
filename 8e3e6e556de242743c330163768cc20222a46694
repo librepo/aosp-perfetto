@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33254352_1a40121d",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T09:54:02Z",
+      "side": 1,
+      "message": "In general it\u0027s better to do something like:\n\nlet output \u003d [];\n\nshell.onData \u003d (s, _) \u003d\u003e output.push(s);\nshell.onClose \u003d () \u003d\u003e resolve(output.join());\n\nTo avoid adding strings in a loop.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 44
+      },
+      "revId": "8e3e6e556de242743c330163768cc20222a46694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffb63a3_4fe06613",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T09:54:02Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "8e3e6e556de242743c330163768cc20222a46694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e208f5_0b430989",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T09:54:02Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "8e3e6e556de242743c330163768cc20222a46694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de85cc75_4679402b",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T09:54:02Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "8e3e6e556de242743c330163768cc20222a46694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1be6be_4a64deda",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-06T09:54:02Z",
+      "side": 1,
+      "message": "dito here with + ing to a string in loop",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "8e3e6e556de242743c330163768cc20222a46694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
