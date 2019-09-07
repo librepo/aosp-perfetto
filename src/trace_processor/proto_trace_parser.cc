@@ -2559,19 +2559,26 @@ void ProtoTraceParser::ParseGpuRenderStageEvent(int64_t ts, ConstBytes blob) {
         event.specifications().data, event.specifications().size);
     for (auto it = spec.hw_queue(); it; ++it) {
       protos::pbzero::GpuRenderStageEvent_Specifications_Description::Decoder
-          hw_queue(it->data(), it->size());
-      if (hw_queue.has_name()) {
+          hw_queue_desc(it->data(), it->size());
+      if (hw_queue_desc.has_name()) {
+        // If the description doesn't have an ID, use size of map as ID for backward compatibility.
+        // Remove this logic when all vendors added id to their producers.
+        int32_t id = hw_queue_desc.has_id() ? hw_queue_desc.id()
+            : static_cast<int32_t>(gpu_hw_queue_ids_.size());
+
         // TODO: create vtrack for each HW queue when it's ready.
-        gpu_hw_queue_ids_.emplace_back(
-            context_->storage->InternString(hw_queue.name()));
+        gpu_hw_queue_ids_[id] = context_->storage->InternString(hw_queue_desc.name());
       }
     }
     for (auto it = spec.stage(); it; ++it) {
       protos::pbzero::GpuRenderStageEvent_Specifications_Description::Decoder
-          stage(it->data(), it->size());
-      if (stage.has_name()) {
-        gpu_render_stage_ids_.emplace_back(
-            context_->storage->InternString(stage.name()));
+          stage_desc(it->data(), it->size());
+      if (stage_desc.has_name()) {
+        // If the description doesn't have an ID, use size of map as ID for backward compatibility.
+        // Remove this logic when all vendors added id to their producers.
+        int32_t id = stage_desc.has_id() ? stage_desc.id()
+            : static_cast<int32_t>(gpu_render_stage_ids_.size());
+        gpu_render_stage_ids_[id] = context_->storage->InternString(stage_desc.name());
       }
     }
   }
@@ -2589,13 +2596,14 @@ void ProtoTraceParser::ParseGpuRenderStageEvent(int64_t ts, ConstBytes blob) {
   };
 
   if (event.has_event_id()) {
-    size_t stage_id = static_cast<size_t>(event.stage_id());
+    int32_t stage_id = event.stage_id();
     StringId stage_name;
-    if (stage_id < gpu_render_stage_ids_.size()) {
-      stage_name = gpu_render_stage_ids_[stage_id];
+    auto it = gpu_render_stage_ids_.find(stage_id);
+    if (it != gpu_render_stage_ids_.end()) {
+      stage_name = it->second;
     } else {
       char buffer[64];
-      snprintf(buffer, 64, "render stage(%zu)", stage_id);
+      snprintf(buffer, 64, "render stage(%d)", stage_id);
       stage_name = context_->storage->InternString(buffer);
     }
     context_->slice_tracker->Scoped(
