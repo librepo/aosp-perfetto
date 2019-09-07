@@ -22,7 +22,7 @@
 // This is to get the ProtoMessage definition without directly depending on
 // google/protobuf/... headers. Locating the right protobuf library harder in
 // internal Google builds.
-#include "src/ipc/wire_protocol.pb.h"
+#include "protos/perfetto/ipc/wire_protocol.pb.h"
 
 namespace perfetto {
 namespace ipc {
