@@ -16,10 +16,13 @@
 
 #include "perfetto/ext/ipc/deferred.h"
 
-#include <google/protobuf/message_lite.h>
-
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/utils.h"
+
+// This is to get the ProtoMessage definition without directly depending on
+// google/protobuf/... headers. Locating the right protobuf library harder in
+// internal Google builds.
+#include "src/ipc/wire_protocol.pb.h"
 
 namespace perfetto {
 namespace ipc {
