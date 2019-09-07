@@ -19,13 +19,13 @@ option optimize_for = LITE_RUNTIME;
 
 package perfetto.protos;
 
-// next id: 12
+// next id: 11
 message GpuRenderStageEvent {
   // required. Unique ID for the event.
   optional uint64 event_id = 1;
 
-  // optional. Duration in GPU clock.  If unset, this is a single time point
-  // event.
+  // optional. Duration of the event.  This should be in the same clock domain as the timestamp of
+  // the packet.  If unset, this is a single time point event.
   optional uint64 duration = 2;
 
   // required. ID to a hardware queue description in the specifications.
@@ -64,6 +64,7 @@ message GpuRenderStageEvent {
     optional ContextSpec context_spec = 1;
 
     message Description {
+      optional int32 id = 3;
       optional string name = 1;
       optional string description = 2;
     }
@@ -76,13 +77,6 @@ message GpuRenderStageEvent {
   }
   optional Specifications specifications = 7;
 
-  // optional.  If True, duration must not be set and a GpuRenderStageEndEvent is expected.
-  optional bool begin_event = 11;
-
   // Extension for vendor's custom proto.
   extensions 100;
-}
-
-// Message to signal the end of the last render stage event that had set begin_event.
-message GpuRenderStageEndEvent {
 }
