@@ -20,6 +20,8 @@ perfetto_host_executable("protozero_plugin") {
   ]
   deps = [
     "../../../gn:default_deps",
+    "../../../gn:protobuf_full",
     "../../../gn:protoc_lib",
+    "../../../src/base",
   ]
 }
