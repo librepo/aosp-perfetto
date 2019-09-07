@@ -177,10 +177,16 @@ if (current_toolchain == host_toolchain) {
       "${perfetto_protobuf_target_prefix}:protoc",
     ]
   }
-}
+}  # current_toolchain == host_toolchain
 
+# No binary shipped on device should depend on this.
 group("protobuf_full") {
-  testonly = true
+  visibility = [
+    "../tools/*",
+    "../src/ipc/protoc_plugin:*",
+    "../src/protozero/protoc_plugin:*",
+    "../src/trace_processor:trace_processor_shell",
+  ]
   public_deps = [
     "${perfetto_protobuf_target_prefix}:protobuf_full",
   ]
