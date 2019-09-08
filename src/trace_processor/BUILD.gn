@@ -14,6 +14,7 @@
 
 import("../../gn/fuzzer.gni")
 import("../../gn/perfetto.gni")
+import("../../gn/perfetto_host_executable.gni")
 import("../../gn/test.gni")
 import("../../gn/wasm.gni")
 
@@ -230,8 +231,7 @@ source_set("common") {
   ]
 }
 
-executable("trace_processor_shell") {
-  testonly = true  # We need this for proto full.
+perfetto_host_executable("trace_processor_shell") {
   deps = [
     ":lib",
     "../../gn:default_deps",
@@ -239,6 +239,9 @@ executable("trace_processor_shell") {
     "../base",
     "metrics:lib",
   ]
+  if (!perfetto_build_with_android) {
+    deps += [ "../../gn:protoc_lib" ]
+  }
   if (enable_perfetto_version_gen) {
     deps += [ "../../gn/standalone:gen_git_revision" ]
   }
