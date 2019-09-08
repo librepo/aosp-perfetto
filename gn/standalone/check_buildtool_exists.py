@@ -22,6 +22,7 @@ import os
 import sys
 import argparse
 
+
 def main():
   parser = argparse.ArgumentParser(description='Test path for existence')
   parser.add_argument('path', help='Path to test for existence')
@@ -30,7 +31,7 @@ def main():
 
   if not os.path.exists(args.path):
     err = '\x1b[31mCannot find %s/%s\nRun tools/install-build-deps --ui\x1b[0m'
-    print >>sys.stderr,  err % (os.path.abspath('.'), sys.argv[1])
+    print >> sys.stderr, err % (os.path.abspath('.'), sys.argv[1])
     return 127
 
   if args.touch:
@@ -38,6 +39,7 @@ def main():
       os.utime(args.touch, None)
 
   return 0
+
 
 if __name__ == '__main__':
   sys.exit(main())
