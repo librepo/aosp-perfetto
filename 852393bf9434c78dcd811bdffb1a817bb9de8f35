@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "712728c6_45b31e54",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "let\u0027s split this out into an async function",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df2af447_d788c847",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "I would suggest changing this to use the await pattern as in schedulingDetails function below. Then we can avoid most of this nesting.",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552e9ec0_779def75",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "I\u0027d try to avoid variable names with numbers if at all possible. result2 \u003d\u003e something like prevValueResult",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11cabc1b_54600b2a",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "Might be good to add a comment explaining why this query is necessary",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe436f4_f4d65aef",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "You should file a bug for the problem you found, assign it to Lalit and add a TODO here. TODO(tneda): Update this query once b/xxxxx is fixed.",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a46ecc6_2db59972",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "Change to \u0027Start time\u0027",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0382d6d7_7afb4c34",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "Value",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02615739_4129f5fa",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "Delta\n(I\u0027m just trying to simplify these so people can understand them at a glance, without having to read lots of words)",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692d33ce_2b1de18c",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "Duration",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9ff708_d64167d7",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T13:01:14Z",
+      "side": 1,
+      "message": "Is this rightTs ever actually used?",
+      "revId": "852393bf9434c78dcd811bdffb1a817bb9de8f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
