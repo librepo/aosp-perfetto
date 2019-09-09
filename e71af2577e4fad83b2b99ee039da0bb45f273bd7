@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "eed8935b_88396cef",
+        "filename": "bazel/deps.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-09T06:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c526712c_3bef5373",
+      "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fd20fcd_a53f6888",
         "filename": "bazel/deps.bzl",
         "patchSetId": 15
