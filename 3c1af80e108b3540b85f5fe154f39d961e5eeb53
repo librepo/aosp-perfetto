@@ -93,6 +93,30 @@
       "revId": "3c1af80e108b3540b85f5fe154f39d961e5eeb53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1721082b_ffc56a1b",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-09T17:01:30Z",
+      "side": 1,
+      "message": "fwiw, for me the comma is fastest :P\n\nanyway, putting it in a separate line makes sense to me.",
+      "parentUuid": "73c605b0_a9bd748b",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "3c1af80e108b3540b85f5fe154f39d961e5eeb53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
