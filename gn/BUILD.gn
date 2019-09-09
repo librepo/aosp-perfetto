@@ -173,13 +173,11 @@ whitelisted_protobuf_full_deps = [
   "../src/trace_processor:trace_processor_shell",
 ]
 
-if (current_toolchain == host_toolchain) {
-  group("protoc") {
-    public_deps = [
-      "${perfetto_protobuf_target_prefix}:protoc",
-    ]
-  }
-}  # current_toolchain == host_toolchain
+group("protoc") {
+  public_deps = [
+    "${perfetto_protobuf_target_prefix}:protoc($host_toolchain)",
+  ]
+}
 
 # protoc compiler library, it's used for building protoc plugins and by
 # trace_processor_shell to dynamically load .proto files for metrics.
