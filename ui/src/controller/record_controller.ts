@@ -535,6 +535,11 @@ export class RecordController extends Controller<'main'> implements Consumer {
   openTraceInUI() {
     this.consumerPort.freeBuffers({});
     globals.dispatch(Actions.setRecordingStatus({status: undefined}));
+    if (globals.state.recordingCancelled) {
+      globals.dispatch(
+          Actions.setLastRecordingError({error: 'Recording cancelled.'}));
+      return;
+    }
     const trace = ungzip(stringToUint8Array(this.traceBuffer));
     globals.dispatch(Actions.openTraceFromBuffer({buffer: trace.buffer}));
     this.traceBuffer = '';
