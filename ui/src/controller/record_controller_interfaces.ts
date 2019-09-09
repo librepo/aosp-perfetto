@@ -16,8 +16,8 @@ export abstract class RpcConsumerPort {
   // RequestData is the proto representing the arguments of the function call.
   abstract handleCommand(methodName: string, requestData: Uint8Array): void;
 
-  sendMessage(data: ConsumerPortResponse) {
-    this.consumerPortListener.onConsumerPortResponse(data);
+  sendMessage(data: ConsumerPortResponse, hasMore = false) {
+    this.consumerPortListener.onConsumerPortResponse(data, hasMore);
   }
 
   sendErrorMessage(message: string) {
@@ -30,7 +30,7 @@ export abstract class RpcConsumerPort {
 }
 
 export interface Consumer {
-  onConsumerPortResponse(data: ConsumerPortResponse): void;
+  onConsumerPortResponse(data: ConsumerPortResponse, hasMore: boolean): void;
   onError: ErrorCallback;
   onStatus: StatusCallback;
 }
