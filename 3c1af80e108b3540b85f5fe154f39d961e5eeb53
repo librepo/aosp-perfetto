@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5f1239b_2ffcbb26",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-09T16:32:21Z",
+      "side": 1,
+      "message": "nit: You could get away with doing this in one line maybe:\n\nconst buf \u003d new Uint8Array(new ArrayBuffer(str.length));",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "3c1af80e108b3540b85f5fe154f39d961e5eeb53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022ebf94_1c9b5880",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-09T16:32:21Z",
+      "side": 1,
+      "message": "I was skeptical of this but actually it seems to make a big difference :(\nhttps://jsbench.me/5uk07ym55o/1\n\nI would probably write this as:\n\nconst length \u003d str.length;\nfor (let i\u003d0; i\u003clength; ++i) {\n  // foo\n}\n\nthe , in a for loop may be unfamiliar to people (especially in js)",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "3c1af80e108b3540b85f5fe154f39d961e5eeb53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
