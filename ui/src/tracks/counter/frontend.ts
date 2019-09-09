@@ -14,7 +14,9 @@
 
 import {searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
+import {Actions} from '../../common/actions';
 import {TrackState} from '../../common/state';
+import {toNs} from '../../common/time';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {Track} from '../../frontend/track';
@@ -195,6 +197,24 @@ class CounterTrack extends Track<Config, Data> {
   onMouseOut() {
     this.hoveredValue = undefined;
     this.hoveredTs = undefined;
+  }
+
+  onMouseClick({x}: {x: number}) {
+    const data = this.data();
+    if (data === undefined) return false;
+    const {timeScale} = globals.frontendLocalState;
+    const time = timeScale.pxToTime(x);
+    const [left, right] = searchSegment(data.timestamps, time);
+    if (left !== -1 && right !== -1) {
+      const leftId = data.ids[left];
+      globals.dispatch(Actions.selectCounter({
+        leftTs: toNs(data.timestamps[left]),
+        rightTs: toNs(data.timestamps[right]),
+        id: leftId
+      }));
+      return true;
+    }
+    return false;
   }
 }
 

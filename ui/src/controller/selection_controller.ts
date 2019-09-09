@@ -34,6 +34,48 @@ export class SelectionController extends Controller<'main'> {
 
   run() {
     const selection = globals.state.currentSelection;
+
+    if (selection !== null && selection.kind === 'COUNTER') {
+      const ts = selection.leftTs;
+      const id = selection.id;
+      const sqlQuery = `SELECT ts, value FROM counter_values WHERE ts = ${
+          ts} AND counter_id = ${id}`;
+      this.args.engine.query(sqlQuery).then(result => {
+        const currentValue = result.columns[1].doubleValues![0];
+        const sqlQuery =
+            `SELECT MAX(ts), value FROM counter_values WHERE value != ${
+                currentValue} and ts < ${ts} and counter_id = ${id}`;
+        this.args.engine.query(sqlQuery).then(result2 => {
+          const previousEndTs = result2.columns[0].longValues![0];
+          const previousValue = result2.columns[1].doubleValues![0];
+          const sqlQuery = `SELECT MIN(ts) FROM counter_values WHERE value = ${
+              currentValue} and counter_id = ${id} and ts <= ${ts} and ts > ${
+              previousEndTs}`;
+          this.args.engine.query(sqlQuery).then(result3 => {
+            const startTs = result3.columns[0].longValues![0] as number;
+            const sqlQuery = `SELECT MIN(ts) FROM (
+                  SELECT * FROM counter_values WHERE value != ${
+                currentValue} and ts > ${ts} and counter_id = ${
+                id} ORDER BY ts asc) ORDER BY ts asc`;
+            this.args.engine.query(sqlQuery).then(result4 => {
+              const endTs = result4.columns[0].longValues![0] as number;
+              const deltaForValue = currentValue - previousValue;
+              const durationForValue = endTs - startTs;
+              const timeFromStart =
+                  fromNs(startTs) - globals.state.traceTime.startSec;
+              globals.publish('CounterDetails', {
+                startTime: timeFromStart,
+                value: currentValue,
+                deltaValue: deltaForValue,
+                duration: durationForValue
+              });
+              return;
+            });
+          });
+        });
+      });
+    }
+
     if (selection === null ||
         (selection.kind !== 'SLICE' && selection.kind !== 'CHROME_SLICE') ||
         (selection.id === this.lastSelectedSlice &&
