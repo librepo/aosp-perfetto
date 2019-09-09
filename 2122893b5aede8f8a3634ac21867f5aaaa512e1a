@@ -94,6 +94,23 @@
     },
     {
       "key": {
+        "uuid": "b2cf89aa_f1c14cf0",
+        "filename": "bazel/sqlite.BUILD",
+        "patchSetId": 25
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-09-09T19:51:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t this, somehow, be:\nPERFETTO_CONFIG.deps.sqlite + \"//:headers\"",
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e50313e_2e8afe17",
         "filename": "src/tracing/core/sliced_protobuf_input_stream.cc",
         "patchSetId": 25
