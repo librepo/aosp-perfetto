@@ -136,11 +136,15 @@ class CounterTrackController extends TrackController<Config, Data> {
   }
 
   private maximumValue() {
-    return Math.max(this.config.maximumValue || 0, this.maximumValueSeen);
+    return Math.max(
+        this.config.maximumValue || Number.NEGATIVE_INFINITY,
+        this.maximumValueSeen);
   }
 
   private minimumValue() {
-    return Math.min(this.config.minimumValue || 0, this.minimumValueSeen);
+    return Math.min(
+        this.config.minimumValue || Number.POSITIVE_INFINITY,
+        this.minimumValueSeen);
   }
 
 }
