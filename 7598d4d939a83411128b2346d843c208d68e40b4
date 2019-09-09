@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2bc30670_95f6a4f3",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-09T17:29:09Z",
+      "side": 1,
+      "message": "Yes, I didn\u0027t see it.",
+      "parentUuid": "5999386b_d86368b4",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16e2df26_8a220b21",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cce16e7_6c35546a",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-09T17:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16e2df26_8a220b21",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5405c8f4_6b86c53b",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-09T17:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "becbb657_178440d1",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aaf9808_eebbe150",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02f2ea46_733b9dfa",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-09T17:29:09Z",
+      "side": 1,
+      "message": "Fixed it.",
+      "parentUuid": "7aaf9808_eebbe150",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "73c8d889_488c9bfd",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-09T17:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d957073_939007ed",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81efc1cb_726388c6",
         "filename": "ui/src/tracks/counter/frontend.ts",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "78d43d5b_f4ddc6eb",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-09T17:29:09Z",
+      "side": 1,
+      "message": "Added usage of right because of the edge case for last one. :)",
+      "parentUuid": "81efc1cb_726388c6",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1aeb210_0037cdfd",
         "filename": "ui/src/tracks/counter/frontend.ts",
         "patchSetId": 2
@@ -118,6 +226,24 @@
       "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3ce823_47d419a4",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-09T17:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1aeb210_0037cdfd",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
