@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5abb5fb0_8473e2d8",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-09T21:21:05Z",
+      "side": 1,
+      "message": "This is needed because I added trace.proto to the  \"proto to js\" dependencies, and it tuned out it is quite big. Without this line, there are strange node errors",
+      "revId": "a034780956ec72049af7a07ce4b64bc7fc9a426c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
