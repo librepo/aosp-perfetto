@@ -117,6 +117,30 @@
       "revId": "3c1af80e108b3540b85f5fe154f39d961e5eeb53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1120a64d_8a0e6d19",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-09T17:02:23Z",
+      "side": 1,
+      "message": "Comma is the fastest also for me, but I don\u0027t really know the reason!",
+      "parentUuid": "1721082b_ffc56a1b",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "3c1af80e108b3540b85f5fe154f39d961e5eeb53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
