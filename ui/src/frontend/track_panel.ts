@@ -64,10 +64,28 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
             title: attrs.trackState.name,
           },
           attrs.trackState.name),
+        this.relativeScale(attrs),
         m(TrackButton, {
           action: Actions.toggleTrackPinned({trackId: attrs.trackState.id}),
           i: isPinned(attrs.trackState.id) ? 'star' : 'star_border',
+          tooltip: isPinned(attrs.trackState.id) ? 'Unpin' : 'Pin to top',
+          selected: isPinned(attrs.trackState.id),
         }));
+  }
+
+  relativeScale(attrs: TrackShellAttrs) {
+    const current = globals.state.tracks[attrs.trackState.id];
+    if (attrs.trackState.kind === 'CounterTrack') {
+      return m(TrackButton, {
+        action: Actions.toggleTrackScale({id: attrs.trackState.id}),
+        i: 'show_chart',
+        tooltip: (current.scale === 'DEFAULT' || current.scale === undefined) ?
+            'Use relative scale' :
+            'Use zero-based scale',
+        selected: current.scale === 'RELATIVE',
+      });
+    }
+    return null;
   }
 
   onmousedown(e: MouseEvent) {
@@ -176,13 +194,16 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
 interface TrackButtonAttrs {
   action: DeferredAction;
   i: string;
+  tooltip: string;
+  selected: boolean;
 }
 class TrackButton implements m.ClassComponent<TrackButtonAttrs> {
   view({attrs}: m.CVnode<TrackButtonAttrs>) {
     return m(
-        'i.material-icons.track-button',
+        `i.material-icons.track-button${attrs.selected ? '.show' : ''}`,
         {
           onclick: () => globals.dispatch(attrs.action),
+          title: attrs.tooltip,
         },
         attrs.i);
   }

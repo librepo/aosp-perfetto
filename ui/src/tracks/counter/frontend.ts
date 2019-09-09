@@ -69,9 +69,21 @@ class CounterTrack extends Track<Config, Data> {
     const exp = Math.ceil(Math.log10(Math.max(yMax, 1)));
     const pow10 = Math.pow(10, exp);
     yMax = Math.ceil(yMax / (pow10 / 4)) * (pow10 / 4);
-    const yRange = data.minimumValue < 0 ? yMax * 2 : yMax;
+    let yRange = 0;
     const unitGroup = Math.floor(exp / 3);
-    const yLabel = `${yMax / Math.pow(10, unitGroup * 3)} ${kUnits[unitGroup]}`;
+    let yMin = 0;
+    let yLabel = '';
+    const current = globals.state.tracks[this.trackState.id];
+    if (current.scale === 'RELATIVE') {
+      yRange = data.maximumValue - data.minimumValue;
+      yMin = data.minimumValue;
+      yLabel = 'min - max';
+    } else {
+      yRange = data.minimumValue < 0 ? yMax * 2 : yMax;
+      yMin = data.minimumValue < 0 ? -yMax : 0;
+      yLabel = `${yMax / Math.pow(10, unitGroup * 3)} ${kUnits[unitGroup]}`;
+    }
+
     // There are 360deg of hue. We want a scale that starts at green with
     // exp <= 3 (<= 1KB), goes orange around exp = 6 (~1MB) and red/violet
     // around exp >= 9 (1GB).
@@ -90,7 +102,7 @@ class CounterTrack extends Track<Config, Data> {
     for (let i = 0; i < data.values.length; i++) {
       const value = data.values[i];
       const startTime = data.timestamps[i];
-      const nextY = zeroY - Math.round((value / yRange) * RECT_HEIGHT);
+      const nextY = zeroY - Math.round(((value - yMin) / yRange) * RECT_HEIGHT);
       if (nextY === lastY) continue;
 
       lastX = Math.floor(timeScale.timeToPx(startTime));
@@ -129,7 +141,8 @@ class CounterTrack extends Track<Config, Data> {
       const xEnd = this.hoveredTsEnd === undefined ?
           endPx :
           Math.floor(timeScale.timeToPx(this.hoveredTsEnd));
-      const y = zeroY - Math.round((this.hoveredValue / yRange) * RECT_HEIGHT);
+      const y = zeroY -
+          Math.round(((this.hoveredValue - yMin) / yRange) * RECT_HEIGHT);
 
       // Highlight line.
       ctx.beginPath();
@@ -184,12 +197,6 @@ class CounterTrack extends Track<Config, Data> {
     this.hoveredTs = left === -1 ? undefined : data.timestamps[left];
     this.hoveredTsEnd = right === -1 ? undefined : data.timestamps[right];
     this.hoveredValue = left === -1 ? undefined : data.values[left];
-
-    // for (let i = 0; i < data.values.length; i++) {
-    //  if (data.timestamps[i] > time) break;
-    //  this.hoveredTs = data.timestamps[i];
-    //  this.hoveredValue = data.values[i];
-    //}
   }
 
   onMouseOut() {

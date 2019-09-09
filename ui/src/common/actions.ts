@@ -39,6 +39,7 @@ export interface AddTrackArgs {
   name: string;
   trackGroup?: string;
   config: {};
+  scale?: 'DEFAULT'|'RELATIVE';
 }
 
 function clearTraceState(state: StateDraft) {
@@ -150,6 +151,15 @@ export const StateActions = {
 
   setVisibleTracks(state: StateDraft, args: {tracks: string[]}) {
     state.visibleTracks = args.tracks;
+  },
+
+  toggleTrackScale(state: StateDraft, args: {id: string}) {
+    if (state.tracks[args.id].scale === 'DEFAULT' ||
+        state.tracks[args.id].scale === undefined) {
+      state.tracks[args.id].scale = 'RELATIVE';
+    } else {
+      state.tracks[args.id].scale = 'DEFAULT';
+    }
   },
 
   executeQuery(

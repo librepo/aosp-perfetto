@@ -39,6 +39,7 @@ export interface TrackState {
   name: string;
   trackGroup?: string;
   config: {};
+  scale?: 'DEFAULT'|'RELATIVE';
 }
 
 export interface TrackGroupState {
