@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcb9f3ec_1850d46f",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-09T19:48:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b992bf9a_e2e821df",
+      "range": {
+        "startLine": 328,
+        "startChar": 25,
+        "endLine": 328,
+        "endChar": 30
+      },
+      "revId": "1cbf1813bfe9e74020759302318b3ddc86a52ace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cf59b46_b3fe4cbe",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 4
