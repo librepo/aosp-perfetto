@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9b76149_e37d3f0d",
+        "filename": "BUILD",
+        "patchSetId": 25
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-09T11:22:53Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the ordering of these are not correct so you\u0027re going to get build_cleaner complaints when importing to G3",
+      "range": {
+        "startLine": 494,
+        "startChar": 8,
+        "endLine": 503,
+        "endChar": 12
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37e4f6d1_d683cf52",
+        "filename": "BUILD.extras",
+        "patchSetId": 25
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-09T11:22:53Z",
+      "side": 1,
+      "message": "Any reason this is commented?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3575d9c2_09701377",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-09T11:22:53Z",
+      "side": 1,
+      "message": "Don\u0027t you need a return False here? Or does Bazel just implicitly return if you don\u0027t specify.",
+      "range": {
+        "startLine": 136,
+        "startChar": 67,
+        "endLine": 137,
+        "endChar": 23
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374f46cc_e83fe73f",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-09T11:22:53Z",
+      "side": 1,
+      "message": "Either uncomment or delete?",
+      "range": {
+        "startLine": 148,
+        "startChar": 43,
+        "endLine": 150,
+        "endChar": 62
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e50313e_2e8afe17",
+        "filename": "src/tracing/core/sliced_protobuf_input_stream.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-09T11:22:53Z",
+      "side": 1,
+      "message": "This probably needs to be rebased given your patch just landed",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d67ebf_e1416ae3",
+        "filename": "BUILD.extras",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-09T11:22:53Z",
+      "side": 0,
+      "message": "We still need this for releasing binaries using Google3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
