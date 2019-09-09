@@ -243,6 +243,10 @@ export class AdbOverWebUsb implements Adb {
     return this.openStream('shell:' + cmd);
   }
 
+  socket(path: string): Promise<AdbStream> {
+    return this.openStream('localfilesystem:' + path);
+  }
+
   openStream(svc: string): Promise<AdbStream> {
     const stream = new AdbStreamImpl(this, ++this.lastStreamId);
     this.streams.set(stream.localStreamId, stream);
