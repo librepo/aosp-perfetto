@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5999386b_d86368b4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T15:08:59Z",
+      "side": 1,
+      "message": "Weird formatting, did \u0027git cl format --js\u0027 do this?",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e2df26_8a220b21",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T15:08:59Z",
+      "side": 1,
+      "message": "It would be good to add this handling for yours too, so we do not publish data that is already out of date.",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becbb657_178440d1",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T15:08:59Z",
+      "side": 1,
+      "message": "What happens when there is no counter value where ts \u003c ${ts}? i.e. the first one\nIf it just works maybe add a comment explaining",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aaf9808_eebbe150",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T15:08:59Z",
+      "side": 1,
+      "message": "Again, is this accurate for the last counter?",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d957073_939007ed",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T15:08:59Z",
+      "side": 1,
+      "message": "The return is unnecessary, it can just be an empty function.",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81efc1cb_726388c6",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T15:08:59Z",
+      "side": 1,
+      "message": "Since we don\u0027t need right this can just be\nconst [left,] \u003d searchSeg...\nAnd then remove the check below",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1aeb210_0037cdfd",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-09T15:08:59Z",
+      "side": 1,
+      "message": "I actually recently pushed a change that means you should now use globals.makeSelection(Actions.selectCounter(...\nThis was to make selection work with search.\nSo you should change it to use this new function now.",
+      "revId": "7598d4d939a83411128b2346d843c208d68e40b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
