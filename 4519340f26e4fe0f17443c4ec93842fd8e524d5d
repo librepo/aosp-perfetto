@@ -22,6 +22,30 @@
       "revId": "4519340f26e4fe0f17443c4ec93842fd8e524d5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e065fb_aea7e147",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-09T11:09:48Z",
+      "side": 1,
+      "message": "The restriction is that you cannot explicitly specify the template types in Constructors. That\u0027s not a problem here because SparseVector\u003cT\u003e is a argument so the template type should always be deduced correctly.",
+      "parentUuid": "bcac6c82_dfdcbde1",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "4519340f26e4fe0f17443c4ec93842fd8e524d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
