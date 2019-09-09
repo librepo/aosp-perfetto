@@ -40,14 +40,19 @@ void FilteredRowIndex::IntersectRows(std::vector<uint32_t> rows) {
     auto begin = std::lower_bound(rows.begin(), rows.end(), start_row_);
     auto end = std::lower_bound(begin, rows.end(), end_row_);
     rows_.insert(rows_.end(), begin, end);
+    PERFETTO_DLOG("All to rowvector");
+    std::is_sorted(rows_.begin(), rows_.end());
     return;
   } else if (mode_ == kRowVector) {
     std::vector<uint32_t> intersected;
     std::set_intersection(rows_.begin(), rows_.end(), rows.begin(), rows.end(),
                           std::back_inserter(intersected));
     rows_ = std::move(intersected);
+    PERFETTO_DLOG("Row to rowvector");
     return;
   }
+
+  PERFETTO_DLOG("Bitvector to rowvector");
 
   // Initialise start to the beginning of the vector.
   auto start = row_filter_.begin();
