@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7795754c_41261fac",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-09T17:32:13Z",
+      "side": 1,
+      "message": "nit: remove extra line",
+      "revId": "724edbe8f52d538f83291322bf5d85d23a9dc6e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2df185_6859f803",
+        "filename": "src/trace_processor/tables/track_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-09T17:32:13Z",
+      "side": 1,
+      "message": "Should we add some comments to these columns? e.g. including:\n- upid is only set if scope \u003d\u003d process\n- global_id is the ID of the track in the original trace (is it?), e.g. TrackDescriptor UUID, fuchsia correlation id, ..",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "724edbe8f52d538f83291322bf5d85d23a9dc6e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
