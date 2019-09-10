@@ -14,29 +14,40 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/virtual_track_tracker.h"
+#include "src/trace_processor/track_tracker.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-VirtualTrackTracker::VirtualTrackTracker(TraceProcessorContext* context)
+namespace {}
+
+TrackTracker::TrackTracker(TraceProcessorContext* context)
     : context_(context) {}
 
-TrackId VirtualTrackTracker::GetOrCreateTrack(SourceIdTuple id_tuple,
-                                              StringId track_name) {
-  PERFETTO_DCHECK(id_tuple.scope == VirtualTrackScope::kProcess ||
-                  id_tuple.upid == 0);
+TrackId TrackTracker::InternAsyncTrack(const tables::AsyncTrackTable::Row& row,
+                                       StringId source_scope) {
+  TrackScopeTuple tuple;
+  tuple.type = row.type();
+  tuple.source_id = row.async_id;
 
-  auto it = tracks_.find(id_tuple);
+  tuple.scope = row.scope;
+  switch (row.scope) {
+    case TrackScope::kProcess:
+      tuple.scope_id = row.upid;
+      break;
+    case TrackScope::kGlobal:
+      break;
+  }
+
+  tuple.source_scope = source_scope;
+
+  auto it = tracks_.find(tuple);
   if (it != tracks_.end())
     return it->second;
 
-  TrackId track_id = context_->storage->mutable_track_table()->Insert(
-      tables::TrackTable::Row(track_name));
-  context_->storage->mutable_virtual_tracks()->AddVirtualTrack(
-      track_id, id_tuple.scope, id_tuple.upid);
-  tracks_[id_tuple] = track_id;
-  return track_id;
+  auto id = context_->storage->mutable_async_track_table()->Insert(row);
+  tracks_[tuple] = id;
+  return id;
 }
 
 }  // namespace trace_processor

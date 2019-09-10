@@ -20,7 +20,7 @@
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/trace_processor_context.h"
-#include "src/trace_processor/virtual_track_tracker.h"
+#include "src/trace_processor/track_tracker.h"
 
 #include "protos/perfetto/trace/android/graphics_frame_event.pbzero.h"
 
@@ -121,10 +121,10 @@ void GraphicsFrameEventParser::ParseEvent(int64_t timestamp, ConstBytes blob) {
   const uint32_t frame_number =
       event.has_frame_number() ? event.frame_number() : 0;
 
-  const TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
-      {VirtualTrackScope::kGlobal, 0 /* upid */, track_name_id.id,
-       graphics_event_scope_id_},
-      track_name_id);
+  tables::AsyncTrackTable::Row track(track_name_id);
+  track.scope = TrackScope::kGlobal;
+  track.async_id = track_name_id.id;
+  const TrackId track_id = context_->track_tracker->InternAsyncTrack(track);
 
   tables::GpuTrackTable::Row gpu_track(track_id);
   gpu_track.scope = graphics_event_scope_id_;
