@@ -153,6 +153,10 @@ export const StateActions = {
     state.visibleTracks = args.tracks;
   },
 
+  updateTrackConfig(state: StateDraft, args: {id: string, config: {}}) {
+    state.tracks[args.id].config = args.config;
+  },
+
   executeQuery(
       state: StateDraft,
       args: {queryId: string; engineId: string; query: string}): void {
