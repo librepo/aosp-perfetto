@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cdc6a0ec_8536c0b1",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d747cd_3b8dd0dc",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bca25de_6292aa95",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659c038a_e2546e13",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bca25de_6292aa95",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 8
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "e3e8b96a_1aa5ec16",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d385218_5a4a7f86",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fe234fe_5db9aad8",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -160,6 +232,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55df4096_6448bbc3",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fe234fe_5db9aad8",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "8f236502_9928ce28",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53aa9f18_3b840c56",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d779f1c5_c99d8b60",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -209,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "9f53eb5c_6efb9718",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d779f1c5_c99d8b60",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9e68623_f6b6634c",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -220,6 +364,30 @@
       "writtenOn": "2019-09-09T23:53:47Z",
       "side": 1,
       "message": "two questions:\n- does this really happen? if not, maybe put a console.assert here.\n- if it does happen, is it really ok to drop these commands, or should we be buffering them up to send once we are bound?",
+      "range": {
+        "startLine": 80,
+        "startChar": 50,
+        "endLine": 80,
+        "endChar": 56
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3a82ca_9ceb09fc",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "This happens because the getTraceStats timer begins immediately to fire a request every x ms. So even if we drop them shouldn\u0027t be a problem",
+      "parentUuid": "e9e68623_f6b6634c",
       "range": {
         "startLine": 80,
         "startChar": 50,
@@ -255,6 +423,30 @@
     },
     {
       "key": {
+        "uuid": "2f68defc_36cfc3f8",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "This should never happen, the if is needed because the type of device is USBDevice|undefined, and without this  \u0027if\u0027 the linter complains about the usage in the following lines. Anyways, I\u0027ll put an error message!",
+      "parentUuid": "5b43dc81_391f8862",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbb28eff_dc9d4927",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -278,6 +470,30 @@
     },
     {
       "key": {
+        "uuid": "96e90b2f_37c67242",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "When it fails, the onClose get called soon after",
+      "parentUuid": "cbb28eff_dc9d4927",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 34
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45927d24_5b8f375b",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -298,6 +514,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c820c4_b8aa6c7c",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45927d24_5b8f375b",
+      "range": {
+        "startLine": 98,
+        "startChar": 32,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +587,30 @@
     },
     {
       "key": {
+        "uuid": "e5d3b2f0_b65c1b6f",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75f257e_d889287e",
+      "range": {
+        "startLine": 136,
+        "startChar": 32,
+        "endLine": 136,
+        "endChar": 44
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4629110_fac684a5",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -358,6 +622,30 @@
       "writtenOn": "2019-09-09T23:53:47Z",
       "side": 1,
       "message": "nit: \"Wire protocol error.\" ?",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 66
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d20d29_46d39bd5",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "All the \"sendErrorMessage\" are meant to be visible to the user in the UI. Is \"Wire protocol error\" to specific?",
+      "parentUuid": "f4629110_fac684a5",
       "range": {
         "startLine": 137,
         "startChar": 29,
@@ -393,6 +681,30 @@
     },
     {
       "key": {
+        "uuid": "8b9e9f6a_3e3303c0",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dbf5d6e_37b5b777",
+      "range": {
+        "startLine": 152,
+        "startChar": 62,
+        "endLine": 152,
+        "endChar": 72
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0280699d_d58ce88d",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -413,6 +725,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcabd81_8d29cbcc",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0280699d_d58ce88d",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 78
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -439,6 +775,30 @@
     },
     {
       "key": {
+        "uuid": "cacaf9d4_bca24e9e",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2674a0e8_bbc8a988",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "929adcc2_a64d79c3",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -459,6 +819,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b9ba62_26cdae38",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "929adcc2_a64d79c3",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 25
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -485,6 +869,30 @@
     },
     {
       "key": {
+        "uuid": "3077d038_7e129854",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "No, but the typescript linter doens\u0027t know that, so If I want to access \u0027A.methods\u0027 I need to check that A is defined before",
+      "parentUuid": "d937dabc_0c404339",
+      "range": {
+        "startLine": 234,
+        "startChar": 12,
+        "endLine": 234,
+        "endChar": 31
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37718a1e_bbf10d32",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -505,6 +913,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41800c4d_ab40bb91",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Same answer (:",
+      "parentUuid": "37718a1e_bbf10d32",
+      "range": {
+        "startLine": 246,
+        "startChar": 12,
+        "endLine": 246,
+        "endChar": 32
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -531,6 +963,30 @@
     },
     {
       "key": {
+        "uuid": "b446e73b_a27d28c5",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966b3973_0ff840a4",
+      "range": {
+        "startLine": 289,
+        "startChar": 10,
+        "endLine": 289,
+        "endChar": 20
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f68a6661_da22ee0e",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -551,6 +1007,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a7e29cc_b7fd9ef4",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Enhaced even more!",
+      "parentUuid": "f68a6661_da22ee0e",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 60
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -577,6 +1057,30 @@
     },
     {
       "key": {
+        "uuid": "8768ccc5_3b93da68",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Sure, here is true only for local testing (:",
+      "parentUuid": "642ed8dc_27fa82e9",
+      "range": {
+        "startLine": 599,
+        "startChar": 27,
+        "endLine": 599,
+        "endChar": 31
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e0703a3_5b96f6d1",
         "filename": "ui/src/controller/record_controller_interfaces.ts",
         "patchSetId": 2
@@ -597,6 +1101,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42a9b80_8a59350b",
+        "filename": "ui/src/controller/record_controller_interfaces.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T15:36:42Z",
+      "side": 1,
+      "message": "Was for the future, but yes, maybe is better to put it in a later patch (:",
+      "parentUuid": "3e0703a3_5b96f6d1",
+      "range": {
+        "startLine": 33,
+        "startChar": 53,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
