@@ -33,6 +33,13 @@ namespace tables {
 
 PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
 
+#define PERFETTO_TP_ASYNC_TRACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(AsyncTrackTable, "async_track")                     \
+  PARENT(PERFETTO_TP_TRACK_TABLE_DEF, C)                   \
+  C(int64_t, async_id)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ASYNC_TRACK_TABLE_DEF);
+
 #define PERFETTO_TP_GPU_TRACKS_DEF(NAME, PARENT, C) \
   NAME(GpuTrackTable, "gpu_track")                  \
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                 \

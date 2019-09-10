@@ -293,17 +293,13 @@ ResultCode ExportSlices(const TraceStorage* storage,
 
     if (slices.types()[i] == RefType::kRefTrack) {  // Async event.
       TrackId track_id = static_cast<TrackId>(slices.refs()[i]);
-      base::Optional<uint32_t> opt_row =
-          storage->virtual_tracks().FindRowForTrackId(track_id);
-      PERFETTO_DCHECK(opt_row.has_value());
+      TrackScope scope = storage->track_table().scope()[track_id];
 
-      VirtualTrackScope scope = storage->virtual_tracks().scopes()[*opt_row];
-      UniquePid upid = storage->virtual_tracks().upids()[*opt_row];
-
-      if (scope == VirtualTrackScope::kGlobal) {
-        event["id2"]["global"] = PrintUint64(*opt_row);
+      if (scope == TrackScope::kGlobal) {
+        event["id2"]["global"] = PrintUint64(track_id);
       } else {
-        event["id2"]["local"] = PrintUint64(*opt_row);
+        UniquePid upid = *storage->track_table().upid()[track_id];
+        event["id2"]["local"] = PrintUint64(track_id);
         event["pid"] = storage->GetProcess(upid).pid;
       }
 
