@@ -42,6 +42,7 @@ import {perfetto} from '../gen/protos';
 
 import {AdbOverWebUsb} from './adb';
 import {AdbConsumerPort} from './adb_record_controller';
+import {AdbSocketConsumerPort} from './adb_socket_controller';
 import {ChromeExtensionConsumerPort} from './chrome_proxy_record_controller';
 import {
   ConsumerPortResponse,
@@ -571,7 +572,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
   // - Android device target: WebUSB is used to communicate using the adb
   // protocol. Actually, there is no full consumer_port implementation, but
   // only the support to start tracing and fetch the file.
-  getTargetController(target: TargetOs): RpcConsumerPort {
+  async getTargetController(target: TargetOs): Promise<RpcConsumerPort> {
     let controller = this.controllers.get(target);
     if (controller) return controller;
 
@@ -579,8 +580,12 @@ export class RecordController extends Controller<'main'> implements Consumer {
       controller = new ChromeExtensionConsumerPort(this.extensionPort, this);
     } else if (isAndroidTarget(target)) {
       // TODO(nicomazz): create the correct controller also based on the
-      // selected android device.
-      controller = new AdbConsumerPort(new AdbOverWebUsb(), this);
+      // selected android device. TargetOS may be changed from a single char to
+      // something else.
+      const socketAccess = await this.hasSocketAccess();
+      controller = socketAccess ?
+          new AdbSocketConsumerPort(new AdbOverWebUsb(), this) :
+          new AdbConsumerPort(new AdbOverWebUsb(), this);
     }
 
     if (!controller) throw Error(`Unknown target: ${target}`);
@@ -589,11 +594,16 @@ export class RecordController extends Controller<'main'> implements Consumer {
     return controller;
   }
 
-  private rpcImpl(
+  private hasSocketAccess() {
+    // TODO(nicomazz): implement proper logic
+    return Promise.resolve(true);
+  }
+
+  private async rpcImpl(
       method: RPCImplMethod, requestData: Uint8Array,
       _callback: RPCImplCallback) {
     try {
-      this.getTargetController(this.app.state.recordConfig.targetOS)
+      (await this.getTargetController(this.app.state.recordConfig.targetOS))
           .handleCommand(method.name, requestData);
     } catch (e) {
       console.error(`error invoking ${method}: ${e.message}`);
