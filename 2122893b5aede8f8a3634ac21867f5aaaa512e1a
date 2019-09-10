@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "152fcfcd_b820565f",
+        "filename": "BUILD",
+        "patchSetId": 25
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-10T14:52:19Z",
+      "side": 1,
+      "message": "fixed sorting",
+      "parentUuid": "e9b76149_e37d3f0d",
+      "range": {
+        "startLine": 494,
+        "startChar": 8,
+        "endLine": 503,
+        "endChar": 12
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37e4f6d1_d683cf52",
         "filename": "BUILD.extras",
         "patchSetId": 25
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-09T11:22:53Z",
       "side": 1,
       "message": "Any reason this is commented?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "318e278a_ea3c7508",
+        "filename": "BUILD.extras",
+        "patchSetId": 25
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-10T14:52:19Z",
+      "side": 1,
+      "message": "Removed, will keep only in google internal. Here it only slows down the build by pulling JDK stuff",
+      "parentUuid": "37e4f6d1_d683cf52",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "845e5b12_e6332bd9",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-10T14:52:19Z",
+      "side": 1,
+      "message": "Seems to work like python, where not return \u003d\u003d return None.\nAdded a return False though to keep it cleaner",
+      "parentUuid": "3575d9c2_09701377",
+      "range": {
+        "startLine": 136,
+        "startChar": 67,
+        "endLine": 137,
+        "endChar": 23
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "374f46cc_e83fe73f",
         "filename": "bazel/rules.bzl",
         "patchSetId": 25
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "262cd1c2_73894c29",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-10T14:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "374f46cc_e83fe73f",
+      "range": {
+        "startLine": 148,
+        "startChar": 43,
+        "endLine": 150,
+        "endChar": 62
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2cf89aa_f1c14cf0",
         "filename": "bazel/sqlite.BUILD",
         "patchSetId": 25
@@ -105,6 +201,24 @@
       "writtenOn": "2019-09-09T19:51:17Z",
       "side": 1,
       "message": "shouldn\u0027t this, somehow, be:\nPERFETTO_CONFIG.deps.sqlite + \"//:headers\"",
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f6e9f4_9149d1b9",
+        "filename": "bazel/sqlite.BUILD",
+        "patchSetId": 25
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-10T14:52:19Z",
+      "side": 1,
+      "message": "turns out I didn\u0027t need it at all",
+      "parentUuid": "b2cf89aa_f1c14cf0",
       "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -131,6 +245,30 @@
       "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7402b96_229d367e",
+        "filename": "src/tracing/core/sliced_protobuf_input_stream.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-10T14:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e50313e_2e8afe17",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "2122893b5aede8f8a3634ac21867f5aaaa512e1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

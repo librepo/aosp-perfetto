@@ -105,6 +105,24 @@
       "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b4042a_5317ccbc",
+        "filename": "bazel/deps.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-10T14:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf0f776d_2e703b5d",
+      "revId": "e71af2577e4fad83b2b99ee039da0bb45f273bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

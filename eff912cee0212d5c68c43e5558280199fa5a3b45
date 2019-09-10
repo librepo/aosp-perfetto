@@ -22,6 +22,30 @@
       "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f801e7ac_cad3bb54",
+        "filename": "BUILD.extras",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-10T14:52:19Z",
+      "side": 0,
+      "message": "yeaah but this should live only internally. This is unusable in bazel and cause errors",
+      "parentUuid": "22d67ebf_e1416ae3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
