@@ -25,6 +25,7 @@
 #include "perfetto/protozero/scattered_stream_writer.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "src/traced/probes/ftrace/cpu_reader.h"
+#include "src/traced/probes/ftrace/ftrace_config_muxer.h"
 #include "src/traced/probes/ftrace/test/cpu_reader_support.h"
 
 namespace perfetto {
@@ -38,6 +39,9 @@ using perfetto::protos::pbzero::FtraceEventBundle;
 
 void FuzzCpuReaderParsePage(const uint8_t* data, size_t size);
 
+// TODO(rsavitski): this is currently replicating error-checking made between
+// ParsePageHeader & ParsePagePayload. Reorganize code to be able to fuzz the
+// full implementation.
 void FuzzCpuReaderParsePage(const uint8_t* data, size_t size) {
   protozero::ScatteredStreamWriterNullDelegate delegate(base::kPageSize);
   protozero::ScatteredStreamWriter stream(&delegate);
@@ -52,15 +56,29 @@ void FuzzCpuReaderParsePage(const uint8_t* data, size_t size) {
   memset(g_page, 0, base::kPageSize);
   memcpy(g_page, data, std::min(base::kPageSize, size));
 
-  EventFilter filter;
-  filter.AddEnabledEvent(
+  FtraceDataSourceConfig ds_config{EventFilter{},
+                                   DisabledCompactSchedConfigForTesting()};
+  ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
-  filter.AddEnabledEvent(
+  ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("ftrace", "print")));
 
   writer.Reset(&stream);
   FtraceMetadata metadata{};
-  CpuReader::ParsePage(g_page, &filter, &writer, table, &metadata);
+  CompactSchedBundleState compact_buffer;
+
+  const uint8_t* page_end = g_page + base::kPageSize;
+  const uint8_t* parse_pos = g_page;
+  base::Optional<CpuReader::PageHeader> page_header =
+      CpuReader::ParsePageHeader(&parse_pos, table->page_header_size_len());
+
+  if (!page_header.has_value() || page_header->size == 0 ||
+      parse_pos >= page_end || parse_pos + page_header->size >= page_end) {
+    return;
+  }
+
+  CpuReader::ParsePagePayload(parse_pos, &page_header.value(), table,
+                              &ds_config, &compact_buffer, &writer, &metadata);
 }
 
 }  // namespace perfetto
