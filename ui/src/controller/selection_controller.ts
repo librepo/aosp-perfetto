@@ -13,8 +13,8 @@
 // limitations under the License.
 
 import {Engine} from '../common/engine';
-import {fromNs} from '../common/time';
-import {SliceDetails} from '../frontend/globals';
+import {fromNs, toNs} from '../common/time';
+import {CounterDetails, SliceDetails} from '../frontend/globals';
 
 import {Controller} from './controller';
 import {globals} from './globals';
@@ -35,9 +35,11 @@ export class SelectionController extends Controller<'main'> {
   run() {
     const selection = globals.state.currentSelection;
     if (selection === null ||
-        (selection.kind !== 'SLICE' && selection.kind !== 'CHROME_SLICE') ||
+        (selection.kind !== 'SLICE' && selection.kind !== 'CHROME_SLICE' &&
+         selection.kind !== 'COUNTER') ||
         (selection.id === this.lastSelectedSlice &&
-         selection.kind === this.lastSelectedKind)) {
+         selection.kind === this.lastSelectedKind &&
+         selection.kind !== 'COUNTER')) {
       return;
     }
     const selectedSlice = selection.id;
@@ -47,7 +49,18 @@ export class SelectionController extends Controller<'main'> {
 
     if (selectedSlice === undefined) return;
 
-    if (selectedSliceKind === 'SLICE') {
+    if (selection.kind === 'COUNTER') {
+      const selected: CounterDetails = {};
+      this.counterDetails(selection.leftTs, selection.rightTs, selection.id)
+          .then(results => {
+            if (results !== undefined && selection &&
+                selection.kind === selectedSliceKind &&
+                selection.id === selectedSlice) {
+              Object.assign(selected, results);
+              globals.publish('CounterDetails', selected);
+            }
+          });
+    } else if (selectedSliceKind === 'SLICE') {
       const sqlQuery = `SELECT ts, dur, priority, end_state, utid FROM sched
                         WHERE row_id = ${selectedSlice}`;
       this.args.engine.query(sqlQuery).then(result => {
@@ -95,6 +108,25 @@ export class SelectionController extends Controller<'main'> {
         }
       });
     }
+  }
+
+  async counterDetails(ts: number, rightTs: number, id: number) {
+    const counter = await this.args.engine.query(
+        `SELECT value FROM counter_values WHERE ts = ${ts} AND counter_id = ${
+            id}`);
+    const value = counter.columns[0].doubleValues![0];
+    // Finding previous value. If there isn't previous one, it will return 0 for
+    // ts and value.
+    const previous = await this.args.engine.query(
+        `SELECT MAX(ts), value FROM counter_values WHERE ts < ${
+            ts} and counter_id = ${id}`);
+    const previousValue = previous.columns[1].doubleValues![0];
+    const endTs =
+        rightTs !== -1 ? rightTs : toNs(globals.state.traceTime.endSec);
+    const delta = value - previousValue;
+    const duration = endTs - ts;
+    const startTime = fromNs(ts) - globals.state.traceTime.startSec;
+    return {startTime, value, delta, duration};
   }
 
   async schedulingDetails(ts: number, utid: number|Long) {
