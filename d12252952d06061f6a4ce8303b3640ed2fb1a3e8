@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688b4b09_f761289d",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-10T14:25:07Z",
+      "side": 1,
+      "message": "Was the void to fix the formatting? I prefer keeping it simple and removing that",
+      "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c110802b_b34aabfd",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-10T14:25:07Z",
+      "side": 1,
+      "message": "So this checks that we still have a counter selection but what if the particular counter that we selected has changed since then? I think you will need a lastSelectedCounter variable to be sure.",
+      "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa59ecc_f40c8adb",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-10T14:25:07Z",
+      "side": 1,
+      "message": "So I don\u0027t think I quite communicated this properly. We need everything to be related to the one counter piece that you click on.\nYou have fixed start time but we also will need to change delta and duration. The duration should just be the duration of that particular entry and the delta for many of these counters will be 0 (if it didn\u0027t change since the previous entry)\nLet me know if that\u0027s not clear :)",
+      "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4bf327_420bdf35",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-10T14:25:07Z",
+      "side": 1,
+      "message": "We like to avoid commented out code especially when all the history is in Gerrit anyway. If we need it we will use this CL for reference to add it back in later.",
+      "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
