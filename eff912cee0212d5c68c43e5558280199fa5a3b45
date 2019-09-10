@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "e54afa2c_24570d6b",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-10T11:08:52Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "3e873706_dfb57524",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4f85354_c16e1ed0",
         "filename": "src/tracing/core/packet_stream_validator.cc",
         "patchSetId": 14
@@ -190,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "048cb73f_49a540c3",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-10T11:08:52Z",
+      "side": 1,
+      "message": "alright, probably enough of a corner case for the validator to not validate :--)",
+      "parentUuid": "6863d3cc_64137fb5",
+      "range": {
+        "startLine": 88,
+        "startChar": 24,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c29f61c_4d2b9fa4",
         "filename": "src/tracing/core/packet_stream_validator.cc",
         "patchSetId": 14
@@ -234,6 +282,30 @@
       "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f83909_5ab85f89",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-10T11:08:52Z",
+      "side": 1,
+      "message": "resolving, N/A now.",
+      "parentUuid": "46b5b04a_d0c8483c",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -469,6 +541,30 @@
       "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c9a50f_81869ad8",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-10T11:08:52Z",
+      "side": 1,
+      "message": "this looks more intuitive to me, thanks",
+      "parentUuid": "7ce6d092_49d2050c",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "eff912cee0212d5c68c43e5558280199fa5a3b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

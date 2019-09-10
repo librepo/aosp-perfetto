@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22d918f_15fd3ed0",
+        "filename": "src/tracing/core/packet_stream_validator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-10T11:08:52Z",
+      "side": 1,
+      "message": "nit: the two highlighted sentences seem to be repeating each other. Maybe trim the earlier.",
+      "range": {
+        "startLine": 69,
+        "startChar": 55,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "87b76e7020449906d116708153d2e548e748f099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
