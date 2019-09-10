@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ce63cde_84c6ffc7",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-10T10:52:54Z",
+      "side": 1,
+      "message": "Can this go inside config?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "18424dddbf54dcc3fcf6f9989d0646f0c90cc680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5cf737_5147dd8a",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-10T10:52:54Z",
+      "side": 1,
+      "message": "can you use class here? e.g.\n\n return m(`i.material-icons.track-button`, {\n     class: attrs.selected \u0026\u0026 \".show\",\n});",
+      "range": {
+        "startLine": 203,
+        "startChar": 38,
+        "endLine": 203,
+        "endChar": 70
+      },
+      "revId": "18424dddbf54dcc3fcf6f9989d0646f0c90cc680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17635d07_8345fb0c",
+        "filename": "ui/src/tracks/counter/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-10T10:52:54Z",
+      "side": 1,
+      "message": "Not sure this is right, if this.config.minimumValue \u003d\u003d\u003d 0 and this.minimumValueSeen \u003d\u003d\u003d 1 we end up with 1 when I think the intention was to end up with 0.\n\nMaybe we should give up on trying to be clever with || and do:\n\nif (this.config.maximumValue \u003d\u003d\u003d undefined) {\n  return this.config.maximumValue;\n} else {\n  return this.maximumValueSeen;\n}",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 61
+      },
+      "revId": "18424dddbf54dcc3fcf6f9989d0646f0c90cc680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
