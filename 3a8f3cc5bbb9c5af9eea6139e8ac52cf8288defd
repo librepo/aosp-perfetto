@@ -22,6 +22,30 @@
       "revId": "3a8f3cc5bbb9c5af9eea6139e8ac52cf8288defd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c3e76f_892947ee",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-10T12:53:13Z",
+      "side": 1,
+      "message": "Clarified that the config should still enable the events normally as well.",
+      "parentUuid": "7d2186b5_105fa531",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "3a8f3cc5bbb9c5af9eea6139e8ac52cf8288defd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
