@@ -286,7 +286,7 @@ fi
 tmux_ensure_bash
 tmux send-keys "PS1='[traced]$ '" Enter
 tmux send-keys "cd $DIR" Enter
-tmux send-keys "$PREFIX ./traced $POSTFIX" Enter
+tmux send-keys "$PREFIX ./traced 2>&1 | tee traced.log $POSTFIX" Enter
 
 tmux select-pane -t 0
 if is_ssh_target; then
@@ -295,7 +295,7 @@ fi
 tmux_ensure_bash
 tmux send-keys "PS1='[traced_probes]$ '" Enter
 tmux send-keys "cd $DIR" Enter
-tmux send-keys "$PREFIX ./traced_probes $POSTFIX" Enter
+tmux send-keys "$PREFIX ./traced_probes 2>&1 | tee traced_probes.log $POSTFIX" Enter
 
 tmux select-pane -t 2
 if is_ssh_target; then
@@ -304,7 +304,7 @@ fi
 tmux_ensure_bash
 tmux send-keys "PS1='[consumer]$ '" Enter
 tmux send-keys "cd $DIR" Enter
-tmux send-keys "$PREFIX ./perfetto $CMD_OPTS -c $CONFIG_DEVICE_PATH -o trace $POSTFIX"
+tmux send-keys "$PREFIX ./perfetto $CMD_OPTS -c $CONFIG_DEVICE_PATH -o trace 2>&1 | tee perfetto.log $POSTFIX"
 
 # Select consumer pane.
 tmux select-pane -t 2
