@@ -13,8 +13,8 @@
 // limitations under the License.
 
 import {Engine} from '../common/engine';
-import {fromNs} from '../common/time';
-import {SliceDetails} from '../frontend/globals';
+import {fromNs, toNs} from '../common/time';
+import {CounterDetails, SliceDetails} from '../frontend/globals';
 
 import {Controller} from './controller';
 import {globals} from './globals';
@@ -35,9 +35,11 @@ export class SelectionController extends Controller<'main'> {
   run() {
     const selection = globals.state.currentSelection;
     if (selection === null ||
-        (selection.kind !== 'SLICE' && selection.kind !== 'CHROME_SLICE') ||
+        (selection.kind !== 'SLICE' && selection.kind !== 'CHROME_SLICE' &&
+         selection.kind !== 'COUNTER') ||
         (selection.id === this.lastSelectedSlice &&
-         selection.kind === this.lastSelectedKind)) {
+         selection.kind === this.lastSelectedKind &&
+         selection.kind !== 'COUNTER')) {
       return;
     }
     const selectedSlice = selection.id;
@@ -47,7 +49,17 @@ export class SelectionController extends Controller<'main'> {
 
     if (selectedSlice === undefined) return;
 
-    if (selectedSliceKind === 'SLICE') {
+    if (selection.kind === 'COUNTER') {
+      const selected: CounterDetails = {};
+      this.counterDetails(selection.leftTs, selection.rightTs, selection.id)
+          .then(results => {
+            if (results !== undefined && selection &&
+                selection.kind === selectedSliceKind) {
+              Object.assign(selected, results);
+              globals.publish('CounterDetails', selected);
+            }
+          });
+    } else if (selectedSliceKind === 'SLICE') {
       const sqlQuery = `SELECT ts, dur, priority, end_state, utid FROM sched
                         WHERE row_id = ${selectedSlice}`;
       this.args.engine.query(sqlQuery).then(result => {
@@ -95,6 +107,51 @@ export class SelectionController extends Controller<'main'> {
         }
       });
     }
+  }
+
+  async counterDetails(ts: number, rightTs: number, id: number) {
+    const counter = await this.args.engine.query(
+        `SELECT value FROM counter_values WHERE ts = ${ts} AND counter_id = ${
+            id}`);
+    const currentValue = counter.columns[0].doubleValues![0];
+    // Finding previous value and ts when it was last. If there isn't previous
+    // one, it will return 0 for ts and value.
+    const previous = await this.args.engine.query(
+        `SELECT MAX(ts), value FROM counter_values WHERE value != ${
+            currentValue} and ts < ${ts} and counter_id = ${id}`);
+    const previousEndTs = previous.columns[0].longValues![0];
+    const previousValue = previous.columns[1].doubleValues![0];
+    // Finding the instant when it has changed to current value.
+    const current = await this.args.engine.query(
+        `SELECT MIN(ts) FROM counter_values WHERE value = ${
+            currentValue} and counter_id = ${id} and ts <= ${ts} and ts > ${
+            previousEndTs}`);
+    const startTs = current.columns[0].longValues![0] as number;
+
+    // Checking if it's the last one.
+    let endTs = toNs(globals.state.traceTime.endSec);
+    if (rightTs !== -1) {
+      // TODO(tneda): Update this query once b/140718238 is fixed.
+      // Finding start of the next value change.
+      const next = await this.args.engine.query(
+          `SELECT MIN(ts) FROM (SELECT * FROM counter_values WHERE value != ${
+              currentValue} and ts > ${ts} and counter_id = ${
+              id} ORDER BY ts asc) ORDER BY ts asc`);
+      endTs = next.columns[0].longValues![0] as number;
+      endTs = endTs === 0 ? rightTs : endTs;
+    }
+
+    const deltaForValue = currentValue - previousValue;
+    const durationForValue = endTs - startTs;
+    const timeFromStart = fromNs(startTs) - globals.state.traceTime.startSec;
+    const tsFromStart = fromNs(ts) - globals.state.traceTime.startSec;
+    return {
+      startTime: timeFromStart,
+      ts: tsFromStart,
+      value: currentValue,
+      deltaValue: deltaForValue,
+      duration: durationForValue
+    };
   }
 
   async schedulingDetails(ts: number, utid: number|Long) {
