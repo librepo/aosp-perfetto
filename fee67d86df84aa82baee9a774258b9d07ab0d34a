@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbca4ed3_f61ace03",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T16:34:56Z",
+      "side": 1,
+      "message": "nit: add linebreak",
+      "revId": "fee67d86df84aa82baee9a774258b9d07ab0d34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e48472_efbc4be8",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T16:34:56Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "fee67d86df84aa82baee9a774258b9d07ab0d34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7daef961_bdfd07de",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T16:34:56Z",
+      "side": 1,
+      "message": "here you are now always copying into incomingBuffer even if that\u0027s not necessary because the full message is in newData.. I was attempting to avoid that in the snippet in my earlier comment.\n\ni.e. if you check for (this.incomingBufferLen \u003d\u003d 0 \u0026\u0026 newData.length \u003c this.frameToParseLen), you can just parseMessage(newData.subarray(0, this.frameToParseLen)) and avoid calling appendToIncomingBuffer() at all :)",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "fee67d86df84aa82baee9a774258b9d07ab0d34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

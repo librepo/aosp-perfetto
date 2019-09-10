@@ -400,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "41138f11_71f6920c",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T16:34:56Z",
+      "side": 1,
+      "message": "Can we reply to those messages with an empty-ish response in that case, rather than dropping the requests? That way, we can then console.assert() that there\u0027s no other type of request that we accidentally drop.",
+      "parentUuid": "1c3a82ca_9ceb09fc",
+      "range": {
+        "startLine": 80,
+        "startChar": 50,
+        "endLine": 80,
+        "endChar": 56
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b43dc81_391f8862",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -658,6 +682,30 @@
     },
     {
       "key": {
+        "uuid": "df9e9f56_a417f713",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T16:34:56Z",
+      "side": 1,
+      "message": "Don\u0027t think so, \"wire protocol\" is a well known term (and will mean more to us, when the user comes and complains \"hey I\u0027m getting this error..\") :)",
+      "parentUuid": "16d20d29_46d39bd5",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 66
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2dbf5d6e_37b5b777",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -893,6 +941,30 @@
     },
     {
       "key": {
+        "uuid": "2b1b9949_aa8d5b74",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T16:34:56Z",
+      "side": 1,
+      "message": "Ah, makes sense. Can we console.assert(msgBindServiceReply) instead, or does that confuse the linter too?",
+      "parentUuid": "3077d038_7e129854",
+      "range": {
+        "startLine": 234,
+        "startChar": 12,
+        "endLine": 234,
+        "endChar": 31
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37718a1e_bbf10d32",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -1078,6 +1150,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d99f605_ea256595",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T16:34:56Z",
+      "side": 1,
+      "message": "(marking as unresolved so we don\u0027t forget)",
+      "parentUuid": "8768ccc5_3b93da68",
+      "range": {
+        "startLine": 599,
+        "startChar": 27,
+        "endLine": 599,
+        "endChar": 31
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
