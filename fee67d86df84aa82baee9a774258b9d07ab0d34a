@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "91a18b6f_e1ca68e9",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T17:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbca4ed3_f61ace03",
+      "revId": "fee67d86df84aa82baee9a774258b9d07ab0d34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5e48472_efbc4be8",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0f4acd77_6f64759c",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T17:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5e48472_efbc4be8",
+      "revId": "fee67d86df84aa82baee9a774258b9d07ab0d34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7daef961_bdfd07de",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 3
@@ -47,6 +83,30 @@
       "writtenOn": "2019-09-10T16:34:56Z",
       "side": 1,
       "message": "here you are now always copying into incomingBuffer even if that\u0027s not necessary because the full message is in newData.. I was attempting to avoid that in the snippet in my earlier comment.\n\ni.e. if you check for (this.incomingBufferLen \u003d\u003d 0 \u0026\u0026 newData.length \u003c this.frameToParseLen), you can just parseMessage(newData.subarray(0, this.frameToParseLen)) and avoid calling appendToIncomingBuffer() at all :)",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "fee67d86df84aa82baee9a774258b9d07ab0d34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d9bdb2_0e943992",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-10T17:38:42Z",
+      "side": 1,
+      "message": "Now should be better!",
+      "parentUuid": "7daef961_bdfd07de",
       "range": {
         "startLine": 171,
         "startChar": 6,
