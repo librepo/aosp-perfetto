@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b00da7da_be11500c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-10T14:54:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "688b4b09_f761289d",
+      "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c110802b_b34aabfd",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7243c49f_d1cf9c19",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-10T14:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c110802b_b34aabfd",
+      "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3bfd677c_46b28d65",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-10T14:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aa59ecc_f40c8adb",
+      "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4bf327_420bdf35",
         "filename": "ui/src/frontend/counter_panel.ts",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c6b3f7_ee393653",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-10T14:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4bf327_420bdf35",
+      "revId": "d12252952d06061f6a4ce8303b3640ed2fb1a3e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
