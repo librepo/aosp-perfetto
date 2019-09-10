@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09079655_a6d562e4",
+        "filename": "src/trace_processor/tables/track_tables.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T12:06:49Z",
+      "side": 1,
+      "message": "Does this mean that we\u0027ll add some other additional upid column later?\n\nWhy can\u0027t we get away with \"interpreting\" a (non-prefixed) |upid| column slightly differently depending on the value of |scope| of each row? (I presume there\u0027s a good reason, might be worth adding a comment about that somewhere.)",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "9e4ece413248e126bd09bd6cac2725230b625ab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
