@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dd60cac_1c39fd4f",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T17:01:12Z",
+      "side": 1,
+      "message": "nit: .buttons",
+      "range": {
+        "startLine": 807,
+        "startChar": 5,
+        "endLine": 807,
+        "endChar": 11
+      },
+      "revId": "55e05eb72049f6339ab3b945b494394a362e4969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f3b9b73_b55e30b7",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T17:01:12Z",
+      "side": 1,
+      "message": "nit: onTraceComplete or something like that to indicate this doesn\u0027t always open in the UI?",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 15
+      },
+      "revId": "55e05eb72049f6339ab3b945b494394a362e4969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ac787f_ae937708",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-10T17:01:12Z",
+      "side": 1,
+      "message": "can we swap the coloring of the \"start\" and \"stop\" buttons after a trace is started, so that \"stop\" is highlighted as the next action the user would usually take?",
+      "range": {
+        "startLine": 804,
+        "startChar": 8,
+        "endLine": 804,
+        "endChar": 12
+      },
+      "revId": "55e05eb72049f6339ab3b945b494394a362e4969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
