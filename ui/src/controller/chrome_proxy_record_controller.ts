@@ -43,8 +43,8 @@ function isStatus(obj: Typed): obj is ChromeExtensionStatus {
 export class ChromeExtensionConsumerPort extends RpcConsumerPort {
   private extensionPort: MessagePort;
 
-  constructor(extensionPort: MessagePort, consumerPortListener: Consumer) {
-    super(consumerPortListener);
+  constructor(extensionPort: MessagePort, consumer: Consumer) {
+    super(consumer);
     this.extensionPort = extensionPort;
     this.extensionPort.onmessage = this.onExtensionMessage.bind(this);
   }
