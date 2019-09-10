@@ -126,8 +126,9 @@ void GraphicsFrameEventParser::ParseEvent(int64_t timestamp, ConstBytes blob) {
        graphics_event_scope_id_},
       track_name_id);
 
-  context_->storage->mutable_gpu_track_table()->Insert(
-      tables::GpuTrackTable::Row(track_id, graphics_event_scope_id_));
+  tables::GpuTrackTable::Row gpu_track(track_id);
+  gpu_track.scope = graphics_event_scope_id_;
+  context_->storage->mutable_gpu_track_table()->Insert(gpu_track);
 
   const auto slice_id = context_->slice_tracker->Scoped(
       timestamp, track_id, RefType::kRefTrack, 0 /* cat */, event_name_id,
