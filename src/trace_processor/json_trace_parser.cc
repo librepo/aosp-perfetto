@@ -31,6 +31,7 @@
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/trace_processor_context.h"
+#include "src/trace_processor/track_tracker.h"
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 #error JSON parsing and exporting is not supported in this build configuration
@@ -57,6 +58,7 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
 
   ProcessTracker* procs = context_->process_tracker.get();
   TraceStorage* storage = context_->storage.get();
+  TrackTracker* track_tracker = context_->track_tracker.get();
   SliceTracker* slice_tracker = context_->slice_tracker.get();
 
   auto& ph = value["ph"];
@@ -88,11 +90,19 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
 
   switch (phase) {
     case 'B': {  // TRACE_EVENT_BEGIN.
-      slice_tracker->Begin(timestamp, utid, RefType::kRefUtid, cat_id, name_id);
+      tables::ThreadTrackTable::Row track;
+      track.utid = utid;
+
+      TrackId track_id = track_tracker->InternThreadTrack(track);
+      slice_tracker->Begin(timestamp, track_id, cat_id, name_id);
       break;
     }
     case 'E': {  // TRACE_EVENT_END.
-      slice_tracker->End(timestamp, utid, RefType::kRefUtid, cat_id, name_id);
+      tables::ThreadTrackTable::Row track;
+      track.utid = utid;
+
+      TrackId track_id = track_tracker->InternThreadTrack(track);
+      slice_tracker->End(timestamp, track_id, cat_id, name_id);
       break;
     }
     case 'X': {  // TRACE_EVENT (scoped event).
@@ -100,7 +110,12 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
           json_trace_utils::CoerceToNs(value["dur"]);
       if (!opt_dur.has_value())
         return;
-      slice_tracker->Scoped(timestamp, utid, RefType::kRefUtid, cat_id, name_id,
+
+      tables::ThreadTrackTable::Row track;
+      track.utid = utid;
+
+      TrackId track_id = track_tracker->InternThreadTrack(track);
+      slice_tracker->Scoped(timestamp, track_id, cat_id, name_id,
                             opt_dur.value());
       break;
     }

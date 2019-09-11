@@ -161,15 +161,33 @@ void CreateBuiltinViews(sqlite3* db) {
   }
 
   sqlite3_exec(db,
-               "CREATE VIEW slice AS "
-               "SELECT "
-               "  *, "
-               "  category as cat, "
-               "  CASE ref_type "
-               "    WHEN 'utid' THEN ref "
-               "    ELSE NULL "
-               "  END AS utid "
-               "FROM internal_slice;",
+               R"(
+                CREATE VIEW slice AS
+                SELECT
+                  internal_slice.*,
+                  internal_slice.category as cat,
+                  thread_track.utid,
+                  CASE
+                    WHEN thread_track.utid IS NOT NULL THEN thread_track.utid
+                    WHEN async_track.id IS NULL THEN scoped_track.upid
+                    WHEN async_track.gpu_hwqueue_id IS NOT NULL
+                      THEN async_track.gpu_hwqueue_id
+                    ELSE async_track.id
+                  END AS ref,
+                  CASE
+                    WHEN thread_track.utid IS NOT NULL THEN 'utid'
+                    WHEN async_track.id IS NULL
+                      AND scoped_track.upid IS NOT NULL THEN 'upid'
+                    WHEN async_track.id IS NULL THEN NULL
+                    WHEN async_track.gpu_hwqueue_id IS NOT NULL THEN 'gpu'
+                    ELSE 'track'
+                  END AS ref_type
+                FROM internal_slice
+                INNER JOIN track ON internal_slice.track_id = track.id
+                LEFT JOIN thread_track ON track.id = thread_track.id
+                LEFT JOIN scoped_track ON track.id = scoped_track.id
+                LEFT JOIN async_track ON track.id = async_track.id;
+               )",
                0, 0, &error);
   if (error) {
     PERFETTO_ELOG("Error initializing: %s", error);
@@ -203,8 +221,12 @@ void ExportJson(sqlite3_context* ctx, int /*argc*/, sqlite3_value** argv) {
   switch (result) {
     case json::kResultOk:
       return;
-    case json::kResultWrongRefType:
-      sqlite3_result_error(ctx, "Encountered a slice with unsupported ref type",
+    case json::kWrongTrackType:
+      sqlite3_result_error(ctx, "Encountered a track with an unexpected type",
+                           -1);
+      return;
+    case json::kWrongDuration:
+      sqlite3_result_error(ctx, "Encountered a slice with invalid duration",
                            -1);
       return;
   }
@@ -306,6 +328,10 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   const TraceStorage* storage = context_.storage.get();
   DbSqliteTable::RegisterTable(*db_, &storage->track_table(),
                                storage->track_table().table_name());
+  DbSqliteTable::RegisterTable(*db_, &storage->thread_track_table(),
+                               storage->thread_track_table().table_name());
+  DbSqliteTable::RegisterTable(*db_, &storage->scoped_track_table(),
+                               storage->scoped_track_table().table_name());
   DbSqliteTable::RegisterTable(*db_, &storage->async_track_table(),
                                storage->async_track_table().table_name());
   DbSqliteTable::RegisterTable(*db_, &storage->gpu_slice_table(),
