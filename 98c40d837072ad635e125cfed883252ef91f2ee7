@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "350e73e5_bdf9b13e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-11T16:51:22Z",
+      "side": 1,
+      "message": "note to self: big bug right here, should be \u003e",
+      "range": {
+        "startLine": 287,
+        "startChar": 40,
+        "endLine": 287,
+        "endChar": 42
+      },
+      "revId": "98c40d837072ad635e125cfed883252ef91f2ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
