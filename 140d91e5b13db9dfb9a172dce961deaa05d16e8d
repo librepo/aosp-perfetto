@@ -16,6 +16,24 @@
       "revId": "140d91e5b13db9dfb9a172dce961deaa05d16e8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aef9131_311f15b5",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-11T11:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8ca9d17_4b8811c6",
+      "revId": "140d91e5b13db9dfb9a172dce961deaa05d16e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
