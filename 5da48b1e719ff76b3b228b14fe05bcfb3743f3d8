@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f6fb276_0b2537c7",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3513,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-11T09:34:20Z",
+      "side": 1,
+      "message": "Include AppendedData in tools/gen_merged_proto?",
+      "range": {
+        "startLine": 3511,
+        "startChar": 1,
+        "endLine": 3513,
+        "endChar": 0
+      },
+      "revId": "5da48b1e719ff76b3b228b14fe05bcfb3743f3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
