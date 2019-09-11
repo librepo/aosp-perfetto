@@ -30,18 +30,22 @@ message AndroidCpuMetric {
     optional int64 avg_freq_khz = 4;
     // Total time the thread was running on this CPU, in nanoseconds.
     optional int64 duration_ns = 5;
+    // CPU cycles normalized at 1Ghz frequency.
+    optional int64 normalized_cpu_cycles = 6;
   }
 
   // CPU frequency information agggregated per CPU and thread.
   message Thread {
     optional string name = 1;
     repeated CpuFrequencyData cpu = 2;
+    optional int64 normalized_cpu_cycles = 3;
   }
 
   // Threads (name and CPU frequency) per process.
   message Process {
     optional string name = 1;
     repeated Thread threads = 2;
+    optional int64 normalized_cpu_cycles = 3;
   }
 
   // Process name and CPU frequency data aggregated by thread and cpu.

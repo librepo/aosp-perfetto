@@ -25,7 +25,8 @@ SELECT
     'avg_freq_khz', CAST((SUM(dur * freq) / SUM(dur)) AS INT),
     'duration_ns', CAST(SUM(dur) AS INT),
     'min_freq_khz', CAST(MIN(freq) AS INT),
-    'max_freq_khz', CAST(MAX(freq) AS INT)
+    'max_freq_khz', CAST(MAX(freq) AS INT),
+    'normalized_cpu_cycles', CAST(SUM(dur * freq / 1000000) AS INT)
   ) as cpu_freq_proto
 FROM cpu_freq_sched_per_thread
 GROUP BY utid, cpu;
@@ -53,7 +54,8 @@ SELECT
   RepeatedField(
     AndroidCpuMetric_Thread(
       'name', CAST(thread_name as TEXT),
-      'cpu', thread_proto_cpu
+      'cpu', thread_proto_cpu,
+      'normaliuzed_cpu_cycles', CAST(SUM(thread_proto_cpu.normalized_cpu_cycles) AS INT)
     )
   ) AS thread_proto
 FROM agg_by_thread
@@ -64,7 +66,8 @@ CREATE VIEW thread_cpu_view AS
 SELECT
   AndroidCpuMetric_Process(
     'name', process_name,
-    'threads', thread_proto
+    'threads', thread_proto,
+    'normalized_cpu_cycles', CAST(SUM(thread_proto.normalized_cpu_cycles) AS INT)
   ) AS cpu_info_process
 FROM agg_by_process
 GROUP BY upid;
