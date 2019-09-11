@@ -180,6 +180,13 @@ class Column {
     return static_cast<const SparseVector<T>*>(sparse_vector_)->Get(idx);
   }
 
+  template <typename T>
+  void SetTyped(uint32_t row, T value) const {
+    PERFETTO_DCHECK(ToColumnType<T>() == type_);
+    auto idx = row_map().Get(row);
+    return static_cast<const SparseVector<T>*>(sparse_vector_)->Set(idx, value);
+  }
+
   NullTermStringView GetStringPoolString(uint32_t row) const {
     return string_pool_->Get(*GetTyped<StringPool::Id>(row));
   }
