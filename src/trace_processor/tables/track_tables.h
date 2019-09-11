@@ -31,6 +31,28 @@ namespace tables {
 
 PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
 
+// This table is not intended to be inserted directly into, be exposed
+// to SQLite or to be used directly. Instead, it acts as a parent class
+// for any track which has the notion of scoping.
+// If adding a new scoped field here, make sure to update the logic in
+// TrackTracker as well.
+#define PERFETTO_TP_SCOPED_TRACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(ScopedTrackTable, "scoped_track")                    \
+  PARENT(PERFETTO_TP_TRACK_TABLE_DEF, C)                    \
+  C(base::Optional<uint32_t>, upid)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_SCOPED_TRACK_TABLE_DEF);
+
+#define PERFETTO_TP_ASYNC_TRACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(AsyncTrackTable, "async_track")                     \
+  PARENT(PERFETTO_TP_SCOPED_TRACK_TABLE_DEF, C)            \
+  C(base::Optional<int64_t>, chrome_async_id)              \
+  C(base::Optional<int64_t>, fuchsia_correlation_id)       \
+  C(base::Optional<int32_t>, gpu_hwqueue_id)               \
+  C(base::Optional<uint32_t>, graphics_frame_id)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ASYNC_TRACK_TABLE_DEF);
+
 #define PERFETTO_TP_GPU_TRACKS_DEF(NAME, PARENT, C) \
   NAME(GpuTrackTable, "gpu_track")                  \
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                 \
