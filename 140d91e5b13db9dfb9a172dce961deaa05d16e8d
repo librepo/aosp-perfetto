@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8ca9d17_4b8811c6",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-11T09:59:28Z",
+      "side": 1,
+      "message": "These used to refer to just cpu slices and userspaces slices. We don\u0027t really call counters slices so maybe rename these.\nselectedSlice-\u003eselectedId\nselectedSliceKind-\u003eselectedKind\nlastSelectedSlice-\u003elastSelectedId",
+      "revId": "140d91e5b13db9dfb9a172dce961deaa05d16e8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
