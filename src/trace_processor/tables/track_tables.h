@@ -31,6 +31,13 @@ namespace tables {
 
 PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
 
+#define PERFETTO_TP_THREAD_TRACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(ThreadTrackTable, "thread_track")                    \
+  PARENT(PERFETTO_TP_TRACK_TABLE_DEF, C)                    \
+  C(uint32_t, utid)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_THREAD_TRACK_TABLE_DEF);
+
 // This table is not intended to be inserted directly into, be exposed
 // to SQLite or to be used directly. Instead, it acts as a parent class
 // for any track which has the notion of scoping.
@@ -42,6 +49,12 @@ PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
   C(base::Optional<uint32_t>, upid)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_SCOPED_TRACK_TABLE_DEF);
+
+#define PERFETTO_TP_CHROME_LEGACY_SYNC_TRACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(ChromeLegacySyncTrackTable, "chrome_legacy_sync_track")          \
+  PARENT(PERFETTO_TP_SCOPED_TRACK_TABLE_DEF, C)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_CHROME_LEGACY_SYNC_TRACK_TABLE_DEF);
 
 #define PERFETTO_TP_ASYNC_TRACK_TABLE_DEF(NAME, PARENT, C) \
   NAME(AsyncTrackTable, "async_track")                     \

@@ -27,7 +27,8 @@ namespace json {
 
 enum ResultCode {
   kResultOk = 0,
-  kResultWrongRefType = 1,
+  kWrongTrackType = 1,
+  kWrongDuration = 2,
 };
 
 // Export trace to a stream in json format.
