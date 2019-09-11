@@ -66,6 +66,7 @@ enum TableId : uint8_t {
   kSched = 4,
   kNestableSlices = 5,
   kMetadataTable = 6,
+  kMemoryAllocation = 7,
 };
 
 // The top 8 bits are set to the TableId and the bottom 32 to the row of the
@@ -1038,6 +1039,80 @@ class TraceStorage {
     std::deque<UniqueTid> utids_;
   };
 
+  class MemoryAllocations {
+   public:
+    struct Row {
+      int32_t source;
+      StringId source_id;
+      int32_t type;
+      StringId type_id;
+      int64_t timestamp;
+      UniquePid upid;
+      int64_t device;
+      int64_t device_memory;
+      int32_t heap;
+      StringId caller_id;
+      int64_t object_handle;
+      int64_t memory_address;
+      int64_t size;
+      ArgSetId arg_set_id;
+    };
+
+    inline RowId Insert(const Row& row) {
+      source_ids_.emplace_back(row.source_id);
+      type_ids_.emplace_back(row.type_id);
+      timestamps_.emplace_back(row.timestamp);
+      upids_.emplace_back(row.upid);
+      devices_.emplace_back(row.device);
+      device_memories_.emplace_back(row.device_memory);
+      heaps_.emplace_back(row.heap);
+      caller_ids_.emplace_back(row.caller_id);
+      object_handles_.emplace_back(row.object_handle);
+      memory_addresses_.emplace_back(row.memory_address);
+      sizes_.emplace_back(row.size);
+      return CreateRowId(TableId::kMemoryAllocation,
+                         static_cast<uint32_t>(size() - 1));
+    }
+
+    void set_arg_set_id(uint32_t row, ArgSetId id) { arg_set_ids_[row] = id; }
+
+    uint32_t size() const { return static_cast<uint32_t>(timestamps_.size()); }
+
+    const std::deque<StringId>& source_ids() const { return source_ids_; }
+    const std::deque<StringId>& type_ids() const { return type_ids_; }
+    const std::deque<int64_t>& timestamps() const { return timestamps_; }
+    const std::deque<UniquePid>& upids() const { return upids_; }
+    const std::deque<int64_t>& devices() const { return devices_; }
+    const std::deque<int64_t>& device_memories() const {
+      return device_memories_;
+    }
+    const std::deque<int32_t>& heaps() const { return heaps_; }
+    const std::deque<StringId>& caller_ids() const { return caller_ids_; }
+    const std::deque<int64_t>& object_handles() const {
+      return object_handles_;
+    }
+    const std::deque<int64_t>& memory_addresses() const {
+      return memory_addresses_;
+    }
+    const std::deque<int64_t>& sizes() const { return sizes_; }
+    const std::deque<ArgSetId>& arg_set_ids() const { return arg_set_ids_; }
+
+   private:
+    std::deque<StringId> source_ids_;
+    std::deque<StringId> type_ids_;
+    std::deque<int64_t> timestamps_;
+    std::deque<UniquePid> upids_;
+    std::deque<int64_t> devices_;
+    std::deque<int64_t> device_memories_;
+    std::deque<int32_t> heaps_;
+    std::deque<StringId> caller_ids_;
+    std::deque<int64_t> object_handles_;
+    std::deque<int64_t> memory_addresses_;
+    std::deque<int64_t> sizes_;
+    std::deque<bool> bounds_;
+    std::deque<ArgSetId> arg_set_ids_;
+  };
+
   UniqueTid AddEmptyThread(uint32_t tid) {
     unique_threads_.emplace_back(tid);
     return static_cast<UniqueTid>(unique_threads_.size() - 1);
@@ -1278,6 +1353,13 @@ class TraceStorage {
   }
   tables::GpuTrackTable* mutable_gpu_track_table() { return &gpu_track_table_; }
 
+  const MemoryAllocations& memory_allocations() const {
+    return memory_allocations_;
+  }
+  MemoryAllocations* mutable_memory_allocations() {
+    return &memory_allocations_;
+  }
+
   const StringPool& string_pool() const { return string_pool_; }
 
   // |unique_processes_| always contains at least 1 element because the 0th ID
@@ -1381,6 +1463,7 @@ class TraceStorage {
   StackProfileCallsites stack_profile_callsites_;
   HeapProfileAllocations heap_profile_allocations_;
   CpuProfileStackSamples cpu_profile_stack_samples_;
+  MemoryAllocations memory_allocations_;
 
   // Symbol tables (mappings from frames to symbol names)
   tables::SymbolTable symbol_table_{&string_pool_, nullptr};

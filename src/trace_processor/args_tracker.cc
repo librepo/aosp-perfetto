@@ -85,6 +85,9 @@ void ArgsTracker::Flush() {
         storage->mutable_metadata()->OverwriteMetadata(
             row, Variadic::Integer(set_id));
         break;
+      case TableId::kMemoryAllocation:
+        storage->mutable_memory_allocations()->set_arg_set_id(row, set_id);
+        break;
       default:
         PERFETTO_FATAL("Unsupported table to insert args into");
     }

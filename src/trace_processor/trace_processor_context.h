@@ -29,6 +29,7 @@ class ChunkedTraceReader;
 class ClockTracker;
 class EventTracker;
 class HeapProfileTracker;
+class MemoryTracker;
 class ProcessTracker;
 class SliceTracker;
 class StackProfileTracker;
@@ -59,6 +60,7 @@ class TraceProcessorContext {
   std::unique_ptr<StackProfileTracker> stack_profile_tracker;
   std::unique_ptr<HeapProfileTracker> heap_profile_tracker;
   std::unique_ptr<SystraceParser> systrace_parser;
+  std::unique_ptr<MemoryTracker> memory_tracker;
 };
 
 }  // namespace trace_processor
