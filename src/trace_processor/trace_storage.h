@@ -318,8 +318,7 @@ class TraceStorage {
    public:
     inline uint32_t AddSlice(int64_t start_ns,
                              int64_t duration_ns,
-                             int64_t ref,
-                             RefType type,
+                             TrackId track_id,
                              StringId category,
                              StringId name,
                              uint8_t depth,
@@ -327,8 +326,7 @@ class TraceStorage {
                              int64_t parent_stack_id) {
       start_ns_.emplace_back(start_ns);
       durations_.emplace_back(duration_ns);
-      refs_.emplace_back(ref);
-      types_.emplace_back(type);
+      track_id_.emplace_back(track_id);
       categories_.emplace_back(category);
       names_.emplace_back(name);
       depths_.emplace_back(depth);
@@ -356,8 +354,7 @@ class TraceStorage {
 
     const std::deque<int64_t>& start_ns() const { return start_ns_; }
     const std::deque<int64_t>& durations() const { return durations_; }
-    const std::deque<int64_t>& refs() const { return refs_; }
-    const std::deque<RefType>& types() const { return types_; }
+    const std::deque<uint32_t>& track_id() const { return track_id_; }
     const std::deque<StringId>& categories() const { return categories_; }
     const std::deque<StringId>& names() const { return names_; }
     const std::deque<uint8_t>& depths() const { return depths_; }
@@ -370,8 +367,7 @@ class TraceStorage {
    private:
     std::deque<int64_t> start_ns_;
     std::deque<int64_t> durations_;
-    std::deque<int64_t> refs_;
-    std::deque<RefType> types_;
+    std::deque<uint32_t> track_id_;
     std::deque<StringId> categories_;
     std::deque<StringId> names_;
     std::deque<uint8_t> depths_;
@@ -1135,6 +1131,20 @@ class TraceStorage {
   const tables::TrackTable& track_table() const { return track_table_; }
   tables::TrackTable* mutable_track_table() { return &track_table_; }
 
+  const tables::ThreadTrackTable& thread_track_table() const {
+    return thread_track_table_;
+  }
+  tables::ThreadTrackTable* mutable_thread_track_table() {
+    return &thread_track_table_;
+  }
+
+  const tables::ScopedTrackTable& scoped_track_table() const {
+    return scoped_track_table_;
+  }
+  tables::ScopedTrackTable* mutable_scoped_track_table() {
+    return &scoped_track_table_;
+  }
+
   const tables::AsyncTrackTable& async_track_table() const {
     return async_track_table_;
   }
@@ -1273,6 +1283,7 @@ class TraceStorage {
 
   // Metadata for tracks.
   tables::TrackTable track_table_{&string_pool_, nullptr};
+  tables::ThreadTrackTable thread_track_table_{&string_pool_, &track_table_};
   tables::ScopedTrackTable scoped_track_table_{&string_pool_, &track_table_};
   tables::AsyncTrackTable async_track_table_{&string_pool_,
                                              &scoped_track_table_};

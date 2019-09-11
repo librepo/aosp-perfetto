@@ -160,6 +160,9 @@ class MacroTable : public Table {
 // Defines the parent row field in Insert.
 #define PERFETTO_TP_PARENT_ROW_INSERT(type, name) row.name,
 
+// Equality comparision between rows.
+#define PERFETTO_TP_ROW_EQUAL(type, name) name == other.name&&
+
 // Defines the member variable in the Table.
 #define PERFETTO_TP_TABLE_MEMBER(type, name) \
   SparseVector<TypedColumn<type>::StoredType> name##_;
@@ -207,6 +210,10 @@ class MacroTable : public Table {
          * ...                                                                \
          */                                                                   \
         PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_ROW_INITIALIZER)           \
+      }                                                                       \
+                                                                              \
+      bool operator==(const class_name::Row& other) const {                   \
+        return PERFETTO_TP_ALL_COLUMNS(DEF, PERFETTO_TP_ROW_EQUAL) true;      \
       }                                                                       \
                                                                               \
       /* Expands to                                                           \

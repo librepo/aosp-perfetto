@@ -1602,6 +1602,7 @@ void ProtoTraceParser::ParseTrackEvent(
 
   ProcessTracker* procs = context_->process_tracker.get();
   TraceStorage* storage = context_->storage.get();
+  TrackTracker* track_tracker = context_->track_tracker.get();
   SliceTracker* slice_tracker = context_->slice_tracker.get();
 
   uint32_t pid = static_cast<uint32_t>(sequence_state->pid());
@@ -1731,14 +1732,19 @@ void ProtoTraceParser::ParseTrackEvent(
 
   using LegacyEvent = protos::pbzero::TrackEvent::LegacyEvent;
 
-  tables::AsyncTrackTable::Row track(name_id);
+  // The switch statement below will figure out which track to intern and store.
+  tables::ThreadTrackTable::Row thread_track(kNullStringId, utid);
+  tables::ScopedTrackTable::Row scoped_track(name_id);
+  tables::AsyncTrackTable::Row async_track(name_id);
   if (legacy_event.has_unscoped_id()) {
-    track.chrome_async_id = static_cast<int64_t>(legacy_event.unscoped_id());
+    async_track.chrome_async_id =
+        static_cast<int64_t>(legacy_event.unscoped_id());
   } else if (legacy_event.has_global_id()) {
-    track.chrome_async_id = static_cast<int64_t>(legacy_event.global_id());
+    async_track.chrome_async_id =
+        static_cast<int64_t>(legacy_event.global_id());
   } else if (legacy_event.has_local_id()) {
-    track.upid = procs->GetOrCreateProcess(pid);
-    track.chrome_async_id = static_cast<int64_t>(legacy_event.local_id());
+    async_track.upid = procs->GetOrCreateProcess(pid);
+    async_track.chrome_async_id = static_cast<int64_t>(legacy_event.local_id());
   }
 
   StringId id_scope = 0;
@@ -1768,8 +1774,9 @@ void ProtoTraceParser::ParseTrackEvent(
 
   switch (static_cast<char>(phase)) {
     case 'B': {  // TRACE_EVENT_PHASE_BEGIN.
-      auto opt_slice_id = slice_tracker->Begin(
-          ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
+      TrackId track_id = track_tracker->InternThreadTrack(thread_track);
+      auto opt_slice_id = slice_tracker->Begin(ts, track_id, category_id,
+                                               name_id, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         PERFETTO_DCHECK(!thread_slices->slice_count() ||
@@ -1782,8 +1789,9 @@ void ProtoTraceParser::ParseTrackEvent(
       break;
     }
     case 'E': {  // TRACE_EVENT_PHASE_END.
-      auto opt_slice_id = slice_tracker->End(
-          ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
+      TrackId track_id = track_tracker->InternThreadTrack(thread_track);
+      auto opt_slice_id =
+          slice_tracker->End(ts, track_id, category_id, name_id, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         thread_slices->UpdateThreadDeltasForSliceId(opt_slice_id.value(), tts,
@@ -1795,9 +1803,9 @@ void ProtoTraceParser::ParseTrackEvent(
       auto duration_ns = legacy_event.duration_us() * 1000;
       if (duration_ns < 0)
         return;
-      auto opt_slice_id =
-          slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
-                                name_id, duration_ns, args_callback);
+      TrackId track_id = track_tracker->InternThreadTrack(thread_track);
+      auto opt_slice_id = slice_tracker->Scoped(
+          ts, track_id, category_id, name_id, duration_ns, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         PERFETTO_DCHECK(!thread_slices->slice_count() ||
@@ -1820,9 +1828,9 @@ void ProtoTraceParser::ParseTrackEvent(
       switch (legacy_event.instant_event_scope()) {
         case LegacyEvent::SCOPE_UNSPECIFIED:
         case LegacyEvent::SCOPE_THREAD: {
-          auto opt_slice_id =
-              slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
-                                    name_id, duration_ns, args_callback);
+          TrackId track_id = track_tracker->InternThreadTrack(thread_track);
+          auto opt_slice_id = slice_tracker->Scoped(
+              ts, track_id, category_id, name_id, duration_ns, args_callback);
           if (opt_slice_id.has_value()) {
             auto* thread_slices = storage->mutable_thread_slices();
             PERFETTO_DCHECK(!thread_slices->slice_count() ||
@@ -1834,14 +1842,19 @@ void ProtoTraceParser::ParseTrackEvent(
           break;
         }
         case LegacyEvent::SCOPE_GLOBAL: {
-          slice_tracker->Scoped(ts, /*ref=*/0, RefType::kRefNoRef, category_id,
-                                name_id, duration_ns, args_callback);
+          TrackId track_id =
+              track_tracker->InternLegacyChromeScopedTrack(scoped_track);
+          slice_tracker->Scoped(ts, track_id, category_id, name_id, duration_ns,
+                                args_callback);
           break;
         }
         case LegacyEvent::SCOPE_PROCESS: {
-          slice_tracker->Scoped(ts, procs->GetOrCreateProcess(pid),
-                                RefType::kRefUpid, category_id, name_id,
-                                duration_ns, args_callback);
+          scoped_track.upid = procs->GetOrCreateProcess(pid);
+
+          TrackId track_id =
+              track_tracker->InternLegacyChromeScopedTrack(scoped_track);
+          slice_tracker->Scoped(ts, track_id, category_id, name_id, duration_ns,
+                                args_callback);
           break;
         }
         default: {
@@ -1854,10 +1867,9 @@ void ProtoTraceParser::ParseTrackEvent(
     }
     case 'b': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_BEGIN
       TrackId track_id =
-          context_->track_tracker->InternAsyncTrack(track, id_scope);
-      auto opt_slice_id =
-          slice_tracker->Begin(ts, track_id, RefType::kRefTrack, category_id,
-                               name_id, args_callback);
+          context_->track_tracker->InternAsyncTrack(async_track, id_scope);
+      auto opt_slice_id = slice_tracker->Begin(ts, track_id, category_id,
+                                               name_id, args_callback);
       // For the time beeing, we only create vtrack slice rows if we need to
       // store thread timestamps/counters.
       if (legacy_event.use_async_tts() && opt_slice_id.has_value()) {
@@ -1873,10 +1885,9 @@ void ProtoTraceParser::ParseTrackEvent(
     }
     case 'e': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_END
       TrackId track_id =
-          context_->track_tracker->InternAsyncTrack(track, id_scope);
+          context_->track_tracker->InternAsyncTrack(async_track, id_scope);
       auto opt_slice_id =
-          slice_tracker->End(ts, track_id, RefType::kRefTrack, category_id,
-                             name_id, args_callback);
+          slice_tracker->End(ts, track_id, category_id, name_id, args_callback);
       if (legacy_event.use_async_tts() && opt_slice_id.has_value()) {
         auto* vtrack_slices = storage->mutable_virtual_track_slices();
         vtrack_slices->UpdateThreadDeltasForSliceId(opt_slice_id.value(), tts,
@@ -1890,10 +1901,9 @@ void ProtoTraceParser::ParseTrackEvent(
       int64_t duration_ns = 0;
       int64_t tidelta = 0;
       TrackId track_id =
-          context_->track_tracker->InternAsyncTrack(track, id_scope);
-      auto opt_slice_id =
-          slice_tracker->Scoped(ts, track_id, RefType::kRefTrack, category_id,
-                                name_id, duration_ns, args_callback);
+          context_->track_tracker->InternAsyncTrack(async_track, id_scope);
+      auto opt_slice_id = slice_tracker->Scoped(
+          ts, track_id, category_id, name_id, duration_ns, args_callback);
       if (legacy_event.use_async_tts() && opt_slice_id.has_value()) {
         auto* vtrack_slices = storage->mutable_virtual_track_slices();
         PERFETTO_DCHECK(!vtrack_slices->slice_count() ||
@@ -2433,8 +2443,13 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
       sprintf(fallback, "Event %d", eid);
       name_id = context_->storage->InternString(fallback);
     }
-    context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, cat_id,
-                                    name_id, event.event_duration_ns());
+
+    tables::ThreadTrackTable::Row thread_track;
+    thread_track.utid = utid;
+
+    TrackId track_id = context_->track_tracker->InternThreadTrack(thread_track);
+    context_->slice_tracker->Scoped(ts, track_id, cat_id, name_id,
+                                    event.event_duration_ns());
   } else if (event.has_counter_id()) {
     auto cid = event.counter_id();
     if (cid < metatrace::COUNTERS_MAX) {
@@ -2590,8 +2605,15 @@ void ProtoTraceParser::ParseGpuRenderStageEvent(int64_t ts, ConstBytes blob) {
       snprintf(buffer, 64, "render stage(%zu)", stage_id);
       stage_name = context_->storage->InternString(buffer);
     }
+
+    StringId hw_queue_name =
+        gpu_hw_queue_ids_[static_cast<size_t>(event.hw_queue_id())];
+    tables::AsyncTrackTable::Row track(hw_queue_name);
+    track.gpu_hwqueue_id = event.hw_queue_id();
+
+    TrackId track_id = context_->track_tracker->InternAsyncTrack(track);
     context_->slice_tracker->Scoped(
-        ts, event.hw_queue_id(), RefType::kRefGpuId, 0, /* cat */
+        ts, track_id, 0, /* cat */
         stage_name, static_cast<int64_t>(event.duration()), args_callback);
   }
 }
