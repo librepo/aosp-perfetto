@@ -38,6 +38,8 @@
 #include "src/trace_processor/heap_profile_allocation_table.h"
 #include "src/trace_processor/heap_profile_tracker.h"
 #include "src/trace_processor/instants_table.h"
+#include "src/trace_processor/memory_allocation_table.h"
+#include "src/trace_processor/memory_tracker.h"
 #include "src/trace_processor/metadata_table.h"
 #include "src/trace_processor/metrics/descriptors.h"
 #include "src/trace_processor/metrics/metrics.descriptor.h"
@@ -274,6 +276,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   context_.stack_profile_tracker.reset(new StackProfileTracker(&context_));
   context_.heap_profile_tracker.reset(new HeapProfileTracker(&context_));
   context_.systrace_parser.reset(new SystraceParser(&context_));
+  context_.memory_tracker.reset(new MemoryTracker(&context_));
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
   CreateJsonExportFunction(this->context_.storage.get(), db);
@@ -301,6 +304,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   StackProfileFrameTable::RegisterTable(*db_, context_.storage.get());
   StackProfileMappingTable::RegisterTable(*db_, context_.storage.get());
   MetadataTable::RegisterTable(*db_, context_.storage.get());
+  MemoryAllocationTable::RegisterTable(*db_, context_.storage.get());
 
   // New style db-backed tables.
   const TraceStorage* storage = context_.storage.get();

@@ -104,6 +104,9 @@ namespace stats {
   F(track_event_tokenizer_errors,             kSingle,  kInfo,     kAnalysis), \
   F(track_event_tokenizer_skipped_packets,    kSingle,  kInfo,     kAnalysis), \
   F(vmstat_unknown_keys,                      kSingle,  kError,    kAnalysis), \
+  F(memory_allocations_invalid_string_id,          kSingle,  kError,    kTrace),    \
+  F(memory_allocations_invalid_source_string_id,   kSingle,  kError,    kTrace),    \
+  F(memory_allocations_invalid_type_string_id,     kSingle,  kError,    kTrace),    \
   F(clock_sync_failure,                       kSingle,  kError,    kAnalysis), \
   F(process_tracker_errors,                   kSingle,  kError,    kAnalysis), \
   F(json_tokenizer_failure,                   kSingle,  kError,    kTrace),    \

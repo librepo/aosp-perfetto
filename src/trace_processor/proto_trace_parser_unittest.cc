@@ -20,6 +20,7 @@
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/event_tracker.h"
+#include "src/trace_processor/memory_tracker.h"
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/proto_trace_parser.h"
@@ -202,6 +203,7 @@ class ProtoTraceParserTest : public ::testing::Test {
     context_.parser.reset(new ProtoTraceParser(&context_));
     context_.systrace_parser.reset(new SystraceParser(&context_));
     context_.stack_profile_tracker.reset(new StackProfileTracker(&context_));
+    context_.memory_tracker.reset(new MemoryTracker(&context_));
   }
 
   void ResetTraceBuffers() {
@@ -2177,6 +2179,86 @@ TEST_F(ProtoTraceParserTest, ParseCPUProfileSamplesIntoTable) {
   EXPECT_EQ(samples.timestamps()[2], 1067);
   EXPECT_EQ(samples.callsite_ids()[2], 0);
   EXPECT_EQ(samples.utids()[2], 1u);
+}
+
+TEST_F(ProtoTraceParserTest, ParseMemoryEventsIntoTable) {
+  static const char vk_create_device[] = "VkCreateDevice";
+  {
+    auto* packet = trace_.add_packet();
+    auto* memory_events = packet->set_memory_events();
+
+    auto* istr1 = memory_events->add_interned_strings();
+    istr1->set_id(100);
+    istr1->set_str(vk_create_device);
+
+    auto* event = memory_events->add_memory_events();
+    event->set_source(protos::pbzero::MemoryEvent_Source_DEVICE);
+    event->set_type(protos::pbzero::MemoryEvent_Type_CREATE);
+    event->set_timestamp(1010);
+    event->set_device(456);
+    event->set_heap(1);
+    event->set_caller_id(100);
+    event->set_object_handle(789);
+    event->set_memory_address(987);
+    event->set_size(512);
+  }
+
+  {
+    auto* packet = trace_.add_packet();
+    auto* memory_events = packet->set_memory_events();
+
+    auto* event1 = memory_events->add_memory_events();
+    event1->set_source(protos::pbzero::MemoryEvent_Source_HOST);
+    event1->set_type(protos::pbzero::MemoryEvent_Type_CREATE);
+    event1->set_timestamp(1020);
+    event1->set_device(460);
+    event1->set_heap(2);
+    event1->set_caller_id(200);
+    event1->set_object_handle(889);
+    event1->set_memory_address(654);
+    event1->set_size(256);
+
+    auto* event2 = memory_events->add_memory_events();
+    event2->set_source(protos::pbzero::MemoryEvent_Source_DEVICE);
+    event2->set_type(protos::pbzero::MemoryEvent_Type_DESTROY);
+    event2->set_timestamp(1030);
+    event2->set_device(464);
+    event2->set_heap(2);
+    event2->set_caller_id(100);
+    event2->set_object_handle(789);
+    event2->set_memory_address(654);
+    event2->set_size(128);
+  }
+
+  EXPECT_CALL(*storage_, InternString(base::StringView(vk_create_device)))
+      .Times(1);
+
+  Tokenize();
+
+  // Verify memory_allocations
+  const auto& memory_allocations = storage_->memory_allocations();
+  EXPECT_EQ(memory_allocations.size(), 3u);
+
+  EXPECT_EQ(memory_allocations.timestamps()[0], 1010);
+  EXPECT_EQ(memory_allocations.devices()[0], 456);
+  EXPECT_EQ(memory_allocations.heaps()[0], 1);
+  EXPECT_EQ(memory_allocations.object_handles()[0], 789);
+  EXPECT_EQ(memory_allocations.memory_addresses()[0], 987);
+  EXPECT_EQ(memory_allocations.sizes()[0], 512);
+
+  EXPECT_EQ(memory_allocations.timestamps()[1], 1020);
+  EXPECT_EQ(memory_allocations.devices()[1], 460);
+  EXPECT_EQ(memory_allocations.heaps()[1], 2);
+  EXPECT_EQ(memory_allocations.object_handles()[1], 889);
+  EXPECT_EQ(memory_allocations.memory_addresses()[1], 654);
+  EXPECT_EQ(memory_allocations.sizes()[1], 256);
+
+  EXPECT_EQ(memory_allocations.timestamps()[2], 1030);
+  EXPECT_EQ(memory_allocations.devices()[2], 464);
+  EXPECT_EQ(memory_allocations.heaps()[2], 2);
+  EXPECT_EQ(memory_allocations.object_handles()[2], 789);
+  EXPECT_EQ(memory_allocations.memory_addresses()[2], 654);
+  EXPECT_EQ(memory_allocations.sizes()[2], 128);
 }
 
 }  // namespace
