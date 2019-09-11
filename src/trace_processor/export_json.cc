@@ -280,6 +280,7 @@ ResultCode ExportSlices(const TraceStorage* storage,
                         const ArgsBuilder& args_builder,
                         TraceFormatWriter* writer) {
   const auto& slices = storage->nestable_slices();
+  const auto& tracks = storage->track_table();
   for (uint32_t i = 0; i < slices.slice_count(); ++i) {
     Json::Value event;
     event["ts"] = Json::Int64(slices.start_ns()[i] / 1000);
@@ -291,16 +292,17 @@ ResultCode ExportSlices(const TraceStorage* storage,
       event["args"] = args;
     }
 
-    if (slices.types()[i] == RefType::kRefTrack) {  // Async event.
-      const auto& async_track = storage->async_track_table();
-      TrackId track_id = static_cast<TrackId>(slices.refs()[i]);
-      uint32_t async_row = *async_track.id().IndexOf(SqlValue::Long(track_id));
+    TrackId track_id = static_cast<TrackId>(slices.track_id()[i]);
+    NullTermStringView type = tracks.type().GetString(track_id);
+    if (type == "async_track") {  // Async event.
+      const auto& track = storage->async_track_table();
+      uint32_t track_row = *track.id().IndexOf(SqlValue::Long(track_id));
 
       // Ignore non-Chrome events.
-      if (!async_track.chrome_async_id()[async_row].has_value())
+      if (!track.chrome_async_id()[track_row].has_value())
         continue;
 
-      auto opt_upid = storage->async_track_table().upid()[async_row];
+      auto opt_upid = storage->async_track_table().upid()[track_row];
       if (!opt_upid.has_value()) {
         event["id2"]["global"] = PrintUint64(track_id);
       } else {
@@ -362,68 +364,60 @@ ResultCode ExportSlices(const TraceStorage* storage,
           writer->WriteCommonEvent(event);
         }
       }
-    } else {  // Sync event.
-      const auto& thread_slices = storage->thread_slices();
-      int64_t thread_ts_ns = 0;
-      int64_t thread_duration_ns = 0;
-      int64_t thread_instruction_count = 0;
-      int64_t thread_instruction_delta = 0;
-      base::Optional<uint32_t> thread_slice_row =
-          thread_slices.FindRowForSliceId(i);
-      if (thread_slice_row) {
-        thread_ts_ns = thread_slices.thread_timestamp_ns()[*thread_slice_row];
-        thread_duration_ns =
-            thread_slices.thread_duration_ns()[*thread_slice_row];
-        thread_instruction_count =
-            thread_slices.thread_instruction_counts()[*thread_slice_row];
-        thread_instruction_delta =
-            thread_slices.thread_instruction_deltas()[*thread_slice_row];
+    } else if (type == "chrome_legacy_sync_track") {  // Non-thread sync event.
+      int64_t duration_ns = slices.durations()[i];
+      if (duration_ns != 0)
+        return kWrongDuration;
+
+      const auto& track = storage->chrome_legacy_sync_track_table();
+      uint32_t track_row = *track.id().IndexOf(SqlValue::Long(track_id));
+
+      auto opt_upid = track.upid()[track_row];
+      if (!opt_upid.has_value()) {
+        event["s"] = "g";
+      } else {
+        event["pid"] = storage->GetProcess(*opt_upid).pid;
+        event["s"] = "p";
       }
+      event["ph"] = "i";
+      writer->WriteCommonEvent(event);
+    } else {  // Thread sync event.
       int64_t duration_ns = slices.durations()[i];
       if (duration_ns == 0) {  // Instant event.
         event["ph"] = "i";
-        if (slices.types()[i] == RefType::kRefUtid) {
-          UniqueTid utid = static_cast<UniqueTid>(slices.refs()[i]);
-          auto thread = storage->GetThread(utid);
-          if (thread.upid) {
-            event["pid"] = storage->GetProcess(*thread.upid).pid;
-          }
-          if (thread_ts_ns > 0) {
-            event["tts"] = Json::Int64(thread_ts_ns / 1000);
-          }
-          if (thread_instruction_count > 0) {
-            event["ticount"] = Json::Int64(thread_instruction_count);
-          }
-          event["tid"] = thread.tid;
-          event["s"] = "t";
-        } else if (slices.types()[i] == RefType::kRefUpid) {
-          UniquePid upid = static_cast<UniquePid>(slices.refs()[i]);
-          event["pid"] = storage->GetProcess(upid).pid;
-          event["s"] = "p";
-        } else if (slices.types()[i] == RefType::kRefNoRef) {
-          event["s"] = "g";
-        } else {
-          return kResultWrongRefType;
-        }
-        writer->WriteCommonEvent(event);
-      } else {  // Complete event.
-        if (slices.types()[i] != RefType::kRefUtid) {
-          return kResultWrongRefType;
-        }
-        if (duration_ns > 0) {
-          event["ph"] = "X";
-          event["dur"] = Json::Int64(duration_ns / 1000);
-        } else {
-          // If the slice didn't finish, the duration may be negative. Only
-          // write a begin event without end event in this case.
-          event["ph"] = "B";
-        }
-        UniqueTid utid = static_cast<UniqueTid>(slices.refs()[i]);
-        auto thread = storage->GetThread(utid);
-        event["tid"] = thread.tid;
-        if (thread.upid) {
-          event["pid"] = storage->GetProcess(*thread.upid).pid;
-        }
+        event["s"] = "t";
+      } else if (duration_ns > 0) {  // Complete event.
+        event["ph"] = "X";
+        event["dur"] = Json::Int64(duration_ns / 1000);
+      } else {
+        // If the slice didn't finish, the duration may be negative. Only
+        // write a begin event without end event in this case.
+        event["ph"] = "B";
+      }
+
+      const auto& track = storage->thread_track_table();
+      uint32_t track_row = *track.id().IndexOf(SqlValue::Long(track_id));
+
+      UniqueTid utid = track.utid()[track_row];
+      const auto& thread = storage->GetThread(utid);
+      event["tid"] = thread.tid;
+      if (thread.upid) {
+        event["pid"] = storage->GetProcess(*thread.upid).pid;
+      }
+
+      const auto& thread_slices = storage->thread_slices();
+      base::Optional<uint32_t> thread_slice_row =
+          thread_slices.FindRowForSliceId(i);
+      if (thread_slice_row) {
+        int64_t thread_ts_ns =
+            thread_slices.thread_timestamp_ns()[*thread_slice_row];
+        int64_t thread_duration_ns =
+            thread_slices.thread_duration_ns()[*thread_slice_row];
+        int64_t thread_instruction_count =
+            thread_slices.thread_instruction_counts()[*thread_slice_row];
+        int64_t thread_instruction_delta =
+            thread_slices.thread_instruction_deltas()[*thread_slice_row];
+
         if (thread_ts_ns > 0) {
           event["tts"] = Json::Int64(thread_ts_ns / 1000);
           // Only write thread duration for completed events.
@@ -436,8 +430,8 @@ ResultCode ExportSlices(const TraceStorage* storage,
           if (duration_ns > 0)
             event["tidelta"] = Json::Int64(thread_instruction_delta);
         }
-        writer->WriteCommonEvent(event);
       }
+      writer->WriteCommonEvent(event);
     }
   }
   return kResultOk;

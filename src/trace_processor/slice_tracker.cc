@@ -23,6 +23,7 @@
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/trace_processor_context.h"
 #include "src/trace_processor/trace_storage.h"
+#include "src/trace_processor/track_tracker.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -42,15 +43,17 @@ base::Optional<uint32_t> SliceTracker::BeginAndroid(int64_t timestamp,
                                                     uint32_t atrace_tgid,
                                                     StringId category,
                                                     StringId name) {
-  UniqueTid utid =
-      context_->process_tracker->UpdateThread(ftrace_tid, atrace_tgid);
   ftrace_to_atrace_tgid_[ftrace_tid] = atrace_tgid;
-  return Begin(timestamp, utid, RefType::kRefUtid, category, name);
+
+  tables::ThreadTrackTable::Row track;
+  track.utid = context_->process_tracker->UpdateThread(ftrace_tid, atrace_tgid);
+
+  TrackId track_id = context_->track_tracker->InternThreadTrack(track);
+  return Begin(timestamp, track_id, category, name);
 }
 
 base::Optional<uint32_t> SliceTracker::Begin(int64_t timestamp,
-                                             int64_t ref,
-                                             RefType ref_type,
+                                             uint32_t track_id,
                                              StringId category,
                                              StringId name,
                                              SetArgsCallback args_callback) {
@@ -61,14 +64,13 @@ base::Optional<uint32_t> SliceTracker::Begin(int64_t timestamp,
   }
   prev_timestamp_ = timestamp;
 
-  MaybeCloseStack(timestamp, &stacks_[{ref, ref_type}]);
-  return StartSlice(timestamp, kPendingDuration, ref, ref_type, category, name,
+  MaybeCloseStack(timestamp, &stacks_[track_id]);
+  return StartSlice(timestamp, kPendingDuration, track_id, category, name,
                     args_callback);
 }
 
 base::Optional<uint32_t> SliceTracker::Scoped(int64_t timestamp,
-                                              int64_t ref,
-                                              RefType ref_type,
+                                              uint32_t track_id,
                                               StringId category,
                                               StringId name,
                                               int64_t duration,
@@ -81,20 +83,19 @@ base::Optional<uint32_t> SliceTracker::Scoped(int64_t timestamp,
   prev_timestamp_ = timestamp;
 
   PERFETTO_DCHECK(duration >= 0);
-  MaybeCloseStack(timestamp, &stacks_[{ref, ref_type}]);
-  return StartSlice(timestamp, duration, ref, ref_type, category, name,
+  MaybeCloseStack(timestamp, &stacks_[track_id]);
+  return StartSlice(timestamp, duration, track_id, category, name,
                     args_callback);
 }
 
 base::Optional<uint32_t> SliceTracker::StartSlice(
     int64_t timestamp,
     int64_t duration,
-    int64_t ref,
-    RefType ref_type,
+    uint32_t track_id,
     StringId category,
     StringId name,
     SetArgsCallback args_callback) {
-  auto* stack = &stacks_[{ref, ref_type}];
+  auto* stack = &stacks_[track_id];
   auto* slices = context_->storage->mutable_nestable_slices();
 
   const uint8_t depth = static_cast<uint8_t>(stack->size());
@@ -104,9 +105,8 @@ base::Optional<uint32_t> SliceTracker::StartSlice(
   }
   int64_t parent_stack_id =
       depth == 0 ? 0 : slices->stack_ids()[stack->back().first];
-  uint32_t slice_idx =
-      slices->AddSlice(timestamp, duration, ref, ref_type, category, name,
-                       depth, 0, parent_stack_id);
+  uint32_t slice_idx = slices->AddSlice(timestamp, duration, track_id, category,
+                                        name, depth, 0, parent_stack_id);
   stack->emplace_back(std::make_pair(slice_idx, ArgsTracker(context_)));
 
   if (args_callback) {
@@ -135,14 +135,15 @@ base::Optional<uint32_t> SliceTracker::EndAndroid(int64_t timestamp,
                   actual_tgid);
     context_->storage->IncrementStats(stats::atrace_tgid_mismatch);
   }
-  UniqueTid utid =
-      context_->process_tracker->UpdateThread(ftrace_tid, actual_tgid);
-  return End(timestamp, utid, RefType::kRefUtid);
+  tables::ThreadTrackTable::Row track;
+  track.utid = context_->process_tracker->UpdateThread(ftrace_tid, actual_tgid);
+
+  TrackId track_id = context_->track_tracker->InternThreadTrack(track);
+  return End(timestamp, track_id);
 }
 
 base::Optional<uint32_t> SliceTracker::End(int64_t timestamp,
-                                           int64_t ref,
-                                           RefType ref_type,
+                                           uint32_t track_id,
                                            StringId category,
                                            StringId name,
                                            SetArgsCallback args_callback) {
@@ -153,10 +154,8 @@ base::Optional<uint32_t> SliceTracker::End(int64_t timestamp,
   }
   prev_timestamp_ = timestamp;
 
-  StackMapKey stack_key = {ref, ref_type};
-  MaybeCloseStack(timestamp, &stacks_[stack_key]);
-
-  auto& stack = stacks_[stack_key];
+  auto& stack = stacks_[track_id];
+  MaybeCloseStack(timestamp, &stack);
   if (stack.empty())
     return base::nullopt;
 
@@ -179,7 +178,7 @@ base::Optional<uint32_t> SliceTracker::End(int64_t timestamp,
         TraceStorage::CreateRowId(TableId::kNestableSlices, slice_idx));
   }
 
-  return CompleteSlice(stack_key);
+  return CompleteSlice(track_id);
   // TODO(primiano): auto-close B slices left open at the end.
 }
 
@@ -194,8 +193,8 @@ void SliceTracker::FlushPendingSlices() {
   stacks_.clear();
 }
 
-base::Optional<uint32_t> SliceTracker::CompleteSlice(StackMapKey stack_key) {
-  auto& stack = stacks_[stack_key];
+base::Optional<uint32_t> SliceTracker::CompleteSlice(TrackId track_id) {
+  auto& stack = stacks_[track_id];
   uint32_t slice_idx = stack.back().first;
   stack.pop_back();
   return slice_idx;

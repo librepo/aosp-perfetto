@@ -34,8 +34,7 @@ StorageSchema SliceTable::CreateStorageSchema() {
       .AddGenericNumericColumn("slice_id", RowAccessor())
       .AddOrderedNumericColumn("ts", &slices.start_ns())
       .AddNumericColumn("dur", &slices.durations())
-      .AddNumericColumn("ref", &slices.refs())
-      .AddStringColumn("ref_type", &slices.types(), &GetRefTypeStringMap())
+      .AddNumericColumn("track_id", &slices.track_id())
       .AddStringColumn("category", &slices.categories(),
                        &storage_->string_pool())
       .AddStringColumn("name", &slices.names(), &storage_->string_pool())
@@ -56,12 +55,10 @@ int SliceTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
   // Only the string columns are handled by SQLite
   info->order_by_consumed = true;
   size_t name_index = schema().ColumnIndexFromName("name");
-  size_t cat_index = schema().ColumnIndexFromName("cat");
-  size_t ref_type_index = schema().ColumnIndexFromName("ref_type");
+  size_t cat_index = schema().ColumnIndexFromName("category");
   for (size_t i = 0; i < qc.constraints().size(); i++) {
     auto col = static_cast<size_t>(qc.constraints()[i].iColumn);
-    info->omit[i] =
-        col != name_index && col != cat_index && col != ref_type_index;
+    info->omit[i] = col != name_index && col != cat_index;
   }
   return SQLITE_OK;
 }
@@ -72,15 +69,14 @@ uint32_t SliceTable::EstimateCost(const QueryConstraints& qc) {
     return 1;
 
   auto eq_ts = HasEqConstraint(qc, "ts");
-  auto eq_ref = HasEqConstraint(qc, "ref");
-  auto eq_ref_type = HasEqConstraint(qc, "ref_type");
+  auto eq_track_id = HasEqConstraint(qc, "track_id");
   auto eq_depth = HasEqConstraint(qc, "depth");
   auto eq_name = HasEqConstraint(qc, "name");
 
   // ref + ref_type + ts + depth is a unique key. others are estimates.
-  if (eq_ref && eq_ref_type && eq_ts && eq_depth)
+  if (eq_track_id && eq_ts && eq_depth)
     return 1;
-  else if (eq_ref && eq_ref_type && eq_ts)
+  else if (eq_track_id && eq_ts)
     return 10;
   else if (eq_ts && eq_name)
     return 10;

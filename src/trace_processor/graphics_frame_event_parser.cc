@@ -129,8 +129,8 @@ void GraphicsFrameEventParser::ParseEvent(int64_t timestamp, ConstBytes blob) {
       tables::GpuTrackTable::Row(track_id, graphics_event_scope_id_));
 
   const auto slice_id = context_->slice_tracker->Scoped(
-      timestamp, track_id, RefType::kRefTrack, 0 /* cat */, event_name_id,
-      duration, [this, layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
+      timestamp, track_id, 0 /* cat */, event_name_id, duration,
+      [this, layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
         args_tracker->AddArg(row_id, layer_name_key_id_, layer_name_key_id_,
                              Variadic::String(layer_name_id));
       });
