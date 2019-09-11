@@ -33,6 +33,7 @@ import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq/common';
 import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices/common';
 import {GPU_FREQ_TRACK_KIND} from '../tracks/gpu_freq/common';
+import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
 import {
   PROCESS_SCHEDULING_TRACK_KIND
 } from '../tracks/process_scheduling/common';
@@ -304,6 +305,14 @@ export class TraceController extends Controller<States> {
         });
       }
     }
+
+    tracksToAdd.push({
+      engineId: this.engineId,
+      kind: HEAP_PROFILE_TRACK_KIND,
+      name: `Heap Profile`,
+      trackGroup: SCROLLING_TRACK_GROUP,
+      config: {}
+    });
 
     const maxGpuFreq = await engine.query(`
      select max(value)
