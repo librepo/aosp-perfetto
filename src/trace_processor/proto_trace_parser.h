@@ -143,6 +143,9 @@ class ProtoTraceParser : public TraceParser {
                        uint32_t,
                        ArgsTracker*,
                        RowId);
+  void ParseMemoryEvents(ConstBytes);
+  void UpdateMemoryAllocationCounters(
+      const TraceStorage::MemoryAllocations::Row*);
 
  private:
   TraceProcessorContext* context_;
@@ -205,6 +208,20 @@ class ProtoTraceParser : public TraceParser {
   const StringId flow_direction_value_in_id_;
   const StringId flow_direction_value_out_id_;
   const StringId flow_direction_value_inout_id_;
+  const StringId total_allocated_host_memory_id_;
+  const StringId total_allocated_gpu_memory_id_;
+  const StringId total_live_image_objects_id_;
+  const StringId total_live_buffer_objects_id_;
+  const StringId total_bound_image_objects_id_;
+  const StringId total_bound_buffer_objects_id_;
+
+  int64_t total_allocated_host_memory_;
+  int64_t total_allocated_gpu_memory_;
+  int64_t total_live_image_objects_;
+  int64_t total_live_buffer_objects_;
+  int64_t total_bound_image_objects_;
+  int64_t total_bound_buffer_objects_;
+
   std::vector<StringId> meminfo_strs_id_;
   std::vector<StringId> vmstat_strs_id_;
   std::vector<StringId> rss_members_;
