@@ -33,6 +33,7 @@
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/ftrace_descriptors.h"
 #include "src/trace_processor/heap_profile_tracker.h"
+#include "src/trace_processor/memory_tracker.h"
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/syscall_tracker.h"
@@ -67,6 +68,7 @@
 #include "protos/perfetto/trace/ftrace/task.pbzero.h"
 #include "protos/perfetto/trace/gpu/gpu_counter_event.pbzero.h"
 #include "protos/perfetto/trace/gpu/gpu_render_stage_event.pbzero.h"
+#include "protos/perfetto/trace/gpu/memory_events.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
 #include "protos/perfetto/trace/power/battery_counters.pbzero.h"
@@ -305,7 +307,27 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
           context->storage->InternString("legacy_event.flow_direction")),
       flow_direction_value_in_id_(context->storage->InternString("in")),
       flow_direction_value_out_id_(context->storage->InternString("out")),
-      flow_direction_value_inout_id_(context->storage->InternString("inout")) {
+      flow_direction_value_inout_id_(context->storage->InternString("inout")),
+      total_allocated_host_memory_id_(
+          context->storage->InternString("memory.host_total")),
+      total_allocated_gpu_memory_id_(
+          context->storage->InternString("memory.gpu_total")),
+      total_live_image_objects_id_(
+          context->storage->InternString("memory.images")),
+      total_live_buffer_objects_id_(
+          context->storage->InternString("memory.buffers")),
+      total_bound_image_objects_id_(
+          context->storage->InternString("memory.bound_images")),
+      total_bound_buffer_objects_id_(
+          context->storage->InternString("memory.bound_buffers")),
+      total_allocated_host_memory_(0),
+      total_allocated_gpu_memory_(0),
+      total_live_image_objects_(0),
+      total_live_buffer_objects_(0),
+      total_bound_image_objects_(0),
+      total_bound_buffer_objects_(0)
+
+{
   for (const auto& name : BuildMeminfoCounterNames()) {
     meminfo_strs_id_.emplace_back(context->storage->InternString(name));
   }
@@ -477,6 +499,10 @@ void ProtoTraceParser::ParseTracePacket(
 
   if (packet.has_appended_data()) {
     ParseAppendedData(ttp.packet_sequence_state, packet.appended_data());
+  }
+
+  if (packet.has_memory_events()) {
+    ParseMemoryEvents(packet.memory_events());
   }
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
@@ -2674,6 +2700,152 @@ void ProtoTraceParser::ParseAndroidPackagesList(ConstBytes blob) {
     add_arg("profileable_from_shell",
             Variadic::Boolean(pkg.profileable_from_shell()));
     add_arg("version_code", Variadic::Integer(pkg.version_code()));
+  }
+}
+
+void ProtoTraceParser::UpdateMemoryAllocationCounters(
+    const TraceStorage::MemoryAllocations::Row* row) {
+  int64_t ts = row->timestamp;
+
+  if (row->source_id == protos::pbzero::MemoryEvent_Source_HOST) {
+    if (row->type_id == protos::pbzero::MemoryEvent_Type_CREATE) {
+      total_allocated_host_memory_ += row->size;
+    } else if (row->type_id == protos::pbzero::MemoryEvent_Type_DESTROY) {
+      total_allocated_host_memory_ -= row->size;
+    }
+    context_->event_tracker->PushCounter(ts, total_allocated_host_memory_,
+                                         total_allocated_host_memory_id_, 0,
+                                         RefType::kRefNoRef);
+  } else if (row->source_id ==
+             protos::pbzero::MemoryEvent_Source_GPU_DEVICE_MEMORY) {
+    if (row->type_id == protos::pbzero::MemoryEvent_Type_CREATE) {
+      total_allocated_gpu_memory_ += row->size;
+    } else if (row->type_id == protos::pbzero::MemoryEvent_Type_DESTROY) {
+      total_allocated_gpu_memory_ -= row->size;
+    }
+    context_->event_tracker->PushCounter(ts, total_allocated_gpu_memory_,
+                                         total_allocated_gpu_memory_id_, 0,
+                                         RefType::kRefNoRef);
+  } else if (row->source_id == protos::pbzero::MemoryEvent_Source_GPU_BUFFER) {
+    if (row->type_id == protos::pbzero::MemoryEvent_Type_CREATE) {
+      total_live_buffer_objects_ += 1;
+      context_->event_tracker->PushCounter(ts, total_live_buffer_objects_,
+                                           total_live_buffer_objects_id_, 0,
+                                           RefType::kRefNoRef);
+    } else if (row->type_id == protos::pbzero::MemoryEvent_Type_DESTROY) {
+      total_live_buffer_objects_ -= 1;
+      context_->event_tracker->PushCounter(ts, total_live_buffer_objects_,
+                                           total_live_buffer_objects_id_, 0,
+                                           RefType::kRefNoRef);
+    } else if (row->type_id == protos::pbzero::MemoryEvent_Type_BIND) {
+      total_bound_buffer_objects_ += 1;
+      context_->event_tracker->PushCounter(ts, total_bound_buffer_objects_,
+                                           total_bound_buffer_objects_id_, 0,
+                                           RefType::kRefNoRef);
+    } else if (row->type_id == protos::pbzero::MemoryEvent_Type_DESTROY_BOUND) {
+      total_bound_buffer_objects_ -= 1;
+      context_->event_tracker->PushCounter(ts, total_bound_buffer_objects_,
+                                           total_bound_buffer_objects_id_, 0,
+                                           RefType::kRefNoRef);
+    }
+  } else if (row->source_id == protos::pbzero::MemoryEvent_Source_GPU_IMAGE) {
+    if (row->type_id == protos::pbzero::MemoryEvent_Type_CREATE) {
+      total_live_image_objects_ += 1;
+      context_->event_tracker->PushCounter(ts, total_live_image_objects_,
+                                           total_live_image_objects_id_, 0,
+                                           RefType::kRefNoRef);
+    } else if (row->type_id == protos::pbzero::MemoryEvent_Type_DESTROY) {
+      total_live_image_objects_ -= 1;
+      context_->event_tracker->PushCounter(ts, total_live_image_objects_,
+                                           total_live_image_objects_id_, 0,
+                                           RefType::kRefNoRef);
+    } else if (row->type_id == protos::pbzero::MemoryEvent_Type_BIND) {
+      total_bound_image_objects_ += 1;
+      context_->event_tracker->PushCounter(ts, total_bound_image_objects_,
+                                           total_bound_image_objects_id_, 0,
+                                           RefType::kRefNoRef);
+    } else if (row->type_id == protos::pbzero::MemoryEvent_Type_DESTROY_BOUND) {
+      total_bound_image_objects_ -= 1;
+      context_->event_tracker->PushCounter(ts, total_bound_image_objects_,
+                                           total_bound_image_objects_id_, 0,
+                                           RefType::kRefNoRef);
+    }
+  }
+}
+
+void ProtoTraceParser::ParseMemoryEvents(ConstBytes blob) {
+  protos::pbzero::MemoryEvents::Decoder memory_events(blob.data, blob.size);
+
+  for (auto it = memory_events.interned_strings(); it; ++it) {
+    protos::pbzero::MemoryEventInternedString::Decoder entry(it->data(),
+                                                             it->size());
+    context_->memory_tracker->AddString(
+        entry.id(), context_->storage->InternString(entry.str()));
+  }
+
+  for (auto it = memory_events.memory_events(); it; ++it) {
+    protos::pbzero::MemoryEvent::Decoder memory_event(it->data(), it->size());
+    TraceStorage::MemoryAllocations::Row memory_event_row;
+    if (memory_event.has_source()) {
+      memory_event_row.source_id = *(context_->memory_tracker->FindSourceString(
+          static_cast<uint64_t>(memory_event.source())));
+    }
+    if (memory_event.has_type()) {
+      memory_event_row.type_id = *(context_->memory_tracker->FindTypeString(
+          static_cast<uint64_t>(memory_event.type())));
+    }
+    if (memory_event.has_timestamp())
+      memory_event_row.timestamp = memory_event.timestamp();
+    if (memory_event.has_pid()) {
+      memory_event_row.upid =
+          context_->process_tracker->GetOrCreateProcess(memory_event.pid());
+    }
+    if (memory_event.has_device())
+      memory_event_row.device = memory_event.device();
+    if (memory_event.has_device_memory())
+      memory_event_row.device_memory = memory_event.device_memory();
+    if (memory_event.has_heap())
+      memory_event_row.heap = memory_event.heap();
+    if (memory_event.has_caller_id()) {
+      memory_event_row.caller_id = *(context_->memory_tracker->FindString(
+          static_cast<uint64_t>(memory_event.caller_id())));
+    }
+    if (memory_event.has_object_handle())
+      memory_event_row.object_handle = memory_event.object_handle();
+    if (memory_event.has_memory_address())
+      memory_event_row.memory_address = memory_event.memory_address();
+    if (memory_event.has_size())
+      memory_event_row.size = memory_event.size();
+
+    UpdateMemoryAllocationCounters(&memory_event_row);
+
+    auto row_id = context_->storage->mutable_memory_allocations()->Insert(
+        memory_event_row);
+
+    if (memory_event.has_annotations()) {
+      for (auto itt = memory_event.annotations(); it; ++it) {
+        protos::pbzero::MemoryEventAnnotation::Decoder annotation(itt->data(),
+                                                                  itt->size());
+        auto annotation_id =
+            *(context_->memory_tracker->FindString(annotation.key_id()));
+        if (annotation.has_int_value()) {
+          context_->args_tracker->AddArg(
+              row_id, annotation_id, annotation_id,
+              Variadic::Integer(annotation.int_value()));
+
+        } else if (annotation.has_double_value()) {
+          context_->args_tracker->AddArg(
+              row_id, annotation_id, annotation_id,
+              Variadic::Real(annotation.double_value()));
+
+        } else if (annotation.has_string_id()) {
+          context_->args_tracker->AddArg(
+              row_id, annotation_id, annotation_id,
+              Variadic::String(*(context_->memory_tracker->FindString(
+                  annotation.string_id()))));
+        }
+      }
+    }
   }
 }
 
