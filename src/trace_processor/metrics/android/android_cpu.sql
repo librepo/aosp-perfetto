@@ -25,7 +25,8 @@ SELECT
     'avg_freq_khz', CAST((SUM(dur * freq) / SUM(dur)) AS INT),
     'duration_ns', CAST(SUM(dur) AS INT),
     'min_freq_khz', CAST(MIN(freq) AS INT),
-    'max_freq_khz', CAST(MAX(freq) AS INT)
+    'max_freq_khz', CAST(MAX(freq) AS INT),
+    'normalized_cpu_cycles', CAST(SUM(dur * freq / 1000000) AS INT)
   ) as cpu_freq_proto
 FROM cpu_freq_sched_per_thread
 GROUP BY utid, cpu;
