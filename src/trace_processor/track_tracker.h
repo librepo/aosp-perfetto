@@ -24,29 +24,74 @@ namespace perfetto {
 namespace trace_processor {
 
 // Tracks and stores tracks based on track types, ids and scopes.
+//
+// Existence of tracks in the class is checked based on several properties of
+// the track row:
+// 1. The type of the track (as given by row.type())
+// 2. The id of the track - this varies depending on the subclass of the track
+// table (for async tracks: row.chrome_async_id, ..., for thread tracks:
+// row.utid etc.)
+//
+// Subclasses may specify other properties which are form part of the criteria
+// for existence - see indvidiual method documentation for details on these.
 class TrackTracker {
  public:
   explicit TrackTracker(TraceProcessorContext*);
+  virtual ~TrackTracker();
+
+  // Interns a given thread track into the storage by returning the track id if
+  // the track already exists in the storage or inserting and returning the
+  // newly returned track id.
+  //
+  // See the class documentation for the critera on which existence is checked.
+  // For thread tracks, the id of the track is considered to be row.utid.
+  //
+  // Virtual for testing.
+  virtual TrackId InternThreadTrack(const tables::ThreadTrackTable::Row& row);
 
   // Interns a given async track into the storage by returning the track id if
-  // the track already exists in the storage (the criteria on which existence is
-  // checked is below) or inserting and returning the newly returned track id.
+  // the track already exists in the storage or inserting and returning the
+  // newly returned track id.
   //
-  // Existence is checked based on several properties of the async track row:
-  // 1. The type of the track (as given by row.type())
-  // 2. The scope of the track (computed from checking which one of the set
-  // {upid} is non-null null or global otherwise)
-  // 3. The scoped id of the track (e.g. if the scope is process, given by
+  // See the class documentation for the critera on which existence is checked.
+  // For async tracks, the id of the track is considered to be one of
+  // {row.chrome_async_id, row.fuchsia_correlation_id, ...}.
+  //
+  // For async tracks there are two additional properties for existence:
+  // 1. The scope of the track (computed from checking which one of the set
+  // {upid} is non-null or global otherwise
+  // 2. The scoped id of the track (e.g. if the scope is process, given by
   // row.upid)
-  // 4. The async id of the track (as given by row.chrome_async_id,
-  // row.fuchsia_correlation_id, ...)
   //
   // For Chrome legacy tracks, there is one further property:
-  // 5. The source scope of the id of the track.
+  // 3. The source scope of the id of the track.
   // Note: all other users should not pass an argument for |source_scope| and
   // should use the default.
-  TrackId InternAsyncTrack(const tables::AsyncTrackTable::Row& row,
-                           StringId source_scope = kNullStringId);
+  //
+  // Virtual for testing.
+  virtual TrackId InternAsyncTrack(const tables::AsyncTrackTable::Row& row,
+                                   StringId source_scope = kNullStringId);
+
+  // Interns a given legacy Chrome scoped track into the storage by returning
+  // the track id if the track already exists in the storage or inserting and
+  // returning the newly returned track id.
+  //
+  // This method should only be used by Chrome legacy sync events; other callers
+  // should either use InternAsyncTrack or create their own ScopedEvent subclass
+  // and add a method to intern that.
+  //
+  // See the class documentation for the critera on which existence is checked.
+  // For scoped tracks, the id of the track is always 0.
+  //
+  // For scoped tracks there are two additional properties for existence:
+  // 1. The scope of the track (computed from checking which one of the set
+  // {upid} is non-null or global otherwise
+  // 2. The scoped id of the track (e.g. if the scope is process, given by
+  // row.upid)
+  //
+  // Virtual for testing.
+  virtual TrackId InternLegacyChromeScopedTrack(
+      const tables::ScopedTrackTable::Row& row);
 
  private:
   struct TrackScopeTuple {

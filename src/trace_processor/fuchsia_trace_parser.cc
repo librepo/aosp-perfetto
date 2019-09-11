@@ -263,29 +263,35 @@ void FuchsiaTraceParser::ParseTracePacket(
           break;
         }
         case kDurationBegin: {
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
-          slices->Begin(ts, utid, RefType::kRefUtid, cat, name);
+          tables::ThreadTrackTable::Row track(name);
+          track.utid = procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
+                                           static_cast<uint32_t>(tinfo.pid));
+
+          TrackId track_id = context_->track_tracker->InternThreadTrack(track);
+          slices->Begin(ts, track_id, cat, name);
           break;
         }
         case kDurationEnd: {
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
+          tables::ThreadTrackTable::Row track(name);
+          track.utid = procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
+                                           static_cast<uint32_t>(tinfo.pid));
+
+          TrackId track_id = context_->track_tracker->InternThreadTrack(track);
           // TODO(b/131181693): |cat| and |name| are not passed here so that
           // if two slices end at the same timestep, the slices get closed in
           // the correct order regardless of which end event is processed first.
-          slices->End(ts, utid, RefType::kRefUtid);
+          slices->End(ts, track_id);
           break;
         }
         case kDurationComplete: {
+          tables::ThreadTrackTable::Row track(name);
+          track.utid = procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
+                                           static_cast<uint32_t>(tinfo.pid));
+
+          TrackId track_id = context_->track_tracker->InternThreadTrack(track);
           int64_t end_ts = fuchsia_trace_utils::ReadTimestamp(
               &current, provider_view->get_ticks_per_second());
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
-          slices->Scoped(ts, utid, RefType::kRefUtid, cat, name, end_ts - ts);
+          slices->Scoped(ts, track_id, cat, name, end_ts - ts);
           break;
         }
         case kAsyncBegin: {
@@ -293,7 +299,7 @@ void FuchsiaTraceParser::ParseTracePacket(
           track.fuchsia_correlation_id = static_cast<int64_t>(*current++);
 
           TrackId track_id = context_->track_tracker->InternAsyncTrack(track);
-          slices->Begin(ts, track_id, RefType::kRefTrack, cat, name);
+          slices->Begin(ts, track_id, cat, name);
           break;
         }
         case kAsyncInstant: {
@@ -319,7 +325,7 @@ void FuchsiaTraceParser::ParseTracePacket(
           track.fuchsia_correlation_id = static_cast<int64_t>(*current++);
 
           TrackId track_id = context_->track_tracker->InternAsyncTrack(track);
-          slices->End(ts, track_id, RefType::kRefTrack, cat, name);
+          slices->End(ts, track_id, cat, name);
           break;
         }
       }

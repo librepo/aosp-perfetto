@@ -27,22 +27,29 @@ using ::testing::_;
 using ::testing::Return;
 using ::testing::SaveArg;
 
+class MockTrackTracker : public TrackTracker {
+ public:
+  MockTrackTracker(TraceProcessorContext* context) : TrackTracker(context) {}
+  virtual ~MockTrackTracker() = default;
+
+  MOCK_METHOD1(InternThreadTrack,
+               TrackId(const tables::ThreadTrackTable::Row& row));
+};
+
 class MockSliceTracker : public SliceTracker {
  public:
   MockSliceTracker(TraceProcessorContext* context) : SliceTracker(context) {}
   virtual ~MockSliceTracker() = default;
 
-  MOCK_METHOD6(Begin,
+  MOCK_METHOD5(Begin,
                base::Optional<uint32_t>(int64_t timestamp,
-                                        int64_t ref,
-                                        RefType ref_type,
+                                        TrackId track_id,
                                         StringId cat,
                                         StringId name,
                                         SetArgsCallback args_callback));
-  MOCK_METHOD6(End,
+  MOCK_METHOD5(End,
                base::Optional<uint32_t>(int64_t timestamp,
-                                        int64_t ref,
-                                        RefType ref_type,
+                                        TrackId track_id,
                                         StringId cat,
                                         StringId name,
                                         SetArgsCallback args_callback));
@@ -52,25 +59,29 @@ class SyscallTrackerTest : public ::testing::Test {
  public:
   SyscallTrackerTest() {
     context.storage.reset(new TraceStorage());
+    track_tracker = new MockTrackTracker(&context);
     slice_tracker = new MockSliceTracker(&context);
+    context.track_tracker.reset(track_tracker);
     context.slice_tracker.reset(slice_tracker);
     context.syscall_tracker.reset(new SyscallTracker(&context));
   }
 
  protected:
   TraceProcessorContext context;
+  MockTrackTracker* track_tracker;
   MockSliceTracker* slice_tracker;
 };
 
 TEST_F(SyscallTrackerTest, ReportUnknownSyscalls) {
   StringId begin_name = 0;
   StringId end_name = 0;
-  EXPECT_CALL(*slice_tracker,
-              Begin(100, 42, RefType::kRefUtid, kNullStringId, _, _))
-      .WillOnce(DoAll(SaveArg<4>(&begin_name), Return(base::nullopt)));
-  EXPECT_CALL(*slice_tracker,
-              End(110, 42, RefType::kRefUtid, kNullStringId, _, _))
-      .WillOnce(DoAll(SaveArg<4>(&end_name), Return(base::nullopt)));
+  EXPECT_CALL(*track_tracker, InternThreadTrack(tables::ThreadTrackTable::Row(
+                                  kNullStringId, 42)))
+      .WillRepeatedly(Return(35));
+  EXPECT_CALL(*slice_tracker, Begin(100, 35, kNullStringId, _, _))
+      .WillOnce(DoAll(SaveArg<3>(&begin_name), Return(base::nullopt)));
+  EXPECT_CALL(*slice_tracker, End(110, 35, kNullStringId, _, _))
+      .WillOnce(DoAll(SaveArg<3>(&end_name), Return(base::nullopt)));
 
   context.syscall_tracker->Enter(100 /*ts*/, 42 /*utid*/, 57 /*sys_read*/);
   context.syscall_tracker->Exit(110 /*ts*/, 42 /*utid*/, 57 /*sys_read*/);
@@ -80,8 +91,8 @@ TEST_F(SyscallTrackerTest, ReportUnknownSyscalls) {
 
 TEST_F(SyscallTrackerTest, IgnoreWriteSyscalls) {
   context.syscall_tracker->SetArchitecture(kAarch64);
-  EXPECT_CALL(*slice_tracker, Begin(_, _, _, _, _, _)).Times(0);
-  EXPECT_CALL(*slice_tracker, End(_, _, _, _, _, _)).Times(0);
+  EXPECT_CALL(*slice_tracker, Begin(_, _, _, _, _)).Times(0);
+  EXPECT_CALL(*slice_tracker, End(_, _, _, _, _)).Times(0);
 
   context.syscall_tracker->Enter(100 /*ts*/, 42 /*utid*/, 64 /*sys_write*/);
   context.syscall_tracker->Exit(110 /*ts*/, 42 /*utid*/, 64 /*sys_write*/);
@@ -90,12 +101,13 @@ TEST_F(SyscallTrackerTest, IgnoreWriteSyscalls) {
 TEST_F(SyscallTrackerTest, Aarch64) {
   StringId begin_name = 0;
   StringId end_name = 0;
-  EXPECT_CALL(*slice_tracker,
-              Begin(100, 42, RefType::kRefUtid, kNullStringId, _, _))
-      .WillOnce(DoAll(SaveArg<4>(&begin_name), Return(base::nullopt)));
-  EXPECT_CALL(*slice_tracker,
-              End(110, 42, RefType::kRefUtid, kNullStringId, _, _))
-      .WillOnce(DoAll(SaveArg<4>(&end_name), Return(base::nullopt)));
+  EXPECT_CALL(*track_tracker, InternThreadTrack(tables::ThreadTrackTable::Row(
+                                  kNullStringId, 42)))
+      .WillRepeatedly(Return(35));
+  EXPECT_CALL(*slice_tracker, Begin(100, 35, kNullStringId, _, _))
+      .WillOnce(DoAll(SaveArg<3>(&begin_name), Return(base::nullopt)));
+  EXPECT_CALL(*slice_tracker, End(110, 35, kNullStringId, _, _))
+      .WillOnce(DoAll(SaveArg<3>(&end_name), Return(base::nullopt)));
 
   context.syscall_tracker->SetArchitecture(kAarch64);
   context.syscall_tracker->Enter(100 /*ts*/, 42 /*utid*/, 63 /*sys_read*/);
@@ -107,12 +119,13 @@ TEST_F(SyscallTrackerTest, Aarch64) {
 TEST_F(SyscallTrackerTest, x8664) {
   StringId begin_name = 0;
   StringId end_name = 0;
-  EXPECT_CALL(*slice_tracker,
-              Begin(100, 42, RefType::kRefUtid, kNullStringId, _, _))
-      .WillOnce(DoAll(SaveArg<4>(&begin_name), Return(base::nullopt)));
-  EXPECT_CALL(*slice_tracker,
-              End(110, 42, RefType::kRefUtid, kNullStringId, _, _))
-      .WillOnce(DoAll(SaveArg<4>(&end_name), Return(base::nullopt)));
+  EXPECT_CALL(*track_tracker, InternThreadTrack(tables::ThreadTrackTable::Row(
+                                  kNullStringId, 42)))
+      .WillRepeatedly(Return(35));
+  EXPECT_CALL(*slice_tracker, Begin(100, 35, kNullStringId, _, _))
+      .WillOnce(DoAll(SaveArg<3>(&begin_name), Return(base::nullopt)));
+  EXPECT_CALL(*slice_tracker, End(110, 35, kNullStringId, _, _))
+      .WillOnce(DoAll(SaveArg<3>(&end_name), Return(base::nullopt)));
 
   context.syscall_tracker->SetArchitecture(kX86_64);
   context.syscall_tracker->Enter(100 /*ts*/, 42 /*utid*/, 0 /*sys_read*/);
@@ -122,8 +135,8 @@ TEST_F(SyscallTrackerTest, x8664) {
 }
 
 TEST_F(SyscallTrackerTest, SyscallNumberTooLarge) {
-  EXPECT_CALL(*slice_tracker, Begin(_, _, _, _, _, _)).Times(0);
-  EXPECT_CALL(*slice_tracker, End(_, _, _, _, _, _)).Times(0);
+  EXPECT_CALL(*slice_tracker, Begin(_, _, _, _, _)).Times(0);
+  EXPECT_CALL(*slice_tracker, End(_, _, _, _, _)).Times(0);
   context.syscall_tracker->SetArchitecture(kAarch64);
   context.syscall_tracker->Enter(100 /*ts*/, 42 /*utid*/, 9999);
   context.syscall_tracker->Exit(110 /*ts*/, 42 /*utid*/, 9999);

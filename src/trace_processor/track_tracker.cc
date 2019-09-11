@@ -22,6 +22,45 @@ namespace trace_processor {
 TrackTracker::TrackTracker(TraceProcessorContext* context)
     : context_(context) {}
 
+TrackTracker::~TrackTracker() = default;
+
+TrackId TrackTracker::InternThreadTrack(
+    const tables::ThreadTrackTable::Row& row) {
+  TrackScopeTuple tuple;
+  tuple.type = row.type();
+  tuple.source_id = row.utid;
+
+  auto it = tracks_.find(tuple);
+  if (it != tracks_.end())
+    return it->second;
+
+  auto id = context_->storage->mutable_thread_track_table()->Insert(row);
+  tracks_[tuple] = id;
+  return id;
+}
+
+TrackId TrackTracker::InternLegacyChromeScopedTrack(
+    const tables::ScopedTrackTable::Row& row) {
+  TrackScopeTuple tuple;
+  tuple.type = row.type();
+  tuple.source_id = 0;
+
+  if (row.upid.has_value()) {
+    tuple.scope = "process";
+    tuple.scope_id = row.upid;
+  } else {
+    tuple.scope = "global";
+  }
+
+  auto it = tracks_.find(tuple);
+  if (it != tracks_.end())
+    return it->second;
+
+  auto id = context_->storage->mutable_scoped_track_table()->Insert(row);
+  tracks_[tuple] = id;
+  return id;
+}
+
 TrackId TrackTracker::InternAsyncTrack(const tables::AsyncTrackTable::Row& row,
                                        StringId source_scope) {
   TrackScopeTuple tuple;
