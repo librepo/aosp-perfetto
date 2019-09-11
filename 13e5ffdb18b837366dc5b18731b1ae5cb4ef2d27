@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "617760c0_509c9ff6",
+        "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-11T20:54:41Z",
+      "side": 1,
+      "message": "I don\u0027t think you want this here anymore - you\u0027re not interested in per-cpu breakdown if I understand correctly.",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "13e5ffdb18b837366dc5b18731b1ae5cb4ef2d27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ad2354_10a4a9f3",
+        "filename": "src/trace_processor/metrics/android/android_cpu.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-11T20:54:41Z",
+      "side": 1,
+      "message": "So just below this line, you\u0027ll want to have the line:\nCAST(SUM(dur * freq / 1000000) AS INT) as normalized_cpu_cycles",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "13e5ffdb18b837366dc5b18731b1ae5cb4ef2d27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe26cfa_d4097b1e",
+        "filename": "src/trace_processor/metrics/android/android_cpu.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-11T20:54:41Z",
+      "side": 1,
+      "message": "Since this is not part of the proto anymore, you don\u0027t wnat to put it here anymore.",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 67
+      },
+      "revId": "13e5ffdb18b837366dc5b18731b1ae5cb4ef2d27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1edaa19_e23ee4c0",
+        "filename": "src/trace_processor/metrics/android/android_cpu.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-11T20:54:41Z",
+      "side": 1,
+      "message": "So below this line, you\u0027ll want:\nCAST(SUM(normalized_cpu_cycles) AS INT) as normalized_cpu_cycles",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "13e5ffdb18b837366dc5b18731b1ae5cb4ef2d27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1038c1ee_a235f480",
+        "filename": "src/trace_processor/metrics/android/android_cpu.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-11T20:54:41Z",
+      "side": 1,
+      "message": "Here, you\u0027ll want:\n\u0027normalized_cpu_cycles\u0027, CAST(SUM(normalized_cpu_cycles) AS INT)",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "13e5ffdb18b837366dc5b18731b1ae5cb4ef2d27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87820ec_5908f82d",
+        "filename": "src/trace_processor/metrics/android/android_cpu.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-11T20:54:41Z",
+      "side": 1,
+      "message": "Here you\u0027ll want:\n\u0027normalized_cpu_cycles\u0027, CAST(SUM(normalized_cpu_cycles) AS INT)",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 81
+      },
+      "revId": "13e5ffdb18b837366dc5b18731b1ae5cb4ef2d27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
