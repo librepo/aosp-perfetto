@@ -43,6 +43,7 @@ interface Attrs {
   kind: 'TRACKS'|'OVERVIEW'|'DETAILS';
 }
 
+
 export class PanelContainer implements m.ClassComponent<Attrs> {
   // These values are updated with proper values in oncreate.
   private parentWidth = 0;
@@ -171,7 +172,9 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     const canvas = assertExists(ctx.canvas);
     canvas.style.height = `${this.canvasHeight}px`;
     const dpr = window.devicePixelRatio;
-    ctx.canvas.width = this.parentWidth * dpr;
+    ctx.canvas.width =
+        (this.parentWidth - globals.frontendLocalState.getScrollbarWidth()) *
+        dpr;
     ctx.canvas.height = this.canvasHeight * dpr;
     ctx.scale(dpr, dpr);
   }
