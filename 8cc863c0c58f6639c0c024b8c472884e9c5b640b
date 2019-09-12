@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2b01046_0d64f4a0",
+        "filename": "protos/perfetto/config/profiling/java_hprof_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T10:16:23Z",
+      "side": 1,
+      "message": "nit: 9",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c13bbf9_46a6f3f5",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T10:16:23Z",
+      "side": 1,
+      "message": "Should you NotifyFlushComplete here?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 40
+      },
+      "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5efe5b_1ae23175",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T10:16:23Z",
+      "side": 1,
+      "message": "Should this be android.java_hprof?\n\nAt the moment you create two producers each with one data source:\n\nproducer (name\u003dandroid.heapprofd) -\u003e data source (name\u003dandroid.heapprofd)\nproducer (name\u003dandroid.heapprofd) -\u003e data source (name\u003dandroid.java_hprof)\n\nboth living in the heapprofd process.\n\nProbably you should either have one producer (in which case it could stay named android.heapprofd to match the process name) or rename the second producer to match the data source name.",
+      "range": {
+        "startLine": 177,
+        "startChar": 34,
+        "endLine": 177,
+        "endChar": 51
+      },
+      "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946a448f_37891cc0",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T10:16:23Z",
+      "side": 1,
+      "message": "I think this ends up with multiple connections/shmem buffers with traced, in trace_probes we only have one connection and advertise many data sources. Is it by design to do it a different way here?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 56
+      },
+      "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
