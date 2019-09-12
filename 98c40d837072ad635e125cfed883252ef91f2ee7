@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bad4a1b4_e12f3ca1",
+        "filename": "src/traced/probes/ftrace/compact_sched.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T16:25:17Z",
+      "side": 1,
+      "message": "Idle perf thought: It might be faster to do two 8 byte comparisons than the string comparisons. This would rely on the bytes after the null terminator being in a consistent state, but it looks like they might generally be zeroed.",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 53
+      },
+      "revId": "98c40d837072ad635e125cfed883252ef91f2ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "350e73e5_bdf9b13e",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 7
@@ -18,6 +41,92 @@
         "startChar": 40,
         "endLine": 287,
         "endChar": 42
+      },
+      "revId": "98c40d837072ad635e125cfed883252ef91f2ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91538147_d262f0db",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T16:25:17Z",
+      "side": 1,
+      "message": "nit: some one line ifs above don\u0027t have the {}, we probably should be consistent with those",
+      "range": {
+        "startLine": 322,
+        "startChar": 4,
+        "endLine": 322,
+        "endChar": 5
+      },
+      "revId": "98c40d837072ad635e125cfed883252ef91f2ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b2ab32b_4009f755",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T16:25:17Z",
+      "side": 1,
+      "message": "The increase in nesting here is pretty evident,\n\nIs it possible for this to be more like:\n\nif (ds_config-\u003eIsEventEnabled(ftrace_event_id)) {\n  if (ds_config-\u003ecompact_sched_enabled() \u0026\u0026\n      ftrace_event_id \u003d\u003d table_-\u003esched_switch_id()) {\n    ParseSchedSwitchCompact(start, timestamp, table,\n        compact_sched_buffer, metadata);\n  }\n\n}\n\n?",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 18
+      },
+      "revId": "98c40d837072ad635e125cfed883252ef91f2ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c241788_24c87cc8",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T16:25:17Z",
+      "side": 1,
+      "message": "I think we\u0027re missing one bounds check here compared to the previous path, we don\u0027t check here that the event_size \u003c\u003d (next - start)",
+      "revId": "98c40d837072ad635e125cfed883252ef91f2ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5f4974c_31b8f783",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T16:25:17Z",
+      "side": 1,
+      "message": "I know there may be more parameters in future but currently there is quite a lot of nested structs given we want to achieve something like:\n\nds_config.use_compat_sched \u003d\n  request-\u003ewants_compact_sched() \u0026\u0026 table_-\u003evalid_sched_format();",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 72
       },
       "revId": "98c40d837072ad635e125cfed883252ef91f2ee7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
