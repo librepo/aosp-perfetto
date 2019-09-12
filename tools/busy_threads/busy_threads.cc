@@ -21,6 +21,9 @@
 
 #include <thread>
 
+#include <pthread.h>  // platform-specific
+#include <stdio.h>
+
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
 
@@ -32,10 +35,18 @@ namespace {
 
 __attribute__((noreturn)) void BusyWait(int64_t tstart,
                                         int64_t period_us,
-                                        int64_t busy_us) {
+                                        int64_t busy_us,
+                                        bool rotate_names) {
   int64_t tbusy = tstart;
   int64_t tnext = tstart;
   for (;;) {
+    if (rotate_names) {  // TODO: cross-plat?
+      char name[16] = {};
+      // snprintf(name, sizeof(name), "busy-thread-%d", rand() % 128);  // <-
+      snprintf(name, sizeof(name), "busy-thread-%d", rand() % 64);  // <-
+      pthread_setname_np(pthread_self(), name);
+    }
+
     tbusy = tnext + busy_us * 1000;
     tnext += period_us * 1000;
     while (base::GetWallTimeNs().count() < tbusy) {
@@ -61,11 +72,13 @@ int BusyThreadsMain(int argc, char** argv) {
   int64_t num_threads = -1;
   int64_t period_us = -1;
   int64_t duty_cycle = -1;
+  bool rotate_names = false;
 
   static struct option long_options[] = {
       {"threads", required_argument, nullptr, 't'},
       {"period_us", required_argument, nullptr, 'p'},
       {"duty_cycle", required_argument, nullptr, 'd'},
+      {"rotate_thread_names", no_argument, nullptr, 'r'},
       {nullptr, 0, nullptr, 0}};
   int option_index;
   int c;
@@ -79,6 +92,9 @@ int BusyThreadsMain(int argc, char** argv) {
         break;
       case 'd':
         duty_cycle = atol(optarg);
+        break;
+      case 'r':
+        rotate_names = true;
         break;
       default:
         break;
@@ -98,7 +114,7 @@ int BusyThreadsMain(int argc, char** argv) {
 
   int64_t tstart = base::GetWallTimeNs().count();
   for (int i = 0; i < num_threads; i++) {
-    std::thread th(BusyWait, tstart, period_us, busy_us);
+    std::thread th(BusyWait, tstart, period_us, busy_us, rotate_names);
     th.detach();
   }
   PERFETTO_LOG("Threads spawned, Ctrl-C to stop.");
