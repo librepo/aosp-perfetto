@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b0ade2b_1938b177",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-12T20:28:48Z",
+      "side": 0,
+      "message": "out of curisity why did  you have to change this? even when building for android you should still hit this because you use both toolchains.\nThis was only to prevent that we ever try to build tools for the target toolchain.",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 72
+      },
+      "revId": "5bd596e325f5fa9b8d16ee508093e9523b210d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
