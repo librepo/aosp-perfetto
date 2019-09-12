@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "674b7eaf_48d1bcbd",
+        "filename": "src/profiling/memory/ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T12:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b0d1ced_3bf86625",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba02ed4e_a22a2c00",
         "filename": "src/profiling/memory/ext.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e09935_d5e43b77",
+        "filename": "src/profiling/memory/ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T12:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba02ed4e_a22a2c00",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 66
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ad082caa_734e197c",
+        "filename": "src/profiling/memory/ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T12:57:24Z",
+      "side": 1,
+      "message": "Good point. By construction, start \u003d\u003d nullptr || *start \u003d\u003d \u0027/\u0027 and *first_arg \u003d\u003d \u0027\\0\u0027, so this can never be true.",
+      "parentUuid": "87845d7d_a3a66fc0",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3944651e_1faa1cb8",
         "filename": "src/profiling/memory/proc_utils.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c3bfb9_2b30e7f5",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T12:57:24Z",
+      "side": 1,
+      "message": "I do not think this is true.\n\nThere is https://timsong-cpp.github.io/cppwp/n3337/strings#string.access-2, but if you look closely, the contiguous requirement is only for \u003c size(): https://timsong-cpp.github.io/cppwp/n3337/strings#string.require-5.",
+      "parentUuid": "3944651e_1faa1cb8",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9ddee312_30ea9cb8",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T12:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7ae320_345e971b",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53b35de3_91925bc8",
         "filename": "src/profiling/memory/proc_utils_unittest.cc",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "7b36d336_c0ad2f42",
+        "filename": "src/profiling/memory/proc_utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T12:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b35de3_91925bc8",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc3dd29e_1a618b1b",
         "filename": "src/profiling/memory/proc_utils_unittest.cc",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57b05d2_b2872fc4",
+        "filename": "src/profiling/memory/proc_utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T12:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc3dd29e_1a618b1b",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 1
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
