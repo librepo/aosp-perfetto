@@ -428,6 +428,13 @@ function ChromeSettings(cssClass: string) {
   return m(
       `.record-section${cssClass}`,
       m(Probe, {
+        title: 'Chrome Logs',
+        img: null,
+        descr: `Records Chrome log messages`,
+        setEnabled: (cfg, val) => cfg.chromeLogs = val,
+        isEnabled: (cfg) => cfg.chromeLogs
+      } as ProbeAttrs),
+      m(Probe, {
         title: 'Task scheduling',
         img: null,
         descr: `Records events about task scheduling and execution on all
