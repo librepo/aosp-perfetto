@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c05d6e3a_c6605a7a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-12T15:49:47Z",
+      "side": 1,
+      "message": "I know we have sometimes done it this way but Hector reminded me recently that it\u0027s probably nicer to do:\n{\n   class: recInProgress \u0026\u0026 \"selected\",\n   onclick: onStartRecordingPressed\n}",
+      "revId": "2ee513d851b4c20abdf4b2dcfa2638c92099b991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
