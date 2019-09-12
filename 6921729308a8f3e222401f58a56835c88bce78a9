@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b310acc1_831b04e4",
+        "filename": "ui/src/tracks/heap_profile/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-12T10:14:51Z",
+      "side": 1,
+      "message": "remove extra line",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7381eff3_a0386adc",
+        "filename": "ui/src/tracks/heap_profile/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-12T10:14:51Z",
+      "side": 1,
+      "message": "This query can be simplified to just:\nselect distinct(ts) from heap_profile_allocation",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13decb0a_80df7902",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-12T10:14:51Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand why this bit is necessary. xStart is the center of the shape right? So even if xStart \u003d\u003d\u003d endPx we should still be able to see half of the shape I think?",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af533b8b_a1052816",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-12T10:14:51Z",
+      "side": 1,
+      "message": "Let\u0027s call this drawMarker instead since it is not a triangle",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
