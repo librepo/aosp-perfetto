@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc8bdca9_63d27407",
+        "filename": "protos/perfetto/config/profiling/java_hprof_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T11:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b01046_0d64f4a0",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c13bbf9_46a6f3f5",
         "filename": "src/profiling/memory/java_hprof_producer.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f0f1d0_e5636f02",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T11:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c13bbf9_46a6f3f5",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 40
+      },
+      "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "81ccd124_cf50e6c5",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T11:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c5efe5b_1ae23175",
+      "range": {
+        "startLine": 177,
+        "startChar": 34,
+        "endLine": 177,
+        "endChar": 51
+      },
+      "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "946a448f_37891cc0",
         "filename": "src/profiling/memory/main.cc",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6293c900_fd3cff6a",
+        "filename": "src/profiling/memory/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-12T11:06:57Z",
+      "side": 1,
+      "message": "Hm, that is a bit complicated with reconnects. We\u0027d need an intermediary thing that manages the two produces, preferably something a bit generic like http://aosp/807083, which was never submitted. Added TODO.",
+      "parentUuid": "946a448f_37891cc0",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 56
+      },
+      "revId": "8cc863c0c58f6639c0c024b8c472884e9c5b640b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
