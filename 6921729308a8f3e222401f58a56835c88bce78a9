@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b67d27e_e39383e2",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-12T12:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ddb41e3_0dd02f9b",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 7
+      },
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a1d0c6c_bca3b3ad",
         "filename": "ui/src/tracks/heap_profile/common.ts",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c86bae7_10ed8ad7",
+        "filename": "ui/src/tracks/heap_profile/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-12T12:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a1d0c6c_bca3b3ad",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "ead3700f_3fe7a0f5",
+        "filename": "ui/src/tracks/heap_profile/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-12T12:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b310acc1_831b04e4",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7381eff3_a0386adc",
         "filename": "ui/src/tracks/heap_profile/controller.ts",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc3200f_bbfab3de",
+        "filename": "ui/src/tracks/heap_profile/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-12T12:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7381eff3_a0386adc",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "a616176a_60f9b34b",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-12T12:17:50Z",
+      "side": 1,
+      "message": "This was because it will not be visible if x is in range about endPx-15 to endPx because there is a scrollbar (on Linux).\n\nDeleting this, so for now if we want to see the last marker, we need to remove scrollbar in CSS.",
+      "parentUuid": "13decb0a_80df7902",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af533b8b_a1052816",
         "filename": "ui/src/tracks/heap_profile/frontend.ts",
         "patchSetId": 1
@@ -107,6 +203,24 @@
       "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0807074a_88f82ac0",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-12T12:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af533b8b_a1052816",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
