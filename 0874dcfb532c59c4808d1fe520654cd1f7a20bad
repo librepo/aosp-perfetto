@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41ab9701_d8913013",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-12T13:09:59Z",
+      "side": 1,
+      "message": "I\u0027d just say \"Records Chrome log messages\" (the console.log one is a pretty special one, in general it\u0027s anything emitted by LOG(level) macros; \"in the trace\" isn\u0027t needed)",
+      "range": {
+        "startLine": 433,
+        "startChar": 16,
+        "endLine": 434,
+        "endChar": 22
+      },
+      "revId": "0874dcfb532c59c4808d1fe520654cd1f7a20bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
