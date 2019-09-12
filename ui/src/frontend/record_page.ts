@@ -496,7 +496,7 @@ function ChromeCategoriesSelection() {
   const disabledByDefaultCategories: string[] = [];
   categories.forEach(cat => {
     if (cat.startsWith('disabled')) {
-      disabledByDefaultCategories.push(cat);
+      disabledByDefaultCategories.push(cat.replace('disabled-by-default-', ''));
     } else {
       categoriesMap.set(cat, cat);
     }
