@@ -75,30 +75,38 @@ static std::vector<std::string> kSkipMaps{"heapprofd_client.so"};
 std::unique_ptr<unwindstack::Regs> CreateFromRawData(unwindstack::ArchEnum arch,
                                                      void* raw_data) {
   std::unique_ptr<unwindstack::Regs> ret;
+  size_t size = 0;
   // unwindstack::RegsX::Read returns a raw ptr which we are expected to free.
   switch (arch) {
     case unwindstack::ARCH_X86:
-      ret.reset(unwindstack::RegsX86::Read(raw_data));
+      ret.reset(new unwindstack::RegsX86());
+      size = sizeof(unwindstack::x86_user_regs);
       break;
     case unwindstack::ARCH_X86_64:
-      ret.reset(unwindstack::RegsX86_64::Read(raw_data));
+      ret.reset(new unwindstack::RegsX86_64());
+      size = sizeof(unwindstack::x86_64_user_regs);
       break;
     case unwindstack::ARCH_ARM:
-      ret.reset(unwindstack::RegsArm::Read(raw_data));
+      ret.reset(new unwindstack::RegsArm());
+      size = sizeof(unwindstack::arm_user_regs);
       break;
     case unwindstack::ARCH_ARM64:
-      ret.reset(unwindstack::RegsArm64::Read(raw_data));
+      ret.reset(new unwindstack::RegsArm64());
+      size = sizeof(unwindstack::arm64_user_regs);
       break;
     case unwindstack::ARCH_MIPS:
-      ret.reset(unwindstack::RegsMips::Read(raw_data));
+      ret.reset(new unwindstack::RegsMips());
+      size = sizeof(unwindstack::mips_user_regs);
       break;
     case unwindstack::ARCH_MIPS64:
-      ret.reset(unwindstack::RegsMips64::Read(raw_data));
+      ret.reset(new unwindstack::RegsMips64());
+      size = sizeof(unwindstack::mips64_user_regs);
       break;
     case unwindstack::ARCH_UNKNOWN:
-      ret.reset(nullptr);
       break;
   }
+  if (ret)
+    memcpy(ret->RawData(), raw_data, size);
   return ret;
 }
 
