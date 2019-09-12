@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "baf9bc68_addc1086",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-09-12T14:18:06Z",
+      "side": 1,
+      "message": "If this does not return true, we will never erase the seq_id entry from rolling_profile_packets_by_seq. Therefore when we\u0027re done with the parsing we\u0027ll return false because there will be leftover entries there.",
+      "parentUuid": "7e39e561_ed482821",
+      "range": {
+        "startLine": 149,
+        "startChar": 12,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d701a798_8ccc1a67",
         "filename": "tools/trace_to_text/profile_visitor.cc",
         "patchSetId": 5
@@ -235,6 +259,30 @@
       "revId": "0db0013bbc53aeb483512d85e412390196b82324",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58dbbf4f_e67e780b",
+        "filename": "tools/trace_to_text/profile_visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-09-12T14:18:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3aee37fd_eba2f6e8",
+      "range": {
+        "startLine": 159,
+        "startChar": 12,
+        "endLine": 159,
+        "endChar": 14
+      },
+      "revId": "0db0013bbc53aeb483512d85e412390196b82324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
