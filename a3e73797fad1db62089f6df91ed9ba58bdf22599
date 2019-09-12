@@ -22,6 +22,30 @@
       "revId": "a3e73797fad1db62089f6df91ed9ba58bdf22599",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6de460a_3356f9ac",
+        "filename": "test/metrics/android_startup_cpu.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1258954
+      },
+      "writtenOn": "2019-09-12T18:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d558c5_d7498e13",
+      "range": {
+        "startLine": 73,
+        "startChar": 32,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "a3e73797fad1db62089f6df91ed9ba58bdf22599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
