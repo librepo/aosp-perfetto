@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29875252_151da84e",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T16:23:48Z",
+      "side": 1,
+      "message": "nit: isShiftDown might be clearer",
+      "range": {
+        "startLine": 23,
+        "startChar": 54,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "790d5a4a06c6ad596718f391d6f89746bb97029a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3c948f_75063560",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T16:23:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is better or worse:\nYou could maybe do not do e.stopPropagation(); for enter (you\u0027ll still need txt.blur()) and let it bubble up and be handled by the root key handlers?\nThat way you could avoid having to encode the knowable about what shift means in two places.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "790d5a4a06c6ad596718f391d6f89746bb97029a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
