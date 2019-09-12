@@ -16,6 +16,24 @@
       "revId": "34c76ab11bb9c798d34e39eb061e84ab181e773c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "550fc4b0_30a7ae22",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-12T16:36:43Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "eb8b2555_e2fb540d",
+      "revId": "34c76ab11bb9c798d34e39eb061e84ab181e773c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
