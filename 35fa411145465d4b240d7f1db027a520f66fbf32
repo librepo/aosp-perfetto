@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b0d1ced_3bf86625",
+        "filename": "src/profiling/memory/ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T12:35:28Z",
+      "side": 1,
+      "message": "and heapprofd itself",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba02ed4e_a22a2c00",
+        "filename": "src/profiling/memory/ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T12:35:28Z",
+      "side": 1,
+      "message": "The interface of this could do with a comment maybe, I would expect it to either modify cmdline_ptr in place xor take a ptr and size and return a ptr, size. I see why it does a combination of both here (to support both cstr and std::string based users) but it could do with explaining.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 66
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87845d7d_a3a66fc0",
+        "filename": "src/profiling/memory/ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T12:35:28Z",
+      "side": 1,
+      "message": "Can this ever happen?\n\nIf cmdline_ptr[0] \u003d \"foo/\\0\" then |first_arg| points to null byte but |start| points one before at the /.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3944651e_1faa1cb8",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T12:35:28Z",
+      "side": 1,
+      "message": "std::string is always null terminated see: https://osscs.corp.google.com/android/platform/superproject/+/master:external/perfetto/src/base/string_splitter.cc;l\u003d28?q\u003df:perfetto%20f:string_splitter\u0026ss\u003dandroid%2Fplatform%2Fsuperproject",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f7ae320_345e971b",
+        "filename": "src/profiling/memory/proc_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T12:35:28Z",
+      "side": 1,
+      "message": "PERFETTO_PLOG? Since you set errno",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b35de3_91925bc8",
+        "filename": "src/profiling/memory/proc_utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T12:35:28Z",
+      "side": 1,
+      "message": "I think these are already null terminated, if you want to control null termination for testing I think you need the \u003d {\u0027a\u0027, \u0027b\u0027, \u0027c\u0027} syntax",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc3dd29e_1a618b1b",
+        "filename": "src/profiling/memory/proc_utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T12:35:28Z",
+      "side": 1,
+      "message": "Would be good to test the error cases, / and the end, @ at the end, empty string etc",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 1
+      },
+      "revId": "35fa411145465d4b240d7f1db027a520f66fbf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
