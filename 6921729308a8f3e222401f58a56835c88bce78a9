@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "4ddb41e3_0dd02f9b",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T10:23:52Z",
+      "side": 1,
+      "message": "Could we only push this if there is at least one heap profile?\nThat would prevent this track appearing when it will be blank, to find out if there is a heap profile you can do a query like the one you do in the heap_profile/controller class",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 7
+      },
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a1d0c6c_bca3b3ad",
+        "filename": "ui/src/tracks/heap_profile/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-12T10:23:52Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "6921729308a8f3e222401f58a56835c88bce78a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b310acc1_831b04e4",
         "filename": "ui/src/tracks/heap_profile/controller.ts",
         "patchSetId": 1
