@@ -72,32 +72,39 @@ constexpr size_t kUnwindBatchSize = 1000;
 static std::vector<std::string> kSkipMaps{"heapprofd_client.so"};
 #pragma GCC diagnostic pop
 
+size_t GetRegsSize(unwindstack::Regs* regs) {
+  if (regs->Is32Bit())
+    return sizeof(uint32_t) * regs->total_regs();
+  return sizeof(uint64_t) * regs->total_regs();
+}
+
 std::unique_ptr<unwindstack::Regs> CreateFromRawData(unwindstack::ArchEnum arch,
                                                      void* raw_data) {
   std::unique_ptr<unwindstack::Regs> ret;
-  // unwindstack::RegsX::Read returns a raw ptr which we are expected to free.
   switch (arch) {
     case unwindstack::ARCH_X86:
-      ret.reset(unwindstack::RegsX86::Read(raw_data));
+      ret.reset(new unwindstack::RegsX86());
       break;
     case unwindstack::ARCH_X86_64:
-      ret.reset(unwindstack::RegsX86_64::Read(raw_data));
+      ret.reset(new unwindstack::RegsX86_64());
       break;
     case unwindstack::ARCH_ARM:
-      ret.reset(unwindstack::RegsArm::Read(raw_data));
+      ret.reset(new unwindstack::RegsArm());
       break;
     case unwindstack::ARCH_ARM64:
-      ret.reset(unwindstack::RegsArm64::Read(raw_data));
+      ret.reset(new unwindstack::RegsArm64());
       break;
     case unwindstack::ARCH_MIPS:
-      ret.reset(unwindstack::RegsMips::Read(raw_data));
+      ret.reset(new unwindstack::RegsMips());
       break;
     case unwindstack::ARCH_MIPS64:
-      ret.reset(unwindstack::RegsMips64::Read(raw_data));
+      ret.reset(new unwindstack::RegsMips64());
       break;
     case unwindstack::ARCH_UNKNOWN:
-      ret.reset(nullptr);
       break;
+  }
+  if (ret) {
+    memcpy(ret->RawData(), raw_data, GetRegsSize(ret.get()));
   }
   return ret;
 }
