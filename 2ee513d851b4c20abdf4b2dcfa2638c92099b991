@@ -69,6 +69,24 @@
       "revId": "2ee513d851b4c20abdf4b2dcfa2638c92099b991",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "184e4a74_cb0527d9",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-13T21:06:12Z",
+      "side": 1,
+      "message": "Yeah, we decided to go with | recInProgress ? \u0027\u0027 : \u0027selected\u0027 | to avoid the typing issue.",
+      "parentUuid": "e53048e1_de4842bb",
+      "revId": "2ee513d851b4c20abdf4b2dcfa2638c92099b991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
