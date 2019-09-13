@@ -12,17 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {DiamondMarker} from '../../base/diamond_marker';
+import {Actions} from '../../common/actions';
 import {TrackState} from '../../common/state';
 import {fromNs} from '../../common/time';
 import {globals} from '../../frontend/globals';
 import {TimeScale} from '../../frontend/time_scale';
 import {Track} from '../../frontend/track';
 import {trackRegistry} from '../../frontend/track_registry';
+
 import {Config, Data, HEAP_PROFILE_TRACK_KIND} from './common';
 
 // 0.5 Makes the horizontal lines sharp.
 const MARGIN_TOP = 4.5;
 const RECT_HEIGHT = 30.5;
+const MARKER_WIDTH = 15;
 
 class HeapProfileTrack extends Track<Config, Data> {
   static readonly kind = HEAP_PROFILE_TRACK_KIND;
@@ -56,12 +60,50 @@ class HeapProfileTrack extends Track<Config, Data> {
     ctx.fillStyle = '#d9b3ff';
     ctx.beginPath();
     ctx.moveTo(x, MARGIN_TOP / 2);
-    ctx.lineTo(x - 15, y / 2);
+    ctx.lineTo(x - MARKER_WIDTH, y / 2);
     ctx.lineTo(x, y - MARGIN_TOP / 2);
-    ctx.lineTo(x + 15, y / 2);
+    ctx.lineTo(x + MARKER_WIDTH, y / 2);
     ctx.lineTo(x, MARGIN_TOP / 2);
     ctx.fill();
     ctx.closePath();
+  }
+
+  onMouseClick({x, y}: {x: number, y: number}) {
+    const data = this.data();
+    if (data === undefined) return false;
+    const {timeScale} = globals.frontendLocalState;
+    const index =
+        this.searchWithRadius(timeScale, data.tsStarts, x, MARKER_WIDTH);
+    if (index !== -1) {
+      const center = timeScale.timeToPx(fromNs(data.tsStarts[index]));
+      const height = this.getHeight();
+      const diamondMarker =
+          new DiamondMarker(center, height, MARKER_WIDTH, MARGIN_TOP);
+      if (diamondMarker.isInMarker(x, y)) {
+        globals.makeSelection(
+            Actions.selectHeapDump({id: index, ts: data.tsStarts[index]}));
+        return true;
+      }
+    }
+    return false;
+  }
+
+  searchWithRadius(
+      timeScale: TimeScale, arr: Float64Array, x: number,
+      offset: number): number {
+    function searchWithRadiusImpl(i: number, j: number): number {
+      if (i > j) return -1;
+      const mid = Math.floor((j + i) / 2);
+      const midValue = timeScale.timeToPx(fromNs(arr[mid]));
+      if (Math.abs(midValue - x) <= offset) {
+        return mid;
+      } else if (x < midValue) {
+        return searchWithRadiusImpl(i, mid - 1);
+      } else {
+        return searchWithRadiusImpl(mid + 1, j);
+      }
+    }
+    return searchWithRadiusImpl(0, arr.length);
   }
 }
 

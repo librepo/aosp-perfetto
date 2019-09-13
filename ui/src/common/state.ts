@@ -108,6 +108,12 @@ export interface CounterSelection {
   id: number;
 }
 
+export interface HeapDumpSelection {
+  kind: 'HEAP_DUMP';
+  id: number;
+  ts: number;
+}
+
 export interface ChromeSliceSelection {
   kind: 'CHROME_SLICE';
   id: number;
@@ -128,7 +134,8 @@ export interface ThreadStateSelection {
   cpu: number;
 }
 
-type Selection = NoteSelection|SliceSelection|CounterSelection|
+type Selection =
+    NoteSelection|SliceSelection|CounterSelection|HeapDumpSelection|
     ChromeSliceSelection|TimeSpanSelection|ThreadStateSelection;
 
 export interface LogsPagination {
