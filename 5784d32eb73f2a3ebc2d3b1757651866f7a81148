@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3cad1a_63fe2ca8",
+        "filename": "protos/perfetto/config/profiling/java_hprof_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T12:15:41Z",
+      "side": 1,
+      "message": "What\u0027s the expected behavior when one or both are zero?",
+      "revId": "5784d32eb73f2a3ebc2d3b1757651866f7a81148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4228323_b1a76fb1",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T12:15:41Z",
+      "side": 1,
+      "message": "nit: const\u0026? Or are you taking a copy on purpose?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "5784d32eb73f2a3ebc2d3b1757651866f7a81148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe16dee_1a2c9ca0",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T12:15:41Z",
+      "side": 1,
+      "message": "The comments on the proto imply that dump_phase_ms is the time from starting and the first dump and dump_interval_ms is the time between the first and second dumps, but this seems to dump immediately always",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "5784d32eb73f2a3ebc2d3b1757651866f7a81148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83580bc4_1ab66222",
+        "filename": "src/profiling/memory/java_hprof_producer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T12:15:41Z",
+      "side": 1,
+      "message": "You set this true but don\u0027t send NotifyDataSourceStopped \nas far as I can see.\nhttps://cs.corp.google.com/android/external/perfetto/protos/perfetto/trace/perfetto_trace.proto?q\u003dNotifyDataSourceStopped+p:android\u0026dr\u003dC\u0026l\u003d55",
+      "revId": "5784d32eb73f2a3ebc2d3b1757651866f7a81148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8d0a72f_4d7ded31",
+        "filename": "src/profiling/memory/java_hprof_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T12:15:41Z",
+      "side": 1,
+      "message": "Is this trace_writer used?",
+      "revId": "5784d32eb73f2a3ebc2d3b1757651866f7a81148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2889c730_4adac58a",
+        "filename": "src/profiling/memory/java_hprof_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T12:15:41Z",
+      "side": 1,
+      "message": "Is this started flag used?",
+      "revId": "5784d32eb73f2a3ebc2d3b1757651866f7a81148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6305b59_c57cf47d",
+        "filename": "src/profiling/memory/java_hprof_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T12:15:41Z",
+      "side": 1,
+      "message": "Is this stop_timeout_ms used?",
+      "revId": "5784d32eb73f2a3ebc2d3b1757651866f7a81148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
