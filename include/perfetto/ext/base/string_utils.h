@@ -23,6 +23,8 @@
 namespace perfetto {
 namespace base {
 
+char Lowercase(char c);
+char Uppercase(char c);
 bool StartsWith(const std::string& str, const std::string& prefix);
 bool EndsWith(const std::string& str, const std::string& suffix);
 bool Contains(const std::string& haystack, const std::string& needle);
