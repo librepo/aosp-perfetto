@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "820a7f2a_8e3597e9",
+        "filename": "src/trace_processor/systrace_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T11:47:01Z",
+      "side": 1,
+      "message": "Left over?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 40
+      },
+      "revId": "de46321fb2835b4321e60c4014199a6c6320a2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b1c9218_c589005a",
+        "filename": "src/trace_processor/systrace_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-13T11:47:01Z",
+      "side": 1,
+      "message": "Is the base::Optional needed now?\nIt seems like this could be:\n\nif (tgid_str !\u003d \"-----\") {\n  context_-\u003eprocess_tracker-\u003eUpdateThread(pid, std::stoi(tgid_str)));\n}",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 5
+      },
+      "revId": "de46321fb2835b4321e60c4014199a6c6320a2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
