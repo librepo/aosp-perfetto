@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28f728f2_718445e3",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-14T03:33:24Z",
+      "side": 1,
+      "message": "not sure you waant this ;)",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 3
+      },
+      "revId": "6d4924e78b17c6f1670bea888d5683412a3ccb3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7ed91a_ec94e312",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-14T03:33:24Z",
+      "side": 1,
+      "message": "how come we need this? +lalitm as I think we haad this in the past",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 635,
+        "endChar": 61
+      },
+      "revId": "6d4924e78b17c6f1670bea888d5683412a3ccb3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
