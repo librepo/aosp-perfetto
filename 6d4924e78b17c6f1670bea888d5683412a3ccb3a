@@ -45,6 +45,30 @@
       "revId": "6d4924e78b17c6f1670bea888d5683412a3ccb3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fdb4201_4ad3f7bd",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-14T19:21:37Z",
+      "side": 1,
+      "message": "We still have this now actually (see below). It\u0027s because track events have their own timestamps inside the TrackEvent field so I would guess this is to increase the max timestamp incase it is greater than one on the packet.",
+      "parentUuid": "fd7ed91a_ec94e312",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 635,
+        "endChar": 61
+      },
+      "revId": "6d4924e78b17c6f1670bea888d5683412a3ccb3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
