@@ -347,6 +347,10 @@ util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
     }
   }
 
+  if (decoder.has_chrome_events()) {
+    PERFETTO_LOG("chrome event ts %" PRIu64, timestamp);
+  }
+
   auto* state = GetIncrementalStateForPacketSequence(
       decoder.trusted_packet_sequence_id());
 
@@ -627,6 +631,8 @@ void ProtoTraceTokenizer::ParseTrackEventPacket(
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
     return;
   }
+
+  latest_timestamp_ = std::max(timestamp, latest_timestamp_);
 
   if (auto tt_delta_field =
           event_decoder.FindField(kThreadTimeDeltaUsFieldNumber)) {
