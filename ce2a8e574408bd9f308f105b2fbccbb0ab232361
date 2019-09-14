@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fddf14cd_9172662f",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-14T04:48:12Z",
+      "side": 1,
+      "message": "these should be inlined in the header so the compiler can see through, a function call per char is overkill",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "ce2a8e574408bd9f308f105b2fbccbb0ab232361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
