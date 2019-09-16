@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "4990798b_9121e139",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T13:43:31Z",
+      "side": 1,
+      "message": "I think \u0027select distinct(upid)\u0027 may be faster here.\n(Group by is probably optimized in this situation, but just in case.)",
+      "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9a2cde_e33d3717",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T13:43:31Z",
+      "side": 1,
+      "message": "Since the number is not used for anything, it\u0027s better to use something simpler like a set or just an array",
+      "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2db62242_77e59c55",
         "filename": "ui/src/controller/trace_controller.ts",
         "patchSetId": 6
@@ -19,6 +53,91 @@
         "endLine": 316,
         "endChar": 50
       },
+      "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a543d1f5_1457ee43",
+        "filename": "ui/src/tracks/heap_profile/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T13:43:31Z",
+      "side": 1,
+      "message": "It\u0027s unnecessary to have it in both places, so it can just be in the config.",
+      "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb69c028_16a1238b",
+        "filename": "ui/src/tracks/heap_profile/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T13:43:31Z",
+      "side": 1,
+      "message": "Let\u0027s call this upid since that gives more information about what it is.",
+      "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b679f328_a8325729",
+        "filename": "ui/src/tracks/heap_profile/controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T13:43:31Z",
+      "side": 1,
+      "message": "The config can be accessed from the frontend so we don\u0027t need to store the upid here as well",
+      "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "990f1a1a_c50c0691",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T13:43:31Z",
+      "side": 1,
+      "message": "Can you add a TODO comment like:\n// TODO(tneda): Add a border to show the currently selected marker and\n// a hover state.\nJust so we don\u0027t forget!",
+      "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30eddb7_37d65f79",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T13:43:31Z",
+      "side": 1,
+      "message": "Maybe add a comment here like:\n// If the markers overlap the rightmost one will be selected.\n\nJust so future readers of the code know you thought about it.",
       "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
