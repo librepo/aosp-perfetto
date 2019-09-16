@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e207d80_3aaa0e4e",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-16T16:34:33Z",
+      "side": 1,
+      "message": "Should this ever happen? If not, maybe put a warning here?",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "53a90740d79cf7f61dbe383e8561d5e74d5f5584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
