@@ -22,6 +22,30 @@
       "revId": "53a90740d79cf7f61dbe383e8561d5e74d5f5584",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee88eea7_571fa7ad",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T16:38:03Z",
+      "side": 1,
+      "message": "This is fine, because it is for when you click the marker but the query to find the specific data hasn\u0027t finished yet.\nIt will be redrawn and replaced with the info above when the data is published :)",
+      "parentUuid": "6e207d80_3aaa0e4e",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "53a90740d79cf7f61dbe383e8561d5e74d5f5584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
