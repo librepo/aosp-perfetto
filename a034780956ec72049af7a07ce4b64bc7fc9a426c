@@ -34,6 +34,24 @@
       "revId": "a034780956ec72049af7a07ce4b64bc7fc9a426c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c734aa29_4272a516",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T17:21:34Z",
+      "side": 1,
+      "message": "Removed, and implemented option b.\nOption a. is the one I prefer, but I\u0027ll do it in another CL.",
+      "parentUuid": "fca10c84_b05c42bf",
+      "revId": "a034780956ec72049af7a07ce4b64bc7fc9a426c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

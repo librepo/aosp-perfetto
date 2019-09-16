@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "62d4fa92_59c5dc20",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T17:21:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b14d9c2_5b11a3ff",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67b49170_de33776b",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
@@ -445,6 +469,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f662bc_9a51ea4e",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T17:21:34Z",
+      "side": 1,
+      "message": "I implemented the queue in another CL on top of this: https://android-review.googlesource.com/c/platform/external/perfetto/+/1122384",
+      "parentUuid": "41138f11_71f6920c",
+      "range": {
+        "startLine": 80,
+        "startChar": 50,
+        "endLine": 80,
+        "endChar": 56
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -751,6 +799,30 @@
       "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3c0a0b_7c93d603",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T17:21:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df9e9f56_a417f713",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 66
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
