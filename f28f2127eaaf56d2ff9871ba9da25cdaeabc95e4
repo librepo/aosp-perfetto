@@ -377,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "a6628dad_b7ef6d67",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T22:08:17Z",
+      "side": 1,
+      "message": "Neat! :D",
+      "parentUuid": "f57c0342_4d3472d0",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 289,
+        "endChar": 22
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "365a1490_5e190d7a",
         "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
         "patchSetId": 7
@@ -421,6 +445,30 @@
       "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfcbb09e_c31c622a",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T22:08:17Z",
+      "side": 1,
+      "message": "Well, it\u0027s not really verified. If we ever change ChromeExtensionMessage to include another additional type (and don\u0027t change this handler method here), nothing would complain. The assert would give you that.\n\nAnyway, I don\u0027t feel too strongly about this, so fine as-is.",
+      "parentUuid": "dc714863_99038a47",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 80
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

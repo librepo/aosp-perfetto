@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b175173_21cfea53",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T22:08:17Z",
+      "side": 1,
+      "message": "nit: TRACE_PACKET_PROTO_TAG to be consistent with TRACE_PACKET_PROTO_ID :)",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "86e0a46c49194610dc1c51a0c73a1ed46271f75b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f4b3ba_aef4add0",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T22:08:17Z",
+      "side": 1,
+      "message": "\"Accumulates trace packets into a proto trace file.\" ?",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 61
+      },
+      "revId": "86e0a46c49194610dc1c51a0c73a1ed46271f75b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
