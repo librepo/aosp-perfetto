@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d47bfeec_81bd6ba4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d680bd4_9fa07346",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83cb1d14_b6faccfe",
         "filename": "ui/src/base/string_utils.ts",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e67a98b1_bb8072b6",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83cb1d14_b6faccfe",
+      "range": {
+        "startLine": 22,
+        "startChar": 47,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b959ec15_186e02ad",
         "filename": "ui/src/base/varint.ts",
         "patchSetId": 7
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "7c1d7ca4_3d03e9e2",
+        "filename": "ui/src/base/varint.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b959ec15_186e02ad",
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f857895_988dfe31",
         "filename": "ui/src/base/varint_unittest.ts",
         "patchSetId": 7
@@ -79,6 +145,24 @@
       "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b280e99_15c4cbf6",
+        "filename": "ui/src/base/varint_unittest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f857895_988dfe31",
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -102,6 +186,30 @@
       "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985bbc25_8d7a26a6",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c4004c_9281d44d",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "71c0fc0f_8621a9b8",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba0a920_b411f21d",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 9
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d9559cf_7a1ee414",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 7
@@ -171,6 +303,30 @@
       "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa6db05_129c28dc",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "Now it is calculated only once at the top of the file (and the format of the constants has been changed to match the previous one",
+      "parentUuid": "1d9559cf_7a1ee414",
+      "range": {
+        "startLine": 271,
+        "startChar": 21,
+        "endLine": 271,
+        "endChar": 64
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "f57c0342_4d3472d0",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "Way better now! (:",
+      "parentUuid": "fe89304a_9e353210",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 289,
+        "endChar": 22
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "365a1490_5e190d7a",
         "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
         "patchSetId": 7
@@ -208,6 +388,30 @@
       "writtenOn": "2019-09-16T17:56:11Z",
       "side": 1,
       "message": "nit: add period and put in a new line.\n\n(alternatively, you could document this fact without a code comment by asserting it instead, if that\u0027s easy - e.g. \"console.assert(isConsumerPortResponse(..))\")",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 80
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc714863_99038a47",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "The fact that is a ConsumerPortResponse is enforced by typescript, since ChromeExtensionMEssage can be only one of the 3 types (and there is no isConsumerPortResponse), so I would go for the period. \n\nWhat do you think?",
+      "parentUuid": "365a1490_5e190d7a",
       "range": {
         "startLine": 61,
         "startChar": 14,
@@ -240,6 +444,30 @@
       "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6da5b3d_6316c7c2",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-16T20:28:35Z",
+      "side": 1,
+      "message": "I will make this better in a following CL!",
+      "parentUuid": "87ec8aea_621b290f",
+      "range": {
+        "startLine": 522,
+        "startChar": 15,
+        "endLine": 522,
+        "endChar": 24
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
