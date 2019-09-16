@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "646a1d04_1a3122af",
+        "filename": "ui/src/base/diamond_marker.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-16T09:46:37Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 20,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43fa233c_771a10bc",
+        "filename": "ui/src/base/diamond_marker.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-16T09:46:37Z",
+      "side": 1,
+      "message": "What is marginHeight? How is it different from width?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89828f1d_989f504b",
+        "filename": "ui/src/base/diamond_marker.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-16T09:46:37Z",
+      "side": 1,
+      "message": "Is there a simpler way to compute this?\nFor example if the diamonds are  square I believe you can do something like:\n\nabs(px - x) + abs(py - y) \u003c width\n\nSee:\n\nhttps://www.wolframalpha.com/input/?i\u003dabs%28x%29+%2B+abs%28y%29+%3C+2",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 1
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85823879_953b106f",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 5
