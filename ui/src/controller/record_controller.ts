@@ -33,6 +33,7 @@ import {
 } from '../common/protos';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
+  AdbRecordingTarget,
   isAndroidTarget,
   isChromeTarget,
   MAX_TIME,
@@ -454,8 +455,9 @@ export class RecordController extends Controller<'main'> implements Consumer {
   private bufferUpdateInterval: ReturnType<typeof setTimeout>|undefined;
 
   // We have a different controller for each targetOS. The correct one will be
-  // created when needed, and stored here.
-  private controllers = new Map<TargetOs, RpcConsumerPort>();
+  // created when needed, and stored here. When the ky is a string, it is the
+  // serial of the target (used for android devices).
+  private controllers = new Map<TargetOs|string, RpcConsumerPort>();
   constructor(args: {app: App, extensionPort: MessagePort}) {
     super('main');
     this.app = args.app;
@@ -589,17 +591,18 @@ export class RecordController extends Controller<'main'> implements Consumer {
   // - Android device target: WebUSB is used to communicate using the adb
   // protocol. Actually, there is no full consumer_port implementation, but
   // only the support to start tracing and fetch the file.
-  async getTargetController(target: TargetOs): Promise<RpcConsumerPort> {
-    let controller = this.controllers.get(target);
+  async getTargetController(target: TargetOs, device?: AdbRecordingTarget):
+      Promise<RpcConsumerPort> {
+    let controller = this.controllers.get(device ? device.serial : target);
     if (controller) return controller;
 
     if (isChromeTarget(target)) {
       controller = new ChromeExtensionConsumerPort(this.extensionPort, this);
-    } else if (isAndroidTarget(target)) {
+    } else if (isAndroidTarget(target) && device) {
       // TODO(nicomazz): create the correct controller also based on the
       // selected android device. TargetOS may be changed from a single char to
       // something else.
-      const socketAccess = await this.hasSocketAccess();
+      const socketAccess = await this.hasSocketAccess(device);
       controller = socketAccess ?
           new AdbSocketConsumerPort(new AdbOverWebUsb(), this) :
           new AdbConsumerPort(new AdbOverWebUsb(), this);
@@ -607,11 +610,11 @@ export class RecordController extends Controller<'main'> implements Consumer {
 
     if (!controller) throw Error(`Unknown target: ${target}`);
 
-    this.controllers.set(target, controller);
+    this.controllers.set(device ? device.serial : target, controller);
     return controller;
   }
 
-  private hasSocketAccess() {
+  private hasSocketAccess(_device: AdbRecordingTarget) {
     // TODO(nicomazz): implement proper logic
     return Promise.resolve(false);
   }
@@ -620,7 +623,9 @@ export class RecordController extends Controller<'main'> implements Consumer {
       method: RPCImplMethod, requestData: Uint8Array,
       _callback: RPCImplCallback) {
     try {
-      (await this.getTargetController(this.app.state.recordConfig.targetOS))
+      const state = this.app.state;
+      (await this.getTargetController(
+           state.recordConfig.targetOS, state.androidDeviceConnected))
           .handleCommand(method.name, requestData);
     } catch (e) {
       console.error(`error invoking ${method}: ${e.message}`);
