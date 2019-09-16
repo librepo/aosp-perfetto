@@ -111,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "b76986c3_8bdae138",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-16T09:53:42Z",
+      "side": 1,
+      "message": "We also need to filter by upid here, in theory there can be multiple processes in a single trace.",
+      "parentUuid": "16282ee2_f18fac2d",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 75
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44eaa661_dc6ab36c",
         "filename": "ui/src/tracks/heap_profile/frontend.ts",
         "patchSetId": 5
