@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e258e0ff_ee559756",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T18:19:12Z",
+      "side": 1,
+      "message": "should also disable the hover effect + change cursor back to default one (no more pointer)",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 11
+      },
+      "revId": "ad7c0964f62eedfd9a6fc8aaed64b59ce476b93e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48ec586_01616678",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T18:19:12Z",
+      "side": 1,
+      "message": "hmm, we should probably also disable higher-level navigations, like the UI menu on the left (\"Open trace file\" etc.). And maybe install an unload handler that cancels the session?",
+      "range": {
+        "startLine": 907,
+        "startChar": 14,
+        "endLine": 907,
+        "endChar": 27
+      },
+      "revId": "ad7c0964f62eedfd9a6fc8aaed64b59ce476b93e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
