@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d680bd4_9fa07346",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "typo: exchange",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83cb1d14_b6faccfe",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "nit: period :)",
+      "range": {
+        "startLine": 22,
+        "startChar": 47,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b959ec15_186e02ad",
+        "filename": "ui/src/base/varint.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "copyright file header pls :)",
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f857895_988dfe31",
+        "filename": "ui/src/base/varint_unittest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "same :)",
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c4004c_9281d44d",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment:\n\n// The chunk size should be large enough to support reasonable batching\n// of data, but small enough not to cause stack overflows in\n// uint8ArrayToString().",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65444d37_ce131748",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "sounds good, opening a comment thread so we don\u0027t forget :)",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 64
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba0a920_b411f21d",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "since we don\u0027t parse the packets anymore, can we get rid of the try/catch now?",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 9
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d9559cf_7a1ee414",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "maybe calculate this once statically and then assert that it is a single byte and write it directly into \"preamble\" (see also comment below)",
+      "range": {
+        "startLine": 271,
+        "startChar": 21,
+        "endLine": 271,
+        "endChar": 64
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe89304a_9e353210",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "I wonder if it would make sense to use protobufjs\u0027s Writer class to generate these trace contents. Might be simpler and avoid a bunch of copying data :)\n\nimport * as protobuf from \u0027protobufjs\u0027; // or protobufjs/minimal?\nlet writer \u003d protobuf.Writer.create();\nfor (..) { // each packet\n  writer.uint32(kPacketIdTag);  // kPacketIdTag \u003d (kPacketId \u003c\u003c 3) | kLengthDelimitedWireType\n  writer.bytes(packet); // packet: Uint8Array of encoded packet\n}\nlet finalTrace \u003d writer.finish();\n\nCalling bytes() already does the varint encoding of the packet tag, too.",
+      "range": {
+        "startLine": 289,
+        "startChar": 12,
+        "endLine": 289,
+        "endChar": 22
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365a1490_5e190d7a",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "nit: add period and put in a new line.\n\n(alternatively, you could document this fact without a code comment by asserting it instead, if that\u0027s easy - e.g. \"console.assert(isConsumerPortResponse(..))\")",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 80
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ec8aea_621b290f",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T17:56:11Z",
+      "side": 1,
+      "message": "let\u0027s add a console.assert(data.slices.length \u003d\u003d 1) for the time being",
+      "range": {
+        "startLine": 522,
+        "startChar": 15,
+        "endLine": 522,
+        "endChar": 24
+      },
+      "revId": "f28f2127eaaf56d2ff9871ba9da25cdaeabc95e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
