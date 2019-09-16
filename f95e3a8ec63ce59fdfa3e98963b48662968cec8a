@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81afef7b_8b319e96",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T21:58:40Z",
+      "side": 1,
+      "message": "Might be worth giving these an additional visual marker (e.g. coloring \"(high overhead)\"). We can do this later though.",
+      "range": {
+        "startLine": 507,
+        "startChar": 50,
+        "endLine": 507,
+        "endChar": 63
+      },
+      "revId": "f95e3a8ec63ce59fdfa3e98963b48662968cec8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
