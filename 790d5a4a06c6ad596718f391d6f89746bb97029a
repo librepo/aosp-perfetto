@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "657f52f4_a2465617",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T10:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29875252_151da84e",
+      "range": {
+        "startLine": 23,
+        "startChar": 54,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "790d5a4a06c6ad596718f391d6f89746bb97029a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b3c948f_75063560",
         "filename": "ui/src/frontend/topbar.ts",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "790d5a4a06c6ad596718f391d6f89746bb97029a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99812f71_05bd2ca2",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T10:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b3c948f_75063560",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "790d5a4a06c6ad596718f391d6f89746bb97029a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
