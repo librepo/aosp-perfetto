@@ -306,16 +306,17 @@ export class TraceController extends Controller<States> {
       }
     }
 
-    const heapProfileExists = await engine.query(`
-      SELECT * FROM heap_profile_allocation LIMIT 1`);
-    if (heapProfileExists.numRecords > 0) {
-      tracksToAdd.push({
-        engineId: this.engineId,
-        kind: HEAP_PROFILE_TRACK_KIND,
-        name: `Heap Profile`,
-        trackGroup: SCROLLING_TRACK_GROUP,
-        config: {}
-      });
+    const heapProfiles = await engine.query(`
+      SELECT upid FROM heap_profile_allocation GROUP BY upid`);
+
+    interface HeapProfileMap {
+      [index: number]: number;
+    }
+
+    const heapUpids: HeapProfileMap = new Array();
+    for (let i = 0; i < heapProfiles.numRecords; i++) {
+      const upid = heapProfiles.columns[0].longValues![i];
+      heapUpids[+upid] = 1;
     }
 
     const maxGpuFreq = await engine.query(`
@@ -503,6 +504,17 @@ export class TraceController extends Controller<States> {
                   ref: upid,
                 }
               });
+            });
+          }
+
+          const heapProfileExists = heapUpids[upid];
+          if (heapProfileExists !== undefined) {
+            tracksToAdd.push({
+              engineId: this.engineId,
+              kind: HEAP_PROFILE_TRACK_KIND,
+              name: `Heap Profile`,
+              trackGroup: pUuid,
+              config: {id: upid}
             });
           }
         }

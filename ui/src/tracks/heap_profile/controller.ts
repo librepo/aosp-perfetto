@@ -28,9 +28,11 @@ class HeapProfileTrackController extends TrackController<Config, Data> {
   async onBoundsChange(start: number, end: number, resolution: number):
       Promise<Data> {
     const result = await this.query(`
-    SELECT distinct(ts) FROM heap_profile_allocation`);
+    select distinct(ts) from heap_profile_allocation where upid = ${
+        this.config.id}`);
     const numRows = +result.numRecords;
     const data: Data = {
+      id: this.config.id,
       start,
       end,
       resolution,

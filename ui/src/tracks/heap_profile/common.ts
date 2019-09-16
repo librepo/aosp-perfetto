@@ -17,6 +17,9 @@ export const HEAP_PROFILE_TRACK_KIND = 'HeapProfileTrack';
 
 export interface Data extends TrackData {
   tsStarts: Float64Array;
+  id: number;
 }
 
-export interface Config {}
+export interface Config {
+  id: number;
+}
