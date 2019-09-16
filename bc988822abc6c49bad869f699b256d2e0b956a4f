@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26affe8c_0f0c479a",
+        "filename": "ui/src/base/diamond_marker.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-16T13:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "646a1d04_1a3122af",
+      "range": {
+        "startLine": 1,
+        "startChar": 20,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43fa233c_771a10bc",
         "filename": "ui/src/base/diamond_marker.ts",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8d3fd6_cb9e2265",
+        "filename": "ui/src/base/diamond_marker.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-16T13:24:59Z",
+      "side": 1,
+      "message": "As discussed offline, I change the logic of drawing to draw from the center (x, y) with the same dimension i x and y direction, so now diamond will be square and also we can use simpler formula and no need for additional file.",
+      "parentUuid": "43fa233c_771a10bc",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "964c4ce2_55bc5000",
+        "filename": "ui/src/base/diamond_marker.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-16T13:24:59Z",
+      "side": 1,
+      "message": "Thank you for this, it\u0027s much simpler! I moved it to original frontend file.",
+      "parentUuid": "89828f1d_989f504b",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 1
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85823879_953b106f",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 5
@@ -85,6 +157,24 @@
       "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d82fa68c_1d2214cd",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-16T13:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85823879_953b106f",
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "bfb85502_e8e54de6",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-16T13:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76986c3_8bdae138",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 75
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44eaa661_dc6ab36c",
         "filename": "ui/src/tracks/heap_profile/frontend.ts",
         "patchSetId": 5
@@ -149,6 +263,24 @@
       "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae96c177_989e2497",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-16T13:24:59Z",
+      "side": 1,
+      "message": "Cl format inserts this line.",
+      "parentUuid": "44eaa661_dc6ab36c",
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +304,30 @@
       "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15f15b6_ded7caf4",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-09-16T13:24:59Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll add hovering in separate CL.",
+      "parentUuid": "5c9283db_8664ec14",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
