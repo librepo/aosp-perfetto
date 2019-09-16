@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85823879_953b106f",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T09:40:33Z",
+      "side": 1,
+      "message": "nit: delete extra line",
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16282ee2_f18fac2d",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T09:40:33Z",
+      "side": 1,
+      "message": "@fmayer can you double check that these queries are correct?",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 75
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44eaa661_dc6ab36c",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T09:40:33Z",
+      "side": 1,
+      "message": "nit: delete extra line",
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9283db_8664ec14",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-16T09:40:33Z",
+      "side": 1,
+      "message": "I think there is a way to simplify this and make use of searchSegment:\nconst time \u003d timeScale.pxToTime(x);\nconst [left, right] \u003d searchSegment(data.timestamps, time);\nThen check diamondMarker.isInMarker(x,y) for both the left and the right diamond.\nIt\u0027s possible that two or more diamonds could overlap depending on trace size and dump frequency.\nIn this case just be consistent, I\u0027d say probably select the right diamond as this will be drawn on top.\n\nYou could do this in a follow up CL but it might also be nice to add a hover behaviour (perhaps just darkening the diamond) so\nthat the use knows which diamond they are about to click - especially if they are overlapping.",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "bc988822abc6c49bad869f699b256d2e0b956a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
