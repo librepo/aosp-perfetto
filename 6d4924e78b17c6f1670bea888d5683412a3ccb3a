@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d66c3dec_a5ffeeb0",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T16:11:13Z",
+      "side": 1,
+      "message": "Ups ;) Removed.",
+      "parentUuid": "28f728f2_718445e3",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 3
+      },
+      "revId": "6d4924e78b17c6f1670bea888d5683412a3ccb3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd7ed91a_ec94e312",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "6d4924e78b17c6f1670bea888d5683412a3ccb3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c97df66_8f086ec8",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-16T16:11:13Z",
+      "side": 1,
+      "message": "Yup, I need \"some\" sensible timestamp for these metadata events that\u0027s inside the regular bounds of the trace. Assuming the chrome trace isn\u0027t empty, they should always come after some TrackEvents - which still use their own timestamp field in Chrome right now (yeah, working on it..).",
+      "parentUuid": "1fdb4201_4ad3f7bd",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 635,
+        "endChar": 61
+      },
+      "revId": "6d4924e78b17c6f1670bea888d5683412a3ccb3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
