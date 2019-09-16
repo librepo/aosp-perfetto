@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2db62242_77e59c55",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-16T13:42:27Z",
+      "side": 1,
+      "message": "Linter says do  `\u003d []` instead.",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 50
+      },
+      "revId": "6795aeb4e009d3cf1e9c81f7fb66497c40d50391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
