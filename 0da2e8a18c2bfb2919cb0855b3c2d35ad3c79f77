@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3ae6395_7bc83cb5",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-17T15:03:00Z",
+      "side": 1,
+      "message": "This comment should probably go in or above the findTimestampIndex function",
+      "revId": "0da2e8a18c2bfb2919cb0855b3c2d35ad3c79f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
