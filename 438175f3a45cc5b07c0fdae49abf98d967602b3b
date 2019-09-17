@@ -1297,6 +1297,30 @@
     },
     {
       "key": {
+        "uuid": "f0d3c2d4_cbc44474",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-17T15:32:11Z",
+      "side": 1,
+      "message": "changed to false",
+      "parentUuid": "4d99f605_ea256595",
+      "range": {
+        "startLine": 599,
+        "startChar": 27,
+        "endLine": 599,
+        "endChar": 31
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e0703a3_5b96f6d1",
         "filename": "ui/src/controller/record_controller_interfaces.ts",
         "patchSetId": 2
