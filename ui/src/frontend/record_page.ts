@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import {produce} from 'immer';
 import * as m from 'mithril';
 
@@ -41,9 +40,8 @@ import {
   Textarea,
   TextareaAttrs
 } from './record_widgets';
+import {hideRecordModal, showRecordModal} from './recording_modal';
 import {Router} from './router';
-
-
 
 const POLL_RATE_MS = [250, 500, 1000, 2500, 5000, 30000, 60000];
 
@@ -647,12 +645,18 @@ function Instructions(cssClass: string) {
   return m(
       `.record-section.instructions${cssClass}`,
       m('header', 'Instructions'),
-      RecordingSnippet(),
+      RecordingSnippet());
+}
+
+function RecordingInProgressPage() {
+  return m(
+      `.record-section.instructions.active`,
+      m('header', 'Recording in progress'),
+      RecordingStatusLabel(),
       BufferUsageProgressBar(),
       m('.buttons', StopCancelButtons()),
       recordingLog());
 }
-
 function BufferUsageProgressBar() {
   if (!globals.state.recordingInProgress) return [];
 
@@ -812,12 +816,12 @@ function StopCancelButtons() {
   if (!globals.state.recordingInProgress) return [];
 
   const stop =
-      m(`button.selected`,
+      m(`button.selected[data-micromodal-close]`,
         {onclick: () => globals.dispatch(Actions.stopRecording({}))},
         'Stop');
 
   const cancel =
-      m(`button`,
+      m(`button[data-micromodal-close]`,
         {onclick: () => globals.dispatch(Actions.cancelRecording({}))},
         'Cancel');
 
@@ -973,6 +977,11 @@ export const RecordPage = createPage({
       pages.push(SECTIONS[key](cssClass));
     }
 
+    if (globals.state.recordingInProgress) {
+      showRecordModal(RecordingInProgressPage());
+    } else {
+      hideRecordModal();
+    }
     return m(
         '.record-page',
         m('.record-container', RecordHeader(), recordMenu(routePage), pages));

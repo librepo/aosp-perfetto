@@ -46,11 +46,19 @@ function clearTraceState(state: StateDraft) {
   const nextId = state.nextId;
   const recordConfig = state.recordConfig;
   const route = state.route;
+  const androidDeviceConnected = state.androidDeviceConnected;
+  const extensionInstalled = state.extensionInstalled;
+  const availableDevices = state.availableDevices;
+  const chromeCategories = state.chromeCategories;
 
   Object.assign(state, createEmptyState());
   state.nextId = nextId;
   state.recordConfig = recordConfig;
   state.route = route;
+  state.androidDeviceConnected = androidDeviceConnected;
+  state.extensionInstalled = extensionInstalled;
+  state.availableDevices = availableDevices;
+  state.chromeCategories = chromeCategories;
 }
 
 export const StateActions = {
