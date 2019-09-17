@@ -56,7 +56,8 @@ class MacroTable : public Table {
           Column::IdColumn(this, static_cast<uint32_t>(columns_.size()),
                            static_cast<uint32_t>(row_maps_.size()) - 1));
       columns_.emplace_back(
-          Column("type", &type_, this, static_cast<uint32_t>(columns_.size()),
+          Column("type", &type_, Column::kNoFlag, this,
+                 static_cast<uint32_t>(columns_.size()),
                  static_cast<uint32_t>(row_maps_.size()) - 1));
     }
   }
@@ -140,41 +141,41 @@ class MacroTable : public Table {
   PERFETTO_TP_ALL_COLUMNS(PERFETTO_TP_PARENT_DEF(DEF), FN)
 
 // Basic macros for extracting column info from a schema.
-#define PERFETTO_TP_NAME_COMMA(type, name) name,
-#define PERFETTO_TP_TYPE_NAME_COMMA(type, name) type name,
+#define PERFETTO_TP_NAME_COMMA(type, name, ...) name,
+#define PERFETTO_TP_TYPE_NAME_COMMA(type, name, ...) type name,
 
 // Constructor parameters of Table::Row.
 // We name this name_c to avoid a clash with the field names of
 // Table::Row.
-#define PERFETTO_TP_ROW_CONSTRUCTOR(type, name) type name##_c = {},
+#define PERFETTO_TP_ROW_CONSTRUCTOR(type, name, ...) type name##_c = {},
 
 // Constructor parameters for parent of Row.
-#define PERFETTO_TP_PARENT_ROW_CONSTRUCTOR(type, name) name##_c,
+#define PERFETTO_TP_PARENT_ROW_CONSTRUCTOR(type, name, ...) name##_c,
 
 // Initializes the members of Table::Row.
-#define PERFETTO_TP_ROW_INITIALIZER(type, name) name = name##_c;
+#define PERFETTO_TP_ROW_INITIALIZER(type, name, ...) name = name##_c;
 
 // Defines the variable in Table::Row.
-#define PERFETTO_TP_ROW_DEFINITION(type, name) type name = {};
+#define PERFETTO_TP_ROW_DEFINITION(type, name, ...) type name = {};
 
 // Defines the parent row field in Insert.
-#define PERFETTO_TP_PARENT_ROW_INSERT(type, name) row.name,
+#define PERFETTO_TP_PARENT_ROW_INSERT(type, name, ...) row.name,
 
 // Defines the member variable in the Table.
-#define PERFETTO_TP_TABLE_MEMBER(type, name) \
+#define PERFETTO_TP_TABLE_MEMBER(type, name, ...) \
   SparseVector<TypedColumn<type>::StoredType> name##_;
 
 // Constructs the column in the Table constructor.
-#define PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN(type, name)        \
-  columns_.emplace_back(#name, &name##_, this, columns_.size(), \
-                        row_maps_.size() - 1);
+#define PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN(type, name, flags)              \
+  columns_.emplace_back(#name, &name##_, static_cast<uint32_t>(flags), this, \
+                        columns_.size(), row_maps_.size() - 1);
 
 // Inserts the value into the corresponding column
-#define PERFETTO_TP_COLUMN_APPEND(type, name) \
+#define PERFETTO_TP_COLUMN_APPEND(type, name, ...) \
   name##_.Append(std::move(row.name));
 
 // Defines the accessor for a column.
-#define PERFETTO_TP_TABLE_COL_ACCESSOR(type, name)           \
+#define PERFETTO_TP_TABLE_COL_ACCESSOR(type, name, ...)      \
   const TypedColumn<type>& name() const {                    \
     return static_cast<const TypedColumn<type>&>(            \
         columns_[static_cast<uint32_t>(ColumnIndex::name)]); \

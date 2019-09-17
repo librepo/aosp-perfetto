@@ -59,13 +59,26 @@ class Table;
 // Represents a named, strongly typed list of data.
 class Column {
  public:
+  enum Flag : uint32_t {
+    kNoFlag = 0,
+    kId = 1 << 0,
+    kSorted = 1 << 1,
+  };
+
   template <typename T>
   Column(const char* name,
          SparseVector<T>* storage,
+         /* Flag */ uint32_t flags,
          Table* table,
          uint32_t col_idx,
          uint32_t row_map_idx)
-      : Column(name, ToColumnType<T>(), table, col_idx, row_map_idx, storage) {}
+      : Column(name,
+               ToColumnType<T>(),
+               flags,
+               table,
+               col_idx,
+               row_map_idx,
+               storage) {}
 
   // Create a Column has the same name and is backed by the same data as
   // |column| but is associated to a different table.
@@ -163,7 +176,7 @@ class Column {
   JoinKey join_key() const { return JoinKey{col_idx_}; }
 
  protected:
-  enum ColumnType {
+  enum class ColumnType {
     // Standard primitive types.
     kUint32,
     kInt64,
@@ -200,6 +213,7 @@ class Column {
 
   Column(const char* name,
          ColumnType type,
+         uint32_t flags,
          Table* table,
          uint32_t col_idx,
          uint32_t row_map_idx,
@@ -221,7 +235,10 @@ class Column {
     }
   }
 
+  bool IsSorted() const { return flags_ & kSorted; }
+
   const char* name_ = nullptr;
+  uint32_t flags_ = Flag::kNoFlag;
   const Table* table_ = nullptr;
   uint32_t col_idx_ = 0;
   uint32_t row_map_idx_ = 0;

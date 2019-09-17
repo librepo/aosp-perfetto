@@ -23,15 +23,15 @@ namespace perfetto {
 namespace trace_processor {
 namespace tables {
 
-#define PERFETTO_TP_GPU_SLICES_DEF(NAME, PARENT, C) \
-  NAME(GpuSliceTable, "gpu_slice")                  \
-  PERFETTO_TP_ROOT_TABLE(PARENT, C)                 \
-  C(uint32_t, slice_id)                             \
-  C(base::Optional<int64_t>, context_id)            \
-  C(base::Optional<uint32_t>, render_target)        \
-  C(base::Optional<uint32_t>, frame_id)             \
-  C(base::Optional<uint32_t>, job_id)               \
-  C(base::Optional<uint32_t>, hw_queue_id)
+#define PERFETTO_TP_GPU_SLICES_DEF(NAME, PARENT, C)           \
+  NAME(GpuSliceTable, "gpu_slice")                            \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                           \
+  C(uint32_t, slice_id, Column::kNoFlag)                      \
+  C(base::Optional<int64_t>, context_id, Column::kNoFlag)     \
+  C(base::Optional<uint32_t>, render_target, Column::kNoFlag) \
+  C(base::Optional<uint32_t>, frame_id, Column::kNoFlag)      \
+  C(base::Optional<uint32_t>, job_id, Column::kNoFlag)        \
+  C(base::Optional<uint32_t>, hw_queue_id, Column::kNoFlag)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_GPU_SLICES_DEF);
 
