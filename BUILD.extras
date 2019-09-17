@@ -1,4 +1,5 @@
 gensignature(
+
     name = "trace_processor_sig",
     srcs = [
         ":trace_processor_shell",
