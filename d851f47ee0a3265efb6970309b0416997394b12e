@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "888d5268_c6e1ade0",
+        "filename": "src/trace_processor/stack_profile_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-17T16:41:20Z",
+      "side": 1,
+      "message": "nit: symbolization",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "d851f47ee0a3265efb6970309b0416997394b12e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cfc4619_203df7fd",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-17T16:41:20Z",
+      "side": 1,
+      "message": "stack_profile_symbol?",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "d851f47ee0a3265efb6970309b0416997394b12e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0c7e13_cf8325f0",
+        "filename": "test/metrics/heap_profile.textproto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-17T16:41:20Z",
+      "side": 1,
+      "message": "This refers to a frame_iid. Why does this not need a trusted_packet_sequence_id?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "d851f47ee0a3265efb6970309b0416997394b12e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
