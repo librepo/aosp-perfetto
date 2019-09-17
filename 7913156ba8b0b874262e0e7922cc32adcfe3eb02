@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b149229_f14f11dd",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T12:13:43Z",
+      "side": 1,
+      "message": "nit: markerWidth maybe? The whole track also has a width so this might be confusing",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 54
+      },
+      "revId": "7913156ba8b0b874262e0e7922cc32adcfe3eb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eca6b21_88720f89",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T12:13:43Z",
+      "side": 1,
+      "message": "nit: sp: clicked",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "7913156ba8b0b874262e0e7922cc32adcfe3eb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cafbbd5_4313eb0f",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T12:13:43Z",
+      "side": 1,
+      "message": "It seems like you the current code does:\n\nnot-selected, not-highlighted: lightness\u003d85, strokeWidth\u003d0\nnot-selected,     highlighted: lightness\u003d65, strokeWidth\u003d0\n    selected, not-highlighted: lightness\u003d85, strokeWidth\u003d3\n    selected,     highlighted: lightness\u003d65, strokeWidth\u003d3\n\nMaybe this could be structured as:\n\nconst isHovered \u003d this.hoveredTs \u003d\u003d\u003d centerX;\nconst isSelected \u003d ...;\nconst lightness \u003d isHovered ? a: b;\nconst strokeWidth \u003d isSelected ? a : b;\n\ndrawMarker(..., lightness, strokeWidth);\n\nWhich might be clearer",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 7
+      },
+      "revId": "7913156ba8b0b874262e0e7922cc32adcfe3eb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f3dd06_fe1a9c27",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T12:13:43Z",
+      "side": 1,
+      "message": "This is quite similar to drawMarker, could you combine them into one method? something like:\n\ndrawMarker(ctx, x, y, lightness, strokeWidth)",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "7913156ba8b0b874262e0e7922cc32adcfe3eb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c975697_85940bc0",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T12:13:43Z",
+      "side": 1,
+      "message": "nit: should these be in the other order?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "7913156ba8b0b874262e0e7922cc32adcfe3eb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ab4fc0_1a175915",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T12:13:43Z",
+      "side": 1,
+      "message": "I think you could move ctx.beginPath(); \u0026 ctx.closePath(); into this method",
+      "revId": "7913156ba8b0b874262e0e7922cc32adcfe3eb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308acf5a_bdd93b8b",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T12:13:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is correct, imagine if the user clicks a heap dump marker then clicks on another track, the heap dump mark is deselected but it will still appear selected in this track. I think you need to always look at the current selection in the global state, for example see: https://cs.corp.google.com/aosp-master/external/perfetto/ui/src/tracks/cpu_slices/frontend.ts?type\u003dcs\u0026q\u003df:cpu_slice\u0026g\u003d0\u0026l\u003d181",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "7913156ba8b0b874262e0e7922cc32adcfe3eb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
