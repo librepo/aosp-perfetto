@@ -41,6 +41,7 @@ import {
   Textarea,
   TextareaAttrs
 } from './record_widgets';
+import {hideRecordModal, showRecordModal} from './recording_modal';
 import {Router} from './router';
 
 
@@ -644,12 +645,18 @@ function Instructions(cssClass: string) {
   return m(
       `.record-section.instructions${cssClass}`,
       m('header', 'Instructions'),
-      RecordingSnippet(),
+      RecordingSnippet());
+}
+
+function RecordingInProgressPage() {
+  return m(
+      `.record-section.instructions.active`,
+      m('header', 'Recording in progress'),
+      RecordingStatusLabel(),
       BufferUsageProgressBar(),
       m('.buttons', StopCancelButtons()),
       recordingLog());
 }
-
 function BufferUsageProgressBar() {
   if (!globals.state.recordingInProgress) return [];
 
@@ -970,6 +977,11 @@ export const RecordPage = createPage({
       pages.push(SECTIONS[key](cssClass));
     }
 
+    if (globals.state.recordingInProgress) {
+      showRecordModal(RecordingInProgressPage());
+    } else {
+      hideRecordModal();
+    }
     return m(
         '.record-page',
         m('.record-container', RecordHeader(), recordMenu(routePage), pages));
