@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f9a051c_8397b66a",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-09-17T17:02:14Z",
+      "side": 1,
+      "message": "Can you just make an explicit specialization for the InternedData type, so that only that one needs the second template type and you can skip the \"DefaultFieldName\" bit?",
+      "revId": "b128ef1e71c36e8d630fc85b9c3c3666069808e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84e8654_fa7ea2a7",
+        "filename": "src/trace_processor/stack_profile_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-09-17T17:02:14Z",
+      "side": 1,
+      "message": "Looks like perfetto generally uses kConstantStyle instead of CONSTANT_STYLE.",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "b128ef1e71c36e8d630fc85b9c3c3666069808e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
