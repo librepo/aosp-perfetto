@@ -60,6 +60,12 @@ class StackProfileTracker {
  public:
   using SourceStringId = uint64_t;
 
+  enum class InternedStringType {
+    MAPPING_PATH,
+    BUILD_ID,
+    FUNCTION_NAME,
+  };
+
   struct SourceMapping {
     SourceStringId build_id = 0;
     uint64_t exact_offset = 0;
@@ -97,7 +103,8 @@ class StackProfileTracker {
    public:
     virtual ~InternLookup();
 
-    virtual base::Optional<StringId> GetString(SourceStringId) const = 0;
+    virtual base::Optional<StringId> GetString(SourceStringId,
+                                               InternedStringType) const = 0;
     virtual base::Optional<SourceMapping> GetMapping(SourceMappingId) const = 0;
     virtual base::Optional<SourceFrame> GetFrame(SourceFrameId) const = 0;
     virtual base::Optional<SourceCallstack> GetCallstack(
@@ -138,7 +145,8 @@ class StackProfileTracker {
   // (for Android Q) and where the interned data is kept globally in
   // InternedData (for versions newer than Q).
   base::Optional<StringId> FindString(SourceStringId,
-                                      const InternLookup* intern_lookup);
+                                      const InternLookup* intern_lookup,
+                                      InternedStringType type);
   base::Optional<int64_t> FindMapping(SourceMappingId,
                                       const InternLookup* intern_lookup);
   base::Optional<int64_t> FindFrame(SourceFrameId,
