@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "212d9f7b_b608f003",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T15:16:49Z",
+      "side": 1,
+      "message": "Could you read this off the HeapDumpSelection? All the selection state should live in globals.state otherwise permalinks etc won\u0027t work correctly.",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "0da2e8a18c2bfb2919cb0855b3c2d35ad3c79f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c9c57a_55066eb9",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T15:16:49Z",
+      "side": 1,
+      "message": "nit: This is now only used once so you can inline it above",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "0da2e8a18c2bfb2919cb0855b3c2d35ad3c79f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3ae6395_7bc83cb5",
         "filename": "ui/src/tracks/heap_profile/frontend.ts",
         "patchSetId": 6
@@ -13,6 +59,29 @@
       "writtenOn": "2019-09-17T15:03:00Z",
       "side": 1,
       "message": "This comment should probably go in or above the findTimestampIndex function",
+      "revId": "0da2e8a18c2bfb2919cb0855b3c2d35ad3c79f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7972b6_9eb0b293",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-17T15:16:49Z",
+      "side": 1,
+      "message": ": number here to specify the return type.",
+      "range": {
+        "startLine": 135,
+        "startChar": 19,
+        "endLine": 135,
+        "endChar": 20
+      },
       "revId": "0da2e8a18c2bfb2919cb0855b3c2d35ad3c79f77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
