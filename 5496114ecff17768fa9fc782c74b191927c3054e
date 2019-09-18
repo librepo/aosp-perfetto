@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f16d1482_d931ef4b",
+        "filename": "src/base/test/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-18T12:35:54Z",
+      "side": 1,
+      "message": "What\u0027s the eventual plan?\n\nIt would be nice if all the test data was in a single directory which we could a copy to devices and tests used a consistent mechanism to find that data. Part of that is improved by this cl (the filescanner tests use this method now) but it does regresses the \"all the test files are in the same place\" part.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 54
+      },
+      "revId": "5496114ecff17768fa9fc782c74b191927c3054e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d33740_a23be6cc",
+        "filename": "src/base/test/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-18T12:35:54Z",
+      "side": 1,
+      "message": "nit: std::string since it fits",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "5496114ecff17768fa9fc782c74b191927c3054e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
