@@ -37,6 +37,7 @@ class GraphicsEventParser {
   void ParseGpuCounterEvent(int64_t ts, ConstBytes);
   void ParseGpuRenderStageEvent(int64_t ts, ConstBytes);
   void ParseGraphicsFrameEvent(int64_t timestamp, ConstBytes);
+  void ParseGpuLog(int64_t ts, ConstBytes);
 
  private:
   TraceProcessorContext* const context_;
@@ -53,6 +54,12 @@ class GraphicsEventParser {
   const StringId no_layer_name_name_id_;
   const StringId layer_name_key_id_;
   std::array<StringId, 11> event_type_name_ids_;
+  // For GpuLog
+  const StringId gpu_log_track_name_id_;
+  const StringId gpu_log_scope_id_;
+  const StringId tag_id_;
+  const StringId log_message_id_;
+  std::array<StringId, 6> log_severity_ids_;
 };
 
 }  // namespace trace_processor
