@@ -16,6 +16,24 @@
       "revId": "925916f70b81968a4c7cc902a69340b22046e311",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1ddb5a_e182a5d5",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-18T17:07:56Z",
+      "side": 1,
+      "message": "it seems it doesn\u0027t remove the pointer-events from the left menu :/",
+      "parentUuid": "97494465_cbbb7aff",
+      "revId": "925916f70b81968a4c7cc902a69340b22046e311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

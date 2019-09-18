@@ -117,6 +117,30 @@
       "revId": "ad7c0964f62eedfd9a6fc8aaed64b59ce476b93e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8417c64b_f37a6c59",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-18T17:07:56Z",
+      "side": 1,
+      "message": "True, I\u0027ll add it in another CL!",
+      "parentUuid": "056951a8_de7e4f0f",
+      "range": {
+        "startLine": 907,
+        "startChar": 14,
+        "endLine": 907,
+        "endChar": 27
+      },
+      "revId": "ad7c0964f62eedfd9a6fc8aaed64b59ce476b93e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
