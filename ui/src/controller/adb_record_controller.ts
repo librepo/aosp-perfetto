@@ -75,6 +75,9 @@ export class AdbConsumerPort extends RpcConsumerPort {
       this.sendStatus(
           'Check the screen of your device and allow USB debugging.');
       await this.adb.connect(this.device);
+
+      if (!globals.state.recordingInProgress) return;
+
       const traceConfigProto = extractTraceConfig(enableTracingProto);
 
       if (!traceConfigProto) {
