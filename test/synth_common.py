@@ -274,6 +274,18 @@ class Trace(object):
     gpu_counter.counter_id = counter_id
     gpu_counter.int_value = value
 
+  def add_gpu_log(self, ts, severity, tag, message, extra_data=dict()):
+    packet = self.add_packet()
+    packet.timestamp = ts
+    gpu_log = self.packet.gpu_log
+    gpu_log.severity = severity
+    gpu_log.tag = tag
+    gpu_log.log_message = message
+    for key, value in extra_data.items():
+      data = gpu_log.extra_data.add()
+      data.name = key
+      data.value = value
+
   def add_buffer_event_packet(self, ts, buffer_id, layer_name, frame_number, event_type, duration):
     packet = self.add_packet()
     packet.timestamp = ts
