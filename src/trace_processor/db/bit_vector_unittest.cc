@@ -16,6 +16,8 @@
 
 #include "src/trace_processor/db/bit_vector.h"
 
+#include <random>
+
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -41,20 +43,6 @@ TEST(BitVectorUnittest, Append) {
   ASSERT_EQ(bv.size(), 2u);
   ASSERT_TRUE(bv.IsSet(0));
   ASSERT_FALSE(bv.IsSet(1));
-}
-
-TEST(BitVectorUnittest, NextSet) {
-  BitVector bv(6, false);
-  bv.Set(1, true);
-  bv.Set(2, true);
-  bv.Set(4, true);
-
-  ASSERT_EQ(bv.NextSet(0), 1u);
-  ASSERT_EQ(bv.NextSet(1), 1u);
-  ASSERT_EQ(bv.NextSet(2), 2u);
-  ASSERT_EQ(bv.NextSet(3), 4u);
-  ASSERT_EQ(bv.NextSet(4), 4u);
-  ASSERT_EQ(bv.NextSet(5), 6u);
 }
 
 TEST(BitVectorUnittest, GetNumBitsSet) {
@@ -113,6 +101,33 @@ TEST(BitVectorUnittest, UpdateSetBits) {
   ASSERT_TRUE(bv.IsSet(1));
   ASSERT_FALSE(bv.IsSet(2));
   ASSERT_TRUE(bv.IsSet(4));
+}
+
+TEST(BitVectorUnittest, QueryStressTest) {
+  BitVector bv;
+  std::vector<bool> bool_vec;
+  std::vector<uint32_t> int_vec;
+
+  static constexpr uint32_t kCount = 4096;
+  std::minstd_rand0 rand;
+  for (uint32_t i = 0; i < kCount; ++i) {
+    bool res = rand() % 2u;
+    bv.Append(res);
+    bool_vec.push_back(res);
+    if (res)
+      int_vec.emplace_back(i);
+  }
+
+  for (uint32_t i = 0; i < kCount; ++i) {
+    uint32_t count = static_cast<uint32_t>(std::count(
+        bool_vec.begin(), bool_vec.begin() + static_cast<int32_t>(i), true));
+    ASSERT_EQ(bv.IsSet(i), bool_vec[i]);
+    ASSERT_EQ(bv.GetNumBitsSet(i), count);
+  }
+
+  for (uint32_t i = 0; i < int_vec.size(); ++i) {
+    ASSERT_EQ(bv.IndexOfNthSet(i), int_vec[i]);
+  }
 }
 
 }  // namespace
