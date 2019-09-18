@@ -15,8 +15,10 @@
 import {dingus} from 'dingusjs';
 
 import {perfetto} from '../gen/protos';
+
 import {AdbStream, MockAdb, MockAdbStream} from './adb_interfaces';
 import {AdbConsumerPort} from './adb_record_controller';
+import {globals} from './globals';
 import {Consumer} from './record_controller_interfaces';
 
 function generateMockConsumer(): Consumer {
@@ -38,6 +40,7 @@ const enableTracingRequestProto =
 
 
 test('handleCommand', () => {
+  globals.state.recordingInProgress = true;
   adbController.findDevice = () => {
     return Promise.resolve(dingus<USBDevice>());
   };
@@ -59,6 +62,7 @@ test('handleCommand', () => {
 });
 
 test('enableTracing', async () => {
+  globals.state.recordingInProgress = true;
   const mainCallback = generateMockConsumer();
   const adbMock = new MockAdb();
   const adbController = new AdbConsumerPort(adbMock, mainCallback);
