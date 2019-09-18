@@ -155,6 +155,10 @@
           }
       }
     }
+
+    &.disabled {
+      pointer-events: none;
+    }
 }
 
 .hide-sidebar {
