@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "902ad282_a551e061",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-18T17:00:48Z",
+      "side": 1,
+      "message": "Written in my notes",
+      "parentUuid": "67b49170_de33776b",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "438175f3a45cc5b07c0fdae49abf98d967602b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d385218_5a4a7f86",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 2
