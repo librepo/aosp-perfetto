@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {uint8ArrayToBase64} from '../base/string_utils';
+import {uint8ArrayToBase64, uint8ArrayToString} from '../base/string_utils';
 
 import {Adb, AdbStream} from './adb_interfaces';
 import {ReadBuffersResponse} from './consumer_port_types';
@@ -126,24 +126,11 @@ export class AdbConsumerPort extends RpcConsumerPort {
 
     const readTraceShell =
         await this.adb.shell(this.generateReadTraceCommand());
-    let trace = '';
-    readTraceShell.onData = (str, _) => {
-      // TODO(nicomazz): Since we are using base64, we can't decode the chunks
-      // as they are received (without further base64 stream decoding
-      // implementations). After the investigation about why without base64
-      // things are not working, the chunks should be sent as they are received,
-      // like in the following line.
-      // this.sendMessage(this.generateChunkReadResponse(str));
-      // EDIT: we should send back a response as if it was a real
-      // ReadBufferResponse, with trace packets. Here we are only sending the
-      // trace split in several pieces.
-      trace += str;
-    };
-    readTraceShell.onClose = () => {
-      const decoded = atob(trace.replace(/\n/g, ''));
+    readTraceShell.onData = (_, binary) => this.sendMessage(
+        this.generateChunkReadResponse(uint8ArrayToString(binary)));
 
-      this.sendMessage(
-          this.generateChunkReadResponse(decoded, /* last */ true));
+    readTraceShell.onClose = () => {
+      this.sendMessage(this.generateChunkReadResponse('', /* last */ true));
       this.adb.disconnect();
       this.state = AdbState.READY;
     };
@@ -180,8 +167,7 @@ export class AdbConsumerPort extends RpcConsumerPort {
   }
 
   generateReadTraceCommand(): string {
-    // TODO(nicomazz): Investigate why without base64 things break.
-    return `cat ${this.traceDestFile} | gzip | base64`;
+    return `cat ${this.traceDestFile} | gzip`;
   }
 
   generateStartTracingCommand(tracingConfig: Uint8Array) {
