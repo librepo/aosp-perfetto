@@ -93,6 +93,30 @@
       "revId": "ad7c0964f62eedfd9a6fc8aaed64b59ce476b93e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056951a8_de7e4f0f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-18T17:04:21Z",
+      "side": 1,
+      "message": "Was thinking of a user closing the tab, or navigating away via the URL bar. https://developer.mozilla.org/en-US/docs/Web/API/Window/unload_event\n\nUnload events aren\u0027t guaranteed to execute and only get a finite CPU budget by the browser. So whatever we do there should be minimal (e.g. tear down the session without reading the file / calling ReadBuffers)",
+      "parentUuid": "3ba9a3a5_c6a57715",
+      "range": {
+        "startLine": 907,
+        "startChar": 14,
+        "endLine": 907,
+        "endChar": 27
+      },
+      "revId": "ad7c0964f62eedfd9a6fc8aaed64b59ce476b93e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
