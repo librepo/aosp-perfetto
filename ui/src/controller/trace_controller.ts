@@ -503,6 +503,17 @@ export class TraceController extends Controller<States> {
                   ref: upid,
                 }
               });
+              tracksToAdd.push({
+                engineId: this.engineId,
+                kind: 'HorizonCounterTrack',
+                name: element,
+                trackGroup: pUuid,
+                config: {
+                  name: element,
+                  ref: upid,
+                }
+              });
+
             });
           }
         }
