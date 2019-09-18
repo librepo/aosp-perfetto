@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91c2a851_a2a5aebf",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 27
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-18T00:17:46Z",
+      "side": 1,
+      "message": "This needs to be a positional for G3 to compile properly (see https://github.com/bazelbuild/buildtools/blob/master/WARNINGS.md#keyword-positional-params)",
+      "range": {
+        "startLine": 139,
+        "startChar": 59,
+        "endLine": 139,
+        "endChar": 69
+      },
+      "revId": "c41859c09320637f51124051348f2ff7d4c76d09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd3a4c99_e569974f",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 27
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-18T00:17:46Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 140,
+        "startChar": 52,
+        "endLine": 140,
+        "endChar": 61
+      },
+      "revId": "c41859c09320637f51124051348f2ff7d4c76d09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
