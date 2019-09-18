@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9cfd1f6_ecb2802a",
+        "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-18T12:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02fa8125_349d6ee8",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "7e47a913ee0256de0a3fc29861506ef77b84a086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15323ce2_e7d59074",
         "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7e47a913ee0256de0a3fc29861506ef77b84a086",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc4341f_8aad232f",
+        "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-18T12:48:14Z",
+      "side": 1,
+      "message": "Appending should be constant time yes.",
+      "parentUuid": "15323ce2_e7d59074",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "7e47a913ee0256de0a3fc29861506ef77b84a086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ff7f6b04_42ac6369",
+        "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-18T12:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fabe283_bc2d53c1",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "7e47a913ee0256de0a3fc29861506ef77b84a086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0482352_2a7ca266",
         "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "02a86c2e_f03f2113",
+        "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-18T12:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0482352_2a7ca266",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "7e47a913ee0256de0a3fc29861506ef77b84a086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1688fe74_1001b587",
         "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "7e47a913ee0256de0a3fc29861506ef77b84a086",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e9bbbd_53c5b151",
+        "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-18T12:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1688fe74_1001b587",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "7e47a913ee0256de0a3fc29861506ef77b84a086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
