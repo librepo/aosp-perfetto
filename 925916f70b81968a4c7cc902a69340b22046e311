@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97494465_cbbb7aff",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-18T17:06:20Z",
+      "side": 1,
+      "message": "Do we need this given the overlay is above the navigation menu?",
+      "revId": "925916f70b81968a4c7cc902a69340b22046e311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
