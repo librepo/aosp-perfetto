@@ -54,8 +54,8 @@ class TrackTracker {
     int64_t context_id;
 
     friend bool operator<(const GpuTrackTuple& l, const GpuTrackTuple& r) {
-      return std::tie(l.track_name, l.scope, l.context_id)
-          < std::tie(r.track_name, r.scope, r.context_id);
+      return std::tie(l.track_name, l.scope, l.context_id) <
+             std::tie(r.track_name, r.scope, r.context_id);
     }
   };
   struct ChromeTrackTuple {
