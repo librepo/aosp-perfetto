@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01860848_46e081be",
+        "filename": "ui/src/frontend/recording_modal.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-18T10:03:59Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "revId": "a14c70f81bd9509ee95c20c35661aa63f5b89b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
