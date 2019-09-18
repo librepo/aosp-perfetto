@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "50c4026b_62bcaa43",
+        "filename": "src/base/test/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-18T14:02:40Z",
+      "side": 1,
+      "message": "Like in the end you\u0027ll need to push a directory structure to the device which is a subset of our src \u0026 build directories (including the right relative offset between the test binaries). It would be nice if this was all under a single directory. Then you wouldn\u0027t need tools/test_data.txt (since there would only be one entry).",
+      "parentUuid": "7cdcf1fb_883f60ac",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 54
+      },
+      "revId": "5496114ecff17768fa9fc782c74b191927c3054e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2d33740_a23be6cc",
         "filename": "src/base/test/utils.cc",
         "patchSetId": 3
