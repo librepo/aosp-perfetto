@@ -4,4 +4,4 @@ from gpu_track
 left join track using (id)
 left join slice on gpu_track.id=slice.ref
 left join gpu_slice using(slice_id)
-left join args on internal_slice.arg_set_id=args.arg_set_id and args.key='layer_name'
+left join args on slice.arg_set_id=args.arg_set_id and args.key='layer_name'

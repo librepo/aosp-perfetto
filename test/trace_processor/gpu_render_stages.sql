@@ -5,5 +5,5 @@ FROM gpu_track
 LEFT JOIN track USING (id)
 LEFT JOIN slice ON gpu_track.id=slice.ref
 INNER JOIN gpu_slice USING(slice_id)
-LEFT JOIN args ON internal_slice.arg_set_id = args.arg_set_id
+LEFT JOIN args ON slice.arg_set_id = args.arg_set_id
 ORDER BY ts;
