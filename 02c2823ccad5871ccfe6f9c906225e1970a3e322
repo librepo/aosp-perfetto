@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c052d0da_e2017b04",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-19T18:58:22Z",
+      "side": 1,
+      "message": "Ideally I think all of this code would be moved to TrackTracker (much as you\u0027ve done in your cl) but take advantage of the SourceIdTuple there instead of maintaining a custom one.",
+      "parentUuid": "11ff18b4_973289f7",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "943cb3fe_fd73d2a9",
         "filename": "src/trace_processor/tables/macros_internal.h",
         "patchSetId": 16
