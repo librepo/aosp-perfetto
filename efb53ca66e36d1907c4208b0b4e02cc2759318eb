@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1094bcc7_b810cebc",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-19T16:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6e39b28_a543ff2b",
+      "range": {
+        "startLine": 272,
+        "startChar": 21,
+        "endLine": 272,
+        "endChar": 22
+      },
+      "revId": "efb53ca66e36d1907c4208b0b4e02cc2759318eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55868683_1609d44a",
         "filename": "ui/src/controller/adb_interfaces.ts",
         "patchSetId": 4
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "77ebfb17_30ad3f14",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-19T16:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6726596_c9efc1f0",
+      "range": {
+        "startLine": 101,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "efb53ca66e36d1907c4208b0b4e02cc2759318eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "860fe1ec_969e6552",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 4
@@ -115,6 +163,30 @@
       "revId": "efb53ca66e36d1907c4208b0b4e02cc2759318eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d382f8b6_3e2b6018",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-19T16:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "860fe1ec_969e6552",
+      "range": {
+        "startLine": 131,
+        "startChar": 28,
+        "endLine": 131,
+        "endChar": 29
+      },
+      "revId": "efb53ca66e36d1907c4208b0b4e02cc2759318eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6bb8629e_0ca5dfcc",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-19T16:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab9ae7c_4e36a6c0",
+      "range": {
+        "startLine": 174,
+        "startChar": 12,
+        "endLine": 174,
+        "endChar": 45
+      },
+      "revId": "efb53ca66e36d1907c4208b0b4e02cc2759318eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c6b1f8c_c8698a5d",
         "filename": "ui/src/controller/adb_socket_controller.ts",
         "patchSetId": 4
@@ -161,6 +257,30 @@
       "revId": "efb53ca66e36d1907c4208b0b4e02cc2759318eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afc1ba1_5709710f",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-19T16:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6b1f8c_c8698a5d",
+      "range": {
+        "startLine": 142,
+        "startChar": 24,
+        "endLine": 142,
+        "endChar": 26
+      },
+      "revId": "efb53ca66e36d1907c4208b0b4e02cc2759318eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
