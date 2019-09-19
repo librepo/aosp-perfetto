@@ -618,6 +618,8 @@ filegroup(
         "src/trace_processor/fuchsia_trace_tokenizer.h",
         "src/trace_processor/fuchsia_trace_utils.cc",
         "src/trace_processor/fuchsia_trace_utils.h",
+        "src/trace_processor/gpu_track_tracker.cc",
+        "src/trace_processor/gpu_track_tracker.h",
         "src/trace_processor/graphics_event_parser.cc",
         "src/trace_processor/graphics_event_parser.h",
         "src/trace_processor/gzip_trace_parser.cc",

@@ -28,6 +28,7 @@ class ArgsTracker;
 class ChunkedTraceReader;
 class ClockTracker;
 class EventTracker;
+class GpuTrackTracker;
 class HeapProfileTracker;
 class ProcessTracker;
 class SliceTracker;
@@ -47,6 +48,7 @@ class TraceProcessorContext {
   Config config;
   std::unique_ptr<TraceStorage> storage;
   std::unique_ptr<VirtualTrackTracker> virtual_track_tracker;
+  std::unique_ptr<GpuTrackTracker> gpu_track_tracker;
   std::unique_ptr<ArgsTracker> args_tracker;
   std::unique_ptr<SliceTracker> slice_tracker;
   std::unique_ptr<ProcessTracker> process_tracker;
