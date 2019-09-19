@@ -23,7 +23,6 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/metatrace_events.h"
-#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/traced/sys_stats_counters.h"
@@ -38,8 +37,8 @@
 #include "src/trace_processor/syscall_tracker.h"
 #include "src/trace_processor/systrace_parser.h"
 #include "src/trace_processor/trace_processor_context.h"
+#include "src/trace_processor/track_tracker.h"
 #include "src/trace_processor/variadic.h"
-#include "src/trace_processor/virtual_track_tracker.h"
 
 #include "perfetto/ext/base/string_writer.h"
 #include "protos/perfetto/common/android_log_constants.pbzero.h"
@@ -1602,15 +1601,8 @@ void ProtoTraceParser::ParseTrackEvent(
 
   ProcessTracker* procs = context_->process_tracker.get();
   TraceStorage* storage = context_->storage.get();
+  TrackTracker* track_tracker = context_->track_tracker.get();
   SliceTracker* slice_tracker = context_->slice_tracker.get();
-
-  uint32_t pid = static_cast<uint32_t>(sequence_state->pid());
-  uint32_t tid = static_cast<uint32_t>(sequence_state->tid());
-  if (legacy_event.has_pid_override())
-    pid = static_cast<uint32_t>(legacy_event.pid_override());
-  if (legacy_event.has_tid_override())
-    tid = static_cast<uint32_t>(legacy_event.tid_override());
-  UniqueTid utid = procs->UpdateThread(tid, pid);
 
   std::vector<uint64_t> category_iids;
   for (auto it = event.category_iids(); it; ++it) {
@@ -1630,7 +1622,7 @@ void ProtoTraceParser::ParseTrackEvent(
         sequence_state->GetInternedDataMap<protos::pbzero::EventCategory>();
     auto cat_view_it = map->find(category_iids[0]);
     if (cat_view_it == map->end()) {
-      context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
+      storage->IncrementStats(stats::track_event_tokenizer_errors);
       PERFETTO_ELOG("Could not find category interning entry for ID %" PRIu64,
                     category_iids[0]);
     } else {
@@ -1658,7 +1650,7 @@ void ProtoTraceParser::ParseTrackEvent(
     for (uint64_t iid : category_iids) {
       auto cat_view_it = map->find(iid);
       if (cat_view_it == map->end()) {
-        context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
+        storage->IncrementStats(stats::track_event_tokenizer_errors);
         PERFETTO_ELOG("Could not find category interning entry for ID %" PRIu64,
                       iid);
         continue;
@@ -1677,7 +1669,7 @@ void ProtoTraceParser::ParseTrackEvent(
     if (!categories.empty())
       category_id = storage->InternString(base::StringView(categories));
   } else {
-    context_->storage->IncrementStats(stats::track_event_parser_errors);
+    storage->IncrementStats(stats::track_event_parser_errors);
     PERFETTO_ELOG("TrackEvent without category");
   }
 
@@ -1691,7 +1683,7 @@ void ProtoTraceParser::ParseTrackEvent(
     auto* map = sequence_state->GetInternedDataMap<protos::pbzero::EventName>();
     auto name_view_it = map->find(name_iid);
     if (name_view_it == map->end()) {
-      context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
+      storage->IncrementStats(stats::track_event_tokenizer_errors);
       PERFETTO_ELOG("Could not find event name interning entry for ID %" PRIu64,
                     name_iid);
     } else {
@@ -1709,6 +1701,96 @@ void ProtoTraceParser::ParseTrackEvent(
     }
   } else if (event.has_name()) {
     name_id = storage->InternString(event.name());
+  }
+
+  // TODO(eseckler): Replace phase with type and remove handling of
+  // legacy_event.phase() once it is no longer used by producers.
+  int32_t phase = 0;
+  if (legacy_event.has_phase()) {
+    phase = legacy_event.phase();
+  } else {
+    switch (event.type()) {
+      case protos::pbzero::TrackEvent::TYPE_SLICE_BEGIN:
+        phase = 'B';
+        break;
+      case protos::pbzero::TrackEvent::TYPE_SLICE_END:
+        phase = 'E';
+        break;
+      case protos::pbzero::TrackEvent::TYPE_INSTANT:
+        phase = 'i';
+        break;
+      default:
+        PERFETTO_FATAL("unexpected event type %d", event.type());
+        return;
+    }
+  }
+
+  // TODO(eseckler): Also consider track_uuid from TrackEventDefaults.
+  uint64_t track_uuid = event.has_track_uuid() ? event.track_uuid() : 0u;
+  TrackId track_id = 0;
+
+  // Determine track from track_uuid specified in either TrackEvent or
+  // TrackEventDefaults. If none is set, fall back to the track specified by the
+  // sequence's (or event's) pid + tid or a default track.
+  if (track_uuid) {
+    base::Optional<TrackId> opt_track_id =
+        track_tracker->GetDescriptorTrack(track_uuid);
+    if (!opt_track_id) {
+      storage->IncrementStats(stats::track_event_parser_errors);
+      PERFETTO_DLOG("TrackEvent with unknown track_uuid %" PRIu64, track_uuid);
+      return;
+    }
+    track_id = *opt_track_id;
+  } else if (sequence_state->pid_and_tid_valid() ||
+             (legacy_event.has_pid_override() &&
+              legacy_event.has_tid_override())) {
+    uint32_t pid = static_cast<uint32_t>(sequence_state->pid());
+    uint32_t tid = static_cast<uint32_t>(sequence_state->tid());
+    if (legacy_event.has_pid_override())
+      pid = static_cast<uint32_t>(legacy_event.pid_override());
+    if (legacy_event.has_tid_override())
+      tid = static_cast<uint32_t>(legacy_event.tid_override());
+
+    UniqueTid utid = procs->UpdateThread(tid, pid);
+    track_id = track_tracker->GetOrCreateDescriptorTrackForThread(utid);
+  } else {
+    track_id = track_tracker->GetOrCreateDefaultDescriptorTrack();
+  }
+
+  base::Optional<UniqueTid> utid;
+  if (storage->track_table().scope(track_id) == TrackScope::kThread) {
+    utid = storage->track_table().scope_utid(track_id);
+  }
+
+  // Get or create tracks for legacy async events (phases b, e, n) based on
+  // legacy event ids.
+  if (phase == 'b' || phase == 'e' || phase == 'n') {
+    int64_t id = 0;
+    VirtualTrackScope vtrack_scope = VirtualTrackScope::kGlobal;
+    UniquePid vtrack_upid = 0;
+    if (legacy_event.has_unscoped_id()) {
+      id = static_cast<int64_t>(legacy_event.unscoped_id());
+    } else if (legacy_event.has_global_id()) {
+      id = static_cast<int64_t>(legacy_event.global_id());
+    } else if (legacy_event.has_local_id()) {
+      if (!utid) {
+        storage->IncrementStats(stats::track_event_parser_errors);
+        PERFETTO_ELOG("TrackEvent with local_id without thread association");
+        return;
+      }
+
+      id = static_cast<int64_t>(legacy_event.local_id());
+      vtrack_scope = VirtualTrackScope::kProcess;
+      vtrack_upid = *storage->GetThread(*utid).upid;
+    }
+
+    StringId id_scope = 0;
+    if (legacy_event.has_id_scope()) {
+      id_scope = storage->InternString(legacy_event.id_scope());
+    }
+
+    track_id = context_->track_tracker->GetOrCreateLegacyAsyncTrack(
+        {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
   }
 
   auto args_callback = [this, &event, &sequence_state, ts, utid](
@@ -1731,48 +1813,16 @@ void ProtoTraceParser::ParseTrackEvent(
 
   using LegacyEvent = protos::pbzero::TrackEvent::LegacyEvent;
 
-  int64_t id = 0;
-  VirtualTrackScope vtrack_scope = VirtualTrackScope::kGlobal;
-  UniquePid vtrack_upid = 0;
-  if (legacy_event.has_unscoped_id()) {
-    id = static_cast<int64_t>(legacy_event.unscoped_id());
-  } else if (legacy_event.has_global_id()) {
-    id = static_cast<int64_t>(legacy_event.global_id());
-  } else if (legacy_event.has_local_id()) {
-    id = static_cast<int64_t>(legacy_event.local_id());
-    vtrack_scope = VirtualTrackScope::kProcess;
-    vtrack_upid = procs->GetOrCreateProcess(pid);
-  }
-
-  StringId id_scope = 0;
-  if (legacy_event.has_id_scope()) {
-    id_scope = storage->InternString(legacy_event.id_scope());
-  }
-
-  int32_t phase = 0;
-  if (legacy_event.has_phase()) {
-    phase = legacy_event.phase();
-  } else {
-    switch (event.type()) {
-      case protos::pbzero::TrackEvent::TYPE_SLICE_BEGIN:
-        phase = 'B';
-        break;
-      case protos::pbzero::TrackEvent::TYPE_SLICE_END:
-        phase = 'E';
-        break;
-      case protos::pbzero::TrackEvent::TYPE_INSTANT:
-        phase = 'i';
-        break;
-      default:
-        PERFETTO_FATAL("unexpected event type %d", event.type());
-        return;
-    }
-  }
-
   switch (static_cast<char>(phase)) {
     case 'B': {  // TRACE_EVENT_PHASE_BEGIN.
+      if (!utid) {
+        storage->IncrementStats(stats::track_event_parser_errors);
+        PERFETTO_ELOG("TrackEvent with phase B without thread association");
+        return;
+      }
+
       auto opt_slice_id = slice_tracker->Begin(
-          ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
+          ts, *utid, RefType::kRefUtid, category_id, name_id, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         PERFETTO_DCHECK(!thread_slices->slice_count() ||
@@ -1785,8 +1835,14 @@ void ProtoTraceParser::ParseTrackEvent(
       break;
     }
     case 'E': {  // TRACE_EVENT_PHASE_END.
+      if (!utid) {
+        storage->IncrementStats(stats::track_event_parser_errors);
+        PERFETTO_ELOG("TrackEvent with phase E without thread association");
+        return;
+      }
+
       auto opt_slice_id = slice_tracker->End(
-          ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
+          ts, *utid, RefType::kRefUtid, category_id, name_id, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         thread_slices->UpdateThreadDeltasForSliceId(opt_slice_id.value(), tts,
@@ -1795,11 +1851,17 @@ void ProtoTraceParser::ParseTrackEvent(
       break;
     }
     case 'X': {  // TRACE_EVENT_PHASE_COMPLETE.
+      if (!utid) {
+        storage->IncrementStats(stats::track_event_parser_errors);
+        PERFETTO_ELOG("TrackEvent with phase X without thread association");
+        return;
+      }
+
       auto duration_ns = legacy_event.duration_us() * 1000;
       if (duration_ns < 0)
         return;
       auto opt_slice_id =
-          slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
+          slice_tracker->Scoped(ts, *utid, RefType::kRefUtid, category_id,
                                 name_id, duration_ns, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
@@ -1823,8 +1885,15 @@ void ProtoTraceParser::ParseTrackEvent(
       switch (legacy_event.instant_event_scope()) {
         case LegacyEvent::SCOPE_UNSPECIFIED:
         case LegacyEvent::SCOPE_THREAD: {
+          if (!utid) {
+            storage->IncrementStats(stats::track_event_parser_errors);
+            PERFETTO_ELOG(
+                "Thread-scoped instant event without thread association");
+            return;
+          }
+
           auto opt_slice_id =
-              slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
+              slice_tracker->Scoped(ts, *utid, RefType::kRefUtid, category_id,
                                     name_id, duration_ns, args_callback);
           if (opt_slice_id.has_value()) {
             auto* thread_slices = storage->mutable_thread_slices();
@@ -1842,7 +1911,14 @@ void ProtoTraceParser::ParseTrackEvent(
           break;
         }
         case LegacyEvent::SCOPE_PROCESS: {
-          slice_tracker->Scoped(ts, procs->GetOrCreateProcess(pid),
+          if (!utid) {
+            storage->IncrementStats(stats::track_event_parser_errors);
+            PERFETTO_ELOG(
+                "Process-scoped instant event without thread association");
+            return;
+          }
+
+          slice_tracker->Scoped(ts, *storage->GetThread(*utid).upid,
                                 RefType::kRefUpid, category_id, name_id,
                                 duration_ns, args_callback);
           break;
@@ -1856,8 +1932,6 @@ void ProtoTraceParser::ParseTrackEvent(
       break;
     }
     case 'b': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_BEGIN
-      TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
-          {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
       auto opt_slice_id =
           slice_tracker->Begin(ts, track_id, RefType::kRefTrack, category_id,
                                name_id, args_callback);
@@ -1875,8 +1949,6 @@ void ProtoTraceParser::ParseTrackEvent(
       break;
     }
     case 'e': {  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_END
-      TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
-          {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
       auto opt_slice_id =
           slice_tracker->End(ts, track_id, RefType::kRefTrack, category_id,
                              name_id, args_callback);
@@ -1892,8 +1964,6 @@ void ProtoTraceParser::ParseTrackEvent(
       // nested underneath their parent slices.
       int64_t duration_ns = 0;
       int64_t tidelta = 0;
-      TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
-          {vtrack_scope, vtrack_upid, id, id_scope}, name_id);
       auto opt_slice_id =
           slice_tracker->Scoped(ts, track_id, RefType::kRefTrack, category_id,
                                 name_id, duration_ns, args_callback);
@@ -1913,6 +1983,13 @@ void ProtoTraceParser::ParseTrackEvent(
       NullTermStringView event_name = storage->GetString(name_id);
       PERFETTO_DCHECK(event_name.data());
       if (strcmp(event_name.c_str(), "thread_name") == 0) {
+        if (!utid) {
+          storage->IncrementStats(stats::track_event_parser_errors);
+          PERFETTO_ELOG(
+              "thread_name metadata event without thread association");
+          return;
+        }
+
         auto it = event.debug_annotations();
         if (!it)
           break;
@@ -1921,11 +1998,20 @@ void ProtoTraceParser::ParseTrackEvent(
         auto thread_name = annotation.string_value();
         if (!thread_name.size)
           break;
-        auto thread_name_id = context_->storage->InternString(thread_name);
-        procs->UpdateThreadName(tid, thread_name_id);
+        auto thread_name_id = storage->InternString(thread_name);
+
+        TraceStorage::Thread* thread = storage->GetMutableThread(*utid);
+        thread->name_id = thread_name_id;
         break;
       }
       if (strcmp(event_name.c_str(), "process_name") == 0) {
+        if (!utid) {
+          storage->IncrementStats(stats::track_event_parser_errors);
+          PERFETTO_ELOG(
+              "process_name metadata event without thread association");
+          return;
+        }
+
         auto it = event.debug_annotations();
         if (!it)
           break;
@@ -1934,7 +2020,11 @@ void ProtoTraceParser::ParseTrackEvent(
         auto process_name = annotation.string_value();
         if (!process_name.size)
           break;
-        procs->SetProcessMetadata(pid, base::nullopt, process_name);
+        auto process_name_id = storage->InternString(process_name);
+
+        UniquePid upid = *storage->GetThread(*utid).upid;
+        TraceStorage::Process* process = storage->GetMutableProcess(upid);
+        process->name_id = process_name_id;
         break;
       }
       // Other metadata events are proxied via the raw table for JSON export.
@@ -1954,15 +2044,21 @@ void ProtoTraceParser::ParseLegacyEventAsRawEvent(
     int64_t ts,
     int64_t tts,
     int64_t ticount,
-    UniqueTid utid,
+    base::Optional<UniqueTid> utid,
     StringId category_id,
     StringId name_id,
     const protos::pbzero::TrackEvent::LegacyEvent::Decoder& legacy_event,
     SliceTracker::SetArgsCallback args_callback) {
   using LegacyEvent = protos::pbzero::TrackEvent::LegacyEvent;
 
+  if (!utid) {
+    context_->storage->IncrementStats(stats::track_event_parser_errors);
+    PERFETTO_ELOG("raw legacy event without thread association");
+    return;
+  }
+
   RowId row_id = context_->storage->mutable_raw_events()->AddRawEvent(
-      ts, raw_legacy_event_id_, 0, utid);
+      ts, raw_legacy_event_id_, 0, *utid);
   ArgsTracker args(context_);
   args.AddArg(row_id, legacy_event_category_key_id_,
               legacy_event_category_key_id_, Variadic::String(category_id));
@@ -2269,9 +2365,15 @@ void ProtoTraceParser::ParseLogMessage(
     ConstBytes blob,
     ProtoIncrementalState::PacketSequenceState* sequence_state,
     int64_t ts,
-    uint32_t utid,
+    base::Optional<UniqueTid> utid,
     ArgsTracker* args_tracker,
     RowId row) {
+  if (!utid) {
+    context_->storage->IncrementStats(stats::track_event_parser_errors);
+    PERFETTO_ELOG("LogMessage without thread association");
+    return;
+  }
+
   protos::pbzero::LogMessage::Decoder message(blob.data, blob.size);
 
   TraceStorage* storage = context_->storage.get();
@@ -2303,7 +2405,7 @@ void ProtoTraceParser::ParseLogMessage(
   // TODO(nicomazz): LogMessage also contains the source of the message (file
   // and line number). Android logs doesn't support this so far.
   context_->storage->mutable_android_log()->AddLogEvent(
-      ts, utid,
+      ts, *utid,
       /*priority*/ 0,
       /*tag_id*/ 0,  // TODO(nicomazz): Abuse tag_id to display
                      // "file_name:line_number".
