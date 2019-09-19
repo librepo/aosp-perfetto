@@ -19,9 +19,9 @@
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/event_tracker.h"
+#include "src/trace_processor/gpu_track_tracker.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/trace_processor_context.h"
-#include "src/trace_processor/virtual_track_tracker.h"
 
 #include "protos/perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/android/graphics_frame_event.pbzero.h"
@@ -260,16 +260,11 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
   const uint32_t frame_number =
       event.has_frame_number() ? event.frame_number() : 0;
 
-  const TrackId track_id = context_->virtual_track_tracker->GetOrCreateTrack(
-      {VirtualTrackScope::kGlobal, 0 /* upid */, track_name_id.id,
-       graphics_event_scope_id_},
-      track_name_id);
-
-  context_->storage->mutable_gpu_track_table()->Insert(
-      tables::GpuTrackTable::Row(track_id, graphics_event_scope_id_));
+  const TrackId track_id = context_->gpu_track_tracker->GetOrCreateTrack(
+      {graphics_event_scope_id_, track_name_id, 0 /* context */});
 
   const auto slice_id = context_->slice_tracker->Scoped(
-      timestamp, track_id, RefType::kRefTrack, 0 /* cat */, event_name_id,
+      timestamp, track_id, RefType::kRefGpuId, 0 /* cat */, event_name_id,
       duration, [this, layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
         args_tracker->AddArg(row_id, layer_name_key_id_, layer_name_key_id_,
                              Variadic::String(layer_name_id));

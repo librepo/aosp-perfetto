@@ -35,6 +35,7 @@
 #include "src/trace_processor/cpu_profile_stack_sample_table.h"
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/forwarding_trace_parser.h"
+#include "src/trace_processor/gpu_track_tracker.h"
 #include "src/trace_processor/heap_profile_allocation_table.h"
 #include "src/trace_processor/heap_profile_tracker.h"
 #include "src/trace_processor/instants_table.h"
@@ -265,6 +266,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   context_.config = cfg;
   context_.storage.reset(new TraceStorage());
   context_.virtual_track_tracker.reset(new VirtualTrackTracker(&context_));
+  context_.gpu_track_tracker.reset(new GpuTrackTracker(&context_));
   context_.args_tracker.reset(new ArgsTracker(&context_));
   context_.slice_tracker.reset(new SliceTracker(&context_));
   context_.event_tracker.reset(new EventTracker(&context_));
