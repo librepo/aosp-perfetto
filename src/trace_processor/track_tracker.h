@@ -48,6 +48,25 @@ class TrackTracker {
   TrackId InternAsyncTrack(const tables::AsyncTrackTable::Row& row,
                            StringId source_scope = kNullStringId);
 
+  // Create or update the track for the TrackDescriptor with the given |uuid|.
+  // Optionally, associate the track with a process or thread.
+  TrackId UpdateDescriptorTrack(uint64_t uuid,
+                                StringId name,
+                                base::Optional<UniquePid> upid,
+                                base::Optional<UniqueTid> utid);
+
+  // Returns the ID of the track for the TrackDescriptor with the given |uuid|.
+  // Returns nullopt if no TrackDescriptor with this |uuid| has been parsed yet.
+  base::Optional<TrackId> GetDescriptorTrack(uint64_t uuid) const;
+
+  // Returns the ID of the TrackDescriptor track associated with the given utid.
+  // If the trace contained multiple tracks associated with the utid, the first
+  // created track is returned. Creates a new track if no such track exists.
+  TrackId GetOrCreateDescriptorTrackForThread(UniqueTid utid);
+
+  // Returns the ID of the implicit trace-global default TrackDescriptor track.
+  TrackId GetOrCreateDefaultDescriptorTrack();
+
  private:
   struct TrackScopeTuple {
     // The type of the track.
@@ -72,8 +91,13 @@ class TrackTracker {
     }
   };
 
+  static constexpr TrackId kDefaultDescriptorTrackUuid = 0u;
+
   std::map<TrackScopeTuple, TrackId> tracks_;
+  std::map<UniqueTid, TrackId> descriptor_tracks_by_utid_;
+
   TraceProcessorContext* const context_;
+  StringId default_descriptor_track_name_id_;
 };
 
 }  // namespace trace_processor

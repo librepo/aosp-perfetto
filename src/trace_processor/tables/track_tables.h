@@ -27,7 +27,8 @@ namespace tables {
 #define PERFETTO_TP_TRACK_TABLE_DEF(NAME, PARENT, C) \
   NAME(TrackTable, "track")                          \
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                  \
-  C(StringPool::Id, name)
+  C(StringPool::Id, name)                            \
+  C(base::Optional<int64_t>, descriptor_uuid)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
 
@@ -42,6 +43,13 @@ PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
   C(base::Optional<uint32_t>, upid)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_SCOPED_TRACK_TABLE_DEF);
+
+#define PERFETTO_TP_THREAD_TRACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(ThreadTrackTable, "thread_track")                    \
+  PARENT(PERFETTO_TP_SCOPED_TRACK_TABLE_DEF, C)             \
+  C(base::Optional<uint32_t>, utid)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_THREAD_TRACK_TABLE_DEF);
 
 #define PERFETTO_TP_ASYNC_TRACK_TABLE_DEF(NAME, PARENT, C) \
   NAME(AsyncTrackTable, "async_track")                     \
