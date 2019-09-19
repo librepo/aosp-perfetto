@@ -127,7 +127,7 @@ export class AdbSocketConsumerPort extends RpcConsumerPort {
 
   async listenForMessages() {
     this.socket = await this.adb.socket('/dev/socket/traced_consumer');
-    this.socket.onData = (_str, newData) => this.handleReceivedData(newData);
+    this.socket.onData = (newData) => this.handleReceivedData(newData);
     this.socket.onClose = () => this.state = State.DISCONNECTED;
   }
 

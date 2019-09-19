@@ -27,7 +27,7 @@ export interface Adb {
 export interface AdbStream {
   write(msg: string|Uint8Array): Promise<void>;
   onMessage(message: AdbMsg): void;
-  onData: (str: string, raw: Uint8Array) => void;
+  onData: (raw: Uint8Array) => void;
   close(): void;
 
   onConnect: VoidCallback;
@@ -57,7 +57,7 @@ export class MockAdb implements Adb {
 }
 
 export class MockAdbStream implements AdbStream {
-  onData = (_: string, __: Uint8Array) => {};
+  onData = (_: Uint8Array) => {};
   onConnect = () => {};
   onClose = () => {};
   onMessage = (_: AdbMsg) => {};
