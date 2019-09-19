@@ -29,33 +29,40 @@ perfetto_host_executable("ftrace_proto_gen") {
   ]
 }
 
-perfetto_unittest_source_set("unittests") {
-  testonly = true
-  deps = [
-    ":lib",
-    "../../gn:default_deps",
-    "../../gn:gtest_and_gmock",
-    "../../gn:protobuf_full",
-  ]
-  sources = [
-    "ftrace_proto_gen_unittest.cc",
-  ]
-}
+if (current_toolchain == host_toolchain) {
+  perfetto_unittest_source_set("unittests") {
+    testonly = true
+    deps = [
+      ":lib",
+      "../../gn:default_deps",
+      "../../gn:gtest_and_gmock",
+      "../../gn:protobuf_full",
+    ]
+    sources = [
+      "ftrace_proto_gen_unittest.cc",
+    ]
+  }
 
-source_set("lib") {
-  testonly = true
-  sources = [
-    "ftrace_descriptor_gen.cc",
-    "ftrace_descriptor_gen.h",
-    "ftrace_proto_gen.cc",
-    "ftrace_proto_gen.h",
-    "proto_gen_utils.cc",
-    "proto_gen_utils.h",
-  ]
-  deps = [
-    "../../gn:default_deps",
-    "../../gn:protobuf_full",
-    "../../src/base",
-    "../../src/traced/probes/ftrace:format_parser",
-  ]
+  source_set("lib") {
+    testonly = true
+    sources = [
+      "ftrace_descriptor_gen.cc",
+      "ftrace_descriptor_gen.h",
+      "ftrace_proto_gen.cc",
+      "ftrace_proto_gen.h",
+      "proto_gen_utils.cc",
+      "proto_gen_utils.h",
+    ]
+    deps = [
+      "../../gn:default_deps",
+      "../../gn:protobuf_full",
+      "../../src/base",
+      "../../src/traced/probes/ftrace:format_parser",
+    ]
+  }
+} else {
+  group("lib") {
+  }
+  group("unittests") {
+  }
 }

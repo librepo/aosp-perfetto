@@ -38,7 +38,7 @@ template("perfetto_host_executable") {
       _host_target = ":$target_name($host_toolchain)"
       _testonly = defined(invoker.testonly) && invoker.testonly
       if (perfetto_build_with_embedder) {
-        # Don't copy anythin in Chromium, just add a dependency to the host
+        # Don't copy anything in Chromium, just add a dependency to the host
         # target. V8 and other GN embedder builds. This causes problems on
         # some bot (see crbug.com/1002599).
         group(target_name) {
