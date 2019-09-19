@@ -71,6 +71,6 @@ cc_library(
         "ext/misc/percentile.c",
     ],
     copts = sqlite_copts,
-    includes = include_sqlite,
+    deps = [ "@perfetto_dep_sqlite//:sqlite" ],
     visibility = ["//visibility:public"],
 )
