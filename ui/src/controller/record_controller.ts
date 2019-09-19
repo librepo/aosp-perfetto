@@ -499,6 +499,10 @@ export class RecordController extends Controller<'main'> implements Consumer {
   stopRecordTrace() {
     if (this.bufferUpdateInterval) clearInterval(this.bufferUpdateInterval);
     this.consumerPort.disableTracing({});
+    if (this.app.state.recordingCancelled) {
+      globals.dispatch(
+          Actions.setRecordingStatus({status: 'Recording interrupted.'}));
+    }
   }
 
   scheduleBufferUpdateRequests() {
@@ -535,6 +539,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
   onTraceComplete() {
     this.consumerPort.freeBuffers({});
     globals.dispatch(Actions.setRecordingStatus({status: undefined}));
+    if (globals.state.recordingCancelled) return;
     const trace = this.generateTrace();
     globals.dispatch(Actions.openTraceFromBuffer({buffer: trace.buffer}));
     this.traceBuffer = [];
