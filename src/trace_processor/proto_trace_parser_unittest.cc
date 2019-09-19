@@ -20,6 +20,7 @@
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/event_tracker.h"
+#include "src/trace_processor/gpu_track_tracker.h"
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/proto_trace_parser.h"
@@ -191,6 +192,7 @@ class ProtoTraceParserTest : public ::testing::Test {
     storage_ = new NiceMock<MockTraceStorage>();
     context_.storage.reset(storage_);
     context_.virtual_track_tracker.reset(new VirtualTrackTracker(&context_));
+    context_.gpu_track_tracker.reset(new GpuTrackTracker(&context_));
     context_.args_tracker.reset(new ArgsTracker(&context_));
     event_ = new MockEventTracker(&context_);
     context_.event_tracker.reset(event_);
