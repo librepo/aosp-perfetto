@@ -164,7 +164,7 @@ class BazelLabel(object):
             if isinstance(edep, list):
               res += ' + [\n'
               for inner_dep in edep:
-                res += '%s    "%s"\n' % (indent, inner_dep)
+                res += '        "%s",\n' % inner_dep
               res += '    ]'
             else:
               res += ' +\n%s%s' % (indent, edep)
@@ -264,8 +264,9 @@ def gen_target(gn_target):
     # |source_sets| contains the transitive set of source_set deps.
     for trans_dep in gn_target.source_set_deps:
       name = ':' + get_bazel_label_name(trans_dep)
-      if name.startswith(
-          ':include_perfetto_') and gn_target.type != 'executable':
+      if (name.startswith(
+          ':include_perfetto_') or name.startswith(
+              ':tools_')) and gn_target.type != 'executable':
         label.hdrs += [name]
       else:
         label.srcs += [name]
@@ -328,7 +329,7 @@ load(
     "perfetto_gensignature_internal_only",
 )
 
-package(default_visibility = ["//visibility:private"])
+package(default_visibility = ["@perfetto//:__subpackages__"])
 
 licenses(["notice"])  # Apache 2.0
 
