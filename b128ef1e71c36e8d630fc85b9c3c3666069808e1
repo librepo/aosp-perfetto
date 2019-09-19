@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "97487ad3_2765b053",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-09-19T00:12:46Z",
+      "side": 1,
+      "message": "Hm the issue with having 2 functions is that the code that calls this can\u0027t share the same behavior. I\u0027d have to split the caller into 2 functions, 1 arg template InternString\u003ctype\u003e() and 2 arg template InternString\u003ctype, field\u003e(). So, I could just set the name to default here.\n\nBut, I do not want to do this either because I want the user to think about the field name before using default here. We do not want similar error in future that user just assumes type is enough. Here all the users know that there is only one field with this type and only then call with DefaultName.\n\nwdyt?",
+      "parentUuid": "9bb24e6a_b19b84af",
+      "revId": "b128ef1e71c36e8d630fc85b9c3c3666069808e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a84e8654_fa7ea2a7",
         "filename": "src/trace_processor/stack_profile_tracker.h",
         "patchSetId": 1
@@ -57,6 +75,30 @@
       "revId": "b128ef1e71c36e8d630fc85b9c3c3666069808e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d491f6d3_651710cc",
+        "filename": "src/trace_processor/stack_profile_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-09-19T00:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84e8654_fa7ea2a7",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "b128ef1e71c36e8d630fc85b9c3c3666069808e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
