@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "943cb3fe_fd73d2a9",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-19T08:52:00Z",
+      "side": 1,
+      "message": "nit: additional new line above?",
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f34d780_7d7c4659",
+        "filename": "src/trace_processor/track_tracker.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-19T08:52:00Z",
+      "side": 1,
+      "message": "nit: enum for this instead? or just store upid directly instead of scope + scope_id?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
