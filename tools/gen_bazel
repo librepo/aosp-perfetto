@@ -164,7 +164,7 @@ class BazelLabel(object):
             if isinstance(edep, list):
               res += ' + [\n'
               for inner_dep in edep:
-                res += '%s    "%s"\n' % (indent, inner_dep)
+                res += '        "%s",\n' % inner_dep
               res += '    ]'
             else:
               res += ' +\n%s%s' % (indent, edep)
@@ -267,6 +267,11 @@ def gen_target(gn_target):
       if name.startswith(
           ':include_perfetto_') and gn_target.type != 'executable':
         label.hdrs += [name]
+      elif name.startswith(':tools_') and  gn_target.type != 'executable':
+        # TODO(lalitm): this is a hack for gperf symbolization code and
+        # should be removed when we sort that out.
+        label.hdrs += [name]
+        label.srcs += [name]
       else:
         label.srcs += [name]
     for dep in gn_target.deps:
@@ -328,7 +333,7 @@ load(
     "perfetto_gensignature_internal_only",
 )
 
-package(default_visibility = ["//visibility:private"])
+package(default_visibility = ["@perfetto//:__subpackages__"])
 
 licenses(["notice"])  # Apache 2.0
 
