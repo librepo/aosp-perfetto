@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5552a153_09ae81fc",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-19T20:09:15Z",
+      "side": 1,
+      "message": "For that to work, TrackTracker will have to also insert the track into the gpu_track table.  So the API will need some way to determine which table to insert it in.\n\nHowever, even if you do that, there may be additional information we need to add to the specialized track.  Which means the API need to also accept a GpuTrackTable::Row or a callback that generates the GpuTrackTable::Row.  Maybe a templated function could work?\n\nIn general, I think the SourceIdTuple could be different for each track specialization.  If there are more users of this, a longer term solution may be to automatically create a custom track_tracker in the macro that creates the table.\n\nFor now, I think this is fine and we can create a gpu_track_tracker to work with this.",
+      "parentUuid": "c052d0da_e2017b04",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "943cb3fe_fd73d2a9",
         "filename": "src/trace_processor/tables/macros_internal.h",
         "patchSetId": 16
@@ -107,6 +131,52 @@
       "writtenOn": "2019-09-19T08:52:00Z",
       "side": 1,
       "message": "nit: additional new line above?",
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3141e060_da4f6de1",
+        "filename": "src/trace_processor/tables/track_tables.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-19T20:09:15Z",
+      "side": 1,
+      "message": "It\u0027s odd to me that there are custom columns in the generic table.  Is this just a temporary transition until everyone has their custom tables?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9248b05c_d70e326f",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-19T20:09:15Z",
+      "side": 1,
+      "message": "Because it maps all the different fields to source_id, this would mean a track with gpu_hwqueue_id can have the same tuple as one with graphics_frame_id.\nThis can be solved if we also use the \u0027source_scope\u0027, but the header says it\u0027s only for Chrome legacy tracks.\nOr maybe the intention is to use \u0027type\u0027, but I am not sure what \u0027type\u0027 is really intended for and this CL doesn\u0027t seem to be using it at the moment.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 10
+      },
       "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
