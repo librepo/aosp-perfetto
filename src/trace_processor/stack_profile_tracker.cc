@@ -38,7 +38,8 @@ void StackProfileTracker::AddString(SourceStringId id, StringId str) {
 int64_t StackProfileTracker::AddMapping(SourceMappingId id,
                                         const SourceMapping& mapping,
                                         const InternLookup* intern_lookup) {
-  auto opt_name_id = FindString(mapping.name_id, intern_lookup);
+  auto opt_name_id = FindString(mapping.name_id, intern_lookup,
+                                InternedStringType::kMappingPath);
   if (!opt_name_id) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     PERFETTO_DFATAL("Invalid string.");
@@ -46,7 +47,8 @@ int64_t StackProfileTracker::AddMapping(SourceMappingId id,
   }
   const StringId name_id = opt_name_id.value();
 
-  auto opt_build_id = FindString(mapping.build_id, intern_lookup);
+  auto opt_build_id =
+      FindString(mapping.build_id, intern_lookup, InternedStringType::kBuildId);
   if (!opt_build_id) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     PERFETTO_DFATAL("Invalid string.");
@@ -86,7 +88,8 @@ int64_t StackProfileTracker::AddMapping(SourceMappingId id,
 int64_t StackProfileTracker::AddFrame(SourceFrameId id,
                                       const SourceFrame& frame,
                                       const InternLookup* intern_lookup) {
-  auto opt_str_id = FindString(frame.name_id, intern_lookup);
+  auto opt_str_id = FindString(frame.name_id, intern_lookup,
+                               InternedStringType::kFunctionName);
   if (!opt_str_id) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     PERFETTO_DFATAL("Invalid string.");
@@ -170,7 +173,8 @@ int64_t StackProfileTracker::GetDatabaseFrameIdForTesting(
 
 base::Optional<StringId> StackProfileTracker::FindString(
     SourceStringId id,
-    const InternLookup* intern_lookup) {
+    const InternLookup* intern_lookup,
+    StackProfileTracker::InternedStringType type) {
   base::Optional<StringId> res;
   if (id == 0) {
     res = empty_;
@@ -180,7 +184,7 @@ base::Optional<StringId> StackProfileTracker::FindString(
   auto it = string_map_.find(id);
   if (it == string_map_.end()) {
     if (intern_lookup) {
-      auto interned_str = intern_lookup->GetString(id);
+      auto interned_str = intern_lookup->GetString(id, type);
       if (interned_str)
         return interned_str;
     }
@@ -274,6 +278,7 @@ void StackProfileTracker::SetFrameSymbol(SourceFrameId source_frame_id,
     PERFETTO_DFATAL_OR_ELOG("Unknown frame iid %" PRIu64 " in symbols.",
                             source_frame_id);
   }
+
   size_t frame_row = static_cast<size_t>(*maybe_frame_row);
   context_->storage->mutable_stack_profile_frames()->SetSymbolSetId(
       frame_row, symbol_set_id);
