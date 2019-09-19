@@ -896,10 +896,19 @@ function recordMenu(routePage: string) {
           m('i.material-icons', 'laptop_chromebook'),
           m('.title', 'Chrome'),
           m('.sub', 'Chrome traces')));
+  const recInProgress = globals.state.recordingInProgress;
 
   return m(
       '.record-menu',
-      {onclick: () => globals.rafScheduler.scheduleFullRedraw()},
+      {
+        class: recInProgress ? 'disabled' : '',
+        onclick: (): boolean => {
+          // Disable the left record menu if the recording is in progress.
+          if (recInProgress) return false;  // Ignore the click.
+          globals.rafScheduler.scheduleFullRedraw();
+          return true;
+        }
+      },
       m('header', 'Trace config'),
       m('ul',
         m('a[href="#!/record?p=buffers"]',
@@ -975,6 +984,7 @@ export const RecordPage = createPage({
 
     return m(
         '.record-page',
+        globals.state.recordingInProgress ? m('.hider') : [],
         m('.record-container', RecordHeader(), recordMenu(routePage), pages));
   }
 });

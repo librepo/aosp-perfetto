@@ -461,7 +461,7 @@ export class Sidebar implements m.ClassComponent {
           m('.section-content', m('ul', videoVdomItems))));
     }
     return m(
-        'nav.sidebar',
+        `nav.sidebar${globals.state.recordingInProgress ? '.disabled' : ''}`,
         {
           class: globals.frontendLocalState.sidebarVisible ? 'show-sidebar' :
                                                              'hide-sidebar'
