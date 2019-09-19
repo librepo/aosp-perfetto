@@ -83,6 +83,8 @@ source_set("lib") {
     "fuchsia_trace_tokenizer.h",
     "fuchsia_trace_utils.cc",
     "fuchsia_trace_utils.h",
+    "gpu_track_tracker.cc",
+    "gpu_track_tracker.h",
     "graphics_event_parser.cc",
     "graphics_event_parser.h",
     "gzip_trace_parser.cc",
