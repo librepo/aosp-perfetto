@@ -164,7 +164,7 @@ class BazelLabel(object):
             if isinstance(edep, list):
               res += ' + [\n'
               for inner_dep in edep:
-                res += '%s    "%s"\n' % (indent, inner_dep)
+                res += '        "%s",\n' % inner_dep
               res += '    ]'
             else:
               res += ' +\n%s%s' % (indent, edep)
@@ -328,7 +328,7 @@ load(
     "perfetto_gensignature_internal_only",
 )
 
-package(default_visibility = ["//visibility:private"])
+package(default_visibility = ["@perfetto//:__subpackages__"])
 
 licenses(["notice"])  # Apache 2.0
 
