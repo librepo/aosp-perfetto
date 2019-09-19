@@ -91,7 +91,7 @@ external_deps = {
     '//gn:zlib': ['PERFETTO_CONFIG.deps.zlib'],
     '//gn/standalone:gen_git_revision': [],
     '//src/trace_processor/metrics:gen_merged_sql_metrics': [
-        '[ ":cc_merged_sql_metrics" ]'
+        [":cc_merged_sql_metrics"]
     ]
 }
 
@@ -150,12 +150,23 @@ class BazelLabel(object):
         res += '"%s",\n' % v
       elif isinstance(v, list):
         res += '[\n'
+        if k == 'deps' and len(self.external_deps) > 1:
+          indent = '           '
+        else:
+          indent = '    '
         for entry in v:
-          res += '        "%s",\n' % entry
-        res += '    ]'
-        if k == 'deps':
-          for edep in self.external_deps:
-            res += '\n    + %s' % edep
+          res += '%s    "%s",\n' % (indent, entry)
+        res += '%s]' % indent
+        if k == 'deps' and self.external_deps:
+          res += ' + %s' % self.external_deps[0]
+          for edep in self.external_deps[1:]:
+            if isinstance(edep, list):
+              res += ' + [\n'
+              for inner_dep in edep:
+                res += '%s    %s\n' % (indent, inner_dep)
+              res += '    ]'
+            else:
+              res += ' +\n%s%s' % (indent, edep)
         res += ',\n'
       else:
         raise Error('Unsupported value %s', type(v))

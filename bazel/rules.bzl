@@ -56,6 +56,18 @@ def perfetto_cc_proto_library(**kwargs):
     if not _rule_override("cc_proto_library", **kwargs):
         native.cc_proto_library(**kwargs)
 
+def perfetto_java_proto_library(**kwargs):
+    if not _rule_override("java_proto_library", **kwargs):
+        native.java_proto_library(**kwargs)
+
+# +----------------------------------------------------------------------------+
+# | Misc rules.                                                                |
+# +----------------------------------------------------------------------------+
+
+def perfetto_gensignature(**kwargs):
+    if not _rule_override("gensignature", **kwargs):
+        native.gensignature(**kwargs)
+
 # Generates .pbzero.{cc,h} from .proto(s). We deliberately do NOT generate
 # conventional .pb.{cc,h} from here as protozero gen sources do not have any
 # dependency on libprotobuf.
