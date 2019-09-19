@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "4e5b7341_09f982c5",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-19T20:23:58Z",
+      "side": 1,
+      "message": "I did mean to create a InternGpuTrack function in track_tracker - I really want to avoid having many track_tracker classes as that really doesn\u0027t scale.",
+      "parentUuid": "5552a153_09ae81fc",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "943cb3fe_fd73d2a9",
         "filename": "src/trace_processor/tables/macros_internal.h",
         "patchSetId": 16
@@ -160,6 +184,30 @@
     },
     {
       "key": {
+        "uuid": "251763dd_ac83b7aa",
+        "filename": "src/trace_processor/tables/track_tables.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-19T20:23:58Z",
+      "side": 1,
+      "message": "This is intended. I\u0027m going to write a doc about all the tables and how we want the end state to look but for now, the reason we put the columns here is to avoid creating n new tables (and thus n functions in track_tracker) when there are few columns. As the number of columns grows, that\u0027s when you split it off into your own table.",
+      "parentUuid": "3141e060_da4f6de1",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9248b05c_d70e326f",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 16
@@ -171,6 +219,30 @@
       "writtenOn": "2019-09-19T20:09:15Z",
       "side": 1,
       "message": "Because it maps all the different fields to source_id, this would mean a track with gpu_hwqueue_id can have the same tuple as one with graphics_frame_id.\nThis can be solved if we also use the \u0027source_scope\u0027, but the header says it\u0027s only for Chrome legacy tracks.\nOr maybe the intention is to use \u0027type\u0027, but I am not sure what \u0027type\u0027 is really intended for and this CL doesn\u0027t seem to be using it at the moment.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23d1b5c8_4aeb2c0d",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-19T20:23:58Z",
+      "side": 1,
+      "message": "\"type\" is the the most specific table that you inserted the row into. That\u0027s how we\u0027re able to distinguish the table a row came from.\n\nHaving said that, you\u0027re absolutely right - because all the columns are at the level of async_table, this wouldn\u0027t work. I have to rethink this CL a bit more.",
+      "parentUuid": "9248b05c_d70e326f",
       "range": {
         "startLine": 34,
         "startChar": 0,
