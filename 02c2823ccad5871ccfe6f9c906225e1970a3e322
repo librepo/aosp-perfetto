@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "11ff18b4_973289f7",
+        "filename": "src/trace_processor/graphics_frame_event_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-19T18:54:12Z",
+      "side": 1,
+      "message": "One problem I have noticed is that this code here is always add a new row even if it already exist, which is partly why aosp/1124339 was created.  Can the InternAsyncTrack provides some way to tell whether the track was newly created?\n\nThe alternative would be for us to create a table of all the created tracks, which is fine by us if that\u0027s what you preferred.  It\u0027s just less efficient.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "943cb3fe_fd73d2a9",
         "filename": "src/trace_processor/tables/macros_internal.h",
         "patchSetId": 16
