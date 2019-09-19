@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4cb839c1_2f64567a",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-19T11:25:44Z",
+      "side": 1,
+      "message": "We don\u0027t know when cancel is pressed, because no messages are sent back in this case",
+      "parentUuid": "de594b6e_f1c201a1",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "763a7954791a660582227a4c40dccadf33421eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d78077d6_b826cf36",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-19T08:18:14Z",
       "side": 1,
       "message": "should also update the status shown in the UI in this case.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 53
+      },
+      "revId": "763a7954791a660582227a4c40dccadf33421eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1e16ac_42cb3d67",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-19T11:25:44Z",
+      "side": 1,
+      "message": "The ui should already have the correct error message (like \u0027recording cancelled\u0027, or the error message)",
+      "parentUuid": "d78077d6_b826cf36",
       "range": {
         "startLine": 80,
         "startChar": 0,
