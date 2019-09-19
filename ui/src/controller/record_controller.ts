@@ -497,6 +497,10 @@ export class RecordController extends Controller<'main'> implements Consumer {
   stopRecordTrace() {
     if (this.bufferUpdateInterval) clearInterval(this.bufferUpdateInterval);
     this.consumerPort.disableTracing({});
+    if (this.app.state.recordingCancelled) {
+      globals.dispatch(
+          Actions.setRecordingStatus({status: 'Recording interrupted.'}));
+    }
   }
 
   scheduleBufferUpdateRequests() {
@@ -533,16 +537,11 @@ export class RecordController extends Controller<'main'> implements Consumer {
   onTraceComplete() {
     this.consumerPort.freeBuffers({});
     globals.dispatch(Actions.setRecordingStatus({status: undefined}));
-    if (globals.state.recordingCancelled) {
-      globals.dispatch(
-          Actions.setLastRecordingError({error: 'Recording cancelled.'}));
-      return;
-    }
+    if (globals.state.recordingCancelled) return;
     const trace = ungzip(stringToUint8Array(this.traceBuffer));
     globals.dispatch(Actions.openTraceFromBuffer({buffer: trace.buffer}));
     this.traceBuffer = '';
   }
-
 
   getBufferUsagePercentage(data: GetTraceStatsResponse): number {
     if (!data.traceStats || !data.traceStats.bufferStats) return 0.0;

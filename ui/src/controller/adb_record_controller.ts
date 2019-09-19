@@ -37,6 +37,7 @@ export class AdbConsumerPort extends RpcConsumerPort {
   private adb: Adb;
   private device: USBDevice|undefined = undefined;
   private recordShell?: AdbStream;
+  private tracingDisabled = false;
 
   constructor(adb: Adb, consumerPortListener: Consumer) {
     super(consumerPortListener);
@@ -66,6 +67,7 @@ export class AdbConsumerPort extends RpcConsumerPort {
   async enableTracing(enableTracingProto: Uint8Array) {
     try {
       console.assert(this.state === AdbState.READY);
+      this.tracingDisabled = false;
       this.device = await this.findDevice();
 
       if (this.device === undefined) {
@@ -75,6 +77,14 @@ export class AdbConsumerPort extends RpcConsumerPort {
       this.sendStatus(
           'Check the screen of your device and allow USB debugging.');
       await this.adb.connect(this.device);
+
+      // The recording can have been cancelled during the adb authorization.
+      if (!globals.state.recordingInProgress || this.tracingDisabled) {
+        this.sendErrorMessage(
+            'Recording not in progress after adb authorization.');
+        return;
+      }
+
       const traceConfigProto = extractTraceConfig(enableTracingProto);
 
       if (!traceConfigProto) {
@@ -149,15 +159,18 @@ export class AdbConsumerPort extends RpcConsumerPort {
     };
   }
 
-  // TODO(nicomazz): Implement cancel/reset recording.
   async disableTracing() {
-    console.assert(this.recordShell !== undefined);
+    this.sendStatus('Recording stopped.');
+
     if (!this.recordShell) return;
+    this.tracingDisabled = true;
 
     // We are not using 'pidof perfetto' so that we can use more filters. 'ps -u
     // shell' is meant to catch processes started from shell, so if there are
     // other ongoing tracing sessions started by others, we are not killing
     // them.
+    // TODO(nicomazz): If the enforcing is disabled, this will fail because the
+    // process is not started from shell but from root.
     const pid = await this.adb.shellOutputAsString(
         `ps -u shell | grep perfetto | awk '{print $2}'`);
     if (pid.length === 0 || isNaN(Number(pid))) {
