@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55868683_1609d44a",
+        "filename": "ui/src/controller/adb_interfaces.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-19T11:57:21Z",
+      "side": 1,
+      "message": "nit: move this down to onConnect/onClose, since it\u0027s a member variable (callback) rather than a method of this class",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "efb53ca66e36d1907c4208b0b4e02cc2759318eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
