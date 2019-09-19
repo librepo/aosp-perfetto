@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "047b9ade_833498a0",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-19T10:43:57Z",
+      "side": 1,
+      "message": "Btw, why does this require a lookup? Will we not have the same #rows in children and parent tables anymore?",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 79
+      },
+      "revId": "02c2823ccad5871ccfe6f9c906225e1970a3e322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "943cb3fe_fd73d2a9",
         "filename": "src/trace_processor/tables/macros_internal.h",
         "patchSetId": 16
