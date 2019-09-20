@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c946677b_d84197f4",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T17:19:16Z",
+      "side": 1,
+      "message": "nit: [] is not closed. Maybe use PID as a meta-var instead of \u003cvalue\u003e\n\n[-- pid PID]",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e149528_b1a2a1b8",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T17:19:16Z",
+      "side": 1,
+      "message": "likewise [--timestamps TIMESTAMP1,TIMESTAMP2,...]",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808138e7_36be9676",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T17:19:16Z",
+      "side": 1,
+      "message": "Sorry, StringToUint64OrDie. I missed that this converts to that as well.",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
