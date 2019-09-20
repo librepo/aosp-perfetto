@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2a9e2c6_c64635ec",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T12:59:01Z",
+      "side": 1,
+      "message": "I would accept --timestamps and take a comma separated list.\n\nAlso make --pid a separate argument.\n\nSo the invocation would be\n\ntrace_to_text profile --pid $PID --timestamps 1256,1224",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "7596b2967407d3579baa6d562b47f4701ffedf19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3840a406_a491cfed",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T12:59:01Z",
+      "side": 1,
+      "message": "std::pair\u003cuint64_t /* pid */, uint64_t /* timestamp */\u003e",
+      "range": {
+        "startLine": 314,
+        "startChar": 11,
+        "endLine": 314,
+        "endChar": 40
+      },
+      "revId": "7596b2967407d3579baa6d562b47f4701ffedf19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d7f9976_0611d099",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T12:59:01Z",
+      "side": 1,
+      "message": "if you change to comma separated list as mentioned above, you can do std::vector\u003cuint64_t\u003e timestamps.",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "revId": "7596b2967407d3579baa6d562b47f4701ffedf19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
