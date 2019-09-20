@@ -2390,6 +2390,20 @@ perfetto_java_proto_library(
     ],
 )
 
+perfetto_proto_library(
+    name = "protos_perfetto_trace_merged_trace_protos",
+    srcs = [
+        "protos/perfetto/trace/perfetto_trace.proto",
+    ],
+)
+
+perfetto_java_proto_library(
+    name = "protos_perfetto_trace_merged_trace_java",
+    deps = [
+        ":protos_perfetto_trace_merged_trace_protos",
+    ],
+)
+
 perfetto_gensignature_internal_only(
     name = "trace_processor_sig",
     srcs = [
