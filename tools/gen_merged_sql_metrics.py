@@ -104,6 +104,7 @@ def main():
     for path in sql_outputs.keys():
       name = os.path.basename(path)
       variable = filename_to_variable(os.path.splitext(name)[0])
+      path = path.replace("\\", "\\\\")
       output.write('\n  {{"{}", {}}},\n'.format(path, variable))
     output.write("};\n")
 
