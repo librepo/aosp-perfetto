@@ -22,7 +22,11 @@
 namespace perfetto {
 namespace trace_to_text {
 
-int TraceToProfile(std::istream* input, std::ostream* output);
+int TraceToProfile(std::istream* input,
+                   std::ostream* output,
+                   uint64_t pid = 0,
+                   uint64_t ts1 = 0,
+                   uint64_t ts2 = 0);
 
 }  // namespace trace_to_text
 }  // namespace perfetto

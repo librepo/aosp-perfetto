@@ -35,10 +35,19 @@ namespace {
 
 int Usage(const char* argv0) {
   printf(
-      "Usage: %s systrace|json|text|profile [--truncate start|end] [trace.pb] "
+      "Usage: %s systrace|json|text|profile [--two pid=<value> ts1=<value> "
+      "ts2=<value>] [--truncate start|end] [trace.pb] "
       "[trace.txt]\n",
       argv0);
   return 1;
+}
+
+uint64_t getAttrValue(char* attr) {
+  size_t pidSize = static_cast<size_t>(strlen(attr) - 4);
+  char pidString[25];
+  strncpy(pidString, attr + 4, pidSize);
+  pidString[pidSize] = '\0';
+  return static_cast<uint64_t>(atoll(pidString));
 }
 
 }  // namespace
@@ -47,6 +56,10 @@ int main(int argc, char** argv) {
   std::vector<const char*> positional_args;
   perfetto::trace_to_text::Keep truncate_keep =
       perfetto::trace_to_text::Keep::kAll;
+  bool doTwoProfiles = false;
+  uint64_t pid = 0;
+  uint64_t ts1 = 0;
+  uint64_t ts2 = 0;
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "-v") == 0 || strcmp(argv[i], "--version") == 0) {
       printf("%s\n", PERFETTO_GET_GIT_REVISION());
@@ -62,6 +75,29 @@ int main(int argc, char** argv) {
         PERFETTO_ELOG(
             "--truncate must specify whether to keep the end or the "
             "start of the trace.");
+        return Usage(argv[0]);
+      }
+    } else if (strcmp(argv[i], "--two") == 0) {
+      i++;
+      if (i <= argc && strncmp(argv[i], "pid", 3) == 0) {
+        pid = getAttrValue(argv[i]);
+        i++;
+        if (i <= argc && strncmp(argv[i], "ts1", 3) == 0) {
+          ts1 = getAttrValue(argv[i]);
+          i++;
+          if (i <= argc && strncmp(argv[i], "ts2", 3) == 0) {
+            ts2 = getAttrValue(argv[i]);
+            doTwoProfiles = true;
+          } else {
+            PERFETTO_ELOG("--two must specify ts2.");
+            return Usage(argv[0]);
+          }
+        } else {
+          PERFETTO_ELOG("--two must specify ts1.");
+          return Usage(argv[0]);
+        }
+      } else {
+        PERFETTO_ELOG("--two must specify pid.");
         return Usage(argv[0]);
       }
     } else {
@@ -121,8 +157,14 @@ int main(int argc, char** argv) {
   if (format == "text")
     return perfetto::trace_to_text::TraceToText(input_stream, output_stream);
 
-  if (format == "profile")
-    return perfetto::trace_to_text::TraceToProfile(input_stream, output_stream);
+  if (format == "profile") {
+    if (doTwoProfiles)
+      return perfetto::trace_to_text::TraceToProfile(
+          input_stream, output_stream, pid, ts1, ts2);
+    else
+      return perfetto::trace_to_text::TraceToProfile(input_stream,
+                                                     output_stream);
+  }
 
   if (format == "symbolize")
     return perfetto::trace_to_text::SymbolizeProfile(input_stream,

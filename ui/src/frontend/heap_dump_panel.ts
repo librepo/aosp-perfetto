@@ -14,18 +14,26 @@
 
 import * as m from 'mithril';
 
+import {Actions} from '../common/actions';
 import {timeToCode} from '../common/time';
 
 import {globals} from './globals';
 import {Panel} from './panel';
 
-interface HeapDumpDetailsPanelAttrs {}
+interface HeapDumpDetailsPanelAttrs {
+  upid: number;
+}
 
 export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
+  private ts = 0;
+  private pid = 0;
+
   view() {
     const heapDumpInfo = globals.heapDumpDetails;
     if (heapDumpInfo && heapDumpInfo.ts && heapDumpInfo.allocated &&
         heapDumpInfo.allocatedNotFreed) {
+      this.ts = heapDumpInfo.tsNs!;
+      this.pid = heapDumpInfo.pid!;
       return m(
           '.details-panel',
           m('.details-panel-heading', `Heap Snapshot Details:`),
@@ -47,11 +55,35 @@ export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
                            heapDumpInfo.allocatedNotFreed
                                .toLocaleString()} bytes`)),
                  ])],
-              ));
+              ),
+          m('button',
+            {
+              onclick: () => {
+                this.downloadPprof();
+              }
+            },
+            'Download profile'),
+      );
     } else {
       return m(
           '.details-panel',
           m('.details-panel-heading', `Heap Snapshot Details:`));
+    }
+  }
+
+  downloadPprof() {
+    const engine = Object.values(globals.state.engines)[0];
+    if (!engine) return;
+    const src = engine.source;
+    if (typeof src === 'string') {
+      window.open(src);
+    } else if (src instanceof ArrayBuffer) {
+      console.error('Can not download external trace.');
+      return;
+    } else {
+      // TODO(tneda): add second timestamp
+      globals.dispatch(Actions.convertTraceToPprof(
+          {pid: this.pid, ts1: this.ts, ts2: this.ts, file: src}));
     }
   }
 

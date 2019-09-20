@@ -62,6 +62,8 @@ template("wasm_lib") {
       "EXPORT_FUNCTION_TABLES=1",
       "-s",
       "EXTRA_EXPORTED_RUNTIME_METHODS=['ccall', 'cwrap', 'addFunction', 'FS']",
+      "-s",
+      "ASSERTIONS=1",
 
       # This forces the MEMFS filesystem library to always use typed arrays
       # instead of building strings/arrays when appending to a file. This allows
