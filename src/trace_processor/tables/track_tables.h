@@ -31,6 +31,14 @@ namespace tables {
 
 PERFETTO_TP_TABLE(PERFETTO_TP_TRACK_TABLE_DEF);
 
+#define PERFETTO_TP_ANDROID_ASYNC_TRACK_TABLE_DEF(NAME, PARENT, C) \
+  NAME(AndroidAsyncTrackTable, "android_async_track")              \
+  PARENT(PERFETTO_TP_TRACK_TABLE_DEF, C)                           \
+  C(int64_t, cookie)                                               \
+  C(uint32_t, upid)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ANDROID_ASYNC_TRACK_TABLE_DEF);
+
 #define PERFETTO_TP_CHROME_SCOPED_TRACK_TABLE_DEF(NAME, PARENT, C) \
   NAME(ChromeScopedTrackTable, "chrome_scoped_track")              \
   PARENT(PERFETTO_TP_TRACK_TABLE_DEF, C)                           \

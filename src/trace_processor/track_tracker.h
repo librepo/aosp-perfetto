@@ -39,6 +39,10 @@ class TrackTracker {
   TrackId InternChromeAsyncTrack(const tables::ChromeAsyncTrackTable::Row& row,
                                  StringId source_scope);
 
+  // Interns a given Android async track into the storage.
+  TrackId InternAndroidAsyncTrack(
+      const tables::AndroidAsyncTrackTable::Row& row);
+
  private:
   struct FuchsiaAsyncTrackTuple {
     int64_t correlation_id;
@@ -73,10 +77,22 @@ class TrackTracker {
              std::tie(r.source_id, r.scope, r.upid, r.source_scope);
     }
   };
+  struct AndroidAsyncTuple {
+    uint32_t upid;
+    StringId name;
+    int64_t cookie;
+
+    friend bool operator<(const AndroidAsyncTuple& l,
+                          const AndroidAsyncTuple& r) {
+      return std::tie(l.upid, l.name, l.cookie) <
+             std::tie(r.upid, r.name, r.cookie);
+    }
+  };
 
   std::map<FuchsiaAsyncTrackTuple, TrackId> fuchsia_async_tracks_;
   std::map<GpuTrackTuple, TrackId> gpu_tracks_;
   std::map<ChromeTrackTuple, TrackId> chrome_tracks_;
+  std::map<AndroidAsyncTuple, TrackId> android_async_tracks_;
   TraceProcessorContext* const context_;
 };
 

@@ -20,6 +20,7 @@
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/slice_tracker.h"
+#include "src/trace_processor/track_tracker.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -90,13 +91,26 @@ void SystraceParser::ParseSystracePoint(
       break;
     }
 
-    case 'S': {
-      // Currently unsupported.
-      break;
-    }
-
+    case 'S':
     case 'F': {
-      // Currently unsupported.
+      StringId name_id = context_->storage->InternString(point.name);
+      tables::AndroidAsyncTrackTable::Row row(name_id);
+      row.cookie = static_cast<int64_t>(point.value);
+      row.upid = context_->process_tracker->GetOrCreateProcess(point.tgid);
+
+      char buffer[32];
+      base::StringWriter writer(buffer, sizeof(buffer));
+      writer.AppendInt(static_cast<int64_t>(point.value));
+      StringId cookie_str_id =
+          context_->storage->InternString(writer.GetStringView());
+
+      TrackId track_id = context_->track_tracker->InternAndroidAsyncTrack(row);
+      if (point.phase == 'S') {
+        context_->slice_tracker->Begin(ts, track_id, RefType::kRefTrack, 0,
+                                       cookie_str_id);
+      } else {
+        context_->slice_tracker->End(ts, track_id, RefType::kRefTrack);
+      }
       break;
     }
 

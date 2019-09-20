@@ -71,5 +71,18 @@ TrackId TrackTracker::InternChromeAsyncTrack(
   return id;
 }
 
+TrackId TrackTracker::InternAndroidAsyncTrack(
+    const tables::AndroidAsyncTrackTable::Row& row) {
+  AndroidAsyncTuple tuple{row.upid, row.name, row.cookie};
+
+  auto it = android_async_tracks_.find(tuple);
+  if (it != android_async_tracks_.end())
+    return it->second;
+
+  auto id = context_->storage->mutable_android_async_track_table()->Insert(row);
+  android_async_tracks_[tuple] = id;
+  return id;
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

@@ -1155,6 +1155,13 @@ class TraceStorage {
     return &fuchsia_async_track_table_;
   }
 
+  const tables::AndroidAsyncTrackTable& android_async_track_table() const {
+    return android_async_track_table_;
+  }
+  tables::AndroidAsyncTrackTable* mutable_android_async_track_table() {
+    return &android_async_track_table_;
+  }
+
   const Slices& slices() const { return slices_; }
   Slices* mutable_slices() { return &slices_; }
 
@@ -1297,6 +1304,8 @@ class TraceStorage {
                                                             &track_table_};
   tables::ChromeAsyncTrackTable chrome_async_track_table_{
       &string_pool_, &chrome_scoped_track_table_};
+  tables::AndroidAsyncTrackTable android_async_track_table_{&string_pool_,
+                                                            &track_table_};
 
   // Metadata for gpu tracks.
   GpuContexts gpu_contexts_;
