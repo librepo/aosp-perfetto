@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "836d8fc9_c9c9e169",
+        "filename": "tools/gen_merged_sql_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-20T11:58:42Z",
+      "side": 1,
+      "message": "add comment?\n\n# On Window, paths contain backslashes.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "ace000a6648fc408c8fefeff0c4af34a2c9e700f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
