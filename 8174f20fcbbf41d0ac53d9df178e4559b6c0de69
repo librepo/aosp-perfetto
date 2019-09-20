@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57f2fb79_08ced75f",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 3101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-20T13:54:59Z",
+      "side": 1,
+      "message": "What about osx?",
+      "range": {
+        "startLine": 3099,
+        "startChar": 0,
+        "endLine": 3101,
+        "endChar": 28
+      },
+      "revId": "8174f20fcbbf41d0ac53d9df178e4559b6c0de69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
