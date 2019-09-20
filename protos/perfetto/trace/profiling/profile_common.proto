@@ -47,6 +47,22 @@ message ProfiledFrameSymbols {
   repeated uint64 file_name_id = 3;      // key to InternedString
   repeated uint32 line_number = 4;
 }
+message Line {
+  optional string function_name = 1;
+  optional string source_file_name = 2;
+  optional uint32 line_number = 3;
+}
+
+message AddressSymbols {
+  optional uint64 address = 1;
+  repeated Line line = 2;
+}
+
+message ModuleSymbols {
+  optional string mapping_name = 1;
+  optional string module_id = 2;
+  repeated AddressSymbols address_symbols = 3;
+}
 
 message Mapping {
   optional uint64 iid = 1;       // Interning key.
