@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75c0fedc_ee1fa6e4",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-20T10:44:01Z",
+      "side": 1,
+      "message": "base::StringView?",
+      "range": {
+        "startLine": 134,
+        "startChar": 17,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "6e8022281de7d1c9ae4bafe230f00c385d4f55fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f71c12_52cdaf52",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-20T10:44:01Z",
+      "side": 1,
+      "message": "Should just be able to do base::StringView(path) - that\u0027s clearer.",
+      "range": {
+        "startLine": 72,
+        "startChar": 38,
+        "endLine": 72,
+        "endChar": 65
+      },
+      "revId": "6e8022281de7d1c9ae4bafe230f00c385d4f55fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b2b946c_f0f1a3e0",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-20T10:44:01Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 181,
+        "startChar": 41,
+        "endLine": 181,
+        "endChar": 76
+      },
+      "revId": "6e8022281de7d1c9ae4bafe230f00c385d4f55fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
