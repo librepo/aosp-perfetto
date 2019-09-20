@@ -53,6 +53,54 @@ export function ConvertTrace(trace: Blob, truncate?: 'start'|'end') {
   (self as {} as {mod: {}}).mod = mod;
 }
 
+export function ConvertTraceToPprof(
+    pid: number, ts1: number, ts2: number, file: File) {
+  const mod = trace_to_text({
+    noInitialRun: true,
+    locateFile: (s: string) => s,
+    print: updateStatus,
+    printErr: updateStatus,
+    onRuntimeInitialized: () => {
+      updateStatus('Converting trace');
+      mod.callMain([
+        'profile',
+        `--two`,
+        `pid=${pid}`,
+        `ts1=${ts1}`,
+        `ts2=${ts2}`,
+        '/fs/trace.proto'
+      ]);
+      updateStatus('Trace conversion completed');
+      const heapDirName =
+          Object.keys(mod.FS.lookupPath('/tmp/').node.contents)[0];
+      const heapDirContents =
+          mod.FS.lookupPath(`/tmp/${heapDirName}`).node.contents;
+      const heapDumpFiles = Object.keys(heapDirContents);
+      heapDumpFiles.forEach(heapDump => {
+        const fileContents =
+            mod.FS.lookupPath(`/tmp/${heapDirName}/${heapDump}`).node.contents;
+        downloadFile(new Blob([fileContents]));
+      });
+      updateStatus('Trace(s) donwloaded');
+    },
+    onAbort: () => {
+      console.log('ABORT');
+    },
+  });
+  mod.FS.mkdir('/fs');
+  mod.FS.mount(
+      mod.FS.filesystems.WORKERFS,
+      {blobs: [{name: 'trace.proto', data: file}]},
+      '/fs');
+
+  // TODO removeme.
+  (self as {} as {mod: {}}).mod = mod;
+}
+
+function downloadFile(file: Blob) {
+  globals.publish('DownloadPprof', file);
+}
+
 function updateStatus(msg: {}) {
   console.log(msg);
   globals.dispatch(Actions.updateStatus({

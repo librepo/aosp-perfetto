@@ -47,7 +47,11 @@ std::string GetTemp() {
 namespace perfetto {
 namespace trace_to_text {
 
-int TraceToProfile(std::istream* input, std::ostream* output) {
+int TraceToProfile(std::istream* input,
+                   std::ostream* output,
+                   uint64_t pid,
+                   uint64_t ts1,
+                   uint64_t ts2) {
   std::unique_ptr<Symbolizer> symbolizer;
   auto binary_path = GetPerfettoBinaryPath();
   if (!binary_path.empty()) {
@@ -70,6 +74,10 @@ int TraceToProfile(std::istream* input, std::ostream* output) {
   PERFETTO_CHECK(mkdtemp(&temp_dir[0]));
   size_t itr = 0;
   for (const auto& profile : profiles) {
+    if (pid > 0 &&
+        (profile.pid != pid || (profile.ts != ts1 && profile.ts != ts2))) {
+      continue;
+    }
     std::string filename = temp_dir + "/heap_dump." + std::to_string(++itr) +
                            "." + std::to_string(profile.pid) + ".pb";
     base::ScopedFile fd(base::OpenFile(filename, O_CREAT | O_WRONLY, 0700));
