@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e8bcb02_e5216e68",
+        "filename": "include/perfetto/profiling/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T09:27:28Z",
+      "side": 1,
+      "message": "This is incorrect. We will still have both of those, pprof_builder will just transparently use the trace processor instead of its own custom code.\n\nWhy move this in the first place? To make it properly public?\n\nWhy does this only have the h files?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "1e77770af83810333f185fa2dace2aa3af129320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "502e3304_e7c022e3",
+        "filename": "include/perfetto/profiling/pprof_builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T09:27:28Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "1e77770af83810333f185fa2dace2aa3af129320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b878ff_3608f22c",
+        "filename": "include/perfetto/profiling/symbolizer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-20T09:27:28Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "1e77770af83810333f185fa2dace2aa3af129320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
