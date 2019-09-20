@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab71504f_01b85383",
+        "filename": "src/trace_processor/graphics_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-20T21:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f11bd40_2445f6d0",
+      "range": {
+        "startLine": 197,
+        "startChar": 17,
+        "endLine": 197,
+        "endChar": 26
+      },
+      "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736ea402_29c9664b",
         "filename": "src/trace_processor/graphics_event_parser.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be1ce273_a0d212f5",
+        "filename": "src/trace_processor/graphics_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-20T21:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736ea402_29c9664b",
+      "range": {
+        "startLine": 273,
+        "startChar": 36,
+        "endLine": 273,
+        "endChar": 45
+      },
+      "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6e29eef2_3935b7d3",
+        "filename": "test/trace_processor/gpu_render_stages.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-20T21:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8323b1e7_9f3f7ecb",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c85d6230_26d9202a",
         "filename": "test/trace_processor/gpu_render_stages.sql",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-20T19:20:06Z",
       "side": 1,
       "message": "Also you probably want a where clause:\nwhere ref_type \u003d \"track\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 61,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4589bcf6_fac0bd80",
+        "filename": "test/trace_processor/gpu_render_stages.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-20T21:57:52Z",
+      "side": 1,
+      "message": "I prefer not to filter by ref_type so that the test will catch it if for some weird reasons there are extra tracks that got added.\n\nDoes ref_type still matter?  Will it be deprecated in the future?  If ref_type is still important, I can add it as another column I select.",
+      "parentUuid": "c85d6230_26d9202a",
       "range": {
         "startLine": 9,
         "startChar": 61,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f7151174_43dcbb60",
+        "filename": "test/trace_processor/graphics_frame_events.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-20T21:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5d53d1_400e1032",
+      "range": {
+        "startLine": 4,
+        "startChar": 10,
+        "endLine": 4,
+        "endChar": 24
+      },
+      "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fba97f68_e8514272",
         "filename": "test/trace_processor/graphics_frame_events.sql",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2019-09-20T19:20:06Z",
       "side": 1,
       "message": "Also you probably want a where clause:\nwhere ref_type \u003d \"track\"",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4f4c65_ed78057e",
+        "filename": "test/trace_processor/graphics_frame_events.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-09-20T21:57:52Z",
+      "side": 1,
+      "message": "See previous comment.",
+      "parentUuid": "fba97f68_e8514272",
       "range": {
         "startLine": 5,
         "startChar": 35,
