@@ -470,10 +470,6 @@ void ProtoTraceParser::ParseTracePacket(
         ts, packet.graphics_frame_event());
   }
 
-  if (packet.has_appended_data()) {
-    ParseAppendedData(ttp.packet_sequence_state, packet.appended_data());
-  }
-
   // TODO(lalitm): maybe move this to the flush method in the trace processor
   // once we have it. This may reduce performance in the ArgsTracker though so
   // needs to be handled carefully.
