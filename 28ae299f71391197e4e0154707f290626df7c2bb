@@ -140,6 +140,144 @@
       "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "103860f8_a032c67c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-20T18:00:20Z",
+      "side": 1,
+      "message": "What is the difference between the two timestamps?",
+      "range": {
+        "startLine": 104,
+        "startChar": 41,
+        "endLine": 104,
+        "endChar": 57
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5d2f54_cd244ea2",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-20T18:00:20Z",
+      "side": 1,
+      "message": "nit: Could this be named FileDownload or something that way we can reuse it for other things :)",
+      "range": {
+        "startLine": 32,
+        "startChar": 55,
+        "endLine": 32,
+        "endChar": 68
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78449bc8_e80464d1",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-20T18:00:20Z",
+      "side": 1,
+      "message": "nit: still needed?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bee1b51_cfe03252",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-20T18:00:20Z",
+      "side": 1,
+      "message": "Do you need these given the if above?",
+      "range": {
+        "startLine": 34,
+        "startChar": 33,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfc186a_f0d892ff",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-20T18:00:20Z",
+      "side": 1,
+      "message": "What\u0027s the plan for these two cases? I think we probably need to do whatever\nwe currently do for the legacy trace viewer.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a88950_647e9663",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-20T18:00:20Z",
+      "side": 1,
+      "message": "Could this a generic \"publishFileDownload\"",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 22
+      },
+      "revId": "28ae299f71391197e4e0154707f290626df7c2bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
