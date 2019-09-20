@@ -16,6 +16,7 @@
 
 #include "tools/trace_to_text/trace_to_profile.h"
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -47,7 +48,10 @@ std::string GetTemp() {
 namespace perfetto {
 namespace trace_to_text {
 
-int TraceToProfile(std::istream* input, std::ostream* output) {
+int TraceToProfile(std::istream* input,
+                   std::ostream* output,
+                   uint64_t pid,
+                   std::vector<uint64_t> timestamps) {
   std::unique_ptr<Symbolizer> symbolizer;
   auto binary_path = GetPerfettoBinaryPath();
   if (!binary_path.empty()) {
@@ -70,6 +74,11 @@ int TraceToProfile(std::istream* input, std::ostream* output) {
   PERFETTO_CHECK(mkdtemp(&temp_dir[0]));
   size_t itr = 0;
   for (const auto& profile : profiles) {
+    if ((pid > 0 && profile.pid != pid) ||
+        (!timestamps.empty() && std::find(timestamps.begin(), timestamps.end(),
+                                          profile.ts) == timestamps.end())) {
+      continue;
+    }
     std::string filename = temp_dir + "/heap_dump." + std::to_string(++itr) +
                            "." + std::to_string(profile.pid) + ".pb";
     base::ScopedFile fd(base::OpenFile(filename, O_CREAT | O_WRONLY, 0700));
