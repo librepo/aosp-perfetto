@@ -30,6 +30,7 @@ class Symbolizer;
 
 struct SerializedProfile {
   uint64_t pid;
+  uint64_t ts;
   std::string serialized;
 };
 
