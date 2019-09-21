@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e53a8c13_6c970cf1",
+        "filename": "test/trace_processor/gpu_render_stages.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-21T19:42:29Z",
+      "side": 1,
+      "message": "ref_type matters in the current state of master. I\u0027m working on CLs to remove ref_type but I need to make some perf improvements before we get rid of it completely.\n\nIt\u0027s up to you whether you want to keep it or not - I suggested for the correctness of the query but as it\u0027s a test it doesn\u0027t matter too much either way.",
+      "parentUuid": "4589bcf6_fac0bd80",
+      "range": {
+        "startLine": 9,
+        "startChar": 61,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d5d53d1_400e1032",
         "filename": "test/trace_processor/graphics_frame_events.sql",
         "patchSetId": 5
@@ -281,6 +305,30 @@
       "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3334535f_a820c716",
+        "filename": "test/trace_processor/graphics_frame_events.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-21T19:42:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d4f4c65_ed78057e",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "6ad40d21cd5af0be191819d810afca61fc377f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
