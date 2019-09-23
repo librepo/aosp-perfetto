@@ -31,7 +31,7 @@ export class ChromeSliceDetailsPanel extends Panel {
               [m('table',
                  [
                    m('tr', m('th', `Name`), m('td', `${sliceInfo.name}`)),
-                   m('tr',
+                   (sliceInfo.category === '[NULL]') ? null : m('tr',
                      m('th', `Category`),
                      m('td', `${sliceInfo.category}`)),
                    m('tr',
