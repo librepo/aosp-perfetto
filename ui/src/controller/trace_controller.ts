@@ -307,6 +307,25 @@ export class TraceController extends Controller<States> {
       }
     }
 
+    const rawAsyncTracks = await engine.query(`
+      select id, name, maxDepth from track join (select ref as id, max(depth) as maxDepth from internal_slice where ref_type = 'track' group by ref) using(id) where type = 'android_async_track'
+    `);
+    for (let i = 0; i < rawAsyncTracks.numRecords; i++) {
+      const trackId = rawAsyncTracks.columns[0].longValues![i];
+      const name = rawAsyncTracks.columns[1].stringValues![i];
+      const maxDepth = rawAsyncTracks.columns[2].longValues![i];
+      tracksToAdd.push({
+        engineId: this.engineId,
+        kind: 'AsyncSliceTrack',
+        name,
+        trackGroup: SCROLLING_TRACK_GROUP,
+        config: {
+          trackId,
+          maxDepth,
+        }
+      });
+    }
+
     const heapProfiles = await engine.query(`
       select distinct(upid) from heap_profile_allocation`);
 
