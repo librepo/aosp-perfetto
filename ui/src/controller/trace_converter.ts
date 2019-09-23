@@ -53,6 +53,71 @@ export function ConvertTrace(trace: Blob, truncate?: 'start'|'end') {
   (self as {} as {mod: {}}).mod = mod;
 }
 
+export async function ConvertTraceToPprof(
+    pid: number, src: string|File|ArrayBuffer, ts1: number, ts2?: number) {
+  generateBlob(src).then(result => {
+    const mod = trace_to_text({
+      noInitialRun: true,
+      locateFile: (s: string) => s,
+      print: updateStatus,
+      printErr: updateStatus,
+      onRuntimeInitialized: () => {
+        updateStatus('Converting trace');
+        ts2 = ts2 === undefined ? 0 : ts2;
+        mod.callMain([
+          'profile',
+          `--pid`,
+          `${pid}`,
+          `--timestamps`,
+          `${ts1},${ts2}`,
+          '/fs/trace.proto'
+        ]);
+        updateStatus('Trace conversion completed');
+        const heapDirName =
+            Object.keys(mod.FS.lookupPath('/tmp/').node.contents)[0];
+        const heapDirContents =
+            mod.FS.lookupPath(`/tmp/${heapDirName}`).node.contents;
+        const heapDumpFiles = Object.keys(heapDirContents);
+        heapDumpFiles.forEach(heapDump => {
+          const fileContents =
+              mod.FS.lookupPath(`/tmp/${heapDirName}/${heapDump}`)
+                  .node.contents;
+          downloadFile(new Blob([fileContents]));
+        });
+        updateStatus('Trace(s) downloaded');
+      },
+      onAbort: () => {
+        console.log('ABORT');
+      },
+    });
+    mod.FS.mkdir('/fs');
+    mod.FS.mount(
+        mod.FS.filesystems.WORKERFS,
+        {blobs: [{name: 'trace.proto', data: result}]},
+        '/fs');
+  });
+}
+
+async function generateBlob(src: string|ArrayBuffer|File) {
+  let blob: Blob = new Blob();
+  if (typeof src === 'string') {
+    const resp = await fetch(src);
+    if (resp.status !== 200) {
+      throw new Error(`fetch() failed with HTTP error ${resp.status}`);
+    }
+    blob = await resp.blob();
+  } else if (src instanceof ArrayBuffer) {
+    blob = new Blob([new Uint8Array(src, 0, src.byteLength)]);
+  } else {
+    blob = src;
+  }
+  return blob;
+}
+
+function downloadFile(file: Blob) {
+  globals.publish('FileDownload', file);
+}
+
 function updateStatus(msg: {}) {
   console.log(msg);
   globals.dispatch(Actions.updateStatus({
