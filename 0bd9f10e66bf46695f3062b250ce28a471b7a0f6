@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d484e968_e8a31f82",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-23T10:29:49Z",
+      "side": 1,
+      "message": "Change this to profile I think",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "0bd9f10e66bf46695f3062b250ce28a471b7a0f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c84d23b0_74cb571c",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-23T10:29:49Z",
+      "side": 1,
+      "message": "I think this button still needs a label. Maybe \u0027Download profile\u0027",
+      "revId": "0bd9f10e66bf46695f3062b250ce28a471b7a0f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67132b60_ef03b8aa",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-23T10:29:49Z",
+      "side": 1,
+      "message": "Near to the button we also need to add some small explanation text. Something like:\n\u0027Heap profile support is in beta. To explore a heap profile, download and open it in pprof.\u0027\n(Make pprof a link)",
+      "revId": "0bd9f10e66bf46695f3062b250ce28a471b7a0f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

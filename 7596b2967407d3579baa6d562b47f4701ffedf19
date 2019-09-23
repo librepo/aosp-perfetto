@@ -140,6 +140,57 @@
       "revId": "7596b2967407d3579baa6d562b47f4701ffedf19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8597970_c820bbfd",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-23T10:29:49Z",
+      "side": 1,
+      "message": "Can you add a comment:\nTODO(b/141359485): Actions should only modify state.",
+      "revId": "7596b2967407d3579baa6d562b47f4701ffedf19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77bfb4aa_f17ec9a8",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-23T10:29:49Z",
+      "side": 1,
+      "message": "nit: sp (downloaded)",
+      "revId": "7596b2967407d3579baa6d562b47f4701ffedf19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a4b891_6b87ac83",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-23T10:29:49Z",
+      "side": 1,
+      "message": "Make ts2 an optional parameter with a default value so we can pass nothing here for now",
+      "revId": "7596b2967407d3579baa6d562b47f4701ffedf19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
