@@ -16,6 +16,24 @@
       "revId": "accb853ba929dd4c338b79148aff7d470e73e385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "764540ce_f0f1e6c9",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-23T13:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2639d6eb_a000a1e1",
+      "revId": "accb853ba929dd4c338b79148aff7d470e73e385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
