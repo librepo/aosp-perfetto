@@ -52,6 +52,7 @@ int TraceToProfile(std::istream* input, std::ostream* output) {
   auto binary_path = GetPerfettoBinaryPath();
   if (!binary_path.empty()) {
 #ifndef PERFETTO_NOLOCALSYMBOLIZE
+    PERFETTO_LOG("Using local symbolization.");
     symbolizer.reset(new LocalSymbolizer(GetPerfettoBinaryPath()));
 #else
     PERFETTO_ELOG(
