@@ -357,11 +357,7 @@ function navigateViewer(e: Event) {
 }
 
 function localOnlyMode(): boolean {
-  if (globals.frontendLocalState.localOnlyMode) return true;
-  const engine = Object.values(globals.state.engines)[0];
-  if (!engine) return true;
-  const src = engine.source;
-  return (src instanceof ArrayBuffer);
+  return globals.frontendLocalState.localOnlyMode;
 }
 
 function dispatchCreatePermalink(e: Event) {
@@ -383,19 +379,25 @@ function downloadTrace(e: Event) {
   const src = engine.source;
   if (typeof src === 'string') {
     window.open(src);
-  } else if (src instanceof ArrayBuffer) {
-    console.error('Can not download external trace.');
     return;
-  } else {
-    const url = URL.createObjectURL(src);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = src.name;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
   }
+
+  // ArrayBuffer or File.
+  let url = '';
+  if (src instanceof ArrayBuffer) {
+    const blob = new Blob([src], {type: 'application/octet-stream'});
+    url = URL.createObjectURL(blob);
+  } else {
+    console.assert(src instanceof File);
+    url = URL.createObjectURL(src);
+  }
+
+  const a = document.createElement('a');
+  a.href = url;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 
