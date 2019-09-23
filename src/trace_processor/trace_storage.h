@@ -855,7 +855,6 @@ class TraceStorage {
     const std::deque<uint32_t>& symbol_set_ids() const {
       return symbol_set_ids_;
     }
-
    private:
     std::deque<StringId> names_;
     std::deque<int64_t> mappings_;
