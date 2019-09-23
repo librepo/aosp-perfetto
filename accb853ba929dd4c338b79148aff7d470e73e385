@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2639d6eb_a000a1e1",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-23T10:08:00Z",
+      "side": 1,
+      "message": "delete",
+      "revId": "accb853ba929dd4c338b79148aff7d470e73e385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
