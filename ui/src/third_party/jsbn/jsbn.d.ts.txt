@@ -1,0 +1,34 @@
+
+
+declare namespace jsbn {
+  class BigInteger {
+    static ONE: BigInteger;
+
+    constructor(a: ArrayLike<number>);
+
+    clone(): BigInteger;
+    shiftLeft(n: number): BigInteger;
+    subtract(n: BigInteger): BigInteger;
+    divide(n: BigInteger): BigInteger;
+    multiply(n: BigInteger): BigInteger;
+    mod(a: BigInteger): BigInteger;
+    modInverse(m: BigInteger): BigInteger;
+    pow(e: number): BigInteger;
+    intValue(): number;
+    bitLength(): number;
+    toByteArray(): number[];
+    toString(b: number): string;
+  }
+}
+declare const BigInteger: typeof jsbn.BigInteger;
+
+declare class RSAKey {
+  n: jsbn.BigInteger;
+  e: number;
+
+  setPublic(n: string, e: string): void;
+  setPrivateEx(
+      n: string, e: string, d: string, p: string, q: string, dp: string,
+      dq: string, c: string): void;
+  doPrivate(x: jsbn.BigInteger): jsbn.BigInteger;
+}
