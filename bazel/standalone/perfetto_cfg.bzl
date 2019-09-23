@@ -39,6 +39,12 @@ PERFETTO_CONFIG = struct(
         protobuf_full = ["@com_google_protobuf//:protobuf"],
     ),
 
+    # Target exposing the build config header. It should be a valid cc_library
+    # dependency as it will become a dependency of every perfetto_cc_library
+    # target. It needs to expose a "perfetto_build_flags.h" file that can be
+    # included via: #include "perfetto_build_flags.h".
+    build_config_target = "//:build_config_hdr",
+
     # This struct allows the embedder to customize copts and other args passed
     # to rules like cc_binary. Prefixed rules (e.g. perfetto_cc_binary) will
     # look into this struct before falling back on native.cc_binary().
