@@ -257,7 +257,7 @@ class TraceViewer implements m.ClassComponent {
                                scale.pxToTime(startPx - TRACK_SHELL_WIDTH));
         const endTs = Math.min(traceTime.endSec,
                                scale.pxToTime(endPx - TRACK_SHELL_WIDTH));
-        globals.makeSelection(Actions.selectTimeSpan({startTs, endTs}));
+        globals.dispatch(Actions.selectTimeSpan({startTs, endTs}));
         globals.rafScheduler.scheduleRedraw();
       }
     });
@@ -346,7 +346,7 @@ class TraceViewer implements m.ClassComponent {
         m('.split-panel',
           m('.pan-and-zoom-content',
             {
-              onclick: () => {
+              onclick: (_: MouseEvent) => {
                 // We don't want to deselect when panning/drag selecting.
                 if (this.keepCurrentSelection) {
                   this.keepCurrentSelection = false;
