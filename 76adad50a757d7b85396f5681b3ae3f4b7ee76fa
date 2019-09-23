@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03342329_3cb1c36b",
+        "filename": "src/traced/probes/ftrace/event_info_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-23T16:10:07Z",
+      "side": 1,
+      "message": "Should we move this into the header as a static function? I think like this we need LTO to eliminate the call.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "76adad50a757d7b85396f5681b3ae3f4b7ee76fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
