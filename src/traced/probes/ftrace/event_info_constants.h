@@ -157,6 +157,21 @@ struct Event {
   uint16_t size;
 };
 
+// Returns an event, filling in only the fields known at compile-time. Rest of
+// the fields are uninitialized and have to be set by the proto translation
+// table.
+Event StaticEvent(const char* name,
+                  const char* group,
+                  uint32_t proto_field_id,
+                  std::vector<Field> fields);
+
+// Returns a field, filling in only the fields known at compile-time. Rest of
+// the fields are uninitialized and have to be set by the proto translation
+// table.
+Field StaticField(const char* ftrace_name,
+                  uint32_t proto_field_id,
+                  protozero::proto_utils::ProtoSchemaType proto_field_type);
+
 // The compile time information needed to read the common fields from
 // the raw ftrace buffer.
 std::vector<Field> GetStaticCommonFieldsInfo();
@@ -164,10 +179,6 @@ std::vector<Field> GetStaticCommonFieldsInfo();
 bool SetTranslationStrategy(FtraceFieldType ftrace,
                             protozero::proto_utils::ProtoSchemaType proto,
                             TranslationStrategy* out);
-
-Field MakeField(const char* name,
-                uint32_t id,
-                protozero::proto_utils::ProtoSchemaType type);
 
 }  // namespace perfetto
 

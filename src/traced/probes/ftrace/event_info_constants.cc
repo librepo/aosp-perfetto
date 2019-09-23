@@ -19,18 +19,32 @@
 namespace perfetto {
 using protozero::proto_utils::ProtoSchemaType;
 
-Field MakeField(const char* name, uint32_t id, ProtoSchemaType type) {
+Event StaticEvent(const char* name,
+                  const char* group,
+                  uint32_t proto_field_id,
+                  std::vector<Field> fields) {
+  Event event{};
+  event.name = name;
+  event.group = group;
+  event.fields = std::move(fields);
+  event.proto_field_id = proto_field_id;
+  return event;
+}
+
+Field StaticField(const char* ftrace_name,
+                  uint32_t proto_field_id,
+                  protozero::proto_utils::ProtoSchemaType proto_field_type) {
   Field field{};
-  field.ftrace_name = name;
-  field.proto_field_id = id;
-  field.proto_field_type = type;
+  field.ftrace_name = ftrace_name;
+  field.proto_field_id = proto_field_id;
+  field.proto_field_type = proto_field_type;
   return field;
 }
 
 std::vector<Field> GetStaticCommonFieldsInfo() {
   std::vector<Field> fields;
 
-  fields.push_back(MakeField("common_pid", 2, ProtoSchemaType::kInt32));
+  fields.push_back(StaticField("common_pid", 2, ProtoSchemaType::kInt32));
 
   return fields;
 }
