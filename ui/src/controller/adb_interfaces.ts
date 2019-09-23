@@ -62,7 +62,6 @@ export class MockAdbStream implements AdbStream {
   }
   onMessage = (_: AdbMsg) => {};
   close() {}
-
   onConnect = () => {};
   onClose = () => {};
   onData = (_: Uint8Array) => {};
