@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1601e4fd_37a4d8b8",
+        "filename": "src/traced/probes/ftrace/event_info_constants.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-24T16:49:02Z",
+      "side": 1,
+      "message": "You\u0027re right, placing it in the header was what we wanted to express (noinline made it worse afaict).\n\nHowever, due to the x86 compilation woes, I\u0027ve reworked the initialization to consist of a single flattened initializer, PTAL. I don\u0027t particularly like having to initialize every field explicitly, but also wasn\u0027t sure whether hiding some of it in the constructors made it any better.\n\nIn terms of binary size, this version is +20K compared to the previous revision (now mostly in .data.rel.ro - see updated description of followup patch for breakdown). But it\u0027s a price I\u0027m willing to pay to not have to deal with weird x86 miscompilation (?!).",
+      "parentUuid": "d3dcab32_40b57d71",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "76adad50a757d7b85396f5681b3ae3f4b7ee76fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab92e1bb_3a37dd6b",
         "filename": "src/traced/probes/ftrace/event_info_constants.h",
         "patchSetId": 5
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d0b22a67_14f23fb1",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-24T16:49:02Z",
+      "side": 1,
+      "message": "You\u0027re right, I was mistake. N/A to latest revision. Resolving.",
+      "parentUuid": "ab92e1bb_3a37dd6b",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 31
+      },
+      "revId": "76adad50a757d7b85396f5681b3ae3f4b7ee76fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1e81661_d2da1e16",
         "filename": "src/traced/probes/ftrace/event_info_constants.h",
         "patchSetId": 5
@@ -92,6 +140,30 @@
       "revId": "76adad50a757d7b85396f5681b3ae3f4b7ee76fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c303807_cac4ae63",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-24T16:49:02Z",
+      "side": 1,
+      "message": "You\u0027re right, I was mistake. N/A to latest revision. Resolving.",
+      "parentUuid": "c1e81661_d2da1e16",
+      "range": {
+        "startLine": 169,
+        "startChar": 18,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "76adad50a757d7b85396f5681b3ae3f4b7ee76fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
