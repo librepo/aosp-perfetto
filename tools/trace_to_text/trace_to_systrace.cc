@@ -175,8 +175,11 @@ class QueryWriter {
 
 int TraceToSystrace(std::istream* input,
                     std::ostream* output,
-                    Keep truncate_keep,
-                    bool wrap_in_json) {
+                    SystraceKind kind,
+                    Keep truncate_keep) {
+  bool wrap_in_json = kind == kSystraceJson;
+  // bool compress = kind == kSystraceCompressed;
+
   trace_processor::Config config;
   std::unique_ptr<trace_processor::TraceProcessor> tp =
       trace_processor::TraceProcessor::CreateInstance(config);
