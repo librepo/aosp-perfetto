@@ -22,6 +22,30 @@
       "revId": "6af41109a7b29ef1ef8f778eb5e1a80c2f3a3a1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261c2393_b5b209e5",
+        "filename": "bazel/standalone/perfetto_cfg.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-09-24T17:47:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c6d13cb9_6f39dccc",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 48
+      },
+      "revId": "6af41109a7b29ef1ef8f778eb5e1a80c2f3a3a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
