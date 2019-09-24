@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "425e2ac0_23cb78d5",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "nit: can just use the constructor which reisizes",
+      "range": {
+        "startLine": 118,
+        "startChar": 45,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ca02f2_071d4727",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "nit: Don\u0027t need std::move for a POD",
+      "range": {
+        "startLine": 130,
+        "startChar": 25,
+        "endLine": 130,
+        "endChar": 44
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526277bf_a09904eb",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "nit: can just use the constructor which reisizes",
+      "range": {
+        "startLine": 134,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 44
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355d9e91_6cc1399e",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "would be good to have variables for each of the columns of the iterator so this code is a bit clearer.",
+      "range": {
+        "startLine": 156,
+        "startChar": 11,
+        "endLine": 156,
+        "endChar": 31
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1ea791a_32940432",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need to do this as it\u0027s basically impossible for an iterator to fail without calling Next() first.",
+      "range": {
+        "startLine": 196,
+        "startChar": 53,
+        "endLine": 202,
+        "endChar": 7
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5349bb6b_c1994134",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "You should check if the iterators have errors here and return false if they do.",
+      "range": {
+        "startLine": 216,
+        "startChar": 7,
+        "endLine": 221,
+        "endChar": 7
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b6409a0_89e9c4e7",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "nit: space below",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 3
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f545a058_117b1830",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "nit: space above to make this a bit nicer to read",
+      "range": {
+        "startLine": 340,
+        "startChar": 60,
+        "endLine": 341,
+        "endChar": 48
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c675a6_bf45f1a2",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "nit: space above to make this a bit nicer to read",
+      "range": {
+        "startLine": 344,
+        "startChar": 55,
+        "endLine": 345,
+        "endChar": 45
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f96212e_b409e9bf",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "change as discussed.",
+      "range": {
+        "startLine": 442,
+        "startChar": 67,
+        "endLine": 445,
+        "endChar": 78
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fdb308d_8aa403f3",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "Should check status here and return if there\u0027s a failure",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 56
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a30ce49a_16edf2d4",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "Should check for errors in the iterator again.",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 30
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7309e4b_684f6aa8",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "Maybe add a using for what this represents? Very hard to parse rn.",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2df4678_3a98fb8c",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "Would do this on its own line for readability.",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 79
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d174c06_a161a0ec",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T16:38:51Z",
+      "side": 1,
+      "message": "Check for error in iterator.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 13
+      },
+      "revId": "47c9cbb10d51ca41eeee8e21a07eef1661132a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
