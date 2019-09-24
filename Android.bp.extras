@@ -97,3 +97,10 @@ cc_library_static {
     "perfetto_defaults",
   ],
 }
+
+cc_library_headers {
+  name: "perfetto_profiling_memory_headers",
+  srcs: [
+    "src/profiling/memory/ext.h",
+  ],
+}
