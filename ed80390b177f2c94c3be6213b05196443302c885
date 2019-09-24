@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df066bdb_afe03c0e",
+        "filename": "src/trace_processor/metrics/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T11:16:16Z",
+      "side": 1,
+      "message": "nit: this is not in alphabetical order",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "ed80390b177f2c94c3be6213b05196443302c885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
