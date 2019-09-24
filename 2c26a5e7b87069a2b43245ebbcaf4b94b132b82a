@@ -46,6 +46,30 @@
       "revId": "2c26a5e7b87069a2b43245ebbcaf4b94b132b82a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab366fd_ee78f001",
+        "filename": "ui/src/base/jsbn_unittest.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-24T09:03:14Z",
+      "side": 1,
+      "message": "ah, hold on. Did we switch to \"jsbn-rsa\" via npm? Then I agree, we don\u0027t need this. :)",
+      "parentUuid": "cb13967e_872f336d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "2c26a5e7b87069a2b43245ebbcaf4b94b132b82a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
