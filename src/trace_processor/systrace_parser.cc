@@ -98,16 +98,10 @@ void SystraceParser::ParseSystracePoint(
       row.cookie = static_cast<int64_t>(point.value);
       row.upid = context_->process_tracker->GetOrCreateProcess(point.tgid);
 
-      char buffer[32];
-      base::StringWriter writer(buffer, sizeof(buffer));
-      writer.AppendInt(static_cast<int64_t>(point.value));
-      StringId cookie_str_id =
-          context_->storage->InternString(writer.GetStringView());
-
       TrackId track_id = context_->track_tracker->InternAndroidAsyncTrack(row);
       if (point.phase == 'S') {
         context_->slice_tracker->Begin(ts, track_id, RefType::kRefTrack, 0,
-                                       cookie_str_id);
+                                       name_id);
       } else {
         context_->slice_tracker->End(ts, track_id, RefType::kRefTrack);
       }
