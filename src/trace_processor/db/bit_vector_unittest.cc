@@ -43,20 +43,6 @@ TEST(BitVectorUnittest, Append) {
   ASSERT_FALSE(bv.IsSet(1));
 }
 
-TEST(BitVectorUnittest, NextSet) {
-  BitVector bv(6, false);
-  bv.Set(1, true);
-  bv.Set(2, true);
-  bv.Set(4, true);
-
-  ASSERT_EQ(bv.NextSet(0), 1u);
-  ASSERT_EQ(bv.NextSet(1), 1u);
-  ASSERT_EQ(bv.NextSet(2), 2u);
-  ASSERT_EQ(bv.NextSet(3), 4u);
-  ASSERT_EQ(bv.NextSet(4), 4u);
-  ASSERT_EQ(bv.NextSet(5), 6u);
-}
-
 TEST(BitVectorUnittest, GetNumBitsSet) {
   BitVector bv(6, false);
   bv.Set(1, true);
@@ -113,6 +99,39 @@ TEST(BitVectorUnittest, UpdateSetBits) {
   ASSERT_TRUE(bv.IsSet(1));
   ASSERT_FALSE(bv.IsSet(2));
   ASSERT_TRUE(bv.IsSet(4));
+}
+
+TEST(BitVectorUnittest, AppendEdge) {
+  BitVector bv(127, false);
+  bv.Append(true);
+  bv.Append(true);
+  bv.Append(true);
+
+  ASSERT_EQ(bv.GetNumBitsSet(), 3u);
+  ASSERT_EQ(bv.IndexOfNthSet(0), 127u);
+}
+
+TEST(BitVectorUnittest, EdgeCases) {
+  BitVector bv(127, false);
+  bv.Set(1, true);
+  bv.Set(2, true);
+  bv.Set(65, true);
+
+  bv.Resize(130, true);
+  bv.Resize(140, false);
+
+  ASSERT_TRUE(bv.IsSet(1));
+  ASSERT_TRUE(bv.IsSet(2));
+  ASSERT_TRUE(bv.IsSet(65));
+
+  ASSERT_TRUE(bv.IsSet(127));
+  ASSERT_TRUE(bv.IsSet(128));
+  ASSERT_TRUE(bv.IsSet(129));
+
+  ASSERT_FALSE(bv.IsSet(130));
+
+  ASSERT_EQ(bv.GetNumBitsSet(), 6u);
+  ASSERT_EQ(bv.IndexOfNthSet(2), 65u);
 }
 
 }  // namespace
