@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20ae1ddd_af2ebe80",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-24T17:00:51Z",
+      "side": 1,
+      "message": "nit: maybe add an index and make this \"trace 1\", \"trace 2\", ..",
+      "range": {
+        "startLine": 68,
+        "startChar": 73,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "revId": "8861145a51fe026acae2bf35e45112ebd21b3c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
