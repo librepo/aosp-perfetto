@@ -100,8 +100,7 @@ class BitVector {
   // |value| if |size| > |size()|.
   void Resize(uint32_t size, bool value = false) { inner_.resize(size, value); }
 
-  // Updates the ith set bit of this bitvector with the value of
-  // |other.IsSet(i)|.
+  // Updates the ith set bit of this bitvector with the value of fn(i).
   //
   // This is the best way to batch update all the bits which are set; for
   // example when filtering rows, we want to filter all rows which are currently
@@ -112,13 +111,11 @@ class BitVector {
   // other: 0 1 1 0
   // This will change this to the following:
   // this:  0 1 0 0 1 0 0
-  // TODO(lalitm): investigate whether we should just change this to And.
-  void UpdateSetBits(const BitVector& other) {
-    PERFETTO_DCHECK(other.size() == GetNumBitsSet());
-
+  template <typename Fn>
+  void UpdateSetBits(Fn fn) {
     uint32_t offset = 0;
     for (uint32_t i = NextSet(0); i < size(); i = NextSet(i + 1), ++offset) {
-      if (!other.IsSet(offset))
+      if (!fn(offset))
         Set(i, false);
     }
   }

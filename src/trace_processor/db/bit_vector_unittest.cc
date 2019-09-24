@@ -105,10 +105,7 @@ TEST(BitVectorUnittest, UpdateSetBits) {
   bv.Set(2, true);
   bv.Set(4, true);
 
-  BitVector picker(3u, true);
-  picker.Set(1, false);
-
-  bv.UpdateSetBits(picker);
+  bv.UpdateSetBits([](uint32_t idx) { return idx != 1; });
 
   ASSERT_TRUE(bv.IsSet(1));
   ASSERT_FALSE(bv.IsSet(2));

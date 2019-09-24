@@ -23,7 +23,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/optional.h"
-#include "src/trace_processor/db/bit_vector.h"
+#include "src/trace_processor/db/compressed_bit_vector.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -31,10 +31,10 @@ namespace trace_processor {
 // A data structure which compactly stores a list of possibly nullable data.
 //
 // Internally, this class is implemented using a combination of a std::deque
-// with a BitVector used to store whether each index is null or not.
-// For each null value, it only uses a single bit inside the BitVector at
-// a slight cost (searching the BitVector to find the index into the std::deque)
-// when looking up the data.
+// with a CompressedBitVector used to store whether each index is null or not.
+// For each null value, it only uses a single bit inside the CompressedBitVector
+// at a slight cost (searching the CompressedBitVector to find the index into
+// the std::deque) when looking up the data.
 template <typename T>
 class SparseVector {
  public:
@@ -91,7 +91,7 @@ class SparseVector {
   SparseVector& operator=(SparseVector&&) noexcept = delete;
 
   std::deque<T> data_;
-  BitVector valid_;
+  CompressedBitVector valid_;
 };
 
 }  // namespace trace_processor

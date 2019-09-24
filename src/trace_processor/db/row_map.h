@@ -22,7 +22,7 @@
 #include <vector>
 
 #include "perfetto/base/logging.h"
-#include "src/trace_processor/db/bit_vector.h"
+#include "src/trace_processor/db/compressed_bit_vector.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -46,8 +46,8 @@ namespace trace_processor {
 // ordering/duplicates.
 class RowMap {
  public:
-  // Creates a RowMap backed by a BitVector.
-  explicit RowMap(BitVector bit_vector);
+  // Creates a RowMap backed by a CompressedBitVector.
+  explicit RowMap(CompressedBitVector bit_vector);
 
   // Creates a RowMap backed by an std::vector<uint32_t>.
   explicit RowMap(std::vector<uint32_t> vec);
@@ -119,12 +119,10 @@ class RowMap {
   }
 
  private:
-  // TODO(lalitm): add a mode with two indicies marking out a range as well
-  // or integrate this with BitVector.
   bool compact_ = false;
 
   // Only valid when |compact_| == true.
-  BitVector bit_vector_;
+  CompressedBitVector bit_vector_;
 
   // Only valid when |compact_| == false.
   std::vector<uint32_t> index_vector_;

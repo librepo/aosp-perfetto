@@ -19,7 +19,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-RowMap::RowMap(BitVector bit_vector)
+RowMap::RowMap(CompressedBitVector bit_vector)
     : compact_(true), bit_vector_(std::move(bit_vector)) {}
 
 RowMap::RowMap(std::vector<uint32_t> vec)
@@ -31,9 +31,7 @@ RowMap RowMap::Copy() const {
 
 RowMap RowMap::SelectRows(const RowMap& picker) const {
   if (compact_ && picker.compact_) {
-    BitVector bv = bit_vector_.Copy();
-    bv.UpdateSetBits(picker.bit_vector_);
-    return RowMap(std::move(bv));
+    return RowMap(bit_vector_.UpdateSetBits(picker.bit_vector_));
   } else if (compact_ && !picker.compact_) {
     std::vector<uint32_t> iv(picker.index_vector_.size());
     for (uint32_t i = 0; i < picker.index_vector_.size(); ++i) {
