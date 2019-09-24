@@ -22,6 +22,30 @@
       "revId": "ed80390b177f2c94c3be6213b05196443302c885",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af7f728_33375643",
+        "filename": "src/trace_processor/metrics/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-09-24T11:20:59Z",
+      "side": 1,
+      "message": "Ack - if we need these things ordered git cl format should fix it",
+      "parentUuid": "df066bdb_afe03c0e",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "ed80390b177f2c94c3be6213b05196443302c885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
