@@ -311,19 +311,22 @@ bool DumpProfilePacket(const std::vector<ProfilePacket>& packet_fragments,
   if (!writer.Finalize())
     return false;
 
-  std::map<uint64_t, std::vector<const ProfilePacket::ProcessHeapSamples*>>
+  std::map<std::pair<uint64_t /* pid */, uint64_t /* timestamp */>,
+           std::vector<const ProfilePacket::ProcessHeapSamples*>>
       heap_samples;
   for (const ProfilePacket& packet : packet_fragments) {
     for (const ProfilePacket::ProcessHeapSamples& samples :
          packet.process_dumps()) {
-      heap_samples[samples.pid()].emplace_back(&samples);
+      heap_samples[std::make_pair(samples.pid(), samples.timestamp())]
+          .emplace_back(&samples);
     }
   }
   for (const auto& p : heap_samples) {
     std::string serialized;
-    if (!writer.WriteProfileForProcess(p.first, p.second, &serialized))
+    if (!writer.WriteProfileForProcess(p.first.first, p.second, &serialized))
       return false;
-    output->emplace_back(SerializedProfile{p.first, std::move(serialized)});
+    output->emplace_back(SerializedProfile{p.first.first, p.first.second,
+                                           std::move(serialized)});
   }
   return true;
 }
