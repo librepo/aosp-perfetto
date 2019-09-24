@@ -35,6 +35,8 @@
 #include "src/trace_processor/heap_profile_tracker.h"
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/process_tracker.h"
+#include "src/trace_processor/proto_incremental_state.h"
+#include "src/trace_processor/stack_profile_tracker.h"
 #include "src/trace_processor/syscall_tracker.h"
 #include "src/trace_processor/systrace_parser.h"
 #include "src/trace_processor/trace_processor_context.h"
@@ -131,9 +133,24 @@ class ProfilePacketInternLookup : public StackProfileTracker::InternLookup {
       : seq_state_(seq_state) {}
 
   base::Optional<base::StringView> GetString(
-      StackProfileTracker::SourceStringId iid) const override {
-    auto* map =
-        seq_state_->GetInternedDataMap<protos::pbzero::InternedString>();
+      StackProfileTracker::SourceStringId iid,
+      StackProfileTracker::InternedStringType type) const override {
+    ProtoIncrementalState::InternedDataMap<protos::pbzero::InternedString>*
+        map = nullptr;
+    switch (type) {
+      case StackProfileTracker::InternedStringType::kBuildId:
+        map = seq_state_->GetInternedDataMap<protos::pbzero::InternedString,
+                                             BuildIdFieldName>();
+        break;
+      case StackProfileTracker::InternedStringType::kFunctionName:
+        map = seq_state_->GetInternedDataMap<protos::pbzero::InternedString,
+                                             FunctionNamesFieldName>();
+        break;
+      case StackProfileTracker::InternedStringType::kMappingPath:
+        map = seq_state_->GetInternedDataMap<protos::pbzero::InternedString,
+                                             MappingPathsFieldName>();
+        break;
+    }
     auto it = map->find(iid);
     if (it == map->end()) {
       PERFETTO_DLOG("Did not find string %" PRIu64 " in %zu elems", iid,
@@ -148,7 +165,9 @@ class ProfilePacketInternLookup : public StackProfileTracker::InternLookup {
   base::Optional<StackProfileTracker::SourceMapping> GetMapping(
       StackProfileTracker::SourceMappingId iid) const override {
     base::Optional<StackProfileTracker::SourceMapping> res;
-    auto* map = seq_state_->GetInternedDataMap<protos::pbzero::Mapping>();
+    auto* map =
+        seq_state_
+            ->GetInternedDataMap<protos::pbzero::Mapping, DefaultFieldName>();
     auto it = map->find(iid);
     if (it == map->end()) {
       PERFETTO_DLOG("Did not find mapping %" PRIu64 " in %zu elems", iid,
@@ -163,7 +182,9 @@ class ProfilePacketInternLookup : public StackProfileTracker::InternLookup {
   base::Optional<StackProfileTracker::SourceFrame> GetFrame(
       StackProfileTracker::SourceFrameId iid) const override {
     base::Optional<StackProfileTracker::SourceFrame> res;
-    auto* map = seq_state_->GetInternedDataMap<protos::pbzero::Frame>();
+    auto* map =
+        seq_state_
+            ->GetInternedDataMap<protos::pbzero::Frame, DefaultFieldName>();
     auto it = map->find(iid);
     if (it == map->end()) {
       PERFETTO_DLOG("Did not find frame %" PRIu64 " in %zu elems", iid,
@@ -178,7 +199,9 @@ class ProfilePacketInternLookup : public StackProfileTracker::InternLookup {
   base::Optional<StackProfileTracker::SourceCallstack> GetCallstack(
       StackProfileTracker::SourceCallstackId iid) const override {
     base::Optional<StackProfileTracker::SourceCallstack> res;
-    auto* map = seq_state_->GetInternedDataMap<protos::pbzero::Callstack>();
+    auto* map =
+        seq_state_
+            ->GetInternedDataMap<protos::pbzero::Callstack, DefaultFieldName>();
     auto it = map->find(iid);
     if (it == map->end()) {
       PERFETTO_DLOG("Did not find callstack %" PRIu64 " in %zu elems", iid,
@@ -1612,7 +1635,8 @@ void ProtoTraceParser::ParseTrackEvent(
   // string.
   if (PERFETTO_LIKELY(category_iids.size() == 1 && category_strings.empty())) {
     auto* map =
-        sequence_state->GetInternedDataMap<protos::pbzero::EventCategory>();
+        sequence_state->GetInternedDataMap<protos::pbzero::EventCategory,
+                                           DefaultFieldName>();
     auto cat_view_it = map->find(category_iids[0]);
     if (cat_view_it == map->end()) {
       context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
@@ -1635,7 +1659,8 @@ void ProtoTraceParser::ParseTrackEvent(
     category_id = storage->InternString(category_strings[0]);
   } else if (category_iids.size() + category_strings.size() > 1) {
     auto* map =
-        sequence_state->GetInternedDataMap<protos::pbzero::EventCategory>();
+        sequence_state->GetInternedDataMap<protos::pbzero::EventCategory,
+                                           DefaultFieldName>();
     // We concatenate the category strings together since we currently only
     // support a single "cat" column.
     // TODO(eseckler): Support multi-category events in the table schema.
@@ -1673,7 +1698,9 @@ void ProtoTraceParser::ParseTrackEvent(
     name_iid = legacy_event.name_iid();
 
   if (PERFETTO_LIKELY(name_iid)) {
-    auto* map = sequence_state->GetInternedDataMap<protos::pbzero::EventName>();
+    auto* map =
+        sequence_state
+            ->GetInternedDataMap<protos::pbzero::EventName, DefaultFieldName>();
     auto name_view_it = map->find(name_iid);
     if (name_view_it == map->end()) {
       context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
@@ -2070,8 +2097,9 @@ void ProtoTraceParser::ParseDebugAnnotationArgs(
 
   uint64_t name_iid = annotation.name_iid();
   if (PERFETTO_LIKELY(name_iid)) {
-    auto* map = sequence_state
-                    ->GetInternedDataMap<protos::pbzero::DebugAnnotationName>();
+    auto* map =
+        sequence_state->GetInternedDataMap<protos::pbzero::DebugAnnotationName,
+                                           DefaultFieldName>();
     auto name_view_it = map->find(name_iid);
     if (name_view_it == map->end()) {
       context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
@@ -2203,8 +2231,8 @@ void ProtoTraceParser::ParseTaskExecutionArgs(
   if (!iid)
     return;
 
-  auto* map =
-      sequence_state->GetInternedDataMap<protos::pbzero::SourceLocation>();
+  auto* map = sequence_state->GetInternedDataMap<protos::pbzero::SourceLocation,
+                                                 DefaultFieldName>();
   auto location_view_it = map->find(iid);
   if (location_view_it == map->end()) {
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
@@ -2260,8 +2288,8 @@ void ProtoTraceParser::ParseLogMessage(
 
   StringId log_message_id = 0;
 
-  auto* map =
-      sequence_state->GetInternedDataMap<protos::pbzero::LogMessageBody>();
+  auto* map = sequence_state->GetInternedDataMap<protos::pbzero::LogMessageBody,
+                                                 DefaultFieldName>();
   auto message_body_entry = map->find(message.body_iid());
   if (message_body_entry == map->end()) {
     context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
