@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f4ffc2c_9caadfc0",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-24T12:23:30Z",
+      "side": 1,
+      "message": "isTraceLoaded()",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "c2ac5452c8b6690022b8ff1775dbc064f85b112f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddfe5649_732589ca",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-24T12:23:30Z",
+      "side": 1,
+      "message": "maybe replace this with a console.assert(typeof src \u003d\u003d\u003d \u0027string\u0027) in the else {}.",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 3
+      },
+      "revId": "c2ac5452c8b6690022b8ff1775dbc064f85b112f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c053bbd_c27b3272",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-24T12:23:30Z",
+      "side": 1,
+      "message": "remove pls :)",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 37
+      },
+      "revId": "c2ac5452c8b6690022b8ff1775dbc064f85b112f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd2904b_6351cf3f",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-24T12:23:30Z",
+      "side": 1,
+      "message": "also check isTraceLoaded() here?",
+      "revId": "c2ac5452c8b6690022b8ff1775dbc064f85b112f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4fac8f3_79d5dd12",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-24T12:23:30Z",
+      "side": 1,
+      "message": "might be worth adding a property (e.g. hideIfNoTraceLoaded) for this instead, similar to what we did for disableInLocalOnlyMode.",
+      "range": {
+        "startLine": 447,
+        "startChar": 28,
+        "endLine": 447,
+        "endChar": 55
+      },
+      "revId": "c2ac5452c8b6690022b8ff1775dbc064f85b112f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
