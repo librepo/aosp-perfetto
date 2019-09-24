@@ -16,6 +16,24 @@
       "revId": "c387304c0f6ca82f37e826f6884f8b75f2e9e90f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e69f910_1d341315",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-24T11:40:04Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ce36a7f9_444c8e18",
+      "revId": "c387304c0f6ca82f37e826f6884f8b75f2e9e90f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
