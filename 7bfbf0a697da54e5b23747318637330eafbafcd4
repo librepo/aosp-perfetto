@@ -22,6 +22,30 @@
       "revId": "7bfbf0a697da54e5b23747318637330eafbafcd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb492a43_81e25179",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T21:27:18Z",
+      "side": 1,
+      "message": "Yes passing a value to parent causes all the columns to be inherited - as we are filling the columns properly below, we should not pass anything to parent.",
+      "parentUuid": "784c5117_08f78867",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "7bfbf0a697da54e5b23747318637330eafbafcd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
