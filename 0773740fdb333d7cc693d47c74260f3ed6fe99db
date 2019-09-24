@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29a5ac61_a12570fe",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-24T13:47:32Z",
+      "side": 1,
+      "message": "I agree that this is a wall of args, normally I\u0027d also package them up as a struct.\n\nHowever in this case my reasoning was:\n* The method is private (with only two call-sites) so prettying up the signature doesn\u0027t seem important.\n* The method should be inlined (we tag it as such), so the calling convention constraints shouldn\u0027t apply.\n\nWDYT? Also, am I misunderstanding which overhead you were talking about (the arg passing calling convention, which imo goes away due to inlining)?",
+      "parentUuid": "3408f47e_f6a595bd",
+      "range": {
+        "startLine": 94,
+        "startChar": 23,
+        "endLine": 94,
+        "endChar": 47
+      },
+      "revId": "0773740fdb333d7cc693d47c74260f3ed6fe99db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e7dcb4d_87302382",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "0773740fdb333d7cc693d47c74260f3ed6fe99db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4eab92_4784db0f",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-24T13:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7dcb4d_87302382",
+      "range": {
+        "startLine": 273,
+        "startChar": 63,
+        "endLine": 276,
+        "endChar": 71
+      },
+      "revId": "0773740fdb333d7cc693d47c74260f3ed6fe99db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
