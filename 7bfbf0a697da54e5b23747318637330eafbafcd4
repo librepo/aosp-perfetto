@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "784c5117_08f78867",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-24T21:15:20Z",
+      "side": 1,
+      "message": "Is it important not to fill parent?",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "7bfbf0a697da54e5b23747318637330eafbafcd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
