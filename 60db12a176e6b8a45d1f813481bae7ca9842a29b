@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "c49d6c0c_0b334ecd",
+        "filename": "protos/perfetto/trace/gpu/memory_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T10:12:24Z",
+      "side": 1,
+      "message": "We have a naming convention for interned strings - I think the correct name should be caller_iid (see track_event.proto for namings)",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 64
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e7bd888_ec03eed8",
         "filename": "protos/perfetto/trace/gpu/memory_events.proto",
         "patchSetId": 4
@@ -163,6 +186,52 @@
     },
     {
       "key": {
+        "uuid": "9eeb0134_b48989d8",
+        "filename": "src/trace_processor/memory_allocation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T10:12:24Z",
+      "side": 1,
+      "message": "This is the old way of adding tables and should no longer be the way new tables should be added. See aosp/1115918 for example of the new way of adding tables.",
+      "range": {
+        "startLine": 33,
+        "startChar": 59,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67d18fd_75009dbe",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T10:12:24Z",
+      "side": 1,
+      "message": "Can we put all the code in this file into the graphics_event_parser.{h, cc} which chiur@ built a few days ago? Would be good to confine all the GPU related stuff in the same place.",
+      "range": {
+        "startLine": 301,
+        "startChar": 78,
+        "endLine": 319,
+        "endChar": 36
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "791ca3db_54767f6f",
         "filename": "src/trace_processor/stats.h",
         "patchSetId": 4
@@ -179,6 +248,29 @@
         "startChar": 4,
         "endLine": 109,
         "endChar": 85
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f7dbc8_70f0ad5f",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-24T10:12:24Z",
+      "side": 1,
+      "message": "As above, this is the old style of adding tables and is no longer supported.",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1002,
+        "endChar": 27
       },
       "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
