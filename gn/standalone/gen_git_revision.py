@@ -21,7 +21,10 @@ def main(argv):
   if len(argv) != 2:
     print('Usage: %s output_file.h' % argv[0])
     return 1
+  cwd = os.getcwd()
+  os.chdir(os.path.dirname(os.path.realpath(__file__)))
   revision = subprocess.check_output(['git', 'rev-parse', 'HEAD']).strip()
+  os.chdir(cwd)
   new_contents = '#define PERFETTO_GET_GIT_REVISION() "%s"\n' % revision
   out_file = argv[1]
   old_contents = ''

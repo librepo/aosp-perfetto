@@ -54,8 +54,17 @@ class NoDestructor {
 
   ~NoDestructor() = default;
 
+#if defined(__GNUC__) && (__GNUC__ < 7)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wstrict-aliasing"
+#endif
+
   const T& ref() const { return *reinterpret_cast<const T*>(storage_); }
   T& ref() { return *reinterpret_cast<T*>(storage_); }
+
+#if defined(__GNUC__) && (__GNUC__ < 7)
+#pragma GCC diagnostic pop
+#endif
 
  private:
   alignas(T) char storage_[sizeof(T)];

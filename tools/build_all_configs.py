@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python2
 # Copyright (C) 2017 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,6 +17,8 @@ import argparse
 import os
 import subprocess
 import sys
+
+from pipes import quote
 
 MAC_BUILD_CONFIGS = {
   'mac_debug': ('is_clang=true', 'is_debug=true'),
@@ -98,7 +100,7 @@ def main():
     if not os.path.isdir(out_dir):
       os.mkdir(out_dir)
     gn_cmd = (gn, 'gen', out_dir, '--args=%s' % (' '.join(gn_args)), '--check')
-    print ' '.join(gn_cmd)
+    print ' '.join(quote(c) for c in gn_cmd)
     subprocess.check_call(gn_cmd, cwd=ROOT_DIR)
     if args.build:
       ninja = os.path.join(ROOT_DIR, 'tools', 'ninja')

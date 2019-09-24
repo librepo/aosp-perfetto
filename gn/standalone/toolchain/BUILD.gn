@@ -67,15 +67,17 @@ declare_args() {
     host_cxx = linux_clangxx_bin
     host_linker = linux_clang_linker
   } else {
-    host_cc = cc
-    host_cxx = cxx
+    host_cc = "gcc"
+    host_cxx = "g++"
     if (is_linux_host) {
       host_linker = "gold"
     } else {
       host_linker = ""
     }
   }
+}
 
+declare_args() {
   if (is_android) {
     target_ar = "$android_toolchain_root/bin/$android_abi_target-ar"
     target_cc = "$android_llvm_dir/bin/clang"
@@ -93,6 +95,9 @@ declare_args() {
       target_linker = ""
     }
   }
+}
+
+declare_args() {
   cc_wrapper = ""
 }
 
