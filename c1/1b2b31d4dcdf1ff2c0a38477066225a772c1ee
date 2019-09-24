@@ -1,0 +1,11 @@
+Code-Review+1: Hector Dearman <hjd@google.com>
+Code-Review+2: Isabelle Taylor <taylori@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Presubmit-Ready+1: Treehugger Robot <android-test-infra-android-presubmit-service@system.gserviceaccount.com>
+Presubmit-Ready+1: Nicolò Mazzucato <nicomazz@google.com>
+Autosubmit+1: Nicolò Mazzucato <nicomazz@google.com>
+Submitted-by: Nicolò Mazzucato <nicomazz@google.com>
+Submitted-at: Tue, 24 Sep 2019 16:24:46 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1127104
+Project: platform/external/perfetto
+Branch: refs/heads/master
