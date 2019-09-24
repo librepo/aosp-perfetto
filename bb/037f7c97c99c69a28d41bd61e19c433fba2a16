@@ -1,0 +1,7 @@
+Code-Review+2: Ioannis Ilkos <ilkos@google.com>
+Presubmit-Ready+1: Treehugger Robot <android-test-infra-android-presubmit-service@system.gserviceaccount.com>
+Submitted-by: Ioannis Ilkos <ilkos@google.com>
+Submitted-at: Tue, 24 Sep 2019 15:29:37 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1125836
+Project: platform/external/perfetto
+Branch: refs/heads/master
