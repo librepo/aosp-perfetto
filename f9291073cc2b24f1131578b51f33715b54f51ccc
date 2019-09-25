@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f6e1ff3_870f82a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-25T17:13:08Z",
+      "side": 1,
+      "message": "Mention this sets out-of-tree-build to O2",
+      "revId": "f9291073cc2b24f1131578b51f33715b54f51ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeaf7e78_4ef08c90",
+        "filename": "src/traced/probes/ftrace/event_info_constants.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-25T17:13:08Z",
+      "side": 1,
+      "message": "Not sure this is necessary for the single call.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "f9291073cc2b24f1131578b51f33715b54f51ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
