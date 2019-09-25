@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a47ca9d_cf6ccaa5",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-25T19:19:51Z",
+      "side": 1,
+      "message": "Maybe this should be:\n\u003e \"trace-\" + new Date().getTime()\ntrace-1569439132735\nthough.\n\nOtherwise it won\u0027t work within the same day?",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 47
+      },
+      "revId": "ef9182629f87c3b4e8697586962e1ac06e587ebc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
