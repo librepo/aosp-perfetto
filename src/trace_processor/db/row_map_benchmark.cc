@@ -18,7 +18,7 @@
 
 #include "src/trace_processor/db/row_map.h"
 
-using perfetto::trace_processor::BitVector;
+using perfetto::trace_processor::CompressedBitVector;
 using perfetto::trace_processor::RowMap;
 
 namespace {
@@ -36,10 +36,10 @@ std::vector<uint32_t> CreateRandomIndexVector(uint32_t size, uint32_t mod) {
   return rows;
 }
 
-BitVector CreateRandomBitVector(uint32_t size) {
+CompressedBitVector CreateRandomBitVector(uint32_t size) {
   static constexpr uint32_t kRandomSeed = 42;
   std::minstd_rand0 rnd_engine(kRandomSeed);
-  BitVector bv;
+  CompressedBitVector bv;
   for (uint32_t i = 0; i < size; ++i) {
     bv.Append(rnd_engine() % 2);
   }
@@ -78,7 +78,7 @@ BENCHMARK(BM_RowMapIndexVectorGet);
 static void BM_RowMapBitVectorAdd(benchmark::State& state) {
   auto pool_vec = CreateRandomIndexVector(kPoolSize, kSize);
 
-  RowMap rm(BitVector{});
+  RowMap rm(CompressedBitVector{});
   uint32_t pool_idx = 0;
   for (auto _ : state) {
     rm.Add(pool_vec[pool_idx]);
@@ -143,9 +143,9 @@ static void BM_RowMapBvSelectSingleRow(benchmark::State& state) {
 
   static constexpr uint32_t kRandomSeed = 123;
   std::minstd_rand0 rnd_engine(kRandomSeed);
-  BitVector bv(rm.size(), false);
-  bv.Set(rnd_engine() % bv.size(), true);
-  RowMap selector(std::move(bv));
+
+  uint32_t set_idx = rnd_engine() % rm.size();
+  RowMap selector(CompressedBitVector(set_idx, set_idx + 1, rm.size()));
 
   for (auto _ : state) {
     benchmark::DoNotOptimize(rm.SelectRows(selector));
