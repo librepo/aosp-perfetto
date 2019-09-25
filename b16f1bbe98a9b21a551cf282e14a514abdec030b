@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aab04f7_03bfdf1c",
+        "filename": "src/trace_processor/db/row_map_benchmark.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-25T13:14:55Z",
+      "side": 1,
+      "message": "Sometimes you use {} and sometimes () when initializing rm, probably should be the same everywhere unless this is on purpose.",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "b16f1bbe98a9b21a551cf282e14a514abdec030b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
