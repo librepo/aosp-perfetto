@@ -32,7 +32,7 @@ class NopDelegate : public UnwindingWorker::Delegate {
   void PostFreeRecord(FreeRecord) override {}
   void PostSocketDisconnected(DataSourceInstanceID,
                               pid_t,
-                              SharedRingBuffer::Stats) override {}
+                              UnwindingStats) override {}
 };
 
 int FuzzUnwinding(const uint8_t* data, size_t size) {
