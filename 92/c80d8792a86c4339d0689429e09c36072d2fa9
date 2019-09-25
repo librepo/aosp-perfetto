@@ -1,0 +1,8 @@
+Code-Review+2: Hector Dearman <hjd@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Presubmit-Ready+1: Treehugger Robot <android-test-infra-android-presubmit-service@system.gserviceaccount.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Wed, 25 Sep 2019 14:14:20 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1128295
+Project: platform/external/perfetto
+Branch: refs/heads/master
