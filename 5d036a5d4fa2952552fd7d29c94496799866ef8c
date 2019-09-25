@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eee5003_381c4b8c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-25T13:16:04Z",
+      "side": 1,
+      "message": "Should probably change async -\u003e process here and all of the below.",
+      "range": {
+        "startLine": 311,
+        "startChar": 10,
+        "endLine": 311,
+        "endChar": 27
+      },
+      "revId": "5d036a5d4fa2952552fd7d29c94496799866ef8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53aa33a4_6e9973a2",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-25T13:16:04Z",
+      "side": 1,
+      "message": "here and below: can we stop using internal_slice and use slice instead? There should be no difference from the UI perspective.",
+      "range": {
+        "startLine": 317,
+        "startChar": 13,
+        "endLine": 317,
+        "endChar": 27
+      },
+      "revId": "5d036a5d4fa2952552fd7d29c94496799866ef8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f605f9ed_3dea81ea",
+        "filename": "ui/src/tracks/async_slices/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-25T13:16:04Z",
+      "side": 1,
+      "message": "I\u0027m confused. Why are we doing this when we also have the windowing below?",
+      "range": {
+        "startLine": 41,
+        "startChar": 68,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "5d036a5d4fa2952552fd7d29c94496799866ef8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
