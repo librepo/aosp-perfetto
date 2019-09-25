@@ -20,6 +20,8 @@ source_set("lib") {
     "bit_vector.h",
     "column.cc",
     "column.h",
+    "compressed_bit_vector.cc",
+    "compressed_bit_vector.h",
     "row_map.cc",
     "row_map.h",
     "sparse_vector.h",
@@ -40,6 +42,7 @@ perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [
     "bit_vector_unittest.cc",
+    "compressed_bit_vector_unittest.cc",
     "row_map_unittest.cc",
     "sparse_vector_unittest.cc",
   ]
