@@ -22,6 +22,30 @@
       "revId": "ef9182629f87c3b4e8697586962e1ac06e587ebc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9014df8e_36d0e004",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-25T19:24:11Z",
+      "side": 1,
+      "message": "+1 to this :)",
+      "parentUuid": "3a47ca9d_cf6ccaa5",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 47
+      },
+      "revId": "ef9182629f87c3b4e8697586962e1ac06e587ebc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
