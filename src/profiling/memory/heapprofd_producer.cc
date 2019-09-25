@@ -561,6 +561,7 @@ void HeapprofdProducer::DumpProcessState(DataSource* data_source,
     stats->set_heap_samples(process_state->heap_samples);
     stats->set_map_reparses(process_state->map_reparses);
     stats->set_total_unwinding_time_us(process_state->total_unwinding_time_us);
+    stats->set_remote_bytes_read(process_state->remote_bytes_read);
     auto* unwinding_hist = stats->set_unwinding_time_us();
     for (const auto& p : process_state->unwinding_time_us.GetData()) {
       auto* bucket = unwinding_hist->add_buckets();
@@ -854,7 +855,7 @@ void HeapprofdProducer::PostFreeRecord(FreeRecord free_rec) {
 
 void HeapprofdProducer::PostSocketDisconnected(DataSourceInstanceID ds_id,
                                                pid_t pid,
-                                               SharedRingBuffer::Stats stats) {
+                                               UnwindingStats stats) {
   auto weak_this = weak_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_this, ds_id, pid, stats] {
     if (weak_this)
@@ -966,10 +967,9 @@ bool HeapprofdProducer::MaybeFinishDataSource(DataSource* ds) {
   return true;
 }
 
-void HeapprofdProducer::HandleSocketDisconnected(
-    DataSourceInstanceID ds_id,
-    pid_t pid,
-    SharedRingBuffer::Stats stats) {
+void HeapprofdProducer::HandleSocketDisconnected(DataSourceInstanceID ds_id,
+                                                 pid_t pid,
+                                                 UnwindingStats stats) {
   auto it = data_sources_.find(ds_id);
   if (it == data_sources_.end())
     return;
@@ -978,12 +978,15 @@ void HeapprofdProducer::HandleSocketDisconnected(
   auto process_state_it = ds.process_states.find(pid);
   if (process_state_it == ds.process_states.end())
     return;
+
+  SharedRingBuffer::Stats& ringbuffer_stats = stats.ringbuffer_stats;
   ProcessState& process_state = process_state_it->second;
   process_state.disconnected = !ds.shutting_down;
   process_state.buffer_overran =
-      stats.num_writes_overflow > 0 && !ds.config.block_client();
-  process_state.buffer_corrupted =
-      stats.num_writes_corrupt > 0 || stats.num_reads_corrupt > 0;
+      ringbuffer_stats.num_writes_overflow > 0 && !ds.config.block_client();
+  process_state.buffer_corrupted = ringbuffer_stats.num_writes_corrupt > 0 ||
+                                   ringbuffer_stats.num_reads_corrupt > 0;
+  process_state.remote_bytes_read = stats.remote_bytes_read;
 
   DumpProcessState(&ds, pid, &process_state);
   ds.process_states.erase(pid);
