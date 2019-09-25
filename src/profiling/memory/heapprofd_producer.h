@@ -132,13 +132,11 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   void PostFreeRecord(FreeRecord) override;
   void PostSocketDisconnected(DataSourceInstanceID,
                               pid_t,
-                              SharedRingBuffer::Stats) override;
+                              UnwindingStats) override;
 
   void HandleAllocRecord(AllocRecord);
   void HandleFreeRecord(FreeRecord);
-  void HandleSocketDisconnected(DataSourceInstanceID,
-                                pid_t,
-                                SharedRingBuffer::Stats);
+  void HandleSocketDisconnected(DataSourceInstanceID, pid_t, UnwindingStats);
 
   // Valid only if mode_ == kChild.
   void SetTargetProcess(pid_t target_pid,
@@ -177,6 +175,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
     uint64_t heap_samples = 0;
     uint64_t map_reparses = 0;
     uint64_t unwinding_errors = 0;
+    uint64_t remote_bytes_read = 0;
 
     uint64_t total_unwinding_time_us = 0;
     LogHistogram unwinding_time_us;
