@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79b79608_ff80efdd",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-25T06:10:02Z",
+      "side": 1,
+      "message": "Do we still need this line if we check for existence of the entry in the map?",
+      "revId": "3660543c2cc4d42430c3aa4624ddab104b22eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
