@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "844c7236_6f77d369",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-25T06:55:54Z",
+      "side": 1,
+      "message": "Hahaha, let\u0027s see how long these will stick :)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "6aa328a67118981561ebd90aacbc6cfdd161aa6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c7500cd_e59f2c62",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-25T06:55:54Z",
+      "side": 1,
+      "message": "Are you fixing this in a follow-up? :)",
+      "revId": "6aa328a67118981561ebd90aacbc6cfdd161aa6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7f70ca5_f2637d1c",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-25T06:55:54Z",
+      "side": 1,
+      "message": "Nit: update this comment (seems stale already)",
+      "revId": "6aa328a67118981561ebd90aacbc6cfdd161aa6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
