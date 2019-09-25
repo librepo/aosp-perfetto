@@ -307,6 +307,41 @@ export class TraceController extends Controller<States> {
       }
     }
 
+
+    const upidToAsyncTracks = new Map();
+    const rawAsyncTracks = await engine.query(`
+      select id, upid, name, maxDepth
+      from process_track
+      join (
+        select ref as id, max(depth) as maxDepth
+        from internal_slice
+        where ref_type = 'track' group by ref
+      ) using(id)
+    `);
+    for (let i = 0; i < rawAsyncTracks.numRecords; i++) {
+      const trackId = rawAsyncTracks.columns[0].longValues![i];
+      const upid = rawAsyncTracks.columns[1].longValues![i];
+      const name = rawAsyncTracks.columns[2].stringValues![i];
+      const maxDepth = rawAsyncTracks.columns[3].longValues![i];
+      const track = {
+        engineId: this.engineId,
+        kind: 'AsyncSliceTrack',
+        name,
+        config: {
+          upid,
+          trackId,
+          maxDepth,
+        },
+      };
+
+      const tracks = upidToAsyncTracks.get(upid);
+      if (tracks) {
+        tracks.push(track);
+      } else {
+        upidToAsyncTracks.set(upid, [track]);
+      }
+    }
+
     const heapProfiles = await engine.query(`
       select distinct(upid) from heap_profile_allocation`);
 
@@ -512,6 +547,12 @@ export class TraceController extends Controller<States> {
               trackGroup: pUuid,
               config: {upid}
             });
+          }
+
+          if (upidToAsyncTracks.has(upid)) {
+            for (const track of upidToAsyncTracks.get(upid)) {
+              tracksToAdd.push(Object.assign(track, {trackGroup: pUuid}));
+            }
           }
         }
       }
