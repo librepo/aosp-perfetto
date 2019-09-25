@@ -37,6 +37,11 @@
 namespace perfetto {
 namespace profiling {
 
+struct UnwindingStats {
+  SharedRingBuffer::Stats ringbuffer_stats;
+  uint64_t remote_bytes_read;
+};
+
 std::unique_ptr<unwindstack::Regs> CreateRegsFromRawData(
     unwindstack::ArchEnum arch,
     void* raw_data);
@@ -74,9 +79,11 @@ class FDMemory : public unwindstack::Memory {
  public:
   FDMemory(base::ScopedFile mem_fd);
   size_t Read(uint64_t addr, void* dst, size_t size) override;
+  uint64_t bytes_read() { return bytes_read_; }
 
  private:
   base::ScopedFile mem_fd_;
+  uint64_t bytes_read_ = 0;
 };
 
 // Overlays size bytes pointed to by stack for addresses in [sp, sp + size).
@@ -105,9 +112,9 @@ struct UnwindingMetadata {
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
         ,
         jit_debug(std::unique_ptr<unwindstack::JitDebug>(
-            new unwindstack::JitDebug(fd_mem))),
+            new unwindstack::JitDebug(std::shared_ptr<Memory>(fd_mem)))),
         dex_files(std::unique_ptr<unwindstack::DexFiles>(
-            new unwindstack::DexFiles(fd_mem)))
+            new unwindstack::DexFiles(std::shared_ptr<Memory>(fd_mem))))
 #endif
   {
     bool parsed = maps.Parse();
@@ -127,7 +134,7 @@ struct UnwindingMetadata {
   pid_t pid;
   FileDescriptorMaps maps;
   // The API of libunwindstack expects shared_ptr for Memory.
-  std::shared_ptr<unwindstack::Memory> fd_mem;
+  std::shared_ptr<FDMemory> fd_mem;
   uint64_t reparses = 0;
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
   std::unique_ptr<unwindstack::JitDebug> jit_debug;
@@ -145,7 +152,7 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
     virtual void PostFreeRecord(FreeRecord) = 0;
     virtual void PostSocketDisconnected(DataSourceInstanceID,
                                         pid_t pid,
-                                        SharedRingBuffer::Stats stats) = 0;
+                                        UnwindingStats stats) = 0;
     virtual ~Delegate();
   };
 
