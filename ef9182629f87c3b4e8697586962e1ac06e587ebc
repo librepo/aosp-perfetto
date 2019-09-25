@@ -46,6 +46,30 @@
       "revId": "ef9182629f87c3b4e8697586962e1ac06e587ebc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4014b1_13144ed1",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-25T21:14:56Z",
+      "side": 1,
+      "message": "The main reason why I didn\u0027t put \u0027getTime()\u0027 is that if there is a sort of error, and we don\u0027t reach the code that deletes the trace, then we can end up with a lot of recorded traces that will never be removed. With the day here we can limit this (:",
+      "parentUuid": "9014df8e_36d0e004",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 47
+      },
+      "revId": "ef9182629f87c3b4e8697586962e1ac06e587ebc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
