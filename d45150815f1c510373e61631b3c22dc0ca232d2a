@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae22392d_7b2e90b8",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-25T13:55:28Z",
+      "side": 1,
+      "message": "ProcessSliceTrack? Or do we want to maintain this for all async tracks?",
+      "range": {
+        "startLine": 328,
+        "startChar": 15,
+        "endLine": 328,
+        "endChar": 30
+      },
+      "revId": "d45150815f1c510373e61631b3c22dc0ca232d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
