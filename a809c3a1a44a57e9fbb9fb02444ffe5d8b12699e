@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb5ac0a2_8e0d42e7",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-25T14:17:05Z",
+      "side": 1,
+      "message": "nit: remove else",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "a809c3a1a44a57e9fbb9fb02444ffe5d8b12699e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dfacea1_04a2400f",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-25T14:17:05Z",
+      "side": 1,
+      "message": "this should be in pprof_builder.cc, right?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "a809c3a1a44a57e9fbb9fb02444ffe5d8b12699e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
