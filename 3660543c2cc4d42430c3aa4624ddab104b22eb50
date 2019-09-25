@@ -16,6 +16,24 @@
       "revId": "3660543c2cc4d42430c3aa4624ddab104b22eb50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7d00e3_98dfacdb",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-25T10:16:51Z",
+      "side": 1,
+      "message": "Thanks to this line we know that \u0027engine.source\u0027 will be one of the supported types.\nWithout this line we would have to add \u0027|string\u0027 in the types of the key of fileToUrl",
+      "parentUuid": "79b79608_ff80efdd",
+      "revId": "3660543c2cc4d42430c3aa4624ddab104b22eb50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
