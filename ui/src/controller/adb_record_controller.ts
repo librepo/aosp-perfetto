@@ -33,8 +33,11 @@ const DEFAULT_DESTINATION_FILE = '/data/misc/perfetto-traces/trace';
 const textDecoder = new _TextDecoder();
 
 export class AdbConsumerPort extends RpcConsumerPort {
-  // public for testing
-  traceDestFile = DEFAULT_DESTINATION_FILE;
+  // The trace will have a new suffix every day so that if there was a previous
+  // trace with permissions that didn't enable us to delete it, the two traces
+  // will not clash.
+  traceDestFile =
+      DEFAULT_DESTINATION_FILE + new Date().toISOString().substring(0, 10);
   private state = AdbState.READY;
   private adb: Adb;
   private device: USBDevice|undefined = undefined;
@@ -171,7 +174,7 @@ export class AdbConsumerPort extends RpcConsumerPort {
   }
 
   generateReadTraceCommand(): string {
-    return `gzip -c ${this.traceDestFile}`;
+    return `gzip -c ${this.traceDestFile} && rm -f ${this.traceDestFile}`;
   }
 
   generateStartTracingCommand(tracingConfig: Uint8Array) {
