@@ -140,6 +140,7 @@ size_t FDMemory::Read(uint64_t addr, void* dst, size_t size) {
     PERFETTO_DPLOG("read of %zu at offset %" PRIu64, size, addr);
     return 0;
   }
+  bytes_read_ += static_cast<size_t>(rd);
   return static_cast<size_t>(rd);
 }
 
@@ -254,14 +255,15 @@ void UnwindingWorker::OnDisconnect(base::UnixSocket* self) {
   ClientData& client_data = it->second;
   SharedRingBuffer& shmem = client_data.shmem;
 
-  SharedRingBuffer::Stats stats = {};
+  UnwindingStats stats;
   {
     auto lock = shmem.AcquireLock(ScopedSpinlock::Mode::Try);
     if (lock.locked())
-      stats = shmem.GetStats(lock);
+      stats.ringbuffer_stats = shmem.GetStats(lock);
     else
       PERFETTO_ELOG("Failed to log shmem to get stats.");
   }
+  stats.remote_bytes_read = client_data.metadata.fd_mem->bytes_read();
   DataSourceInstanceID ds_id = client_data.data_source_instance_id;
   pid_t peer_pid = self->peer_pid();
   client_data_.erase(it);
