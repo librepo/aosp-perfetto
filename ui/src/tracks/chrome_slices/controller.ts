@@ -38,10 +38,8 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
 
       await this.query(
           `create view ${this.tableName('small')} as ` +
-          `select ts,dur,depth,cat,name,slice_id from slices ` +
+          `select ts,dur,depth,cat,name,slice_id from slice ` +
           `where utid = ${this.config.utid} ` +
-          `and ts >= ${startNs} - dur ` +
-          `and ts <= ${endNs} ` +
           `and dur < ${minNs} ` +
           `order by ts;`);
 
@@ -65,16 +63,14 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
 
     await this.query(
         `create view ${this.tableName('small')} as ` +
-        `select ts,dur,depth,cat,name, slice_id from slices ` +
+        `select ts,dur,depth,cat,name,slice_id from slice ` +
         `where utid = ${this.config.utid} ` +
-        `and ts >= ${startNs} - dur ` +
-        `and ts <= ${endNs} ` +
         `and dur < ${minNs} ` +
         `order by ts `);
 
     await this.query(
         `create view ${this.tableName('big')} as ` +
-        `select ts,dur,depth,cat,name, slice_id from slices ` +
+        `select ts,dur,depth,cat,name,slice_id from slice ` +
         `where utid = ${this.config.utid} ` +
         `and ts >= ${startNs} - dur ` +
         `and ts <= ${endNs} ` +
