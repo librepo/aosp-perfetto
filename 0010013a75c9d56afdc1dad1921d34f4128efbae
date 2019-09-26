@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "79f2c0dd_d077085d",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T17:19:02Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be is_linux_host ?",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96808ccf_26635234",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T17:19:02Z",
+      "side": 1,
+      "message": "is_linux_host ?",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1833de_84b5edb2",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T17:19:02Z",
+      "side": 1,
+      "message": "Realized now, I think the right thing is s/current_/target_/ (And everywhere else in this block)\nPractically shoulnd\u0027t make a difference.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9ba5a48_592c742e",
         "filename": "gn/standalone/toolchain/BUILD.gn",
         "patchSetId": 2
@@ -13,6 +82,47 @@
       "writtenOn": "2019-09-26T16:42:29Z",
       "side": 1,
       "message": "I tried many ways to get it to work with the old code. So had an attempt at a refactor.\n\nI\u0027ve just realised that this won\u0027t respect a `cc` override in a host build.\n\nSeemed to make sense when I was trying to figure this out will have another attempt tomorrow.\n\nSuper fried rn",
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b5f5f47_ef2dc370",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T17:19:02Z",
+      "side": 1,
+      "message": "IMO you want to set the generic cc/cxx/ar in the top, and then use them in target_... host_...",
+      "parentUuid": "f9ba5a48_592c742e",
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b392c914_723150f1",
+        "filename": "include/perfetto/ext/base/no_destructor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T17:19:02Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the part in brackets anymore. Storage should have the right size. Now you are creating T*T bytes .",
+      "range": {
+        "startLine": 62,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 29
+      },
       "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -33,6 +143,24 @@
       "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb82ee1_c268fa58",
+        "filename": "tools/compat.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T17:19:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e7afc2c_68e858fa",
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
