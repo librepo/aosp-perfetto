@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f653bb1f_b0c9bb12",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-26T16:15:38Z",
+      "side": 1,
+      "message": "nit: if |ts| is out of range",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "ab603ec570d130d6c5162d690c30a9d4aa5d3499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3238232d_230fee1e",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-26T16:15:38Z",
+      "side": 1,
+      "message": "Do you think a combined: go to track \u0026 ts makes sense? Seems like it could come in useful for the \"jump to X\" buttons",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "ab603ec570d130d6c5162d690c30a9d4aa5d3499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
