@@ -125,3 +125,7 @@ test('tracingEndedSuccessfully', () => {
 0 ms'))
       .toBe(false);
 });
+
+test('destinationDoesntContainSpaces', () => {
+  expect(adbController.traceDestFile).not.toContain(' ');
+});
