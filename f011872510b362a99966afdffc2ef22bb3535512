@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f36c5d9_c77b6a45",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-26T17:02:56Z",
+      "side": 1,
+      "message": "nit: add space \u0027: \u0027",
+      "range": {
+        "startLine": 574,
+        "startChar": 45,
+        "endLine": 574,
+        "endChar": 46
+      },
+      "revId": "f011872510b362a99966afdffc2ef22bb3535512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
