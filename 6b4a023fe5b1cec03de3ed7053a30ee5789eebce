@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2a35adb8_cbd967e5",
+        "filename": ".gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T10:09:47Z",
+      "side": 1,
+      "message": "\u003e The scripts in this project are very much written to Python 2 syntax and library.\n\nAh fair enough, didn\u0027t realize it. You are right most of them don\u0027t work in python3.\n\n\u003e Happy to port the necessary scripts to work with both versions.\n\nI woulnd\u0027t go there unless we really need it. It\u0027s going to create some codereview churn.\n\n\u003e Would you want code quality set up for Python `flake8`/`yapf` in `PRESUMBIT.py`?\n\nYou just reminded me I have a half baked CL on this after your last comment, lemme resurrect it.",
+      "parentUuid": "39385501_d736d7cd",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84694f6e_8e7a78aa",
         "filename": "gn/standalone/gen_git_revision.py",
         "patchSetId": 1
@@ -160,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "2afdf54b_839316ed",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T10:09:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c4f877eb_7d0f753c",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee710fb3_8204fcfa",
         "filename": "gn/standalone/protoc.py",
         "patchSetId": 1
@@ -211,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "62349fd3_9e204d36",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T10:09:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "902fa846_7a066273",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "587f0726_2cb9f5b9",
         "filename": "gn/standalone/toolchain/BUILD.gn",
         "patchSetId": 1
@@ -258,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "ee716e9c_562d4240",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T10:09:47Z",
+      "side": 1,
+      "message": "I like the idea of having cc/cxx and \"${gcc_prefix}${cc}\" for target.\nThe real problem is that here if you do this it will break the OSS-FUzz build that override cc/cxx for both host and target (which are really the same)\n\nI\u0027d keep it as easy as possible, so unless I\u0027mm missing something I\u0027d do:\n\nabove: just cc\u003d \"gcc\", cxx\u003d\"g++\"\nhere: leave target_cc \u003d cc\n\nthen move ${target_prefix} below when assigning target_cc",
+      "parentUuid": "7d3eaf49_599a68d4",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac320ac3_bbf0a8ad",
         "filename": "include/perfetto/ext/base/no_destructor.h",
         "patchSetId": 1
@@ -293,6 +377,30 @@
       "side": 1,
       "message": "For sure, thanks for the comment.\n\nI initially just wrote this without the guard as we know that the pointer isn\u0027t aliased due to `alignas`.\n\nCould change it to:\n\n    #if !defined(__clang__) \u0026\u0026 defined(__GNUC_MINOR__) \u0026\u0026 (__GNUC__ \u003c 7)\n\nSeems that is what Boost does:\n\nhttps://github.com/boostorg/predef/blob/develop/include/boost/predef/compiler/gcc.h\n\nI have no idea if the other compilers emulate the full GCC version though. Seems most of them set __GNUC__ to notify they implement GCC extensions.\n\nThe other option is that modify the code so that it actually gets rid of the type-punned pointer error on older GCCs? Often a cast to void first shuts it up.",
       "parentUuid": "ac320ac3_bbf0a8ad",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1cc660c_912c95db",
+        "filename": "include/perfetto/ext/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T10:09:47Z",
+      "side": 1,
+      "message": "if double casting solves it, I\u0027d be in favor of that, and removing the #pragmas altogether",
+      "parentUuid": "f82c8187_e7c4dfb3",
       "range": {
         "startLine": 57,
         "startChar": 4,
