@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab003bee_02c31686",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:49:41Z",
+      "side": 1,
+      "message": "Maybe it makes more sense to print TaskState without a delimiter in raw_table.cc instead of adding support for parsing this?",
+      "range": {
+        "startLine": 99,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "ca3c15323db1d7fbfba9c359274ad0f58cf57fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a026bb91_bc1cd48e",
+        "filename": "src/trace_processor/ftrace_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:49:41Z",
+      "side": 1,
+      "message": "nit: name.data()[i]",
+      "range": {
+        "startLine": 211,
+        "startChar": 13,
+        "endLine": 211,
+        "endChar": 31
+      },
+      "revId": "ca3c15323db1d7fbfba9c359274ad0f58cf57fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a195993_e1eb3e74",
+        "filename": "src/trace_processor/ftrace_utils_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:49:41Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "ca3c15323db1d7fbfba9c359274ad0f58cf57fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
