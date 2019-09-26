@@ -2331,6 +2331,21 @@ message FtraceEventBundle {
     repeated uint32 switch_next_comm_index = 6 [packed = true];
   }
   optional CompactSched compact_sched = 4;
+
+  // irq_handler_{entry,exit}
+  message CompactIrq {
+    repeated uint64 entry_ts = 1 [packed = true];
+    repeated int32 entry_pid = 2 [packed = true];
+    repeated int32 entry_irq = 3 [packed = true];
+    repeated string intern_table = 4;
+    repeated uint32 entry_name_index = 5 [packed = true];
+
+    repeated uint64 exit_ts = 6 [packed = true];
+    repeated int32 exit_pid = 7 [packed = true];
+    repeated int32 exit_irq = 8 [packed = true];
+    repeated int32 exit_ret = 9 [packed = true];
+  }
+  optional CompactIrq compact_irq = 5;
 }
 
 // End of protos/perfetto/trace/ftrace/ftrace_event_bundle.proto

@@ -24,6 +24,7 @@
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
+#include "protos/perfetto/trace/ftrace/irq.pbzero.h"
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -73,18 +74,27 @@ void ReEncodeBundle(protos::pbzero::TracePacket* packet_out,
     bundle_out->set_cpu(bundle.cpu());
 
   static constexpr size_t kMaxElements = 2560;
-  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
-      switch_timestamp;
-  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
-      switch_prev_state;
-  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
-      switch_next_pid;
-  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
-      switch_next_prio;
-  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
-      switch_next_comm_index;
 
-  uint64_t last_switch_timestamp = 0;
+  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
+      entry_ts;
+  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
+      entry_pid;
+  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
+      entry_irq;
+  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
+      entry_name_index;
+
+  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
+      exit_ts;
+  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
+      exit_pid;
+  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
+      exit_irq;
+  protozero::StackAllocated<protozero::PackedVarIntBuffer, kMaxElements>
+      exit_ret;
+
+  uint64_t last_entry_ts = 0;
+  uint64_t last_exit_ts = 0;
 
   std::vector<std::string> string_table;
   auto intern = [&string_table](std::string str) {
@@ -100,33 +110,46 @@ void ReEncodeBundle(protos::pbzero::TracePacket* packet_out,
   for (auto event_it = bundle.event(); event_it; ++event_it) {
     protos::pbzero::FtraceEvent::Decoder event(event_it->data(),
                                                event_it->size());
-    if (!event.has_sched_switch()) {
+    if (!event.has_irq_handler_entry() && !event.has_irq_handler_exit()) {
       CopyField(bundle_out, *event_it);
-    } else {
-      switch_timestamp.Append(event.timestamp() - last_switch_timestamp);
-      last_switch_timestamp = event.timestamp();
+    } else if (event.has_irq_handler_entry()) {
+      entry_ts.Append(event.timestamp() - last_entry_ts);
+      last_entry_ts = event.timestamp();
 
-      protos::pbzero::SchedSwitchFtraceEvent::Decoder sswitch(
-          event.sched_switch());
+      protos::pbzero::IrqHandlerEntryFtraceEvent::Decoder entry(
+          event.irq_handler_entry());
 
-      auto iid = intern(sswitch.next_comm().ToStdString());
-      switch_next_comm_index.Append(iid);
+      auto iid = intern(entry.name().ToStdString());
+      entry_name_index.Append(iid);
 
-      switch_next_pid.Append(sswitch.next_pid());
-      switch_next_prio.Append(sswitch.next_prio());
-      switch_prev_state.Append(sswitch.prev_state());
+      entry_pid.Append(event.pid());
+      entry_irq.Append(entry.irq());
+    } else if (event.has_irq_handler_exit()) {
+      exit_ts.Append(event.timestamp() - last_exit_ts);
+      last_exit_ts = event.timestamp();
+
+      protos::pbzero::IrqHandlerExitFtraceEvent::Decoder exit(
+          event.irq_handler_exit());
+
+      exit_pid.Append(event.pid());
+      exit_irq.Append(exit.irq());
+      exit_irq.Append(exit.ret());
     }
   }
-  auto* compact_sched = bundle_out->set_compact_sched();
+  auto* compact_irq = bundle_out->set_compact_irq();
 
   for (const auto& s : string_table)
-    compact_sched->add_switch_next_comm_table(s.data(), s.size());
+    compact_irq->add_intern_table(s.data(), s.size());
 
-  compact_sched->set_switch_timestamp(switch_timestamp);
-  compact_sched->set_switch_next_comm_index(switch_next_comm_index);
-  compact_sched->set_switch_next_pid(switch_next_pid);
-  compact_sched->set_switch_next_prio(switch_next_prio);
-  compact_sched->set_switch_prev_state(switch_prev_state);
+  compact_irq->set_entry_ts(entry_ts);
+  compact_irq->set_entry_pid(entry_pid);
+  compact_irq->set_entry_irq(entry_irq);
+  compact_irq->set_entry_name_index(entry_name_index);
+
+  compact_irq->set_exit_ts(exit_ts);
+  compact_irq->set_exit_pid(exit_pid);
+  compact_irq->set_exit_irq(exit_irq);
+  compact_irq->set_exit_ret(exit_ret);
 }
 
 std::string ReEncode(const std::string& raw) {
