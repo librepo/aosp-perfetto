@@ -12,7 +12,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
 '''Project-wide configuration
 
 This file is either imported from other python scripts or executed to generate
@@ -85,20 +84,24 @@ JOB_CONFIGS = {
         'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
     },
     'linux-gcc7-x86_64-release': {
-        'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_clang=false ' +
-                                 'use_custom_libcxx=false ' +
-                                 'cc="gcc-7" cxx="g++-7"',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
+        'PERFETTO_TEST_GN_ARGS':
+            'is_debug=false is_clang=false ' + 'use_custom_libcxx=false ' +
+            'cc="gcc-7" cxx="g++-7"',
+        'PERFETTO_TEST_SCRIPT':
+            'test/ci/linux_tests.sh',
     },
     'android-clang-arm-release': {
-        'PERFETTO_TEST_GN_ARGS': 'is_debug=false target_os="android" ' +
-                                 'target_cpu="arm"',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/android_tests.sh',
+        'PERFETTO_TEST_GN_ARGS':
+            'is_debug=false target_os="android" ' + 'target_cpu="arm"',
+        'PERFETTO_TEST_SCRIPT':
+            'test/ci/android_tests.sh',
     },
     'android-clang-arm-asan': {
-        'PERFETTO_TEST_GN_ARGS': 'is_debug=false target_os="android" ' +
-                                 'target_cpu="arm" is_asan=true',
-        'PERFETTO_TEST_SCRIPT': 'test/ci/android_tests.sh',
+        'PERFETTO_TEST_GN_ARGS':
+            'is_debug=false target_os="android" ' +
+            'target_cpu="arm" is_asan=true',
+        'PERFETTO_TEST_SCRIPT':
+            'test/ci/android_tests.sh',
     },
     'linux-clang-x86_64-libfuzzer': {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false is_fuzzer=true is_asan=true',

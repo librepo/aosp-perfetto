@@ -17,6 +17,7 @@ import os
 import subprocess
 import sys
 
+
 def main(argv):
   if len(argv) != 2:
     print('Usage: %s output_file.h' % argv[0])
@@ -33,6 +34,7 @@ def main(argv):
   with open(out_file, 'w') as f:
     f.write(new_contents)
   return 0
+
 
 if __name__ == '__main__':
   sys.exit(main(sys.argv))
