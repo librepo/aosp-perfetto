@@ -18,7 +18,7 @@ import {Actions} from '../common/actions';
 import {timeToCode} from '../common/time';
 
 import {globals} from './globals';
-import {Panel} from './panel';
+import {Panel, PanelSize} from './panel';
 
 interface HeapDumpDetailsPanelAttrs {}
 
@@ -87,5 +87,75 @@ export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
         Actions.convertTraceToPprof({pid: this.pid, ts1: this.ts, src}));
   }
 
-  renderCanvas() {}
+  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    const depthIndex = 3;
+    const accSizeIndex = 6;
+    // const selfSize = 5;
+    const parentIndex = 2; 
+    const mockupData = [ /* without name */
+      /*id, upid, parent_id,  depth,  count,  self_size,  total_size */
+      [0,   100,   -1,         0,      1,      0,          11],
+      [1,   100,   -1,         0,      1,      0,          13],
+      [2,   100,   0,          1,      1,      0,          8],
+      [3,   100,   0,          1,      1,      3,          3],
+      [4,   100,   1,          1,      1,      10,         10],
+      [5,   100,   1,          1,      1,      3,          3],
+      [6,   100,   2,          2,      1,      4,          6],
+      [7,   100,   2,          2,      1,      2,          2],
+      [8,   100,   6,          3,      1,      2,          2],
+    ];
+
+    const colors = [
+      'yellow',
+      'blue',
+      'green',
+      'pink',
+      'orange',
+      'black',
+      'red',
+      'grey',
+      'purple'
+    ];
+
+    let totalSize = 0;
+    for (let i = 0; i < mockupData.length; i++) {
+      const element = mockupData[i];
+      if (element[parentIndex] !== -1) {
+        break;
+      }
+      totalSize += element[accSizeIndex];
+    }
+
+    const fixedWidth = size.width / 2;
+    const fixedHeight = 10;
+    const nodesWidth = new Map<number, number>();
+    const nodesStartX = new Map<number, number>();
+    const zeroPosition = size.width / 2;
+    let x = zeroPosition;
+    let y = 0;
+    let previousParent = -1;
+    nodesWidth.set(-1, fixedWidth);
+    nodesStartX.set(-1, zeroPosition);
+
+    ctx.fillStyle = '#3c4b5d';
+    ctx.fillRect(size.width / 2, 10, 1, size.height - 10);
+    
+    mockupData.forEach(data => {
+      if (previousParent !== data[parentIndex]) {
+        x = nodesStartX.get(data[parentIndex])!;
+        previousParent = data[parentIndex];
+      }
+      ctx.fillStyle = colors[data[0]];
+      const parent = data[parentIndex];
+      const parentSize = 
+        parent === -1 ? totalSize : (mockupData[parent][accSizeIndex]);
+      const width = data[accSizeIndex] / parentSize * nodesWidth.get(parent)!;
+      nodesWidth.set(data[0], width);
+      y = fixedHeight * data[depthIndex];
+      console.log(`(x, y) = (${x}, ${y})`);
+      ctx.fillRect(x, y, width, fixedHeight);
+      nodesStartX.set(data[0], x);
+      x += width; 
+    });
+  }
 }
