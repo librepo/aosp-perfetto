@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39385501_d736d7cd",
+        "filename": ".gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "The scripts in this project are very much written to Python 2 syntax and library.\n\nHappy to port the necessary scripts to work with both versions.\n\nWould you want code quality set up for Python `flake8`/`yapf` in `PRESUMBIT.py`?",
+      "parentUuid": "9e0265d0_8c87918b",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84694f6e_8e7a78aa",
         "filename": "gn/standalone/gen_git_revision.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-26T08:40:11Z",
       "side": 1,
       "message": "instead of this dance I think might be easier to pass -C to git:\n\n[\u0027git\u0027, \u0027-C\u0027, root_dir, \u0027rev-parse\u0027,\u0027HEAD\u0027]",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5626b34_4b25a0e8",
+        "filename": "gn/standalone/gen_git_revision.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "🤦‍♂️ totally. Will update that.",
+      "parentUuid": "84694f6e_8e7a78aa",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -71,6 +119,98 @@
     },
     {
       "key": {
+        "uuid": "ce328d93_f0e99155",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "FAILED: gen/protos/perfetto/trace/trace.descriptor \npython2 ../../gn/standalone/build_tool_wrapper.py ./../../gn/standalone/protoc.py ./gcc_like_host/protoc --proto_path ../../ --include_imports --descriptor_set_out gen/protos/perfetto/trace/trace.descriptor --dependency_out gen/protos/perfetto/trace/trace.descriptor.d ../../protos/perfetto/trace/trace.proto\nTraceback (most recent call last):\n  File \"/home/matt-clarkson/git/google/perfetto/gn/standalone/protoc.py\", line 54, in \u003cmodule\u003e\n    sys.exit(main())\n  File \"/home/matt-clarkson/git/google/perfetto/gn/standalone/protoc.py\", line 49, in main\n    f.write(dependency_data)\nTypeError: write() argument must be str, not bytes\n\nPython3 is unicode by default. This just requires two changes. Have commented where they need to be.",
+      "parentUuid": "6e7cc85d_e1a74826",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f877eb_7d0f753c",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "Does this need to be `check_call` to make sure the return code is valid?",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee710fb3_8204fcfa",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "To work with Python 2/3 this needs to be:\n\n    dependency_data \u003d t.read().decode(\u0027utf-8\u0027)",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a6f8e7_6f593b54",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "To work with Python 2/3 this needs to be:\n\n    with codecs.open(args.dependency_out, \u0027w\u0027, encoding \u003d \u0027utf-8\u0027) as f:\n\ncodecs.open does transparent encoding/decoding. Setting encoding to `utf-8` is a no-op in Python 3.",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "902fa846_7a066273",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "Does this need to be `check_call` to make sure the return code is valid?",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "587f0726_2cb9f5b9",
         "filename": "gn/standalone/toolchain/BUILD.gn",
         "patchSetId": 1
@@ -82,6 +222,30 @@
       "writtenOn": "2019-09-26T08:40:11Z",
       "side": 1,
       "message": "can you comment on this? Why don\u0027t we allow overriding the target compiler by setting cc/cxx in \"gn args\"?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3eaf49_599a68d4",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "For sure. Without this change and when cross-compiling the `cc`/`cxx` get set with the prefix so both the host *and* the target get set to the cross-compiler. This breaks the build because the host tools (protoc) cannot run due to being cross-compiled. Sorry, I don\u0027t really know how I didn\u0027t notice this in the last CL 🤷‍♂️\n\nThanks for commenting on this as I realised this is a silly way to do this. The prefix needs to be added below to the cross compiler:\n\n    target_cc \u003d \"${gcc_prefix}${cc}\"\n    target_cxx \u003d \"${gcc_prefix}${cxx}\"\n\nThat would then be wrong when the `cc`/`cxx` are set to absolute paths to the compiler.\n\nIt needs to be guarded by `if(!is_clang \u0026\u0026 cc is not absolute)`, unless you have a better idea?",
+      "parentUuid": "587f0726_2cb9f5b9",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -117,6 +281,30 @@
     },
     {
       "key": {
+        "uuid": "f82c8187_e7c4dfb3",
+        "filename": "include/perfetto/ext/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "For sure, thanks for the comment.\n\nI initially just wrote this without the guard as we know that the pointer isn\u0027t aliased due to `alignas`.\n\nCould change it to:\n\n    #if !defined(__clang__) \u0026\u0026 defined(__GNUC_MINOR__) \u0026\u0026 (__GNUC__ \u003c 7)\n\nSeems that is what Boost does:\n\nhttps://github.com/boostorg/predef/blob/develop/include/boost/predef/compiler/gcc.h\n\nI have no idea if the other compilers emulate the full GCC version though. Seems most of them set __GNUC__ to notify they implement GCC extensions.\n\nThe other option is that modify the code so that it actually gets rid of the type-punned pointer error on older GCCs? Often a cast to void first shuts it up.",
+      "parentUuid": "ac320ac3_bbf0a8ad",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8cac6bb9_f046ad7f",
         "filename": "tools/build_all_configs.py",
         "patchSetId": 1
@@ -140,6 +328,98 @@
     },
     {
       "key": {
+        "uuid": "0b935c53_fc4f5848",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "File \"./tools/build_all_configs.py\", line 97\n    print \u0027\\n\\033[32mBuilding %-20s[%s]\\033[0m\u0027 % (config_name,\n                                              ^\nSyntaxError: invalid syntax\n\nWill add comment where porting is necessary.",
+      "parentUuid": "8cac6bb9_f046ad7f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9dd839_d0391624",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "For Python 3:\n\n    try:\n      from shlex import quote\n    except ImportError:\n      from pipes import quote\n\nNot 100% necessary but shlex is the improved version",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c11948_08df7494",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "Python 3 support needs a helper function:\n\n    def iteritems(o):\n        try:\n            return o.iteritems()\n        except AttributeError:\n            return o.items()\n\nThen:\n\n    for config_name, gn_args in iteritems(ANDROID_BUILD_CONFIGS):\n\n(and in all the other places we use iteritems)\n\nOr we just change to `.items()` but that would allow Python2 code to change the dictionary inside the loop but Python3 wouldn\u0027t be allowed. Plus it\u0027s less efficient (but it\u0027s a once run script so whatever)",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e5f513_6b9b6439",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "Needs to have brackets to support Python 3",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35882be4_eda57b23",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "Needs to have brackets to support Python 3",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89735880_674fddf3",
         "filename": "tools/tmux",
         "patchSetId": 1
@@ -151,6 +431,30 @@
       "writtenOn": "2019-09-26T08:40:11Z",
       "side": 1,
       "message": "Not sure about this: isn\u0027t this going to return always false?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab35d218_23611897",
+        "filename": "tools/tmux",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T09:36:47Z",
+      "side": 1,
+      "message": "Sure will! Thanks for the catch.\n\nSorry, this is an artifact of running `shellcheck` shall I add the necessary suppression?\n\n    # shellcheck disable\u003d2251\n    ! test -d /proc\n    return $?\n\nhttps://github.com/koalaman/shellcheck/wiki/SC2251",
+      "parentUuid": "89735880_674fddf3",
       "range": {
         "startLine": 47,
         "startChar": 2,
