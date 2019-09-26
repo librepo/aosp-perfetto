@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e0265d0_8c87918b",
+        "filename": ".gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:40:11Z",
+      "side": 1,
+      "message": "is there any script that deliberately is python 2 only?\nIIRC Our scripts are supposed to work both with p2 and p3 because bazel does only p3.\nAlso this might make us diverge from other GN embedders (e.g. chromium, v8)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84694f6e_8e7a78aa",
+        "filename": "gn/standalone/gen_git_revision.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:40:11Z",
+      "side": 1,
+      "message": "instead of this dance I think might be easier to pass -C to git:\n\n[\u0027git\u0027, \u0027-C\u0027, root_dir, \u0027rev-parse\u0027,\u0027HEAD\u0027]",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7cc85d_e1a74826",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:40:11Z",
+      "side": 1,
+      "message": "doesn\u0027t this work with python3?\nI think we need scripts to work with both python versions",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "587f0726_2cb9f5b9",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:40:11Z",
+      "side": 1,
+      "message": "can you comment on this? Why don\u0027t we allow overriding the target compiler by setting cc/cxx in \"gn args\"?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac320ac3_bbf0a8ad",
+        "filename": "include/perfetto/ext/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:40:11Z",
+      "side": 1,
+      "message": "PERFETTO_BUILDFLAG(PERFETTO_COMPILER_GCC)\n\n__GNUC__ is too overloaded these days (clang sets it, the WASM toolchain sets it)",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cac6bb9_f046ad7f",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:40:11Z",
+      "side": 1,
+      "message": "ditto (why not just python)?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89735880_674fddf3",
+        "filename": "tools/tmux",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:40:11Z",
+      "side": 1,
+      "message": "Not sure about this: isn\u0027t this going to return always false?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
