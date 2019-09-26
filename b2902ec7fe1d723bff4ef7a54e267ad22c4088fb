@@ -16,6 +16,24 @@
       "revId": "b2902ec7fe1d723bff4ef7a54e267ad22c4088fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3284552_6e60deec",
+        "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-26T17:08:55Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "fc9353ea_8b8ec1a1",
+      "revId": "b2902ec7fe1d723bff4ef7a54e267ad22c4088fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
