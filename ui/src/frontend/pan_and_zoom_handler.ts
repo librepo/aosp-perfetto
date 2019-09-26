@@ -19,21 +19,27 @@ import {globals} from './globals';
 import {handleKey} from './keyboard_event_handler';
 import {TRACK_SHELL_WIDTH} from './track_constants';
 
+// When first starting to zoom or pan, move at least this many units.
+const INITIAL_PAN_STEP_PX = 50;
+const INITIAL_ZOOM_STEP = 0.1;
+
+// The 'snappiness' of pan and zoom animations [0..1].
+const SNAP_FACTOR = 0.4;
+
+// How much the velocity of a pan or zoom animation increases per millisecond.
+const ACCELERATION_PER_MS = 1 / 50;
+
+// The minimum duration of a pan or zoom animation.
+const MIN_ANIMATION_DURATION = 100;
+
+// The minimum number of units to pan or zoom per frame (before the
+// ACCELERATION_PER_MS multiplier is applied).
 const ZOOM_RATIO_PER_FRAME = 0.008;
 const KEYBOARD_PAN_PX_PER_FRAME = 8;
+
+// Scroll wheel animation steps.
 const HORIZONTAL_WHEEL_PAN_SPEED = 1;
 const WHEEL_ZOOM_SPEED = -0.02;
-
-// Usually, animations are cancelled on keyup. However, in case the keyup
-// event is not captured by the document, e.g. if it loses focus first, then
-// we want to stop the animation as soon as possible.
-const ANIMATION_AUTO_END_AFTER_INITIAL_KEYPRESS_MS = 700;
-// This value must be larger than the maximum delta between keydown repeat
-// events. Largest observed value so far: 86ms.
-const ANIMATION_AUTO_END_AFTER_KEYPRESS_MS = 100;
-
-// This defines the step size for an individual pan or zoom keyboard tap.
-const TAP_ANIMATION_TIME = 200;
 
 enum Pan {
   None = 0,
@@ -69,9 +75,11 @@ export class PanAndZoomHandler {
   private shiftDown = false;
   private dragStartPx = -1;
   private panning: Pan = Pan.None;
+  private panOffsetPx = 0;
+  private targetPanOffsetPx = 0;
   private zooming: Zoom = Zoom.None;
-  private cancelPanTimeout?: Timer;
-  private cancelZoomTimeout?: Timer;
+  private zoomRatio = 0;
+  private targetZoomRatio = 0;
   private panAnimation = new Animation(this.onPanAnimationStep.bind(this));
   private zoomAnimation = new Animation(this.onZoomAnimationStep.bind(this));
 
@@ -125,17 +133,40 @@ export class PanAndZoomHandler {
   }
 
   private onPanAnimationStep(msSinceStartOfAnimation: number) {
-    if (this.panning === Pan.None) return;
-    let offset = this.panning * KEYBOARD_PAN_PX_PER_FRAME;
-    offset *= Math.max(msSinceStartOfAnimation / 40, 1);
-    this.onPanned(offset);
+    if (this.panning !== Pan.None) {
+      let minPanStep = SNAP_FACTOR * INITIAL_PAN_STEP_PX;
+      let velocity = msSinceStartOfAnimation / ACCELERATION_PER_MS + 1;
+      let panStep = Math.max(KEYBOARD_PAN_PX_PER_FRAME * velocity, minPanStep);
+      this.targetPanOffsetPx += this.panning * panStep;
+    }
+    const step = (this.targetPanOffsetPx - this.panOffsetPx) * SNAP_FACTOR;
+    this.panOffsetPx += step;
+    console.log(step);
+    if (Math.abs(step) > 1e-6) {
+      this.onPanned(step);
+      this.panAnimation.start(MIN_ANIMATION_DURATION);
+    } else {
+      this.panAnimation.stop();
+    }
   }
 
   private onZoomAnimationStep(msSinceStartOfAnimation: number) {
-    if (this.zooming === Zoom.None || this.mousePositionX === null) return;
-    let zoomRatio = this.zooming * ZOOM_RATIO_PER_FRAME;
-    zoomRatio *= Math.max(msSinceStartOfAnimation / 40, 1);
-    this.onZoomed(this.mousePositionX, zoomRatio);
+    if (this.mousePositionX === null) return;
+    if (this.zooming !== Zoom.None) {
+      let minZoomStep = SNAP_FACTOR * INITIAL_ZOOM_STEP;
+      let velocity = msSinceStartOfAnimation / ACCELERATION_PER_MS + 1;
+      let zoomStep = Math.max(ZOOM_RATIO_PER_FRAME * velocity, minZoomStep);
+      this.targetZoomRatio += this.zooming * zoomStep;
+    }
+    const step = (this.targetZoomRatio - this.zoomRatio) * SNAP_FACTOR;
+    this.zoomRatio += step;
+    console.log(step);
+    if (Math.abs(step) > 1e-6) {
+      this.onZoomed(this.mousePositionX, step);
+      this.zoomAnimation.start(MIN_ANIMATION_DURATION);
+    } else {
+      this.zoomAnimation.stop();
+    }
   }
 
   private onMouseMove(e: MouseEvent) {
@@ -168,25 +199,21 @@ export class PanAndZoomHandler {
     if (keyToPan(e) !== Pan.None) {
       if (this.panning !== keyToPan(e)) {
         this.panAnimation.stop();
+        this.panOffsetPx = 0;
+        this.targetPanOffsetPx = keyToPan(e) * INITIAL_PAN_STEP_PX;
       }
       this.panning = keyToPan(e);
-      const animationTime = e.repeat ?
-          ANIMATION_AUTO_END_AFTER_KEYPRESS_MS :
-          ANIMATION_AUTO_END_AFTER_INITIAL_KEYPRESS_MS;
-      this.panAnimation.start(animationTime);
-      clearTimeout(this.cancelPanTimeout!);
+      this.panAnimation.start(MIN_ANIMATION_DURATION);
     }
 
     if (keyToZoom(e) !== Zoom.None) {
       if (this.zooming !== keyToZoom(e)) {
         this.zoomAnimation.stop();
+        this.zoomRatio = 0;
+        this.targetZoomRatio = keyToZoom(e) * INITIAL_ZOOM_STEP;
       }
       this.zooming = keyToZoom(e);
-      const animationTime = e.repeat ?
-          ANIMATION_AUTO_END_AFTER_KEYPRESS_MS :
-          ANIMATION_AUTO_END_AFTER_INITIAL_KEYPRESS_MS;
-      this.zoomAnimation.start(animationTime);
-      clearTimeout(this.cancelZoomTimeout!);
+      this.zoomAnimation.start(MIN_ANIMATION_DURATION);
     }
 
     // Handle key events that are not pan or zoom.
@@ -196,14 +223,10 @@ export class PanAndZoomHandler {
   private onKeyUp(e: KeyboardEvent) {
     this.updateShift(e.shiftKey);
     if (keyToPan(e) === this.panning) {
-      const minEndTime = this.panAnimation.startTimeMs + TAP_ANIMATION_TIME;
-      const t = minEndTime - performance.now();
-      this.cancelPanTimeout = setTimeout(() => this.panAnimation.stop(), t);
+      this.panning = Pan.None;
     }
     if (keyToZoom(e) === this.zooming) {
-      const minEndTime = this.zoomAnimation.startTimeMs + TAP_ANIMATION_TIME;
-      const t = minEndTime - performance.now();
-      this.cancelZoomTimeout = setTimeout(() => this.zoomAnimation.stop(), t);
+      this.zooming = Zoom.None;
     }
 
     // Handle key events that are not pan or zoom.
