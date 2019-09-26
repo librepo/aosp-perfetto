@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e8ac24d_047e4c09",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "imho block_adddr -\u003e bit_idx or block_offset\n\"block_addr\" is very misleading. It\u0027s not an address at all. It\u0027s an address \"within\" a block.",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec4f1ff_6f88ceb7",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "|| counts_.empty()?\nIf it\u0027s empty begin \u003d\u003d end",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 43
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09106858_2767d607",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "this will return 0xffffffff (-1) if there are no blocks",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4f92e8_dff3c619",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "I\u0027d hoist the counts_.size() outside the loop. Not sure if the compiler can prove you are not accidentally changing the size here.",
+      "range": {
+        "startLine": 118,
+        "startChar": 44,
+        "endLine": 118,
+        "endChar": 62
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9cafb57_c6528f6f",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "I\u0027d do this outside and in the loop just do:\ncounts_[i] +\u003d increment_or_decrement;",
+      "range": {
+        "startLine": 119,
+        "startChar": 21,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f53cd891_739fb8ac",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "I can\u0027t understand what this comment says. Can you reword it plz?",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 28
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeda9dbc_adccce62",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "isn\u0027t easier to guarantee that new blocks are zero initialized?",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 67
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce83fe8_cf9f8581",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "Maybe word_idx? Also add comments.\nShould these be uint16? so Address would fit into uint64?",
+      "range": {
+        "startLine": 235,
+        "startChar": 13,
+        "endLine": 235,
+        "endChar": 21
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb20b478_97b4812e",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "BitWord? Bits?\nAtom is a bit too generic. To me \"bit\" is an atom :)",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 12
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5111cadb_e4debe6c",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "Do you really need Set(idx, value) outside of this translation unit? I\u0027m asking because  I feel that distinct Set(idx) and Clear(idx) methods would be faster.\nHere you always do one masking and one or in both cases, while they would be one each if they were separate.\nNot too strong, up to you to think what\u0027s better. I don\u0027t know what the caller of BitVector do with this.",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 12
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab96df0_a41cd88c",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "ClearAll ?",
+      "range": {
+        "startLine": 280,
+        "startChar": 9,
+        "endLine": 280,
+        "endChar": 14
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f850cc4_63583224",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T08:28:28Z",
+      "side": 1,
+      "message": "imho ClearAfter is ... clearer :)",
+      "range": {
+        "startLine": 333,
+        "startChar": 9,
+        "endLine": 333,
+        "endChar": 18
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
