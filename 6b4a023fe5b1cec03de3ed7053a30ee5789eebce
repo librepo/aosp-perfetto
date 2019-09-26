@@ -622,6 +622,24 @@
     },
     {
       "key": {
+        "uuid": "91d79e94_8d3bee83",
+        "filename": "include/perfetto/ext/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-26T10:56:59Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "d7f0057a_526da2d5",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cac6bb9_f046ad7f",
         "filename": "tools/build_all_configs.py",
         "patchSetId": 1
