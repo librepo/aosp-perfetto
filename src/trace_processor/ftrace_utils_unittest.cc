@@ -52,7 +52,9 @@ TEST(TaskStateUnittest, MultipleState) {
   ASSERT_STREQ(TaskState(2048).ToString().data(), "R+");
   ASSERT_STREQ(TaskState(4096).ToString().data(), "R+");
   ASSERT_STREQ(TaskState(130).ToString().data(), "DK");
+  ASSERT_STREQ(TaskState(130).ToString().data(), "D|K");
   ASSERT_STREQ(TaskState(258).ToString().data(), "DW");
+  ASSERT_STREQ(TaskState(258).ToString().data(), "D|W");
 }
 
 }  // namespace
