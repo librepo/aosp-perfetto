@@ -71,7 +71,7 @@ void BuiltinProducer::OnConnect() {
   endpoint_->RegisterDataSource(lazy_heapprofd_dsd);
 
   DataSourceDescriptor lazy_java_hprof_dsd;
-  lazy_heapprofd_dsd.set_name(kJavaHprofDataSourceName);
+  lazy_java_hprof_dsd.set_name(kJavaHprofDataSourceName);
   endpoint_->RegisterDataSource(lazy_java_hprof_dsd);
 }
 
