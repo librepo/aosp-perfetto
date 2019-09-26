@@ -1147,7 +1147,8 @@ class TraceStorage {
     return unique_processes_[upid];
   }
 
-  const Thread& GetThread(UniqueTid utid) const {
+  // Virtual for testing.
+  virtual const Thread& GetThread(UniqueTid utid) const {
     // Allow utid == 0 for idle thread retrieval.
     PERFETTO_DCHECK(utid < unique_threads_.size());
     return unique_threads_[utid];
@@ -1172,6 +1173,13 @@ class TraceStorage {
   }
   tables::ProcessTrackTable* mutable_process_track_table() {
     return &process_track_table_;
+  }
+
+  const tables::ThreadTrackTable& thread_track_table() const {
+    return thread_track_table_;
+  }
+  tables::ThreadTrackTable* mutable_thread_track_table() {
+    return &thread_track_table_;
   }
 
   const Slices& slices() const { return slices_; }
@@ -1309,6 +1317,7 @@ class TraceStorage {
 
   // Metadata for tracks.
   tables::TrackTable track_table_{&string_pool_, nullptr};
+  tables::ThreadTrackTable thread_track_table_{&string_pool_, &track_table_};
   tables::GpuTrackTable gpu_track_table_{&string_pool_, &track_table_};
   tables::ProcessTrackTable process_track_table_{&string_pool_, &track_table_};
 

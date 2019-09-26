@@ -142,10 +142,19 @@ class MockTraceStorage : public TraceStorage {
     ON_CALL(*this, GetString(_)).WillByDefault(Invoke([this](StringId id) {
       return TraceStorage::GetString(id);
     }));
+
+    ON_CALL(*this, GetThread(_))
+        .WillByDefault(Invoke(this, &MockTraceStorage::GetThreadImpl));
+  }
+
+  const Thread& GetThreadImpl(UniqueTid utid) {
+    return TraceStorage::GetThread(utid);
   }
 
   MOCK_METHOD1(InternString, StringId(base::StringView));
   MOCK_CONST_METHOD1(GetString, NullTermStringView(StringId));
+
+  MOCK_CONST_METHOD1(GetThread, const Thread&(UniqueTid));
 };
 
 class MockArgsTracker : public ArgsTracker {
@@ -937,7 +946,11 @@ TEST_F(ProtoTraceParserTest, TrackEventWithInternedData) {
       .Times(5)
       .WillRepeatedly(Return(1));
 
-  EXPECT_CALL(*process_, GetOrCreateProcess(15)).WillOnce(Return(2));
+  TraceStorage::Thread thread(16);
+  thread.upid = 2u;
+  EXPECT_CALL(*storage_, GetThread(1))
+      .Times(1)
+      .WillRepeatedly(testing::ReturnRef(thread));
 
   MockArgsTracker args(&context_);
 
@@ -1094,7 +1107,10 @@ TEST_F(ProtoTraceParserTest, TrackEventAsyncEvents) {
   EXPECT_CALL(*process_, UpdateThread(16, 15))
       .Times(4)
       .WillRepeatedly(Return(1));
-  EXPECT_CALL(*process_, GetOrCreateProcess(15)).WillOnce(Return(1));
+
+  TraceStorage::Thread thread(16);
+  thread.upid = 1u;
+  EXPECT_CALL(*storage_, GetThread(1)).WillOnce(testing::ReturnRef(thread));
 
   InSequence in_sequence;  // Below slices should be sorted by timestamp.
 
@@ -1102,7 +1118,7 @@ TEST_F(ProtoTraceParserTest, TrackEventAsyncEvents) {
       .WillOnce(Return(1));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev1")))
       .WillOnce(Return(2));
-  EXPECT_CALL(*slice_, Begin(1010000, 0, RefType::kRefTrack, StringId(1),
+  EXPECT_CALL(*slice_, Begin(1010000, 1, RefType::kRefTrack, StringId(1),
                              StringId(2), _))
       .WillOnce(Return(0u));
 
@@ -1110,23 +1126,24 @@ TEST_F(ProtoTraceParserTest, TrackEventAsyncEvents) {
       .WillOnce(Return(3));
   EXPECT_CALL(*storage_, InternString(base::StringView("ev2")))
       .WillOnce(Return(4));
-  EXPECT_CALL(*slice_, Scoped(1015000, 0, RefType::kRefTrack, StringId(3),
+  EXPECT_CALL(*slice_, Scoped(1015000, 1, RefType::kRefTrack, StringId(3),
                               StringId(4), 0, _));
 
   EXPECT_CALL(*slice_,
-              End(1020000, 0, RefType::kRefTrack, StringId(1), StringId(2), _))
+              End(1020000, 1, RefType::kRefTrack, StringId(1), StringId(2), _))
       .WillOnce(Return(0u));
 
   EXPECT_CALL(*storage_, InternString(base::StringView("scope1")))
       .WillOnce(Return(5));
-  EXPECT_CALL(*slice_, Scoped(1030000, 1, RefType::kRefTrack, StringId(3),
+  EXPECT_CALL(*slice_, Scoped(1030000, 2, RefType::kRefTrack, StringId(3),
                               StringId(4), 0, _));
 
   context_.sorter->ExtractEventsForced();
 
-  EXPECT_EQ(storage_->track_table().size(), 2u);
-  EXPECT_EQ(storage_->track_table().name()[0], 2u);
-  EXPECT_EQ(storage_->track_table().name()[1], 4u);
+  // First track is for the thread; second and third are the async event tracks.
+  EXPECT_EQ(storage_->track_table().size(), 3u);
+  EXPECT_EQ(storage_->track_table().name()[1], 2u);
+  EXPECT_EQ(storage_->track_table().name()[2], 4u);
 
   EXPECT_EQ(storage_->process_track_table().size(), 1u);
   EXPECT_EQ(storage_->process_track_table().upid()[0], 1u);
@@ -1825,7 +1842,7 @@ TEST_F(ProtoTraceParserTest, TrackEventParseLegacyEventIntoRawTable) {
   EXPECT_CALL(*storage_, InternString(base::StringView("ev1")))
       .WillOnce(Return(2));
   EXPECT_CALL(*storage_, InternString(base::StringView("scope1")))
-      .Times(2)
+      .Times(1)
       .WillRepeatedly(Return(3));
   EXPECT_CALL(*storage_, InternString(base::StringView("?")))
       .WillOnce(Return(4));
@@ -1846,7 +1863,7 @@ TEST_F(ProtoTraceParserTest, TrackEventParseLegacyEventIntoRawTable) {
   EXPECT_EQ(raw_events.utids()[0], 1u);
   EXPECT_EQ(raw_events.arg_set_ids()[0], 1u);
 
-  EXPECT_EQ(storage_->args().args_count(), 13u);
+  EXPECT_GE(storage_->args().args_count(), 13u);
 
   EXPECT_TRUE(HasArg(1u, storage_->InternString("legacy_event.category"),
                      Variadic::String(1u)));
