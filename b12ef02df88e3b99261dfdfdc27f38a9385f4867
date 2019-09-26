@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "638dd82d_303bea68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-26T16:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd6643cc_a3d5752e",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "b12ef02df88e3b99261dfdfdc27f38a9385f4867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6878f75_ce1ea8be",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c333370e_fe24485d",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-26T16:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6878f75_ce1ea8be",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "b12ef02df88e3b99261dfdfdc27f38a9385f4867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fa5bcc4_985e2ea3",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-26T14:03:40Z",
       "side": 1,
       "message": "do we execute this even if the user clicks the \"cancel\" button?",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "b12ef02df88e3b99261dfdfdc27f38a9385f4867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7450c7_592e3de7",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-26T16:20:42Z",
+      "side": 1,
+      "message": "yes, after having received the response for EnableTracing",
+      "parentUuid": "9fa5bcc4_985e2ea3",
       "range": {
         "startLine": 175,
         "startChar": 2,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "aafe1ff8_56e40a06",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-26T16:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13213f34_30c071b3",
+      "revId": "b12ef02df88e3b99261dfdfdc27f38a9385f4867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f6a150b_3c668cc6",
         "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
         "patchSetId": 5
@@ -108,6 +198,30 @@
       "revId": "b12ef02df88e3b99261dfdfdc27f38a9385f4867",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bec9fd1_a0ae933c",
+        "filename": "ui/src/controller/adb_record_controller_jsdomtest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2019-09-26T16:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6a150b_3c668cc6",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 3
+      },
+      "revId": "b12ef02df88e3b99261dfdfdc27f38a9385f4867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
