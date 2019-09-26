@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71efc6d9_839f8520",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e8ac24d_047e4c09",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aec4f1ff_6f88ceb7",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-26T08:28:28Z",
       "side": 1,
       "message": "|| counts_.empty()?\nIf it\u0027s empty begin \u003d\u003d end",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 43
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2759871_61180871",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "You shouldn\u0027t call IndexOfNthSet with when no bit is set (the DCHECK above verifies this). I added a function comment for this.",
+      "parentUuid": "aec4f1ff_6f88ceb7",
       "range": {
         "startLine": 89,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ddc661b7_005d89f8",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "As above, you shouldn\u0027t call this with no bits set.",
+      "parentUuid": "09106858_2767d607",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c4f92e8_dff3c619",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a376202_c11e99d3",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c4f92e8_dff3c619",
+      "range": {
+        "startLine": 118,
+        "startChar": 44,
+        "endLine": 118,
+        "endChar": 62
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5888a495_60334f06",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9cafb57_c6528f6f",
+      "range": {
+        "startLine": 119,
+        "startChar": 21,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f53cd891_739fb8ac",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 6
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "bbd165b7_2adb969e",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53cd891_739fb8ac",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 28
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeda9dbc_adccce62",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 6
@@ -151,6 +295,30 @@
       "writtenOn": "2019-09-26T08:28:28Z",
       "side": 1,
       "message": "isn\u0027t easier to guarantee that new blocks are zero initialized?",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 67
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a37a25a_bba2e968",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Sure (and we do guarantee that) but in the last block, you still need to zero out the bits after the new last bit.\n\nI\u0027ve added some more comments about this throughout this file where this property is useful.",
+      "parentUuid": "aeda9dbc_adccce62",
       "range": {
         "startLine": 199,
         "startChar": 0,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "a5ec40de_7bd10928",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce83fe8_cf9f8581",
+      "range": {
+        "startLine": 235,
+        "startChar": 13,
+        "endLine": 235,
+        "endChar": 21
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb20b478_97b4812e",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 6
@@ -206,6 +398,30 @@
       "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459ed784_341d0726",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb20b478_97b4812e",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 12
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "a54347c2_2fdfc553",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done. I\u0027ve backported this in aosp/1129033 so we have more accurate benchmark comparisions",
+      "parentUuid": "5111cadb_e4debe6c",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 12
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ab96df0_a41cd88c",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 6
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "01c4cfa5_29ab3117",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ab96df0_a41cd88c",
+      "range": {
+        "startLine": 280,
+        "startChar": 9,
+        "endLine": 280,
+        "endChar": 14
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f850cc4_63583224",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 6
@@ -275,6 +539,30 @@
       "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5c170c_cbe2bbd7",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-26T14:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f850cc4_63583224",
+      "range": {
+        "startLine": 333,
+        "startChar": 9,
+        "endLine": 333,
+        "endChar": 18
+      },
+      "revId": "f290dac70e594f8918e703638a6d6acb8178ff50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
