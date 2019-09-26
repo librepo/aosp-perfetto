@@ -131,5 +131,13 @@ TrackId TrackTracker::InternAndroidAsyncTrack(StringId name,
   return id;
 }
 
+TrackId TrackTracker::GetOrCreateChromeGlobalInstantTrack() {
+  if (!chrome_global_instant_track_id_) {
+    chrome_global_instant_track_id_ =
+        context_->storage->mutable_track_table()->Insert({});
+  }
+  return *chrome_global_instant_track_id_;
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

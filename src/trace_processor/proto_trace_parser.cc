@@ -1871,6 +1871,9 @@ void ProtoTraceParser::ParseTrackEvent(
           break;
         }
         case LegacyEvent::SCOPE_PROCESS: {
+          // TODO(lalitm): make use of this track id.
+          TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+          perfetto::base::ignore_result(track_id);
           slice_tracker->Scoped(ts, procs->GetOrCreateProcess(pid),
                                 RefType::kRefUpid, category_id, name_id,
                                 duration_ns, args_callback);
