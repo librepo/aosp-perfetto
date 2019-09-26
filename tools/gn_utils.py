@@ -98,7 +98,7 @@ def build_targets(out, targets, quiet=False):
     source files in the amalgamated result.
     """
     targets = [t.replace('//', '') for t in targets]
-    with open(os.devnull, 'rw') as devnull:
+    with open(os.devnull, 'w') as devnull:
         stdout = devnull if quiet else None
         subprocess.check_call([_tool_path('ninja')] + targets, cwd=out,
                               stdout=stdout)

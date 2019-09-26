@@ -58,7 +58,8 @@ class NoDestructor {
   T& ref() { return *reinterpret_cast<T*>(storage_); }
 
  private:
-  alignas(T) char storage_[sizeof(T)];
+  using Storage = typename std::aligned_storage<sizeof(T), alignof(T)>::type;
+  Storage storage_[sizeof(T)];
 };
 
 }  // namespace base
