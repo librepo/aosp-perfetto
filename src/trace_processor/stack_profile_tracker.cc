@@ -199,7 +199,9 @@ base::Optional<std::string> StackProfileTracker::FindString(
       if (!str) {
         context_->storage->IncrementStats(
             stats::stackprofile_invalid_string_id);
-        PERFETTO_DFATAL("Invalid string.");
+        PERFETTO_FATAL("Invalid string %" PRIu64 " (type %d = %d).", id, type,
+                       InternedStringType::kFunctionName);
+        return base::nullopt;
       }
       return str->ToStdString();
     }
