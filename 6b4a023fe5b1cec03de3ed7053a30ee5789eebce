@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c2bb55a1_c59788c5",
+        "filename": ".gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "I just ported the necessary scripts to Python3. Theres not much in the way of churn except for itervalues/iteritems changes. Want me to push up?\n\n\u003e You just reminded me I have a half baked CL on this after your last comment, lemme resurrect it.\n\n🚀🚀🚀🚀🚀",
+      "parentUuid": "2a35adb8_cbd967e5",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84694f6e_8e7a78aa",
         "filename": "gn/standalone/gen_git_revision.py",
         "patchSetId": 1
@@ -117,6 +141,30 @@
       "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef6dacd_697552e3",
+        "filename": "gn/standalone/gen_git_revision.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5626b34_4b25a0e8",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "dc68222c_5931474a",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce328d93_f0e99155",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4f877eb_7d0f753c",
         "filename": "gn/standalone/protoc.py",
         "patchSetId": 1
@@ -202,6 +274,24 @@
     },
     {
       "key": {
+        "uuid": "b86db84c_2da8eb08",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2afdf54b_839316ed",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee710fb3_8204fcfa",
         "filename": "gn/standalone/protoc.py",
         "patchSetId": 1
@@ -219,6 +309,24 @@
     },
     {
       "key": {
+        "uuid": "3825ccef_9a1a6b2e",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee710fb3_8204fcfa",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5a6f8e7_6f593b54",
         "filename": "gn/standalone/protoc.py",
         "patchSetId": 1
@@ -233,6 +341,24 @@
       "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a40801_2f613019",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a6f8e7_6f593b54",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -265,6 +391,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "902fa846_7a066273",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "312e5e76_98952dbd",
+        "filename": "gn/standalone/protoc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62349fd3_9e204d36",
       "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -330,6 +474,30 @@
       "side": 1,
       "message": "I like the idea of having cc/cxx and \"${gcc_prefix}${cc}\" for target.\nThe real problem is that here if you do this it will break the OSS-FUzz build that override cc/cxx for both host and target (which are really the same)\n\nI\u0027d keep it as easy as possible, so unless I\u0027mm missing something I\u0027d do:\n\nabove: just cc\u003d \"gcc\", cxx\u003d\"g++\"\nhere: leave target_cc \u003d cc\n\nthen move ${target_prefix} below when assigning target_cc",
       "parentUuid": "7d3eaf49_599a68d4",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d439577_41741da7",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "I think I understand. Will refactor and push up. Double check on the new patch.",
+      "parentUuid": "ee716e9c_562d4240",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -413,6 +581,30 @@
     },
     {
       "key": {
+        "uuid": "672727b7_5048fc34",
+        "filename": "include/perfetto/ext/base/no_destructor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1cc660c_912c95db",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cac6bb9_f046ad7f",
         "filename": "tools/build_all_configs.py",
         "patchSetId": 1
@@ -460,6 +652,30 @@
     },
     {
       "key": {
+        "uuid": "ac733525_886e2ec5",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b935c53_fc4f5848",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f9dd839_d0391624",
         "filename": "tools/build_all_configs.py",
         "patchSetId": 1
@@ -474,6 +690,24 @@
       "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f225316_662057ea",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9dd839_d0391624",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -494,6 +728,24 @@
     },
     {
       "key": {
+        "uuid": "5c1ade87_4990de00",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c11948_08df7494",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b982952_257072d5",
         "filename": "tools/build_all_configs.py",
         "patchSetId": 1
@@ -508,6 +760,24 @@
       "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a66c7b_ebdb783a",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b982952_257072d5",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -528,6 +798,24 @@
     },
     {
       "key": {
+        "uuid": "38806e19_792fcd2b",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e5f513_6b9b6439",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35882be4_eda57b23",
         "filename": "tools/build_all_configs.py",
         "patchSetId": 1
@@ -542,6 +830,24 @@
       "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7030f152_4be66259",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35882be4_eda57b23",
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -589,6 +895,30 @@
       "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a01ac7e2_bf83bf20",
+        "filename": "tools/tmux",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-26T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab35d218_23611897",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "6b4a023fe5b1cec03de3ed7053a30ee5789eebce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
