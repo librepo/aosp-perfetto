@@ -22,6 +22,30 @@
       "revId": "d58b3ef6760959d1a5298b5f685336160c169e5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ad91bb_ba1882ee",
+        "filename": "src/traced/service/builtin_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-26T17:19:28Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "b872bc71_0023190a",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "d58b3ef6760959d1a5298b5f685336160c169e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
