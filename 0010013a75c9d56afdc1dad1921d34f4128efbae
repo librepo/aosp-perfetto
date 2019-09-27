@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "7440e62e_772c201c",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-27T10:13:50Z",
+      "side": 1,
+      "message": "I was finding the three different variables confusing. `cc`, `host_cc` and `target_cc`. In other build system contexts `cc` *is* the target compiler. The fact you can set `cc`, `host_cc` and `target_cc` independently in GN was messing with my mental model.\n\nI\u0027ve had a go at making it as readable as possible and also opened up the oppotunity to add clang cross-compilation by introducing `target_triplet` rather than prefix. We would just need to expose `sysroot` and set both on the command line. At the same time, setting `sysroot` on `gcc` would allow using newer compilers with older `sysroot` which is what I *actually* need.",
+      "parentUuid": "4b5f5f47_ef2dc370",
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b392c914_723150f1",
         "filename": "include/perfetto/ext/base/no_destructor.h",
         "patchSetId": 2
@@ -126,6 +144,30 @@
       "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c1800d_f111872a",
+        "filename": "include/perfetto/ext/base/no_destructor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-27T10:13:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b392c914_723150f1",
+      "range": {
+        "startLine": 62,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "39871a21_a672b5c9",
+        "filename": "tools/compat.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-27T10:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb82ee1_c268fa58",
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7e8e625_7fa12790",
         "filename": "tools/gen_bazel",
         "patchSetId": 2
@@ -175,6 +235,24 @@
       "writtenOn": "2019-09-26T17:56:08Z",
       "side": 1,
       "message": "This *has* to be Python 2 because Python 3 iterates over the collections in a different order. Both are stable, i.e. re-runs under the same runtime generate the same BUILD file but are not compatible. Could be an implementation of the collections under the hood issue.",
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2269042d_85e754ab",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-27T10:13:50Z",
+      "side": 1,
+      "message": "So it comes down to the way Python2 and Python3 iterate over sets. This includes interating over a dictionary values.\n\nTo make this stable between Python 2 and 3 we need to add sorting to:\n\n  - The protobuf libraries targets\n  - The SQL metrics `srcs`\n  - The GN deps\n\nConcretely this results in the following patch to `tool/gen_bazel` but I haven\u0027t applied it because it makes the whole BUILD file change (due to sorting). Tell me if you want this.\n\nFrom 577d0f12b56066fa5b4e64cc3eb630d371a28ca9 Mon Sep 17 00:00:00 2001\nFrom: Matthew Clarkson \u003cmatthew.clarkson@arm.com\u003e\nDate: Fri, 27 Sep 2019 11:08:02 +0100\nSubject: [PATCH] tools: make gen_bazel Python 2/3 stable\n---\n tools/gen_bazel | 12 ++++++------\n 1 file changed, 6 insertions(+), 6 deletions(-)\n\ndiff --git a/tools/gen_bazel b/tools/gen_bazel\nindex ea15e67e..305c7b10 100755\n--- a/tools/gen_bazel\n+++ b/tools/gen_bazel\n@@ -1,4 +1,4 @@\n-#!/usr/bin/env python2\n+#!/usr/bin/env python\n # Copyright (C) 2018 The Android Open Source Project\n #\n # Licensed under the Apache License, Version 2.0 (the \"License\");\n@@ -104,7 +104,7 @@ external_deps \u003d {\n \n def gen_sql_metrics(target):\n   label \u003d BazelLabel(get_bazel_label_name(target.name), \u0027genrule\u0027)\n-  label.srcs +\u003d [re.sub(\u0027^//\u0027, \u0027\u0027, x) for x in target.inputs]\n+  label.srcs +\u003d [re.sub(\u0027^//\u0027, \u0027\u0027, x) for x in sorted(target.inputs)]\n   label.outs +\u003d target.outputs\n   label.cmd \u003d r\u0027$(location gen_merged_sql_metrics_py) --cpp_out\u003d$@ $(SRCS)\u0027\n   label.tools +\u003d [\u0027:gen_merged_sql_metrics_py\u0027]\n@@ -285,7 +285,7 @@ def gen_target(gn_target):\n         label.hdrs +\u003d [name]\n       else:\n         label.srcs +\u003d [name]\n-    for dep in gn_target.deps:\n+    for dep in sorted(gn_target.deps):\n       if dep.startswith(\u0027//gn:\u0027):\n         assert (dep in external_deps), dep\n       if dep in external_deps:\n@@ -384,17 +384,17 @@ exports_files([\"NOTICE\"])\n \n \u0027\u0027\u0027.lstrip()\n   # Force discovery of explicilty listed root proto targets.\n-  for target_name in proto_targets:\n+  for target_name in sorted(proto_targets):\n     gn.get_target(target_name)\n \n   # Generate targets for the transitive set of proto targets.\n   # TODO explain deduping here.\n   labels \u003d {}\n-  for target in itervalues(gn.proto_libs):\n+  for target in sorted(itervalues(gn.proto_libs)):\n     for label in gen_target(target):\n       labels[label.name] \u003d label\n \n-  res +\u003d \u0027\u0027.join(str(x) for x in itervalues(labels))\n+  res +\u003d \u0027\u0027.join(str(x) for x in sorted(itervalues(labels)))\n \n   res +\u003d \u0027\u0027\u0027\n # ##############################################################################\n-- \n2.23.0",
+      "parentUuid": "c7e8e625_7fa12790",
       "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -195,6 +273,24 @@
       "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf04f05a_815487d4",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-27T10:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e96d4fcc_bb5b0d40",
+      "revId": "0010013a75c9d56afdc1dad1921d34f4128efbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
