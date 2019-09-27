@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c83f3e8f_a7306538",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-27T17:33:42Z",
+      "side": 1,
+      "message": "typo 2asset\" (isn\u0027t this failing in GN?)",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "58a46118ca0639b2978d54657864f7f96dfc9562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e837424d_664069ee",
         "filename": "gn/standalone/toolchain/BUILD.gn",
         "patchSetId": 8
@@ -13,6 +36,70 @@
       "writtenOn": "2019-09-27T13:30:55Z",
       "side": 1,
       "message": "I feel like adding this would break existing configuration that use `is_system_compiler`.\n\nWould it be useful to override the archiver?",
+      "revId": "58a46118ca0639b2978d54657864f7f96dfc9562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3619df9_69adcc53",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-27T17:33:42Z",
+      "side": 1,
+      "message": "I don\u0027t think we ever care about that.\nIIRC fuzzer really wraps only CC, CXX, CFLAGS and LDFLAGS",
+      "parentUuid": "e837424d_664069ee",
+      "revId": "58a46118ca0639b2978d54657864f7f96dfc9562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e4a984_d7a28dac",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-27T17:33:42Z",
+      "side": 1,
+      "message": "do we ever use a different wrapper for host vs target?\nI mean this realistically is for ccache that should work for both?\nDo you intend to use different cc wrappers for host /targets?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 25
+      },
+      "revId": "58a46118ca0639b2978d54657864f7f96dfc9562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38bec3a8_6614239e",
+        "filename": "include/perfetto/ext/base/no_destructor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-09-27T17:33:42Z",
+      "side": 1,
+      "message": "Looks like you are not changing anything other than splitting stuff on two lines.\nam I missing something? What happened to aligned_storage? Is splitting on two lines enough to silence the compiler?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 17
+      },
       "revId": "58a46118ca0639b2978d54657864f7f96dfc9562",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
