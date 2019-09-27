@@ -42,6 +42,7 @@ import SysStatsConfig = protos.perfetto.protos.SysStatsConfig;
 import TraceConfig = protos.perfetto.protos.TraceConfig;
 import TraceProcessor = protos.perfetto.protos.TraceProcessor;
 import VmstatCounters = protos.perfetto.protos.VmstatCounters;
+import PerfettoMetatrace = protos.perfetto.protos.PerfettoMetatrace;
 
 // TODO(hjd): Maybe these should go in their own file.
 export interface Row { [key: string]: number|string; }
@@ -219,4 +220,5 @@ export {
   TraceConfig,
   TraceProcessor,
   VmstatCounters,
+  PerfettoMetatrace,
 };

@@ -24,13 +24,15 @@ message PerfettoMetatrace {
   // See base/metatrace_events.h for definitions.
   oneof record_type {
     uint32 event_id = 1;
+    string event_name = 7;
     uint32 counter_id = 2;
+    string counter_name = 8;
   }
 
-  // Only when using |event_id|.
+  // Only when using |event_id| or |event_name|.
   optional uint32 event_duration_ns = 3;
 
-  // Only when using |counter_id|.
+  // Only when using |counter_id| or |counter_name|.
   optional int32 counter_value = 4;
 
   // ID of the thread that emitted the event.

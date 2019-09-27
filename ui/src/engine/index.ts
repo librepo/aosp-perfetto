@@ -15,6 +15,7 @@
 import * as init_trace_processor from '../gen/trace_processor';
 
 import {WasmBridge, WasmBridgeRequest} from './wasm_bridge';
+import {Metatrace} from '../common/metatrace';
 
 // tslint:disable no-any
 // Proxy all messages to WasmBridge#callWasm.
@@ -30,7 +31,12 @@ const bridge = new WasmBridge(init_trace_processor);
 bridge.whenInitialized.then(() => {
   const handleMsg = (msg: MessageEvent) => {
     const request: WasmBridgeRequest = msg.data;
-    anySelf.postMessage(bridge.callWasm(request));
+    const metatraceEvent = Metatrace.beginEvent('handleMsg');
+    try {
+      anySelf.postMessage(bridge.callWasm(request));
+    } finally {
+      metatraceEvent.finish();
+    }
   };
 
   // Dispatch queued messages.

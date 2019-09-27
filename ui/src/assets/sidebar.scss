@@ -182,3 +182,7 @@
   line-height: 20px;
   padding: 3px 7px;
 }
+
+.perf-monitor-button.tracing i {
+  color: var(--perfetto-red);
+}

@@ -2455,6 +2455,10 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
     }
     context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, cat_id,
                                     name_id, event.event_duration_ns());
+  } else if (event.has_event_name()) {
+    name_id = context_->storage->InternString(event.event_name());
+    context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, cat_id,
+                                    name_id, event.event_duration_ns());
   } else if (event.has_counter_id()) {
     auto cid = event.counter_id();
     if (cid < metatrace::COUNTERS_MAX) {

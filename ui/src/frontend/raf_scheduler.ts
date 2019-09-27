@@ -14,9 +14,10 @@
 
 import * as m from 'mithril';
 
-import {assertTrue} from '../base/logging';
+import { assertTrue } from '../base/logging';
+import { Metatrace } from '../common/metatrace';
 
-import {globals} from './globals';
+import { globals } from './globals';
 
 import {
   debugNow,
@@ -29,20 +30,20 @@ import {
 
 function statTableHeader() {
   return m(
-      'tr',
-      m('th', ''),
-      m('th', 'Last (ms)'),
-      m('th', 'Avg (ms)'),
-      m('th', 'Avg-10 (ms)'), );
+    'tr',
+    m('th', ''),
+    m('th', 'Last (ms)'),
+    m('th', 'Avg (ms)'),
+    m('th', 'Avg-10 (ms)'));
 }
 
 function statTableRow(title: string, stat: RunningStatistics) {
   return m(
-      'tr',
-      m('td', title),
-      m('td', stat.last.toFixed(2)),
-      m('td', stat.mean.toFixed(2)),
-      m('td', stat.bufferMean.toFixed(2)), );
+    'tr',
+    m('td', title),
+    m('td', stat.last.toFixed(2)),
+    m('td', stat.mean.toFixed(2)),
+    m('td', stat.bufferMean.toFixed(2)));
 }
 
 export type ActionCallback = (nowMs: number) => void;
@@ -59,7 +60,7 @@ export type RedrawCallback = (nowMs: number) => void;
 export class RafScheduler {
   private actionCallbacks = new Set<ActionCallback>();
   private canvasRedrawCallbacks = new Set<RedrawCallback>();
-  private _syncDomRedraw: RedrawCallback = _ => {};
+  private _syncDomRedraw: RedrawCallback = _ => { };
   private hasScheduledNextFrame = false;
   private requestedFullRedraw = false;
   private isRedrawing = false;
@@ -98,8 +99,8 @@ export class RafScheduler {
     this._shutdown = true;
   }
 
-  set domRedraw(cb: RedrawCallback|null) {
-    this._syncDomRedraw = cb || (_ => {});
+  set domRedraw(cb: RedrawCallback | null) {
+    this._syncDomRedraw = cb || (_ => { });
   }
 
   scheduleFullRedraw() {
@@ -109,22 +110,37 @@ export class RafScheduler {
 
   syncDomRedraw(nowMs: number) {
     const redrawStart = debugNow();
-    this._syncDomRedraw(nowMs);
-    if (perfDebug()) {
-      this.perfStats.domRedraw.addValue(debugNow() - redrawStart);
+    const metatraceEvent = Metatrace.beginEvent("DOM redraw");
+    try {
+      this._syncDomRedraw(nowMs);
+    } finally {
+      metatraceEvent.finish();
+      if (perfDebug()) {
+        this.perfStats.domRedraw.addValue(debugNow() - redrawStart);
+      }
     }
   }
 
   private syncCanvasRedraw(nowMs: number) {
-    const redrawStart = debugNow();
     if (this.isRedrawing) return;
-    globals.frontendLocalState.clearVisibleTracks();
-    this.isRedrawing = true;
-    for (const redraw of this.canvasRedrawCallbacks) redraw(nowMs);
-    this.isRedrawing = false;
-    globals.frontendLocalState.sendVisibleTracks();
-    if (perfDebug()) {
-      this.perfStats.rafCanvas.addValue(debugNow() - redrawStart);
+    const redrawStart = debugNow();
+    const metatraceEvent = Metatrace.beginEvent("Canvas redraw");
+    try {
+      globals.frontendLocalState.clearVisibleTracks();
+      this.isRedrawing = true;
+      for (const redraw of this.canvasRedrawCallbacks) redraw(nowMs);
+      this.isRedrawing = false;
+      const evt2 = Metatrace.beginEvent("sendVisibleTracks");
+      try {
+        globals.frontendLocalState.sendVisibleTracks();
+      } finally {
+        evt2.finish();
+      }
+    } finally {
+      metatraceEvent.finish();
+      if (perfDebug()) {
+        this.perfStats.rafCanvas.addValue(debugNow() - redrawStart);
+      }
     }
   }
 
@@ -161,8 +177,8 @@ export class RafScheduler {
   }
 
   private updatePerfStats(
-      actionsTime: number, domTime: number, canvasTime: number,
-      totalRafTime: number) {
+    actionsTime: number, domTime: number, canvasTime: number,
+    totalRafTime: number) {
     if (!perfDebug()) return;
     this.perfStats.rafActions.addValue(actionsTime);
     this.perfStats.rafDom.addValue(domTime);
@@ -173,29 +189,29 @@ export class RafScheduler {
   renderPerfStats() {
     assertTrue(perfDebug());
     return m(
-        'div',
-        m('div',
-          [
-            m('button',
-              {onclick: () => this.scheduleRedraw()},
-              'Do Canvas Redraw'),
-            '   |   ',
-            m('button',
-              {onclick: () => this.scheduleFullRedraw()},
-              'Do Full Redraw'),
-          ]),
-        m('div',
-          'Raf Timing ' +
-              '(Total may not add up due to imprecision)'),
-        m('table',
-          statTableHeader(),
-          statTableRow('Actions', this.perfStats.rafActions),
-          statTableRow('Dom', this.perfStats.rafDom),
-          statTableRow('Canvas', this.perfStats.rafCanvas),
-          statTableRow('Total', this.perfStats.rafTotal), ),
-        m('div',
-          'Dom redraw: ' +
-              `Count: ${this.perfStats.domRedraw.count} | ` +
-              runningStatStr(this.perfStats.domRedraw)), );
+      'div',
+      m('div',
+        [
+          m('button',
+            { onclick: () => this.scheduleRedraw() },
+            'Do Canvas Redraw'),
+          '   |   ',
+          m('button',
+            { onclick: () => this.scheduleFullRedraw() },
+            'Do Full Redraw'),
+        ]),
+      m('div',
+        'Raf Timing ' +
+        '(Total may not add up due to imprecision)'),
+      m('table',
+        statTableHeader(),
+        statTableRow('Actions', this.perfStats.rafActions),
+        statTableRow('Dom', this.perfStats.rafDom),
+        statTableRow('Canvas', this.perfStats.rafCanvas),
+        statTableRow('Total', this.perfStats.rafTotal)),
+      m('div',
+        'Dom redraw: ' +
+        `Count: ${this.perfStats.domRedraw.count} | ` +
+        runningStatStr(this.perfStats.domRedraw)));
   }
 }

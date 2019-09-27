@@ -1,4 +1,4 @@
-// Copyright (C) 2018 The Android Open Source Project
+ // Copyright (C) 2018 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -45,6 +45,7 @@ module.exports = function(bs) {
           "protos/**",
         ].map(rebasePath),
         fn: function(event, file) {
+          if (file.indexOf('/dist/') >= 0) return;
           console.log(`Change detected on ${file}`);
           if (ninjaRunning) {
             console.log("Already have a ninja build running. Doing nothing.");

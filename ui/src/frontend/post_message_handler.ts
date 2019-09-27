@@ -19,6 +19,7 @@ import {globals} from './globals';
 const VALID_ORIGINS = [
   'https://chrometto.googleplex.com',
   'https://uma.googleplex.com',
+  location.origin, // Allow same-origin messages for UI meta-trace.
 ];
 
 // The message handler supports loading traces from an ArrayBuffer.

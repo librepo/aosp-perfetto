@@ -342,7 +342,7 @@ class TraceSorter {
         // after that index, instead, will need a sorting pass before moving
         // events to the next pipeline stage.
         if (sort_start_idx_ == 0) {
-          PERFETTO_DCHECK(events_.size() >= 2);
+          // PERFETTO_DCHECK(events_.size() >= 2);
           sort_start_idx_ = events_.size() - 1;
           sort_min_ts_ = timestamp;
         } else {

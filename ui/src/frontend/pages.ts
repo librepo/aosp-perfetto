@@ -14,10 +14,11 @@
 
 import * as m from 'mithril';
 
-import {Actions} from '../common/actions';
-import {globals} from './globals';
-import {Sidebar} from './sidebar';
-import {Topbar} from './topbar';
+import { Actions } from '../common/actions';
+import { Metatrace } from '../common/metatrace';
+import { globals } from './globals';
+import { Sidebar } from './sidebar';
+import { Topbar } from './topbar';
 
 function renderPermalink(): m.Children {
   const permalink = globals.state.permalink;
@@ -42,16 +43,16 @@ class Alerts implements m.ClassComponent {
 const TogglePerfDebugButton = {
   view() {
     return m(
-        '.perf-monitor-button',
-        m('button',
+      '.perf-monitor-button' + (Metatrace.enabled ? '.tracing' : ''),
+      m('button',
+        {
+          onclick: () => globals.frontendLocalState.togglePerfDebug(),
+        },
+        m('i.material-icons',
           {
-            onclick: () => globals.frontendLocalState.togglePerfDebug(),
+            title: 'Toggle Perf Debug Mode',
           },
-          m('i.material-icons',
-            {
-              title: 'Toggle Perf Debug Mode',
-            },
-            'assessment')));
+          'assessment')));
   }
 };
 

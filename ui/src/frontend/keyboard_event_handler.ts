@@ -14,6 +14,7 @@
 
 import {Actions} from '../common/actions';
 import {TimeSpan} from '../common/time';
+import {Metatrace} from '../common/metatrace';
 
 import {globals} from './globals';
 import {toggleHelp} from './help_modal';
@@ -44,6 +45,11 @@ export function handleKey(key: string, down: boolean, isShiftDown: boolean) {
   }
   if (down && 'Enter' === key) {
     executeSearch(isShiftDown);
+  }
+  if (down && '!' === key) {
+    Metatrace.enabled = !Metatrace.enabled;
+    globals.rafScheduler.scheduleFullRedraw();
+    if (!Metatrace.enabled) Metatrace.export();
   }
 }
 

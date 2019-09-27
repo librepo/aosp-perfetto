@@ -17,6 +17,7 @@ import {Patch, produce} from 'immer';
 import {assertExists} from '../base/logging';
 import {Remote} from '../base/remote';
 import {DeferredAction, StateActions} from '../common/actions';
+import { Metatrace } from '../common/metatrace';
 import {Engine} from '../common/engine';
 import {createEmptyState, State} from '../common/state';
 import {
@@ -55,7 +56,12 @@ class Globals implements App {
   }
 
   dispatch(action: DeferredAction): void {
-    this.dispatchMultiple([action]);
+    const metatraceEvent = Metatrace.beginEvent('dispatch')
+    try {
+      this.dispatchMultiple([action]);
+    } finally {
+      metatraceEvent.finish();
+    }
   }
 
   dispatchMultiple(actions: DeferredAction[]): void {
@@ -66,7 +72,12 @@ class Globals implements App {
     // only at the end and all controllers see the same state.
     if (this._runningControllers) return;
 
-    this.runControllers();
+    const metatraceEvent = Metatrace.beginEvent('runControllers');
+    try {
+      this.runControllers();
+    } finally {
+      metatraceEvent.finish();
+    }
   }
 
   private runControllers() {
