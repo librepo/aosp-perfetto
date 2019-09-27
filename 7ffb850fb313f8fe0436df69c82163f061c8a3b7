@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1b5bf2b_7412e795",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-27T13:27:03Z",
+      "side": 1,
+      "message": "doing",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "7ffb850fb313f8fe0436df69c82163f061c8a3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359f5aeb_93a42472",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-27T13:27:03Z",
+      "side": 1,
+      "message": "nit:\ndevice?: USBDevice;\nI think is the same.",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "7ffb850fb313f8fe0436df69c82163f061c8a3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc58475_a034a548",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-27T13:27:03Z",
+      "side": 1,
+      "message": "nit: Promise\u003cboolean\u003e",
+      "range": {
+        "startLine": 117,
+        "startChar": 58,
+        "endLine": 117,
+        "endChar": 59
+      },
+      "revId": "7ffb850fb313f8fe0436df69c82163f061c8a3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a6f9b16_3724b038",
+        "filename": "ui/src/controller/adb_shell_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-27T13:27:03Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "7ffb850fb313f8fe0436df69c82163f061c8a3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328382f6_4f12ee02",
+        "filename": "ui/src/controller/adb_shell_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-27T13:27:03Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "7ffb850fb313f8fe0436df69c82163f061c8a3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41d75a7_8650b808",
+        "filename": "ui/src/controller/adb_shell_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-09-27T13:27:03Z",
+      "side": 1,
+      "message": "extra lines",
+      "revId": "7ffb850fb313f8fe0436df69c82163f061c8a3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
