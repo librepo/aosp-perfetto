@@ -54,8 +54,14 @@ class NoDestructor {
 
   ~NoDestructor() = default;
 
-  const T& ref() const { return *reinterpret_cast<const T*>(storage_); }
-  T& ref() { return *reinterpret_cast<T*>(storage_); }
+  const T& ref() const {
+    auto* const cast = reinterpret_cast<const T*>(storage_);
+    return *cast;
+  }
+  T& ref() {
+    auto* const cast = reinterpret_cast<T*>(storage_);
+    return *cast;
+  }
 
  private:
   alignas(T) char storage_[sizeof(T)];
