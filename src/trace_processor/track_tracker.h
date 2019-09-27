@@ -37,14 +37,33 @@ class TrackTracker {
   // Interns a given GPU track into the storage.
   TrackId InternGpuTrack(const tables::GpuTrackTable::Row& row);
 
-  // Interns a Chrome track into the storage.
-  TrackId InternChromeTrack(StringId name,
-                            base::Optional<uint32_t> upid,
-                            int64_t source_id,
-                            StringId source_scope);
+  // Interns a legacy Chrome async event track into the storage.
+  TrackId InternLegacyChromeAsyncTrack(StringId name,
+                                       base::Optional<uint32_t> upid,
+                                       int64_t source_id,
+                                       StringId source_scope);
 
   // Interns a Android async track into the storage.
   TrackId InternAndroidAsyncTrack(StringId name, uint32_t upid, int64_t cookie);
+
+  // Create or update the track for the TrackDescriptor with the given |uuid|.
+  // Optionally, associate the track with a process or thread.
+  TrackId UpdateDescriptorTrack(uint64_t uuid,
+                                StringId name,
+                                base::Optional<UniquePid> upid = base::nullopt,
+                                base::Optional<UniqueTid> utid = base::nullopt);
+
+  // Returns the ID of the track for the TrackDescriptor with the given |uuid|.
+  // Returns nullopt if no TrackDescriptor with this |uuid| has been parsed yet.
+  base::Optional<TrackId> GetDescriptorTrack(uint64_t uuid) const;
+
+  // Returns the ID of the TrackDescriptor track associated with the given utid.
+  // If the trace contained multiple tracks associated with the utid, the first
+  // created track is returned. Creates a new track if no such track exists.
+  TrackId GetOrCreateDescriptorTrackForThread(UniqueTid utid);
+
+  // Returns the ID of the implicit trace-global default TrackDescriptor track.
+  TrackId GetOrCreateDefaultDescriptorTrack();
 
  private:
   struct ThreadTrackTuple {
@@ -95,12 +114,24 @@ class TrackTracker {
              std::tie(r.upid, r.cookie, r.name);
     }
   };
+  struct DescriptorTrackTuple {
+    int64_t uuid;
+
+    friend bool operator<(const DescriptorTrackTuple& l,
+                          const DescriptorTrackTuple& r) {
+      return std::tie(l.uuid) < std::tie(r.uuid);
+    }
+  };
+
+  static constexpr TrackId kDefaultDescriptorTrackUuid = 0u;
 
   std::map<ThreadTrackTuple, TrackId> thread_tracks_;
   std::map<FuchsiaAsyncTrackTuple, TrackId> fuchsia_async_tracks_;
   std::map<GpuTrackTuple, TrackId> gpu_tracks_;
   std::map<ChromeTrackTuple, TrackId> chrome_tracks_;
   std::map<AndroidAsyncTrackTuple, TrackId> android_async_tracks_;
+  std::map<DescriptorTrackTuple, TrackId> descriptor_tracks_;
+  std::map<UniqueTid, TrackId> descriptor_tracks_by_utid_;
 
   StringId source_key_ = 0;
   StringId source_id_key_ = 0;
@@ -109,6 +140,9 @@ class TrackTracker {
   StringId fuchsia_source_ = 0;
   StringId chrome_source_ = 0;
   StringId android_source_ = 0;
+  StringId descriptor_source_ = 0;
+
+  StringId default_descriptor_track_name_;
 
   TraceProcessorContext* const context_;
 };
