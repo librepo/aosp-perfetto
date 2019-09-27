@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbc210cc_9b8b8d50",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T17:15:56Z",
+      "side": 1,
+      "message": "should we call doClose() instead?",
+      "range": {
+        "startLine": 127,
+        "startChar": 49,
+        "endLine": 127,
+        "endChar": 56
+      },
+      "revId": "ebdba044f52c2432a5fc6a797e1594b3278b43f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f412e882_1163982c",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T17:15:56Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 51
+      },
+      "revId": "ebdba044f52c2432a5fc6a797e1594b3278b43f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61da1a1c_a5fb5253",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T17:15:56Z",
+      "side": 1,
+      "message": "Please allow USB debugging on device.",
+      "range": {
+        "startLine": 63,
+        "startChar": 13,
+        "endLine": 63,
+        "endChar": 68
+      },
+      "revId": "ebdba044f52c2432a5fc6a797e1594b3278b43f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e8faa9_cc6fcbc2",
+        "filename": "ui/src/controller/adb_shell_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T17:15:56Z",
+      "side": 1,
+      "message": "nit: move down one line",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "ebdba044f52c2432a5fc6a797e1594b3278b43f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc4ccb5_76e2a668",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T17:15:56Z",
+      "side": 1,
+      "message": "nit: move down one line to the assert :)",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "ebdba044f52c2432a5fc6a797e1594b3278b43f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
