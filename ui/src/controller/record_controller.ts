@@ -43,7 +43,8 @@ import {
 import {perfetto} from '../gen/protos';
 
 import {AdbOverWebUsb} from './adb';
-import {AdbConsumerPort} from './adb_record_controller';
+import {ASK_TO_ACCEPT_ADB_DEBUGGING} from './adb_base_controller';
+import {AdbConsumerPort} from './adb_shell_controller';
 import {AdbSocketConsumerPort} from './adb_socket_controller';
 import {ChromeExtensionConsumerPort} from './chrome_proxy_record_controller';
 import {
@@ -571,6 +572,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
   }
 
   onError(message: string) {
+    console.error('Error in record controller: ', message);
     globals.dispatch(
         Actions.setLastRecordingError({error: message.substr(0, 150)}));
     globals.dispatch(Actions.stopRecording({}));
@@ -607,6 +609,8 @@ export class RecordController extends Controller<'main'> implements Consumer {
                 new ChromeExtensionConsumerPort(this.extensionPort, this);
           } else if (isAndroidTarget(target)) {
             if (!device) throw Error(`No android device connected`);
+
+            this.onStatus(ASK_TO_ACCEPT_ADB_DEBUGGING);
             const socketAccess = await this.hasSocketAccess(device);
 
             controller = socketAccess ?

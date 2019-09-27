@@ -16,8 +16,10 @@ import {dingus} from 'dingusjs';
 
 import {stringToUint8Array} from '../base/string_utils';
 import {perfetto} from '../gen/protos';
+
+import {AdbBaseConsumerPort} from './adb_base_controller';
 import {AdbStream, MockAdb, MockAdbStream} from './adb_interfaces';
-import {AdbConsumerPort} from './adb_record_controller';
+import {AdbConsumerPort} from './adb_shell_controller';
 import {Consumer} from './record_controller_interfaces';
 
 function generateMockConsumer(): Consumer {
@@ -39,7 +41,7 @@ const enableTracingRequestProto =
 
 
 test('handleCommand', () => {
-  adbController.findDevice = () => {
+  AdbBaseConsumerPort.findDevice = () => {
     return Promise.resolve(dingus<USBDevice>());
   };
 
@@ -70,7 +72,7 @@ test('enableTracing', async () => {
   const findDevice = jest.fn().mockImplementation(() => {
     return Promise.resolve({} as unknown as USBDevice);
   });
-  adbController.findDevice = findDevice;
+  AdbBaseConsumerPort.findDevice = findDevice;
 
   const connectToDevice =
       jest.fn().mockImplementation((_: USBDevice) => Promise.resolve());
