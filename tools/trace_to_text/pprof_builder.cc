@@ -326,7 +326,7 @@ class GProfileBuilder {
           gline->set_line(line.line_number);
           gline->set_function_id(ToPprofId(line.symbol_id));
         }
-      } else {
+      } /* else {
         int64_t synthesized_symbol_id = ++max_symbol_id_;
         std::string demangled_name = frame_name;
         MaybeDemangle(&demangled_name);
@@ -339,7 +339,9 @@ class GProfileBuilder {
         GLine* gline = glocation->add_line();
         gline->set_line(0);
         gline->set_function_id(ToPprofId(synthesized_symbol_id));
-      }
+      } */
+      base::ignore_result(MaybeDemangle);
+      base::ignore_result(max_symbol_id_);
     }
 
     if (!frame_it.Status().ok()) {
