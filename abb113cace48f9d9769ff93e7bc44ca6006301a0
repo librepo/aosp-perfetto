@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3c5db31_bfc43933",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3135,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-27T16:16:09Z",
+      "side": 1,
+      "message": "this is a bit misleading, we\u0027re drawing a picture for a (presumably standalone) ELF, but then the start offset should be zero.",
+      "range": {
+        "startLine": 3135,
+        "startChar": 11,
+        "endLine": 3135,
+        "endChar": 17
+      },
+      "revId": "abb113cace48f9d9769ff93e7bc44ca6006301a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
