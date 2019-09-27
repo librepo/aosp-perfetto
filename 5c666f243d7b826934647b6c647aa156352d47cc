@@ -46,6 +46,30 @@
       "revId": "5c666f243d7b826934647b6c647aa156352d47cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa51bab_0aa96200",
+        "filename": "src/trace_processor/track_tracker.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-27T13:31:26Z",
+      "side": 1,
+      "message": "Been burned by this too many times. If not zero initialize, at least make it const init?",
+      "parentUuid": "7ef008d4_1496e5b3",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 42
+      },
+      "revId": "5c666f243d7b826934647b6c647aa156352d47cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
