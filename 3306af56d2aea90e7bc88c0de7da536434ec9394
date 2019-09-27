@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3e16f6a_6039fae5",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T11:42:16Z",
+      "side": 1,
+      "message": "not really - every event should get a track_id (track_id is set in all branches below, I guess I don\u0027t need to init it :)), and track_uuid \u003d\u003d 0 is the \"default descriptor track\".\n\nAdded comment / removed init.",
+      "parentUuid": "6be25420_244ac613",
+      "range": {
+        "startLine": 1724,
+        "startChar": 70,
+        "endLine": 1726,
+        "endChar": 23
+      },
+      "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f34a4b3_a9a85b94",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9985045_4bffc6bb",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T11:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f34a4b3_a9a85b94",
+      "range": {
+        "startLine": 2060,
+        "startChar": 0,
+        "endLine": 2062,
+        "endChar": 41
+      },
+      "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "586830b9_7de94cca",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T11:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d81adb14_fab8420d",
+      "range": {
+        "startLine": 2081,
+        "startChar": 67,
+        "endLine": 2085,
+        "endChar": 43
+      },
+      "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6888f99_d8a94174",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 15
@@ -91,6 +163,30 @@
       "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddcf77b4_112ae747",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T11:42:16Z",
+      "side": 1,
+      "message": "isn\u0027t really much more concise due to type mismatch between uint64_t and nullopt_t :(\n\nRemoved the braces though.",
+      "parentUuid": "c6888f99_d8a94174",
+      "range": {
+        "startLine": 283,
+        "startChar": 43,
+        "endLine": 287,
+        "endChar": 20
+      },
+      "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c3431c96_ea52ccda",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T11:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0564b61_f0d4da40",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 294,
+        "endChar": 26
+      },
+      "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee7894a8_4a96001a",
         "filename": "src/trace_processor/track_tracker.h",
         "patchSetId": 15
@@ -137,6 +257,30 @@
       "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19afd824_d2031ba3",
+        "filename": "src/trace_processor/track_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T11:42:16Z",
+      "side": 1,
+      "message": "Done, also removed the other two single-arg tuples.",
+      "parentUuid": "ee7894a8_4a96001a",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 31
+      },
+      "revId": "3306af56d2aea90e7bc88c0de7da536434ec9394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
