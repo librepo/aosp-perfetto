@@ -21,14 +21,14 @@ import {timeToCode} from '../common/time';
 import {globals} from './globals';
 import {Panel, PanelSize} from './panel';
 
-interface SliceDetailsPanelAttrs {
-  utid: number;
-}
 
-export class SliceDetailsPanel extends Panel<SliceDetailsPanelAttrs> {
-  view({attrs}: m.CVnode<SliceDetailsPanelAttrs>) {
-    const threadInfo = globals.threads.get(attrs.utid);
+
+export class SliceDetailsPanel extends Panel {
+  view() {
     const sliceInfo = globals.sliceDetails;
+    if (!sliceInfo.utid) return;
+    const threadInfo = globals.threads.get(sliceInfo.utid);
+
     if (threadInfo && sliceInfo.ts && sliceInfo.dur) {
       return m(
           '.details-panel',
@@ -58,7 +58,7 @@ export class SliceDetailsPanel extends Panel<SliceDetailsPanelAttrs> {
       return m(
           '.details-panel', m('.details-panel-heading', `Slice Details:`, ));
   }
-}
+  }
 renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
   const details = globals.sliceDetails;
   // Show expanded details on the scheduling of the currently selected slice.
