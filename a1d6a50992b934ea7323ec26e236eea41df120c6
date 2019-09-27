@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b676fc92_8dacd89a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3116,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-27T15:32:29Z",
+      "side": 1,
+      "message": "* \"maps the same lib multiple times\" could be interpreted as if the entire elf is mapped multiple times, I would try to rephrase with something along the lines of \"split across several mappings\"... But a specific alternative suggestion eludes me atm.\n* maybe worth noting that this behaviour depends on the linker / linker options used? (even under clangd, you could force a single segment with the right flags).",
+      "range": {
+        "startLine": 3116,
+        "startChar": 5,
+        "endLine": 3116,
+        "endChar": 63
+      },
+      "revId": "a1d6a50992b934ea7323ec26e236eea41df120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f304973_9ee3ca7c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3121,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-27T15:32:29Z",
+      "side": 1,
+      "message": "Worth adding some extra context, by saying that this should be zero for a native binary, and would only be non-zero for ELFs embedded in other files?",
+      "range": {
+        "startLine": 3120,
+        "startChar": 5,
+        "endLine": 3121,
+        "endChar": 21
+      },
+      "revId": "a1d6a50992b934ea7323ec26e236eea41df120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b66470_59c2e169",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3122,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-27T15:32:29Z",
+      "side": 1,
+      "message": "per offline chat, please phrase this as \"this field is unset\".",
+      "range": {
+        "startLine": 3122,
+        "startChar": 37,
+        "endLine": 3122,
+        "endChar": 71
+      },
+      "revId": "a1d6a50992b934ea7323ec26e236eea41df120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
