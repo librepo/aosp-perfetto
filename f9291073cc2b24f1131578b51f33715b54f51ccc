@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "553fcd82_a46a51d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-27T11:13:43Z",
+      "side": 1,
+      "message": "That\u0027s the second patch in the topic. Clarified its description though.",
+      "parentUuid": "4f6e1ff3_870f82a7",
+      "revId": "f9291073cc2b24f1131578b51f33715b54f51ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeaf7e78_4ef08c90",
         "filename": "src/traced/probes/ftrace/event_info_constants.cc",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "f9291073cc2b24f1131578b51f33715b54f51ccc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425f63f5_bb635e89",
+        "filename": "src/traced/probes/ftrace/event_info_constants.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-09-27T11:13:43Z",
+      "side": 1,
+      "message": "It\u0027s now a helper in the anonymous scope, and I\u0027d say does improve the readability of GetStaticCommonFieldsInfo.",
+      "parentUuid": "eeaf7e78_4ef08c90",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "f9291073cc2b24f1131578b51f33715b54f51ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
