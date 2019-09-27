@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "53e74be0_6207adfe",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T10:42:21Z",
+      "side": 1,
+      "message": "maybe add a TODO to add a timeout for this case :)",
+      "parentUuid": "4cb839c1_2f64567a",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "763a7954791a660582227a4c40dccadf33421eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d78077d6_b826cf36",
         "filename": "ui/src/controller/adb_record_controller.ts",
         "patchSetId": 4

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4d2248_207af22a",
+        "filename": "ui/src/controller/adb_record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T10:42:21Z",
+      "side": 1,
+      "message": "maybe just \"Recording cancelled.\" since this is user visible?",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "eb2359d0fe96de40664d22f3e62a18343721463b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
