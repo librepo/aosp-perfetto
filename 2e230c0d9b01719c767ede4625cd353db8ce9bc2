@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2e89df8_9841475f",
+        "filename": "ui/src/controller/record_controller_jsdomtest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 0,
+      "message": "nit: revert?",
+      "revId": "2e230c0d9b01719c767ede4625cd353db8ce9bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

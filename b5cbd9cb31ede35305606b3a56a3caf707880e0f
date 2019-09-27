@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edfb7972_bb501680",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": "nit: ADB_PROMPT_MESSAGE?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 40
+      },
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646be9a0_65e688d2",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": "c",
+      "range": {
+        "startLine": 81,
+        "startChar": 32,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50963cd_1aee074f",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": ": Promise\u003cboolean\u003e?\n\n(why doesn\u0027t typescript complain about this, or am I missing something?)",
+      "range": {
+        "startLine": 117,
+        "startChar": 59,
+        "endLine": 117,
+        "endChar": 60
+      },
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1694839_75c2789a",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": ": Promise\u003c...\u003e?",
+      "range": {
+        "startLine": 128,
+        "startChar": 27,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23af28f1_52a0b214",
+        "filename": "ui/src/controller/adb_shell_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": "maybe: \"ADB connection \u0026 authentication is handled by the superclass.\"\n\n(and move this down one line right above the console.assert(), to document the assertion)",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ffb88b_b24e5ad4",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": "nit: add comment \"// ADB connection \u0026 authentication is handled by the superclass.\"",
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323ca1ba_7db4d3af",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": "maybe just add a similar console.assert(this.socketState \u003d\u003d SocketState.BOUND) below and replace the comment with \"Socket is bound in invoke().\", if you think that\u0027s necessary :)",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 9
+      },
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bfc8b1b_045f9cbd",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": "nit: invokeInternal\n\n(to clarify that this is an impl detail of invoke?)",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 16
+      },
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118619bd_11c0450c",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": "do we need this here as well, or is the one AdbBaseConsumerPort enough?",
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "160c5950_ad81362c",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-09-27T15:00:46Z",
+      "side": 1,
+      "message": ": Promise\u003cboolean\u003e?",
+      "range": {
+        "startLine": 634,
+        "startChar": 59,
+        "endLine": 634,
+        "endChar": 60
+      },
+      "revId": "b5cbd9cb31ede35305606b3a56a3caf707880e0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
