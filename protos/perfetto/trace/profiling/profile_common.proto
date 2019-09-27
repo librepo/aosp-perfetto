@@ -126,6 +126,42 @@ message Frame {
   // E.g. "fopen"
   optional uint64 function_name_id = 2;  // id of string.
   optional uint64 mapping_id = 3;
+
+  // PC (Program counter) relative to beginning of the mapped ELF file.
+  // Consider the following example for better understanding.
+  // Let us assume the first page of a file is mapped at 0x1000,
+  // and its second page at 0x2000.
+  // The first half page (until 0x1800) is unrelated to the ELF file, so the
+  // ELF header can be found at 0x1800. The offset of the ELF header from the
+  // start of the first mapping is called load_bias, and is 0x800 in this case.
+  // Refer to the comment in Mapping for start_offset / exact_offset.
+  //    start_offset = 0x0000
+  //    exact_offset = 0x1000
+  //    start = 0x2000
+  //    rel_pc = 0x1000
+  //    abs_pc = 0x2800         pc
+  //    load_bias = 0x800        +
+  //                             v
+  //    +------------------------+--------+
+  //    |XXXXXXXXEEEEEEEE|EEEEEEEEEEEEEEEE|
+  //    |XXXXXXXXEEEEEEEE|EEEEEEEEEEEEEEEE|
+  //    |XXXXXXXXEEEEEEEE|EEEEEEEEEEEEEEEE|
+  //    |XXXXXXXXEEEEEEEE|EEEEEEEEEEEEEEEE|
+  //    |XXXXXXXXEEEEEEEE|EEEEEEEEEEEEEEEE|
+  //    |XXXXXXXXEEEEEEEE|EEEEEEEEEEEEEEEE|
+  //    |XXXXXXXXEEEEEEEE|EEEEEEEEEEEEEEEE|
+  //    +--------+------------------------+
+  //    ^        ^       ^                ^
+  //    +        +       +                +
+  // 0x1000   0x1800  0x2000           0x3000
+
+  // The start of the ELF file is mapped at
+  // start - (exact_offset - start_offset) + load_bias.
+  // Thus,
+  // abs_pc = rel_pc + (start - (exact_offset - start_offset) + load_bias).
+  // rel_pc = abs_pc - (start - (exact_offset - start_offset) + load_bias)
+  //        = abs_pc - start + (exact_offset - start_offset) - load_bias
+  //        = abs_pc - start + elf_offset - load_bias
   optional uint64 rel_pc = 4;
 }
 
