@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b633d178_1cca191e",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-27T15:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c7241e_ba108d20",
+      "range": {
+        "startLine": 131,
+        "startChar": 11,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "f3b956fc60f89a30acb992d15d6d1dbdb7a0ba35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad86b5cb_4caf6bec",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "f3b956fc60f89a30acb992d15d6d1dbdb7a0ba35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3dee1e2_66471b1b",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-09-27T15:45:48Z",
+      "side": 1,
+      "message": "Probably we should change BestIndexInfo but not in this cl. Added an explicit cast.",
+      "parentUuid": "ad86b5cb_4caf6bec",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 10
+      },
+      "revId": "f3b956fc60f89a30acb992d15d6d1dbdb7a0ba35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
