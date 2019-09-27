@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa5cee32_4d9ceccc",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3116,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-27T15:59:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b676fc92_8dacd89a",
+      "range": {
+        "startLine": 3116,
+        "startChar": 5,
+        "endLine": 3116,
+        "endChar": 63
+      },
+      "revId": "a1d6a50992b934ea7323ec26e236eea41df120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f304973_9ee3ca7c",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f67c6275_52f92d20",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-27T15:59:23Z",
+      "side": 1,
+      "message": "Hmm the latter is confusing, because libunwindstack has the magic to detect and normalize so\u0027s in APKs.",
+      "parentUuid": "3f304973_9ee3ca7c",
+      "range": {
+        "startLine": 3120,
+        "startChar": 5,
+        "endLine": 3121,
+        "endChar": 21
+      },
+      "revId": "a1d6a50992b934ea7323ec26e236eea41df120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0b66470_59c2e169",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "a1d6a50992b934ea7323ec26e236eea41df120c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fbb5a8_c8db7f3d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3122,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-09-27T15:59:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0b66470_59c2e169",
+      "range": {
+        "startLine": 3122,
+        "startChar": 37,
+        "endLine": 3122,
+        "endChar": 71
+      },
+      "revId": "a1d6a50992b934ea7323ec26e236eea41df120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
