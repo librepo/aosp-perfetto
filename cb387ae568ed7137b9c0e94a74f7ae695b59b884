@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f9f067a_31c6c30c",
+        "filename": "tools/build_all_configs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-09-27T13:40:04Z",
+      "side": 0,
+      "message": "This argument has a default of `None` but if you do `tools/build_all_configs.py` `argparse` says that you must provide an argument?\n\nI assume `tools/build_all_configs.py --build` should build the default target for all variants?\n\nIf so, I can make that work.",
+      "revId": "cb387ae568ed7137b9c0e94a74f7ae695b59b884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
