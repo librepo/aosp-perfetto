@@ -1788,11 +1788,10 @@ void ProtoTraceParser::ParseTrackEvent(
 
   switch (static_cast<char>(phase)) {
     case 'B': {  // TRACE_EVENT_PHASE_BEGIN.
-      // TODO(lalitm): make use of this track id.
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-      perfetto::base::ignore_result(track_id);
-      auto opt_slice_id = slice_tracker->Begin(
-          ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
+      auto opt_slice_id =
+          slice_tracker->Begin(ts, track_id, utid, RefType::kRefUtid,
+                               category_id, name_id, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         PERFETTO_DCHECK(!thread_slices->slice_count() ||
@@ -1805,11 +1804,9 @@ void ProtoTraceParser::ParseTrackEvent(
       break;
     }
     case 'E': {  // TRACE_EVENT_PHASE_END.
-      // TODO(lalitm): make use of this track id.
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-      perfetto::base::ignore_result(track_id);
-      auto opt_slice_id = slice_tracker->End(
-          ts, utid, RefType::kRefUtid, category_id, name_id, args_callback);
+      auto opt_slice_id =
+          slice_tracker->End(ts, track_id, category_id, name_id, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         thread_slices->UpdateThreadDeltasForSliceId(opt_slice_id.value(), tts,
@@ -1821,12 +1818,10 @@ void ProtoTraceParser::ParseTrackEvent(
       auto duration_ns = legacy_event.duration_us() * 1000;
       if (duration_ns < 0)
         return;
-      // TODO(lalitm): make use of this track id.
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-      perfetto::base::ignore_result(track_id);
-      auto opt_slice_id =
-          slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
-                                name_id, duration_ns, args_callback);
+      auto opt_slice_id = slice_tracker->Scoped(
+          ts, track_id, utid, RefType::kRefUtid, category_id, name_id,
+          duration_ns, args_callback);
       if (opt_slice_id.has_value()) {
         auto* thread_slices = storage->mutable_thread_slices();
         PERFETTO_DCHECK(!thread_slices->slice_count() ||
@@ -1849,12 +1844,10 @@ void ProtoTraceParser::ParseTrackEvent(
       switch (legacy_event.instant_event_scope()) {
         case LegacyEvent::SCOPE_UNSPECIFIED:
         case LegacyEvent::SCOPE_THREAD: {
-          // TODO(lalitm): make use of this track id.
           TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-          perfetto::base::ignore_result(track_id);
-          auto opt_slice_id =
-              slice_tracker->Scoped(ts, utid, RefType::kRefUtid, category_id,
-                                    name_id, duration_ns, args_callback);
+          auto opt_slice_id = slice_tracker->Scoped(
+              ts, track_id, utid, RefType::kRefUtid, category_id, name_id,
+              duration_ns, args_callback);
           if (opt_slice_id.has_value()) {
             auto* thread_slices = storage->mutable_thread_slices();
             PERFETTO_DCHECK(!thread_slices->slice_count() ||
@@ -1866,22 +1859,19 @@ void ProtoTraceParser::ParseTrackEvent(
           break;
         }
         case LegacyEvent::SCOPE_GLOBAL: {
-          // TODO(lalitm): make use of this track id.
           TrackId track_id =
               context_->track_tracker->GetOrCreateChromeGlobalInstantTrack();
-          perfetto::base::ignore_result(track_id);
-          slice_tracker->Scoped(ts, /*ref=*/0, RefType::kRefNoRef, category_id,
-                                name_id, duration_ns, args_callback);
+          slice_tracker->Scoped(ts, track_id, /*ref=*/0, RefType::kRefNoRef,
+                                category_id, name_id, duration_ns,
+                                args_callback);
           break;
         }
         case LegacyEvent::SCOPE_PROCESS: {
-          // TODO(lalitm): make use of this track id.
           UniquePid instant_upid = procs->GetOrCreateProcess(pid);
           TrackId track_id =
               context_->track_tracker->InternChromeProcessInstantTrack(
                   instant_upid);
-          perfetto::base::ignore_result(track_id);
-          slice_tracker->Scoped(ts, instant_upid, RefType::kRefUpid,
+          slice_tracker->Scoped(ts, track_id, instant_upid, RefType::kRefUpid,
                                 category_id, name_id, duration_ns,
                                 args_callback);
           break;
@@ -1898,8 +1888,8 @@ void ProtoTraceParser::ParseTrackEvent(
       TrackId track_id = context_->track_tracker->InternChromeTrack(
           name_id, upid, source_id, id_scope);
       auto opt_slice_id =
-          slice_tracker->Begin(ts, track_id, RefType::kRefTrack, category_id,
-                               name_id, args_callback);
+          slice_tracker->Begin(ts, track_id, track_id, RefType::kRefTrack,
+                               category_id, name_id, args_callback);
       // For the time beeing, we only create vtrack slice rows if we need to
       // store thread timestamps/counters.
       if (legacy_event.use_async_tts() && opt_slice_id.has_value()) {
@@ -1917,8 +1907,7 @@ void ProtoTraceParser::ParseTrackEvent(
       TrackId track_id = context_->track_tracker->InternChromeTrack(
           name_id, upid, source_id, id_scope);
       auto opt_slice_id =
-          slice_tracker->End(ts, track_id, RefType::kRefTrack, category_id,
-                             name_id, args_callback);
+          slice_tracker->End(ts, track_id, category_id, name_id, args_callback);
       if (legacy_event.use_async_tts() && opt_slice_id.has_value()) {
         auto* vtrack_slices = storage->mutable_virtual_track_slices();
         vtrack_slices->UpdateThreadDeltasForSliceId(opt_slice_id.value(), tts,
@@ -1933,9 +1922,9 @@ void ProtoTraceParser::ParseTrackEvent(
       int64_t tidelta = 0;
       TrackId track_id = context_->track_tracker->InternChromeTrack(
           name_id, upid, source_id, id_scope);
-      auto opt_slice_id =
-          slice_tracker->Scoped(ts, track_id, RefType::kRefTrack, category_id,
-                                name_id, duration_ns, args_callback);
+      auto opt_slice_id = slice_tracker->Scoped(
+          ts, track_id, track_id, RefType::kRefTrack, category_id, name_id,
+          duration_ns, args_callback);
       if (legacy_event.use_async_tts() && opt_slice_id.has_value()) {
         auto* vtrack_slices = storage->mutable_virtual_track_slices();
         PERFETTO_DCHECK(!vtrack_slices->slice_count() ||
@@ -2475,11 +2464,9 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
       sprintf(fallback, "Event %d", eid);
       name_id = context_->storage->InternString(fallback);
     }
-    // TODO(lalitm): make use of this track id.
     TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-    perfetto::base::ignore_result(track_id);
-    context_->slice_tracker->Scoped(ts, utid, RefType::kRefUtid, cat_id,
-                                    name_id, event.event_duration_ns());
+    context_->slice_tracker->Scoped(ts, track_id, utid, RefType::kRefUtid,
+                                    cat_id, name_id, event.event_duration_ns());
   } else if (event.has_counter_id()) {
     auto cid = event.counter_id();
     if (cid < metatrace::COUNTERS_MAX) {
