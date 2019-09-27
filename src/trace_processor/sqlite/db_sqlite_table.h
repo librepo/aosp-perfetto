@@ -63,6 +63,8 @@ class DbSqliteTable : public SqliteTable {
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override;
 
  private:
+  uint32_t EstimateCost(const QueryConstraints& qc);
+
   const Table* table_ = nullptr;
 };
 
