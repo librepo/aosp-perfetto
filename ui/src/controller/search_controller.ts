@@ -194,7 +194,7 @@ export class SearchController extends Controller<'main'> {
     select
       row_id as slice_id,
       ts,
-      'cpu' as ref_type,
+      'cpu' as source,
       cpu as ref,
       utid
     from sched where utid in (${utids.join(',')})
@@ -202,10 +202,12 @@ export class SearchController extends Controller<'main'> {
     select
       slice_id,
       ts,
-      ref_type,
-      ref,
-      ref as utid
-      from internal_slice where ref_type = 'utid' and name like '%${search}%'
+      'utid' as source,
+      thread_track.utid as ref,
+      thread_track.utid
+    from slice
+    inner join thread_track on slice.track_id = thread_track.id
+    where name like '%${search}%'
     order by ts`);
 
     const numRows = +rawResult.numRecords;
@@ -221,12 +223,12 @@ export class SearchController extends Controller<'main'> {
 
     const columns = rawResult.columns;
     for (let row = 0; row < numRows; row++) {
-      const refType = columns[2].stringValues![row];
+      const source = columns[2].stringValues![row];
       const ref = +columns[3].longValues![row];
       let trackId = undefined;
-      if (refType === 'cpu') {
+      if (source === 'cpu') {
         trackId = cpuToTrackId.get(ref);
-      } else if (refType === 'utid') {
+      } else if (source === 'utid') {
         trackId = utidToTrackId.get(ref);
       }
 
@@ -236,7 +238,7 @@ export class SearchController extends Controller<'main'> {
       }
 
       searchResults.trackIds.push(trackId);
-      searchResults.refTypes.push(refType);
+      searchResults.refTypes.push(source);
       searchResults.sliceIds[row] = +columns[0].longValues![row];
       searchResults.tsStarts[row] = +columns[1].longValues![row];
       searchResults.utids[row] = +columns[4].longValues![row];
