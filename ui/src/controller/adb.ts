@@ -1,4 +1,5 @@
 import {_TextDecoder, _TextEncoder} from 'custom_utils';
+
 import {Adb, AdbMsg, AdbStream, CmdType} from './adb_interfaces';
 
 const textEncoder = new _TextEncoder();
@@ -79,11 +80,18 @@ export class AdbOverWebUsb implements Adb {
   }
 
   async connect(device: USBDevice): Promise<void> {
-    if (this.state === AdbState.CONNECTED && this.dev === device) {
-      this.onConnected();
-      this.onConnected = () => {};
-      return;
+    // If we are already connected, we are also already authenticated, so we can
+    // skip doing the authentication again.
+    if (this.state === AdbState.CONNECTED) {
+      if (this.dev === device) {
+        this.onConnected();
+        this.onConnected = () => {};
+        return;
+      }
+      // Another device was connected.
+      await this.disconnect();
     }
+
     this.dev = device;
     this.useChecksum = true;
     this.key = await AdbOverWebUsb.initKey();
@@ -112,10 +120,9 @@ export class AdbOverWebUsb implements Adb {
   }
 
   async disconnect(): Promise<void> {
-    if (!this.dev) {
-      console.error('adb disconnect() called with no device connected');
-      return;
-    }
+    this.state = AdbState.DISCONNECTED;
+
+    if (!this.dev) return;
     this.dev.close();
     this.dev = undefined;
   }
@@ -124,6 +131,7 @@ export class AdbOverWebUsb implements Adb {
     // USB connected, now let's authenticate.
     const VERSION =
         this.useChecksum ? VERSION_WITH_CHECKSUM : VERSION_NO_CHECKSUM;
+    // this.lastAuthAttempt = new Date().getTime();
     this.state = AdbState.AUTH_STEP1;
     await this.send('CNXN', VERSION, this.maxPayload, 'host:1:UsbADB');
   }
