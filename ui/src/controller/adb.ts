@@ -79,6 +79,8 @@ export class AdbOverWebUsb implements Adb {
   }
 
   async connect(device: USBDevice): Promise<void> {
+    // If we are already connected, we are also already authenticated, so we can
+    // skip to do the authentication again.
     if (this.state === AdbState.CONNECTED && this.dev === device) {
       this.onConnected();
       this.onConnected = () => {};
@@ -118,6 +120,7 @@ export class AdbOverWebUsb implements Adb {
     }
     this.dev.close();
     this.dev = undefined;
+    this.state = AdbState.DISCONNECTED;
   }
 
   async startAuthentication() {
