@@ -17,8 +17,8 @@ import * as m from 'mithril';
 import {Actions} from '../common/actions';
 import {timeToCode} from '../common/time';
 
-import {globals} from './globals';
-import {Panel} from './panel';
+import {CallsiteInfo, globals} from './globals';
+import {Panel, PanelSize} from './panel';
 
 interface HeapDumpDetailsPanelAttrs {}
 
@@ -87,5 +87,74 @@ export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
         Actions.convertTraceToPprof({pid: this.pid, ts1: this.ts, src}));
   }
 
-  renderCanvas() {}
+  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    const heapDumpInfo = globals.heapDumpDetails;
+    if (heapDumpInfo && heapDumpInfo.flamegraphData) {
+      const callsites = heapDumpInfo.flamegraphData;
+
+      const colors = [
+        'yellow',
+        'blue',
+        'green',
+        'pink',
+        'orange',
+        'red',
+        'aqua',
+        'purple'
+      ];
+
+      // Finding total sizeof roots.
+      let totalSize = 0;
+      callsites.forEach((value: CallsiteInfo) => {
+        if (value.parentHash === -1) {
+          totalSize += value.totalSize;
+        }
+      });
+
+      const fixedWidth = size.width / 2 + 2;
+      const fixedHeight = 10;
+      const nodesWidth = new Map<number, number>();
+      const nodesStartX = new Map<number, number>();
+      const nodesSize = new Map<number, number>();
+      const zeroPosition = size.width / 2 + 2;
+      let x = zeroPosition;
+      let y = 0;
+      nodesWidth.set(-1, fixedWidth);
+      nodesStartX.set(-1, zeroPosition);
+      nodesSize.set(-1, totalSize);
+
+      ctx.fillStyle = '#3c4b5d';
+      ctx.fillRect(size.width / 2, 0, 2, size.height);
+      ctx.fillStyle = 'grey';
+      ctx.fillRect(zeroPosition, y, fixedWidth, fixedHeight);
+      y += fixedHeight;
+
+      callsites.forEach((value: CallsiteInfo) => {
+        x = nodesStartX.get(value.parentHash)!;
+        // TODO(tneda)
+        ctx.fillStyle = colors[Math.floor((Math.abs(value.hash) / 1000)) % 8];
+        const parent = value.parentHash;
+        const parentSize = parent === -1 ? totalSize : (nodesSize.get(parent)!);
+        const width = value.totalSize / parentSize * nodesWidth.get(parent)!;
+        nodesWidth.set(value.hash, width);
+        y = fixedHeight * (value.depth + 1);
+        ctx.fillRect(x, y, width, fixedHeight);
+        ctx.strokeStyle = 'black';
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y + fixedHeight);
+        ctx.lineTo(x + width, y + fixedHeight);
+        ctx.lineTo(x + width, y);
+        ctx.moveTo(x, y);
+        ctx.lineWidth = 1;
+        ctx.closePath();
+        ctx.stroke();
+
+        nodesStartX.set(value.hash, x);
+        x += width;
+        nodesStartX.set(value.parentHash, x);
+        nodesSize.set(value.hash, value.totalSize);
+      });
+    }
+  }
 }

@@ -42,12 +42,21 @@ export interface CounterDetails {
   duration?: number;
 }
 
+export interface CallsiteInfo {
+  hash: number;
+  parentHash: number;
+  depth: number;
+  name?: string;
+  totalSize: number;
+}
+
 export interface HeapDumpDetails {
   ts?: number;
   tsNs?: number;
   allocated?: number;
   allocatedNotFreed?: number;
   pid?: number;
+  flamegraphData?: Map<number, CallsiteInfo>;
 }
 
 export interface QuantizedLoad {
