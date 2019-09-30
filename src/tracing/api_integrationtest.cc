@@ -38,6 +38,9 @@
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/trace_config.h"
 
+PERFETTO_DEFINE_CATEGORIES("foo", "bar");
+PERFETTO_DECLARE_CATEGORIES();
+
 namespace {
 
 using ::testing::_;
@@ -328,6 +331,28 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   EXPECT_TRUE(thread_descriptor_found);
   EXPECT_TRUE(begin_found);
   EXPECT_TRUE(end_found);
+}
+
+TEST_F(PerfettoApiTest, TrackEventCategories) {
+  perfetto::TrackEvent::Initialize(/* TODO(skyostil): Register categories */);
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("bar");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Emit one complete track event.
+  TRACE_EVENT_BEGIN("foo", "FooEvent");
+  TRACE_EVENT_END("foo");
+  TRACE_EVENT_BEGIN("bar", "BarEvent");
+  TRACE_EVENT_END("bar");
 }
 
 TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
