@@ -19,85 +19,86 @@ import("llvm.gni")
 # Note: is_android is true also on mac when building with target_os = "android".
 
 declare_args() {
-  if (is_clang) {
-    gcc_prefix = ""
-  } else if (current_cpu == host_cpu && current_os == host_os) {
-    gcc_prefix = ""
+  if (current_cpu == host_cpu && current_os == host_os) {
+    target_triplet = ""
   } else if (current_os == "linux" && current_cpu == "arm64") {
-    gcc_prefix = "aarch64-linux-gnu-"
+    target_triplet = "aarch64-linux-gnu"
   } else if (current_os == "linux" && current_cpu == "x64") {
-    gcc_prefix = "x86_64-linux-gnu-"
+    target_triplet = "x86_64-linux-gnu"
   } else if (current_os == "linux" && current_cpu == "x86") {
-    gcc_prefix = "x86-linux-gnu-"
+    target_triplet = "x86-linux-gnu"
   } else if (current_os == "android" && current_cpu == "arm64") {
-    gcc_prefix = "aarch64-linux-android-"
+    target_triplet = "aarch64-linux-android"
   } else if (current_os == "android" && current_cpu == "arm") {
-    gcc_prefix = "arm-linux-androideabi-"
+    target_triplet = "arm-linux-androideabi"
   } else if (current_os == "android" && current_cpu == "x86") {
-    gcc_prefix = "i686-linux-android-"
+    target_triplet = "i686-linux-android"
   } else if (current_os == "android" && current_cpu == "x86_64") {
-    gcc_prefix = "x86_64-linux-android-"
+    target_triplet = "x86_64-linux-android"
   } else {
     assert(0, "Unsupported cross-compilation for ${current_os}-${current_cpu}")
   }
 }
 
 declare_args() {
-  if (is_clang) {
-    if (is_system_compiler) {
-      cc = "\$CC "
-      cxx = "\$CXX "
-    } else if (is_linux) {
-      cc = linux_clang_bin
-      cxx = linux_clangxx_bin
-    } else {
-      cc = "clang"
-      cxx = "clang++"
-    }
+  cc_wrapper = ""
+}
+
+declare_args() {
+  ar = "ar"
+  linker = "gold"
+
+  if (is_system_compiler) {
+    ar = "\$AR"
+    cc = "\$CC"
+    cxx = "\$CXX"
+  } else if (is_android) {
+    ar = "$android_toolchain_root/bin/$android_abi_target-ar"
+    cc = "$android_llvm_dir/bin/clang"
+    cxx = "$android_llvm_dir/bin/clang++"
+  } else if (is_clang && is_linux) {
+    cc = linux_clang_bin
+    cxx = linux_clangxx_bin
+    linker = linux_clang_linker
+  } else if (is_clang) {
+    cc = "clang"
+    cxx = "clang++"
+  } else if (target_triplet != "") {
+    ar = "${target_triplet}-ar"
+    cc = "${target_triplet}-gcc"
+    cxx = "${target_triplet}-g++"
   } else {
-    cc = "${gcc_prefix}gcc"
-    cxx = "${gcc_prefix}g++"
+    cc = "gcc"
+    cxx = "g++"
   }
 }
 
 declare_args() {
-  host_ar = ar
-  if (is_linux_host && is_clang) {
+  host_ar = "ar"
+
+  if (is_linux_host) {
+    host_linker = "gold"
+  } else {
+    host_linker = ""
+  }
+
+  if (target_triplet == "") {
+    host_ar = ar
+    host_cc = cc
+    host_cxx = cxx
+    host_linker = linker
+  } else if (is_clang && is_linux_host) {
     host_cc = linux_clang_bin
     host_cxx = linux_clangxx_bin
     host_linker = linux_clang_linker
+  } else if (is_clang) {
+    host_cc = "clang"
+    host_cxx = "clang++"
   } else {
-    host_cc = cc
-    host_cxx = cxx
-    if (is_linux_host) {
-      host_linker = "gold"
-    } else {
-      host_linker = ""
-    }
+    host_cc = "gcc"
+    host_cxx = "g++"
   }
-
-  if (is_android) {
-    target_ar = "$android_toolchain_root/bin/$android_abi_target-ar"
-    target_cc = "$android_llvm_dir/bin/clang"
-    target_cxx = "$android_llvm_dir/bin/clang++"
-    target_linker = "gold"
-  } else {
-    target_ar = ar
-    target_cc = cc
-    target_cxx = cxx
-    if (is_linux && is_clang) {
-      target_linker = linux_clang_linker
-    } else if (is_linux) {
-      target_linker = "gold"
-    } else {
-      target_linker = ""
-    }
-  }
-  cc_wrapper = ""
 }
-
-python = "python"
-stamp = "touch"
 
 template("gcc_like_toolchain") {
   toolchain(target_name) {
@@ -204,10 +205,10 @@ template("gcc_like_toolchain") {
 gcc_like_toolchain("gcc_like") {
   cpu = current_cpu
   os = current_os
-  ar = target_ar
-  cc = target_cc
-  cxx = target_cxx
-  linker = target_linker
+  ar = ar
+  cc = cc
+  cxx = cxx
+  linker = linker
 }
 
 gcc_like_toolchain("gcc_like_host") {
