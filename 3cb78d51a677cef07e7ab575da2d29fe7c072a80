@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e9de23f_e79b38a5",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-30T16:00:07Z",
+      "side": 1,
+      "message": "We are moving towards selections just containing the id, and any extra information will be queried for",
+      "revId": "3cb78d51a677cef07e7ab575da2d29fe7c072a80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e355519_b783676f",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-09-30T16:00:07Z",
+      "side": 1,
+      "message": "We have a plan to refactor how selection works because obviously this giant selection controller is not ideal. It will be a future CL",
+      "revId": "3cb78d51a677cef07e7ab575da2d29fe7c072a80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
