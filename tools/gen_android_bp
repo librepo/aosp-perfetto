@@ -522,14 +522,16 @@ def make_genrules_for_action(blueprint, desc, target_name):
     assert args.proto_path.startswith('../../')
     cmd += [ '--proto_path=%s/%s' % (tree_path, args.proto_path[6:])]
 
-    namespaces = ['pb']
+    gen_file_suffixes = ['pb']
     if args.plugin:
         _, plugin = os.path.split(args.plugin)
         # TODO(skyostil): Can we detect this some other way?
         if plugin == 'ipc_plugin':
-            namespaces.append('ipc')
+            gen_file_suffixes.append('ipc')
+        elif plugin == 'cpp_obj_plugin':
+            gen_file_suffixes.append('gen')
         elif plugin == 'protozero_plugin':
-            namespaces = ['pbzero']
+            gen_file_suffixes = ['pbzero']
         for dep in target['deps']:
             if desc[dep]['type'] != 'executable':
                 continue
@@ -555,13 +557,13 @@ def make_genrules_for_action(blueprint, desc, target_name):
     header_module.cmd = source_module.cmd
     header_module.tools = source_module.tools[:]
 
-    for ns in namespaces:
+    for sfx in gen_file_suffixes:
         source_module.out += [
-            '%s/%s' % (tree_path, src.replace('.proto', '.%s.cc' % ns))
+            '%s/%s' % (tree_path, src.replace('.proto', '.%s.cc' % sfx))
             for src in source_module.srcs
         ]
         header_module.out += [
-            '%s/%s' % (tree_path, src.replace('.proto', '.%s.h' % ns))
+            '%s/%s' % (tree_path, src.replace('.proto', '.%s.h' % sfx))
             for src in header_module.srcs
         ]
     return source_module, header_module
