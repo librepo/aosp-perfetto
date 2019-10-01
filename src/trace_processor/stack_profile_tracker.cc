@@ -120,9 +120,13 @@ int64_t StackProfileTracker::AddFrame(SourceFrameId id,
   return cur_row;
 }
 
-int64_t StackProfileTracker::AddCallstack(SourceCallstackId id,
-                                          const SourceCallstack& frame_ids,
-                                          const InternLookup* intern_lookup) {
+base::Optional<int64_t> StackProfileTracker::AddCallstack(
+    SourceCallstackId id,
+    const SourceCallstack& frame_ids,
+    const InternLookup* intern_lookup) {
+  if (frame_ids.empty())
+    return {};
+
   // TODO(fmayer): This should be NULL.
   int64_t parent_id = -1;
   for (size_t depth = 0; depth < frame_ids.size(); ++depth) {
