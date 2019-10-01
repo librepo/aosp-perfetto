@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f075c948_f9553026",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-01T15:39:25Z",
+      "side": 1,
+      "message": "TODO(fmayer): find out where these come from.",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 45
+      },
+      "revId": "db7338c59a3be640db66a9ee1d024c5205b69157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
