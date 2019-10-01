@@ -23,16 +23,16 @@ import {executeSearch} from './search_handler';
 // pan and zoom handler.
 export function handleKey(e: KeyboardEvent, down: boolean) {
   const key = e.key;
-  if (down && 'm' === key) {
+  if (down && ['m', 'M'].includes(key)) {
     selectSliceSpan();
   }
-  if (down && 'v' === key) {
+  if (down && ['v', 'V'].includes(key)) {
     globals.dispatch(Actions.toggleVideo({}));
   }
-  if (down && 'p' === key) {
+  if (down && ['p', 'P'].includes(key)) {
     globals.dispatch(Actions.toggleFlagPause({}));
   }
-  if (down && 't' === key) {
+  if (down && ['t', 'T'].includes(key)) {
     globals.dispatch(Actions.toggleScrubbing({}));
     if (globals.frontendLocalState.vidTimestamp < 0) {
       globals.frontendLocalState.setVidTimestamp(Number.MAX_SAFE_INTEGER);
