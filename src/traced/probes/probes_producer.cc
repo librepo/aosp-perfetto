@@ -262,7 +262,8 @@ std::unique_ptr<ProbesDataSource> ProbesProducer::CreateFtraceDataSource(
         "already in use)");
     return nullptr;
   }
-  return std::move(data_source);
+
+  return base::MoveAvoidingCwg1579(data_source);
 }
 
 std::unique_ptr<ProbesDataSource> ProbesProducer::CreateInodeFileDataSource(

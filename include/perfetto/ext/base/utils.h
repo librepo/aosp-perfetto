@@ -27,6 +27,8 @@
 #include <sys/types.h>
 #endif
 
+#include <utility>
+
 #define PERFETTO_EINTR(x)                                   \
   ({                                                        \
     decltype(x) eintr_wrapper_result;                       \
@@ -86,6 +88,19 @@ constexpr size_t AlignUp(size_t size) {
 
 inline bool IsAgain(int err) {
   return err == EAGAIN || err == EWOULDBLOCK;
+}
+
+// On older compilers a RVO of a class can result in slicing. This function
+// forces the move and avoids the issue on older compilers and avoids warnings
+// on newer compilers
+// http://www.open-std.org/jtc1/sc22/wg21/docs/cwg_defects.html#1579
+// Use this to avoid fighting between:
+//   clang -Wreturn-std-move-in-c++11
+//   gcc -Wredundant-move
+template <typename T>
+constexpr typename std::remove_reference<T>::type&& MoveAvoidingCwg1579(
+    T&& t) noexcept {
+  return std::move(t);
 }
 
 }  // namespace base
