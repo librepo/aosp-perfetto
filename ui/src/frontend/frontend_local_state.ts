@@ -16,15 +16,16 @@ import {Actions} from '../common/actions';
 import {
   FrontendLocalState as FrontendState,
   OmniboxState,
+  SummaryRange,
   Timestamped,
-  VisibleState
+  VisibleState,
 } from '../common/state';
 import {TimeSpan} from '../common/time';
 
 import {globals} from './globals';
 import {TimeScale} from './time_scale';
 
-function chooseLastest<T extends Timestamped<{}>>(current: T, next: T): T {
+function chooseLatest<T extends Timestamped<{}>>(current: T, next: T): T {
   if (next !== current && next.lastUpdate > current.lastUpdate) {
     return next;
   }
@@ -109,6 +110,10 @@ export class FrontendLocalState {
     resolution: 1,
   };
 
+  private _summaryRange: SummaryRange = {
+    lastUpdate: 0,
+  };
+
   // TODO: there is some redundancy in the fact that both |visibleWindowTime|
   // and a |timeScale| have a notion of time range. That should live in one
   // place only.
@@ -184,12 +189,37 @@ export class FrontendLocalState {
   }
 
   mergeState(state: FrontendState): void {
-    this._omniboxState = chooseLastest(this._omniboxState, state.omniboxState);
-    this._visibleState = chooseLastest(this._visibleState, state.visibleState);
+    this._omniboxState = chooseLatest(this._omniboxState, state.omniboxState);
+    this._visibleState = chooseLatest(this._visibleState, state.visibleState);
+    this._summaryRange = chooseLatest(this._summaryRange, state.summaryRange);
     if (this._visibleState === state.visibleState) {
       this.updateLocalTime(
           new TimeSpan(this._visibleState.startSec, this._visibleState.endSec));
     }
+  }
+
+  private debouncedSetSummaryRange = debounce(() => {
+    globals.dispatch(Actions.setSummaryRange(this._summaryRange));
+  }, 20);
+
+  setSummaryRange(startSec: number, endSec: number) {
+    this._summaryRange = {startSec, endSec, lastUpdate: Date.now() / 1000};
+    this.debouncedSetSummaryRange();
+    globals.rafScheduler.scheduleRedraw();
+  }
+
+  removeSummaryRange() {
+    this._summaryRange = {
+      startSec: undefined,
+      endSec: undefined,
+      lastUpdate: Date.now() / 1000
+    };
+    this.debouncedSetSummaryRange();
+    globals.rafScheduler.scheduleRedraw();
+  }
+
+  get summaryRange(): SummaryRange {
+    return this._summaryRange;
   }
 
   private debouncedSetOmnibox = debounce(() => {
