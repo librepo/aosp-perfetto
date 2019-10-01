@@ -35,17 +35,6 @@ import gn_utils
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-def EnumerateDataDeps():
-  with open(os.path.join(ROOT_DIR, 'tools', 'test_data.txt')) as f:
-    lines = f.readlines()
-  for line in (line.strip() for line in lines if not line.startswith('#')):
-    assert os.path.exists(line), line
-    if line.endswith('/'):
-        yield line + '**/*'
-    else:
-        yield line
-
-
 # Arguments for the GN output directory.
 gn_args = ' '.join([
     'is_debug=false',
@@ -55,8 +44,14 @@ gn_args = ' '.join([
     'target_os="android"',
 ])
 
+host_toolchain = '//gn/standalone/toolchain:gcc_like_host'
+protozero_plugin = '//src/protozero/protoc_plugin:protozero_plugin(%s)' % host_toolchain
+ipc_plugin = '//src/ipc/protoc_plugin:ipc_plugin(%s)' % host_toolchain
+
 # Default targets to translate to the blueprint file.
 default_targets = [
+    protozero_plugin,
+    ipc_plugin,
     '//:libperfetto_client_experimental',
     '//:libperfetto',
     '//:perfetto_integrationtests',
@@ -132,6 +127,17 @@ library_not_in_pdk = {
 # The directory where the generated perfetto_build_flags.h will be copied into.
 buildflags_dir = 'include/perfetto/base/build_configs/android_tree'
 
+def enumerate_data_deps():
+  with open(os.path.join(ROOT_DIR, 'tools', 'test_data.txt')) as f:
+    lines = f.readlines()
+  for line in (line.strip() for line in lines if not line.startswith('#')):
+    assert os.path.exists(line), line
+    if line.endswith('/'):
+        yield line + '**/*'
+    else:
+        yield line
+
+
 # Additional arguments to apply to Android.bp rules.
 additional_args = {
     'heapprofd_client': [
@@ -140,7 +146,7 @@ additional_args = {
         ('header_libs', ['bionic_libc_platform_headers']),
     ],
     'perfetto_unittests': [
-        ('data', list(EnumerateDataDeps())),
+        ('data', list(enumerate_data_deps())),
     ],
     'traced_probes': [
       ('required', ['libperfetto_android_internal', 'trigger_perfetto']),
@@ -150,22 +156,23 @@ additional_args = {
     ],
 }
 
+
 def enable_gmock(module):
-    module.static_libs.append('libgmock')
+    module.static_libs.add('libgmock')
 
 def enable_protobuf_full(module):
-    module.shared_libs.append('libprotobuf-cpp-full')
+    module.shared_libs.add('libprotobuf-cpp-full')
 
 def enable_protobuf_lite(module):
-    module.shared_libs.append('libprotobuf-cpp-lite')
+    module.shared_libs.add('libprotobuf-cpp-lite')
 
 def enable_protoc_lib(module):
-    module.shared_libs.append('libprotoc')
+    module.shared_libs.add('libprotoc')
 
 def enable_libunwindstack(module):
-    module.shared_libs.append('libunwindstack')
-    module.shared_libs.append('libprocinfo')
-    module.shared_libs.append('libbase')
+    module.shared_libs.add('libunwindstack')
+    module.shared_libs.add('libprocinfo')
+    module.shared_libs.add('libbase')
 
 def enable_libunwind(module):
     # libunwind is disabled on Darwin so we cannot depend on it.
@@ -173,21 +180,23 @@ def enable_libunwind(module):
 
 def enable_sqlite(module):
     if module.type == 'cc_binary_host':
-        module.static_libs.append('libsqlite')
+        module.static_libs.add('libsqlite')
     else:
         # Copy what the sqlite3 command line tool does.
-        module.android.shared_libs.append('libsqlite')
-        module.android.shared_libs.append('libandroidicu')
-        module.android.shared_libs.append('liblog')
-        module.android.shared_libs.append('libutils')
-        module.host.static_libs.append('libsqlite')
+        module.android.shared_libs.add('libsqlite')
+        module.android.shared_libs.add('libandroidicu')
+        module.android.shared_libs.add('liblog')
+        module.android.shared_libs.add('libutils')
+        module.host.static_libs.add('libsqlite')
 
 def enable_zlib(module):
-    module.shared_libs.append('libz')
+    module.shared_libs.add('libz')
 
 # Android equivalents for third-party libraries that the upstream project
 # depends on.
 builtin_deps = {
+    '//gn:default_deps': lambda x:None,
+    '//gn:gtest_main': lambda x:None,
     '//gn:gtest_and_gmock': enable_gmock,
     '//gn:libunwind': enable_libunwind,
     '//gn:protobuf_full': enable_protobuf_full,
@@ -217,7 +226,7 @@ class ThrowingArgumentParser(argparse.ArgumentParser):
 
 
 def write_blueprint_key_value(output, name, value, sort=True):
-    """Writes an Blueprint key-value pair to the output"""
+    """Writes a Blueprint key-value pair to the output"""
 
     if not value:
         return
@@ -242,8 +251,8 @@ class Target(object):
 
     def __init__(self, name):
         self.name = name
-        self.shared_libs = []
-        self.static_libs = []
+        self.shared_libs = set()
+        self.static_libs = set()
         self.cflags = set()
 
     def to_string(self, output):
@@ -268,19 +277,19 @@ class Module(object):
     def __init__(self, mod_type, name):
         self.type = mod_type
         self.name = name
-        self.srcs = []
+        self.srcs = set()
         self.comment = None
-        self.shared_libs = []
-        self.static_libs = []
+        self.shared_libs = set()
+        self.static_libs = set()
         self.tools = []
         self.cmd = None
         self.host_supported = False
         self.init_rc = []
         self.out = []
         self.export_include_dirs = []
-        self.generated_headers = []
+        self.generated_headers = set()
         self.export_generated_headers = []
-        self.defaults = []
+        self.defaults = set()
         self.cflags = set()
         self.local_include_dirs = []
         self.include_dirs = []
@@ -292,6 +301,8 @@ class Module(object):
         self.host = Target('host')
         self.lto = None
         self.data = []
+        self.genrule_headers = set()
+        self.genrule_srcs = set()
 
     def to_string(self, output):
         if self.comment:
@@ -380,6 +391,7 @@ def label_to_module_name(label):
     # If the label is explicibly listed in the default target list, don't prefix
     # its name and return just the target name. This is so tools like
     # "trace_to_text" stay as such in the Android tree.
+    label = gn_utils.label_without_toolchain(label)
     if label in default_targets:
         return label.split(':')[-1]
 
@@ -407,75 +419,7 @@ def is_generated_by_action(desc, label):
     return False
 
 
-def apply_module_dependency(blueprint, desc, module, dep_name):
-    """Recursively collect dependencies for a given module.
-
-    Walk the transitive dependencies for a GN target and apply them to a given
-    module. This effectively flattens the dependency tree so that |module|
-    directly contains all the sources, libraries, etc. in the corresponding GN
-    dependency tree.
-
-    Args:
-        blueprint: Blueprint instance which is being generated.
-        desc: JSON GN description.
-        module: Module to which dependencies should be added.
-        dep_name: GN target of the dependency.
-    """
-    # If the dependency refers to a library which we can replace with an Android
-    # equivalent, stop recursing and patch the dependency in. Don't recurse into
-    # //buildtools, builtin_deps are intercepted at the //gn:xxx level.
-    if dep_name.startswith('//buildtools'):
-        return
-    if gn_utils.label_without_toolchain(dep_name) in builtin_deps:
-        builtin_deps[gn_utils.label_without_toolchain(dep_name)](module)
-        return
-
-    # Similarly some shared libraries are directly mapped to Android
-    # equivalents.
-    target = desc[dep_name]
-    for lib in target.get('libs', []):
-        # Generally library names should be mangled as 'libXXX', unless they are
-        # HAL libraries (e.g., android.hardware.health@2.0).
-        android_lib = lib if '@' in lib else 'lib' + lib
-        if lib in library_whitelist and not android_lib in module.shared_libs:
-            module.shared_libs.append(android_lib)
-
-    type = target['type']
-    if type == 'action':
-        if "gen_merged_sql_metrics" in dep_name:
-          dep_mod = create_merged_sql_metrics_target(blueprint, desc, dep_name)
-          module.generated_headers.append(dep_mod.name)
-        elif dep_name.startswith(gn_utils.BUILDFLAGS_TARGET):
-            # Ignore the dependency on the gen_buildflags genrule. That is run
-            # separately in this generator and the generated file is copied over
-            # into the repo (see usage of |buildflags_dir| in this script).
-            return
-        else:
-          create_modules_from_target(blueprint, desc, dep_name)
-          # Depend both on the generated sources and headers -- see
-          # make_genrules_for_action.
-          module.srcs.append(':' + label_to_module_name(dep_name))
-          module.generated_headers.append(
-              label_to_module_name(dep_name) + '_headers')
-    elif type == 'static_library' and label_to_module_name(
-            dep_name) != module.name:
-        create_modules_from_target(blueprint, desc, dep_name)
-        module.static_libs.append(label_to_module_name(dep_name))
-    elif type == 'shared_library' and label_to_module_name(
-            dep_name) != module.name:
-        module.shared_libs.append(label_to_module_name(dep_name))
-    elif type in ['group', 'source_set', 'executable', 'static_library'
-                  ] and 'sources' in target:
-        # Ignore source files that are generated by actions since they will be
-        # implicitly added by the genrule dependencies.
-        module.srcs.extend(
-            gn_utils.label_to_path(src) for src in target['sources']
-            if is_supported_source_file(src)
-            and not is_generated_by_action(desc, src))
-    module.cflags |= _get_cflags(target)
-
-
-def make_genrules_for_action(blueprint, desc, target_name):
+def make_genrules_for_proto(blueprint, gn, target):
     """Generate genrules for a GN action.
 
     GN actions are used to dynamically generate files during the build. The
@@ -485,41 +429,13 @@ def make_genrules_for_action(blueprint, desc, target_name):
 
     Args:
         blueprint: Blueprint instance which is being generated.
-        desc: JSON GN description.
-        target_name: GN target for genrule generation.
+        target: gn_utils.Target object.
 
     Returns:
         A (source_genrule, header_genrule) module tuple.
     """
-    target = desc[target_name]
-
-    # We only support genrules which call protoc (with or without a plugin) to
-    # turn .proto files into header and source files.
-    args = target['args']
-    if '/protoc' not in args[0]:
-        raise Error('Unsupported action in target %s: %s' % (target_name,
-                                                             target['args']))
-    parser = ThrowingArgumentParser('Action in target %s (%s)' %
-                                    (target_name, ' '.join(target['args'])))
-    parser.add_argument('--proto_path')
-    parser.add_argument('--cpp_out')
-    parser.add_argument('--plugin')
-    parser.add_argument('--plugin_out')
-    parser.add_argument('--descriptor_set_out')
-    parser.add_argument('--include_imports', action='store_true')
-    parser.add_argument('protos', nargs=argparse.REMAINDER)
-    args = parser.parse_args(args[2:])
-
-    # Depending on whether we are using the default protoc C++ generator or the
-    # protozero plugin, the output dir is passed as:
-    # --cpp_out=gen/xxx or
-    # --plugin_out=:gen/xxx or
-    # --plugin_out=wrapper_namespace=pbzero:gen/xxx
-    gen_dir = args.cpp_out if args.cpp_out else args.plugin_out.split(':')[1]
-    assert gen_dir.startswith('gen/')
-    gen_dir = gen_dir[4:]
-    cpp_out_dir = ('$(genDir)/%s/%s' % (tree_path, gen_dir)).rstrip('/')
-    gen_dir = gen_dir or '.'
+    assert(target.type == 'proto_library')
+    cpp_out_dir = '$(genDir)/%s/' % tree_path
 
     # TODO(skyostil): Is there a way to avoid hardcoding the tree path here?
     # TODO(skyostil): Find a way to avoid creating the directory.
@@ -529,84 +445,73 @@ def make_genrules_for_action(blueprint, desc, target_name):
         '--cpp_out=%s' % cpp_out_dir
     ]
 
-    # We create two genrules for each action: one for the protobuf headers and
+    # We create two genrules for each proto target: one for the headers and
     # another for the sources. This is because the module that depends on the
     # generated files needs to declare two different types of dependencies --
     # source files in 'srcs' and headers in 'generated_headers' -- and it's not
     # valid to generate .h files from a source dependency and vice versa.
-    source_module = Module('genrule', label_to_module_name(target_name))
-    source_module.srcs.extend(
-        gn_utils.label_to_path(src) for src in target['sources'])
-    source_module.tools = ['aprotoc']
+    source_module = Module('genrule', label_to_module_name(target.name))
+    source_module.srcs.update(
+        gn_utils.label_to_path(src) for src in target.sources)
+    tools = ['aprotoc']
 
     header_module = Module('genrule',
-                           label_to_module_name(target_name) + '_headers')
-    header_module.srcs = source_module.srcs[:]
-    header_module.tools = source_module.tools[:]
+                           label_to_module_name(target.name) + '_headers')
+    header_module.srcs = set(source_module.srcs)
 
     # TODO(primiano): at some point we should remove this. This was introduced
     # by aosp/1108421 when adding "protos/" to .proto include paths, in order to
     # avoid doing multi-repo changes and allow old clients in the android tree
     # to still do the old #include "perfetto/..." rather than
     # #include "protos/perfetto/...".
-    header_module.export_include_dirs = [gen_dir, 'protos']
+    header_module.export_include_dirs = ['.', 'protos']
 
     # In GN builds the proto path is always relative to the output directory
     # (out/tmp.xxx).
-    assert args.proto_path == '../../'
     cmd += [ '--proto_path=%s' % tree_path ]
 
-    namespaces = ['pb']
-    if args.plugin:
-        _, plugin = os.path.split(args.plugin)
-        # TODO(skyostil): Can we detect this some other way?
-        if plugin == 'ipc_plugin':
-            namespaces.append('ipc')
-        elif plugin == 'protozero_plugin':
-            namespaces = ['pbzero']
-        for dep in target['deps']:
-            if desc[dep]['type'] != 'executable':
-                continue
-            _, executable = os.path.split(desc[dep]['outputs'][0])
-            if executable == plugin:
-                cmd += [
-                    '--plugin=protoc-gen-plugin=$(location %s)' %
-                    label_to_module_name(dep)
-                ]
-                source_module.tools.append(label_to_module_name(dep))
-                # Also make sure the module for the tool is generated.
-                create_modules_from_target(blueprint, desc, dep)
-                break
-        else:
-            raise Error('Unrecognized protoc plugin in target %s: %s' %
-                        (target_name, args[i]))
-    if args.plugin_out:
-        plugin_args = args.plugin_out.split(':')[0]
-        cmd += ['--plugin_out=%s:%s' % (plugin_args, cpp_out_dir)]
+    suffixes = ['pb']
+    if target.proto_plugin == 'proto':
+        pass
+    elif target.proto_plugin == 'protozero':
+        suffixes = ['pbzero']
+        plugin = create_modules_from_target(blueprint, gn, protozero_plugin)
+        tools.append(plugin.name)
+        cmd += ['--plugin=protoc-gen-plugin=$(location %s)' % plugin.name]
+        cmd += ['--plugin_out=wrapper_namespace=pbzero:' + cpp_out_dir]
+    elif target.proto_plugin == 'ipc':
+        suffixes.append('ipc')
+        plugin = create_modules_from_target(blueprint, gn, ipc_plugin)
+        tools.append(plugin.name)
+        cmd += ['--plugin=protoc-gen-plugin=$(location %s)' % plugin.name]
+        cmd += ['--plugin_out=:' + cpp_out_dir]
+    else:
+        raise Error('Unsupported proto plugin: %s' % target.proto_plugin)
 
     cmd += ['$(in)']
     source_module.cmd = ' '.join(cmd)
     header_module.cmd = source_module.cmd
-    header_module.tools = source_module.tools[:]
+    source_module.tools = tools
+    header_module.tools = tools
 
-    for ns in namespaces:
+    for sfx in suffixes:
         source_module.out += [
-            '%s/%s' % (tree_path, src.replace('.proto', '.%s.cc' % ns))
+            '%s/%s' % (tree_path, src.replace('.proto', '.%s.cc' % sfx))
             for src in source_module.srcs
         ]
         header_module.out += [
-            '%s/%s' % (tree_path, src.replace('.proto', '.%s.h' % ns))
+            '%s/%s' % (tree_path, src.replace('.proto', '.%s.h' % sfx))
             for src in header_module.srcs
         ]
     return source_module, header_module
 
 
-def create_merged_sql_metrics_target(blueprint, desc, gn_target_name):
-    target_desc = desc[gn_target_name]
+def create_merged_sql_metrics_target(blueprint, target):
     module = Module(
         'genrule',
         'gen_merged_sql_metrics',
     )
+    module.genrule_headers.add(':gen_merged_sql_metrics')
     module.tool_files = [
         'tools/gen_merged_sql_metrics.py',
     ]
@@ -615,27 +520,23 @@ def create_merged_sql_metrics_target(blueprint, desc, gn_target_name):
         '--cpp_out=$(out)',
         '$(in)',
     ])
-    module.out = set(
-        src[src.index('gen/') + len('gen/'):]
-        for src in target_desc.get('outputs', [])
-    )
-    module.srcs.extend(
+    module.out = set(target.outputs)
+    module.srcs.update(
       gn_utils.label_to_path(src)
-      for src in target_desc.get('inputs', [])
+      for src in target.inputs
     )
     blueprint.add_module(module)
     return module
 
 
 def _get_cflags(target):
-    cflags = set(flag for flag in target.get('cflags', [])
-        if re.match(cflag_whitelist, flag))
-    cflags |= set("-D%s" % define for define in target.get('defines', [])
+    cflags = {flag for flag in target.cflags if re.match(cflag_whitelist, flag)}
+    cflags |= set("-D%s" % define for define in target.defines
                   if re.match(define_whitelist, define))
     return cflags
 
 
-def create_modules_from_target(blueprint, desc, target_name):
+def create_modules_from_target(blueprint, gn, gn_target_name):
     """Generate module(s) for a given GN target.
 
     Given a GN target name, generate one or more corresponding modules into a
@@ -643,92 +544,170 @@ def create_modules_from_target(blueprint, desc, target_name):
 
     Args:
         blueprint: Blueprint instance which is being generated.
-        desc: JSON GN description.
-        target_name: GN target for module generation.
+        gn: gn_utils.GnParser object.
+        gn_target_name: GN target for module generation.
     """
-    target = desc[target_name]
+    bp_module_name = label_to_module_name(gn_target_name)
+    if bp_module_name in blueprint.modules:
+        return blueprint.modules[bp_module_name]
+    target = gn.get_target(gn_target_name)
     export_include_dirs = [ 'include', buildflags_dir ]
-    if target['type'] == 'executable':
-        if 'host' in target['toolchain'] or target_name in target_host_only:
+
+    if target.type == 'executable':
+        if (target.name in target_host_only or
+            target.toolchain == host_toolchain):
             module_type = 'cc_binary_host'
-        elif target.get('testonly'):
+        elif target.testonly:
             module_type = 'cc_test'
         else:
             module_type = 'cc_binary'
-        modules = [Module(module_type, label_to_module_name(target_name))]
-    elif target['type'] == 'action':
-        modules = make_genrules_for_action(blueprint, desc, target_name)
-    elif target['type'] == 'static_library':
-        module = Module('cc_library_static', label_to_module_name(target_name))
+        modules = [Module(module_type, bp_module_name)]
+    elif target.type == 'static_library':
+        module = Module('cc_library_static', bp_module_name)
         module.export_include_dirs = export_include_dirs
         modules = [module]
-    elif target['type'] == 'shared_library':
-        module = Module('cc_library_shared', label_to_module_name(target_name))
+    elif target.type == 'shared_library':
+        module = Module('cc_library_shared', bp_module_name)
         module.export_include_dirs = export_include_dirs
         modules = [module]
+    elif target.type == 'source_set':
+        module = Module('filegroup', bp_module_name)
+        module.srcs.update(
+            gn_utils.label_to_path(src) for src in target.sources
+            if is_supported_source_file(src))
+            #and not is_generated_by_action(desc, src))
+        modules = [module]
+    elif target.type == 'group':
+        return None
+    elif target.type == 'proto_library':
+        modules = make_genrules_for_proto(blueprint, gn, target)
+    elif target.type == 'action':
+        if 'gen_merged_sql_metrics' in target.name:
+            modules = [create_merged_sql_metrics_target(blueprint, target)]
+        # elif target.args and 'protoc.py' in target.args[0]:
+        #     return None
+        else:
+            raise Error('Unknown action: %s' % target.name)
     else:
-        raise Error('Unknown target type: %s' % target['type'])
+        raise Error('Unknown target type: %s' % target.type)
+
+    if target.type in gn_utils.LINKER_UNIT_TYPES:
+        assert(len(modules) == 1)
+        modules[0].cflags.update(_get_cflags(target))
 
     for module in modules:
-        module.comment = 'GN target: %s' % target_name
-        if target_name in target_initrc:
-          module.init_rc = [target_initrc[target_name]]
-        if target_name in target_host_supported:
+        blueprint.add_module(module)
+        module.comment = 'GN target: %s' % target.name
+        if target.name in target_initrc:
+          module.init_rc = [target_initrc[target.name]]
+        if target.name in target_host_supported:
           module.host_supported = True
 
         # Don't try to inject library/source dependencies into genrules because
         # they are not compiled in the traditional sense.
-        if module.type != 'genrule':
+        if module.type not in ('genrule', 'filegroup'):
             module.defaults = [defaults_module]
-            apply_module_dependency(blueprint, desc, module, target_name)
-            for dep in resolve_dependencies(desc, target_name):
-                apply_module_dependency(blueprint, desc, module, dep)
 
         # If the module is a static library, export all the generated headers.
         if module.type == 'cc_library_static':
             module.export_generated_headers = module.generated_headers
 
+
         # Merge in additional hardcoded arguments.
         for key, add_val in additional_args.get(module.name, []):
           curr = getattr(module, key)
-          if add_val and isinstance(add_val, list) and isinstance(curr, list):
+          if add_val and isinstance(add_val, (list, set)) and isinstance(curr, list):
             curr.extend(add_val)
+          elif add_val and isinstance(add_val, (list, set)) and isinstance(curr, set):
+            curr.update(add_val)
           else:
             raise Error('Unimplemented type of additional_args: %r' % key)
 
-        blueprint.add_module(module)
+
+        # Similarly some shared libraries are directly mapped to Android
+        # equivalents.
+        for lib in target.libs:
+            # Generally library names should be mangled as 'libXXX', unless they
+            # are HAL libraries (e.g., android.hardware.health@2.0).
+            android_lib = lib if '@' in lib else 'lib' + lib
+            if lib in library_whitelist:
+                # TODO use set to dedupe
+                module.shared_libs.append(android_lib)
+
+        # dep_name is an unmangled GN target name (e.g. //foo:bar(toolchain)).
+        for dep_name in target.deps | target.source_set_deps:
+            # If the dependency refers to a library which we can replace with an
+            # Android equivalent, stop recursing and patch the dependency in.
+            # Don't recurse into //buildtools, builtin_deps are intercepted at
+            # the //gn:xxx level.
+            if dep_name.startswith('//buildtools'):
+                continue
+
+            # Ignore the dependency on the gen_buildflags genrule. That is run
+            # separately in this generator and the generated file is copied over
+            # into the repo (see usage of |buildflags_dir| in this script).
+            if dep_name.startswith(gn_utils.BUILDFLAGS_TARGET):
+                continue
+
+            dep_bp = create_modules_from_target(blueprint, gn, dep_name)
+
+            # For filegroups and genrule, recurse but don't apply the deps.
+            if module.type in ('genrule', 'filegroup'):
+                continue
+
+            if gn_utils.label_without_toolchain(dep_name) in builtin_deps:
+                builtin_deps[gn_utils.label_without_toolchain(dep_name)](module)
+                continue
+
+            if dep_bp is None:
+                continue
+            if dep_bp.type == 'cc_library_shared':
+                module.shared_libs.add(':' + dep_bp.name)
+            elif dep_bp.type == 'cc_library_static':
+                module.static_libs.add(':' + dep_bp.name)
+            elif dep_bp.type == 'filegroup':
+                module.srcs.add(':' + dep_bp.name)
+            elif dep_bp.type == 'genrule':
+                module.generated_headers.update(dep_bp.genrule_headers)
+                module.srcs.update(dep_bp.genrule_srcs)
+            else:
+                raise Error('Unknown dep %s (%s) for target %s' % (
+                                dep_bp.name, dep_bp.type, module.name))
+
+        for dep_name in target.proto_deps:
+            dep_bp = create_modules_from_target(blueprint, gn, dep_name)
+
+    return modules[0]
 
 
-def resolve_dependencies(desc, target_name):
-    """Return the transitive set of dependent-on targets for a GN target.
+# def resolve_dependencies(target):
+#     """Return the transitive set of dependent-on targets for a GN target.
 
-    Args:
-        blueprint: Blueprint instance which is being generated.
-        desc: JSON GN description.
+#     Args:
+#         target: gn_utils.Target object.
 
-    Returns:
-        A set of transitive dependencies in the form of GN targets.
-    """
+#     Returns:
+#         A set of transitive dependencies in the form of GN targets.
+#     """
 
-    if gn_utils.label_without_toolchain(target_name) in builtin_deps:
-        return set()
-    target = desc[target_name]
-    resolved_deps = set()
-    for dep in target.get('deps', []):
-        resolved_deps.add(dep)
-        # Ignore the transitive dependencies of actions because they are
-        # explicitly converted to genrules.
-        if desc[dep]['type'] == 'action':
-            continue
-        # Dependencies on shared libraries shouldn't propagate any transitive
-        # dependencies but only depend on the shared library target
-        if desc[dep]['type'] == 'shared_library':
-            continue
-        resolved_deps.update(resolve_dependencies(desc, dep))
-    return resolved_deps
+#     if gn_utils.label_without_toolchain(target.name) in builtin_deps:
+#         return set()
+#     resolved_deps = set()
+#     for dep in target.deps:
+#         resolved_deps.add(dep)
+#         # Ignore the transitive dependencies of actions because they are
+#         # explicitly converted to genrules.
+#         if desc[dep]['type'] == 'action':
+#             continue
+#         # Dependencies on shared libraries shouldn't propagate any transitive
+#         # dependencies but only depend on the shared library target
+#         if desc[dep]['type'] == 'shared_library':
+#             continue
+#         resolved_deps.update(resolve_dependencies(desc, dep))
+#     return resolved_deps
 
 
-def create_blueprint_for_targets(desc, targets):
+def create_blueprint_for_targets(gn, desc, targets):
     """Generate a blueprint for a list of GN targets."""
     blueprint = Blueprint()
 
@@ -755,8 +734,9 @@ def create_blueprint_for_targets(desc, targets):
     defaults.lto = True
 
     blueprint.add_module(defaults)
+    gn = gn_utils.GnParser(desc)
     for target in targets:
-        create_modules_from_target(blueprint, desc, target)
+        create_modules_from_target(blueprint, gn, target)
     return blueprint
 
 
@@ -793,7 +773,8 @@ def main():
     else:
         desc = gn_utils.create_build_description(gn_args)
 
-    blueprint = create_blueprint_for_targets(desc, args.targets or
+    gn = gn_utils.GnParser(desc)
+    blueprint = create_blueprint_for_targets(gn, desc, args.targets or
                                              default_targets)
     output = [
         """// Copyright (C) 2017 The Android Open Source Project

@@ -216,6 +216,8 @@ class GnParser(object):
                            'group', 'action', 'source_set', 'proto_library')
             assert(type in VALID_TYPES)
             self.type = type
+            self.testonly = False
+            self.toolchain = None
 
             # Only set when type == proto_library.
             # This is typically: 'proto', 'protozero', 'ipc'.
@@ -234,6 +236,7 @@ class GnParser(object):
             self.cflags = set()
             self.defines = set()
             self.deps = set()
+            self.libs = set()
             self.include_dirs = set()
             self.ldflags = set()
             self.source_set_deps = set()  # Transitive set of source_set deps.
@@ -252,7 +255,7 @@ class GnParser(object):
 
         def update(self, other):
             for key in ('cflags', 'defines', 'deps', 'include_dirs', 'ldflags',
-                        'source_set_deps', 'proto_deps'):
+                        'source_set_deps', 'proto_deps', 'libs'):
                 self.__dict__[key].update(other.__dict__.get(key, []))
 
 
@@ -277,6 +280,8 @@ class GnParser(object):
 
         desc = self.gn_desc_[gn_target_name]
         target = GnParser.Target(gn_target_name, desc['type'])
+        target.testonly = desc.get('testonly', False)
+        target.toolchain = desc.get('toolchain', None)
         self.all_targets[gn_target_name] = target
 
         # We should never have GN targets directly depend on buidtools. They
@@ -333,7 +338,8 @@ class GnParser(object):
             elif dep.type == 'group':
                 target.update(dep)  # Bubble up groups's cflags/ldflags etc.
             elif dep.type == 'action':
-                target.deps.add(dep_name)
+                if proto_target_type is None:
+                    target.deps.add(dep_name)
             elif dep.type in LINKER_UNIT_TYPES:
                 target.deps.add(dep_name)
 
