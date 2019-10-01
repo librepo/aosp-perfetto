@@ -22,6 +22,30 @@
       "revId": "7043101ab4ebed180cf5b6be1735f1f582d2d555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218523c0_baaa7386",
+        "filename": "protos/perfetto/trace/gpu/gpu_log.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-10-01T18:07:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b352cfc4_01f2b49a",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "7043101ab4ebed180cf5b6be1735f1f582d2d555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
