@@ -26,6 +26,7 @@ import {
   SCROLLING_TRACK_GROUP,
   State,
   Status,
+  SummaryRange,
   TargetOs,
   TraceTime,
   TrackState,
@@ -404,18 +405,6 @@ export const StateActions = {
     state.currentSelection = {kind: 'CHROME_SLICE', id: args.id};
   },
 
-  selectTimeSpan(state: StateDraft, args: {startTs: number, endTs: number}):
-      void {
-        state.timeSpan = {
-          startTs: args.startTs,
-          endTs: args.endTs,
-        };
-      },
-
-  removeTimeSpan(state: StateDraft, _: {}): void {
-    state.timeSpan = null;
-  },
-
   selectThreadState(
       state: StateDraft,
       args:
@@ -476,6 +465,10 @@ export const StateActions = {
 
   setOmnibox(state: StateDraft, args: OmniboxState): void {
     state.frontendLocalState.omniboxState = args;
+  },
+
+  setSummaryRange(state: StateDraft, args: SummaryRange): void {
+    state.frontendLocalState.summaryRange = args;
   },
 
   setVisibleTraceTime(state: StateDraft, args: VisibleState): void {
