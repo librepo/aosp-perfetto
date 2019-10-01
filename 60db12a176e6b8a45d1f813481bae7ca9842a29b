@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f642d364_67acfeca",
+        "filename": "protos/perfetto/trace/gpu/memory_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b03fd00_67a3a53b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53c46844_422c2f8a",
         "filename": "protos/perfetto/trace/gpu/memory_events.proto",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c0a849_660bdf50",
+        "filename": "protos/perfetto/trace/gpu/memory_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "There was a Vulkan prefix in an earlier version. It was removed on the note that in perfetto the same code can be reused for similar applications. I add the Vulkan prefix back and leave the generalization to future reuse.",
+      "parentUuid": "53c46844_422c2f8a",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "65bf491e_54bce1d8",
+        "filename": "protos/perfetto/trace/gpu/memory_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d99659e1_367b513a",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c49d6c0c_0b334ecd",
         "filename": "protos/perfetto/trace/gpu/memory_events.proto",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0077ad25_56359a1c",
+        "filename": "protos/perfetto/trace/gpu/memory_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49d6c0c_0b334ecd",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 64
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f984ef38_ecd89efc",
+        "filename": "protos/perfetto/trace/gpu/memory_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e7bd888_ec03eed8",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f291131f_61eccd1f",
         "filename": "protos/perfetto/trace/gpu/memory_events.proto",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7978746d_01ebd1b8",
+        "filename": "protos/perfetto/trace/gpu/memory_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f291131f_61eccd1f",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 58
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8d19a0a3_032cf3b0",
+        "filename": "protos/perfetto/trace/gpu/memory_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "We had the nesting since the usage scenario includes delayed memory tracing (i.e., user decides to trace the memory later in the game). To support this, we have a bookkeeping mechanism in the layer that sends a summarized state of the memory when user decides to start tracing. The nested message allows the layer to send one big update message to traced. However, after some discussions, I\u0027m not very sure if it is better than putting all the summarized allocations in a message queue. Removing the nested message type for now.",
+      "parentUuid": "d4c0c172_157d7d83",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f5e3143_56350e76",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3da7305b_9bb0debd",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f5e3143_56350e76",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "4b88a2a2_8181e869",
+        "filename": "src/trace_processor/memory_allocation_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Nice. Way easier than the old way.",
+      "parentUuid": "9eeb0134_b48989d8",
+      "range": {
+        "startLine": 33,
+        "startChar": 59,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f67d18fd_75009dbe",
         "filename": "src/trace_processor/proto_trace_parser.cc",
         "patchSetId": 4
@@ -229,6 +445,30 @@
       "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c42b13b_b386c0ed",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f67d18fd_75009dbe",
+      "range": {
+        "startLine": 301,
+        "startChar": 78,
+        "endLine": 319,
+        "endChar": 36
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "2e4bd9ef_679f6bb1",
+        "filename": "src/trace_processor/stats.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791ca3db_54767f6f",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 85
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17f7dbc8_70f0ad5f",
         "filename": "src/trace_processor/trace_storage.h",
         "patchSetId": 4
@@ -275,6 +539,30 @@
       "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d0afc5_908b88b6",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-01T16:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f7dbc8_70f0ad5f",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1002,
+        "endChar": 27
+      },
+      "revId": "60db12a176e6b8a45d1f813481bae7ca9842a29b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
