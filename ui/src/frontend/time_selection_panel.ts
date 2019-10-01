@@ -124,10 +124,11 @@ export class TimeSelectionPanel extends Panel {
       ctx.fillRect(xAndTime[0], 0, 1, size.height);
     }
 
-    const timeSpan = globals.state.timeSpan;
-    if (timeSpan !== null) {
-      const start = Math.min(timeSpan.startTs, timeSpan.endTs);
-      const end = Math.max(timeSpan.startTs, timeSpan.endTs);
+    const summaryRange = globals.frontendLocalState.summaryRange;
+    if (summaryRange.startSec !== undefined &&
+        summaryRange.endSec !== undefined) {
+      const start = Math.min(summaryRange.startSec, summaryRange.endSec);
+      const end = Math.max(summaryRange.startSec, summaryRange.endSec);
       this.renderSpan(ctx, size, new TimeSpan(start, end));
     } else if (globals.frontendLocalState.showTimeSelectPreview) {
       this.renderHover(ctx, size, globals.frontendLocalState.hoveredTimestamp);
