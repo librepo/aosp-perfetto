@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "245a0c8b_291abc95",
+        "filename": "src/trace_processor/heap_graph_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T12:25:18Z",
+      "side": 1,
+      "message": "nit: move to cc file",
+      "range": {
+        "startLine": 42,
+        "startChar": 59,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "f0551b2b9d2decafce37254abf5063b92f98d002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7db5ae0_b52b4350",
+        "filename": "src/trace_processor/heap_graph_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T12:25:18Z",
+      "side": 1,
+      "message": "This could use a more descriptive name - there are a lot of \"index\"es in trace processor :P",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "f0551b2b9d2decafce37254abf5063b92f98d002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef2ee06b_66a61efc",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T12:25:18Z",
+      "side": 1,
+      "message": "Don\u0027t think you intended this.",
+      "range": {
+        "startLine": 537,
+        "startChar": 23,
+        "endLine": 537,
+        "endChar": 27
+      },
+      "revId": "f0551b2b9d2decafce37254abf5063b92f98d002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f75a36_851819f5",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T12:25:18Z",
+      "side": 1,
+      "message": "Generally if an object has a ts, we consider it an event. Either I think we should rename ts -\u003e something more descriptive (which I think makes more sense) or make this a subclass of event.",
+      "range": {
+        "startLine": 36,
+        "startChar": 60,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "f0551b2b9d2decafce37254abf5063b92f98d002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
