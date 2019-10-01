@@ -275,7 +275,8 @@ class DataSource : public DataSourceBase {
           return;
         tls_inst.backend_id = instance_state->backend_id;
         tls_inst.buffer_id = instance_state->buffer_id;
-        tls_inst.trace_writer = tracing_impl->CreateTraceWriter(instance_state);
+        tls_inst.trace_writer = tracing_impl->CreateTraceWriter(
+            instance_state, static_state_.buffer_exhausted_policy);
         CreateIncrementalState(&tls_inst,
                                static_cast<IncrementalStateType*>(nullptr));
 
@@ -309,6 +310,12 @@ class DataSource : public DataSourceBase {
     auto* tracing_impl = internal::TracingMuxer::Get();
     return tracing_impl->RegisterDataSource(descriptor, factory,
                                             &static_state_);
+  }
+
+  // Configure how to handle shared-memory buffer exhaustion for this
+  // data-source. The default is to drop the data.
+  static void SetBufferExhaustedPolicy(BufferExhaustedPolicy policy) {
+    static_state_.buffer_exhausted_policy = policy;
   }
 
  private:
