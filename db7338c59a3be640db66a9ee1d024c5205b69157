@@ -22,6 +22,52 @@
       "revId": "db7338c59a3be640db66a9ee1d024c5205b69157",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ede9b7_a384315b",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T15:39:42Z",
+      "side": 1,
+      "message": "DCHECK?",
+      "range": {
+        "startLine": 455,
+        "startChar": 4,
+        "endLine": 455,
+        "endChar": 18
+      },
+      "revId": "db7338c59a3be640db66a9ee1d024c5205b69157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e468aacd_d614ef03",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T15:39:42Z",
+      "side": 1,
+      "message": "Pull this out to make this fit on one line and make below code nicer?",
+      "range": {
+        "startLine": 455,
+        "startChar": 40,
+        "endLine": 455,
+        "endChar": 73
+      },
+      "revId": "db7338c59a3be640db66a9ee1d024c5205b69157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
