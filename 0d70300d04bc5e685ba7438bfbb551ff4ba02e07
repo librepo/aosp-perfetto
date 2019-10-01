@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd410612_832d1a53",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T10:28:01Z",
+      "side": 1,
+      "message": "Prefer to use \u0027 instead of \" to prevent it being treated as a column",
+      "range": {
+        "startLine": 94,
+        "startChar": 67,
+        "endLine": 94,
+        "endChar": 69
+      },
+      "revId": "0d70300d04bc5e685ba7438bfbb551ff4ba02e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae9a35ef_1419082c",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T10:28:01Z",
+      "side": 1,
+      "message": "else if?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "0d70300d04bc5e685ba7438bfbb551ff4ba02e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b262dfa9_99365504",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T10:28:01Z",
+      "side": 1,
+      "message": "else if?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "0d70300d04bc5e685ba7438bfbb551ff4ba02e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c53a5c4_4da2824a",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-01T10:28:01Z",
+      "side": 1,
+      "message": "else if?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 17
+      },
+      "revId": "0d70300d04bc5e685ba7438bfbb551ff4ba02e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
