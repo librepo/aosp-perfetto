@@ -1,5 +1,6 @@
 # UUID                                  	Group Name
 #
+1a5545e97e3c898eaa7da58bba9a25d35b5927c1	releasemanagers-platform-external-perfetto
 7b45eb1a0edf90726d4f1d0e2f9db9b90832c346	perfetto-ci
 faf163ef7741b77cd7e92b6f36533604035b0462	approvers-platform-external-perfetto
 mdb:copybara-git-readers                	mdb/copybara-git-readers
