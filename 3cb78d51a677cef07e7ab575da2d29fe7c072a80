@@ -33,6 +33,29 @@
       "revId": "3cb78d51a677cef07e7ab575da2d29fe7c072a80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2986a3d9_d38d1aed",
+        "filename": "ui/src/frontend/thread_state_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T13:54:31Z",
+      "side": 1,
+      "message": "a comment would help here. I struggled a bit to understand what this does",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "3cb78d51a677cef07e7ab575da2d29fe7c072a80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
