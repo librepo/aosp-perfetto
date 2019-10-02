@@ -17,14 +17,16 @@ import * as m from 'mithril';
 import {Actions} from '../common/actions';
 import {timeToCode} from '../common/time';
 
+import {Flamegraph} from './flamegraph';
 import {globals} from './globals';
-import {Panel} from './panel';
+import {Panel, PanelSize} from './panel';
 
 interface HeapDumpDetailsPanelAttrs {}
 
 export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
   private ts = 0;
   private pid = 0;
+  private flamegraphDrawer: Flamegraph = new Flamegraph();
 
   view() {
     const heapDumpInfo = globals.heapDumpDetails;
@@ -87,5 +89,16 @@ export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
         Actions.convertTraceToPprof({pid: this.pid, ts1: this.ts, src}));
   }
 
-  renderCanvas() {}
+  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    const heapDumpInfo = globals.heapDumpDetails;
+    if (heapDumpInfo && heapDumpInfo.flamegraphData) {
+      this.flamegraphDrawer.draw(
+          ctx,
+          heapDumpInfo.flamegraphData,
+          size.width / 2,
+          size.height,
+          size.width / 2,
+          0);
+    }
+  }
 }
