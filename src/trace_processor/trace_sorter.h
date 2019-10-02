@@ -75,10 +75,15 @@ class TraceSorter {
     StringId next_comm;
   };
 
+  struct InlineSchedWaking {
+    int32_t pid;
+    int32_t target_cpu;
+  };
+
   // Discriminated union of events that are cannot be easily read from the
   // mapped trace.
   struct InlineEvent {
-    enum class Type { kInvalid = 0, kSchedSwitch };
+    enum class Type { kInvalid = 0, kSchedSwitch, kSchedWaking };
 
     static InlineEvent SchedSwitch(InlineSchedSwitch content) {
       InlineEvent evt;
@@ -87,9 +92,17 @@ class TraceSorter {
       return evt;
     }
 
+    static InlineEvent SchedWaking(InlineSchedWaking content) {
+      InlineEvent evt;
+      evt.type = Type::kSchedWaking;
+      evt.sched_waking = content;
+      return evt;
+    }
+
     Type type = Type::kInvalid;
     union {
       InlineSchedSwitch sched_switch;
+      InlineSchedWaking sched_waking;
     };
   };
 

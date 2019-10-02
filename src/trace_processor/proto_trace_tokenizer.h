@@ -26,6 +26,7 @@
 #include "src/trace_processor/proto_incremental_state.h"
 #include "src/trace_processor/trace_processor_impl.h"
 
+#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 
@@ -74,6 +75,12 @@ class ProtoTraceTokenizer : public ChunkedTraceReader {
   void ParseFtraceBundle(TraceBlobView);
   void ParseFtraceEvent(uint32_t cpu, TraceBlobView);
   void ParseFtraceCompactSched(uint32_t cpu, const uint8_t* data, size_t size);
+  void ParseFtraceCompactSchedSwitch(
+      uint32_t cpu,
+      const protos::pbzero::FtraceEventBundle_CompactSched::Decoder& compact);
+  void ParseFtraceCompactSchedWaking(
+      uint32_t cpu,
+      const protos::pbzero::FtraceEventBundle_CompactSched::Decoder& compact);
 
   ProtoIncrementalState::PacketSequenceState*
   GetIncrementalStateForPacketSequence(uint32_t sequence_id) {

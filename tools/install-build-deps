@@ -192,8 +192,8 @@ BUILD_DEPS_HOST = [
 
   # Example traces for regression tests.
   ('buildtools/test_data.zip',
-   'https://storage.googleapis.com/perfetto/test-data-20190920-011709.zip',
-   '75fc970bf2778d506c9d77f94a6381b04f10b692',
+   'https://storage.googleapis.com/perfetto/test-data-20191002-164456.zip',
+   'd2836033039d543969ce220150830884889f7c94',
    'all',
   ),
 
