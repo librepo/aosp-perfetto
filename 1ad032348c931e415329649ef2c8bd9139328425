@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e564f952_f7ee3422",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T11:02:55Z",
+      "side": 1,
+      "message": "this is imho too much visual clutter for little value. I\u0027d just:\nassert(isinstance(other, self.__class__))\nreturn self.name \u003c other.name",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 63
+      },
+      "revId": "1ad032348c931e415329649ef2c8bd9139328425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
