@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5074ffcd_b1405b3b",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T13:48:25Z",
+      "side": 1,
+      "message": "this might be a poor choice for a variable name :)\nWouldn\u0027t be surprised if it fails on some other toolchains because conflicts with some other symbol",
+      "range": {
+        "startLine": 219,
+        "startChar": 17,
+        "endLine": 219,
+        "endChar": 20
+      },
+      "revId": "ebeeaed5ebc684cf3d3b635858ccd56f7cc64257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68382640_1b57f456",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T13:48:25Z",
+      "side": 1,
+      "message": "can we avoid the two paths and have one general that deals also with the single-word case?\nThis seems prone to copy/past mistakes. And also I think you can have less pressure on the branch predictor if you have only one branch (one for() block) instead of 2 (if + for)",
+      "range": {
+        "startLine": 546,
+        "startChar": 4,
+        "endLine": 565,
+        "endChar": 47
+      },
+      "revId": "ebeeaed5ebc684cf3d3b635858ccd56f7cc64257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f14be54_e9d7e897",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T13:48:25Z",
+      "side": 1,
+      "message": "ditto here, can this be similarly generalized to deal with both cases with one code path?",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 3
+      },
+      "revId": "ebeeaed5ebc684cf3d3b635858ccd56f7cc64257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f5c7c0_9382840c",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T13:48:25Z",
+      "side": 1,
+      "message": "I\u0027m missing something here:\nif you have\nstart \u003d (w:0, b:511)\nend \u003d (w:1, b:1)\nshould the result be 2? \nIf so isn\u0027t this going to return a way larger number.\nThis seems to imply that end.bit_idx is always larger than start.bit_idx",
+      "range": {
+        "startLine": 626,
+        "startChar": 1,
+        "endLine": 630,
+        "endChar": 0
+      },
+      "revId": "ebeeaed5ebc684cf3d3b635858ccd56f7cc64257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
