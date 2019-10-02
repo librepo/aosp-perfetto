@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "492af882_0dbb4eb9",
+        "filename": "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T13:24:37Z",
+      "side": 1,
+      "message": "might be nice to tell which of the many fields of InternedData will contain this string",
+      "range": {
+        "startLine": 27,
+        "startChar": 53,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "746d1bc82276ed584bed57a24081f960c49b8702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320c67f0_a31025ea",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T13:24:37Z",
+      "side": 1,
+      "message": "vulkan_memory_key",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "revId": "746d1bc82276ed584bed57a24081f960c49b8702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13cff4ae_e089ffc1",
+        "filename": "src/trace_processor/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T13:24:37Z",
+      "side": 1,
+      "message": "IMHO this should be memory.gpu.xxx or gpu.memory.xxx\n\n\"memory.buffers\" is too generic",
+      "range": {
+        "startLine": 67,
+        "startChar": 42,
+        "endLine": 67,
+        "endChar": 48
+      },
+      "revId": "746d1bc82276ed584bed57a24081f960c49b8702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
