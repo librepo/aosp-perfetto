@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d437f04_7f1cc95a",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T09:41:55Z",
+      "side": 1,
+      "message": "include bep.h?",
+      "revId": "cd504c82d5b3534bd9b8f5239d6dbd42e648b2f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98aeeb0b_6707b462",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T09:41:55Z",
+      "side": 1,
+      "message": "This is quite subtle. Can this be just an optional constexpr that you put in the DataSource? something like\n\nclass MyDataSource : public perfetto::DataSource\u003cMyDataSource\u003e {\n  // This is optional\n  static constexpr BufferExhaustedPolicy \u003d KStall;\n\n}\n\nWhat I have in mind is something along the lines of https://godbolt.org/z/s49R9h",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 43
+      },
+      "revId": "cd504c82d5b3534bd9b8f5239d6dbd42e648b2f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
