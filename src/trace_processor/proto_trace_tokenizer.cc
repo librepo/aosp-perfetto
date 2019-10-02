@@ -796,8 +796,15 @@ void ProtoTraceTokenizer::ParseFtraceBundle(TraceBlobView bundle) {
 void ProtoTraceTokenizer::ParseFtraceCompactSched(uint32_t cpu,
                                                   const uint8_t* data,
                                                   size_t size) {
-  protos::pbzero::FtraceEventBundle_CompactSched::Decoder compact(data, size);
+  protos::pbzero::FtraceEventBundle_CompactSched::Decoder compact_sched(data,
+                                                                        size);
+  ParseFtraceCompactSchedSwitch(cpu, compact_sched);
+  ParseFtraceCompactSchedWaking(cpu, compact_sched);
+}
 
+void ProtoTraceTokenizer::ParseFtraceCompactSchedSwitch(
+    uint32_t cpu,
+    const protos::pbzero::FtraceEventBundle_CompactSched::Decoder& compact) {
   // Build the interning table for next_comm fields.
   std::vector<StringId> string_table;
   string_table.reserve(512);
@@ -841,6 +848,43 @@ void ProtoTraceTokenizer::ParseFtraceCompactSched(uint32_t cpu,
   // Check that all packed buffers were decoded correctly, and fully.
   bool sizes_match =
       !timestamp_it && !pstate_it && !npid_it && !nprio_it && !comm_it;
+  if (parse_error || !sizes_match)
+    context_->storage->IncrementStats(stats::compact_sched_has_parse_errors);
+
+  latest_timestamp_ = std::max(timestamp_acc, latest_timestamp_);
+}
+
+void ProtoTraceTokenizer::ParseFtraceCompactSchedWaking(
+    uint32_t cpu,
+    const protos::pbzero::FtraceEventBundle_CompactSched::Decoder& compact) {
+  // Accumulator for timestamp deltas.
+  int64_t timestamp_acc = 0;
+
+  // The events' fields are stored in a structure-of-arrays style, using packed
+  // repeated fields. Walk each repeated field in step to recover individual
+  // events.
+  bool parse_error = false;
+  auto timestamp_it = compact.waking_timestamp(&parse_error);
+  auto pid_it = compact.waking_pid(&parse_error);
+  auto tcpu_it = compact.waking_target_cpu(&parse_error);
+
+  for (; timestamp_it && pid_it && tcpu_it;
+       ++timestamp_it, ++pid_it, ++tcpu_it) {
+    TraceSorter::InlineSchedWaking event{};
+
+    // delta-encoded timestamp
+    timestamp_acc += static_cast<int64_t>(*timestamp_it);
+    int64_t event_timestamp = timestamp_acc;
+
+    event.pid = *pid_it;
+    event.target_cpu = *tcpu_it;
+
+    context_->sorter->PushInlineFtraceEvent(
+        cpu, event_timestamp, TraceSorter::InlineEvent::SchedWaking(event));
+  }
+
+  // Check that all packed buffers were decoded correctly, and fully.
+  bool sizes_match = !timestamp_it && !pid_it && !tcpu_it;
   if (parse_error || !sizes_match)
     context_->storage->IncrementStats(stats::compact_sched_has_parse_errors);
 
