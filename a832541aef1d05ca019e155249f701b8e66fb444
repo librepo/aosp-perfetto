@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18b4d5f5_0e6e15c8",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74bb1e19_08ac2e73",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8de72b02_32f44b19",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 10
@@ -39,6 +63,24 @@
       "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3228870_e6ea2a4d",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8de72b02_32f44b19",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "82bfe9e1_4b08f9a7",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffd324fc_337c5619",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4c478c7_6a63c058",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 10
@@ -73,6 +133,24 @@
       "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ca55ad_dd7daf75",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c478c7_6a63c058",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "878796fe_7ed8d942",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa85725_e0f05a38",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af28b455_6290f927",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 10
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "d5b7596e_78b6c7f4",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af28b455_6290f927",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "672dbbd6_26f47288",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 10
@@ -124,6 +238,24 @@
       "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a16e30e3_dc54c76d",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "They are used for drawing, so we know where our parent is, how wide is it and what is their size so we can calculate for ourselves exact place in graph. I\u0027ll add a comment explaining it :)",
+      "parentUuid": "672dbbd6_26f47288",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "33db8911_dc82c28e",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e72581_e82262df",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "803dc731_f37f05ab",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 10
@@ -164,6 +320,24 @@
       "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6394a5_e3b44a7b",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803dc731_f37f05ab",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "5a3725cd_2dee331d",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e57e8b73_bd010d7d",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d269ac7_048dd65b",
         "filename": "ui/src/frontend/heap_dump_panel.ts",
         "patchSetId": 10
@@ -198,6 +390,24 @@
       "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd66ef3_5d6e5460",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T14:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d269ac7_048dd65b",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
