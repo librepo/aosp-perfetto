@@ -309,7 +309,15 @@ class TraceViewer implements m.ClassComponent {
           }));
           break;
         case 'HEAP_DUMP':
-          detailsPanels.push(m(HeapDumpDetailsPanel, {key: 'heap_dump'}));
+          detailsPanels.push(m(HeapDumpDetailsPanel, {
+            // className: 'heap-dump-details',
+            key: 'heap_dump',
+          }));
+          //   detailsPanels.push(
+          // m(FlamegraphPanel, {
+          //   key: 'flamegraph',
+          //  className: 'flamegraph',
+          //   flamegraphData: globals.heapDumpDetails.flamegraphData}));
           break;
         case 'CHROME_SLICE':
           detailsPanels.push(m(ChromeSliceDetailsPanel));

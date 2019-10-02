@@ -15,6 +15,7 @@
 import {Engine} from '../common/engine';
 import {fromNs, toNs} from '../common/time';
 import {
+  CallsiteInfo,
   CounterDetails,
   HeapDumpDetails,
   SliceDetails
@@ -124,6 +125,7 @@ export class SelectionController extends Controller<'main'> {
   }
 
   async heapDumpDetails(ts: number, upid: number) {
+    // Data for heap profile details.
     const pidValue = await this.args.engine.query(
         `select pid from process where upid = ${upid}`);
     const pid = pidValue.columns[0].longValues![0];
@@ -136,7 +138,73 @@ export class SelectionController extends Controller<'main'> {
             ts} and upid = ${upid}`);
     const allocatedNotFreed = allocatedNotFreedMemory.columns[0].longValues![0];
     const startTime = fromNs(ts) - globals.state.traceTime.startSec;
-    return {ts: startTime, allocated, allocatedNotFreed, tsNs: ts, pid};
+
+    // Data for flamegraph.
+    await this.args.engine.query(
+        // TODO(tneda|lalitm): get names form symbols to exactly replicate
+        // pprof.
+        `create view callsite_with_name_and_size as
+      select cs.id, parent_id, depth, name, SUM(IFNULL(size, 0)) as size
+      from stack_profile_callsite cs
+      join stack_profile_frame on cs.frame_id = stack_profile_frame.id
+      left join heap_profile_allocation alloc on alloc.callsite_id = cs.id and 
+      alloc.ts <= ${ts} and alloc.upid = ${upid} group by cs.id
+    `);
+    await this.args.engine.query(`create view callsite_hash_name_size as
+      with recursive callsite_table_names(
+        id, hash, name, size, parent_hash, depth) AS (
+      select id, hash(name) as hash, name, size, -1, depth
+      from callsite_with_name_and_size
+      where depth = 0
+      UNION ALL
+      SELECT cs.id, hash(cs.name, ctn.hash) as hash, cs.name, cs.size, ctn.hash,
+       cs.depth
+      FROM callsite_table_names ctn
+      INNER JOIN callsite_with_name_and_size cs ON ctn.id = cs.parent_id
+      )
+      SELECT hash, name, parent_hash, depth, SUM(size) as size
+      FROM callsite_table_names
+      group by hash`);
+    const callsites = await this.args.engine.query(
+        `with recursive callsite_children(hash, name, parent_hash, depth, size)
+         AS (
+        select *
+        from callsite_hash_name_size
+        where size > 0
+        union all 
+        select chns.hash, chns.name, chns.parent_hash, chns.depth, cc.size
+        from callsite_hash_name_size chns
+        inner join callsite_children cc on chns.hash = cc.parent_hash
+        )
+        SELECT hash, name, parent_hash, depth, SUM(size) as size
+        from callsite_children
+        group by hash
+        order by depth, parent_hash, size desc, name
+        `);
+    const flamegraphData: CallsiteInfo[] = new Array();
+    for (let i = 0; i < callsites.numRecords; i++) {
+      const hash = callsites.columns[0].longValues![i];
+      const name = callsites.columns[1].stringValues![i];
+      const parentHash = callsites.columns[2].longValues![i];
+      const depth = callsites.columns[3].longValues![i];
+      const totalSize = callsites.columns[4].longValues![i];
+      flamegraphData.push({
+        hash: +hash,
+        totalSize: +totalSize,
+        depth: +depth,
+        parentHash: +parentHash,
+        name
+      });
+    }
+
+    return {
+      ts: startTime,
+      allocated,
+      allocatedNotFreed,
+      tsNs: ts,
+      pid,
+      flamegraphData
+    };
   }
 
   async counterDetails(ts: number, rightTs: number, id: number) {

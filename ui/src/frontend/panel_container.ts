@@ -142,7 +142,9 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
 
     return m(
         '.scroll-limiter',
-        m('canvas.main-canvas'),
+        m(
+            'canvas.main-canvas',
+            ),
         attrs.panels.map(renderPanel));
   }
 
