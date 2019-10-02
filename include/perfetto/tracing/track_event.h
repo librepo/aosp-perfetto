@@ -19,7 +19,16 @@
 
 #include "perfetto/base/time.h"
 #include "perfetto/tracing/internal/track_event_data_source.h"
+#include "perfetto/tracing/track_event_category.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+
+// Initializes the track event data source with the categories from the
+// current category namespace.
+#define PERFETTO_TRACK_EVENT_INITIALIZE()                           \
+  do {                                                              \
+    ::perfetto::TrackEvent::Initialize(                             \
+        &::PERFETTO_CATEGORY_NAMESPACE::kPerfettoCategoryRegistry); \
+  } while (false)
 
 namespace perfetto {
 
@@ -27,9 +36,12 @@ namespace perfetto {
 // a timeline of its operation.
 class TrackEvent {
  public:
-  // Initializes the track event data source. Must be called before any other
-  // method on this class.
-  static void Initialize();
+  // Initializes the track event data source with |category_registry| defining
+  // the list of track event categories. Must be called before any other method
+  // on this class. Can be called multiple times to extend the set of registered
+  // categories. See PERFETTO_TRACK_EVENT_INITIALIZE.
+  static void Initialize(
+      const TrackEventCategoryRegistry* category_registry = nullptr);
 
   // Returns the current tracing clock in nanoseconds.
   static uint64_t GetTimeNs() {
