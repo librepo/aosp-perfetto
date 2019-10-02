@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a689b509_14aaccd5",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T15:10:51Z",
+      "side": 1,
+      "message": "Anything that might be used outside of the draw method in the future should be passed into the constructor (and anything that is only used for draw should be passed there). It\u0027s hard to guess but when thinking about click/hover it seems likely we\u0027ll want to access at least the data, so that should be in the constructor. Maybe the node height should be in the draw method if you think it\u0027s only going to be used there?",
+      "revId": "92d870f513fe65beb7972c6fe3c054b885507684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca32967_54d0ddef",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T15:10:51Z",
+      "side": 1,
+      "message": "Define the interface at the top outside of the class",
+      "revId": "92d870f513fe65beb7972c6fe3c054b885507684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
