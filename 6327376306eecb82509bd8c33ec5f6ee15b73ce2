@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1250f03d_b7d765bb",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T11:11:48Z",
+      "side": 1,
+      "message": "imho SummaryRange is too cryptic. Can we keep calling this selectTimeSpan? That is more obvious w.r.t what it does.\n\"Summary\" to me is an implementation detail. It\u0027s one of the many things that happen when you do a time selection.",
+      "range": {
+        "startLine": 470,
+        "startChar": 2,
+        "endLine": 470,
+        "endChar": 17
+      },
+      "revId": "6327376306eecb82509bd8c33ec5f6ee15b73ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47e3f5c_093e06c3",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T11:11:48Z",
+      "side": 1,
+      "message": "ditto about naming. I\u0027d just call this timeSelection or selectedTimeRange",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "6327376306eecb82509bd8c33ec5f6ee15b73ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a7c42c1_e04f5031",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T11:11:48Z",
+      "side": 1,
+      "message": "nit: debouncedSet... -\u003e setSummaryRangeDebounced...\nmethod names should be actions",
+      "range": {
+        "startLine": 201,
+        "startChar": 10,
+        "endLine": 201,
+        "endChar": 34
+      },
+      "revId": "6327376306eecb82509bd8c33ec5f6ee15b73ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
