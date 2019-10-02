@@ -22,6 +22,30 @@
       "revId": "1e470360678b4c8793f899ee98d530d86c3c9e7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918258b2_ea88a432",
+        "filename": "src/base/temp_file.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-02T09:22:52Z",
+      "side": 1,
+      "message": "ack :)",
+      "parentUuid": "e523bf9a_60849261",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "1e470360678b4c8793f899ee98d530d86c3c9e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
