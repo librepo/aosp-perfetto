@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e523bf9a_60849261",
+        "filename": "src/base/temp_file.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T09:21:51Z",
+      "side": 1,
+      "message": "imho the unlikely is a bit overkill here, but not worth redoing the PS",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "1e470360678b4c8793f899ee98d530d86c3c9e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
