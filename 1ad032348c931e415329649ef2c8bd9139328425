@@ -22,6 +22,30 @@
       "revId": "1ad032348c931e415329649ef2c8bd9139328425",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebf74b2_5814ceaa",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-02T13:33:16Z",
+      "side": 1,
+      "message": "I did it that way to mirror the default error message that Python3 outputs when you haven\u0027t implemented __lt__",
+      "parentUuid": "e564f952_f7ee3422",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 63
+      },
+      "revId": "1ad032348c931e415329649ef2c8bd9139328425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
