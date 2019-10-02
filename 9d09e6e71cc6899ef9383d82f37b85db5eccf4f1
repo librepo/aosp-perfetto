@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1526453_c7d7f064",
+        "filename": "tools/busy_threads/busy_threads.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T20:07:55Z",
+      "side": 1,
+      "message": "this will easily conflict with -DHAVE_PTHREADS that can be pushed by some 3p library dep.\nI\u0027d make this PERFETTO_HAVE_PTHREADS",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "9d09e6e71cc6899ef9383d82f37b85db5eccf4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21033895_58834af0",
+        "filename": "tools/busy_threads/busy_threads.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-02T20:07:55Z",
+      "side": 1,
+      "message": "the #if here seems overkill",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "9d09e6e71cc6899ef9383d82f37b85db5eccf4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
