@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74bb1e19_08ac2e73",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "Can you add lots more detailed comments? Here and in between the more complicated queries.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de72b02_32f44b19",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "nit: space",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd324fc_337c5619",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "nit: space",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c478c7_6a63c058",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "This should probably be 1 by default",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa85725_e0f05a38",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "This can be simplified with default values instead.\nconstructor(height: number \u003d FIXED_HEIGHT, canvasPercentage: number \u003d CANVAS_PERCENTAGE)",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af28b455_6290f927",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "I think it makes more sense in the general case to pass the x,y points on the canvas (default 0,0) to start drawing and the width and height of the flamegraph.",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672dbbd6_26f47288",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "I guess these Maps will be used for the click events in the future? Maybe add a comment explaining that",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e72581_e82262df",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "I think this can be combined into just one map.\ninterface Node {\n width: number;\n startX: number;\n size: number;\n}\nconst node \u003d new Map\u003cnumber, Node\u003e();",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803dc731_f37f05ab",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "Is there a case where this could be undefined? It\u0027s always better to handle it if we are unsure",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57e8b73_bd010d7d",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "In general adding some more comments would be a good idea :)",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d269ac7_048dd65b",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-02T13:06:44Z",
+      "side": 1,
+      "message": "Let\u0027s remove all the code that actually draws it, so we can submit it while moving towards having the flamegraph in the main canvas rather than here.",
+      "revId": "a832541aef1d05ca019e155249f701b8e66fb444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
