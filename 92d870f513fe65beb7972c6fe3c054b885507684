@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "517cf078_f382b44a",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T16:03:26Z",
+      "side": 1,
+      "message": "Data for click will be generated in for loop, but agreed that we should keep data in class for future use as well with method to update it. Also if size of canvas or coordinates change, we don\u0027t have to create a new object, just call draw method.\nNode height will be needed in click :)",
+      "parentUuid": "a689b509_14aaccd5",
+      "revId": "92d870f513fe65beb7972c6fe3c054b885507684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bca32967_54d0ddef",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "92d870f513fe65beb7972c6fe3c054b885507684",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a31783_bb69f35d",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-02T16:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca32967_54d0ddef",
+      "revId": "92d870f513fe65beb7972c6fe3c054b885507684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
