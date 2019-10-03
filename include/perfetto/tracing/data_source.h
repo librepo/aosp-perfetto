@@ -64,15 +64,25 @@ class PERFETTO_EXPORT DataSourceBase {
     // This is valid only within the scope of the OnSetup() call and must not
     // be retained.
     const DataSourceConfig* config = nullptr;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
   };
   virtual void OnSetup(const SetupArgs&);
 
-  class StartArgs {};
+  class StartArgs {
+   public:
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
+  };
   virtual void OnStart(const StartArgs&);
 
   class StopArgs {
    public:
     virtual ~StopArgs();
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
 
     // HandleAsynchronously() can optionally be called to defer the tracing
     // session stop and write tracing data just before stopping.
@@ -160,6 +170,8 @@ class DataSource : public DataSourceBase {
           tls_inst_->incremental_state.get());
     }
 
+    uint32_t instance_index() const { return instance_index_; }
+
    private:
     friend class DataSource;
     TraceContext(internal::DataSourceInstanceThreadLocalState* tls_inst,
@@ -181,7 +193,7 @@ class DataSource : public DataSourceBase {
   // concurrent tracing sessions (or even if the data source is instantiated
   // twice within the same trace config).
   template <typename Lambda>
-  static void Trace(Lambda tracing_fn) {
+  static void Trace(Lambda tracing_fn, uint32_t filter_mask = 0) {
     constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
 
     // |instances| is a per-class bitmap that tells:
@@ -198,8 +210,11 @@ class DataSource : public DataSourceBase {
 
     // This is the tracing fast-path. Bail out immediately if tracing is not
     // enabled (or tracing is enabled but not for this data source).
-    if (PERFETTO_LIKELY(!instances))
+    // FIXME: Turn into a template argument.
+    if (PERFETTO_LIKELY(!instances || ((instances >> kMaxDataSourceInstances) &
+                                       filter_mask) != filter_mask)) {
       return;
+    }
 
     // TODO(primiano): all the stuff below should be outlined. Or at least
     // we should have some compile-time traits like kOptimizeBinarySize /
@@ -309,6 +324,26 @@ class DataSource : public DataSourceBase {
     auto* tracing_impl = internal::TracingMuxer::Get();
     return tracing_impl->RegisterDataSource(descriptor, factory,
                                             &static_state_);
+  }
+
+  static constexpr auto kDataSourceFilterBits =
+      internal::DataSourceStaticState::kFilterBitSize;
+  // FIXME: Dedupe.
+  using FilterMask = uint32_t;
+
+  static bool HasInstances() {
+    return (static_state_.valid_instances.load(std::memory_order_seq_cst) &
+            (1 << internal::kMaxDataSourceInstances)) != 0;
+  }
+
+  // |mask| must fit into |kDataSourceFilterBits| bits.
+  static void SetFilterBits(FilterMask mask) {
+    static_state_.SetFilterBits(mask);
+  }
+
+  // |mask| must fit into |kDataSourceFilterBits| bits.
+  static void ClearFilterBits(FilterMask mask) {
+    static_state_.ClearFilterBits(mask);
   }
 
  private:

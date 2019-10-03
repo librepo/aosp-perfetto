@@ -26,9 +26,46 @@
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 namespace perfetto {
-namespace internal {
 namespace {
 
+// A thread safe append-only list with a fixed maximum size.
+template <typename T, size_t kMaxSize = 4>
+struct AppendOnlyList {
+ public:
+  constexpr AppendOnlyList() = default;
+
+  void Add(T value) {
+    PERFETTO_DCHECK(!Contains(value));
+    size_t i;
+    do {
+      i = size_.load();
+      PERFETTO_CHECK(i < kMaxSize);
+      values_[i] = value;
+    } while (!size_.compare_exchange_strong(i, i + 1));
+    PERFETTO_DCHECK(Contains(value));
+  }
+
+  bool Contains(T value) const {
+    size_t size = size_.load();
+    for (size_t i = 0; i < size; i++) {
+      if (values_[i] == value)
+        return true;
+    }
+    return false;
+  }
+
+  void Iterate(std::function<void(T value)> callback) {
+    size_t size = size_.load();
+    for (size_t i = 0; i < size; i++)
+      callback(values_[i]);
+  }
+
+ private:
+  std::atomic<size_t> size_ = {};
+  std::array<T, kMaxSize> values_ = {};
+};
+
+AppendOnlyList<const TrackEventCategoryRegistry*> g_category_registries = {};
 std::atomic<perfetto::base::PlatformThreadID> g_main_thread;
 
 uint64_t GetNameIidOrZero(std::unordered_map<const char*, uint64_t>& name_map,
@@ -41,9 +78,36 @@ uint64_t GetNameIidOrZero(std::unordered_map<const char*, uint64_t>& name_map,
 
 }  // namespace
 
-void TrackEventDataSource::OnSetup(const SetupArgs&) {}
+namespace internal {
+
+void TrackEventDataSource::OnSetup(const SetupArgs& args) {
+  FilterMask filter_mask = 0;
+  g_category_registries.Iterate(
+      [&args, &filter_mask](const TrackEventCategoryRegistry* registry) {
+        // TODO(skyostil): Multiple session support.
+        for (size_t i = 0; i < registry->category_count(); i++) {
+          // TODO(skyostil): Filter the category name against the config.
+          if (i < kDataSourceFilterBits)
+            filter_mask |= i;
+          registry->EnableCategory(args.instance_index, i);
+        }
+      });
+  SetFilterBits(filter_mask);
+}
+
 void TrackEventDataSource::OnStart(const StartArgs&) {}
-void TrackEventDataSource::OnStop(const StopArgs&) {}
+
+void TrackEventDataSource::OnStop(const StopArgs& args) {
+  g_category_registries.Iterate(
+      [&args](const TrackEventCategoryRegistry* registry) {
+        // TODO(skyostil): Multiple session support.
+        for (size_t i = 0; i < registry->category_count(); i++)
+          registry->DisableCategory(args.instance_index, i);
+      });
+  // FIXME: Does this check really work?
+  if (!HasInstances())
+    ClearFilterBits(1 << (kDataSourceFilterBits - 1));
+}
 
 // static
 void TrackEventDataSource::WriteEventImpl(
@@ -52,6 +116,7 @@ void TrackEventDataSource::WriteEventImpl(
     const char* name,
     perfetto::protos::pbzero::TrackEvent::Type type) {
   PERFETTO_DCHECK(category);
+  PERFETTO_DCHECK(g_main_thread);
   auto timestamp = TrackEvent::GetTimeNs();
 
   auto* incr_state = ctx.GetIncrementalState();
@@ -118,10 +183,14 @@ void TrackEventDataSource::WriteSequenceDescriptors(
 }  // namespace internal
 
 // static
-void TrackEvent::Initialize() {
-  internal::g_main_thread = perfetto::base::GetThreadId();
+void TrackEvent::Initialize(
+    const TrackEventCategoryRegistry* category_registry) {
+  g_main_thread = perfetto::base::GetThreadId();
   DataSourceDescriptor dsd;
   dsd.set_name("track_event");
+  if (category_registry && !g_category_registries.Contains(category_registry)) {
+    g_category_registries.Add(category_registry);
+  }
   internal::TrackEventDataSource::Register(dsd);
 }
 

@@ -94,14 +94,20 @@ struct DataSourceStateStorage {
 struct DataSourceStaticState {
   uint32_t index =
       kMaxDataSources;  // Unique ID, assigned at registration time.
+  static constexpr int kFilterBitShift = kMaxDataSourceInstances;
+  // FIXME: Remove constant.
+  static constexpr int kFilterBitSize = 32 - kFilterBitShift;
 
   // A bitmap that tells about the validity of each |instances| entry. When the
   // i-th bit of the bitmap it's set, instances[i] is valid.
+  // After the first kMaxDataSourceInstances bits, the bitmap can store
+  // arbitrary per-data source filter state. See DataSource::SetFilterBits().
   std::atomic<uint32_t> valid_instances{};
   std::array<DataSourceStateStorage, kMaxDataSourceInstances> instances{};
 
   // Can be used with a cached |valid_instances| bitmap.
   DataSourceState* TryGetCached(uint32_t cached_bitmap, size_t n) {
+    PERFETTO_DCHECK(n < kMaxDataSourceInstances);
     return cached_bitmap & (1 << n)
                ? reinterpret_cast<DataSourceState*>(&instances[n])
                : nullptr;
@@ -109,6 +115,18 @@ struct DataSourceStaticState {
 
   DataSourceState* TryGet(size_t n) {
     return TryGetCached(valid_instances.load(std::memory_order_acquire), n);
+  }
+
+  void SetFilterBits(uint32_t mask) {
+    PERFETTO_DCHECK((mask & ~((1u << kFilterBitSize) - 1)) == 0);
+    valid_instances.fetch_or(mask << kFilterBitShift,
+                             std::memory_order_acq_rel);
+  }
+
+  void ClearFilterBits(uint32_t mask) {
+    PERFETTO_DCHECK((mask & ~((1u << kFilterBitSize) - 1)) == 0);
+    valid_instances.fetch_and(~(mask << kFilterBitShift),
+                              std::memory_order_acq_rel);
   }
 
   void CompilerAsserts() {
