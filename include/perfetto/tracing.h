@@ -31,5 +31,6 @@
 #include "perfetto/tracing/tracing.h"
 #include "perfetto/tracing/tracing_backend.h"
 #include "perfetto/tracing/track_event.h"
+#include "perfetto/tracing/track_event_macros.h"
 
 #endif  // INCLUDE_PERFETTO_TRACING_H_
