@@ -12,12 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {searchSegment} from '../base/binary_search';
+
 import {CallsiteInfo} from './globals';
 
 interface Node {
   width: number;
-  startX: number;
+  x: number;
+  nextXForChildren: number;
   size: number;
+}
+
+interface CallsiteInfoWidth {
+  callsite: CallsiteInfo;
+  width: number;
 }
 
 const NODE_HEIGHT = 10;
@@ -25,6 +33,19 @@ const NODE_HEIGHT = 10;
 export class Flamegraph {
   private nodeHeight = NODE_HEIGHT;
   private flamegraphData: CallsiteInfo[];
+  private graphData: Map<string /*`depth;x`*/, CallsiteInfoWidth> = new Map();
+  private depthAndXStart: Map<number, number[]> = new Map();
+
+  private hoveredX = -1;
+  private hoveredY = -1;
+  private hoveredCallsite: CallsiteInfo|undefined = undefined;
+  private clickedCallsite: CallsiteInfo|undefined = undefined;
+
+  // For each node, we use this map to get information about it's parent
+  // (total size of it, width and where it starts in graph) so we can
+  // calculate it's own position in graph.
+  // This one is store for base flamegraph when no clicking has happend.
+  private baseMap = new Map<number, Node>();
 
   constructor(flamegraphData: CallsiteInfo[]) {
     this.flamegraphData = flamegraphData;
@@ -54,6 +75,8 @@ export class Flamegraph {
    */
   updateData(flamegraphData: CallsiteInfo[]) {
     this.flamegraphData = flamegraphData;
+    this.graphData = new Map();
+    this.depthAndXStart = new Map();
   }
 
   draw(
@@ -72,56 +95,165 @@ export class Flamegraph {
       // For each node, we use this map to get information about it's parent
       // (total size of it, width and where it starts in graph) so we can
       // calculate it's own position in graph.
-      const node = new Map<number, Node>();
+      const nodesMap = new Map<number, Node>();
       let currentY = y;
-      node.set(-1, {width, startX: x, size: totalSize});
+      nodesMap.set(-1, {width, nextXForChildren: x, size: totalSize, x});
+
+      // Initialize data needed for click/hover behaivior.
+      this.graphData = new Map();
+      this.depthAndXStart = new Map();
 
       // Draw root node.
       ctx.fillStyle = 'grey';
       ctx.fillRect(x, currentY, width, this.nodeHeight);
       currentY += this.nodeHeight;
 
+      const clickedNode = this.clickedCallsite !== undefined ?
+          this.baseMap.get(this.clickedCallsite.hash) :
+          undefined;
+
       for (let i = 0; i < this.flamegraphData.length; i++) {
         if (currentY > height) {
           break;
         }
         const value = this.flamegraphData[i];
-        const parentNode = node.get(value.parentHash);
+        const parentNode = nodesMap.get(value.parentHash);
         if (parentNode !== undefined) {
-          const parent = value.parentHash;
-          const parentSize = parent === -1 ? totalSize : parentNode.size;
-          // Calculate node's width based on its proportion in parent.
-          const width = value.totalSize / parentSize * parentNode.width;
+          // If node is clicked, determine should we draw current node.
+          let isDrawing = true;
+          let isParent = false;
+          if (clickedNode !== undefined) {
+            const oldNode =
+                this.baseMap.get(value.hash);  // If it's in current map it
+                                               // needs to be in base map
+            if (oldNode !== undefined) {
+              isParent = value.depth <= this.clickedCallsite!.depth;
+              isDrawing = isParent ? (oldNode.x <= clickedNode.x) &&
+                      ((oldNode.x + oldNode.width >=
+                        clickedNode.x + clickedNode.width)) :
+                                     (oldNode.x >= clickedNode.x) &&
+                      ((oldNode.x + oldNode.width <=
+                        clickedNode.x + clickedNode.width));
+            }
+          }
+          if (isDrawing) {
+            const parent = value.parentHash;
+            const parentSize = parent === -1 ? totalSize : parentNode.size;
+            // Calculate node's width based on its proportion in parent.
+            const width = (isParent ? 1 : value.totalSize / parentSize) *
+                parentNode.width;
 
-          // Draw node.
-          const currentX = parentNode.startX;
-          currentY = this.nodeHeight * (value.depth + 1);
-          ctx.fillStyle = this.generateColor(value.name);
-          ctx.fillRect(currentX, currentY, width, this.nodeHeight);
+            const currentX = parentNode.nextXForChildren;
+            currentY = this.nodeHeight * (value.depth + 1);
 
-          // Draw border around node.
-          ctx.strokeStyle = 'white';
-          ctx.beginPath();
-          ctx.moveTo(currentX, currentY);
-          ctx.lineTo(currentX, currentY + this.nodeHeight);
-          ctx.lineTo(currentX + width, currentY + this.nodeHeight);
-          ctx.lineTo(currentX + width, currentY);
-          ctx.moveTo(currentX, currentY);
-          ctx.lineWidth = 1;
-          ctx.closePath();
-          ctx.stroke();
+            // Draw node.
+            ctx.fillStyle =
+                isParent ? '#c0c0c0' : this.generateColor(value.name);
+            ctx.fillRect(currentX, currentY, width, this.nodeHeight);
 
-          // Set current node's data in map for children to use.
-          node.set(
-              value.hash, {width, startX: currentX, size: value.totalSize});
-          // Update next x coordinate in parent.
-          node.set(value.parentHash, {
-            width: parentNode.width,
-            startX: currentX + width,
-            size: parentNode.size
-          });
+            // Draw border around node.
+            ctx.strokeStyle = 'white';
+            ctx.beginPath();
+            ctx.moveTo(currentX, currentY);
+            ctx.lineTo(currentX, currentY + this.nodeHeight);
+            ctx.lineTo(currentX + width, currentY + this.nodeHeight);
+            ctx.lineTo(currentX + width, currentY);
+            ctx.moveTo(currentX, currentY);
+            ctx.lineWidth = 1;
+            ctx.closePath();
+            ctx.stroke();
+
+            // Set current node's data in map for children to use.
+            nodesMap.set(value.hash, {
+              width,
+              nextXForChildren: currentX,
+              size: value.totalSize,
+              x: currentX
+            });
+            // Update next x coordinate in parent.
+            nodesMap.set(value.parentHash, {
+              width: parentNode.width,
+              nextXForChildren: currentX + width,
+              size: parentNode.size,
+              x: parentNode.x
+            });
+
+            // Add this node for recognizing in click/hover.
+            this.graphData.set(
+                `${value.depth};${currentX}`, {callsite: value, width});
+            if (this.depthAndXStart.has(value.depth)) {
+              this.depthAndXStart.get(value.depth)!.push(currentX);
+            } else {
+              this.depthAndXStart.set(value.depth, [currentX]);
+            }
+          }
         }
       }
+
+      if (clickedNode === undefined) {
+        this.baseMap = nodesMap;
+      }
+
+      if (this.hoveredX > -1 && this.hoveredY > -1 && this.hoveredCallsite) {
+        // Draw the tooltip.
+        const text = this.hoveredCallsite.name!;
+        const textWidth = ctx.measureText(text).width;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.fillRect(
+            this.hoveredX + 5,
+            this.hoveredY + 10,
+            textWidth + 16,
+            this.nodeHeight * 2);
+        ctx.fillStyle = 'hsl(200, 50%, 40%)';
+        ctx.font = '10px Google Sans';
+        const centerY = this.hoveredY + 10 + this.nodeHeight;
+        ctx.fillText(text, this.hoveredX + 10, centerY - 3);
+      }
     }
+  }
+
+  onMouseMove({x, y}: {x: number, y: number}) {
+    this.hoveredX = x;
+    this.hoveredY = y;
+    this.hoveredCallsite = this.findSelectedCallsite(y, x);
+    const isCallsiteSelected = this.hoveredCallsite !== undefined;
+    if (!isCallsiteSelected) {
+      this.onMouseOut();
+    }
+    return isCallsiteSelected;
+  }
+
+  onMouseOut() {
+    this.hoveredX = -1;
+    this.hoveredY = -1;
+    this.hoveredCallsite = undefined;
+  }
+
+  onMouseClick({x, y}: {x: number, y: number}) {
+    this.clickedCallsite = this.findSelectedCallsite(y, x);
+    if (this.clickedCallsite !== undefined) {
+      console.log(`Clicked = ${this.clickedCallsite.name} ${
+          this.clickedCallsite.totalSize}`);
+    }
+    return this.clickedCallsite !== undefined;
+  }
+
+  private findSelectedCallsite(y: number, x: number) {
+    const depth = Math.trunc(y / this.nodeHeight) - 1;  // at 0 is root
+    if (depth >= 0 && this.depthAndXStart.has(depth)) {
+      const startX = this.searchSmallest(this.depthAndXStart.get(depth)!, x);
+      const result = this.graphData.get(`${depth};${startX}`)!;
+      if (result !== undefined) {
+        const width = result.width;
+        return startX + width >= x ? result.callsite : undefined;
+      }
+    }
+    return undefined;
+  }
+
+  searchSmallest(haystack: number[], needle: number) {
+    haystack = haystack.sort((n1, n2) => n1 - n2);
+    const [left, ] = searchSegment(haystack, needle);
+    return left === -1 ? -1 : haystack[left];
   }
 }
