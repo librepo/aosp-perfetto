@@ -116,6 +116,15 @@ struct Record {
     timestamp_ns_high = static_cast<uint16_t>(diff >> 32);
   }
 
+  void reset() {
+    timestamp_ns_high = {};
+    timestamp_ns_low = {};
+    thread_id = {};
+    duration_ns = {};
+    counter_value = {};
+    type_and_id = {};
+  }
+
   // This field holds the type (counter vs event) in the MSB and event ID (as
   // defined in metatrace_events.h) in the lowest 15 bits. It is also used also
   // as a linearization point: this is always written after all the other
