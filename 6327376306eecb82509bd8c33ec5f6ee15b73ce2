@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "726dda64_2cf40d0a",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-03T09:47:55Z",
+      "side": 1,
+      "message": "I definitely get hiding the implementation detail. Only annoying thing is that we already have a class call TimeSpan so I was wanting to stay away from that. Going with selectTimeRange unless you object.",
+      "parentUuid": "1250f03d_b7d765bb",
+      "range": {
+        "startLine": 470,
+        "startChar": 2,
+        "endLine": 470,
+        "endChar": 17
+      },
+      "revId": "6327376306eecb82509bd8c33ec5f6ee15b73ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c47e3f5c_093e06c3",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b1751bf5_d5f2bc5f",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-03T09:47:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47e3f5c_093e06c3",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "6327376306eecb82509bd8c33ec5f6ee15b73ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a7c42c1_e04f5031",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "6327376306eecb82509bd8c33ec5f6ee15b73ce2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1577090_9c824c04",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-03T09:47:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7c42c1_e04f5031",
+      "range": {
+        "startLine": 201,
+        "startChar": 10,
+        "endLine": 201,
+        "endChar": 34
+      },
+      "revId": "6327376306eecb82509bd8c33ec5f6ee15b73ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
