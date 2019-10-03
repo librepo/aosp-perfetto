@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "77d46207_d5a925cb",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-03T19:35:50Z",
+      "side": 1,
+      "message": "Tried to come up with another way to do this. Any way I see involves a branch and possibly more convoluted indexing (i.e. min/max of indexes and trying to write bits multiple times).\n\nIf you have a suggestion, would be happy to change - i don\u0027t particularly like this code either.",
+      "parentUuid": "68382640_1b57f456",
+      "range": {
+        "startLine": 546,
+        "startChar": 4,
+        "endLine": 565,
+        "endChar": 47
+      },
+      "revId": "ebeeaed5ebc684cf3d3b635858ccd56f7cc64257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f14be54_e9d7e897",
         "filename": "src/trace_processor/db/bit_vector.h",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2019-10-02T13:48:25Z",
       "side": 1,
       "message": "ditto here, can this be similarly generalized to deal with both cases with one code path?",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 3
+      },
+      "revId": "ebeeaed5ebc684cf3d3b635858ccd56f7cc64257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbafbf86_c80c529d",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-03T19:35:50Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "5f14be54_e9d7e897",
       "range": {
         "startLine": 588,
         "startChar": 0,
@@ -91,6 +139,30 @@
       "revId": "ebeeaed5ebc684cf3d3b635858ccd56f7cc64257",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88aea9f6_0ac4f315",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-03T19:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f5c7c0_9382840c",
+      "range": {
+        "startLine": 626,
+        "startChar": 1,
+        "endLine": 630,
+        "endChar": 0
+      },
+      "revId": "ebeeaed5ebc684cf3d3b635858ccd56f7cc64257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
