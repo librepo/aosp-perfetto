@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5df34b0_a3f08a59",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-03T20:21:10Z",
+      "side": 1,
+      "message": "can we do 3 * window.devicePixelRatio, on a retina display 3 pixels are too tiny and is hard to grab",
+      "range": {
+        "startLine": 83,
+        "startChar": 24,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "80e58e8832a71ea9498171115e74ad3894e2763b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d72c14_303aac2d",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-03T20:21:10Z",
+      "side": 1,
+      "message": "imho this should be \u0027ew-resize\u0027",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 159,
+        "endChar": 51
+      },
+      "revId": "80e58e8832a71ea9498171115e74ad3894e2763b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fcfb1f_e6638d5c",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-03T20:21:10Z",
+      "side": 1,
+      "message": "ew-resize\n(make this a constant in this file)?",
+      "range": {
+        "startLine": 228,
+        "startChar": 37,
+        "endLine": 228,
+        "endChar": 47
+      },
+      "revId": "80e58e8832a71ea9498171115e74ad3894e2763b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
