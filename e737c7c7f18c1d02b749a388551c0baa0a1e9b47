@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24f1f0dd_7839c940",
+        "filename": "tools/trace_to_text/trace_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-03T08:36:42Z",
+      "side": 1,
+      "message": "vector\u003cunsigned char\u003e would be a bit more efficient as it won\u0027t resize all the times",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "revId": "e737c7c7f18c1d02b749a388551c0baa0a1e9b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
