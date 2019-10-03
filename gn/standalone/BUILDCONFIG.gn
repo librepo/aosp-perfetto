@@ -23,10 +23,6 @@ declare_args() {
   extra_ldflags = ""
 }
 
-declare_args() {
-  ar = "ar"
-}
-
 # Platform detection
 if (target_os == "") {
   target_os = host_os
