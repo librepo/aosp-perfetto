@@ -67,6 +67,25 @@ function keyToZoom(e: KeyboardEvent): Zoom {
   return Zoom.None;
 }
 
+// Checks if the mousePos is within 3px of the start or end of the
+// current selected time range.
+export function onTimeRangeBoundary(mousePos: number): 'START'|'END'|null {
+  const startSec = globals.frontendLocalState.selectedTimeRange.startSec;
+  const endSec = globals.frontendLocalState.selectedTimeRange.endSec;
+  if (startSec !== undefined && endSec !== undefined) {
+    const start = globals.frontendLocalState.timeScale.timeToPx(startSec);
+    const end = globals.frontendLocalState.timeScale.timeToPx(endSec);
+    const startDrag = mousePos - TRACK_SHELL_WIDTH;
+    const startDistance = Math.abs(start - startDrag);
+    const endDistance = Math.abs(end - startDrag);
+    // We might be within 3px of both boundaries but we should choose
+    // the closest one.
+    if (startDistance < 3 && startDistance <= endDistance) return 'START';
+    if (endDistance < 3 && endDistance <= startDistance) return 'END';
+  }
+  return null;
+}
+
 /**
  * Enables horizontal pan and zoom with mouse-based drag and WASD navigation.
  */
@@ -92,19 +111,23 @@ export class PanAndZoomHandler {
   private onPanned: (movedPx: number) => void;
   private onZoomed: (zoomPositionPx: number, zoomRatio: number) => void;
   private onDragSelect: (selectStartPx: number, selectEndPx: number) => void;
+  private onDragEdit: (prevPx: number, currentPx: number) => void;
 
-  constructor({element, contentOffsetX, onPanned, onZoomed, onDragSelect}: {
-    element: HTMLElement,
-    contentOffsetX: number,
-    onPanned: (movedPx: number) => void,
-    onZoomed: (zoomPositionPx: number, zoomRatio: number) => void,
-    onDragSelect: (selectStartPx: number, selectEndPx: number) => void
-  }) {
+  constructor(
+      {element, contentOffsetX, onPanned, onZoomed, onDragSelect, onDragEdit}: {
+        element: HTMLElement,
+        contentOffsetX: number,
+        onPanned: (movedPx: number) => void,
+        onZoomed: (zoomPositionPx: number, zoomRatio: number) => void,
+        onDragSelect: (selectStartPx: number, selectEndPx: number) => void,
+        onDragEdit: (prevPx: number, currentPx: number) => void,
+      }) {
     this.element = element;
     this.contentOffsetX = contentOffsetX;
     this.onPanned = onPanned;
     this.onZoomed = onZoomed;
     this.onDragSelect = onDragSelect;
+    this.onDragEdit = onDragEdit;
 
     document.body.addEventListener('keydown', this.boundOnKeyDown);
     document.body.addEventListener('keyup', this.boundOnKeyUp);
@@ -112,22 +135,40 @@ export class PanAndZoomHandler {
     this.element.addEventListener('wheel', this.boundOnWheel, {passive: true});
 
     let lastX = -1;
-    new DragGestureHandler(this.element, x => {
-      if (this.shiftDown && this.dragStartPx !== -1) {
-        this.onDragSelect(this.dragStartPx, x);
-      } else {
-        this.onPanned(lastX - x);
-      }
-      lastX = x;
-    }, x => {
-      lastX = x;
-      if (this.shiftDown) {
-        this.dragStartPx = x;
-      }
-    }, () => {
-      this.dragStartPx = -1;
-    });
+    let boundary: 'START'|'END'|null = null;
+    new DragGestureHandler(
+        this.element,
+        x => {
+          // If we started our drag on a time range boundary then we are editing
+          // the time range selection.
+          if (boundary !== null) {
+            this.onDragEdit(lastX, x);
+          } else if (this.shiftDown && this.dragStartPx !== -1) {
+            this.onDragSelect(this.dragStartPx, x);
+          } else {
+            this.onPanned(lastX - x);
+          }
+          lastX = x;
+        },
+        x => {
+          lastX = x;
+          boundary = onTimeRangeBoundary(x);
+          // Set the cursor style based on where the cursor is when the drag
+          // starts.
+          if (boundary !== null) {
+            this.element.style.cursor = 'col-resize';
+          } else if (this.shiftDown) {
+            this.dragStartPx = x;
+            this.element.style.cursor = 'text';
+          }
+        },
+        () => {
+          // Reset the cursor now the drag has ended.
+          this.element.style.cursor = this.shiftDown ? 'text' : 'default';
+          this.dragStartPx = -1;
+        });
   }
+
 
   shutdown() {
     document.body.removeEventListener('keydown', this.boundOnKeyDown);
@@ -176,10 +217,20 @@ export class PanAndZoomHandler {
         globals.frontendLocalState.sidebarVisible ? this.contentOffsetX : 0;
     // We can't use layerX here because there are many layers in this element.
     this.mousePositionX = e.clientX - pageOffset;
+    // Only change the cursor when hovering, the DragGestureHandler handles
+    // changing the cursor during drag events. This avoids the problem of
+    // the cursor flickering between styles if you drag fast and get too
+    // far from the current time range.
+    if (e.buttons === 0) {
+      if (onTimeRangeBoundary(this.mousePositionX) === null) {
+        this.element.style.cursor = this.shiftDown ? 'text' : 'default';
+      } else {
+        this.element.style.cursor = 'col-resize';
+      }
+    }
     if (this.shiftDown) {
       const pos = this.mousePositionX - TRACK_SHELL_WIDTH;
-      const ts =
-        globals.frontendLocalState.timeScale.pxToTime(pos);
+      const ts = globals.frontendLocalState.timeScale.pxToTime(pos);
       globals.frontendLocalState.setHoveredTimestamp(ts);
     }
   }

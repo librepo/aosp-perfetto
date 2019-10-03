@@ -29,7 +29,7 @@ import {LogPanel} from './logs_panel';
 import {NotesEditorPanel, NotesPanel} from './notes_panel';
 import {OverviewTimelinePanel} from './overview_timeline_panel';
 import {createPage} from './pages';
-import {PanAndZoomHandler} from './pan_and_zoom_handler';
+import {onTimeRangeBoundary, PanAndZoomHandler} from './pan_and_zoom_handler';
 import {Panel} from './panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
 import {SliceDetailsPanel} from './slice_panel';
@@ -259,6 +259,24 @@ class TraceViewer implements m.ClassComponent {
                                scale.pxToTime(endPx - TRACK_SHELL_WIDTH));
         globals.frontendLocalState.selectTimeRange(startTs, endTs);
         globals.rafScheduler.scheduleRedraw();
+      },
+      onDragEdit: (prevPx: number, currentPx: number) => {
+        const startSec = globals.frontendLocalState.selectedTimeRange.startSec!;
+        const endSec = globals.frontendLocalState.selectedTimeRange.endSec!;
+        const newTime = globals.frontendLocalState.timeScale.pxToTime(
+            currentPx - TRACK_SHELL_WIDTH);
+        const traceTime = globals.state.traceTime;
+        // Have to check again for when one boundary crosses over the other.
+        const curBoundary = onTimeRangeBoundary(prevPx);
+        if (curBoundary === 'START') {
+          globals.frontendLocalState.selectTimeRange(
+              Math.max(Math.min(endSec, newTime), traceTime.startSec),
+              Math.min(Math.max(endSec, newTime), traceTime.endSec));
+        } else if (curBoundary === 'END') {
+          globals.frontendLocalState.selectTimeRange(
+              Math.max(Math.min(startSec, newTime), traceTime.startSec),
+              Math.min(Math.max(startSec, newTime), traceTime.endSec));
+        }
       }
     });
   }
