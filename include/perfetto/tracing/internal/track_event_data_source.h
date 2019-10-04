@@ -44,9 +44,6 @@ class TrackEventDataSource
   void OnStart(const StartArgs&) override;
   void OnStop(const StopArgs&) override;
 
- private:
-  friend class perfetto::TrackEvent;
-
   static void WriteEvent(const char* category,
                          const char* name,
                          perfetto::protos::pbzero::TrackEvent::Type type) {
@@ -64,6 +61,9 @@ class TrackEventDataSource
   static void WriteSequenceDescriptors(
       internal::TrackEventDataSource::TraceContext*,
       uint64_t timestamp);
+
+ private:
+  static int s_instances;
 };
 
 }  // namespace internal
