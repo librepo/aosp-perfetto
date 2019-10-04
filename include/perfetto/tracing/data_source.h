@@ -64,15 +64,25 @@ class PERFETTO_EXPORT DataSourceBase {
     // This is valid only within the scope of the OnSetup() call and must not
     // be retained.
     const DataSourceConfig* config = nullptr;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
   };
   virtual void OnSetup(const SetupArgs&);
 
-  class StartArgs {};
+  class StartArgs {
+   public:
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
+  };
   virtual void OnStart(const StartArgs&);
 
   class StopArgs {
    public:
     virtual ~StopArgs();
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
 
     // HandleAsynchronously() can optionally be called to defer the tracing
     // session stop and write tracing data just before stopping.
@@ -95,6 +105,9 @@ class PERFETTO_EXPORT DataSourceBase {
     virtual std::function<void()> HandleStopAsynchronously() const = 0;
   };
   virtual void OnStop(const StopArgs&);
+
+ protected:
+  static constexpr bool PassthroughFilter(uint32_t, uint32_t) { return true; }
 };
 
 // Templated base class meant to be derived by embedders to create a custom data
@@ -105,9 +118,27 @@ class PERFETTO_EXPORT DataSourceBase {
 // incremental data (e.g., interning tables). It should have a Clear() method
 // for when incremental state needs to be cleared. See
 // TraceContext::GetIncrementalState().
-template <typename DataSourceType, typename IncrementalStateType = void>
+//
+// |TracePointFilter| is an optional function that is used to early-out of the
+// trace point based on a (process-wide) filter state and a per-tracepoint
+// filter condition constant. For example, if the trace points are classified
+// into three different categories by setting their |FilterCondition| to 0x1,
+// 0x2 and 0x4 respectively and the data source only wants to enable the
+// middle category, it can call DataSource::SetFilterStateBits(0x2) and use a
+// |TracePointFilter| which only allows trace points with the condition 0x2 to
+// proceed. See DataSource::SetFilterBits() and DataSource::Trace() for more
+// details.
+template <typename DataSourceType,
+          typename IncrementalStateType = void,
+          bool (*TracePointFilter)(uint32_t filter_state,
+                                   uint32_t filter_condition) =
+              &DataSourceBase::PassthroughFilter>
 class DataSource : public DataSourceBase {
  public:
+  // Number of bits available in the trace point filter. See |TracePointFilter|.
+  static constexpr auto kTracePointFilterBitSize =
+      internal::DataSourceStaticState::kTracePointFilterBitSize;
+
   // Argument passed to the lambda function passed to Trace() (below).
   class TraceContext {
    public:
@@ -160,6 +191,8 @@ class DataSource : public DataSourceBase {
           tls_inst_->incremental_state.get());
     }
 
+    uint32_t instance_index() const { return instance_index_; }
+
    private:
     friend class DataSource;
     TraceContext(internal::DataSourceInstanceThreadLocalState* tls_inst,
@@ -181,7 +214,7 @@ class DataSource : public DataSourceBase {
   // concurrent tracing sessions (or even if the data source is instantiated
   // twice within the same trace config).
   template <typename Lambda>
-  static void Trace(Lambda tracing_fn) {
+  static void Trace(Lambda tracing_fn, uint32_t filter_condition = 0) {
     constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
 
     // |instances| is a per-class bitmap that tells:
@@ -198,8 +231,11 @@ class DataSource : public DataSourceBase {
 
     // This is the tracing fast-path. Bail out immediately if tracing is not
     // enabled (or tracing is enabled but not for this data source).
-    if (PERFETTO_LIKELY(!instances))
+    if (PERFETTO_LIKELY(!instances ||
+                        !TracePointFilter(instances >> kMaxDataSourceInstances,
+                                          filter_condition))) {
       return;
+    }
 
     // TODO(primiano): all the stuff below should be outlined. Or at least
     // we should have some compile-time traits like kOptimizeBinarySize /
@@ -311,7 +347,26 @@ class DataSource : public DataSourceBase {
                                             &static_state_);
   }
 
+  // Set the specified bits on the (global) trace point filter for this data
+  // source. |mask| must fit into |kTracePointFilterBitSize| bits.
+  static void SetTracePointFilterBits(uint32_t mask) {
+    PERFETTO_DCHECK((mask & ~((1u << kTracePointFilterBitSize) - 1)) == 0);
+    static_state_.valid_instances.fetch_or(mask << kTracePointFilterBitShift,
+                                           std::memory_order_acq_rel);
+  }
+
+  // Clear the specified bits on the (global) trace point filter for this data
+  // source. |mask| must fit into |kTracePointFilterBitSize| bits.
+  static void ClearTracePointFilterBits(uint32_t mask) {
+    PERFETTO_DCHECK((mask & ~((1u << kTracePointFilterBitSize) - 1)) == 0);
+    static_state_.valid_instances.fetch_and(
+        ~(mask << kTracePointFilterBitShift), std::memory_order_acq_rel);
+  }
+
  private:
+  static constexpr auto kTracePointFilterBitShift =
+      internal::DataSourceStaticState::kTracePointFilterBitShift;
+
   // Create the user provided incremental state in the given thread-local
   // storage. Note: The second parameter here is used to specialize the case
   // where there is no incremental state type.

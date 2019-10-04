@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_DATA_SOURCE_H_
 
 #include "perfetto/tracing/data_source.h"
+#include "perfetto/tracing/track_event_category.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 #include <unordered_map>
@@ -38,20 +39,36 @@ struct TrackEventIncrementalState {
 };
 
 class TrackEventDataSource
-    : public DataSource<TrackEventDataSource, TrackEventIncrementalState> {
+    : public DataSource<TrackEventDataSource,
+                        TrackEventIncrementalState,
+                        TrackEventCategoryRegistry::IsTracePointMaybeEnabled> {
  public:
   void OnSetup(const SetupArgs&) override;
   void OnStart(const StartArgs&) override;
   void OnStop(const StopArgs&) override;
-
- private:
-  friend class perfetto::TrackEvent;
 
   static void WriteEvent(const char* category,
                          const char* name,
                          perfetto::protos::pbzero::TrackEvent::Type type) {
     Trace([category, name, type](TraceContext ctx) {
       WriteEventImpl(std::move(ctx), category, name, type);
+    });
+  }
+
+  // FIXME: Remove?
+  static void WriteEvent(const TrackEventCategoryRegistry* category_registry,
+                         size_t category_index,
+                         const char* name,
+                         perfetto::protos::pbzero::TrackEvent::Type type) {
+    Trace([&category_registry, category_index, name, type](TraceContext ctx) {
+      if (PERFETTO_UNLIKELY(!category_registry->IsEnabled(ctx.instance_index(),
+                                                          category_index))) {
+        return;
+      }
+      // TODO(skyostil): Intern categories at compile time.
+      WriteEventImpl(std::move(ctx),
+                     category_registry->GetCategory(category_index)->name, name,
+                     type);
     });
   }
 
@@ -64,6 +81,9 @@ class TrackEventDataSource
   static void WriteSequenceDescriptors(
       internal::TrackEventDataSource::TraceContext*,
       uint64_t timestamp);
+
+ private:
+  static int s_instances;
 };
 
 }  // namespace internal
@@ -72,6 +92,7 @@ class TrackEventDataSource
 
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(
     perfetto::internal::TrackEventDataSource,
-    perfetto::internal::TrackEventIncrementalState);
+    perfetto::internal::TrackEventIncrementalState,
+    perfetto::TrackEventCategoryRegistry::IsTracePointMaybeEnabled);
 
 #endif  // INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_DATA_SOURCE_H_
