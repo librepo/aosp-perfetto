@@ -969,7 +969,7 @@ TEST(ExportJsonTest, LegacyRawEvents) {
   row_id = storage->mutable_raw_events()->AddRawEvent(
       0, storage->InternString("chrome_event.legacy_user_trace"), 0, 0);
   StringId json_data_id = storage->InternString(kLegacyJsonData);
-  args.AddArg(row_id, data_id, data_id, Variadic::Json(json_data_id));
+  args.AddArg(row_id, data_id, data_id, Variadic::String(json_data_id));
 
   args.Flush();
 
