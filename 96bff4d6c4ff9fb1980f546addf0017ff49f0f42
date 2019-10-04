@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93894ba0_ab923697",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-10-04T13:00:09Z",
+      "side": 1,
+      "message": "Tangent while I\u0027m here (we can continue the discussion elsewhere, not in scope of this cl):\nThe comment and the code don\u0027t quite match up - if we did want to release the memory, then I think we need a shrink_to_fit(). But at the same time, do we expect bitvectors to go from big capacity, to zero, and back up to big capacity? Maybe eagerly releasing mem isn\u0027t what we want for the common case.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 22
+      },
+      "revId": "96bff4d6c4ff9fb1980f546addf0017ff49f0f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
