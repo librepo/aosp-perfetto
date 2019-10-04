@@ -64,15 +64,25 @@ class PERFETTO_EXPORT DataSourceBase {
     // This is valid only within the scope of the OnSetup() call and must not
     // be retained.
     const DataSourceConfig* config = nullptr;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
   };
   virtual void OnSetup(const SetupArgs&);
 
-  class StartArgs {};
+  class StartArgs {
+   public:
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
+  };
   virtual void OnStart(const StartArgs&);
 
   class StopArgs {
    public:
     virtual ~StopArgs();
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
 
     // HandleAsynchronously() can optionally be called to defer the tracing
     // session stop and write tracing data just before stopping.
@@ -108,6 +118,10 @@ class PERFETTO_EXPORT DataSourceBase {
 template <typename DataSourceType, typename IncrementalStateType = void>
 class DataSource : public DataSourceBase {
  public:
+  // Number of bits available in the trace point filter. See |Trace::Filter|.
+  static constexpr auto kTracePointFilterBitSize =
+      internal::DataSourceStaticState::kTracePointFilterBitSize;
+
   // Argument passed to the lambda function passed to Trace() (below).
   class TraceContext {
    public:
@@ -160,6 +174,8 @@ class DataSource : public DataSourceBase {
           tls_inst_->incremental_state.get());
     }
 
+    uint32_t instance_index() const { return instance_index_; }
+
    private:
     friend class DataSource;
     TraceContext(internal::DataSourceInstanceThreadLocalState* tls_inst,
@@ -180,8 +196,14 @@ class DataSource : public DataSourceBase {
   // The lambda can be called more than once per Trace() call, in the case of
   // concurrent tracing sessions (or even if the data source is instantiated
   // twice within the same trace config).
-  template <typename Lambda>
-  static void Trace(Lambda tracing_fn) {
+  //
+  // |filter| is an optional function that is used to early-out of the
+  // trace point based on a (process-wide) filter state. See
+  // DataSource::SetTracePointFilterStateBits().
+  template <typename Lambda, typename Filter = bool (*)(uint32_t filter_state)>
+  static void Trace(
+      Lambda tracing_fn,
+      Filter filter = [](uint32_t) { return true; }) {
     constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
 
     // |instances| is a per-class bitmap that tells:
@@ -198,8 +220,10 @@ class DataSource : public DataSourceBase {
 
     // This is the tracing fast-path. Bail out immediately if tracing is not
     // enabled (or tracing is enabled but not for this data source).
-    if (PERFETTO_LIKELY(!instances))
+    if (PERFETTO_LIKELY(!instances ||
+                        !filter(instances >> kMaxDataSourceInstances))) {
       return;
+    }
 
     // TODO(primiano): all the stuff below should be outlined. Or at least
     // we should have some compile-time traits like kOptimizeBinarySize /
@@ -311,7 +335,29 @@ class DataSource : public DataSourceBase {
                                             &static_state_);
   }
 
+  // Set the specified bits on the trace point filter for this data source. The
+  // filter state is shared by all instaces of this data source. |mask| must fit
+  // into |kTracePointFilterBitSize| bits.
+  static void SetTracePointFilterBits(uint32_t mask) {
+    PERFETTO_DCHECK((mask & ~((1u << kTracePointFilterBitSize) - 1)) == 0);
+    static_state_.valid_instances.fetch_or(mask << kTracePointFilterBitShift,
+                                           std::memory_order_acq_rel);
+  }
+
+  // Clear the specified bits on the trace point filter for this data source.
+  // The filter state is shared by all instaces of this data source. |mask| must
+  // fit into |kTracePointFilterBitSize| bits.
+  static void ClearTracePointFilterBits(
+      uint32_t mask = (1u << kTracePointFilterBitSize) - 1) {
+    PERFETTO_DCHECK((mask & ~((1u << kTracePointFilterBitSize) - 1)) == 0);
+    static_state_.valid_instances.fetch_and(
+        ~(mask << kTracePointFilterBitShift), std::memory_order_acq_rel);
+  }
+
  private:
+  static constexpr auto kTracePointFilterBitShift =
+      internal::DataSourceStaticState::kTracePointFilterBitShift;
+
   // Create the user provided incremental state in the given thread-local
   // storage. Note: The second parameter here is used to specialize the case
   // where there is no incremental state type.

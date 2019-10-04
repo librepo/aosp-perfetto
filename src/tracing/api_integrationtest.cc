@@ -33,10 +33,15 @@
 // header public -> non-public dependency while building this file.
 
 // This is the only header allowed here, see comments in api_test_support.h.
+#include "perfetto/tracing/internal/api_integrationtest_module.h"
 #include "src/tracing/test/api_test_support.h"
 
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/trace_config.h"
+
+// Trace categories used in the tests.
+PERFETTO_DEFINE_CATEGORIES("test", "foo", "bar");
+PERFETTO_DECLARE_CATEGORIES();
 
 namespace {
 
@@ -226,7 +231,7 @@ void MockDataSource::OnStop(const StopArgs& args) {
 // -------------
 
 TEST_F(PerfettoApiTest, TrackEvent) {
-  perfetto::TrackEvent::Initialize(/* TODO(skyostil): Register categories */);
+  PERFETTO_TRACK_EVENT_INITIALIZE();
 
   // Setup the trace config.
   perfetto::TraceConfig cfg;
@@ -241,8 +246,8 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   tracing_session->get()->StartBlocking();
 
   // Emit one complete track event.
-  perfetto::TrackEvent::Begin("test", "TestEvent");
-  perfetto::TrackEvent::End("test");
+  TRACE_EVENT_BEGIN("test", "TestEvent");
+  TRACE_EVENT_END("test");
   perfetto::TrackEvent::Flush();
 
   tracing_session->on_stop.Wait();
@@ -328,6 +333,73 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   EXPECT_TRUE(thread_descriptor_found);
   EXPECT_TRUE(begin_found);
   EXPECT_TRUE(end_found);
+}
+
+TEST_F(PerfettoApiTest, TrackEventCategories) {
+  PERFETTO_TRACK_EVENT_INITIALIZE();
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("bar");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Emit some track events.
+  TRACE_EVENT_BEGIN("foo", "NotEnabled");
+  TRACE_EVENT_END("foo");
+  TRACE_EVENT_BEGIN("bar", "Enabled");
+  TRACE_EVENT_END("bar");
+
+  // TODO(skyostil): Come up with a nicer way to verify the result.
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  std::string trace(raw_trace.data(), raw_trace.size());
+  EXPECT_NE(trace.find("Enabled"), std::string::npos);
+  EXPECT_EQ(trace.find("NotEnabled"), std::string::npos);
+}
+
+TEST_F(PerfettoApiTest, TrackEventCategoriesWithModule) {
+  // Check that categories defined in two different category registries are
+  // enabled and disabled correctly.
+  PERFETTO_TRACK_EVENT_INITIALIZE();
+  test_module::InitializeCategories();
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  // Only the "foo" category is enabled. It also exists both locally and in the
+  // existing module.
+  ds_cfg->set_legacy_config("foo");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Emit some track events locally and from the test module.
+  test_module::InitializeCategories();
+  TRACE_EVENT_BEGIN("foo", "FooEvent");
+  TRACE_EVENT_END("foo");
+  TRACE_EVENT_BEGIN("bar", "BarEvent");
+  TRACE_EVENT_END("bar");
+
+  // TODO(skyostil): Come up with a nicer way to verify the result.
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  std::string trace(raw_trace.data(), raw_trace.size());
+  EXPECT_NE(trace.find("FooEvent"), std::string::npos);
+  EXPECT_EQ(trace.find("BarEvent"), std::string::npos);
+  EXPECT_NE(trace.find("EventFromModule"), std::string::npos);
+  EXPECT_EQ(trace.find("DisabledEventFromModule"), std::string::npos);
 }
 
 TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
