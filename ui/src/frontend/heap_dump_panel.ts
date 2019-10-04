@@ -17,27 +17,58 @@ import * as m from 'mithril';
 import {Actions} from '../common/actions';
 import {timeToCode} from '../common/time';
 
+import {Flamegraph} from './flamegraph';
 import {globals} from './globals';
-import {Panel} from './panel';
+import {Panel, PanelSize} from './panel';
 
 interface HeapDumpDetailsPanelAttrs {}
-
+// TODO(tneda): Delete all added stuff from here before submit!
 export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
   private ts = 0;
   private pid = 0;
+  private flamegraphDrawer: Flamegraph|undefined;
 
   view() {
     const heapDumpInfo = globals.heapDumpDetails;
     if (heapDumpInfo && heapDumpInfo.ts && heapDumpInfo.allocated &&
         heapDumpInfo.allocatedNotFreed && heapDumpInfo.tsNs &&
-        heapDumpInfo.pid) {
+        heapDumpInfo.pid && heapDumpInfo.flamegraphData) {
       this.ts = heapDumpInfo.tsNs;
       this.pid = heapDumpInfo.pid;
+      // ##
+      this.flamegraphDrawer =
+          new Flamegraph(heapDumpInfo.flamegraphData);  // ##
       return m(
           '.details-panel',
-          m('.details-panel-heading', `Heap Profile Details:`),
+          {
+            // ##
+            onclick: (e: MouseEvent) => {
+              if (this.flamegraphDrawer !== undefined) {
+                this.flamegraphDrawer.onMouseClick({y: e.layerY, x: e.layerX});
+                globals.rafScheduler.scheduleRedraw();
+                return true;
+              }
+              return false;
+            },
+            onmousemove: (e: MouseEvent) => {
+              if (this.flamegraphDrawer !== undefined) {
+                this.flamegraphDrawer.onMouseMove({y: e.layerY, x: e.layerX});
+                globals.rafScheduler.scheduleRedraw();
+                return true;
+              }
+              return false;
+            },
+            onmouseout: () => {
+              if (this.flamegraphDrawer !== undefined) {
+                this.flamegraphDrawer.onMouseOut();
+                return true;
+              }
+              return false;
+            }
+          },                                                          // ##
+          m('.details-panel-heading.neda', `Heap Profile Details:`),  // ##
           m(
-              '.details-table',
+              '.details-table.neda',  // ##
               [m('table',
                  [
                    m('tr',
@@ -55,7 +86,7 @@ export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
                                .toLocaleString()} bytes`)),
                  ])],
               ),
-          m('.explanation',
+          m('.explanation.neda',  // ##
             'Heap profile support is in beta. To explore a heap profile,',
             ' download and open it in ',
             m(`a[href='https://pprof.corp.google.com']`, 'pprof'),
@@ -87,5 +118,10 @@ export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
         Actions.convertTraceToPprof({pid: this.pid, ts1: this.ts, src}));
   }
 
-  renderCanvas() {}
+  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    if (this.flamegraphDrawer !== undefined) {
+      this.flamegraphDrawer.draw(
+          ctx, size.width / 2, size.height, size.width / 2, 0);
+    }
+  }
 }
