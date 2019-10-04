@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cfc7da0_313a5e5b",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-04T14:46:01Z",
+      "side": 1,
+      "message": "nit: The empty filegroups are a bit weird, but they don\u0027t really matter I guess.",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 719,
+        "endChar": 9
+      },
+      "revId": "6cef93999401dd50c96366ccf87994746a5ef689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
