@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63ea32fc_879d04c7",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2d75c6_1301a695",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "687cf95c_927c86d9",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "c5e87b3a_aa988374",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687cf95c_927c86d9",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19ed23e5_0ae5b8ac",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 4
@@ -53,6 +95,24 @@
       "writtenOn": "2019-10-04T13:34:31Z",
       "side": 1,
       "message": "Ok here\u0027s a thought about node height... what if we don\u0027t let the drawer specify it. Instead just have a min and max node height (say 10 and 25(?)) and then determine what the height is based on depth/height if it falls between those values. Then we are attempting to fill the space, except when there really isn\u0027t enough space or way too much.\n\n... I just typed this and now I\u0027m not so sure! Because it is nice to have the node height be consistent for the user. Let\u0027s have a think about this :)",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e080522_d033fd3e",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "It makes sense to have adjustable height because in the futre we would have flamegraph in tracks and we want to take as much space as it can and also fit if it\u0027s not too small space.",
+      "parentUuid": "19ed23e5_0ae5b8ac",
       "revId": "8c882b36a473db4e34c0694535372e38feec116d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "78e1e33d_42cdbc3d",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b7b5c90_43207b9e",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 73
+      },
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd708917_102a8012",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 4
@@ -93,6 +177,30 @@
       "writtenOn": "2019-10-04T13:34:31Z",
       "side": 1,
       "message": "It already subtracts 4 off the rectWidth inside this method so you probably don\u0027t need to subtract this, I think it\u0027s cropping too much at the moment.",
+      "range": {
+        "startLine": 162,
+        "startChar": 51,
+        "endLine": 162,
+        "endChar": 60
+      },
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b84a56e_7e481b33",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Chatted offline, cropping too much is because of the measurement text, I didn\u0027t had all characters and also char size depends on the name of callsite, so we\u0027ve decided to calculate it for each string.\n\n@Hector, could you check this?",
+      "parentUuid": "cd708917_102a8012",
       "range": {
         "startLine": 162,
         "startChar": 51,
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "b1c70770_c4bbf247",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "862b38ad_f459e0d3",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "657b87c9_4a6f0bd2",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 4
@@ -133,6 +259,24 @@
       "writtenOn": "2019-10-04T13:34:31Z",
       "side": 1,
       "message": "I\u0027m confused as to why this Map contains an array? won\u0027t we only have one value at a certain depth and X start? Please add a comment if it is necessary",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ebc792_9f385f89",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Map graphData contains one callsite which is on that depth and X start. Other map, depthAndXStart (I should change its name - something like xStartsPerDepth) for each depth contains all X start coordinates on that level. So when user clicks, we can easily calculate depth based on y coord and node height but we need to find the closest x start position to determine what callsite is clicked. Storing array in map is convinient because then we can use binary search to find the closest x start.",
+      "parentUuid": "657b87c9_4a6f0bd2",
       "revId": "8c882b36a473db4e34c0694535372e38feec116d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -153,6 +297,24 @@
       "revId": "8c882b36a473db4e34c0694535372e38feec116d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d17934_d9addb1c",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c65da875_bec2399c",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "78bff1d9_1a688d86",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4cc0b1_11676beb",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88a75f51_8eab875b",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 4
@@ -207,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "d8776b1d_b14ee181",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a75f51_8eab875b",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "987b243d_1b155968",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 4
@@ -221,6 +419,24 @@
       "revId": "8c882b36a473db4e34c0694535372e38feec116d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1d928b_d4cf6eaf",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-04T16:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987b243d_1b155968",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
