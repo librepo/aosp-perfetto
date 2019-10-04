@@ -61,32 +61,39 @@ declare_args() {
 
 # Then determine the target toolchain.
 
-# GCC only: determine the cross-toolchain triplet.
+# determine the cross-toolchain triplet.
 declare_args() {
-  if (is_clang || !is_cross_compiling) {
-    gcc_target_triplet = ""
+  if (!is_cross_compiling) {
+    target_triplet = ""
   } else if (target_os == "mac" && target_cpu == "x64") {
-    gcc_target_triplet = "x86_64-apple-darwin"
+    target_triplet = "x86_64-apple-darwin"
   } else if (target_os == "mac" && target_cpu == "x86") {
-    gcc_target_triplet = "i686-apple-darwin"
+    target_triplet = "i686-apple-darwin"
   } else if (target_os == "linux" && target_cpu == "arm64") {
-    gcc_target_triplet = "aarch64-linux-gnu"
+    target_triplet = "aarch64-linux-gnu"
   } else if (target_os == "linux" && target_cpu == "x64") {
-    gcc_target_triplet = "x86_64-linux-gnu"
+    target_triplet = "x86_64-linux-gnu"
   } else if (target_os == "linux" && target_cpu == "x86") {
-    gcc_target_triplet = "i686-linux-gnu"
+    target_triplet = "i686-linux-gnu"
   } else if (target_os == "android" && target_cpu == "arm64") {
-    gcc_target_triplet = "aarch64-linux-android"
+    target_triplet = "aarch64-linux-android"
   } else if (target_os == "android" && target_cpu == "arm") {
-    gcc_target_triplet = "arm-linux-androideabi"
+    target_triplet = "arm-linux-androideabi"
   } else if (target_os == "android" && target_cpu == "x86") {
-    gcc_target_triplet = "i686-linux-android"
+    target_triplet = "i686-linux-android"
   } else if (target_os == "android" && target_cpu == "x86_64") {
-    gcc_target_triplet = "x86_64-linux-android"
+    target_triplet = "x86_64-linux-android"
   } else {
     assert(false,
            "Unsupported cross-compilation for ${target_os}-${target_cpu}")
   }
+}
+
+# User can specify a system root to use.
+# This is required for clang cross-compilation
+
+declare_args() {
+  target_sysroot = ""
 }
 
 declare_args() {
@@ -106,16 +113,27 @@ declare_args() {
       target_ar = "$android_toolchain_root/bin/$android_abi_target-ar"
       target_cc = "$android_llvm_dir/bin/clang"
       target_cxx = "$android_llvm_dir/bin/clang++"
-    } else if (is_clang) {
-      target_cc = linux_clang_bin
-      target_cxx = linux_clangxx_bin
-      target_linker = linux_clang_linker
-    } else {  # GCC
-      assert(gcc_target_triplet != "",
-             "gcc_target_triplet must be non-empty when cross-compiling")
-      ar = "${gcc_target_triplet}-ar"
-      cc = "${gcc_target_triplet}-gcc"
-      cxx = "${gcc_target_triplet}-g++"
+    } else {
+      assert(target_triplet != "",
+             "target_triplet must be non-empty when cross-compiling")
+      if (is_clang) {
+        assert(
+            target_sysroot != "",
+            "target_sysroot must be non-empty when cross-compiling with clang")
+        target_cc = "$linux_clang_bin --target=$target_triplet --sysroot=$target_sysroot"
+        target_cxx = "$linux_clangxx_bin --target=$target_triplet --sysroot=$target_sysroot"
+        target_linker = "$linux_clang_linker --target=$target_triplet --sysroot=$target_sysroot"
+      } else {  # GCC
+        if (target_sysroot != "") {
+          target_ar = "${target_triplet}-ar --sysroot=$target_sysroot"
+          target_cc = "${target_triplet}-gcc --sysroot=$target_sysroot"
+          target_cxx = "${target_triplet}-g++ --sysroot=$target_sysroot"
+        } else {
+          target_ar = "${target_triplet}-ar"
+          target_cc = "${target_triplet}-gcc"
+          target_cxx = "${target_triplet}-g++"
+        }
+      }
     }
   }
 }
