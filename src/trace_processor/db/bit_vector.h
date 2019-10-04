@@ -30,10 +30,31 @@
 namespace perfetto {
 namespace trace_processor {
 
+namespace bitvector_internal {
+
+class BaseIteratorStorage;
+
+template <bool is_const>
+class BaseIterator;
+
+template <bool is_const>
+class SetBitsIterator;
+
+template <bool is_const>
+class AllBitsIterator;
+
+}  // namespace bitvector_internal
+
 // A bitvector which compactly stores a vector of bools using a single bit
 // for each bool.
 class BitVector {
  public:
+  using ConstSetBitsIterator = bitvector_internal::SetBitsIterator<true>;
+  using SetBitsIterator = bitvector_internal::SetBitsIterator<false>;
+
+  using ConstAllBitsIterator = bitvector_internal::AllBitsIterator<true>;
+  using AllBitsIterator = bitvector_internal::AllBitsIterator<false>;
+
   // Creates an empty bitvector.
   BitVector();
 
@@ -263,23 +284,25 @@ class BitVector {
   // This will change this to the following:
   // this:  0 1 0 0 1 0 0
   // TODO(lalitm): investigate whether we should just change this to And.
-  void UpdateSetBits(const BitVector& other) {
-    PERFETTO_DCHECK(other.size() == GetNumBitsSet());
+  void UpdateSetBits(const BitVector& other);
 
-    // Go through each set bit and if |other| has it unset, then unset the
-    // bit taking care to update the index we consider to take into account
-    // the bits we just unset.
-    // TODO(lalitm): we add an iterator implementation to remove this
-    // inefficient loop.
-    uint32_t removed = 0;
-    for (uint32_t i = 0, size = other.size(); i < size; ++i) {
-      if (!other.IsSet(i)) {
-        Clear(IndexOfNthSet(i - removed++));
-      }
-    }
-  }
+  ConstAllBitsIterator IterateConstAllBits() const;
+  AllBitsIterator IterateAllBits();
+
+  ConstSetBitsIterator IterateConstSetBits() const;
+  SetBitsIterator IterateSetBits();
 
  private:
+  friend class bitvector_internal::BaseIteratorStorage;
+
+  friend class bitvector_internal::BaseIterator<false>;
+
+  friend class bitvector_internal::AllBitsIterator<true>;
+  friend class bitvector_internal::AllBitsIterator<false>;
+
+  friend class bitvector_internal::SetBitsIterator<true>;
+  friend class bitvector_internal::SetBitsIterator<false>;
+
   // Represents the offset of a bit within a block.
   struct BlockOffset {
     uint16_t word_idx;
@@ -387,6 +410,9 @@ class BitVector {
       uint32_t diff = end - start;
       word |= (MaskAllBitsSetUntil(diff) << static_cast<uint64_t>(start));
     }
+
+    uint64_t raw_word() const { return word; }
+    void set_raw_word(uint64_t w) { word = w; }
 
    private:
     // Constant with all the low bit of every byte set.
@@ -567,6 +593,9 @@ class BitVector {
       // Finally, we set the word block from the start to the end offset.
       words_[end.word_idx].Set(0, end.bit_idx);
     }
+
+    const std::array<BitWord, kWords>& words() const { return words_; }
+    std::array<BitWord, kWords>* mutable_words() { return &words_; }
 
    private:
     std::array<BitWord, kWords> words_{};

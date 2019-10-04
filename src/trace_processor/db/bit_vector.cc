@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/db/bit_vector.h"
+#include "src/trace_processor/db/bit_vector_iterators.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -32,6 +33,36 @@ BitVector::BitVector(std::vector<Block> blocks,
 
 BitVector BitVector::Copy() const {
   return BitVector(blocks_, counts_, size_);
+}
+
+void BitVector::UpdateSetBits(const BitVector& other) {
+  PERFETTO_DCHECK(other.size() == GetNumBitsSet());
+
+  auto other_it = other.IterateConstAllBits();
+  for (auto it = IterateSetBits(); it; it.Next()) {
+    PERFETTO_DCHECK(other_it);
+    if (!other_it.IsSet())
+      it.Clear();
+    other_it.Next();
+  }
+  PERFETTO_DCHECK(!other_it);
+  PERFETTO_DCHECK(other.GetNumBitsSet() == GetNumBitsSet());
+}
+
+BitVector::AllBitsIterator BitVector::IterateAllBits() {
+  return AllBitsIterator(this);
+}
+
+BitVector::ConstAllBitsIterator BitVector::IterateConstAllBits() const {
+  return ConstAllBitsIterator(this);
+}
+
+BitVector::SetBitsIterator BitVector::IterateSetBits() {
+  return SetBitsIterator(this);
+}
+
+BitVector::ConstSetBitsIterator BitVector::IterateConstSetBits() const {
+  return ConstSetBitsIterator(this);
 }
 
 }  // namespace trace_processor
