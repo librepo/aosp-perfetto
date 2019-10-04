@@ -1,0 +1,8 @@
+Presubmit-Ready+1: Primiano Tucci <primiano@google.com>
+Code-Review+1: Matt Clarkson <matthew.clarkson@arm.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Fri, 04 Oct 2019 10:48:32 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1116636
+Project: platform/external/perfetto
+Branch: refs/heads/master
