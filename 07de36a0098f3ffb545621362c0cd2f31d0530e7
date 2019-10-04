@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a894040_39f14d87",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-04T09:51:10Z",
+      "side": 1,
+      "message": "nit: Capital D. Also if you move sysroot here you can merge the two comments.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "07de36a0098f3ffb545621362c0cd2f31d0530e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d61c27_6c05c094",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-04T09:51:10Z",
+      "side": 1,
+      "message": "move up to line 66. Not worth the visual clutter of yet another declare_args() block",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "07de36a0098f3ffb545621362c0cd2f31d0530e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1065aa_6f206918",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-04T09:51:10Z",
+      "side": 1,
+      "message": "This is a bit more legible iMHO if you you factor out the --sysroot arg, something like:\n\nsysroot_arg \u003d \"\"\nif (target_sysroot !\u003d \"\") {\n  sysroot_arg \u003d \"--sysroot\u003d$target_sysroot\"\n}\n\nand then\n if (is_clang) {\n    target_cc \u003d \"$linux_clang_bin --target\u003d$target_triplet $sysroot_arg\"\n    ...\n} else { #GCC\n  target_cc \u003d \"$linux_clang_bin --target\u003d$target_triplet $sysroot_args\" \n}",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 7
+      },
+      "revId": "07de36a0098f3ffb545621362c0cd2f31d0530e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
