@@ -417,6 +417,47 @@ function AndroidSettings(cssClass: string) {
 }
 
 
+function HeapSettings(cssClass: string) {
+  return m(
+      `.record-section${cssClass}`,
+      // TODO(tneda): add all probes
+      m(Probe, {
+        title: 'Block client',
+        img: 'rec_cpu_freq.png',
+        descr: 'todo',
+        setEnabled: (cfg, val) => cfg.blockClient = val,
+        isEnabled: (cfg) => cfg.blockClient
+      } as ProbeAttrs),
+      m(Probe, {
+        title: 'No startup',
+        img: 'rec_cpu_freq.png',
+        descr: 'todo',
+        setEnabled: (cfg, val) => cfg.noStartup = val,
+        isEnabled: (cfg) => cfg.noStartup
+      } as ProbeAttrs),
+      m(Probe, {
+        title: 'No running',
+        img: 'rec_cpu_freq.png',
+        descr: 'todo',
+        setEnabled: (cfg, val) => cfg.noRunning = val,
+        isEnabled: (cfg) => cfg.noRunning
+      } as ProbeAttrs),
+      m(Probe, {
+        title: 'Idle allocations',
+        img: 'rec_cpu_freq.png',
+        descr: 'todo',
+        setEnabled: (cfg, val) => cfg.idleAlloc = val,
+        isEnabled: (cfg) => cfg.idleAlloc
+      } as ProbeAttrs),
+      m(Probe, {
+        title: 'Dump at max',
+        img: 'rec_cpu_freq.png',
+        descr: 'todo',
+        setEnabled: (cfg, val) => cfg.dumpAtMax = val,
+        isEnabled: (cfg) => cfg.dumpAtMax
+      } as ProbeAttrs));
+}
+
 function ChromeSettings(cssClass: string) {
   return m(
       `.record-section${cssClass}`,
@@ -965,6 +1006,11 @@ function recordMenu(routePage: string) {
             m('i.material-icons', 'android'),
             m('.title', 'Android apps & svcs'),
             m('.sub', 'atrace and logcat'))),
+        m('a[href="#!/record?p=heap"]',
+          m(`li${routePage === 'heap' ? '.active' : ''}`,
+            m('i.material-icons', 'memory'),
+            m('.title', 'Heap profiles'),
+            m('.sub', 'heapprofd'))),
         chromeProbe,
         m('a[href="#!/record?p=advanced"]',
           m(`li${routePage === 'advanced' ? '.active' : ''}`,
@@ -984,6 +1030,7 @@ export const RecordPage = createPage({
       gpu: GpuSettings,
       power: PowerSettings,
       memory: MemorySettings,
+      heap: HeapSettings,
       android: AndroidSettings,
       chrome: ChromeSettings,
       advanced: AdvancedSettings,
