@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688d0a2f_76931a1a",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-04T12:02:32Z",
+      "side": 0,
+      "message": "nit: revert this change?",
+      "range": {
+        "startLine": 300,
+        "startChar": 44,
+        "endLine": 300,
+        "endChar": 51
+      },
+      "revId": "97565d8a9687d21a837afc97cb3317fbd1b3f3c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
