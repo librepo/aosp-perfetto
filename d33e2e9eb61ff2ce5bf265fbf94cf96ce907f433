@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ac0dda6_48dfe059",
+        "filename": "src/trace_processor/export_json_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-10-04T10:56:17Z",
+      "side": 1,
+      "message": "Perhaps it makes sense now to split this in two parts, to test the new behavior.",
+      "revId": "d33e2e9eb61ff2ce5bf265fbf94cf96ce907f433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
