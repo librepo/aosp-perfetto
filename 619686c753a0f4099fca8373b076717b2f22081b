@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "969c0547_84e955ad",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-04T14:39:49Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be target_triplet!\u003d\"\" \u0026\u0026 target_sysroot!\u003d\"\" ?",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "619686c753a0f4099fca8373b076717b2f22081b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd1c9de_949ccffd",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-04T14:39:49Z",
+      "side": 1,
+      "message": "defined(invoker.sysroot) \u0026\u0026 invoker.sysroot !\u003d \"\"\nSo you don\u0027t have to pass it to all toolchains, which is imho contra-intuitive",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 9
+      },
+      "revId": "619686c753a0f4099fca8373b076717b2f22081b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
