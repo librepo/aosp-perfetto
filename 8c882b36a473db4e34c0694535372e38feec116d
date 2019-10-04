@@ -1,0 +1,226 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec2d75c6_1301a695",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "Nothing will change until we redraw right? At which point we reinitialize these anyway so I think this is unnecessary",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687cf95c_927c86d9",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "We might have used these letters elsewhere but at some point I realised it will be more accurate if you include some capital letters and wider letters.\nSo like \u0027ABWXFbqmao\u0027",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ed23e5_0ae5b8ac",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "Ok here\u0027s a thought about node height... what if we don\u0027t let the drawer specify it. Instead just have a min and max node height (say 10 and 25(?)) and then determine what the height is based on depth/height if it falls between those values. Then we are attempting to fill the space, except when there really isn\u0027t enough space or way too much.\n\n... I just typed this and now I\u0027m not so sure! Because it is nice to have the node height be consistent for the user. Let\u0027s have a think about this :)",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7b5c90_43207b9e",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "The layout of this is strange, can you move the comment above the code and have the code all on one line?",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 73
+      },
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd708917_102a8012",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "It already subtracts 4 off the rectWidth inside this method so you probably don\u0027t need to subtract this, I think it\u0027s cropping too much at the moment.",
+      "range": {
+        "startLine": 162,
+        "startChar": 51,
+        "endLine": 162,
+        "endChar": 60
+      },
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "862b38ad_f459e0d3",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "I think more than 2px margin would be better, maybe 5?",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657b87c9_4a6f0bd2",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "I\u0027m confused as to why this Map contains an array? won\u0027t we only have one value at a certain depth and X start? Please add a comment if it is necessary",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c65da875_bec2399c",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "In pprof I think the percentage is the percentage of the total size rather than of the parent",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "275e9634_31426ae4",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "We are going to have to change this API at some point because some of the code is quite specialised for heap dumps, (including the info shown when hovering) but we can discuss with Hector next week.",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4cc0b1_11676beb",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "let\u0027s always pass x,y in that order because otherwise it can get confusing",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a75f51_8eab875b",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "Remove the console.log before submitting",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "987b243d_1b155968",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "y, x \u003d\u003e x, y",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

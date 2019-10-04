@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fa1458d_1f9c9588",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-04T13:34:31Z",
+      "side": 1,
+      "message": "There is somewhere in the code we are returning true or false from mouse event methods but that is a special case, in general you don\u0027t need to.\n(I realise this code will be deleted but for in the future!)",
+      "revId": "398db0da5718893faccb328a8022ff696476397c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
