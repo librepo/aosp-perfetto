@@ -22,6 +22,30 @@
       "revId": "6cef93999401dd50c96366ccf87994746a5ef689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68bd5b96_586e2345",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-04T15:02:30Z",
+      "side": 1,
+      "message": "yeah I noticed the same but IMHO not worth the complexity of dealing with them",
+      "parentUuid": "5cfc7da0_313a5e5b",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 719,
+        "endChar": 9
+      },
+      "revId": "6cef93999401dd50c96366ccf87994746a5ef689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
