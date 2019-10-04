@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "535e27d0_b9bb8d8e",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-04T15:07:53Z",
+      "side": 1,
+      "message": "Should it? If we get into this block, we know that:\n  - we are cross-compiling\n  - target_triplet is not empty from assert above\n  - we are using clang\nSo we at this point we must require sysroot as clang cannot cross compile without a sysroot.",
+      "parentUuid": "969c0547_84e955ad",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "619686c753a0f4099fca8373b076717b2f22081b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fd1c9de_949ccffd",
         "filename": "gn/standalone/toolchain/BUILD.gn",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "619686c753a0f4099fca8373b076717b2f22081b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153f6bc5_1a1dc871",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-04T15:07:53Z",
+      "side": 1,
+      "message": "Did not know about defined, thanks!",
+      "parentUuid": "9fd1c9de_949ccffd",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 9
+      },
+      "revId": "619686c753a0f4099fca8373b076717b2f22081b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
