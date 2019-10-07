@@ -688,6 +688,7 @@ void ProtoTraceParser::ParseFtracePacket(
     uint32_t cpu,
     int64_t ts,
     TraceSorter::TimestampedTracePiece ttp) {
+  using protos::pbzero::FtraceEvent;
   PERFETTO_DCHECK(ttp.json_value == nullptr);
 
   // Handle the (optional) alternative encoding format for sched_switch.
@@ -701,12 +702,21 @@ void ProtoTraceParser::ParseFtracePacket(
     return;
   }
 
+  // Handle the (optional) alternative encoding format for sched_waking.
+  if (ttp.inline_event.type == TraceSorter::InlineEvent::Type::kSchedWaking) {
+    const auto& event = ttp.inline_event.sched_waking;
+    context_->event_tracker->PushSchedWakingCompact(
+        cpu, ts, static_cast<uint32_t>(event.pid), event.target_cpu);
+
+    context_->args_tracker->Flush();
+    return;
+  }
+
   const TraceBlobView& ftrace = ttp.blob_view;
 
   ProtoDecoder decoder(ftrace.data(), ftrace.length());
   uint64_t raw_pid = 0;
-  if (auto pid_field =
-          decoder.FindField(protos::pbzero::FtraceEvent::kPidFieldNumber)) {
+  if (auto pid_field = decoder.FindField(FtraceEvent::kPidFieldNumber)) {
     raw_pid = pid_field.as_uint64();
   } else {
     PERFETTO_ELOG("Pid field not found in ftrace packet");
@@ -715,102 +725,101 @@ void ProtoTraceParser::ParseFtracePacket(
   uint32_t pid = static_cast<uint32_t>(raw_pid);
 
   for (auto fld = decoder.ReadField(); fld.valid(); fld = decoder.ReadField()) {
-    bool is_metadata_field =
-        fld.id() == protos::pbzero::FtraceEvent::kPidFieldNumber ||
-        fld.id() == protos::pbzero::FtraceEvent::kTimestampFieldNumber;
+    bool is_metadata_field = fld.id() == FtraceEvent::kPidFieldNumber ||
+                             fld.id() == FtraceEvent::kTimestampFieldNumber;
     if (is_metadata_field)
       continue;
 
     ConstBytes data = fld.as_bytes();
-    if (fld.id() == protos::pbzero::FtraceEvent::kGenericFieldNumber) {
+    if (fld.id() == FtraceEvent::kGenericFieldNumber) {
       ParseGenericFtrace(ts, cpu, pid, data);
-    } else if (fld.id() !=
-               protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber) {
+    } else if (fld.id() != FtraceEvent::kSchedSwitchFieldNumber) {
+      // sched_switch parsing populates the raw table by itself
       ParseTypedFtraceToRaw(fld.id(), ts, cpu, pid, data);
     }
 
     switch (fld.id()) {
-      case protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber: {
+      case FtraceEvent::kSchedSwitchFieldNumber: {
         ParseSchedSwitch(cpu, ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kSchedWakeupFieldNumber: {
+      case FtraceEvent::kSchedWakeupFieldNumber: {
         ParseSchedWakeup(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kSchedWakingFieldNumber: {
+      case FtraceEvent::kSchedWakingFieldNumber: {
         ParseSchedWaking(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kSchedProcessFreeFieldNumber: {
+      case FtraceEvent::kSchedProcessFreeFieldNumber: {
         ParseSchedProcessFree(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kCpuFrequencyFieldNumber: {
+      case FtraceEvent::kCpuFrequencyFieldNumber: {
         ParseCpuFreq(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kGpuFrequencyFieldNumber: {
+      case FtraceEvent::kGpuFrequencyFieldNumber: {
         ParseGpuFreq(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kCpuIdleFieldNumber: {
+      case FtraceEvent::kCpuIdleFieldNumber: {
         ParseCpuIdle(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kPrintFieldNumber: {
+      case FtraceEvent::kPrintFieldNumber: {
         ParsePrint(cpu, ts, pid, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kZeroFieldNumber: {
+      case FtraceEvent::kZeroFieldNumber: {
         ParseZero(cpu, ts, pid, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kRssStatFieldNumber: {
+      case FtraceEvent::kRssStatFieldNumber: {
         ParseRssStat(ts, pid, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kIonHeapGrowFieldNumber: {
+      case FtraceEvent::kIonHeapGrowFieldNumber: {
         ParseIonHeapGrowOrShrink(ts, pid, data, true);
         break;
       }
-      case protos::pbzero::FtraceEvent::kIonHeapShrinkFieldNumber: {
+      case FtraceEvent::kIonHeapShrinkFieldNumber: {
         ParseIonHeapGrowOrShrink(ts, pid, data, false);
         break;
       }
-      case protos::pbzero::FtraceEvent::kSignalGenerateFieldNumber: {
+      case FtraceEvent::kSignalGenerateFieldNumber: {
         ParseSignalGenerate(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kSignalDeliverFieldNumber: {
+      case FtraceEvent::kSignalDeliverFieldNumber: {
         ParseSignalDeliver(ts, pid, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kLowmemoryKillFieldNumber: {
+      case FtraceEvent::kLowmemoryKillFieldNumber: {
         ParseLowmemoryKill(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kOomScoreAdjUpdateFieldNumber: {
+      case FtraceEvent::kOomScoreAdjUpdateFieldNumber: {
         ParseOOMScoreAdjUpdate(ts, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kMmEventRecordFieldNumber: {
+      case FtraceEvent::kMmEventRecordFieldNumber: {
         ParseMmEventRecord(ts, pid, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kSysEnterFieldNumber: {
+      case FtraceEvent::kSysEnterFieldNumber: {
         ParseSysEvent(ts, pid, true, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kSysExitFieldNumber: {
+      case FtraceEvent::kSysExitFieldNumber: {
         ParseSysEvent(ts, pid, false, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kTaskNewtaskFieldNumber: {
+      case FtraceEvent::kTaskNewtaskFieldNumber: {
         ParseTaskNewTask(ts, pid, data);
         break;
       }
-      case protos::pbzero::FtraceEvent::kTaskRenameFieldNumber: {
+      case FtraceEvent::kTaskRenameFieldNumber: {
         ParseTaskRename(data);
         break;
       }
