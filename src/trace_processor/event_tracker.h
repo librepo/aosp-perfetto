@@ -58,6 +58,13 @@ class EventTracker {
                               int32_t next_prio,
                               StringId next_comm_id);
 
+  // This method is called when parsing a sched_waking encoded in the compact
+  // format. Note that the default encoding is handled via |PushInstant|.
+  void PushSchedWakingCompact(uint32_t cpu,
+                              int64_t ts,
+                              uint32_t wakee_pid,
+                              int32_t target_cpu);
+
   // This method is called when a counter event is seen in the trace.
   virtual RowId PushCounter(int64_t timestamp,
                             double value,
@@ -141,6 +148,10 @@ class EventTracker {
   static constexpr uint8_t kSchedSwitchMaxFieldId = 7;
   std::array<StringId, kSchedSwitchMaxFieldId + 1> sched_switch_field_ids_;
   StringId sched_switch_id_;
+
+  static constexpr uint8_t kSchedWakingMaxFieldId = 5;
+  std::array<StringId, kSchedWakingMaxFieldId + 1> sched_waking_field_ids_;
+  StringId sched_waking_id_;
 
   TraceProcessorContext* const context_;
 };
