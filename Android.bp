@@ -630,6 +630,7 @@ cc_library_static {
     "src/tracing/trace_writer_base.cc",
     "src/tracing/tracing.cc",
     "src/tracing/track_event.cc",
+    "src/tracing/track_event_category_registry.cc",
     "src/tracing/virtual_destructors.cc",
   ],
   shared_libs: [
@@ -1090,6 +1091,7 @@ cc_test {
     "src/tracing/core/tracing_service_state.cc",
     "src/tracing/core/virtual_destructors.cc",
     "src/tracing/data_source.cc",
+    "src/tracing/internal/api_integrationtest_module.cc",
     "src/tracing/internal/in_process_tracing_backend.cc",
     "src/tracing/internal/system_tracing_backend.cc",
     "src/tracing/internal/tracing_muxer_impl.cc",
@@ -1106,6 +1108,7 @@ cc_test {
     "src/tracing/trace_writer_base.cc",
     "src/tracing/tracing.cc",
     "src/tracing/track_event.cc",
+    "src/tracing/track_event_category_registry.cc",
     "src/tracing/virtual_destructors.cc",
     "test/end_to_end_integrationtest.cc",
     "test/fake_producer.cc",
