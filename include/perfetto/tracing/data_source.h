@@ -65,15 +65,25 @@ class PERFETTO_EXPORT DataSourceBase {
     // This is valid only within the scope of the OnSetup() call and must not
     // be retained.
     const DataSourceConfig* config = nullptr;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
   };
   virtual void OnSetup(const SetupArgs&);
 
-  class StartArgs {};
+  class StartArgs {
+   public:
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
+  };
   virtual void OnStart(const StartArgs&);
 
   class StopArgs {
    public:
     virtual ~StopArgs();
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
 
     // HandleAsynchronously() can optionally be called to defer the tracing
     // session stop and write tracing data just before stopping.
@@ -166,6 +176,8 @@ class DataSource : public DataSourceBase {
       return reinterpret_cast<IncrementalStateType*>(
           tls_inst_->incremental_state.get());
     }
+
+    uint32_t instance_index() const { return instance_index_; }
 
    private:
     friend class DataSource;

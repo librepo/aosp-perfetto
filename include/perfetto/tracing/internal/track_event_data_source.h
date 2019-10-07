@@ -41,26 +41,16 @@ class TrackEventDataSource
     : public DataSource<TrackEventDataSource, TrackEventIncrementalState> {
  public:
   void OnSetup(const SetupArgs&) override;
-  void OnStart(const StartArgs&) override;
+  void OnStart(const StartArgs&) override {}
   void OnStop(const StopArgs&) override;
 
- private:
-  friend class perfetto::TrackEvent;
-
-  static void WriteEvent(const char* category,
-                         const char* name,
-                         perfetto::protos::pbzero::TrackEvent::Type type) {
-    Trace([category, name, type](TraceContext ctx) {
-      WriteEventImpl(std::move(ctx), category, name, type);
-    });
-  }
-
   // Outlined to reduce binary size.
-  static void WriteEventImpl(TraceContext ctx,
-                             const char* category,
-                             const char* name,
-                             perfetto::protos::pbzero::TrackEvent::Type type);
+  static void WriteEvent(TraceContext ctx,
+                         const char* category,
+                         const char* name,
+                         perfetto::protos::pbzero::TrackEvent::Type type);
 
+ private:
   static void WriteSequenceDescriptors(
       internal::TrackEventDataSource::TraceContext*,
       uint64_t timestamp);
