@@ -81,18 +81,29 @@ uint64_t GetNameIidOrZero(std::unordered_map<const char*, uint64_t>& name_map,
 
 namespace internal {
 
+// static
+int TrackEventDataSource::s_instances = {};
+
 void TrackEventDataSource::OnSetup(const SetupArgs& args) {
+  uint32_t filter_mask = 0;
   g_category_registries.Iterate(
-      [&args](const TrackEventCategoryRegistry* registry) {
+      [&args, &filter_mask](const TrackEventCategoryRegistry* registry) {
         for (size_t i = 0; i < registry->category_count(); i++) {
           // TODO(skyostil): Support the full category config syntax instead of
           // just strict matching.
           if (args.config->legacy_config().empty() ||
               args.config->legacy_config() == registry->GetCategory(i)->name) {
             registry->EnableCategory(args.instance_index, i);
+            filter_mask |=
+                TrackEventCategoryRegistry::GetTracePointFilterCondition(i);
           }
         }
       });
+  SetTracePointFilterBits(filter_mask);
+}
+
+void TrackEventDataSource::OnStart(const StartArgs&) {
+  s_instances++;
 }
 
 void TrackEventDataSource::OnStop(const StopArgs& args) {
@@ -101,6 +112,14 @@ void TrackEventDataSource::OnStop(const StopArgs& args) {
         for (size_t i = 0; i < registry->category_count(); i++)
           registry->DisableCategory(args.instance_index, i);
       });
+
+  --s_instances;
+  PERFETTO_DCHECK(s_instances >= 0);
+
+  // If this was the last active track event tracing session, we can clear the
+  // trace point filter fast path mask.
+  if (!s_instances)
+    ClearTracePointFilterBits();
 }
 
 // static

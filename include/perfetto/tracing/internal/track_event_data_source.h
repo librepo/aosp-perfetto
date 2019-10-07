@@ -41,7 +41,7 @@ class TrackEventDataSource
     : public DataSource<TrackEventDataSource, TrackEventIncrementalState> {
  public:
   void OnSetup(const SetupArgs&) override;
-  void OnStart(const StartArgs&) override {}
+  void OnStart(const StartArgs&) override;
   void OnStop(const StopArgs&) override;
 
   // Outlined to reduce binary size.
@@ -54,6 +54,8 @@ class TrackEventDataSource
   static void WriteSequenceDescriptors(
       internal::TrackEventDataSource::TraceContext*,
       uint64_t timestamp);
+
+  static int s_instances;
 };
 
 }  // namespace internal
