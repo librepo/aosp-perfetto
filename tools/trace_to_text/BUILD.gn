@@ -146,6 +146,8 @@ source_set("common") {
     "main.cc",
     "symbolize_profile.cc",
     "symbolize_profile.h",
+    "trace_to_json.cc",
+    "trace_to_json.h",
     "trace_to_profile.cc",
     "trace_to_profile.h",
     "trace_to_systrace.cc",
@@ -168,7 +170,7 @@ source_set("lite") {
   ]
 }
 
-# Full traget for the host. Depends on libprotobuf-full.
+# Full target for the host. Depends on libprotobuf-full.
 source_set("full") {
   testonly = true
   deps = [
