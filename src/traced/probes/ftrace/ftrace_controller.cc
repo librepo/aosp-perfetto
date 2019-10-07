@@ -75,9 +75,15 @@ constexpr size_t kParsingBufferSizePages = 32;
 
 static_assert(kParsingBufferSizePages *
                       (base::kPageSize /
-                       CompactSchedBundleState::kMinSupportedSchedSwitchSize) <=
-                  CompactSchedBundleState::kMaxElements,
-              "insufficient compact_sched buffer capacity");
+                       CompactSchedSwitchBuffer::kMinSupportedEventSize) <=
+                  CompactSchedSwitchBuffer::kMaxElements,
+              "insufficient sched_switch compact buffer capacity");
+
+static_assert(kParsingBufferSizePages *
+                      (base::kPageSize /
+                       CompactSchedWakingBuffer::kMinSupportedEventSize) <=
+                  CompactSchedWakingBuffer::kMaxElements,
+              "insufficient sched_waking compact buffer capacity");
 
 uint32_t ClampDrainPeriodMs(uint32_t drain_period_ms) {
   if (drain_period_ms == 0) {
