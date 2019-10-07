@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "37d5f657_34234783",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-07T21:20:13Z",
+      "side": 1,
+      "message": "1. We don\u0027t care about cross-compiling on mac (in the actual sense), so whatever happens there I don\u0027t really care too much.\n\n2. Gen_amalgamated instead is important (also from mac, because some dev work on mac, me being one of them). Instead of having a sepcial case for mac can we make it conditional on is_perfetto_build_generator. The code becomes more self-explanatory that way IMHO.\n\nAlso we should not set any cross-compiler / --target for is_perfetto_build_generator (but in reality I thionk the generator doesn\u0027t really care about compiler flags).\nSo as long as no code diff is produced by the gen_amalgamated I\u0027m fine.\n\nIMHO the best thing to do, if it JustWorks, might be turning line 94 to\n\n- if (is_cross_compiling)\n+ if (is_cross_compiling || is_perfetto_build_generator)\n\nYou\u0027ll need to include perfetto.gni in the top",
+      "parentUuid": "7a172069_7b71d5c3",
+      "revId": "57fb547e8c745b06a22679e9688c054d153a6093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2dd1afb_2aaf4ead",
         "filename": "tools/gen_amalgamated",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "57fb547e8c745b06a22679e9688c054d153a6093",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0681f83c_40dc3c83",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-07T21:20:13Z",
+      "side": 1,
+      "message": "Ack. Can you also move the if +  print outside of the try?? So it fails we know what it was doin",
+      "parentUuid": "d2dd1afb_2aaf4ead",
+      "revId": "57fb547e8c745b06a22679e9688c054d153a6093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
