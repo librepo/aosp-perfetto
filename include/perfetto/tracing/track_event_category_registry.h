@@ -168,6 +168,25 @@ class TrackEventCategoryRegistry {
     return CategoryIndex;
   }
 
+  // A fast path for checking if a category is enabled or not based on the
+  // (process-wide) trace point filter state. This can return a false positive
+  // if the trace category is beyond the range that is reserved for fast lookup.
+  template <size_t category_index>
+  static constexpr bool IsTracePointMaybeEnabled(uint32_t state) {
+    return (state & GetTracePointFilterCondition(category_index)) ==
+           GetTracePointFilterCondition(category_index);
+  }
+
+  // Compute the trace point filter bit which is set if tracing is enabled for
+  // |category_index| or 0 if the index is too high.
+  static constexpr uint32_t GetTracePointFilterCondition(
+      size_t category_index) {
+    return category_index <
+                   internal::DataSourceStaticState::kTracePointFilterBitSize
+               ? (1u << category_index)
+               : 0;
+  }
+
   // Check if tracing of a category is enabled for a given track event data
   // source instance.
   bool IsCategoryEnabled(uint32_t instance_index, size_t category_index) const {

@@ -93,16 +93,25 @@ struct DataSourceStateStorage {
 
 // Per-DataSource-type global state.
 struct DataSourceStaticState {
+  static constexpr size_t kTracePointFilterBitShift =
+      internal::kMaxDataSourceInstances;
+  static constexpr size_t kTracePointFilterBitSize =
+      sizeof(uint32_t) * 8 - kTracePointFilterBitShift;
+
   uint32_t index =
       kMaxDataSources;  // Unique ID, assigned at registration time.
 
   // A bitmap that tells about the validity of each |instances| entry. When the
   // i-th bit of the bitmap it's set, instances[i] is valid.
+  // After the first kMaxDataSourceInstances bits, the bitmap can store
+  // arbitrary per-data source filter state. See
+  // DataSource::SetTracePointFilterBits().
   std::atomic<uint32_t> valid_instances{};
   std::array<DataSourceStateStorage, kMaxDataSourceInstances> instances{};
 
   // Can be used with a cached |valid_instances| bitmap.
   DataSourceState* TryGetCached(uint32_t cached_bitmap, size_t n) {
+    PERFETTO_DCHECK(n < kMaxDataSourceInstances);
     return cached_bitmap & (1 << n)
                ? reinterpret_cast<DataSourceState*>(&instances[n])
                : nullptr;
@@ -115,6 +124,10 @@ struct DataSourceStaticState {
   void CompilerAsserts() {
     static_assert(sizeof(valid_instances.load()) * 8 >= kMaxDataSourceInstances,
                   "kMaxDataSourceInstances too high");
+    static_assert(
+        sizeof(valid_instances.load()) * 8 ==
+            kTracePointFilterBitSize + internal::kMaxDataSourceInstances,
+        "Trace point filter size is incorrect");
   }
 };
 

@@ -61,6 +61,8 @@
             std::move(ctx),                                                  \
             kCategoryRegistry.GetCategory(kCategoryIndex)->name, event_name, \
             ::perfetto::protos::pbzero::TrackEvent::event_phase);            \
-      })
+      }, /* A filter function for quickly rejecting disabled categories. */  \
+      &::perfetto::TrackEventCategoryRegistry::IsTracePointMaybeEnabled<     \
+          PERFETTO_CATEGORY_INDEX(category)>)
 
 #endif  // INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_MACROS_H_
