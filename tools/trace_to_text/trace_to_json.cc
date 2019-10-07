@@ -16,6 +16,8 @@
 
 #include "tools/trace_to_text/trace_to_json.h"
 
+#include <cstdio>
+
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/trace_processor.h"
 #include "tools/trace_to_text/utils.h"
@@ -26,12 +28,54 @@ namespace trace_to_text {
 namespace {
 
 const char kTraceHeader[] = R"({
-  "traceEvents": [
+  "traceEvents": [],
 )";
 
 const char kTraceFooter[] = R"(\n",
   "controllerTraceDataKey": "systraceController"
 })";
+
+bool ExportUserspaceEvents(trace_processor::TraceProcessor* tp,
+                           TraceWriter* writer) {
+  fprintf(stderr, "Converting userspace events%c", kProgressChar);
+  fflush(stderr);
+
+  // Write userspace trace to a temporary file.
+  // TODO(eseckler): Support streaming the result out of TP directly instead.
+  constexpr char kTempFileName[] = "/tmp/trace_to_json_userspace_trace.json";
+  char query[100];
+  sprintf(query, "select export_json(\"%s\")", kTempFileName);
+  auto it = tp->ExecuteQuery(query);
+
+  // We don't expect a result from above query, but have to check for errors.
+  while (it.Next()) {
+  }
+  auto status = it.Status();
+  if (!status.ok()) {
+    PERFETTO_ELOG("Could not convert userspace events: %s", status.c_message());
+    return false;
+  }
+
+  FILE* source = fopen(kTempFileName, "r");
+  if (!source) {
+    PERFETTO_ELOG("Could not convert userspace events: Couldn't open file %s",
+                  kTempFileName);
+    return false;
+  }
+
+  char buf[BUFSIZ];
+  size_t size;
+  while ((size = fread(buf, sizeof(char), BUFSIZ, source)) > 0) {
+    // Skip writing the closing brace since we'll append system trace data.
+    if (feof(source))
+      size--;
+    writer->Write(buf, size);
+  }
+
+  fclose(source);
+  remove(kTempFileName);
+  return true;
+}
 
 }  // namespace
 
@@ -50,13 +94,12 @@ int TraceToJson(std::istream* input,
     return 1;
   tp->NotifyEndOfFile();
 
-  trace_writer->Write(kTraceHeader);
-
-  // TODO(eseckler): support userspace event conversion.
-  fprintf(stderr, "Converting userspace events%c", kProgressChar);
-  fflush(stderr);
-
-  trace_writer->Write("],\n");
+  // TODO(eseckler): Support truncation of userspace event data.
+  if (ExportUserspaceEvents(tp.get(), trace_writer.get())) {
+    trace_writer->Write(",\n");
+  } else {
+    trace_writer->Write(kTraceHeader);
+  }
 
   int ret = ExtractSystrace(tp.get(), trace_writer.get(),
                             /*wrapped_in_json=*/true, truncate_keep);
