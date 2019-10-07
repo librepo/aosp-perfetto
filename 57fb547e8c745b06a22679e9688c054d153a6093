@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a172069_7b71d5c3",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-07T15:13:11Z",
+      "side": 1,
+      "message": "Adding the `target_os \u003d\u003d \"mac\"` here isn\u0027t great as you can\u0027t really cross compile for mac (well you sorta can with https://github.com/tpoechtrager/osxcross) but this case hits when we to `tools/gen_amalgamated --gn_args\u003d\u0027--target_os\u003d\"mac\"\u0027\n\nDepends what you want to do about that case as we\u0027re not *really* cross-compiling.",
+      "revId": "57fb547e8c745b06a22679e9688c054d153a6093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2dd1afb_2aaf4ead",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-07T15:13:11Z",
+      "side": 1,
+      "message": "This needs to be outside the try/finally as we do shutil.rmtree(out) in the finally block",
+      "revId": "57fb547e8c745b06a22679e9688c054d153a6093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
