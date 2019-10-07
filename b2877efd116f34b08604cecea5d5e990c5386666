@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95b05780_b16a966b",
+        "filename": "tools/trace_to_text/trace_to_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-07T13:13:50Z",
+      "side": 1,
+      "message": "nit: prefer stdio.h for consistency with the rest of trace processor.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "b2877efd116f34b08604cecea5d5e990c5386666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411ef5d7_34d0e80a",
+        "filename": "tools/trace_to_text/trace_to_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-07T13:13:50Z",
+      "side": 1,
+      "message": "nit: base::TempFile?",
+      "range": {
+        "startLine": 44,
+        "startChar": 77,
+        "endLine": 45,
+        "endChar": 77
+      },
+      "revId": "b2877efd116f34b08604cecea5d5e990c5386666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52340383_3d429e1f",
+        "filename": "tools/trace_to_text/trace_to_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-07T13:13:50Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need a while loop - just check if it.Next() returns false and then check status.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "b2877efd116f34b08604cecea5d5e990c5386666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f41a507_45f107fa",
+        "filename": "tools/trace_to_text/trace_to_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-07T13:13:50Z",
+      "side": 1,
+      "message": "nit: base::ScopedFile",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "b2877efd116f34b08604cecea5d5e990c5386666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
