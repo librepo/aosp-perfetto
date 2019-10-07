@@ -28,7 +28,7 @@ def call(cmd, *args):
   command = [path] + list(args)
   print('Running:', ' '.join(quote(c) for c in command))
   try:
-    return subprocess.check_output(command, cwd=ROOT_DIR)
+    return subprocess.check_output(command, cwd=ROOT_DIR).decode()
   except subprocess.CalledProcessError as e:
     assert False, 'Command: {} failed'.format(' '.join(command))
 
