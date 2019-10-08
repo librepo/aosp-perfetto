@@ -152,7 +152,7 @@ TEST_F(TraceProcessorIntegrationTest, DISABLED_Clusterfuzz14767) {
   ASSERT_TRUE(LoadTrace("clusterfuzz_14767", 100).ok());
 }
 
-TEST_F(TraceProcessorIntegrationTest, DISABLED_Clusterfuzz14799) {
+TEST_F(TraceProcessorIntegrationTest, Clusterfuzz14799) {
   ASSERT_TRUE(LoadTrace("clusterfuzz_14799", 100).ok());
 }
 
