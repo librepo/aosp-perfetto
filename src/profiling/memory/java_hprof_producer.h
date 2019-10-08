@@ -28,9 +28,11 @@
 #include "perfetto/ext/tracing/ipc/producer_ipc_client.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
-#include "src/profiling/memory/java_hprof_config.h"
 
 namespace perfetto {
+
+class JavaHprofConfig;
+
 namespace profiling {
 
 class JavaHprofProducer : public Producer {
@@ -67,7 +69,7 @@ class JavaHprofProducer : public Producer {
   struct DataSource {
     DataSourceInstanceID id;
     std::set<pid_t> pids;
-    JavaHprofConfig config;
+    std::unique_ptr<JavaHprofConfig> config;
   };
 
   void ConnectService();

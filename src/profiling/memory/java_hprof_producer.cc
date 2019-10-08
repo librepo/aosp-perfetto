@@ -19,6 +19,7 @@
 #include <signal.h>
 
 #include "perfetto/ext/tracing/core/trace_writer.h"
+#include "protos/perfetto/config/profiling/java_hprof_config.gen.h"
 #include "src/profiling/memory/proc_utils.h"
 
 namespace perfetto {
@@ -76,13 +77,13 @@ void JavaHprofProducer::SetupDataSource(DataSourceInstanceID id,
     PERFETTO_DFATAL_OR_ELOG("Duplicate data source: %" PRIu64, id);
     return;
   }
-  JavaHprofConfig config;
-  config.ParseRawProto(ds_config.java_hprof_config_raw());
+  std::unique_ptr<JavaHprofConfig> config;
+  config->ParseRawProto(ds_config.java_hprof_config_raw());
   DataSource ds;
   ds.id = id;
-  for (uint64_t pid : config.pid())
+  for (uint64_t pid : config->pid())
     ds.pids.emplace(static_cast<pid_t>(pid));
-  auto normalized_cmdlines = NormalizeCmdlines(config.process_cmdline());
+  auto normalized_cmdlines = NormalizeCmdlines(config->process_cmdline());
   FindPidsForCmdlines(normalized_cmdlines, &ds.pids);
   ds.config = std::move(config);
   data_sources_.emplace(id, std::move(ds));
