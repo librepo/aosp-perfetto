@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b3a115e0_76d1e644",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-08T10:22:33Z",
+      "side": 1,
+      "message": "Hmm it\u0027s a bit weird that this is exposed to the public interface.\nUsers shouldn\u0027t event know the fact that data sources are stored in some array vs being heap allocated",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2a9169b_b512e284",
         "filename": "include/perfetto/tracing/internal/track_event_macros.h",
         "patchSetId": 14
@@ -94,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "4258358d_41ebdc95",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-08T10:22:33Z",
+      "side": 1,
+      "message": "when are people supposed to \"call\" this? Once per transslation unit? Or once per category registry (e.g. once per chrome, once per v8)?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86e072f8_a8c5b21b",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 14
@@ -156,6 +202,75 @@
         "startChar": 41,
         "endLine": 62,
         "endChar": 19
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a225d760_740ee4f0",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-08T10:22:33Z",
+      "side": 1,
+      "message": "I like this pattern. Pragmatically is what we need  in chrome and v8. But maybe the name should change to \"Update()\"? Initialize seems something that can be called only once.",
+      "range": {
+        "startLine": 62,
+        "startChar": 21,
+        "endLine": 63,
+        "endChar": 52
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5fd6f7_2565d051",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-08T10:22:33Z",
+      "side": 1,
+      "message": "hmm this pattern might be quite limiting in future.\nFor instance, say that at some point you figure you want to create an enum out of the categories, AFAIK you can\u0027t un-string arugments from macros.\nOr even just having to create a storage definition for ODR-use. \n\nIMHO the pattern we used in https://android-review.googlesource.com/c/platform/external/perfetto/+/1133347 is slightly more verbose but way more future proof",
+      "range": {
+        "startLine": 32,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295a2014_68e937ee",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-08T10:22:33Z",
+      "side": 1,
+      "message": "imho this should go under perfetto::internal namespace, unless we are exposing this class to anybody (without using macros or other public accessors)",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 24
       },
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -248,6 +363,29 @@
         "startChar": 26,
         "endLine": 140,
         "endChar": 45
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "598aa099_d1731a86",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-08T10:22:33Z",
+      "side": 1,
+      "message": "might be nice to tell the name. Not sure if it\u0027s easy to plumb though.",
+      "range": {
+        "startLine": 166,
+        "startChar": 19,
+        "endLine": 166,
+        "endChar": 57
       },
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
