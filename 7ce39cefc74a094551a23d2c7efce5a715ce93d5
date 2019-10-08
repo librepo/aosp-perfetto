@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5605633b_f38eddca",
+        "filename": "include/perfetto/trace_processor/read_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-08T16:25:43Z",
+      "side": 1,
+      "message": "#include \u003cfunctional\u003e to remove the compile errors?",
+      "revId": "7ce39cefc74a094551a23d2c7efce5a715ce93d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4eb233c_6b08c873",
+        "filename": "include/perfetto/trace_processor/read_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-08T16:25:43Z",
+      "side": 1,
+      "message": "const std::function\u003cvoid(uint64_t parsed_size)\u003e\u0026 to avoid the copy of a lambda?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "7ce39cefc74a094551a23d2c7efce5a715ce93d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8c6074_cf00a1a8",
+        "filename": "include/perfetto/trace_processor/read_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-08T16:25:43Z",
+      "side": 1,
+      "message": "nit: {} is clearer",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 31,
+        "endChar": 73
+      },
+      "revId": "7ce39cefc74a094551a23d2c7efce5a715ce93d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da7050f_805cf605",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-08T16:25:43Z",
+      "side": 1,
+      "message": "not: read_status.ok()",
+      "range": {
+        "startLine": 869,
+        "startChar": 19,
+        "endLine": 869,
+        "endChar": 28
+      },
+      "revId": "7ce39cefc74a094551a23d2c7efce5a715ce93d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
