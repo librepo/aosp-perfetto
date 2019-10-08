@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "149c4c18_71d2a977",
+        "filename": "ui/src/tracks/process_scheduling/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-08T10:16:30Z",
+      "side": 1,
+      "message": "drive-by: would be nice if we had a pattern for null vs undefined (maybe we do and I am not aware of).\nEvery time I have to think about null vs undefined i panic.",
+      "range": {
+        "startLine": 41,
+        "startChar": 29,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "df591bdcfcd7bfe2f453a24146a5a33cead9e4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
