@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03759693_144a3f26",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:03:01Z",
+      "side": 1,
+      "message": "pre-existing: should this be |static_state_|?",
+      "range": {
+        "startLine": 218,
+        "startChar": 40,
+        "endLine": 218,
+        "endChar": 55
+      },
+      "revId": "6d38fb07a3698cb30bc8a0d1f883a46257c104db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9775ccd8_ff675ee4",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:03:01Z",
+      "side": 1,
+      "message": "3. Optionally, arbitrary per-data source filter state after the first kMaxDataSourceInstances bits.\n\n(or sth like this?)",
+      "revId": "6d38fb07a3698cb30bc8a0d1f883a46257c104db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4e88f2_1a98e2ed",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:03:01Z",
+      "side": 1,
+      "message": "hmm.. having this in OnSetup and s_instances++ in OnStart can lead to trouble, I think.\n\nConsider, e.g.:\n\nSession A: OnSetup -\u003e set bits  [s_instances: 0]\nSession B: OnSetup -\u003e set bits  [s_instances: 0]\nSession B: OnStart              [s_instances: 1]\nSession B: OnStop -\u003e clear bits [s_instances: 0]\nSession A: OnStart ... now no bits are set anymore even though they should be\n\nShould we move enabling categories into OnStart instead?",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "6d38fb07a3698cb30bc8a0d1f883a46257c104db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
