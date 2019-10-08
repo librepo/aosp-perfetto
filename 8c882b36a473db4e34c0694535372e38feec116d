@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "282b8936_07104a36",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-08T16:20:50Z",
+      "side": 1,
+      "message": "We\u0027ll leave it for now and change later if it turns up to be slow.",
+      "parentUuid": "6b84a56e_7e481b33",
+      "range": {
+        "startLine": 162,
+        "startChar": 51,
+        "endLine": 162,
+        "endChar": 60
+      },
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "862b38ad_f459e0d3",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 4
@@ -332,6 +356,24 @@
       "revId": "8c882b36a473db4e34c0694535372e38feec116d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdda5d7d_3881fd4e",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-08T16:20:50Z",
+      "side": 1,
+      "message": "We\u0027ll pass unit for the total size so it\u0027s not hard coded in text.",
+      "parentUuid": "275e9634_31426ae4",
+      "revId": "8c882b36a473db4e34c0694535372e38feec116d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

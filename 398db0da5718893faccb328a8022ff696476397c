@@ -16,6 +16,24 @@
       "revId": "398db0da5718893faccb328a8022ff696476397c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "178a2e27_38f77e60",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-08T16:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa1458d_1f9c9588",
+      "revId": "398db0da5718893faccb328a8022ff696476397c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
