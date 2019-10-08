@@ -79,7 +79,7 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
 void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   connected_ = false;
-  PERFETTO_DFATAL("Producer::OnDisconnect not implemented");  // TODO.
+  PERFETTO_DFATAL_OR_ELOG("Connection to traced lost.");  // TODO.
 }
 
 void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
