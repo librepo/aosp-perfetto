@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37868bcb_e7b31492",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit:",
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "919b05d7_8cdbbf29",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit: Think there are some extra chars (` and ;x`)",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6da437_90ff950a",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit:\nprivate hoveredCallsite?: CallsiteInfo;",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e51574_16ebfef3",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit:\nprivate clickedCallsite?: CallsiteInfo;",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 62
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a8cc22_674d261b",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "It might be better to follow the early return pattern here:\n\nif (currentY \u003e height) {\n  break;\n}\nif (parentNode \u003d\u003d\u003d undefined) {\n  continue;\n}\nif (clickedNode !\u003d\u003d undefined \u0026\u0026 blah) {\n  continue;\n}\n\n// ...rest of code\n\n\nthat would avoid some of the deep nesting.\n\nhttps://blog.timoxley.com/post/47041269194/avoid-else-return-early",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 39
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f33bde_8fdededf",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit: determine should we -\u003e determine if we should",
+      "range": {
+        "startLine": 143,
+        "startChar": 43,
+        "endLine": 143,
+        "endChar": 49
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8348925e_babab8b1",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit: naming: Maybe shouldDraw, isFullWidth, isGreyedOut.\n\nparentWidth sounds like it should be a number and isDrawing sounds like a global property (are we drawing the prrofile or not)",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 23
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ee2ea0_55dd0ade",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "\u0026\u0026 clickedNode !\u003d\u003d undefined\n\nThat would avoid the ! below.",
+      "range": {
+        "startLine": 147,
+        "startChar": 39,
+        "endLine": 147,
+        "endChar": 40
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f15608_2ce77f86",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "If you do this as:\n\nconst xStarts \u003d this.xStartsPerDepth.get(value.depth);\nif (xStarts \u003d\u003d\u003d undefined) {\n  this.xStartsPerDepth.set(value.depth, [currentX]);\n} else {\n  xStarts.push(currentX);\n}\n\nyou can avoid the !",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b28452b_3cb8477e",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit: string",
+      "range": {
+        "startLine": 254,
+        "startChar": 45,
+        "endLine": 254,
+        "endChar": 47
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e65d23_05f80c7f",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit: return type",
+      "range": {
+        "startLine": 280,
+        "startChar": 51,
+        "endLine": 280,
+        "endChar": 52
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b1d73d_6fc3ca32",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit : return type",
+      "range": {
+        "startLine": 293,
+        "startChar": 52,
+        "endLine": 293,
+        "endChar": 53
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3c08cc_335a6b10",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "fyi: :)",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 63
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37346ac3_3ac5cfda",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "Instead of \n\nclass Foo {\n bar: Bar|undefined;\n}\n\nyou can do:\n\nclass Foo {\n bar?: Bar;\n}\n\nWhich means the same but is a bit of a shortcut",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aa902bf_c0423721",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af818f6a_fcbbca0d",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 40,
+        "startChar": 56,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d97803_b30c18e2",
+        "filename": "ui/src/frontend/heap_dump_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T13:52:55Z",
+      "side": 1,
+      "message": "What are these for?",
+      "range": {
+        "startLine": 68,
+        "startChar": 70,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "96c4e8afb5dcbd010597416fd42faff2170ca5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
