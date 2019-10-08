@@ -44,6 +44,10 @@
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
+namespace internal {
+class TracingMuxerImpl;
+class TrackEventDataSource;
+}  // namespace internal
 
 class DataSourceConfig;
 
@@ -65,10 +69,24 @@ class PERFETTO_EXPORT DataSourceBase {
     // This is valid only within the scope of the OnSetup() call and must not
     // be retained.
     const DataSourceConfig* config = nullptr;
+
+   private:
+    friend class internal::TracingMuxerImpl;
+    friend class internal::TrackEventDataSource;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
   };
   virtual void OnSetup(const SetupArgs&);
 
-  class StartArgs {};
+  class StartArgs {
+   private:
+    friend class internal::TracingMuxerImpl;
+    friend class internal::TrackEventDataSource;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
+  };
   virtual void OnStart(const StartArgs&);
 
   class StopArgs {
@@ -94,6 +112,13 @@ class PERFETTO_EXPORT DataSourceBase {
     // other words, it is fine to accidentally hold onto this closure for too
     // long but, if that happens, some tracing data will be lost.
     virtual std::function<void()> HandleStopAsynchronously() const = 0;
+
+   private:
+    friend class internal::TracingMuxerImpl;
+    friend class internal::TrackEventDataSource;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
   };
   virtual void OnStop(const StopArgs&);
 };
@@ -167,6 +192,8 @@ class DataSource : public DataSourceBase {
           tls_inst_->incremental_state.get());
     }
 
+    uint32_t internal_instance_index() const { return instance_index_; }
+
    private:
     friend class DataSource;
     TraceContext(internal::DataSourceInstanceThreadLocalState* tls_inst,
@@ -187,13 +214,20 @@ class DataSource : public DataSourceBase {
   // The lambda can be called more than once per Trace() call, in the case of
   // concurrent tracing sessions (or even if the data source is instantiated
   // twice within the same trace config).
-  template <typename Lambda>
-  static void Trace(Lambda tracing_fn) {
+  //
+  // |should_trace| is an optional early-out filter function which is called
+  // after we have determined that at least one data source instance is active
+  // but before the TraceContext is initialized. If that function returns false,
+  // the trace point is exited without emitting any data.
+  template <typename Lambda, typename Filter = bool (*)()>
+  static void Trace(
+      Lambda tracing_fn,
+      Filter should_trace = [] { return true; }) {
     constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
 
     // |instances| is a per-class bitmap that tells:
     // 1. If the data source is enabled at all.
-    // 2. The index of the slot within |valid_instances| that holds the instance
+    // 2. The index of the slot within |static_state_| that holds the instance
     //    state. In turn this allows to map the data source to the tracing
     //    session and buffers.
     // memory_order_relaxed is okay because:
@@ -205,7 +239,7 @@ class DataSource : public DataSourceBase {
 
     // This is the tracing fast-path. Bail out immediately if tracing is not
     // enabled (or tracing is enabled but not for this data source).
-    if (PERFETTO_LIKELY(!instances))
+    if (PERFETTO_LIKELY(!instances || !should_trace()))
       return;
 
     // TODO(primiano): all the stuff below should be outlined. Or at least

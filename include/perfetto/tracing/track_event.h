@@ -19,7 +19,39 @@
 
 #include "perfetto/base/time.h"
 #include "perfetto/tracing/internal/track_event_data_source.h"
+#include "perfetto/tracing/internal/track_event_macros.h"
+#include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+
+// This file contains a set of macros designed for instrumenting applications
+// with track event trace points. While the underlying TrackEvent API can also
+// be used directly, doing so efficiently requires some care (e.g., to avoid
+// evaluating arguments while tracing is disabled). These types of optimizations
+// are abstracted away by the macros below.
+
+// Initializes the track event data source with the categories from the
+// current category namespace. This should be called once for each category
+// registry. See PERFETTO_DEFINE_CATEGORIES.
+#define PERFETTO_TRACK_EVENT_REGISTER() \
+  ::perfetto::TrackEvent::Register(     \
+      &::PERFETTO_CATEGORY_NAMESPACE::kPerfettoCategoryRegistry)
+
+// Begin a thread-scoped slice under |category| with the title |name|. Both
+// strings must be static constants. The track event is only recorded if
+// |category| is enabled for a tracing session.
+#define TRACE_EVENT_BEGIN(category, name) \
+  PERFETTO_INTERNAL_TRACK_EVENT(category, name, TYPE_SLICE_BEGIN)
+
+// End a thread-scoped slice under |category|.
+#define TRACE_EVENT_END(category) \
+  PERFETTO_INTERNAL_TRACK_EVENT(category, nullptr, TYPE_SLICE_END)
+
+// TODO(skyostil): Add arguments.
+// TODO(skyostil): Add scoped events.
+// TODO(skyostil): Add async events.
+// TODO(skyostil): Add flow events.
+// TODO(skyostil): Add instant events.
+// TODO(skyostil): Add counters.
 
 namespace perfetto {
 
@@ -27,38 +59,18 @@ namespace perfetto {
 // a timeline of its operation.
 class TrackEvent {
  public:
-  // Initializes the track event data source. Must be called before any other
-  // method on this class.
-  static void Initialize();
+  // Initializes the track event data source with |category_registry| defining
+  // the list of track event categories. Must be called before any other method
+  // on this class. Can be called multiple times to extend the set of registered
+  // categories. See PERFETTO_TRACK_EVENT_INITIALIZE.
+  static void Register(
+      const internal::TrackEventCategoryRegistry* category_registry);
 
   // Returns the current tracing clock in nanoseconds.
   static uint64_t GetTimeNs() {
     // TODO(skyostil): Consider using boot time where available.
     return static_cast<uint64_t>(perfetto::base::GetWallTimeNs().count());
   }
-
-  // Begin a slice on the current thread. |category| and |name| are free-form
-  // strings that describe the event. Both |category| and |name| must be
-  // statically allocated.
-  static void Begin(const char* category, const char* name) {
-    internal::TrackEventDataSource::WriteEvent(
-        category, name, perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_BEGIN);
-  }
-
-  // End a slice on the current thread.
-  static void End(const char* category) {
-    internal::TrackEventDataSource::WriteEvent(
-        category, nullptr,
-        perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_END);
-  }
-
-  // TODO(skyostil): Add per-category enable/disable.
-  // TODO(skyostil): Add arguments.
-  // TODO(skyostil): Add scoped events.
-  // TODO(skyostil): Add async events.
-  // TODO(skyostil): Add flow events.
-  // TODO(skyostil): Add instant events.
-  // TODO(skyostil): Add counters.
 
   static void Flush() {
     internal::TrackEventDataSource::Trace(
@@ -67,9 +79,5 @@ class TrackEvent {
 };
 
 }  // namespace perfetto
-
-PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(
-    perfetto::internal::TrackEventDataSource,
-    perfetto::internal::TrackEventIncrementalState);
 
 #endif  // INCLUDE_PERFETTO_TRACING_TRACK_EVENT_H_

@@ -503,6 +503,7 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
 
       DataSourceBase::SetupArgs setup_args;
       setup_args.config = &cfg;
+      setup_args.instance_index = i;
       internal_state->data_source->OnSetup(setup_args);
       return;
     }
@@ -525,9 +526,12 @@ void TracingMuxerImpl::StartDataSource(TracingBackendId backend_id,
     return;
   }
 
+  DataSourceBase::StartArgs start_args{};
+  start_args.instance_index = ds.instance_idx;
+
   std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
   ds.internal_state->trace_lambda_enabled = true;
-  ds.internal_state->data_source->OnStart(DataSourceBase::StartArgs{});
+  ds.internal_state->data_source->OnStart(start_args);
 }
 
 // Called by the service of one of the backends.
@@ -544,6 +548,7 @@ void TracingMuxerImpl::StopDataSource_AsyncBegin(
   }
 
   StopArgsImpl stop_args{};
+  stop_args.instance_index = ds.instance_idx;
   stop_args.async_stop_closure = [this, backend_id, instance_id] {
     // TracingMuxerImpl is long lived, capturing |this| is okay.
     // The notification closure can be moved out of the StopArgs by the
