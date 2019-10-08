@@ -70,6 +70,30 @@
       "revId": "df591bdcfcd7bfe2f453a24146a5a33cead9e4e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98379e18_17268a45",
+        "filename": "ui/src/tracks/process_scheduling/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T12:59:57Z",
+      "side": 1,
+      "message": "That\u0027s not the bug here though, and that kind of bug is often impossible in Typescript see: http://www.typescriptlang.org/play/index.html?ssl\u003d13\u0026ssc\u003d1\u0026pln\u003d12\u0026pc\u003d3#code/DYUwLgBAdgrswEMBGoByMC2SQCcBc0cwEAPoVrhALwQAsATANwBQzA9GxAMIJQDkkBAGchASwDmUCDCgATEADNRUELIhgA9oXjJQeZrB0oQ6CjmrS5i5apbtOPKcLGTtwA0V0nM2czUPAdqCQGAgAntimvgQy8koqamSwZhYMLMEQGgQA3hChEd5mAPwEyb4AvhbZzBC1eeGRPrgEAIwADAA0zOV2HNy8AhDOElIB6loaAA5gohpQCMD6+Y0p-kQsGgB0y4W+FgG9DrxDIiOWcTay+sw7UZQ0sdYJG9sNu-fnT7ZAA\n\nThe main thing to avoid is ever writing a type like:\n\nlet x: null|undefined|number \u003d 42;\n\nSo long as something is nullable xor undefinedable you avoid this.",
+      "parentUuid": "9b4c5530_319b104c",
+      "range": {
+        "startLine": 41,
+        "startChar": 29,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "df591bdcfcd7bfe2f453a24146a5a33cead9e4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
