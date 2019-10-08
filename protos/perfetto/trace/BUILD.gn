@@ -62,10 +62,6 @@ group("lite") {
 }
 
 perfetto_proto_library("non_minimal_@TYPE@") {
-  visibility = [
-    ":lite",
-    ":zero",
-  ]
   deps = [
     ":minimal_@TYPE@",
     "../config:@TYPE@",

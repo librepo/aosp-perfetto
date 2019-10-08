@@ -16,6 +16,7 @@ import("../../../../gn/perfetto.gni")
 import("../../../../gn/proto_library.gni")
 
 perfetto_proto_library("@TYPE@") {
+  # TODO this should be public_deps  # DNS
   deps = [
     "../../common:@TYPE@",
   ]

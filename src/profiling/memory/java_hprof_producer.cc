@@ -19,6 +19,7 @@
 #include <signal.h>
 
 #include "perfetto/ext/tracing/core/trace_writer.h"
+#include "protos/perfetto/config/profiling/java_hprof_config.gen.h"
 #include "src/profiling/memory/proc_utils.h"
 
 namespace perfetto {
@@ -76,15 +77,14 @@ void JavaHprofProducer::SetupDataSource(DataSourceInstanceID id,
     PERFETTO_DFATAL_OR_ELOG("Duplicate data source: %" PRIu64, id);
     return;
   }
-  JavaHprofConfig config;
-  config.ParseRawProto(ds_config.java_hprof_config_raw());
   DataSource ds;
+  ds.config.reset(new JavaHprofConfig());
+  ds.config->ParseRawProto(ds_config.java_hprof_config_raw());
   ds.id = id;
-  for (uint64_t pid : config.pid())
+  for (uint64_t pid : ds.config->pid())
     ds.pids.emplace(static_cast<pid_t>(pid));
-  auto normalized_cmdlines = NormalizeCmdlines(config.process_cmdline());
+  auto normalized_cmdlines = NormalizeCmdlines(ds.config->process_cmdline());
   FindPidsForCmdlines(normalized_cmdlines, &ds.pids);
-  ds.config = std::move(config);
   data_sources_.emplace(id, std::move(ds));
 }
 
@@ -96,7 +96,7 @@ void JavaHprofProducer::StartDataSource(DataSourceInstanceID id,
     return;
   }
   const DataSource& ds = it->second;
-  const auto continuous_dump_config = ds.config.continuous_dump_config();
+  const auto continuous_dump_config = ds.config->continuous_dump_config();
   uint32_t dump_interval = continuous_dump_config.dump_interval_ms();
   if (dump_interval) {
     auto weak_producer = weak_factory_.GetWeakPtr();
@@ -195,6 +195,10 @@ void JavaHprofProducer::OnDisconnect() {
       },
       connection_backoff_ms_);
 }
+
+JavaHprofProducer::DataSource::DataSource() = default;
+JavaHprofProducer::DataSource::~DataSource() = default;
+JavaHprofProducer::DataSource::DataSource(DataSource&&) = default;
 
 }  // namespace profiling
 }  // namespace perfetto
