@@ -22,6 +22,30 @@
       "revId": "df591bdcfcd7bfe2f453a24146a5a33cead9e4e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8197cdd_7fc17abd",
+        "filename": "ui/src/tracks/process_scheduling/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T11:57:00Z",
+      "side": 1,
+      "message": "Yeah :/ I try to keep it: undefined \u003d optional fields, null \u003d invalid\nWhich kind of fits with the Typescript ? syntax. Maybe we should bad null but I can see it being nice for SQL results etc.",
+      "parentUuid": "149c4c18_71d2a977",
+      "range": {
+        "startLine": 41,
+        "startChar": 29,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "df591bdcfcd7bfe2f453a24146a5a33cead9e4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
