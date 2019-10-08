@@ -21,7 +21,6 @@ import {globals} from './globals';
 import {Panel} from './panel';
 
 interface HeapDumpDetailsPanelAttrs {}
-
 export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
   private ts = 0;
   private pid = 0;
@@ -30,7 +29,7 @@ export class HeapDumpDetailsPanel extends Panel<HeapDumpDetailsPanelAttrs> {
     const heapDumpInfo = globals.heapDumpDetails;
     if (heapDumpInfo && heapDumpInfo.ts && heapDumpInfo.allocated &&
         heapDumpInfo.allocatedNotFreed && heapDumpInfo.tsNs &&
-        heapDumpInfo.pid) {
+        heapDumpInfo.pid && heapDumpInfo.flamegraphData) {
       this.ts = heapDumpInfo.tsNs;
       this.pid = heapDumpInfo.pid;
       return m(
