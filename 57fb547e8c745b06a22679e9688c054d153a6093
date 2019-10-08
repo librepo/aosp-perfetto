@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "abc91d37_82d93421",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-08T13:50:19Z",
+      "side": 1,
+      "message": "Perfect, didn\u0027t know about `is_perfetto_build_generator`, that is exactly what I needed! Thanks :)",
+      "parentUuid": "37d5f657_34234783",
+      "revId": "57fb547e8c745b06a22679e9688c054d153a6093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2dd1afb_2aaf4ead",
         "filename": "tools/gen_amalgamated",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Ack. Can you also move the if +  print outside of the try?? So it fails we know what it was doin",
       "parentUuid": "d2dd1afb_2aaf4ead",
+      "revId": "57fb547e8c745b06a22679e9688c054d153a6093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02efadf_d2f343c7",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-08T13:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0681f83c_40dc3c83",
       "revId": "57fb547e8c745b06a22679e9688c054d153a6093",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
