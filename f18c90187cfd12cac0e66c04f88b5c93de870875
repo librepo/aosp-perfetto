@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b640a67e_7194e000",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T16:40:40Z",
+      "side": 1,
+      "message": "This kind of hides the fact this class has to know about the current selection state to do it\u0027s job. It might be better to either say: \n\"this class handles selection\" or to push the selection up one level and have it be fully owned by the viewer page.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 70
+      },
+      "revId": "f18c90187cfd12cac0e66c04f88b5c93de870875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d81de83_be372850",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-08T16:40:40Z",
+      "side": 1,
+      "message": "Would it be possible to fold this into the one above? (updateDragSelection)? \nIt would be nice to avoid a third place that needs to check onTimeRangeBoundary which is a little weird here (we pass prevPx and currentPx and this code needs to work weather we meant to update the left or right edge)",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 58
+      },
+      "revId": "f18c90187cfd12cac0e66c04f88b5c93de870875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
