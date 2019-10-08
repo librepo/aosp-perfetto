@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7efccbd2_68bfb7cc",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Agreed -- made this private for now (also on the TraceContext -- although that can\u0027t be made fully private since the trace macro needs it.)",
+      "parentUuid": "b3a115e0_76d1e644",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a9169b_b512e284",
         "filename": "include/perfetto/tracing/internal/track_event_macros.h",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831ff22b_7b8e16a6",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "(Obsolete)",
+      "parentUuid": "c2a9169b_b512e284",
+      "range": {
+        "startLine": 42,
+        "startChar": 54,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f1da604_f2df42e1",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc6b9b8_f15a8359",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92e92d02_eaca2f7f",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e3fdf2_b180bf8b",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Whoops.",
+      "parentUuid": "92e92d02_eaca2f7f",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e4338329_3c9f85de",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5feaa62c_db3ddac8",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4258358d_41ebdc95",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 14
@@ -137,6 +257,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a87081_14d2bdfe",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "That\u0027s right, it\u0027s once per category registry (which, by definition can\u0027t be in the same translation unit.) Tried to make this a bit clearer.",
+      "parentUuid": "4258358d_41ebdc95",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "7acc93f9_a7850e06",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e072f8_a8c5b21b",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8351e603_24d9e7cd",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 14
@@ -183,6 +351,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a304b0ad_93d7feeb",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8351e603_24d9e7cd",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "0ee31de9_156b00a3",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Yes, I believe so (since we currently already inject the tracing backend to v8 via gin at runtime). Note that it\u0027s fine to enter trace events before this is called; just calling anything on this specific class is disallowed.",
+      "parentUuid": "e914324a_0a5fce63",
+      "range": {
+        "startLine": 61,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a225d760_740ee4f0",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 14
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "706ebe91_4462a421",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Good point -- I went with TrackEvent::Register().",
+      "parentUuid": "a225d760_740ee4f0",
+      "range": {
+        "startLine": 62,
+        "startChar": 21,
+        "endLine": 63,
+        "endChar": 52
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac5fd6f7_2565d051",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 14
@@ -243,6 +483,30 @@
       "writtenOn": "2019-10-08T10:22:33Z",
       "side": 1,
       "message": "hmm this pattern might be quite limiting in future.\nFor instance, say that at some point you figure you want to create an enum out of the categories, AFAIK you can\u0027t un-string arugments from macros.\nOr even just having to create a storage definition for ODR-use. \n\nIMHO the pattern we used in https://android-review.googlesource.com/c/platform/external/perfetto/+/1133347 is slightly more verbose but way more future proof",
+      "range": {
+        "startLine": 32,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c1678c_721190a1",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "I went with a compromise solution that keeps everything in one macro invocation, but lets us add more per-category attributes in the future (through an intermediate builder type for example). WDYT?\n\n   PERFETTO_DEFINE_CATEGORIES(\n       PERFETTO_CATEGORY(base),\n       PERFETTO_CATEGORY(v8),\n       PERFETTO_CATEGORY(cc));",
+      "parentUuid": "ac5fd6f7_2565d051",
       "range": {
         "startLine": 32,
         "startChar": 54,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "f8bd8367_2b9ce5ea",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295a2014_68e937ee",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 24
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "917f1178_3a422b92",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 14
@@ -298,6 +586,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6fad474_81c3fa44",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "917f1178_3a422b92",
+      "range": {
+        "startLine": 125,
+        "startChar": 43,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "68bb7e5e_ef776e80",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c7668b_e7b38f44",
+      "range": {
+        "startLine": 135,
+        "startChar": 26,
+        "endLine": 135,
+        "endChar": 53
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71a0d1cf_dc7392e0",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 14
@@ -344,6 +680,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0acc047f_4e5eae3e",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a0d1cf_dc7392e0",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "a9a5400c_e69ea4c5",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c30c96_9f0ae253",
+      "range": {
+        "startLine": 140,
+        "startChar": 26,
+        "endLine": 140,
+        "endChar": 45
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "598aa099_d1731a86",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 14
@@ -390,6 +774,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b64982db_25057226",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Would be nice, but looks like you can\u0027t really customize the static_assert error message. However the offending category is fairly obvious from the error:\n\n../../include/perfetto/tracing/track_event_category_registry.h:174:5: error: static_assert failed due to requirement \u002718446744073709551615UL !\u003d kInvalidCategoryIndex\u0027 \"A track event used an unknown category. Please add it to PERFETTO_DEFINE_CATEGORIES().\"\n    static_assert(CategoryIndex !\u003d kInvalidCategoryIndex,\n    ^             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../../src/tracing/test/tracing_module.cc:46:3: note: in instantiation of function template specialization \u0027perfetto::internal::TrackEventCategoryRegistry::Validate\u003c18446744073709551615\u003e\u0027 requested here\n  TRACE_EVENT_BEGIN(\"bad_cat\", \"DisabledEventFromModule\");",
+      "parentUuid": "598aa099_d1731a86",
+      "range": {
+        "startLine": 166,
+        "startChar": 19,
+        "endLine": 166,
+        "endChar": 57
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "a4b4d185_b23af8a6",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Ooo, much nicer, thanks! Still, would be nice to have something that actually parses and verifies the output.",
+      "parentUuid": "aebc3a51_f384199e",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 47
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d23ebe14_1ec3965a",
         "filename": "src/tracing/track_event.cc",
         "patchSetId": 14
@@ -436,6 +868,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64f5976_8a8a515c",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "D\u0027oh, I really shouldn\u0027t try to write lock-free code too late in the day. Please have another look :)",
+      "parentUuid": "d23ebe14_1ec3965a",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -462,6 +918,30 @@
     },
     {
       "key": {
+        "uuid": "55c6b189_74301804",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ddfe1a_78a785e5",
+      "range": {
+        "startLine": 84,
+        "startChar": 27,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03612da3_67fb39d1",
         "filename": "src/tracing/track_event.cc",
         "patchSetId": 14
@@ -482,6 +962,30 @@
       "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e014c01_a9691333",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T16:51:36Z",
+      "side": 1,
+      "message": "Good point -- added a note. I think we\u0027ll practically have to insert all combinations to the registry as separate entries. There shouldn\u0027t be too many of those however.",
+      "parentUuid": "03612da3_67fb39d1",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
