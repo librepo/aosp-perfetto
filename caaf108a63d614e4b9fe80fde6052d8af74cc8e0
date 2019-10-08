@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a9169b_b512e284",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "nit: an",
+      "range": {
+        "startLine": 42,
+        "startChar": 54,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc6b9b8_f15a8359",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "uber-nit: comma",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e92d02_eaca2f7f",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "nit: while (?)",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5feaa62c_db3ddac8",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "typo: by",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e072f8_a8c5b21b",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "thread-scoped / synchronous / .. ?",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8351e603_24d9e7cd",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "Maybe mention that this only has an effect if the category is enabled.",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e914324a_0a5fce63",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "will we be able to do this for chromium + v8, i.e. init this from both places before either attempts to emit a trace event? (I assume so, just want to make sure.)",
+      "range": {
+        "startLine": 61,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "917f1178_3a422b92",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "bit ?",
+      "range": {
+        "startLine": 125,
+        "startChar": 43,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45c7668b_e7b38f44",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "nit: Get..?",
+      "range": {
+        "startLine": 135,
+        "startChar": 26,
+        "endLine": 135,
+        "endChar": 53
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a0d1cf_dc7392e0",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "this probably deserves a comment :P",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c30c96_9f0ae253",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "nit: Get..?",
+      "range": {
+        "startLine": 140,
+        "startChar": 26,
+        "endLine": 140,
+        "endChar": 45
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebc3a51_f384199e",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "how about\n\nusing testing::HasSubstr;\nusing testing::Not;\n\nEXPECT_THAT(trace, HasSubstr(\"Enabled\"))\nEXPECT_THAT(trace, Not(HasSubstr(\"NotEnabled\")))",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 47
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d23ebe14_1ec3965a",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "Does this really work?\n\nWhat if:\n\nThread A: i \u003d 0\nThread A: values[0] \u003d threadAValue\nThread B: i \u003d 0\nThread B: values[0] \u003d threadBValue\nThread A: size \u003d\u003d 0 (yes!) -\u003e size \u003d 1\nThread B: size \u003d\u003d 0 (no!)\nThread B: i \u003d 1\nThread B: values[1] \u003d threadBValue\nThread B: size \u003d\u003d 1 (yes!) -\u003e size \u003d 2\n\nnow, both values[0] and values[1] contain threadBValue\n\nAm I missing something that prevents this? :)",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ddfe1a_78a785e5",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "I wonder if this should be in OnStart instead? (see also comment on your second patch)",
+      "range": {
+        "startLine": 84,
+        "startChar": 27,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03612da3_67fb39d1",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-08T09:02:54Z",
+      "side": 1,
+      "message": "might be worth also mentioning comma-separated categories (I think we decided each combination of comma separated categories would require an entry in the category registry\u0027s list, and the matching here would have to match each comma-separated part separately?)",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "caaf108a63d614e4b9fe80fde6052d8af74cc8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
