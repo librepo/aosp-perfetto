@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c77832d_f9d401ae",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T15:19:40Z",
+      "side": 1,
+      "message": "Yep, fixed (in base patch.)",
+      "parentUuid": "03759693_144a3f26",
+      "range": {
+        "startLine": 218,
+        "startChar": 40,
+        "endLine": 218,
+        "endChar": 55
+      },
+      "revId": "6d38fb07a3698cb30bc8a0d1f883a46257c104db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9775ccd8_ff675ee4",
         "filename": "include/perfetto/tracing/data_source.h",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "6d38fb07a3698cb30bc8a0d1f883a46257c104db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd4e0d9_50af62ad",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T15:19:40Z",
+      "side": 1,
+      "message": "(Good point, but no longer needed.)",
+      "parentUuid": "9775ccd8_ff675ee4",
+      "revId": "6d38fb07a3698cb30bc8a0d1f883a46257c104db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "6d38fb07a3698cb30bc8a0d1f883a46257c104db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f44efb_00a38b48",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-08T15:19:40Z",
+      "side": 1,
+      "message": "Oh, good catch! I\u0027m now updating the fast path bits (in the base patch now) in OnStart instead of OnSetup. We still need to parse the config here since it\u0027s gone by the time OnStart is called.",
+      "parentUuid": "3c4e88f2_1a98e2ed",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "6d38fb07a3698cb30bc8a0d1f883a46257c104db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
