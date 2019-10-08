@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fe704f6_919037d2",
+        "filename": "tools/test_gen_amalgamated.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-08T10:55:39Z",
+      "side": 1,
+      "message": "hmm fine I see why you need this but things like this are very bug-prone, because this requiress maintaining the same list in both files (here and gen_amalgamated).\nThe right thing to do would have been adding an option to gen_amalgamated to override only the target_os. \nNot worth respinning another patchset. Will cleanup in another CL.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "7f341fc8e917a2d20c2a1d62850b2b9a711a7b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
