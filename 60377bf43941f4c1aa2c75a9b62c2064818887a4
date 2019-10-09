@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d96b5d7_1bbe5632",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-09T12:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd7ad49_c214aea8",
+      "range": {
+        "startLine": 42,
+        "startChar": 51,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a48bed02_df1dda4b",
         "filename": "tools/trace_to_text/main.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12a79b6e_e146cee5",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-09T12:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a48bed02_df1dda4b",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fb5dc46d_ff316077",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-09T12:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b689189_8fb92fa3",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "068358d6_e5e3ea0f",
         "filename": "tools/trace_to_text/main.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f9d5a3_665f0a41",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-09T12:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068358d6_e5e3ea0f",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
