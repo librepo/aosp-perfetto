@@ -108,6 +108,24 @@
       "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3eb8ca_a32b1b60",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-09T11:44:00Z",
+      "side": 1,
+      "message": "This is not an error case, but means \"all PIDs and all timestamps\"",
+      "parentUuid": "915cb94c_cc81da4b",
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
