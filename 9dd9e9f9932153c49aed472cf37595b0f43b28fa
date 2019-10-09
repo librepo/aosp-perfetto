@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "908ffa7e_842b5ee3",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-09T07:17:16Z",
+      "side": 1,
+      "message": "in theory, I don\u0027t think we need to look at size here (or in ForEach()) - could just iterate over the 1 bits in valid_mask instead until we see a 0 and then break. otherwise this lgtm!",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "9dd9e9f9932153c49aed472cf37595b0f43b28fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
