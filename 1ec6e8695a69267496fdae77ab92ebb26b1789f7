@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4962add_86fe797d",
+        "filename": "src/trace_processor/heap_graph_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-10-09T16:46:54Z",
+      "side": 1,
+      "message": "Can this be true?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "1ec6e8695a69267496fdae77ab92ebb26b1789f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d264b34a_bd7df703",
+        "filename": "src/trace_processor/heap_graph_tracker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-10-09T16:46:54Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "1ec6e8695a69267496fdae77ab92ebb26b1789f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33951006_5edb39eb",
+        "filename": "src/trace_processor/heap_graph_tracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-10-09T16:46:54Z",
+      "side": 1,
+      "message": "Could we add a comment in SourceObject that indicates all ids are trace iids?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "1ec6e8695a69267496fdae77ab92ebb26b1789f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6987a270_a073f58b",
+        "filename": "src/trace_processor/heap_graph_tracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-10-09T16:46:54Z",
+      "side": 1,
+      "message": "nit: should this be owned_object_id",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "1ec6e8695a69267496fdae77ab92ebb26b1789f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
