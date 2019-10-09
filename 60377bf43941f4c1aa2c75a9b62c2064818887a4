@@ -222,6 +222,24 @@
       "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69822747_9c32d415",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T13:10:51Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t clear, if the user runs:\n\ntrace_to_text systrace --pid 42 trace.pb trace.systrace\n\nThe --pid flag is silently ignored. It should cause an error instead,\nfor example see git:\n\nhjd@hjd ~/s/perfetto\u003e git diff --cached\nhjd@hjd ~/s/perfetto\u003e git branch --cached\nerror: unknown option `cached\u0027\nusage: git branch [\u003coptions\u003e] [-r | -a] [--merged | --no-merged]\n   or: git branch [\u003coptions\u003e] [-l] [-f] \u003cbranch-name\u003e [\u003cstart-point\u003e]\n   ...",
+      "parentUuid": "3e3eb8ca_a32b1b60",
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
