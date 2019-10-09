@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8f3899f_ecb3d946",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-09T13:58:20Z",
+      "side": 1,
+      "message": "Hmm, shouldn\u0027t the normal rules apply and justwork™ if you just write `0`?",
+      "range": {
+        "startLine": 151,
+        "startChar": 34,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "02236eb272ecfc484a2321b051b0b1377d9b0e39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
