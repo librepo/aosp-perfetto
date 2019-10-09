@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fd7ad49_c214aea8",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T11:36:57Z",
+      "side": 1,
+      "message": "Could you add something to the message about how these are only useful in profile mode and what they are used for, it might be time for this to go over multiple lines.\n\nUsage: trace_to_text systrace|json|ctrace|text|profile [--timestamps TIMESTAMP1,TIMESTAMP2,...] [--pid PID] [input] [output]\n    \nProfile mode only:\n   --timestamps TIMESTAMP1,TIMESTAMP2,...   \n   --pid PID",
+      "range": {
+        "startLine": 42,
+        "startChar": 51,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48bed02_df1dda4b",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T11:36:57Z",
+      "side": 1,
+      "message": "Rather than crashing here it might be better to exit with code 1 and write an error message, since users might accidentally reach this by typoing a number.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b689189_8fb92fa3",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T11:36:57Z",
+      "side": 1,
+      "message": "I think you shouldn\u0027t need this although my C++ is rusty so maybe you do",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068358d6_e5e3ea0f",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T11:36:57Z",
+      "side": 1,
+      "message": "nit std::string, if you can spell out the type and it still fits onto one line it\u0027s normally worth putting it in.",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915cb94c_cc81da4b",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T11:36:57Z",
+      "side": 1,
+      "message": "Could we error here if --pid or --timestamps is set and we\u0027re not in profile mode? (Like the error for --truncate below)",
+      "revId": "60377bf43941f4c1aa2c75a9b62c2064818887a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
