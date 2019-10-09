@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ca3ff98_713d23c5",
+        "filename": "protos/perfetto/trace/gpu/gpu_log.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-09T08:01:31Z",
+      "side": 1,
+      "message": "FYI, this is breaking the windows compile: \nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket.appspot.com/8900100462972174272/+/steps/compile__with_patch_/0/stdout\n\nLooks like ERROR here generates pb.h code that conflicts with macro definitions in chromium. Since this is likely to cause issues elsewhere, too, I\u0027ll prefix the enum values here in aosp/1126291 and also add the missing UNSPECIFIED value here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "c612b7f19c99450dd1cebcc322315dc7eea3056f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
