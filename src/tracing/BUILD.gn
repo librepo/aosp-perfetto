@@ -256,6 +256,7 @@ source_set("client_api") {
     "platform.cc",
     "tracing.cc",
     "track_event.cc",
+    "track_event_category_registry.cc",
     "virtual_destructors.cc",
   ]
 
@@ -285,6 +286,7 @@ if (enable_perfetto_integration_tests) {
     ]
     sources = [
       "api_integrationtest.cc",
+      "test/tracing_module.cc",
     ]
   }
 }
