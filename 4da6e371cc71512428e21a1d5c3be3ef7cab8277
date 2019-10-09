@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ef14060_046dbab3",
+        "filename": "src/traced/probes/ftrace/compact_sched.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T16:56:19Z",
+      "side": 1,
+      "message": "Is the format valid if it has no fields? (or some of the fields are missing)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 76
+      },
+      "revId": "4da6e371cc71512428e21a1d5c3be3ef7cab8277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00cd7bd_c858d5a6",
+        "filename": "src/traced/probes/ftrace/compact_sched.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T16:56:19Z",
+      "side": 1,
+      "message": "Dito here, what ensures that we have set all fields of waking_format?",
+      "revId": "4da6e371cc71512428e21a1d5c3be3ef7cab8277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f124c3c_b7637a72",
+        "filename": "src/traced/probes/ftrace/compact_sched.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-09T16:56:19Z",
+      "side": 1,
+      "message": "nit: ::",
+      "range": {
+        "startLine": 158,
+        "startChar": 46,
+        "endLine": 158,
+        "endChar": 47
+      },
+      "revId": "4da6e371cc71512428e21a1d5c3be3ef7cab8277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
