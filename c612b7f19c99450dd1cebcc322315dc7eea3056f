@@ -46,6 +46,23 @@
       "revId": "c612b7f19c99450dd1cebcc322315dc7eea3056f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70cbda26_1db21264",
+        "filename": "src/trace_processor/graphics_event_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-09T08:10:10Z",
+      "side": 1,
+      "message": "Please also consider using \"git cl upload\" to manage perfetto changes on gerrit. This runs local presubmit checks, such as formatting (our line break is at 80 chars).\n\n(Our bots don\u0027t run these at the moment, sadly.)",
+      "revId": "c612b7f19c99450dd1cebcc322315dc7eea3056f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
