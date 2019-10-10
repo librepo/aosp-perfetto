@@ -22,6 +22,30 @@
       "revId": "6a51f31afb6cac1569ae578f0a791a520ca2a3d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83872629_6e2edbfd",
+        "filename": "ui/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-10T15:23:33Z",
+      "side": 1,
+      "message": "Oh, this should not have been here in the first place. This is a \"\"\" string.",
+      "parentUuid": "bd224535_50e68c2a",
+      "range": {
+        "startLine": 58,
+        "startChar": 75,
+        "endLine": 58,
+        "endChar": 76
+      },
+      "revId": "6a51f31afb6cac1569ae578f0a791a520ca2a3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
