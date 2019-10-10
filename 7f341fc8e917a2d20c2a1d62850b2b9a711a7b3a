@@ -22,6 +22,30 @@
       "revId": "7f341fc8e917a2d20c2a1d62850b2b9a711a7b3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f414c38_f8917e82",
+        "filename": "tools/test_gen_amalgamated.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-10T07:58:48Z",
+      "side": 1,
+      "message": "I initially did another option which was `--target-os` but actually changed it to his way because I didn\u0027t know how an extra options would be received. Would it be best to ping in the chat room about questions like that? Could also ask in the gerrit review, but the cycle time is a bit long there.",
+      "parentUuid": "3fe704f6_919037d2",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "7f341fc8e917a2d20c2a1d62850b2b9a711a7b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
