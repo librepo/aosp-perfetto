@@ -29,12 +29,12 @@ interface CallsiteInfoWidth {
   width: number;
 }
 
-const NODE_HEIGHT_MIN = 12;
+const NODE_HEIGHT_MIN = 15;
 const NODE_HEIGHT_MAX = 25;
 
 export class Flamegraph {
   private nodeHeight = NODE_HEIGHT_MIN;
-  private flamegraphData: CallsiteInfo[];
+  flamegraphData: CallsiteInfo[];
   private maxDepth = -1;
   private calculateNodeHeight = true;
   private textSize = 12;
@@ -56,10 +56,11 @@ export class Flamegraph {
   constructor(flamegraphData: CallsiteInfo[]) {
     this.flamegraphData = flamegraphData;
     this.findMaxDepth();
-    this.calculateNodeHeight = true;
+    this.calculateNodeHeight = false;  // true;
   }
 
   private findMaxDepth() {
+    this.maxDepth = -1;
     this.flamegraphData.forEach((value: CallsiteInfo) => {
       this.maxDepth = this.maxDepth < value.depth ? value.depth : this.maxDepth;
     });
@@ -90,7 +91,7 @@ export class Flamegraph {
   updateData(flamegraphData: CallsiteInfo[]) {
     this.flamegraphData = flamegraphData;
     this.findMaxDepth();
-    this.calculateNodeHeight = true;
+    // this.calculateNodeHeight = true;
   }
 
   draw(
@@ -296,5 +297,11 @@ export class Flamegraph {
     haystack = haystack.sort((n1, n2) => n1 - n2);
     const [left, ] = searchSegment(haystack, needle);
     return left === -1 ? -1 : haystack[left];
+  }
+
+  getHeight(): number {
+    return this.flamegraphData.length === 0 ?
+        0 :
+        (this.maxDepth + 3) * this.nodeHeight;
   }
 }

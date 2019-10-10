@@ -119,6 +119,13 @@ export interface HeapDumpSelection {
   ts: number;
 }
 
+export interface HeapDumpFlamegraphSelection {
+  kind: 'HEAP_DUMP_FLAMEGRAPH';
+  id: number;
+  upid: number;
+  ts: number;
+}
+
 export interface ChromeSliceSelection {
   kind: 'CHROME_SLICE';
   id: number;
@@ -133,8 +140,9 @@ export interface ThreadStateSelection {
   cpu: number;
 }
 
-type Selection = NoteSelection|SliceSelection|CounterSelection|
-    HeapDumpSelection|ChromeSliceSelection|ThreadStateSelection;
+type Selection =
+    NoteSelection|SliceSelection|CounterSelection|HeapDumpSelection|
+    HeapDumpFlamegraphSelection|ChromeSliceSelection|ThreadStateSelection;
 
 export interface LogsPagination {
   offset: number;
