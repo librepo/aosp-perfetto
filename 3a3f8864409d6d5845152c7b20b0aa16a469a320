@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbab13b_1e82fbb0",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-10T18:11:46Z",
+      "side": 1,
+      "message": "can you not have a bool \"unreachable/garbage\" on HeapGraphObject ? With this you need to explore objects in both sets?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "3a3f8864409d6d5845152c7b20b0aa16a469a320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
