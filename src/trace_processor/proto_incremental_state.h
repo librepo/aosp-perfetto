@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_PROTO_INCREMENTAL_STATE_H_
 
 #include <stdint.h>
+#include <string.h>
 
 #include <map>
 #include <unordered_map>
@@ -25,6 +26,7 @@
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "src/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/trace_processor_context.h"
 #include "src/trace_processor/trace_storage.h"
 
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
@@ -37,51 +39,6 @@
 namespace perfetto {
 namespace trace_processor {
 
-// Specialization of member types is forbidden inside their parent class, so
-// define the StorageReferences class outside in an internal namespace.
-namespace proto_incremental_state_internal {
-
-template <typename MessageType>
-struct StorageReferences;
-
-template <>
-struct StorageReferences<protos::pbzero::InternedString> {};
-template <>
-struct StorageReferences<protos::pbzero::Mapping> {};
-template <>
-struct StorageReferences<protos::pbzero::Frame> {};
-template <>
-struct StorageReferences<protos::pbzero::Callstack> {};
-
-template <>
-struct StorageReferences<protos::pbzero::EventCategory> {
-  StringId name_id;
-};
-
-template <>
-struct StorageReferences<protos::pbzero::EventName> {
-  StringId name_id;
-};
-
-template <>
-struct StorageReferences<protos::pbzero::DebugAnnotationName> {
-  StringId name_id;
-};
-
-template <>
-struct StorageReferences<protos::pbzero::SourceLocation> {
-  StringId file_name_id;
-  StringId function_name_id;
-  uint32_t line_number;
-};
-
-template <>
-struct StorageReferences<protos::pbzero::LogMessageBody> {
-  StringId body_id;
-};
-
-}  // namespace proto_incremental_state_internal
-
 struct DefaultFieldName;
 struct BuildIdFieldName;
 struct MappingPathsFieldName;
@@ -92,34 +49,66 @@ struct VulkanAnnotationsFieldName;
 // reference timestamps for delta timestamp calculation and interned messages.
 class ProtoIncrementalState {
  public:
-  template <typename MessageType>
-  using StorageReferences =
-      proto_incremental_state_internal::StorageReferences<MessageType>;
+  ProtoIncrementalState(TraceProcessorContext* context) : context_(context) {}
 
   // Entry in an interning index, refers to the interned message.
-  template <typename MessageType>
-  struct InternedDataView {
-    InternedDataView(TraceBlobView msg) : message(std::move(msg)) {}
+  struct InternedMessageView {
+    InternedMessageView(TraceBlobView msg) : message(std::move(msg)) {}
 
-    typename MessageType::Decoder CreateDecoder() const {
-      return typename MessageType::Decoder(message.data(), message.length());
+    template <typename MessageType>
+    typename MessageType::Decoder* GetOrCreateDecoder() {
+      if (!decoder) {
+        // Lazy init the decoder and save it away, so that we don't have to
+        // reparse the message every time we access the interning entry.
+        decoder = std::unique_ptr<void, std::function<void(void*)>>(
+            new typename MessageType::Decoder(message.data(), message.length()),
+            [](void* obj) {
+              delete reinterpret_cast<typename MessageType::Decoder*>(obj);
+            });
+#if PERFETTO_DCHECK_IS_ON()
+        decoder_type = GetTypeIdentifier<typename MessageType::Decoder>();
+#endif  // PERFETTO_DCHECK_IS_ON()
+      }
+#if PERFETTO_DCHECK_IS_ON()
+      // Verify that the type of the decoder didn't change.
+      if (strcmp(decoder_type,
+                 GetTypeIdentifier<typename MessageType::Decoder>()) != 0) {
+        PERFETTO_FATAL(
+            "Interning entry accessed under different types! previous type: "
+            "%s. new type: %s.",
+            decoder_type, GetTypeIdentifier<typename MessageType::Decoder>());
+      }
+#endif  // PERFETTO_DCHECK_IS_ON()
+      return reinterpret_cast<typename MessageType::Decoder*>(decoder.get());
     }
 
     TraceBlobView message;
+    std::unique_ptr<void, std::function<void(void*)>> decoder;
 
-    // If the data in this entry was already stored into the trace storage, this
-    // field contains message-type-specific references into the storage which
-    // can be used to look up the entry's data (e.g. indexes of interned
-    // strings).
-    base::Optional<StorageReferences<MessageType>> storage_refs;
+   private:
+#if PERFETTO_DCHECK_IS_ON()
+    template <typename T>
+    const char* GetTypeIdentifier() {
+      // __PRETTY_FUNCTION__ should include the stringified name of T.
+      return __PRETTY_FUNCTION__;
+    }
+
+    const char* decoder_type = nullptr;
+#endif  // PERFETTO_DCHECK_IS_ON()
   };
 
-  template <typename MessageType>
-  using InternedDataMap =
-      std::unordered_map<uint64_t, InternedDataView<MessageType>>;
+  using InternedMessageMap =
+      std::unordered_map<uint64_t /*iid*/, InternedMessageView>;
+  using InternedFieldMap =
+      std::unordered_map<uint32_t /*field_id*/, InternedMessageMap>;
+  using InternedDataGenerationList = std::vector<InternedFieldMap>;
 
   class PacketSequenceState {
    public:
+    PacketSequenceState(TraceProcessorContext* context) : context_(context) {
+      interned_data_.emplace_back();
+    }
+
     int64_t IncrementAndGetTrackEventTimeNs(int64_t delta_ns) {
       PERFETTO_DCHECK(track_event_timestamps_valid());
       track_event_timestamp_ns_ += delta_ns;
@@ -143,7 +132,10 @@ class ProtoIncrementalState {
       track_event_timestamps_valid_ = false;
     }
 
-    void OnIncrementalStateCleared() { packet_loss_ = false; }
+    void OnIncrementalStateCleared() {
+      packet_loss_ = false;
+      interned_data_.emplace_back();
+    }
 
     void SetThreadDescriptor(int32_t pid,
                              int32_t tid,
@@ -161,6 +153,8 @@ class ProtoIncrementalState {
 
     bool IsIncrementalStateValid() const { return !packet_loss_; }
 
+    size_t current_generation() const { return interned_data_.size() - 1; }
+
     bool track_event_timestamps_valid() const {
       return track_event_timestamps_valid_;
     }
@@ -170,12 +164,58 @@ class ProtoIncrementalState {
     int32_t pid() const { return pid_; }
     int32_t tid() const { return tid_; }
 
-    // Use DefaultFieldName only if there is a single field in InternedData of
-    // the MessageType.
-    template <typename MessageType, typename FieldName = DefaultFieldName>
-    InternedDataMap<MessageType>* GetInternedDataMap();
+    void InternMessage(uint32_t field_id, TraceBlobView message) {
+      constexpr auto kIidFieldNumber = 1;
+
+      uint64_t iid = 0;
+      auto message_start = message.data();
+      auto message_size = message.length();
+      protozero::ProtoDecoder decoder(message_start, message_size);
+
+      auto field = decoder.FindField(kIidFieldNumber);
+      if (PERFETTO_UNLIKELY(!field)) {
+        PERFETTO_DLOG("Interned message without interning_id");
+        context_->storage->IncrementStats(
+            stats::interned_data_tokenizer_errors);
+        return;
+      }
+      iid = field.as_uint64();
+
+      auto* map = &interned_data_.back()[field_id];
+      auto res = map->emplace(iid, InternedMessageView(std::move(message)));
+
+      // If a message with this ID is already interned in the same generation,
+      // its data should not have changed (this is forbidden by the InternedData
+      // proto).
+      // TODO(eseckler): This DCHECK assumes that the message is encoded the
+      // same way if it is re-emitted.
+      PERFETTO_DCHECK(res.second ||
+                      (res.first->second.message.length() == message_size &&
+                       memcmp(res.first->second.message.data(), message_start,
+                              message_size) == 0));
+    }
+
+    template <uint32_t FieldId, typename MessageType>
+    typename MessageType::Decoder* LookupInternedMessage(size_t generation,
+                                                         uint64_t iid) {
+      if (generation >= interned_data_.size())
+        return nullptr;
+      auto* map = &interned_data_[generation][FieldId];
+      auto it = map->find(iid);
+      if (it == map->end()) {
+        context_->storage->IncrementStats(
+            stats::interned_data_tokenizer_errors);
+        PERFETTO_DLOG("Could not find interning entry for field ID %" PRIu32
+                      ", generation %zu, and IID %" PRIu64,
+                      FieldId, generation, iid);
+        return nullptr;
+      }
+      return it->second.GetOrCreateDecoder<MessageType>();
+    }
 
    private:
+    TraceProcessorContext* context_;
+
     // If true, incremental state on the sequence is considered invalid until we
     // see the next packet with incremental_state_cleared. We assume that we
     // missed some packets at the beginning of the trace.
@@ -201,19 +241,7 @@ class ProtoIncrementalState {
     int64_t track_event_thread_timestamp_ns_ = 0;
     int64_t track_event_thread_instruction_count_ = 0;
 
-    InternedDataMap<protos::pbzero::EventCategory> event_categories_;
-    InternedDataMap<protos::pbzero::EventName> event_names_;
-    InternedDataMap<protos::pbzero::DebugAnnotationName>
-        debug_annotation_names_;
-    InternedDataMap<protos::pbzero::SourceLocation> source_locations_;
-    InternedDataMap<protos::pbzero::InternedString> build_ids_;
-    InternedDataMap<protos::pbzero::InternedString> mapping_paths_;
-    InternedDataMap<protos::pbzero::InternedString> function_names_;
-    InternedDataMap<protos::pbzero::InternedString> vulkan_memory_keys_;
-    InternedDataMap<protos::pbzero::LogMessageBody> interned_log_messages_;
-    InternedDataMap<protos::pbzero::Mapping> mappings_;
-    InternedDataMap<protos::pbzero::Frame> frames_;
-    InternedDataMap<protos::pbzero::Callstack> callstacks_;
+    InternedDataGenerationList interned_data_;
   };
 
   // Returns the PacketSequenceState for the packet sequence with the given id.
@@ -222,7 +250,7 @@ class ProtoIncrementalState {
   PacketSequenceState* GetOrCreateStateForPacketSequence(uint32_t sequence_id) {
     auto& ptr = packet_sequence_states_[sequence_id];
     if (!ptr)
-      ptr.reset(new PacketSequenceState());
+      ptr.reset(new PacketSequenceState(context_));
     return ptr.get();
   }
 
@@ -231,95 +259,10 @@ class ProtoIncrementalState {
   // valid even if the map rehashes.
   std::map<uint32_t, std::unique_ptr<PacketSequenceState>>
       packet_sequence_states_;
+
+  TraceProcessorContext* context_;
 };
 
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::EventCategory>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::EventCategory>() {
-  return &event_categories_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::EventName>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::EventName>() {
-  return &event_names_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<
-    protos::pbzero::DebugAnnotationName>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::DebugAnnotationName>() {
-  return &debug_annotation_names_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::SourceLocation>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::SourceLocation>() {
-  return &source_locations_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::LogMessageBody>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::LogMessageBody>() {
-  return &interned_log_messages_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::InternedString>*
-ProtoIncrementalState::PacketSequenceState::
-    GetInternedDataMap<protos::pbzero::InternedString, BuildIdFieldName>() {
-  return &build_ids_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::InternedString>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::InternedString,
-    MappingPathsFieldName>() {
-  return &mapping_paths_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::InternedString>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::InternedString,
-    FunctionNamesFieldName>() {
-  return &function_names_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::InternedString>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::InternedString,
-    VulkanAnnotationsFieldName>() {
-  return &vulkan_memory_keys_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::Mapping>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::Mapping>() {
-  return &mappings_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::Frame>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::Frame>() {
-  return &frames_;
-}
-
-template <>
-inline ProtoIncrementalState::InternedDataMap<protos::pbzero::Callstack>*
-ProtoIncrementalState::PacketSequenceState::GetInternedDataMap<
-    protos::pbzero::Callstack>() {
-  return &callstacks_;
-}
 }  // namespace trace_processor
 }  // namespace perfetto
 
