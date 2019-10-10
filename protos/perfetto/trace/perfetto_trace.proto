@@ -3010,6 +3010,14 @@ message PowerRails {
 
 // Begin of protos/perfetto/trace/profiling/heap_graph.proto
 
+message HeapGraphRoot {
+  // Objects retained by this root.
+  repeated uint64 object_ids = 1;
+
+  // From art:RootType, e.g. "kRootThreadObject".
+  optional string root_type = 2;
+}
+
 message HeapGraphObject {
   optional uint64 id = 1;
 
@@ -3032,6 +3040,7 @@ message HeapGraph {
 
   // Live objects at the time this dump was taken.
   repeated HeapGraphObject objects = 2;
+  repeated HeapGraphRoot roots = 7;
 
   // Type names used in managed heap graph.
   repeated InternedString type_names = 3;
