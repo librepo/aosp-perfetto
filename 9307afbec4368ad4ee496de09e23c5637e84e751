@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39897ece_e41b0c71",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-11T17:21:46Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s much less verbose :)",
+      "parentUuid": "657bda8d_4e139b52",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 48
+      },
+      "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "624448f5_d1878a79",
         "filename": "src/trace_processor/proto_incremental_state.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b8eccfe_e0bb1fb0",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-11T17:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624448f5_d1878a79",
+      "range": {
+        "startLine": 131,
+        "startChar": 34,
+        "endLine": 131,
+        "endChar": 35
+      },
+      "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d88b802a_d1bb866d",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-11T17:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45734349_d7e3d6ad",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 75
+      },
+      "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59224386_7a4bb1e2",
         "filename": "src/trace_processor/proto_incremental_state.h",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a128ba_6feed686",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-11T17:21:46Z",
+      "side": 1,
+      "message": "Well, the first lookup is inside a vector (so no insert). But I\u0027ve updated the second lookup to find() instead.",
+      "parentUuid": "59224386_7a4bb1e2",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 55
+      },
+      "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
