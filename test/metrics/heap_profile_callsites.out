@@ -24,9 +24,9 @@ heap_profile_callsites {
     }
     callsites {
       hash: 5412623030728177384
-      parent_hash: 6947621464292123521
+      parent_hash: 3061552492032359760
       frame {
-        name: "f2"
+        name: "symbolized f2"
         mapping_name: "/liblib.so"
       }
       self_allocs {
