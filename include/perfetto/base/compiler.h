@@ -35,6 +35,7 @@
 // "always_inline function might not be inlinable"
 #define PERFETTO_ALWAYS_INLINE
 #endif
+#define PERFETTO_NO_INLINE __attribute__((__noinline__))
 
 // TODO(lalitm): is_trivially_constructible is currently not available
 // in some environments we build in. Reenable when that environment supports
