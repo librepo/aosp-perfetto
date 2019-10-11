@@ -70,6 +70,24 @@
       "revId": "f5952b718415b26217c79b11afccfe850d281f96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f807056_a51aa9b6",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-11T16:17:40Z",
+      "side": 0,
+      "message": "Sure, we can do that. I think the EVERY_N would be overkill for this though, since there\u0027s only a couple metadata keys :) aosp/1140957",
+      "parentUuid": "022cf10f_094dcfa6",
+      "revId": "f5952b718415b26217c79b11afccfe850d281f96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
