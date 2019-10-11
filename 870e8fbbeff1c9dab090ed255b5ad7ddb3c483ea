@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dec91fcb_7b862235",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-11T12:41:18Z",
+      "side": 1,
+      "message": "Didn\u0027t noticed, thanks! I added new selection type for this purpose.",
+      "parentUuid": "e2ff7e67_be273251",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 75
+      },
+      "revId": "870e8fbbeff1c9dab090ed255b5ad7ddb3c483ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eafddf0d_630ddf31",
         "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9369f3d5_fdc98293",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-11T12:41:18Z",
+      "side": 1,
+      "message": "I need ts in name because otherwise it will crash if we click on one marker and then on another one (before the first one loaded). I\u0027ll use helper method as well and then we won\u0027t need drop view  queries since the names will be unique.",
+      "parentUuid": "eafddf0d_630ddf31",
+      "range": {
+        "startLine": 103,
+        "startChar": 39,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "870e8fbbeff1c9dab090ed255b5ad7ddb3c483ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77a43ba1_e6f66af7",
         "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "870e8fbbeff1c9dab090ed255b5ad7ddb3c483ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ae1be4_9fd81b87",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-11T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a43ba1_e6f66af7",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 77
+      },
+      "revId": "870e8fbbeff1c9dab090ed255b5ad7ddb3c483ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
