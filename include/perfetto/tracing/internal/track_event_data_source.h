@@ -18,7 +18,10 @@
 #define INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_DATA_SOURCE_H_
 
 #include "perfetto/tracing/data_source.h"
+#include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+
+#include "perfetto/base/compiler.h"
 
 #include <unordered_map>
 
@@ -41,26 +44,51 @@ class TrackEventDataSource
     : public DataSource<TrackEventDataSource, TrackEventIncrementalState> {
  public:
   void OnSetup(const SetupArgs&) override;
-  void OnStart(const StartArgs&) override;
+  void OnStart(const StartArgs&) override {}
   void OnStop(const StopArgs&) override;
 
- private:
-  friend class perfetto::TrackEvent;
-
-  static void WriteEvent(const char* category,
-                         const char* name,
-                         perfetto::protos::pbzero::TrackEvent::Type type) {
-    Trace([category, name, type](TraceContext ctx) {
-      WriteEventImpl(std::move(ctx), category, name, type);
-    });
+  // This is the inlined entrypoint for all track event trace points. It tries
+  // to be as lightweight as possible in terms of instructions and aims to
+  // compile down to an unlikely conditional jump to the actual trace writing
+  // function.
+  template <const TrackEventCategoryRegistry* Registry,
+            size_t CategoryIndex,
+            typename Callback>
+  static void IfCategoryEnabled(Callback callback) PERFETTO_ALWAYS_INLINE {
+    IfEnabled<CategoryTracePointTraits<Registry, CategoryIndex>>(
+        [&callback](Cookie cookie) { callback(cookie); });
   }
 
-  // Outlined to reduce binary size.
-  static void WriteEventImpl(TraceContext ctx,
-                             const char* category,
-                             const char* name,
-                             perfetto::protos::pbzero::TrackEvent::Type type);
+  // Once we've determined tracing to be enabled for this category, actually
+  // write a trace event. Outlined to reduce binary size.
+  template <const TrackEventCategoryRegistry* Registry, size_t CategoryIndex>
+  static void TraceForCategory(Cookie cookie,
+                               const char* event_name,
+                               perfetto::protos::pbzero::TrackEvent::Type type)
+      PERFETTO_NO_INLINE {
+    TraceWithCookie<CategoryTracePointTraits<Registry, CategoryIndex>>(
+        cookie, [&](TraceContext ctx) {
+          /* TODO(skyostil): Intern categories at compile time. */
+          WriteEvent(std::move(ctx), Registry->GetCategory(CategoryIndex)->name,
+                     event_name, type);
+        });
+  }
 
+ private:
+  // Each per-category has its own enabled/disabled state, stored in the
+  // category registry.
+  template <const TrackEventCategoryRegistry* Registry, size_t CategoryIndex>
+  struct CategoryTracePointTraits {
+    using InstanceState = std::atomic<uint8_t>;
+    static constexpr InstanceState* GetInstanceState() {
+      return Registry->GetCategoryState(CategoryIndex);
+    }
+  };
+
+  static void WriteEvent(internal::TrackEventDataSource::TraceContext ctx,
+                         const char* category,
+                         const char* name,
+                         perfetto::protos::pbzero::TrackEvent::Type type);
   static void WriteSequenceDescriptors(
       internal::TrackEventDataSource::TraceContext*,
       uint64_t timestamp);
