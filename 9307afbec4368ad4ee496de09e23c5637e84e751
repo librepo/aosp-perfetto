@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "657bda8d_4e139b52",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:09:11Z",
+      "side": 1,
+      "message": "can you minimize the amount of #ifdef ? the SnR of this code is very low\n\nI\u0027d do something like\n\n#if PERFETTO_DCHECK_IS_ON() \u0026\u0026 defined(__GNUC__)\n#define PERFETTO_TYPE_IDENTIFIER __PRETTY_FUNCTION__\n#else\n#define PERFETTO_TYPE_IDENTIFIER nullptr\n#endif\nin the top\n\nand here\ndecoder_type \u003d PERFETTO_TYPE_IDENTIFIER\n\n..\nbelow\n\nif (decoder_type \u0026\u0026 strcmp(....))",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 48
+      },
+      "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624448f5_d1878a79",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:09:11Z",
+      "side": 1,
+      "message": "+ // Bump generation number",
+      "range": {
+        "startLine": 131,
+        "startChar": 34,
+        "endLine": 131,
+        "endChar": 35
+      },
+      "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45734349_d7e3d6ad",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:09:11Z",
+      "side": 1,
+      "message": "a comment would be nice.\nNot obviouos to me why generation \u003d size-1",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 75
+      },
+      "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59224386_7a4bb1e2",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:09:11Z",
+      "side": 1,
+      "message": "this will generate more code and be slower than two find()s, because will try to insert the entries if not found.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 55
+      },
+      "revId": "9307afbec4368ad4ee496de09e23c5637e84e751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
