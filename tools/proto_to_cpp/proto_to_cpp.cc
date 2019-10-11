@@ -35,7 +35,6 @@ using namespace google::protobuf::io;
 using perfetto::base::SplitString;
 using perfetto::base::StripChars;
 using perfetto::base::StripSuffix;
-using perfetto::base::ToUpper;
 
 static constexpr auto TYPE_MESSAGE = FieldDescriptor::TYPE_MESSAGE;
 
@@ -234,7 +233,7 @@ void ProtoToCpp::Convert(const std::string& src_proto) {
   Printer cpp_printer(&cpp_proto_ostr, '$');
 
   std::string include_guard = dst_header + "_";
-  include_guard = ToUpper(include_guard);
+  include_guard = perfetto::base::ToUpper(include_guard);
   include_guard = StripChars(include_guard, ".-/\\", '_');
   header_printer.Print(kHeader, "f", __FILE__, "p", src_proto);
   header_printer.Print("#ifndef $g$\n#define $g$\n\n", "g", include_guard);
