@@ -117,6 +117,30 @@
       "revId": "849b5ee78a64f70297d562ba0513e350627941dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34368f4_3194b63d",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-11T09:53:49Z",
+      "side": 1,
+      "message": "+1 down with that :)",
+      "parentUuid": "560228fc_411e1a23",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 13
+      },
+      "revId": "849b5ee78a64f70297d562ba0513e350627941dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
