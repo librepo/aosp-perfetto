@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2ff7e67_be273251",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-11T10:23:30Z",
+      "side": 1,
+      "message": "Will the second one of these override the first one?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 75
+      },
+      "revId": "870e8fbbeff1c9dab090ed255b5ad7ddb3c483ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eafddf0d_630ddf31",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-11T10:23:30Z",
+      "side": 1,
+      "message": "There is a helper in track_controller.ts for getting a table name with a unique suffix that might be helpful here",
+      "range": {
+        "startLine": 103,
+        "startChar": 39,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "870e8fbbeff1c9dab090ed255b5ad7ddb3c483ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a43ba1_e6f66af7",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-11T10:23:30Z",
+      "side": 1,
+      "message": "Do you need to drop these every time?",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 77
+      },
+      "revId": "870e8fbbeff1c9dab090ed255b5ad7ddb3c483ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
