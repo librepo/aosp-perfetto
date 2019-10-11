@@ -22,6 +22,30 @@
       "revId": "3a3f8864409d6d5845152c7b20b0aa16a469a320",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa186327_c72d2887",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-11T09:51:20Z",
+      "side": 1,
+      "message": "There are two calls in ART to get objects:\n\n* VisitReferences(object)\n* VisitObjects().\n\nThis leaves two approaches to finding all objects:\n\nA. Call VisitObjects and get all objects. Use VisitReferences non-recursively to get direct children for each.\nB. Call VisitRoots to get roots, then recursively VisitReferences.\n   This means that you need to do your own marking to not end up in loop.\n   This only finds live objects.\n\nWe currently do A. By also getting the *immediate* children of the roots (as in this CL), we give the profile enough information of what is live.\n\nTo get a live/dead bool for each object, we\u0027d have to do B to mark what\u0027s live, then A to get all objects including garbage.\n\nI went for the approach of this CL in the interest of keeping the ART plugin simple.",
+      "parentUuid": "6dbab13b_1e82fbb0",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "3a3f8864409d6d5845152c7b20b0aa16a469a320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
