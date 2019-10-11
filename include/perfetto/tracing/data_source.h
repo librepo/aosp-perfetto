@@ -44,6 +44,10 @@
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
+namespace internal {
+class TracingMuxerImpl;
+class TrackEventDataSource;
+}  // namespace internal
 
 class DataSourceConfig;
 
@@ -65,10 +69,24 @@ class PERFETTO_EXPORT DataSourceBase {
     // This is valid only within the scope of the OnSetup() call and must not
     // be retained.
     const DataSourceConfig* config = nullptr;
+
+   private:
+    friend class internal::TracingMuxerImpl;
+    friend class internal::TrackEventDataSource;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
   };
   virtual void OnSetup(const SetupArgs&);
 
-  class StartArgs {};
+  class StartArgs {
+   private:
+    friend class internal::TracingMuxerImpl;
+    friend class internal::TrackEventDataSource;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
+  };
   virtual void OnStart(const StartArgs&);
 
   class StopArgs {
@@ -94,6 +112,13 @@ class PERFETTO_EXPORT DataSourceBase {
     // other words, it is fine to accidentally hold onto this closure for too
     // long but, if that happens, some tracing data will be lost.
     virtual std::function<void()> HandleStopAsynchronously() const = 0;
+
+   private:
+    friend class internal::TracingMuxerImpl;
+    friend class internal::TrackEventDataSource;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t instance_index = 0;
   };
   virtual void OnStop(const StopArgs&);
 };
@@ -108,6 +133,8 @@ class PERFETTO_EXPORT DataSourceBase {
 // TraceContext::GetIncrementalState().
 template <typename DataSourceType, typename IncrementalStateType = void>
 class DataSource : public DataSourceBase {
+  struct DefaultTracePointTraits;
+
  public:
   // The BufferExhaustedPolicy to use for TraceWriters of this DataSource.
   // Override this in your DataSource class to change the default, which is to
@@ -167,6 +194,8 @@ class DataSource : public DataSourceBase {
           tls_inst_->incremental_state.get());
     }
 
+    uint32_t internal_instance_index() const { return instance_index_; }
+
    private:
     friend class DataSource;
     TraceContext(internal::DataSourceInstanceThreadLocalState* tls_inst,
@@ -189,24 +218,46 @@ class DataSource : public DataSourceBase {
   // twice within the same trace config).
   template <typename Lambda>
   static void Trace(Lambda tracing_fn) {
-    constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
+    IfEnabled<DefaultTracePointTraits>([&tracing_fn](uint32_t cookie) {
+      TraceWithCookie<DefaultTracePointTraits>(cookie, std::move(tracing_fn));
+    });
+  }
 
+  // An efficient trace point guard for checking if this data source is active.
+  // |callback| is a function which will only be called if there are active
+  // instances. It is given a state cookie parameter, which should be passed to
+  // TraceWithCookie() to actually record trace data.
+  using Cookie = uint32_t;
+  template <typename Traits = DefaultTracePointTraits, typename Callback>
+  static void IfEnabled(Callback callback) PERFETTO_ALWAYS_INLINE {
     // |instances| is a per-class bitmap that tells:
     // 1. If the data source is enabled at all.
-    // 2. The index of the slot within |valid_instances| that holds the instance
+    // 2. The index of the slot within |static_state_| that holds the instance
     //    state. In turn this allows to map the data source to the tracing
     //    session and buffers.
     // memory_order_relaxed is okay because:
     // - |instances| is re-read with an acquire barrier below if this succeeds.
     // - The code between this point and the acquire-load is based on static
     //    storage which has indefinite lifetime.
-    auto instances =
-        static_state_.valid_instances.load(std::memory_order_relaxed);
+    uint32_t instances =
+        Traits::GetInstanceState()->load(std::memory_order_relaxed);
 
     // This is the tracing fast-path. Bail out immediately if tracing is not
     // enabled (or tracing is enabled but not for this data source).
     if (PERFETTO_LIKELY(!instances))
       return;
+    callback(static_cast<Cookie>(instances));
+  }
+
+  // The "lower half" of a trace point which actually performs tracing after
+  // this data source has been determined to be active.
+  // |cookie| must be the state cookie retrieved through IfEnabled().
+  // |tracing_fn| will be called to record trace data as in Trace().
+  template <typename Traits = DefaultTracePointTraits, typename Lambda>
+  static void TraceWithCookie(Cookie cookie, Lambda tracing_fn) {
+    PERFETTO_DCHECK(cookie);
+    constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
+    auto instances = static_cast<uint32_t>(cookie);
 
     // TODO(primiano): all the stuff below should be outlined. Or at least
     // we should have some compile-time traits like kOptimizeBinarySize /
@@ -275,8 +326,8 @@ class DataSource : public DataSourceBase {
         // Here we need an acquire barrier, which matches the release-store made
         // by TracingMuxerImpl::SetupDataSource(), to ensure that the backend_id
         // and buffer_id are consistent.
-        instances =
-            static_state_.valid_instances.load(std::memory_order_acquire);
+        // instances = valid_instances->load(std::memory_order_acquire);
+        instances = Traits::GetInstanceState()->load(std::memory_order_acquire);
         instance_state = static_state_.TryGetCached(instances, i);
         if (!instance_state || !instance_state->trace_lambda_enabled)
           return;
@@ -320,6 +371,20 @@ class DataSource : public DataSourceBase {
   }
 
  private:
+  // Traits for customizing the behavior of a specific trace point.
+  struct DefaultTracePointTraits {
+    // By default, every call to DataSource::Trace() will record trace events
+    // for every active instance of that data source. A single trace point can,
+    // however, use a custom set of enable flags for more fine grained control
+    // of when that trace point is active. DANGER: when doing this, the data
+    // source must use the appropriate memory fences when changing the state of
+    // the bitmap.
+    using InstanceState = std::atomic<uint32_t>;
+    static constexpr InstanceState* GetInstanceState() {
+      return &static_state_.valid_instances;
+    }
+  };
+
   // Create the user provided incremental state in the given thread-local
   // storage. Note: The second parameter here is used to specialize the case
   // where there is no incremental state type.
