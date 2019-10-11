@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1987ca14_8db6b4b4",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-11T16:40:40Z",
+      "side": 1,
+      "message": "Made showing flamegraph not a selection, because we want flamegraph to stay shown when we deselect marker.",
+      "parentUuid": "4cba3749_51b02935",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 75
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20160617_a0c14bd7",
         "filename": "ui/src/tracks/heap_profile_flamegraph/common.ts",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55cfc210_bebdcf15",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-11T16:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20160617_a0c14bd7",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a3be279c_3c22e1c5",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-11T16:40:40Z",
+      "side": 1,
+      "message": "Moved initialization to the constructor like you suggested so we don\u0027t need these check anymore. Thanks!",
+      "parentUuid": "e61ebd7f_4f30a9bd",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "759febb3_271e08e1",
         "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8891909a_2dadafd3",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-11T16:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759febb3_271e08e1",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96229fb7_bdae89b9",
         "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2019-10-11T13:42:30Z",
       "side": 1,
       "message": "This seems to be called in many places, is it expensive? Maybe we should avoid callign it if the data has not changed.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc6924e_ffda2c41",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-11T16:40:40Z",
+      "side": 1,
+      "message": "There is a check in flamegraph API if the passed data is the same.",
+      "parentUuid": "96229fb7_bdae89b9",
       "range": {
         "startLine": 75,
         "startChar": 0,
