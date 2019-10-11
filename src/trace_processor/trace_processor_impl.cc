@@ -46,6 +46,7 @@
 #include "src/trace_processor/metrics/sql_metrics.h"
 #include "src/trace_processor/process_table.h"
 #include "src/trace_processor/process_tracker.h"
+#include "src/trace_processor/proto_trace_modules/proto_trace_modules_impl.h"
 #include "src/trace_processor/proto_trace_tokenizer.h"
 #include "src/trace_processor/raw_table.h"
 #include "src/trace_processor/sched_slice_table.h"
@@ -330,6 +331,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   context_.heap_graph_tracker.reset(new HeapGraphTracker(&context_));
   context_.systrace_parser.reset(new SystraceParser(&context_));
   context_.vulkan_memory_tracker.reset(new VulkanMemoryTracker(&context_));
+  context_.proto_trace_modules.reset(new ProtoTraceModules(&context_));
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
   CreateJsonExportFunction(this->context_.storage.get(), db);

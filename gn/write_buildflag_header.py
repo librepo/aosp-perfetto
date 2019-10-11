@@ -57,7 +57,12 @@ def main():
   lines.append('')
   lines.append('// clang-format off')
   for kv in flags:
-    lines.append('#define PERFETTO_BUILDFLAG_DEFINE_%s() (%s)' % kv)
+    lines.append('#if %s' % kv[1])
+    lines.append('#define PERFETTO_BUILDFLAG_DEFINE_%s() 1' % kv[0])
+    lines.append('#else')
+    lines.append('#define PERFETTO_BUILDFLAG_DEFINE_%s() 0' % kv[0])
+    lines.append('#endif')
+
   lines.append('')
   lines.append('// clang-format on')
   lines.append('#endif  // %s' % guard)

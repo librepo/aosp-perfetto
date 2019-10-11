@@ -24,6 +24,16 @@
 #define PERFETTO_BUILDFLAG(flag) \
   (PERFETTO_BUILDFLAG_CAT(PERFETTO_BUILDFLAG_DEFINE_, flag)())
 
+// Expands to variadic args if the build flag is set, or nothing otherwise.
+#define PERFETTO_IF_BUILDFLAG(flag, ...) \
+  PERFETTO_IF_BUILDFLAG_COND(PERFETTO_BUILDFLAG_DEFINE_##flag(), __VA_ARGS__)
+
+#define PERFETTO_IF_BUILDFLAG_COND(cond, ...)                        \
+  PERFETTO_BUILDFLAG_CAT_INDIRECT(PERFETTO_IF_BUILDFLAG_COND_, cond) \
+  (__VA_ARGS__)
+#define PERFETTO_IF_BUILDFLAG_COND_0(...)  // expand to nothing if disabled.
+#define PERFETTO_IF_BUILDFLAG_COND_1(...) __VA_ARGS__
+
 #if defined(__ANDROID__)
 #define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_OS_ANDROID() 1
 #define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_OS_MACOSX() 0
