@@ -52,6 +52,24 @@
       "revId": "f5952b718415b26217c79b11afccfe850d281f96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "022cf10f_094dcfa6",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-10-11T16:01:47Z",
+      "side": 0,
+      "message": "Should we log an error (LOG_EVERY_N(WARNING, 100) or the perfetto equivalent) so if we are missing metadata we can tell if we\u0027ve dropped some?",
+      "parentUuid": "6fe2aee5_82de363d",
+      "revId": "f5952b718415b26217c79b11afccfe850d281f96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
