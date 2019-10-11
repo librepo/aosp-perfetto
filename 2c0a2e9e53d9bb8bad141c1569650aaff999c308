@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cba3749_51b02935",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-11T13:42:30Z",
+      "side": 1,
+      "message": "I\u0027m still a bit confused about this - only one thing should be selected at a time. Otherwise the logic for selecting/deselecting becomes quite complicated. Lets either combine them together or make one of them not a selection. Happy to chat about this in person if that is easier :)",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 75
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20160617_a0c14bd7",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-11T13:42:30Z",
+      "side": 1,
+      "message": "What is waitingForData used for? If it\u0027s for showing/hiding the \"Loading...\" text it might be better to do that with start/end times in TrackData",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61ebd7f_4f30a9bd",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-11T13:42:30Z",
+      "side": 1,
+      "message": "Every callsite seems to check this.flamegraph already",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759febb3_271e08e1",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-11T13:42:30Z",
+      "side": 1,
+      "message": "This seems the same as generateFlamegraph",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96229fb7_bdae89b9",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-11T13:42:30Z",
+      "side": 1,
+      "message": "This seems to be called in many places, is it expensive? Maybe we should avoid callign it if the data has not changed.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "2c0a2e9e53d9bb8bad141c1569650aaff999c308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
