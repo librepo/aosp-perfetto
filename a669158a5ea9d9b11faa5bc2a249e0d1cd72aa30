@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "191aeaad_cc8919ad",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:56:33Z",
+      "side": 1,
+      "message": "isn\u0027t this filter, at this point, equivalent to saying:\n\n#define PERFETTO_INTERNAL_TRACK_EVENT(category, event_name, event_phase)       \\\ndo {\n if (IsCategoryMaybeEnabled(PERFETTO_CATEGORY_INDEX(category))) {\n    ::perfetto::internal::TrackEventDataSource::Trace(...)\n }\n\n} while(0)",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765b11e3_c939f9a3",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:56:33Z",
+      "side": 1,
+      "message": "typo, directly",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e24d9e_90b2924c",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:56:33Z",
+      "side": 1,
+      "message": "do you really need this? Looks like it\u0027s used nly for sizeof(). can\u0027t you use sizeof(atomic) ?",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bdfb92c_a50deb0f",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:56:33Z",
+      "side": 1,
+      "message": "imho calling this AtomicWord makes the rest of the code easier to read.",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa95552_7047f89e",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T15:56:33Z",
+      "side": 1,
+      "message": "this might be too strict. can we guarantee v8 initialization happens on the main thread on Android?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 48
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
