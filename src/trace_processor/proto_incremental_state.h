@@ -33,6 +33,7 @@
 #include "protos/perfetto/trace/track_event/source_location.pbzero.h"
 #include "protos/perfetto/trace/track_event/task_execution.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+#include "src/trace_processor/stack_profile_tracker.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -87,6 +88,7 @@ struct BuildIdFieldName;
 struct MappingPathsFieldName;
 struct FunctionNamesFieldName;
 struct VulkanAnnotationsFieldName;
+class TraceProcessorContext;
 
 // Stores per-packet-sequence incremental state during trace parsing, such as
 // reference timestamps for delta timestamp calculation and interned messages.
@@ -120,6 +122,9 @@ class ProtoIncrementalState {
 
   class PacketSequenceState {
    public:
+    PacketSequenceState(TraceProcessorContext* context)
+        : stack_profile_tracker(context) {}
+
     int64_t IncrementAndGetTrackEventTimeNs(int64_t delta_ns) {
       PERFETTO_DCHECK(track_event_timestamps_valid());
       track_event_timestamp_ns_ += delta_ns;
@@ -174,6 +179,9 @@ class ProtoIncrementalState {
     // the MessageType.
     template <typename MessageType, typename FieldName = DefaultFieldName>
     InternedDataMap<MessageType>* GetInternedDataMap();
+    StackProfileTracker* GetStackProfileTracker() {
+      return &stack_profile_tracker;
+    }
 
    private:
     // If true, incremental state on the sequence is considered invalid until we
@@ -214,15 +222,18 @@ class ProtoIncrementalState {
     InternedDataMap<protos::pbzero::Mapping> mappings_;
     InternedDataMap<protos::pbzero::Frame> frames_;
     InternedDataMap<protos::pbzero::Callstack> callstacks_;
+    StackProfileTracker stack_profile_tracker;
   };
 
   // Returns the PacketSequenceState for the packet sequence with the given id.
   // If this is a new sequence which we haven't tracked before, initializes and
   // inserts a new PacketSequenceState into the state map.
-  PacketSequenceState* GetOrCreateStateForPacketSequence(uint32_t sequence_id) {
+  PacketSequenceState* GetOrCreateStateForPacketSequence(
+      uint32_t sequence_id,
+      TraceProcessorContext* context) {
     auto& ptr = packet_sequence_states_[sequence_id];
     if (!ptr)
-      ptr.reset(new PacketSequenceState());
+      ptr.reset(new PacketSequenceState(context));
     return ptr.get();
   }
 
