@@ -81,7 +81,8 @@ class ProtoTraceTokenizer : public ChunkedTraceReader {
   GetIncrementalStateForPacketSequence(uint32_t sequence_id) {
     if (!incremental_state)
       incremental_state.reset(new ProtoIncrementalState());
-    return incremental_state->GetOrCreateStateForPacketSequence(sequence_id);
+    return incremental_state->GetOrCreateStateForPacketSequence(sequence_id,
+                                                                context_);
   }
 
   TraceProcessorContext* context_;
