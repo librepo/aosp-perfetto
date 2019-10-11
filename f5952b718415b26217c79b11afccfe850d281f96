@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0ed147a_d9875a46",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-10-11T14:41:23Z",
+      "side": 0,
+      "message": "The idea of this check was to make sure that if we add some new metadata item, we don\u0027t forget to export it to json.\n\nDo we now have some metadata that we don\u0027t want exported?",
+      "revId": "f5952b718415b26217c79b11afccfe850d281f96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
