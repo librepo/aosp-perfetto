@@ -93,6 +93,30 @@
       "revId": "849b5ee78a64f70297d562ba0513e350627941dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "560228fc_411e1a23",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-11T09:43:20Z",
+      "side": 1,
+      "message": "Honestly the likeliness of  a race while running this dev tool is on the far end of the spectrum. I prefer keeping the code more readable and concise than add code to try to deal with hypothetical races.\nEvery source file has a difference QOS depending on its context. If this was production code I\u0027d agree with you. But this is a python dev script, so minimalism wins for me",
+      "parentUuid": "a3c4039c_e3ccf026",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 13
+      },
+      "revId": "849b5ee78a64f70297d562ba0513e350627941dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
