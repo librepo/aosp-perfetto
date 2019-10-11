@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75070c09_6d8afcb7",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-11T15:50:37Z",
+      "side": 1,
+      "message": "Note that this requires that PERFETTO_BUILDFLAG_DEFINE_XXX() expands to 0 or 1 - which is why the generator for perfetto_build_flags.h requires adaptation for this.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "4d317e8f98377f2cc3e96c14075bd8358080b7d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
