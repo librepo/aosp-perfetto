@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "715b1472_564ebdb9",
+        "filename": ".gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-11T09:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "705bb41f_a5173ab4",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "849b5ee78a64f70297d562ba0513e350627941dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d56991fd_1a131b74",
         "filename": "tools/gen_amalgamated",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-11T09:27:53Z",
       "side": 1,
       "message": "can this be just \nif not os.path.isdir(directory):\n  os.makedirs(directory)\n\nI find easier to follow and less LOCs",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 13
+      },
+      "revId": "849b5ee78a64f70297d562ba0513e350627941dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c4039c_e3ccf026",
+        "filename": "tools/gen_amalgamated",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-11T09:33:09Z",
+      "side": 1,
+      "message": "You can, but it will introduce a race condition. Also, EAFP.",
+      "parentUuid": "d56991fd_1a131b74",
       "range": {
         "startLine": 481,
         "startChar": 0,
