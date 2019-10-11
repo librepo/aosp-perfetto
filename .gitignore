@@ -22,3 +22,5 @@ TAGS
 *.code-workspace
 /fuzz_out/
 /bazel-*
+/perfetto.h
+/perfetto.cc
