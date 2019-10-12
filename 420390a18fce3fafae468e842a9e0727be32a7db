@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dabec7d6_b28d26f8",
+        "filename": "test/metrics/heap_profile.textproto",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-10-12T10:17:27Z",
+      "side": 1,
+      "message": "change this to mapping_id: 2 to make this more explicit?",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "420390a18fce3fafae468e842a9e0727be32a7db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
