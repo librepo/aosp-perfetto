@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a882ef98_508065d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-14T12:08:13Z",
+      "side": 1,
+      "message": "nit: Maybe this deserves an asterisk that mentions this depends on the platform and we only need to worry about Android here for now?",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "d217d217fb4e893b32892ab04ee8ee7fa6c06a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375d5c03_d9221ae6",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-14T12:08:13Z",
+      "side": 1,
+      "message": "\"Legacy TrackEvent timestamp fields\"? (Or maybe we\u0027ll rewrite all of this soon anyway?)",
+      "range": {
+        "startLine": 773,
+        "startChar": 7,
+        "endLine": 773,
+        "endChar": 17
+      },
+      "revId": "d217d217fb4e893b32892ab04ee8ee7fa6c06a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
