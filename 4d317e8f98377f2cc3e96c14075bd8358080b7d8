@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4b2ecf68_8dc9f583",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-14T16:55:23Z",
+      "side": 1,
+      "message": "don\u0027t we always want this? why a build option?",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 45
+      },
+      "revId": "4d317e8f98377f2cc3e96c14075bd8358080b7d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75070c09_6d8afcb7",
         "filename": "include/perfetto/base/build_config.h",
         "patchSetId": 1
