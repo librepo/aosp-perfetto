@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcf50567_cde92a15",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-14T13:53:03Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "398ab621a19a1bd61549da41e2f5987619a8c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f34ae912_21638c8f",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-14T13:53:03Z",
+      "side": 1,
+      "message": "Is it on purpose that this is different from the one in the helper?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "398ab621a19a1bd61549da41e2f5987619a8c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f4b6dc_67cdb948",
+        "filename": "test/cts/utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-14T13:53:03Z",
+      "side": 1,
+      "message": "With some ms delay maybe? Startup seems like it should be a multisecond thing and it might be nice not to pin a core",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "398ab621a19a1bd61549da41e2f5987619a8c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52d66cb_0c04b9f4",
+        "filename": "test/cts/utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-14T13:53:03Z",
+      "side": 1,
+      "message": "TIL: pgrep is a thing on Android XD",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "398ab621a19a1bd61549da41e2f5987619a8c24e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

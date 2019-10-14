@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce3d536d_8cbd5e1c",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-14T13:53:03Z",
+      "side": 1,
+      "message": "nit: const\u0026?",
+      "range": {
+        "startLine": 35,
+        "startChar": 48,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "dc392402129e01d2fe8d1a87ff161ba931ad2d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "990b8c46_fe9b96ac",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-14T13:53:03Z",
+      "side": 1,
+      "message": "nit: const\u0026",
+      "range": {
+        "startLine": 73,
+        "startChar": 24,
+        "endLine": 73,
+        "endChar": 56
+      },
+      "revId": "dc392402129e01d2fe8d1a87ff161ba931ad2d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
