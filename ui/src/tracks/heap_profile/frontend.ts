@@ -20,7 +20,6 @@ import {globals} from '../../frontend/globals';
 import {TimeScale} from '../../frontend/time_scale';
 import {Track} from '../../frontend/track';
 import {trackRegistry} from '../../frontend/track_registry';
-
 import {Config, Data, HEAP_PROFILE_TRACK_KIND} from './common';
 
 // 0.5 Makes the horizontal lines sharp.
@@ -115,6 +114,8 @@ class HeapProfileTrack extends Track<Config, Data> {
 
     if (index !== -1) {
       const ts = data.tsStarts[index];
+      globals.dispatch(Actions.showHeapDumpFlamegraph(
+          {id: index, upid: this.config.upid, ts}));
       globals.makeSelection(
           Actions.selectHeapDump({id: index, upid: this.config.upid, ts}));
       return true;

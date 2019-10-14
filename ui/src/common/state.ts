@@ -119,6 +119,13 @@ export interface HeapDumpSelection {
   ts: number;
 }
 
+export interface ChosenHeapDumpFlamegraph {
+  kind: 'HEAP_DUMP_FLAMEGRAPH';
+  id: number;
+  upid: number;
+  ts: number;
+}
+
 export interface ChromeSliceSelection {
   kind: 'CHROME_SLICE';
   id: number;
@@ -174,6 +181,7 @@ export interface State {
   notes: ObjectById<Note>;
   status: Status;
   currentSelection: Selection|null;
+  currentHeapProfileFlamegraph: ChosenHeapDumpFlamegraph|null;
 
   logsPagination: LogsPagination;
 
@@ -378,6 +386,7 @@ export function createEmptyState(): State {
 
     status: {msg: '', timestamp: 0},
     currentSelection: null,
+    currentHeapProfileFlamegraph: null,
 
     video: null,
     videoEnabled: false,
