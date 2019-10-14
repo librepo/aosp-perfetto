@@ -22,3 +22,12 @@ export interface Data extends TrackData {
 export interface Config {
   upid: number;
 }
+
+const hue = 224;
+const saturnation = 45;
+const lightness = 70;
+const lightnessDarker = 55;
+
+export const HEAP_PROFILE_COLOR = `hsl(${hue}, ${saturnation}%, ${lightness}%)`;
+export const HEAP_PROFILE_COLOR_DARKER =
+    `hsl(${hue}, ${saturnation}%, ${lightnessDarker}%)`;

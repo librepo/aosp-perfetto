@@ -14,6 +14,7 @@
 
 import {searchSegment} from '../base/binary_search';
 import {cropText} from '../common/canvas_utils';
+import {HEAP_PROFILE_COLOR} from '../tracks/heap_profile/common';
 
 import {CallsiteInfo} from './globals';
 
@@ -35,6 +36,8 @@ const NODE_HEIGHT_DEFAULT = 15;
 
 export class Flamegraph {
   private nodeHeight = NODE_HEIGHT_DEFAULT;
+  private oldNodeHeight = NODE_HEIGHT_DEFAULT;
+  private isMinimized = false;
   // If selected, node height will be calculated based on space that is provided
   // in draw method
   private flamegraphData: CallsiteInfo[];
@@ -88,6 +91,9 @@ export class Flamegraph {
   }
 
   generateColor(name: string|undefined): string {
+    if (this.isMinimized) {
+      return HEAP_PROFILE_COLOR;
+    }
     if (name === undefined) {
       return 'grey';
     }
@@ -111,6 +117,19 @@ export class Flamegraph {
     this.totalSize = this.findTotalSize();
   }
 
+  setMinimized() {
+    this.isMinimized = true;
+    if (this.nodeHeight !== -1) {
+      this.oldNodeHeight = this.nodeHeight;
+    }
+    this.nodeHeight = 1;
+  }
+
+  setMaximized() {
+    this.isMinimized = false;
+    this.nodeHeight = this.oldNodeHeight;
+  }
+
   draw(
       ctx: CanvasRenderingContext2D, width: number, height: number, x = 0,
       y = 0, unit = 'B', fillHeight = false) {
@@ -124,7 +143,7 @@ export class Flamegraph {
           calcHeight > NODE_HEIGHT_MAX ? NODE_HEIGHT_MAX : calcHeight;
       this.textSize = this.nodeHeight - 3 > 15 ? 15 : this.nodeHeight - 3;
     } else {
-      this.nodeHeight = NODE_HEIGHT_DEFAULT;
+      this.nodeHeight = this.isMinimized ? 1 : NODE_HEIGHT_DEFAULT;
     }
 
     if (this.flamegraphData !== undefined) {
@@ -191,24 +210,26 @@ export class Flamegraph {
             isGreyedOut ? '#c0c0c0' : this.generateColor(value.name);
         ctx.fillRect(currentX, currentY, width, this.nodeHeight);
 
-        // Draw name.
-        const name = this.getCallsiteName(value);
-        ctx.font = `${this.textSize}px Google Sans`;
-        const text = cropText(name, charWidth, width - 2);
-        ctx.fillStyle = 'black';
-        ctx.fillText(text, currentX + 5, currentY + this.nodeHeight - 4);
+        if (!this.isMinimized) {
+          // Draw name.
+          const name = this.getCallsiteName(value);
+          ctx.font = `${this.textSize}px Google Sans`;
+          const text = cropText(name, charWidth, width - 2);
+          ctx.fillStyle = 'black';
+          ctx.fillText(text, currentX + 5, currentY + this.nodeHeight - 4);
 
-        // Draw border around node.
-        ctx.strokeStyle = 'white';
-        ctx.beginPath();
-        ctx.moveTo(currentX, currentY);
-        ctx.lineTo(currentX, currentY + this.nodeHeight);
-        ctx.lineTo(currentX + width, currentY + this.nodeHeight);
-        ctx.lineTo(currentX + width, currentY);
-        ctx.moveTo(currentX, currentY);
-        ctx.lineWidth = 1;
-        ctx.closePath();
-        ctx.stroke();
+          // Draw border around node.
+          ctx.strokeStyle = 'white';
+          ctx.beginPath();
+          ctx.moveTo(currentX, currentY);
+          ctx.lineTo(currentX, currentY + this.nodeHeight);
+          ctx.lineTo(currentX + width, currentY + this.nodeHeight);
+          ctx.lineTo(currentX + width, currentY);
+          ctx.moveTo(currentX, currentY);
+          ctx.lineWidth = 1;
+          ctx.closePath();
+          ctx.stroke();
+        }
 
         // Set current node's data in map for children to use.
         nodesMap.set(value.hash, {
