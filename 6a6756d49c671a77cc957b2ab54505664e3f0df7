@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ef17e01_bfb0408f",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-14T10:12:11Z",
+      "side": 1,
+      "message": "Maybe just call this HeapProfileFlamegraph\nAnd if we should probably try to be consistent in other places with choosing profile instead of dump for naming.",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80e8400_b30dd7da",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-14T10:12:11Z",
+      "side": 1,
+      "message": "Maybe instead of passing adjustableNodeHeight in to the constructor we can pass into the draw method a \u0027fillHeight\u0027 boolean which by default is set to false.",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55998d64_ce20564c",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-14T10:12:11Z",
+      "side": 1,
+      "message": "Why do we need to publish the empty data first? Add a comment here",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7428e245_b84bbf03",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-14T10:12:11Z",
+      "side": 1,
+      "message": "We should talk offline about what is needed for this because getting the proper names is important :)",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
