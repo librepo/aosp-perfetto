@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e3453b7_bf78904d",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-14T13:42:30Z",
+      "side": 1,
+      "message": "nit: stack_profile_tracker because this is a dumb accessor.\n\nMaybe StackProfileTracker\u0026 instead? Do we ever expect this to be null?",
+      "range": {
+        "startLine": 182,
+        "startChar": 25,
+        "endLine": 182,
+        "endChar": 47
+      },
+      "revId": "1cbfcd6017e90c16daf37f96c3d59a68fc12c0a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
