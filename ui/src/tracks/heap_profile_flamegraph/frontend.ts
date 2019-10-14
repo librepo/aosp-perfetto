@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import * as m from 'mithril';
+
 import {TrackState} from '../../common/state';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {Flamegraph} from '../../frontend/flamegraph';
 import {globals} from '../../frontend/globals';
 import {Track} from '../../frontend/track';
+import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 import {trackRegistry} from '../../frontend/track_registry';
 
 import {
@@ -31,6 +34,7 @@ const MARGIN = 10;
 export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
   static readonly kind = HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND;
   private flamegraph: Flamegraph;
+  private isMinimized = false;
 
   static create(trackState: TrackState): HeapProfileFlamegraphTrack {
     return new HeapProfileFlamegraphTrack(trackState);
@@ -58,6 +62,9 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
     const data = this.data();
     if (data === undefined) {
       return 0;
+    }
+    if (this.isMinimized) {
+      return super.getHeight();
     }
     this.changeFlamegraphData();
     const height = this.flamegraph.getHeight();
@@ -100,6 +107,22 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
 
   onMouseOut() {
     this.flamegraph.onMouseOut();
+  }
+
+  getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
+    const buttons: Array<m.Vnode<TrackButtonAttrs>> = [];
+    buttons.push(m(TrackButton, {
+      action: () => {
+        this.isMinimized = !this.isMinimized;
+        this.isMinimized ? this.flamegraph.setMinimized() :
+                           this.flamegraph.setMaximized();
+        globals.rafScheduler.scheduleFullRedraw();
+      },
+      i: this.isMinimized ? 'expand_more' : 'expand_less',
+      tooltip: this.isMinimized ? 'Maximize' : 'Minimize',
+      selected: this.isMinimized,
+    }));
+    return buttons;
   }
 }
 

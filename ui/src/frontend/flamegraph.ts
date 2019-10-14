@@ -14,6 +14,7 @@
 
 import {searchSegment} from '../base/binary_search';
 import {cropText} from '../common/canvas_utils';
+import {HEAP_PROFILE_COLOR} from '../tracks/heap_profile/common';
 
 import {CallsiteInfo} from './globals';
 
@@ -35,6 +36,8 @@ const NODE_HEIGHT_DEFAULT = 15;
 
 export class Flamegraph {
   private nodeHeight = NODE_HEIGHT_DEFAULT;
+  private oldNodeHeight = NODE_HEIGHT_DEFAULT;
+  private isMinimized = false;
   // If selected, node height will be calculated based on space that is provided
   // in draw method
   private flamegraphData: CallsiteInfo[];
@@ -88,6 +91,9 @@ export class Flamegraph {
   }
 
   generateColor(name: string|undefined): string {
+    if (this.isMinimized) {
+      return HEAP_PROFILE_COLOR;
+    }
     if (name === undefined) {
       return 'grey';
     }
@@ -111,6 +117,19 @@ export class Flamegraph {
     this.totalSize = this.findTotalSize();
   }
 
+  setMinimized() {
+    this.isMinimized = true;
+    if (this.nodeHeight !== -1) {
+      this.oldNodeHeight = this.nodeHeight;
+    }
+    this.nodeHeight = 1;
+  }
+
+  setMaximized() {
+    this.isMinimized = false;
+    this.nodeHeight = this.oldNodeHeight;
+  }
+
   draw(
       ctx: CanvasRenderingContext2D, width: number, height: number, x = 0,
       y = 0, unit = 'B', fillHeight = false) {
@@ -124,7 +143,7 @@ export class Flamegraph {
           calcHeight > NODE_HEIGHT_MAX ? NODE_HEIGHT_MAX : calcHeight;
       this.textSize = this.nodeHeight - 3 > 15 ? 15 : this.nodeHeight - 3;
     } else {
-      this.nodeHeight = NODE_HEIGHT_DEFAULT;
+      this.nodeHeight = this.isMinimized ? 1 : NODE_HEIGHT_DEFAULT;
     }
 
     if (this.flamegraphData !== undefined) {
@@ -140,7 +159,7 @@ export class Flamegraph {
       this.xStartsPerDepth = new Map();
 
       // Draw root node.
-      ctx.fillStyle = 'grey';
+      ctx.fillStyle = this.isMinimized ? HEAP_PROFILE_COLOR : 'grey';
       ctx.fillRect(x, currentY, width, this.nodeHeight);
       currentY += this.nodeHeight;
 
@@ -163,8 +182,9 @@ export class Flamegraph {
         let isGreyedOut = false;
 
         const oldNode = this.baseMap.get(value.hash);
-        if (clickedNode !== undefined && this.clickedCallsite !== undefined &&
-            oldNode !== undefined) {
+        // We want to display full shape is track is minimized.
+        if (!this.isMinimized && clickedNode !== undefined &&
+            this.clickedCallsite !== undefined && oldNode !== undefined) {
           isFullWidth = value.depth <= this.clickedCallsite.depth;
           isGreyedOut = value.depth < this.clickedCallsite.depth;
           shouldDraw = isFullWidth ? (oldNode.x <= clickedNode.x) &&
@@ -174,9 +194,11 @@ export class Flamegraph {
                   ((oldNode.x + oldNode.width <=
                     clickedNode.x + clickedNode.width));
         }
+
         if (!shouldDraw) {
           continue;
         }
+
         const parent = value.parentHash;
         const parentSize = parent === -1 ? this.totalSize : parentNode.size;
         // Calculate node's width based on its proportion in parent.
@@ -187,9 +209,29 @@ export class Flamegraph {
         currentY = this.nodeHeight * (value.depth + 1);
 
         // Draw node.
-        ctx.fillStyle =
-            isGreyedOut ? '#c0c0c0' : this.generateColor(value.name);
+        ctx.fillStyle = isGreyedOut && !this.isMinimized ?
+            '#c0c0c0' :
+            this.generateColor(value.name);
         ctx.fillRect(currentX, currentY, width, this.nodeHeight);
+
+        // Set current node's data in map for children to use.
+        nodesMap.set(value.hash, {
+          width,
+          nextXForChildren: currentX,
+          size: value.totalSize,
+          x: currentX
+        });
+        // Update next x coordinate in parent.
+        nodesMap.set(value.parentHash, {
+          width: parentNode.width,
+          nextXForChildren: currentX + width,
+          size: parentNode.size,
+          x: parentNode.x
+        });
+
+        if (this.isMinimized) {
+          continue;
+        }
 
         // Draw name.
         const name = this.getCallsiteName(value);
@@ -209,21 +251,6 @@ export class Flamegraph {
         ctx.lineWidth = 1;
         ctx.closePath();
         ctx.stroke();
-
-        // Set current node's data in map for children to use.
-        nodesMap.set(value.hash, {
-          width,
-          nextXForChildren: currentX,
-          size: value.totalSize,
-          x: currentX
-        });
-        // Update next x coordinate in parent.
-        nodesMap.set(value.parentHash, {
-          width: parentNode.width,
-          nextXForChildren: currentX + width,
-          size: parentNode.size,
-          x: parentNode.x
-        });
 
         // Add this node for recognizing in click/hover.
         // Map graphData contains one callsite which is on that depth and X
@@ -272,6 +299,7 @@ export class Flamegraph {
   }
 
   onMouseMove({x, y}: {x: number, y: number}) {
+    if (this.isMinimized) return;
     this.hoveredX = x;
     this.hoveredY = y;
     this.hoveredCallsite = this.findSelectedCallsite(x, y);
@@ -283,12 +311,14 @@ export class Flamegraph {
   }
 
   onMouseOut() {
+    if (this.isMinimized) return;
     this.hoveredX = -1;
     this.hoveredY = -1;
     this.hoveredCallsite = undefined;
   }
 
   onMouseClick({x, y}: {x: number, y: number}) {
+    if (this.isMinimized) return;
     this.clickedCallsite = this.findSelectedCallsite(x, y);
     return this.clickedCallsite !== undefined;
   }
