@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cdac15a3_f28b42c8",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-14T11:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef17e01_bfb0408f",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f80e8400_b30dd7da",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5909112_767bf184",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-14T11:41:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80e8400_b30dd7da",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f9646069_394fc7b1",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-14T11:41:49Z",
+      "side": 1,
+      "message": "To show the loading state so the user can see that data is changing.",
+      "parentUuid": "55998d64_ce20564c",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7428e245_b84bbf03",
         "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2019-10-14T10:12:11Z",
       "side": 1,
       "message": "We should talk offline about what is needed for this because getting the proper names is important :)",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb42752_35ad4c18",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-14T11:41:49Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll CC Lalit to this CL :)",
+      "parentUuid": "7428e245_b84bbf03",
       "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
