@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7644c70c_46821269",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-14T12:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a882ef98_508065d6",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "d217d217fb4e893b32892ab04ee8ee7fa6c06a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "375d5c03_d9221ae6",
         "filename": "src/trace_processor/proto_trace_tokenizer.cc",
         "patchSetId": 2
