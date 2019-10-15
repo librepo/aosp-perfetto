@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141561fe_ea8414b0",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T12:47:05Z",
+      "side": 1,
+      "message": "I think this leads to the first packet of every sequence being dropped, as that has previous_packet_dropped set. \n\nhttps://android.googlesource.com/platform/external/perfetto/+/7fa9a66b28ac0a93dda975e4d3aa23231129d8cc/protos/perfetto/trace/perfetto_trace.proto#2788\n\nThis broke heap profile ingestion.",
+      "range": {
+        "startLine": 379,
+        "startChar": 26,
+        "endLine": 379,
+        "endChar": 53
+      },
+      "revId": "02cdcef267eec62b1fae5a8c4ce5fd703cda1c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
