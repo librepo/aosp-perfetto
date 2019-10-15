@@ -469,6 +469,10 @@
     }
   }  // record-mode
 
+  .textarea-holder {
+    width: 100%;
+  }
+
   // There are two types of sliders:
   // 1) The full-width one (default), e.g. the one used in the main recording
   //    page for the duration of the trace. This one has both an icon and a
@@ -488,6 +492,10 @@
       grid-template-rows: 45px;
       grid-template-areas: "hdr slider label unit";
       margin-top: initial;
+    }
+
+    .neda {
+      display: block;
     }
 
     >* {

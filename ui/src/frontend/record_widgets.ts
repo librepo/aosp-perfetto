@@ -206,6 +206,7 @@ export interface TextareaAttrs {
   cssClass?: string;
   get: Getter<string>;
   set: Setter<string>;
+  title?: string;
 }
 
 export class Textarea implements m.ClassComponent<TextareaAttrs> {
@@ -217,12 +218,15 @@ export class Textarea implements m.ClassComponent<TextareaAttrs> {
   }
 
   view({attrs}: m.CVnode<TextareaAttrs>) {
-    return m(`textarea.extra-input${attrs.cssClass || ''}`, {
-      onchange: (e: Event) =>
-          this.onChange(attrs, e.target as HTMLTextAreaElement),
-      placeholder: attrs.placeholder,
-      value: attrs.get(globals.state.recordConfig)
-    });
+    return m(
+        '.textarea-holder',
+        m('header', attrs.title),
+        m(`textarea.extra-input${attrs.cssClass || ''}`, {
+          onchange: (e: Event) =>
+              this.onChange(attrs, e.target as HTMLTextAreaElement),
+          placeholder: attrs.placeholder,
+          value: attrs.get(globals.state.recordConfig)
+        }));
   }
 }
 
