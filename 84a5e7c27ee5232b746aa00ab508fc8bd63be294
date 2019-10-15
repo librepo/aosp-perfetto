@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66edc5f5_c2a33cd0",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T16:07:16Z",
+      "side": 1,
+      "message": "Add TODO that this image should actually be one with flamegraphs.",
+      "range": {
+        "startLine": 395,
+        "startChar": 16,
+        "endLine": 395,
+        "endChar": 27
+      },
+      "revId": "84a5e7c27ee5232b746aa00ab508fc8bd63be294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
