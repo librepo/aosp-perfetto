@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "128911ab_69d441af",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "Agreed, CallIfEnabled sgtm.",
+      "parentUuid": "6350020a_40e7c5bb",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 23
+      },
+      "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a594d4db_c0c17149",
         "filename": "include/perfetto/tracing/data_source.h",
         "patchSetId": 23
@@ -45,6 +69,30 @@
       "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5899248c_bb948cc5",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "The idea was just to abstract away the internal state a little if we ever want to carry anything else through the user-provided callback. It\u0027s not a huge deal so let\u0027s just expose the instance bits directly.",
+      "parentUuid": "a594d4db_c0c17149",
+      "range": {
+        "startLine": 257,
+        "startChar": 30,
+        "endLine": 257,
+        "endChar": 43
+      },
+      "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "83e1bad1_d2b8e403",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "I like GetActiveInstances. Turns out we don\u0027t need the separate type declaration after all.",
+      "parentUuid": "f0330adc_a4eca6fd",
+      "range": {
+        "startLine": 382,
+        "startChar": 36,
+        "endLine": 382,
+        "endChar": 52
+      },
+      "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41c390de_ba663180",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 23
@@ -82,6 +154,30 @@
       "writtenOn": "2019-10-11T15:56:33Z",
       "side": 1,
       "message": "Hmm not sure this will actually outline. At best will outline within a translation unit. \nIn order for this to be outlines this needs to be type erased and the type erased function should be defined in the .cc file.",
+      "range": {
+        "startLine": 63,
+        "startChar": 26,
+        "endLine": 63,
+        "endChar": 57
+      },
+      "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b62cce34_f21a1d12",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "Do you mean the linker would re-inline functions across translation units? What\u0027s stopping it from doing that with type erased functions in the .cc file then?\n\nIn any case, __attribute__((__noinline__)) seems to do what we want here in a single translation unit -- which I think is what we want?",
+      "parentUuid": "41c390de_ba663180",
       "range": {
         "startLine": 63,
         "startChar": 26,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2a62e455_5e2d5afe",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "Skimming through the bug, it seems like because kPerfettoCategories is actually constexpr, there\u0027s no way we can hit that bug here since everything here is guaranteed to be linker-initialized -- is that right?\n\nI\u0027ve turned this to a naked initializer now, although a slight cosmetic issue is that each category needs to be wrapped in braces ({\"foo\"}, {\"bar}). Since we already have a macro for that, it doesn\u0027t change the user\u0027s code.",
+      "parentUuid": "af6bf960_f19112fb",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 58
+      },
+      "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8679c9f_c2cc8a99",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 23
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "cd9184cf_915a1e1f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "I think this was just an oversight -- ack_rel doesn\u0027t really work unless we pair it up with an ack_rel on the reader side anyway.",
+      "parentUuid": "b8679c9f_c2cc8a99",
+      "range": {
+        "startLine": 502,
+        "startChar": 57,
+        "endLine": 502,
+        "endChar": 77
+      },
+      "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c545d52f_0cbf1762",
         "filename": "src/tracing/track_event.cc",
         "patchSetId": 23
@@ -160,6 +304,30 @@
       "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f77bbd_381c0b04",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize we had base::NoDestructor to help with global atomics -- done! :)",
+      "parentUuid": "c545d52f_0cbf1762",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "80b72d1a270d0652a4f8a1e0dd3eb37d83bea572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68354dbd_b716f760",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "Reworked in the latest patch.",
+      "parentUuid": "191aeaad_cc8919ad",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765b11e3_c939f9a3",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8d883f_9e2f7732",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s what it already reads?-)",
+      "parentUuid": "765b11e3_c939f9a3",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "526331fc_9b6d0140",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "Got rid of the type indirection.",
+      "parentUuid": "c1e24d9e_90b2924c",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bdfb92c_a50deb0f",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 16
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b4886c59_a8932471",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "1bdfb92c_a50deb0f",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aa95552_7047f89e",
         "filename": "src/tracing/track_event.cc",
         "patchSetId": 16
@@ -114,6 +210,30 @@
       "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5df69fee_d49672c2",
+        "filename": "src/tracing/track_event.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-15T16:03:54Z",
+      "side": 1,
+      "message": "I think it generally happens on the same thread, but I don\u0027t think we really need to assume this. Removed.",
+      "parentUuid": "9aa95552_7047f89e",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 48
+      },
+      "revId": "a669158a5ea9d9b11faa5bc2a249e0d1cd72aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
