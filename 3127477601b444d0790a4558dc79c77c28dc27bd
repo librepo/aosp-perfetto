@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c46bc33_0a987cb3",
+        "filename": "src/trace_processor/graphics_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T16:25:08Z",
+      "side": 1,
+      "message": "nit: row_id\n\narg_id is a bit confusing here I think, this is the id of the row in the VulkanMemoryAllocation table, the arg table doesn\u0027t have a id column, it has a arg_set_id column which is not the same as this either https://screenshot.googleplex.com/zi6rzcKukxA\nhttps://screenshot.googleplex.com/DLSxXZUcgZf",
+      "range": {
+        "startLine": 459,
+        "startChar": 9,
+        "endLine": 459,
+        "endChar": 15
+      },
+      "revId": "3127477601b444d0790a4558dc79c77c28dc27bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
