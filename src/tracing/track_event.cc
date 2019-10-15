@@ -16,8 +16,10 @@
 
 #include "perfetto/tracing/track_event.h"
 
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/proc_utils.h"
 #include "perfetto/ext/base/thread_utils.h"
+#include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/data_source.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
@@ -26,9 +28,56 @@
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 namespace perfetto {
-namespace internal {
 namespace {
 
+std::mutex& GetRegistryLock() {
+  static perfetto::base::NoDestructor<std::mutex> lock;
+  return lock.ref();
+}
+
+// A thread safe append-only list with a fixed maximum size.
+template <typename T, std::mutex& (*GetLock)(), size_t kMaxSize = 4>
+struct AppendOnlyList {
+ public:
+  constexpr AppendOnlyList() = default;
+
+  void Add(T value) {
+    static_assert(kMaxSize < 8 * sizeof(size_t), "AppendOnlyList is too long");
+    PERFETTO_DCHECK(value);
+    PERFETTO_DCHECK(!Contains(value));
+    {
+      std::lock_guard<std::mutex> scoped_lock((GetLock()));
+      values_[size_++] = value;
+    }
+    PERFETTO_DCHECK(Contains(value));
+  }
+
+  bool Contains(T value) const {
+    std::lock_guard<std::mutex> scoped_lock((GetLock()));
+    for (size_t i = 0; i < size_; i++) {
+      if (values_[i] == value)
+        return true;
+    }
+    return false;
+  }
+
+  void ForEach(std::function<void(T value)> callback) {
+    size_t size;
+    {
+      std::lock_guard<std::mutex> scoped_lock((GetLock()));
+      size = size_;
+    }
+    for (size_t i = 0; i < size; i++)
+      callback(values_[i]);
+  }
+
+ private:
+  size_t size_ = {};
+  std::array<T, kMaxSize> values_ = {};
+};
+
+AppendOnlyList<const internal::TrackEventCategoryRegistry*, GetRegistryLock>
+    g_category_registries = {};
 std::atomic<perfetto::base::PlatformThreadID> g_main_thread;
 
 uint64_t GetNameIidOrZero(std::unordered_map<const char*, uint64_t>& name_map,
@@ -41,17 +90,39 @@ uint64_t GetNameIidOrZero(std::unordered_map<const char*, uint64_t>& name_map,
 
 }  // namespace
 
-void TrackEventDataSource::OnSetup(const SetupArgs&) {}
-void TrackEventDataSource::OnStart(const StartArgs&) {}
-void TrackEventDataSource::OnStop(const StopArgs&) {}
+namespace internal {
+
+void TrackEventDataSource::OnSetup(const SetupArgs& args) {
+  g_category_registries.ForEach(
+      [&args](const TrackEventCategoryRegistry* registry) {
+        for (size_t i = 0; i < registry->category_count(); i++) {
+          // TODO(skyostil): Support the full category config syntax instead of
+          // just strict matching.
+          // TODO(skyostil): Support comma-separated categories.
+          if (args.config->legacy_config().empty() ||
+              args.config->legacy_config() == registry->GetCategory(i)->name) {
+            registry->EnableCategoryForInstance(i, args.instance_index);
+          }
+        }
+      });
+}
+
+void TrackEventDataSource::OnStop(const StopArgs& args) {
+  g_category_registries.ForEach(
+      [&args](const TrackEventCategoryRegistry* registry) {
+        for (size_t i = 0; i < registry->category_count(); i++)
+          registry->DisableCategoryForInstance(i, args.instance_index);
+      });
+}
 
 // static
-void TrackEventDataSource::WriteEventImpl(
+void TrackEventDataSource::WriteEvent(
     internal::TrackEventDataSource::TraceContext ctx,
     const char* category,
     const char* name,
     perfetto::protos::pbzero::TrackEvent::Type type) {
   PERFETTO_DCHECK(category);
+  PERFETTO_DCHECK(g_main_thread);
   auto timestamp = TrackEvent::GetTimeNs();
 
   auto* incr_state = ctx.GetIncrementalState();
@@ -118,8 +189,15 @@ void TrackEventDataSource::WriteSequenceDescriptors(
 }  // namespace internal
 
 // static
-void TrackEvent::Initialize() {
-  internal::g_main_thread = perfetto::base::GetThreadId();
+void TrackEvent::Register(
+    const internal::TrackEventCategoryRegistry* category_registry) {
+  PERFETTO_DCHECK(category_registry);
+  // The first thread that gets initialized gets designated the main thread.
+  if (!g_main_thread)
+    g_main_thread = perfetto::base::GetThreadId();
+  if (!g_category_registries.Contains(category_registry))
+    g_category_registries.Add(category_registry);
+
   DataSourceDescriptor dsd;
   dsd.set_name("track_event");
   internal::TrackEventDataSource::Register(dsd);
