@@ -269,6 +269,109 @@ function CpuSettings(cssClass: string) {
       } as ProbeAttrs));
 }
 
+function HeapSettings(cssClass: string) {
+  const valuesForMS = [
+    0,
+    1000,
+    10 * 1000,
+    30 * 1000,
+    60 * 1000,
+    5 * 60 * 1000,
+    10 * 60 * 1000,
+    30 * 60 * 1000,
+    60 * 60 * 1000
+  ];
+  const valuesForShMemBuff = [
+    0,
+    512,
+    1024,
+    2 * 1024,
+    4 * 1024,
+    8 * 1024,
+    16 * 1024,
+    32 * 1024,
+    64 * 1024,
+    128 * 1024,
+    256 * 1024,
+    512 * 1024,
+    1024 * 1024,
+    64 * 1024 * 1024,
+    128 * 1024 * 1024,
+    256 * 1024 * 1024,
+    512 * 1024 * 1024
+  ];
+
+  return m(
+      `.record-section${cssClass}`,
+      m(Textarea, {
+        title: 'Name of the processes to track',
+        placeholder: 'One per line, e.g.:\n' +
+            'system_server\n' +
+            'cameraserver',
+        set: (cfg, val) => cfg.hpProcessCmdline = val,
+        get: (cfg) => cfg.hpProcessCmdline
+      } as TextareaAttrs),
+      m(Slider, {
+        title: 'Sampling interval bytes',
+        cssClass: '.thin',
+        values: [
+          1,     2,     4,     8,      16,     32,     64,
+          128,   256,   512,   1024,   2048,   4096,   8192,
+          16384, 32768, 65536, 131072, 262144, 524288, 1048576
+        ],
+        unit: 'B',
+        min: 0,
+        set: (cfg, val) => cfg.hpSamplingIntervalBytes = val,
+        get: (cfg) => cfg.hpSamplingIntervalBytes
+      } as SliderAttrs),
+      m(Textarea, {
+        title: 'Pid of the processes to track',
+        placeholder: 'One per line, e.g.:\n' +
+            '13087\n' +
+            '12989',
+        set: (cfg, val) => cfg.hpProcessPid = val,
+        get: (cfg) => cfg.hpProcessPid
+      } as TextareaAttrs),
+      m(Slider, {
+        title: 'Continuous dumps interval - ms to wait between following dumps',
+        cssClass: '.thin',
+        values: valuesForMS,
+        unit: 'ms',
+        min: 0,
+        set: (cfg, val) => {
+          cfg.hpContinuousDumpsInterval = val;
+          globals.frontendLocalState.sliderContDumpPhaseGreyedOut = val === 0;
+        },
+        get: (cfg) => cfg.hpContinuousDumpsInterval
+      } as SliderAttrs),
+      m(Slider, {
+        title: 'Continuous dumps phase - ms to wait before first dump',
+        cssClass: `.thin${
+            globals.frontendLocalState.sliderContDumpPhaseGreyedOut ?
+                '.greyed-out' :
+                ''}`,
+        values: valuesForMS,
+        unit: 'ms',
+        min: 0,
+        set: (cfg, val) => cfg.hpContinuousDumpsPhase = val,
+        get: (cfg) => cfg.hpContinuousDumpsPhase
+      } as SliderAttrs),
+      m(Slider, {
+        title:
+            `Size of the shared memory buffer between the profiled processes and
+             heapprofd.`,
+        cssClass: '.thin',
+        values: valuesForShMemBuff.filter(
+            value => value === 0 || value >= 8192 && value % 4096 === 0),
+        unit: 'B',
+        min: 0,
+        set: (cfg, val) => cfg.hpSharedMemoryBuffer = val,
+        get: (cfg) => cfg.hpSharedMemoryBuffer
+      } as SliderAttrs)
+      // TODO(tneda): Add advanced options.
+  );
+}
+
 function MemorySettings(cssClass: string) {
   const meminfoOpts = new Map<string, string>();
   for (const x in MeminfoCounters) {
@@ -286,6 +389,17 @@ function MemorySettings(cssClass: string) {
   }
   return m(
       `.record-section${cssClass}`,
+      m(Probe,
+        {
+          title: 'Heap profiling',
+          // TODO(tneda): Image should be one with flamegraphs.
+          img: 'rec_meminfo.png',
+          descr: `Track native heap allocations & deallocations of an Android
+               process. Zero value indicates no usage of that config.`,
+          setEnabled: (cfg, val) => cfg.heapProfiling = val,
+          isEnabled: (cfg) => cfg.heapProfiling
+        } as ProbeAttrs,
+        HeapSettings(cssClass)),
       m(Probe,
         {
           title: 'Kernel meminfo',
@@ -965,6 +1079,11 @@ function recordMenu(routePage: string) {
             m('i.material-icons', 'android'),
             m('.title', 'Android apps & svcs'),
             m('.sub', 'atrace and logcat'))),
+        // m('a[href="#!/record?p=heap"]',
+        //   m(`li${routePage === 'heap' ? '.active' : ''}`,
+        //     m('i.material-icons', 'memory'),
+        //     m('.title', 'Heap profiles'),
+        //     m('.sub', 'heapprofd'))),
         chromeProbe,
         m('a[href="#!/record?p=advanced"]',
           m(`li${routePage === 'advanced' ? '.active' : ''}`,

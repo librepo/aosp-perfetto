@@ -96,6 +96,7 @@ export class FrontendLocalState {
   prevVisibleTracks = new Set<string>();
   searchIndex = -1;
   private scrollBarWidth: undefined|number = undefined;
+  sliderContDumpPhaseGreyedOut = true;
 
   private _omniboxState: OmniboxState = {
     lastUpdate: 0,
