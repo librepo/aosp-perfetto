@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f6d9ad5_082530c3",
+        "filename": "src/profiling/memory/bookkeeping_dump.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-15T13:34:38Z",
+      "side": 1,
+      "message": "Btw, do you ever reemit these? Since they could get lost if you wrap the ring buffer.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "ee0607b288f735011df529955a08a9cb699229fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
