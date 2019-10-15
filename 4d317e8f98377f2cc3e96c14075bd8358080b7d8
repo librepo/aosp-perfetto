@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "94871380_01ffea11",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T22:53:50Z",
+      "side": 1,
+      "message": "I suspect everybody will want trackevent really.\n\n\u003e If you think it\u0027s overkill we can get rid of this option.\n\nIt\u0027s not about being overkill. It\u0027s about being in the middile of refactoring asking ourselves \"who is setting this?\" and then not finding an answer / staying with the doubt.",
+      "parentUuid": "c895d60c_88c697ec",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 45
+      },
+      "revId": "4d317e8f98377f2cc3e96c14075bd8358080b7d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75070c09_6d8afcb7",
         "filename": "include/perfetto/base/build_config.h",
         "patchSetId": 1

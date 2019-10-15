@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "866159d9_78cb307b",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T22:53:50Z",
+      "side": 1,
+      "message": "note: proto_trace_modules.h is missing and the bazel build is failing\n(bazel cares about .h files, GN is more relaxed about it)",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1dda6b8_edc9e959",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T22:53:50Z",
+      "side": 1,
+      "message": "having to do this in each module is unfortunate. Can you take a int and static-cast when assigning the constexpr instead?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0751e9a6_9a5ea83a",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T22:53:50Z",
+      "side": 1,
+      "message": "optional\u003cStatus\u003e is too meta. Status itself is an optional-like.\nThis will have very funny syntax and bugs, because now either the optional can be unset, or the optional can be set but the status can be true/false+error",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658f2e10_98cc4f4d",
+        "filename": "src/trace_processor/proto_trace_modules/proto_trace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T22:53:50Z",
+      "side": 1,
+      "message": "imho not fully sure having to inherit this base class helps that much as opposite to everybody doing \"constexpr int kModuleEnabled \u003d PERFETTO_BUILDFLAG...\" and handling the context field on its own\"",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 45
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef7772e_6274020d",
+        "filename": "src/trace_processor/proto_trace_modules/proto_trace_modules.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T22:53:50Z",
+      "side": 1,
+      "message": "how come this class and not directly putting these in TraceProcessorContext?",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5aa2942_e1d25dc2",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T22:53:50Z",
+      "side": 1,
+      "message": "why these moodules are instantiated both here and in modules.h? I would have expected only one place (this)",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
