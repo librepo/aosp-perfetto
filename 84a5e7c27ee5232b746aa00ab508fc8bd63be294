@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dfcffae8_12eaca47",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T16:09:32Z",
+      "side": 1,
+      "message": "I would put the target processes before anything else. In the happy case, that is the only thing the user actually has to change.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 26
+      },
+      "revId": "84a5e7c27ee5232b746aa00ab508fc8bd63be294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66edc5f5_c2a33cd0",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 5
