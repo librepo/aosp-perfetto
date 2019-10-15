@@ -139,6 +139,24 @@
       "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ada2ec_3830a299",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T13:48:23Z",
+      "side": 1,
+      "message": "Random drive-by: I think we need to implement the faster joins using the symbol_set_id to make performance of getting the symbols better.\n\nApart from that, I think this should be the same as what ilkos@ is doing here: https://android.googlesource.com/platform/external/perfetto/+/master/src/trace_processor/metrics/android/heap_profile_callsites.sql#31",
+      "parentUuid": "8eb42752_35ad4c18",
+      "revId": "6a6756d49c671a77cc957b2ab54505664e3f0df7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
