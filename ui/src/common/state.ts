@@ -276,6 +276,14 @@ export interface RecordConfig {
   vmstatPeriodMs: number;
   vmstatCounters: string[];
 
+  heapProfiling: boolean;
+  hpSamplingIntervalBytes: number;
+  hpProcessCmdline: string;
+  hpProcessPid: string;
+  hpContinuousDumpsPhase: number;
+  hpContinuousDumpsInterval: number;
+  hpSharedMemoryBuffer: number;
+
   procStats: boolean;
   procStatsPeriodMs: number;
 
@@ -327,6 +335,14 @@ export function createEmptyRecordConfig(): RecordConfig {
     vmstat: false,
     vmstatPeriodMs: 1000,
     vmstatCounters: [],
+
+    heapProfiling: false,
+    hpSamplingIntervalBytes: 4096,
+    hpProcessCmdline: '',
+    hpProcessPid: '',
+    hpContinuousDumpsPhase: 0,
+    hpContinuousDumpsInterval: 0,
+    hpSharedMemoryBuffer: 1048576,
 
     memLmk: false,
     procStats: false,
