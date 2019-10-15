@@ -29,6 +29,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/traced/sys_stats_counters.h"
 #include "perfetto/protozero/proto_decoder.h"
+#include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/clock_tracker.h"
 #include "src/trace_processor/event_tracker.h"
@@ -38,6 +39,7 @@
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/proto_incremental_state.h"
+#include "src/trace_processor/proto_trace_modules/proto_trace_modules.h"
 #include "src/trace_processor/stack_profile_tracker.h"
 #include "src/trace_processor/syscall_tracker.h"
 #include "src/trace_processor/systrace_parser.h"
@@ -398,9 +400,30 @@ void ProtoTraceParser::ParseTracePacket(
     int64_t ts,
     TraceSorter::TimestampedTracePiece ttp) {
   PERFETTO_DCHECK(ttp.json_value == nullptr);
-  const TraceBlobView& blob = ttp.blob_view;
 
+  const TraceBlobView& blob = ttp.blob_view;
   protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
+
+  ParseTracePacketImpl(ts, std::move(ttp), packet);
+
+  // TODO(lalitm): maybe move this to the flush method in the trace processor
+  // once we have it. This may reduce performance in the ArgsTracker though so
+  // needs to be handled carefully.
+  context_->args_tracker->Flush();
+  PERFETTO_DCHECK(!packet.bytes_left());
+}
+
+void ProtoTraceParser::ParseTracePacketImpl(
+    int64_t ts,
+    TraceSorter::TimestampedTracePiece ttp,
+    const protos::pbzero::TracePacket::Decoder& packet) {
+  // TODO(eseckler): Propagate statuses from modules.
+  if (context_->proto_trace_modules->ftrace_module.ParsePacket(packet, ttp))
+    return;
+
+  if (context_->proto_trace_modules->track_event_module.ParsePacket(packet,
+                                                                    ttp))
+    return;
 
   if (packet.has_process_tree())
     ParseProcessTree(packet.process_tree());
@@ -498,12 +521,6 @@ void ProtoTraceParser::ParseTracePacket(
     graphics_event_parser_->ParseVulkanMemoryEvent(
         packet.vulkan_memory_event());
   }
-
-  // TODO(lalitm): maybe move this to the flush method in the trace processor
-  // once we have it. This may reduce performance in the ArgsTracker though so
-  // needs to be handled carefully.
-  context_->args_tracker->Flush();
-  PERFETTO_DCHECK(!packet.bytes_left());
 }
 
 void ProtoTraceParser::ParseSysStats(int64_t ts, ConstBytes blob) {
@@ -682,6 +699,12 @@ void ProtoTraceParser::ParseFtracePacket(
     int64_t ts,
     TraceSorter::TimestampedTracePiece ttp) {
   PERFETTO_DCHECK(ttp.json_value == nullptr);
+
+  base::Optional<util::Status> status =
+      context_->proto_trace_modules->ftrace_module.ParseFtracePacket(cpu, ttp);
+  // TODO(eseckler): Propagate status.
+  if (status)
+    return;
 
   // Handle the (optional) alternative encoding format for sched_switch.
   if (ttp.inline_event.type == TraceSorter::InlineEvent::Type::kSchedSwitch) {
