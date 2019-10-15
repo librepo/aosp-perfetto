@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3264c98c_bf7ec626",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:15:29Z",
+      "side": 1,
+      "message": "ReadHeader seems the same as ReadUint64 is it different method on purpose?",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4720cb58_8e73f8d0",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:15:29Z",
+      "side": 1,
+      "message": "nit: nullptr here and below",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa4e486b_b4241d37",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:15:29Z",
+      "side": 1,
+      "message": "static_assert might be better here",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 16
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a03125_1c98d418",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:15:29Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "range": {
+        "startLine": 179,
+        "startChar": 13,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb117234_4eb62e34",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:15:29Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "range": {
+        "startLine": 195,
+        "startChar": 20,
+        "endLine": 195,
+        "endChar": 24
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42bde5f_06c1fa1c",
+        "filename": "src/trace_processor/fuchsia_trace_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:15:29Z",
+      "side": 1,
+      "message": "nit: Might be helpful to have a comment that for Fuchsia traces (and this class) word \u003d 64bits as the trace_processor can end up built in 32bit contexts",
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105fdd65_803d51e5",
+        "filename": "src/trace_processor/fuchsia_trace_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:15:29Z",
+      "side": 1,
+      "message": "I think in in these situations (user must ensure the lifetime of member outlives the object taking it) we normally take the object by const* unless there is a strong reason not to.",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
