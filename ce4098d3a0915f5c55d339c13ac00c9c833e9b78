@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e513fed8_05bbfb37",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T11:35:30Z",
+      "side": 1,
+      "message": "It seems from this that the cpp gen\u0027ed files still depend on protolite -\u003e libprotobuf, I guess this dep will be removed in a future cl?",
+      "range": {
+        "startLine": 189,
+        "startChar": 28,
+        "endLine": 189,
+        "endChar": 45
+      },
+      "revId": "ce4098d3a0915f5c55d339c13ac00c9c833e9b78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd61ecd4_247c7f5d",
+        "filename": "src/protozero/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T11:35:30Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "ce4098d3a0915f5c55d339c13ac00c9c833e9b78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
