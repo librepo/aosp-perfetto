@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e7eb248_2b2469dc",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:24:58Z",
+      "side": 1,
+      "message": "this might fit on one line:\n\nonclick: () \u003d\u003e this.goToThread(),",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "f81e79fb7760beb25be81ebb4969feae8a747b64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87bad8b_f302be89",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:24:58Z",
+      "side": 1,
+      "message": "if this was\n\nif (sliceInfo.id \u003d\u003d\u003d undefined || ...) {\n  return;\n}\n\nif might help the nesting a bit, but this way is fine also",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "f81e79fb7760beb25be81ebb4969feae8a747b64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076807dd_4e5bf671",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:24:58Z",
+      "side": 1,
+      "message": "nit: trackGroupId",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "f81e79fb7760beb25be81ebb4969feae8a747b64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f2d2c1_68dd6c1e",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-15T21:24:58Z",
+      "side": 1,
+      "message": "then you can just have\n\ntrackGroupId,\n\nhere",
+      "range": {
+        "startLine": 106,
+        "startChar": 24,
+        "endLine": 106,
+        "endChar": 34
+      },
+      "revId": "f81e79fb7760beb25be81ebb4969feae8a747b64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
