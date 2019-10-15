@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b938042d_7cfcd7e7",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-15T17:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec91fcb_7b862235",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 75
+      },
+      "revId": "870e8fbbeff1c9dab090ed255b5ad7ddb3c483ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eafddf0d_630ddf31",
         "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
         "patchSetId": 4
