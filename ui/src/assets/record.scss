@@ -20,6 +20,11 @@
   padding: 40px 20px;
 }
 
+.greyed-out {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 // The always-visible centered box that has menu and sections on the right.
 .record-container {
   position: relative;
@@ -469,6 +474,11 @@
     }
   }  // record-mode
 
+  .textarea-holder {
+    width: 100%;
+    padding-top: 15px;
+  }
+
   // There are two types of sliders:
   // 1) The full-width one (default), e.g. the one used in the main recording
   //    page for the duration of the trace. This one has both an icon and a
@@ -484,10 +494,11 @@
     margin-top: var(--record-section-padding);
 
     &.thin {
-      grid-template-columns: 1fr 3fr 100px 0;
-      grid-template-rows: 45px;
-      grid-template-areas: "hdr slider label unit";
-      margin-top: initial;
+      // grid-template-columns: 1fr 3fr 100px 0;
+      // grid-template-rows: 45px;
+      // grid-template-areas: "hdr slider label unit";
+    grid-template-areas: "hdr hdr hdr hdr" "slider slider label unit";
+      // margin-top: initial;
     }
 
     >* {
