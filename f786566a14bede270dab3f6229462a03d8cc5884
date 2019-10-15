@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5df8e314_ac1c5573",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-10-15T22:10:53Z",
+      "side": 1,
+      "message": "Not for any particularly good reason. I replaced the usages of ReadHeader with ReadUint64.",
+      "parentUuid": "3264c98c_bf7ec626",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4720cb58_8e73f8d0",
         "filename": "src/trace_processor/fuchsia_trace_utils.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c2e992f_f157e958",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-10-15T22:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4720cb58_8e73f8d0",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "e85192df_1d106e78",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-10-15T22:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a03125_1c98d418",
+      "range": {
+        "startLine": 179,
+        "startChar": 13,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb117234_4eb62e34",
         "filename": "src/trace_processor/fuchsia_trace_utils.cc",
         "patchSetId": 3
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "db9283b3_bbb22faa",
+        "filename": "src/trace_processor/fuchsia_trace_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-10-15T22:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb117234_4eb62e34",
+      "range": {
+        "startLine": 195,
+        "startChar": 20,
+        "endLine": 195,
+        "endChar": 24
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e42bde5f_06c1fa1c",
         "filename": "src/trace_processor/fuchsia_trace_utils.h",
         "patchSetId": 3
@@ -131,6 +227,24 @@
       "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "959708c9_d3c33fa8",
+        "filename": "src/trace_processor/fuchsia_trace_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-10-15T22:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e42bde5f_06c1fa1c",
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -154,6 +268,30 @@
       "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c1c126_8d45935f",
+        "filename": "src/trace_processor/fuchsia_trace_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2019-10-15T22:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105fdd65_803d51e5",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "f786566a14bede270dab3f6229462a03d8cc5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
