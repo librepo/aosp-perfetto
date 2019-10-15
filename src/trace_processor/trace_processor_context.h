@@ -20,6 +20,7 @@
 #include <memory>
 
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/proto_trace_modules/proto_trace_module.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -28,6 +29,8 @@ class ArgsTracker;
 class ChunkedTraceReader;
 class ClockTracker;
 class EventTracker;
+class FtraceModule;
+class HeapGraphTracker;
 class HeapProfileTracker;
 class VulkanMemoryTracker;
 class ProcessTracker;
@@ -38,8 +41,8 @@ class SystraceParser;
 class TraceParser;
 class TraceStorage;
 class TraceSorter;
+class TrackEventModule;
 class TrackTracker;
-class HeapGraphTracker;
 
 class TraceProcessorContext {
  public:
@@ -47,6 +50,7 @@ class TraceProcessorContext {
   ~TraceProcessorContext();
 
   Config config;
+
   std::unique_ptr<TraceStorage> storage;
   std::unique_ptr<TrackTracker> track_tracker;
   std::unique_ptr<ArgsTracker> args_tracker;
@@ -63,6 +67,9 @@ class TraceProcessorContext {
   std::unique_ptr<SystraceParser> systrace_parser;
   std::unique_ptr<HeapGraphTracker> heap_graph_tracker;
   std::unique_ptr<VulkanMemoryTracker> vulkan_memory_tracker;
+
+  ProtoTraceModule<FtraceModule> ftrace_module;
+  ProtoTraceModule<TrackEventModule> track_event_module;
 };
 
 }  // namespace trace_processor
