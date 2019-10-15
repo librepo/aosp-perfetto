@@ -205,10 +205,11 @@ class ArgsBuilder {
       case Variadic::kBool:
         return variadic.bool_value;
       case Variadic::kJson:
+        if (variadic.json_value == kNullStringId)
+          return "";
         Json::Reader reader;
         Json::Value result;
-        reader.parse(storage_->GetString(variadic.string_value).c_str(),
-                     result);
+        reader.parse(storage_->GetString(variadic.json_value).c_str(), result);
         return result;
     }
     PERFETTO_FATAL("Not reached");  // For gcc.
@@ -302,8 +303,16 @@ ResultCode ExportSlices(const TraceStorage* storage,
   for (uint32_t i = 0; i < slices.slice_count(); ++i) {
     Json::Value event;
     event["ts"] = Json::Int64(slices.start_ns()[i] / 1000);
-    event["cat"] = storage->GetString(slices.categories()[i]).c_str();
-    event["name"] = storage->GetString(slices.names()[i]).c_str();
+    if (slices.categories()[i] != kNullStringId) {
+      event["cat"] = storage->GetString(slices.categories()[i]).c_str();
+    } else {
+      event["cat"] = "";
+    }
+    if (slices.names()[i] != kNullStringId) {
+      event["name"] = storage->GetString(slices.names()[i]).c_str();
+    } else {
+      event["name"] = "";
+    }
     event["pid"] = 0;
     const Json::Value& args = args_builder.GetArgs(slices.arg_set_ids()[i]);
     if (!args.empty()) {
