@@ -25,8 +25,10 @@ import {
   BufferConfig,
   ChromeConfig,
   ConsumerPort,
+  ContinuousDumpConfig,
   DataSourceConfig,
   FtraceConfig,
+  HeapprofdConfig,
   ProcessStatsConfig,
   SysStatsConfig,
   TraceConfig,
@@ -222,6 +224,18 @@ export function genConfig(uiCfg: RecordConfig): TraceConfig {
     trackInitialOomScore = true;
   }
 
+  let heapprofd: HeapprofdConfig|undefined = undefined;
+  if (uiCfg.heapProfiling) {
+    if (heapprofd === undefined) heapprofd = new HeapprofdConfig();
+    heapprofd.samplingIntervalBytes = uiCfg.hpSamplingIntervalBytes;
+    // TODO(tneda): add all of them
+    heapprofd.shmemSizeBytes = uiCfg.hpSharedMemoryBuffer;
+    heapprofd.continuousDumpConfig = new ContinuousDumpConfig();
+    heapprofd.continuousDumpConfig.dumpIntervalMs =
+        uiCfg.hpContinuousDumpsInterval;
+    heapprofd.continuousDumpConfig.dumpPhaseMs = uiCfg.hpContinuousDumpsPhase;
+  }
+
   if (uiCfg.procStats || procThreadAssociationPolling || trackInitialOomScore) {
     const ds = new TraceConfig.DataSource();
     ds.config = new DataSourceConfig();
@@ -339,6 +353,14 @@ export function genConfig(uiCfg: RecordConfig): TraceConfig {
     ds.config = new DataSourceConfig();
     ds.config.name = 'linux.sys_stats';
     ds.config.sysStatsConfig = sysStatsCfg;
+    protoCfg.dataSources.push(ds);
+  }
+
+  if (heapprofd !== undefined) {
+    const ds = new TraceConfig.DataSource();
+    ds.config = new DataSourceConfig();
+    ds.config.name = 'heaandroid.heapprofdp';
+    ds.config.heapprofdConfig = heapprofd;
     protoCfg.dataSources.push(ds);
   }
 

@@ -269,6 +269,101 @@ function CpuSettings(cssClass: string) {
       } as ProbeAttrs));
 }
 
+function HeapSettings(cssClass: string) {
+  return m(
+      `.record-section${cssClass}`,
+      m(Slider, {
+        title: 'Sampling interval bytes',
+        cssClass: '.thin.neda',
+        // How to put inf?
+        values: [512, 1024, 2 * 1024, 4 * 1024, 16 * 1024, 32 * 1024],
+        unit: 'B',
+        set: (cfg, val) => cfg.hpSamplingIntervalBytes = val,
+        get: (cfg) => cfg.samplingIntervalBytes
+      } as SliderAttrs),
+      m(Textarea, {
+        title: 'Name of the processes to track',
+        placeholder: 'One per line, e.g.:\n' +
+            'system_server\n' +
+            'cameraserver',
+        set: (cfg, val) => cfg.hpProcessCmdline = val,
+        get: (cfg) => cfg.hpProcessCmdline
+      } as TextareaAttrs),
+      m(Textarea, {
+        title: 'Pid of the processes to track',
+        placeholder: 'One per line, e.g.:\n' +
+            '13087\n' +
+            '12989',
+        set: (cfg, val) => cfg.hpProcessPid = val,
+        get: (cfg) => cfg.hpProcessPid
+      } as TextareaAttrs),
+
+      m(Slider, {
+        title: 'Continuous dumps - ms to wait before first dump',
+        cssClass: '.thin',
+        // How to put inf?
+        values: [512, 1024, 2 * 1024, 4 * 1024, 16 * 1024, 32 * 1024],
+        unit: 'B',
+        set: (cfg, val) => cfg.hpContinuousDumpsPhase = val,
+        get: (cfg) => cfg.hpContinuousDumpsPhase
+      } as SliderAttrs),
+      m(Slider, {
+        title: 'Continuous dumps - ms to wait between following dumps',
+        cssClass: '.thin',
+        // How to put inf?
+        values: [512, 1024, 2 * 1024, 4 * 1024, 16 * 1024, 32 * 1024],
+        unit: 'B',
+        set: (cfg, val) => cfg.hpContinuousDumpsInterval = val,
+        get: (cfg) => cfg.hpContinuousDumpsInterval
+      } as SliderAttrs),
+      m(Slider, {
+        title:
+            `Size of the shared memory buffer between the profiled processes and
+             heapprofd.`,
+        cssClass: '.thin',
+        // How to put inf?
+        values: [512, 1024, 2 * 1024, 4 * 1024, 16 * 1024, 32 * 1024],
+        unit: 'B',
+        set: (cfg, val) => cfg.hpSharedMemoryBuffer = val,
+        get: (cfg) => cfg.hpSharedMemoryBuffer
+      } as SliderAttrs));
+  // m(Probe, {
+  //   title: 'Block client',
+  //   img: 'rec_cpu_freq.png',
+  //   descr: 'todo',
+  //   setEnabled: (cfg, val) => cfg.blockClient = val,
+  //   isEnabled: (cfg) => cfg.blockClient
+  // } as ProbeAttrs),
+  // m(Probe, {
+  //   title: 'No startup',
+  //   img: 'rec_cpu_freq.png',
+  //   descr: 'todo',
+  //   setEnabled: (cfg, val) => cfg.noStartup = val,
+  //   isEnabled: (cfg) => cfg.noStartup
+  // } as ProbeAttrs),
+  // m(Probe, {
+  //   title: 'No running',
+  //   img: 'rec_cpu_freq.png',
+  //   descr: 'todo',
+  //   setEnabled: (cfg, val) => cfg.noRunning = val,
+  //   isEnabled: (cfg) => cfg.noRunning
+  // } as ProbeAttrs),
+  // m(Probe, {
+  //   title: 'Idle allocations',
+  //   img: 'rec_cpu_freq.png',
+  //   descr: 'todo',
+  //   setEnabled: (cfg, val) => cfg.idleAlloc = val,
+  //   isEnabled: (cfg) => cfg.idleAlloc
+  // } as ProbeAttrs),
+  // m(Probe, {
+  //   title: 'Dump at max',
+  //   img: 'rec_cpu_freq.png',
+  //   descr: 'todo',
+  //   setEnabled: (cfg, val) => cfg.dumpAtMax = val,
+  //   isEnabled: (cfg) => cfg.dumpAtMax
+  // } as ProbeAttrs));
+}
+
 function MemorySettings(cssClass: string) {
   const meminfoOpts = new Map<string, string>();
   for (const x in MeminfoCounters) {
@@ -286,6 +381,15 @@ function MemorySettings(cssClass: string) {
   }
   return m(
       `.record-section${cssClass}`,
+      m(Probe,
+        {
+          title: 'Heap profiling',
+          img: 'rec_meminfo.png',
+          descr: 'heapprofd',
+          setEnabled: (cfg, val) => cfg.heapProfiling = val,
+          isEnabled: (cfg) => cfg.heapProfiling
+        } as ProbeAttrs,
+        HeapSettings(cssClass)),
       m(Probe,
         {
           title: 'Kernel meminfo',
@@ -965,6 +1069,11 @@ function recordMenu(routePage: string) {
             m('i.material-icons', 'android'),
             m('.title', 'Android apps & svcs'),
             m('.sub', 'atrace and logcat'))),
+        // m('a[href="#!/record?p=heap"]',
+        //   m(`li${routePage === 'heap' ? '.active' : ''}`,
+        //     m('i.material-icons', 'memory'),
+        //     m('.title', 'Heap profiles'),
+        //     m('.sub', 'heapprofd'))),
         chromeProbe,
         m('a[href="#!/record?p=advanced"]',
           m(`li${routePage === 'advanced' ? '.active' : ''}`,
