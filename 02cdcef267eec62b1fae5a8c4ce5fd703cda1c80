@@ -22,6 +22,30 @@
       "revId": "02cdcef267eec62b1fae5a8c4ce5fd703cda1c80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fa2703_bb0d10d6",
+        "filename": "src/trace_processor/proto_trace_tokenizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T13:09:42Z",
+      "side": 1,
+      "message": "Discussed offline. This is WAI. The first packet needs to set \"incremental_state_cleared\" on the TracePacket.",
+      "parentUuid": "141561fe_ea8414b0",
+      "range": {
+        "startLine": 379,
+        "startChar": 26,
+        "endLine": 379,
+        "endChar": 53
+      },
+      "revId": "02cdcef267eec62b1fae5a8c4ce5fd703cda1c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
