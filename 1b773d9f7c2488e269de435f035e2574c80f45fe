@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "973930fb_467a4865",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T16:50:36Z",
+      "side": 1,
+      "message": "Oh my screen, this overflows.",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 80
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fb9a42_21d7c676",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T16:50:36Z",
+      "side": 1,
+      "message": "Oh my screen, this overflows.",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 71
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082e1b3a_0534d28c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T16:50:36Z",
+      "side": 1,
+      "message": "Oh my screen, this overflows.",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 25
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc6ae68_248f91c2",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T16:50:36Z",
+      "side": 1,
+      "message": "Mention that this is only available on 10+.",
+      "range": {
+        "startLine": 397,
+        "startChar": 19,
+        "endLine": 397,
+        "endChar": 77
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb1d816d_19685667",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T16:50:36Z",
+      "side": 1,
+      "message": "I guess this refers to continuous dump values? Maybe make this more explicit.",
+      "range": {
+        "startLine": 398,
+        "startChar": 23,
+        "endLine": 398,
+        "endChar": 69
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
