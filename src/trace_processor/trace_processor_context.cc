@@ -24,6 +24,7 @@
 #include "src/trace_processor/heap_profile_tracker.h"
 #include "src/trace_processor/json_trace_parser.h"
 #include "src/trace_processor/process_tracker.h"
+#include "src/trace_processor/proto_trace_modules/proto_trace_modules.h"
 #include "src/trace_processor/proto_trace_parser.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/stack_profile_tracker.h"
@@ -36,7 +37,8 @@
 namespace perfetto {
 namespace trace_processor {
 
-TraceProcessorContext::TraceProcessorContext() = default;
+TraceProcessorContext::TraceProcessorContext()
+    : proto_trace_modules(new ProtoTraceModules(this)) {}
 TraceProcessorContext::~TraceProcessorContext() = default;
 
 }  // namespace trace_processor

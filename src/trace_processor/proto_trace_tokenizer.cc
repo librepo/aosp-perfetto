@@ -31,6 +31,7 @@
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/proto_incremental_state.h"
+#include "src/trace_processor/proto_trace_modules/proto_trace_modules.h"
 #include "src/trace_processor/stats.h"
 #include "src/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/trace_sorter.h"
@@ -283,6 +284,16 @@ util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
     ParseInternedData(decoder, packet.slice(offset, field.size));
   }
 
+  base::Optional<util::Status> status;
+  status = context_->proto_trace_modules->ftrace_module.TokenizePacket(decoder);
+  if (status)
+    return *status;
+
+  status =
+      context_->proto_trace_modules->track_event_module.TokenizePacket(decoder);
+  if (status)
+    return *status;
+
   if (decoder.has_ftrace_events()) {
     auto ftrace_field = decoder.ftrace_events();
     const size_t fld_off = packet.offset_of(ftrace_field.data);
@@ -330,10 +341,10 @@ util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
       ptr += packet_size;
       if (PERFETTO_UNLIKELY((ptr - packet_start) < 2 || ptr > end))
         return util::ErrStatus("Invalid packet size");
-      util::Status status = ParsePacket(
+      util::Status nested_status = ParsePacket(
           packets.slice(packet_offset, static_cast<size_t>(packet_size)));
-      if (PERFETTO_UNLIKELY(!status.ok()))
-        return status;
+      if (PERFETTO_UNLIKELY(!nested_status.ok()))
+        return nested_status;
     }
 
     return util::OkStatus();
