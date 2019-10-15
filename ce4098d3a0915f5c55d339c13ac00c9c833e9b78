@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "817e6ba8_85dd633c",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T15:06:09Z",
+      "side": 1,
+      "message": "Yes they do for the FromProto/ToProto conversion.\nThe plan is to do that using protozero to then get rid of this pblite dep (and all the other ones).",
+      "parentUuid": "e513fed8_05bbfb37",
+      "range": {
+        "startLine": 189,
+        "startChar": 28,
+        "endLine": 189,
+        "endChar": 45
+      },
+      "revId": "ce4098d3a0915f5c55d339c13ac00c9c833e9b78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd61ecd4_247c7f5d",
         "filename": "src/protozero/BUILD.gn",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-15T11:35:30Z",
       "side": 1,
       "message": "nit: left over?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "ce4098d3a0915f5c55d339c13ac00c9c833e9b78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e586f744_5a03fd44",
+        "filename": "src/protozero/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-15T15:06:09Z",
+      "side": 1,
+      "message": "ah was a test to check everything was working. Un-commented.",
+      "parentUuid": "fd61ecd4_247c7f5d",
       "range": {
         "startLine": 73,
         "startChar": 2,
