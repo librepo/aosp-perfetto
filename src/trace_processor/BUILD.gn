@@ -103,6 +103,8 @@ source_set("lib") {
     "process_tracker.cc",
     "process_tracker.h",
     "proto_incremental_state.h",
+    "proto_trace_modules/proto_trace_module.h",
+    "proto_trace_modules/proto_trace_modules.h",
     "proto_trace_parser.cc",
     "proto_trace_parser.h",
     "proto_trace_tokenizer.cc",
@@ -216,6 +218,12 @@ source_set("lib") {
       "json_trace_utils.h",
     ]
     deps += [ "../../gn:jsoncpp" ]
+  }
+  if (enable_perfetto_trace_processor_ftrace) {
+    sources += [ "proto_trace_modules/ftrace_module.h" ]
+  }
+  if (enable_perfetto_trace_processor_track_event) {
+    sources += [ "proto_trace_modules/track_event_module.h" ]
   }
 }
 

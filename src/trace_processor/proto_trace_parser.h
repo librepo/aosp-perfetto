@@ -33,6 +33,7 @@
 #include "src/trace_processor/trace_parser.h"
 #include "src/trace_processor/trace_storage.h"
 
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 namespace perfetto {
@@ -53,6 +54,10 @@ class ProtoTraceParser : public TraceParser {
   void ParseFtracePacket(uint32_t cpu,
                          int64_t timestamp,
                          TraceSorter::TimestampedTracePiece) override;
+
+  void ParseTracePacketImpl(int64_t timestamp,
+                            TraceSorter::TimestampedTracePiece,
+                            const protos::pbzero::TracePacket::Decoder&);
 
   void ParseProcessTree(ConstBytes);
   void ParseProcessStats(int64_t timestamp, ConstBytes);

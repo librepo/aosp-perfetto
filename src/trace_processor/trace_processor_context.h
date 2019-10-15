@@ -31,6 +31,7 @@ class EventTracker;
 class HeapProfileTracker;
 class VulkanMemoryTracker;
 class ProcessTracker;
+class ProtoTraceModules;
 class SliceTracker;
 class StackProfileTracker;
 class SyscallTracker;
@@ -63,6 +64,7 @@ class TraceProcessorContext {
   std::unique_ptr<SystraceParser> systrace_parser;
   std::unique_ptr<HeapGraphTracker> heap_graph_tracker;
   std::unique_ptr<VulkanMemoryTracker> vulkan_memory_tracker;
+  std::unique_ptr<ProtoTraceModules> proto_trace_modules;
 };
 
 }  // namespace trace_processor

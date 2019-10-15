@@ -31,6 +31,7 @@
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/proto_incremental_state.h"
+#include "src/trace_processor/proto_trace_modules/proto_trace_modules_impl.h"
 #include "src/trace_processor/stats.h"
 #include "src/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/trace_sorter.h"
@@ -281,6 +282,15 @@ util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
     auto field = decoder.interned_data();
     const size_t offset = packet.offset_of(field.data);
     ParseInternedData(decoder, packet.slice(offset, field.size));
+  }
+
+  // TODO(eseckler): Update tests to construct the modules and remove this if.
+  if (context_->proto_trace_modules) {
+    // TODO(eseckler): Check return value.
+    base::Optional<util::Status> status =
+        context_->proto_trace_modules->TokenizePacket(decoder);
+    if (status)
+      return *status;
   }
 
   if (decoder.has_ftrace_events()) {
