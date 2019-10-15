@@ -22,6 +22,30 @@
       "revId": "ee0607b288f735011df529955a08a9cb699229fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f589e1_8d69f1aa",
+        "filename": "src/profiling/memory/bookkeeping_dump.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-15T13:40:29Z",
+      "side": 1,
+      "message": "If we wrap the ring-buffer, all bets are off right now. We do write-to-file.",
+      "parentUuid": "7f6d9ad5_082530c3",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "ee0607b288f735011df529955a08a9cb699229fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
