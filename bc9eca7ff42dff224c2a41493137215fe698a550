@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a23587ea_0e974612",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-16T10:16:51Z",
+      "side": 1,
+      "message": "Probably yes, but I\u0027ll do that as a follow-up -- this patch retains the existing behavior for the normal Trace() entrypoint.",
+      "parentUuid": "d4638a3a_bff396ee",
+      "range": {
+        "startLine": 258,
+        "startChar": 71,
+        "endLine": 258,
+        "endChar": 72
+      },
+      "revId": "bc9eca7ff42dff224c2a41493137215fe698a550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db0793d4_987b0bb2",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 25
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c254976e_74831cb1",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-16T10:16:51Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct. Why you would like to do that I don\u0027t know -- but it\u0027ll work :)",
+      "parentUuid": "db0793d4_987b0bb2",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "bc9eca7ff42dff224c2a41493137215fe698a550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf9fcf87_b1d7780d",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 25
@@ -59,6 +107,30 @@
       "writtenOn": "2019-10-16T09:21:32Z",
       "side": 1,
       "message": "nit: A",
+      "range": {
+        "startLine": 85,
+        "startChar": 45,
+        "endLine": 85,
+        "endChar": 47
+      },
+      "revId": "bc9eca7ff42dff224c2a41493137215fe698a550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e38018d_b02484a1",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-16T10:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf9fcf87_b1d7780d",
       "range": {
         "startLine": 85,
         "startChar": 45,
