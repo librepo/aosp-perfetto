@@ -22,6 +22,30 @@
       "revId": "73f5d91c2bc8e48f70c9de43a405daac8c6cc111",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3179ac5_c6c48a6c",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-16T09:35:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db681f64_b314508f",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "73f5d91c2bc8e48f70c9de43a405daac8c6cc111",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
