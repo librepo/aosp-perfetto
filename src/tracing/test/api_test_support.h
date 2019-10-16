@@ -28,6 +28,8 @@
 
 #include <stdint.h>
 
+#include "src/tracing/test/tracing_module.h"
+
 namespace perfetto {
 namespace test {
 
