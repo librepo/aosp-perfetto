@@ -93,6 +93,30 @@
       "revId": "4d08fa70edc43d73f2a1a9edaf4d5799d1df33b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52650216_09b6992f",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-10-16T11:59:48Z",
+      "side": 1,
+      "message": "You\u0027d avoid the interning lookups. But I agree, it doesn\u0027t really matter in this context",
+      "parentUuid": "66e57129_d49c0ce9",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 53
+      },
+      "revId": "4d08fa70edc43d73f2a1a9edaf4d5799d1df33b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
