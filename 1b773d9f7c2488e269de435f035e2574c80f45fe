@@ -234,6 +234,30 @@
       "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18d4e0e_02cf4c6e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-16T13:35:51Z",
+      "side": 1,
+      "message": "Something like \"Zero is interpreted of the default value for that setting\"?",
+      "parentUuid": "270ec0a7_59a11503",
+      "range": {
+        "startLine": 398,
+        "startChar": 23,
+        "endLine": 398,
+        "endChar": 69
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
