@@ -32,9 +32,13 @@ namespace trace_processor {
 // Represents the possible filter operations on a column.
 enum class FilterOp {
   kEq,
-  kNeq,
+  kNe,
   kGt,
   kLt,
+  kGe,
+  kLe,
+  kIsNull,
+  kIsNotNull,
 };
 
 // Represents a constraint on a column.
