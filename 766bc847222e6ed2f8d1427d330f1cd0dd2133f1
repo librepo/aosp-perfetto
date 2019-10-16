@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5f13faf_717994b4",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-16T17:13:24Z",
+      "side": 1,
+      "message": "Change to -\u003e \"If you need missing features, download and open it in\"",
+      "revId": "766bc847222e6ed2f8d1427d330f1cd0dd2133f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
