@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9df2ea4b_c9b53174",
+        "filename": "src/trace_processor/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-16T16:02:23Z",
+      "side": 1,
+      "message": "Can we move all of this code to a new binder_parser? Would be good to avoid making proto_trace_parser more bloated than it already is.",
+      "range": {
+        "startLine": 811,
+        "startChar": 7,
+        "endLine": 835,
+        "endChar": 7
+      },
+      "revId": "4a0fd1fe1c1157114985e5be9ef5978d298db0e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
