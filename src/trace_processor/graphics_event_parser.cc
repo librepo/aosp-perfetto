@@ -37,6 +37,7 @@ namespace trace_processor {
 
 GraphicsEventParser::~GraphicsEventParser() = default;
 
+using BufferEvent = protos::pbzero::GraphicsFrameEvent;
 GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
     : context_(context),
       gpu_render_stage_scope_id_(
@@ -265,9 +266,14 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
     return;
   }
 
+  const uint32_t buffer_id = event.buffer_id();
   StringId event_name_id = unknown_event_name_id_;
   if (event.has_type()) {
     const auto type = static_cast<size_t>(event.type());
+    if (event.type() == BufferEvent::DEQUEUE) {
+      dequeueTimes[buffer_id] = timestamp;
+      return;
+    }
     if (type < event_type_name_ids_.size()) {
       event_name_id = event_type_name_ids_[type];
     } else {
@@ -281,7 +287,6 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
     PERFETTO_ELOG("GraphicsFrameEvent with missing type field.");
   }
 
-  const uint32_t buffer_id = event.buffer_id();
   StringId layer_name_id;
 
   char buffer[4096];
@@ -301,11 +306,17 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
 
   const StringId track_name_id =
       context_->storage->InternString(track_name.GetStringView());
-  const int64_t duration =
+  int64_t duration =
       event.has_duration_ns() ? static_cast<int64_t>(event.duration_ns()) : 0;
   const uint32_t frame_number =
       event.has_frame_number() ? event.frame_number() : 0;
 
+  if (event.has_type()) {
+    if(event.type() == BufferEvent::QUEUE) {
+      duration = timestamp - dequeueTimes[buffer_id];
+      timestamp = dequeueTimes[buffer_id];
+    }
+  }
   tables::GpuTrackTable::Row track(track_name_id.id);
   track.scope = graphics_event_scope_id_;
   TrackId track_id = context_->track_tracker->InternGpuTrack(track);
