@@ -93,6 +93,23 @@ perfetto_fuzzer_test("producer_socket_fuzzer") {
   ]
 }
 
+perfetto_fuzzer_test("track_event_fuzzer") {
+  sources = [
+    "track_event_fuzzer.cc",
+  ]
+  testonly = true
+  deps = [
+    "..:libperfetto_client_experimental",
+    "../../gn:default_deps",
+    "../../include/perfetto/tracing/core",
+    "../../protos/perfetto/trace:lite",
+    "../../protos/perfetto/trace:zero",
+    "../gn:default_deps",
+    "../protos/perfetto/trace:lite",
+    "../protos/perfetto/trace:zero",
+  ]
+}
+
 source_set("task_runner_thread") {
   testonly = true
   deps = [
