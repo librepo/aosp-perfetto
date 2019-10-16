@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4638a3a_bff396ee",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T09:21:32Z",
+      "side": 1,
+      "message": "should this also be PERFETTO_NO_INLINE? (then we might be able to remove the TODO(primiano) four lines below)",
+      "range": {
+        "startLine": 258,
+        "startChar": 71,
+        "endLine": 258,
+        "endChar": 72
+      },
+      "revId": "bc9eca7ff42dff224c2a41493137215fe698a550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db0793d4_987b0bb2",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T09:21:32Z",
+      "side": 1,
+      "message": "To confirm: There\u0027s nothing preventing me from calling TrackEventDataSource::Trace() directly - and if I did that, I\u0027d circumvent the category-enabled checks. Other than that, it would still do the right thing, based solely on the DataSource-level enabled bits, right?",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "bc9eca7ff42dff224c2a41493137215fe698a550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9fcf87_b1d7780d",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T09:21:32Z",
+      "side": 1,
+      "message": "nit: A",
+      "range": {
+        "startLine": 85,
+        "startChar": 45,
+        "endLine": 85,
+        "endChar": 47
+      },
+      "revId": "bc9eca7ff42dff224c2a41493137215fe698a550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
