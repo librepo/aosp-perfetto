@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "307359f5_ab2e3a33",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T12:08:07Z",
+      "side": 1,
+      "message": "I think you\u0027re right. I was thinking back to the macro problems where \"0 || 1\" wasn\u0027t enough. For here it should be though :)",
+      "parentUuid": "4d07cb8d_dd7d476c",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0751e9a6_9a5ea83a",
         "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
         "patchSetId": 6
@@ -191,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "de901774_c749b2b2",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T12:08:07Z",
+      "side": 1,
+      "message": "Added a custom one.",
+      "parentUuid": "66a378d3_c1d710d3",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "658f2e10_98cc4f4d",
         "filename": "src/trace_processor/proto_trace_modules/proto_trace_module.h",
         "patchSetId": 6
@@ -259,6 +307,30 @@
       "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7d95f3_c24e3e4f",
+        "filename": "src/trace_processor/proto_trace_modules/proto_trace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T12:08:07Z",
+      "side": 1,
+      "message": "I find code easier to follow than extensive comments, so I\u0027ll keep this provided Lalit doesn\u0027t outvote me :)",
+      "parentUuid": "1d163dde_3906b2f8",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 45
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
