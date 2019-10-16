@@ -513,6 +513,12 @@ button.query-ctrl {
     color: white;
     font-weight: bold;
   }
+  &.flash {
+    background-color: rgba(255, 235, 69, 0.5);
+    .shell {
+      background-color: rgba(255, 235, 69, 0.5);
+    }
+  }
   .shell {
     padding: 4px 10px;
     display: grid;

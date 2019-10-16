@@ -53,14 +53,17 @@ export function horizontalScrollAndZoomToRange(startTs: number, endTs: number) {
  * Given a track id, find a track with that id and scroll it into view. If the
  * track is nested inside a track group, scroll to that track group instead.
  */
-export function verticalScrollToTrack(trackId: string|number) {
+export function verticalScrollToTrack(
+    trackId: string|number, flashOnGroup = false) {
   const trackIdString = trackId.toString();
   let track = document.querySelector('#track_' + trackIdString);
+  let group = false;
 
   if (!track) {
     const parentTrackId = getContainingTrackId(globals.state, trackIdString);
     if (parentTrackId) {
       track = document.querySelector('#track_' + parentTrackId);
+      group = true;
     }
   }
 
@@ -72,12 +75,20 @@ export function verticalScrollToTrack(trackId: string|number) {
   // block: 'nearest' means that it will only scroll if the track is not
   // currently in view.
   track.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+
+  if (group && flashOnGroup) {
+    track.classList.add('flash');
+    setTimeout(() => {
+      if (track) track.classList.remove('flash');
+    }, 500);
+  }
 }
+
 
 /**
  * Scroll vertically and horizontally to reach track (|trackId|) at |ts|.
  */
-export function scrollToTrackAndTs(trackId: string|number, ts: number) {
-  verticalScrollToTrack(trackId);
-  horizontalScrollToTs(ts);
+export function scrollToTrackAndTs(
+    trackId: string|number, ts: number, flashOnGroup = false) {
+  verticalScrollToTrack(trackId, flashOnGroup), horizontalScrollToTs(ts);
 }

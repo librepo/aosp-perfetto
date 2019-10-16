@@ -62,7 +62,7 @@ function moveViewportToCurrentSearch() {
                         .tsStarts[globals.frontendLocalState.searchIndex];
   const trackId = globals.currentSearchResults
                       .trackIds[globals.frontendLocalState.searchIndex];
-  scrollToTrackAndTs(trackId, currentTs);
+  scrollToTrackAndTs(trackId, currentTs, true);
 }
 
 function selectCurrentSearchResult() {
