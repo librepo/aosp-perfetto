@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63e5d4e8_2f32fbdf",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-16T13:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973930fb_467a4865",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 80
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59fb9a42_21d7c676",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534c8aaf_39504f51",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-16T13:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fb9a42_21d7c676",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 71
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9f9a43a2_6aced677",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-16T13:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "082e1b3a_0534d28c",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 25
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebc6ae68_248f91c2",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "224833c0_91f89ee4",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-16T13:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc6ae68_248f91c2",
+      "range": {
+        "startLine": 397,
+        "startChar": 19,
+        "endLine": 397,
+        "endChar": 77
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb1d816d_19685667",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2019-10-15T16:50:36Z",
       "side": 1,
       "message": "I guess this refers to continuous dump values? Maybe make this more explicit.",
+      "range": {
+        "startLine": 398,
+        "startChar": 23,
+        "endLine": 398,
+        "endChar": 69
+      },
+      "revId": "1b773d9f7c2488e269de435f035e2574c80f45fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270ec0a7_59a11503",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-16T13:31:31Z",
+      "side": 1,
+      "message": "It refers to all of them, because all of them are optional. Should I also put 0 as default for sampling interval?",
+      "parentUuid": "fb1d816d_19685667",
       "range": {
         "startLine": 398,
         "startChar": 23,
