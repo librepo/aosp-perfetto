@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3da97fcf_5742da1f",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:59:36Z",
+      "side": 1,
+      "message": "What i really meant in my previous comment waas take an integer as template arg (so yuo can just pass the buildflag here) and cast it too bool in the template class (or even just leave it as int, it\u0027s not the end of the world)",
+      "range": {
+        "startLine": 26,
+        "startChar": 49,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "1c72fb6332b8fa7c4add82d44ff88a86fe4dd421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b27dd2d_38ea28bb",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:59:36Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "1c72fb6332b8fa7c4add82d44ff88a86fe4dd421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbbc64b0_e49891b3",
+        "filename": "src/trace_processor/proto_trace_modules/proto_trace_module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:59:36Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "1c72fb6332b8fa7c4add82d44ff88a86fe4dd421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

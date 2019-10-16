@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "4d07cb8d_dd7d476c",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:59:36Z",
+      "side": 1,
+      "message": "How come? Don\u0027t also the complex ones ultimately boil down to an expression like \"0 || (1 \u0026\u0026 1)\" ?",
+      "parentUuid": "88c89287_2586129a",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0751e9a6_9a5ea83a",
         "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
         "patchSetId": 6
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "66a378d3_c1d710d3",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:59:36Z",
+      "side": 1,
+      "message": "I think util::Status is modelled after some internal \"success or failure with error\".\nI think most places that today use Sttaus wouldn\u0027t know what to do if you return a \"I didn\u0027t do anything\".\nI think you need a diffferent class/struct for this specific case.\nMaybe you can override Status and use it as a base class? Check with Lalit",
+      "parentUuid": "1c441a1e_7ae1cd37",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "658f2e10_98cc4f4d",
         "filename": "src/trace_processor/proto_trace_modules/proto_trace_module.h",
         "patchSetId": 6
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "I don\u0027t mind - this class really serves mostly as documentation of what a module needs to provide (constructor with context \u0026 kEnabled) .. and the methods it can override (forgot to add those).\n\nI can get rid of this and put more extensive comments in the file comment instead if y\u0027all prefer.",
       "parentUuid": "658f2e10_98cc4f4d",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 45
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d163dde_3906b2f8",
+        "filename": "src/trace_processor/proto_trace_modules/proto_trace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:59:36Z",
+      "side": 1,
+      "message": "Up to you ultimately, not too strong on this. Both work for me.\nMy rule of life is: \"when in doubt, do the thing that ends up with less code to read\"",
+      "parentUuid": "c32f0788_3fadc0de",
       "range": {
         "startLine": 104,
         "startChar": 1,
