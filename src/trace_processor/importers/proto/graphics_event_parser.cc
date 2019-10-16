@@ -48,6 +48,9 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
           {context->storage->InternString(
                "unspecified_event") /* UNSPECIFIED */,
            context->storage->InternString("Dequeue") /* DEQUEUE */,
+           context->storage->InternString("Detach") /* DETACH */,
+           context->storage->InternString("Attach") /* ATTACH */,
+           context->storage->InternString("Cancel") /* CANCEL */,
            context->storage->InternString("Queue") /* QUEUE */,
            context->storage->InternString("Post") /* POST */,
            context->storage->InternString(
@@ -58,9 +61,9 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
            context->storage->InternString(
                "FallbackComposition") /* FALLBACK_COMPOSITION */,
            context->storage->InternString(
-               "PresentFenceSignaled") /* PRESENT_FENCE */,
+               "PresentFence Signalled") /* PRESENT_FENCE */,
            context->storage->InternString(
-               "ReleaseFenceSignaled") /* RELEASE_FENCE */,
+               "ReleaseFence Signalled") /* RELEASE_FENCE */,
            context->storage->InternString("Modify") /* MODIFY */}},
       vulkan_allocated_host_memory_id_(
           context->storage->InternString("vulkan.host.memory")),
@@ -307,7 +310,7 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
 
   const auto slice_id = context_->slice_tracker->Scoped(
       timestamp, track_id, track_id, RefType::kRefTrack, 0 /* cat */,
-      event_name_id, duration,
+      event_name_id, duration == 0 ? 30000: duration,
       [this, layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
         args_tracker->AddArg(row_id, layer_name_key_id_, layer_name_key_id_,
                              Variadic::String(layer_name_id));
