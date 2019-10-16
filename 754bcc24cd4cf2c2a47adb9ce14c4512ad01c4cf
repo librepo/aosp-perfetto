@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2d11bcb_8dc48081",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:34:13Z",
+      "side": 1,
+      "message": "I\u0027d put Const either at the beginning or the end of the name, otherwise at smoe point it reads as if you are iterating over const bits",
+      "range": {
+        "startLine": 289,
+        "startChar": 30,
+        "endLine": 289,
+        "endChar": 35
+      },
+      "revId": "754bcc24cd4cf2c2a47adb9ce14c4512ad01c4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7d135a_77e7b4be",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:34:13Z",
+      "side": 1,
+      "message": "I honestly don\u0027t really understand the deal with is_const, seems unnecessary.\nWhy this is not just a base+derived class?\nE.g. make the non-const class the base and the override+ delete methods in the overridden const class (or the other way round).",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "754bcc24cd4cf2c2a47adb9ce14c4512ad01c4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e0c689_070b8c34",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:34:13Z",
+      "side": 1,
+      "message": "nit: if \u003d\u003d 0 return so you avoid the nesting and make the code a bit more readable",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "754bcc24cd4cf2c2a47adb9ce14c4512ad01c4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce7a1af_5ef8ec07",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:34:13Z",
+      "side": 1,
+      "message": "I find very confusing having a set_bit_index_ and a bit_index_ in the base class",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "754bcc24cd4cf2c2a47adb9ce14c4512ad01c4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e3c12a3_71e167be",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:34:13Z",
+      "side": 1,
+      "message": "why this-\u003e here but not below? Why not just IncrementBitIndex()?",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "754bcc24cd4cf2c2a47adb9ce14c4512ad01c4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d901d8fd_512222a5",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:34:13Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 10
+      },
+      "revId": "754bcc24cd4cf2c2a47adb9ce14c4512ad01c4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0706e13b_9a55462e",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:34:13Z",
+      "side": 1,
+      "message": "nit: set_bit_index() given it\u0027s a trivial accessor",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 22
+      },
+      "revId": "754bcc24cd4cf2c2a47adb9ce14c4512ad01c4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05be14a0_a066d3ab",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T08:34:13Z",
+      "side": 1,
+      "message": "nit: casing of all the trivial functions here should be lower_with_under",
+      "range": {
+        "startLine": 265,
+        "startChar": 7,
+        "endLine": 265,
+        "endChar": 12
+      },
+      "revId": "754bcc24cd4cf2c2a47adb9ce14c4512ad01c4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
