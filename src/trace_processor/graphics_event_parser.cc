@@ -37,6 +37,7 @@ namespace trace_processor {
 
 GraphicsEventParser::~GraphicsEventParser() = default;
 
+using BufferEvent = protos::pbzero::GraphicsFrameEvent;
 GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
     : context_(context),
       gpu_render_stage_scope_id_(
@@ -49,8 +50,8 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
       event_type_name_ids_{
           {context->storage->InternString(
                "unspecified_event") /* UNSPECIFIED */,
-           context->storage->InternString("Dequeue") /* DEQUEUE */,
-           context->storage->InternString("Queue") /* QUEUE */,
+           context->storage->InternString("App Queueing") /* DEQUEUE */,
+           context->storage->InternString("App Queueing") /* QUEUE */,
            context->storage->InternString("Post") /* POST */,
            context->storage->InternString(
                "AcquireFenceSignaled") /* ACQUIRE_FENCE */,
@@ -60,9 +61,9 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
            context->storage->InternString(
                "FallbackComposition") /* FALLBACK_COMPOSITION */,
            context->storage->InternString(
-               "PresentFenceSignaled") /* PRESENT_FENCE */,
+               "PresentFence Signalled") /* PRESENT_FENCE */,
            context->storage->InternString(
-               "ReleaseFenceSignaled") /* RELEASE_FENCE */,
+               "ReleaseFence Signalled") /* RELEASE_FENCE */,
            context->storage->InternString("Modify") /* MODIFY */}},
       vulkan_allocated_host_memory_id_(
           context->storage->InternString("vulkan.host.memory")),
@@ -265,6 +266,7 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
     return;
   }
 
+  const uint32_t buffer_id = event.buffer_id();
   StringId event_name_id = unknown_event_name_id_;
   if (event.has_type()) {
     const auto type = static_cast<size_t>(event.type());
@@ -281,7 +283,6 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
     PERFETTO_ELOG("GraphicsFrameEvent with missing type field.");
   }
 
-  const uint32_t buffer_id = event.buffer_id();
   StringId layer_name_id;
 
   char buffer[4096];
@@ -305,19 +306,34 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
       event.has_duration_ns() ? static_cast<int64_t>(event.duration_ns()) : 0;
   const uint32_t frame_number =
       event.has_frame_number() ? event.frame_number() : 0;
-
+  int64_t updated_ts = timestamp;
   tables::GpuTrackTable::Row track(track_name_id.id);
   track.scope = graphics_event_scope_id_;
   TrackId track_id = context_->track_tracker->InternGpuTrack(track);
-
-  const auto slice_id = context_->slice_tracker->Scoped(
-      timestamp, track_id, track_id, RefType::kRefTrack, 0 /* cat */,
-      event_name_id, duration,
+  base::Optional<uint32_t> slice_id;
+  if (event.has_type()) {
+    if(event.type() == BufferEvent::DEQUEUE) {
+      slice_id = context_->slice_tracker->Begin(
+          timestamp, track_id, track_id, RefType::kRefTrack, 0,
+          event_name_id,
+          [this, layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
+            args_tracker->AddArg(row_id, layer_name_key_id_, layer_name_key_id_,
+                                Variadic::String(layer_name_id));
+          });
+      return;
+    } else if (event.type() == BufferEvent::QUEUE) {
+      slice_id = context_->slice_tracker->End(
+          timestamp, track_id, 0, event_name_id);
+    } else {
+      slice_id = context_->slice_tracker->Scoped(
+      updated_ts, track_id, track_id, RefType::kRefTrack, 0 /* cat */,
+      event_name_id, duration == 0 ? 30000: duration,
       [this, layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
         args_tracker->AddArg(row_id, layer_name_key_id_, layer_name_key_id_,
                              Variadic::String(layer_name_id));
       });
-
+    }
+  }
   if (slice_id) {
     tables::GpuSliceTable::Row row;
     row.slice_id = slice_id.value();
