@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62712eae_d5ae8e3c",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T08:09:10Z",
+      "side": 1,
+      "message": "Must have only removed it from here.. :)",
+      "parentUuid": "866159d9_78cb307b",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1dda6b8_edc9e959",
         "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "88c89287_2586129a",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T08:09:10Z",
+      "side": 1,
+      "message": "That should work as long as the buildflag is defined as 1 or 0. It won\u0027t work if it\u0027s defined based on other buildflags (like e.g. the watchdog one [1]). Anyway, done for these modules since this should usually work.\n\n[1] https://cs.chromium.org/chromium/src/third_party/perfetto/include/perfetto/base/build_configs/bazel/perfetto_build_flags.h?q\u003dperfetto_buildflag_define\u0026ss\u003dchromium\u0026l\u003d13",
+      "parentUuid": "e1dda6b8_edc9e959",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0751e9a6_9a5ea83a",
         "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2019-10-15T22:53:50Z",
       "side": 1,
       "message": "optional\u003cStatus\u003e is too meta. Status itself is an optional-like.\nThis will have very funny syntax and bugs, because now either the optional can be unset, or the optional can be set but the status can be true/false+error",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c441a1e_7ae1cd37",
+        "filename": "src/trace_processor/proto_trace_modules/ftrace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T08:09:10Z",
+      "side": 1,
+      "message": "Hm, should we extend util::Status to support a \"I didn\u0027t do anything\", or add our own \"enum+string\" return type here?",
+      "parentUuid": "0751e9a6_9a5ea83a",
       "range": {
         "startLine": 39,
         "startChar": 8,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c32f0788_3fadc0de",
+        "filename": "src/trace_processor/proto_trace_modules/proto_trace_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T08:09:10Z",
+      "side": 1,
+      "message": "I don\u0027t mind - this class really serves mostly as documentation of what a module needs to provide (constructor with context \u0026 kEnabled) .. and the methods it can override (forgot to add those).\n\nI can get rid of this and put more extensive comments in the file comment instead if y\u0027all prefer.",
+      "parentUuid": "658f2e10_98cc4f4d",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 45
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ef7772e_6274020d",
         "filename": "src/trace_processor/proto_trace_modules/proto_trace_modules.h",
         "patchSetId": 6
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "73249e3a_f24b4cdb",
+        "filename": "src/trace_processor/proto_trace_modules/proto_trace_modules.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T08:09:10Z",
+      "side": 1,
+      "message": "Ups, left over. I intended to remove this file :)",
+      "parentUuid": "6ef7772e_6274020d",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5aa2942_e1d25dc2",
         "filename": "src/trace_processor/trace_processor_context.h",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877b4dc9_7ebafbb3",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-16T08:09:10Z",
+      "side": 1,
+      "message": "Yeah, they are only supposed to be here.",
+      "parentUuid": "d5aa2942_e1d25dc2",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "9d31e0c4eeecd254ce99c885d1fa10993750b215",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
