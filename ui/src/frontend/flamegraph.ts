@@ -29,7 +29,6 @@ interface CallsiteInfoWidth {
   width: number;
 }
 
-const NODE_HEIGHT_MIN = 10;
 const NODE_HEIGHT_MAX = 25;
 const NODE_HEIGHT_DEFAULT = 15;
 
@@ -112,16 +111,16 @@ export class Flamegraph {
   }
 
   draw(
-      ctx: CanvasRenderingContext2D, width: number, height: number, x = 0,
-      y = 0, unit = 'B', fillHeight = false) {
+      ctx: CanvasRenderingContext2D, width: number, height: number,
+      fillHeight = false, oneColor = '', enableExpanding = true, x = 0, y = 0,
+      unit = 'B') {
     // TODO(tneda): Instead of pesimistic approach improve displaying text.
     const name = '____MMMMMMQQwwZZZZZZzzzzzznnnnnnwwwwwwWWWWWqq$$mmmmmm__';
     const charWidth = ctx.measureText(name).width / name.length;
     if (fillHeight) {
-      const calcHeight = Math.round((height - 10) / (this.maxDepth + 2));
-      this.nodeHeight = calcHeight < NODE_HEIGHT_MIN ?
-          NODE_HEIGHT_MIN :
-          calcHeight > NODE_HEIGHT_MAX ? NODE_HEIGHT_MAX : calcHeight;
+      const calcHeight =
+          Math.max(1, Math.round((height - 10) / (this.maxDepth + 2)));
+      this.nodeHeight = Math.min(calcHeight, NODE_HEIGHT_MAX);
       this.textSize = this.nodeHeight - 3 > 15 ? 15 : this.nodeHeight - 3;
     } else {
       this.nodeHeight = NODE_HEIGHT_DEFAULT;
@@ -140,7 +139,7 @@ export class Flamegraph {
       this.xStartsPerDepth = new Map();
 
       // Draw root node.
-      ctx.fillStyle = 'grey';
+      ctx.fillStyle = oneColor !== '' ? oneColor : 'grey';
       ctx.fillRect(x, currentY, width, this.nodeHeight);
       currentY += this.nodeHeight;
 
@@ -163,8 +162,10 @@ export class Flamegraph {
         let isGreyedOut = false;
 
         const oldNode = this.baseMap.get(value.hash);
-        if (clickedNode !== undefined && this.clickedCallsite !== undefined &&
-            oldNode !== undefined) {
+        // If expanding is enabled, determine wheter we should draw current
+        // callsite.
+        if (enableExpanding && clickedNode !== undefined &&
+            this.clickedCallsite !== undefined && oldNode !== undefined) {
           isFullWidth = value.depth <= this.clickedCallsite.depth;
           isGreyedOut = value.depth < this.clickedCallsite.depth;
           shouldDraw = isFullWidth ? (oldNode.x <= clickedNode.x) &&
@@ -174,9 +175,11 @@ export class Flamegraph {
                   ((oldNode.x + oldNode.width <=
                     clickedNode.x + clickedNode.width));
         }
+
         if (!shouldDraw) {
           continue;
         }
+
         const parent = value.parentHash;
         const parentSize = parent === -1 ? this.totalSize : parentNode.size;
         // Calculate node's width based on its proportion in parent.
@@ -187,28 +190,10 @@ export class Flamegraph {
         currentY = this.nodeHeight * (value.depth + 1);
 
         // Draw node.
-        ctx.fillStyle =
+        ctx.fillStyle = oneColor !== '' ?
+            oneColor :
             isGreyedOut ? '#c0c0c0' : this.generateColor(value.name);
         ctx.fillRect(currentX, currentY, width, this.nodeHeight);
-
-        // Draw name.
-        const name = this.getCallsiteName(value);
-        ctx.font = `${this.textSize}px Google Sans`;
-        const text = cropText(name, charWidth, width - 2);
-        ctx.fillStyle = 'black';
-        ctx.fillText(text, currentX + 5, currentY + this.nodeHeight - 4);
-
-        // Draw border around node.
-        ctx.strokeStyle = 'white';
-        ctx.beginPath();
-        ctx.moveTo(currentX, currentY);
-        ctx.lineTo(currentX, currentY + this.nodeHeight);
-        ctx.lineTo(currentX + width, currentY + this.nodeHeight);
-        ctx.lineTo(currentX + width, currentY);
-        ctx.moveTo(currentX, currentY);
-        ctx.lineWidth = 1;
-        ctx.closePath();
-        ctx.stroke();
 
         // Set current node's data in map for children to use.
         nodesMap.set(value.hash, {
@@ -224,6 +209,27 @@ export class Flamegraph {
           size: parentNode.size,
           x: parentNode.x
         });
+
+        if (this.nodeHeight > 5) {
+          // Draw name.
+          const name = this.getCallsiteName(value);
+          ctx.font = `${this.textSize}px Google Sans`;
+          const text = cropText(name, charWidth, width - 2);
+          ctx.fillStyle = 'black';
+          ctx.fillText(text, currentX + 5, currentY + this.nodeHeight - 4);
+
+          // Draw border around node.
+          ctx.strokeStyle = 'white';
+          ctx.beginPath();
+          ctx.moveTo(currentX, currentY);
+          ctx.lineTo(currentX, currentY + this.nodeHeight);
+          ctx.lineTo(currentX + width, currentY + this.nodeHeight);
+          ctx.lineTo(currentX + width, currentY);
+          ctx.moveTo(currentX, currentY);
+          ctx.lineWidth = 1;
+          ctx.closePath();
+          ctx.stroke();
+        }
 
         // Add this node for recognizing in click/hover.
         // Map graphData contains one callsite which is on that depth and X
@@ -316,5 +322,9 @@ export class Flamegraph {
     return this.flamegraphData.length === 0 ?
         0 :
         (this.maxDepth + 2) * this.nodeHeight;
+  }
+
+  setNodeHeightToDefault() {
+    this.nodeHeight = NODE_HEIGHT_DEFAULT;
   }
 }
