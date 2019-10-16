@@ -435,10 +435,12 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
 bool TracingMuxerImpl::RegisterDataSource(
     const DataSourceDescriptor& descriptor,
     DataSourceFactory factory,
-    DataSourceStaticState* static_state) {
+    DataSourceStaticState* static_state,
+    uint32_t tls_index) {
   // Ignore repeated registrations.
   if (static_state->index != kMaxDataSources)
     return true;
+  printf("register %s\n", descriptor.name().c_str());
 
   static std::atomic<uint32_t> last_id{};
   uint32_t new_index = last_id++;
@@ -455,6 +457,7 @@ bool TracingMuxerImpl::RegisterDataSource(
     new (&static_state->instances[i]) DataSourceState{};
 
   static_state->index = new_index;
+  static_state->tls_index = tls_index < kMaxDataSources ? tls_index : new_index;
 
   task_runner_->PostTask([this, descriptor, factory, static_state] {
     data_sources_.emplace_back();
@@ -500,10 +503,11 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
 
       // This must be made at the end. See matching acquire-load in
       // DataSource::Trace().
-      static_state.valid_instances.fetch_or(1 << i, std::memory_order_acq_rel);
+      static_state.valid_instances.fetch_or(1 << i, std::memory_order_release);
 
       DataSourceBase::SetupArgs setup_args;
       setup_args.config = &cfg;
+      setup_args.internal_instance_index = i;
       internal_state->data_source->OnSetup(setup_args);
       return;
     }
@@ -526,9 +530,12 @@ void TracingMuxerImpl::StartDataSource(TracingBackendId backend_id,
     return;
   }
 
+  DataSourceBase::StartArgs start_args{};
+  start_args.internal_instance_index = ds.instance_idx;
+
   std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
   ds.internal_state->trace_lambda_enabled = true;
-  ds.internal_state->data_source->OnStart(DataSourceBase::StartArgs{});
+  ds.internal_state->data_source->OnStart(start_args);
 }
 
 // Called by the service of one of the backends.
@@ -545,6 +552,7 @@ void TracingMuxerImpl::StopDataSource_AsyncBegin(
   }
 
   StopArgsImpl stop_args{};
+  stop_args.internal_instance_index = ds.instance_idx;
   stop_args.async_stop_closure = [this, backend_id, instance_id] {
     // TracingMuxerImpl is long lived, capturing |this| is okay.
     // The notification closure can be moved out of the StopArgs by the
