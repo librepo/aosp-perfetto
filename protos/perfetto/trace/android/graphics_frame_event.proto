@@ -23,15 +23,18 @@ message GraphicsFrameEvent {
   enum BufferEventType {
     UNSPECIFIED = 0;
     DEQUEUE = 1;
-    QUEUE = 2;
-    POST = 3;
-    ACQUIRE_FENCE = 4;
-    LATCH = 5;
-    HWC_COMPOSITION_QUEUED = 6;  // HWC will compose this buffer
-    FALLBACK_COMPOSITION = 7;    // renderEngine composition
-    PRESENT_FENCE = 8;
-    RELEASE_FENCE = 9;
-    MODIFY = 10;
+    DETACH = 2;
+    ATTACH = 3;
+    CANCEL = 4;
+    QUEUE = 5;
+    POST = 6;
+    ACQUIRE_FENCE = 7;
+    LATCH = 8;
+    HWC_COMPOSITION_QUEUED = 9;  // HWC will compose this buffer
+    FALLBACK_COMPOSITION = 10;    // renderEngine composition
+    PRESENT_FENCE = 11;
+    RELEASE_FENCE = 12;
+    MODIFY = 13;
   }
 
   message BufferEvent {
