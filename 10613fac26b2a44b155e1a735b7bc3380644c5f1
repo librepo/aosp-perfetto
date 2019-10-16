@@ -22,6 +22,30 @@
       "revId": "10613fac26b2a44b155e1a735b7bc3380644c5f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "879284f7_859a3364",
+        "filename": "src/protozero/protoc_plugin/cpp_obj_plugin.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T21:42:45Z",
+      "side": 1,
+      "message": "Ah thanks for spotting this. I\u0027m planning some changes here tomorrow, will cleanup as part of this.",
+      "parentUuid": "ef270a1b_d5def47d",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 7
+      },
+      "revId": "10613fac26b2a44b155e1a735b7bc3380644c5f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
