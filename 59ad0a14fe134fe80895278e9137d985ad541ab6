@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c6964e3_b7ce5526",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-16T19:43:54Z",
+      "side": 1,
+      "message": "isn\u0027t enough to have them above? These will almost surely go out of sync in future",
+      "range": {
+        "startLine": 144,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 27
+      },
+      "revId": "59ad0a14fe134fe80895278e9137d985ad541ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
