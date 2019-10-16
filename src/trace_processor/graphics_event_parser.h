@@ -42,6 +42,7 @@ class GraphicsEventParser {
   void ParseVulkanMemoryEvent(ConstBytes);
   void UpdateVulkanMemoryAllocationCounters(
       const tables::VulkanMemoryAllocationsTable::Row*);
+  void insertGpuSlice(base::Optional<uint32_t> slice_id, uint32_t frameNumber);
 
  private:
   TraceProcessorContext* const context_;
@@ -58,6 +59,24 @@ class GraphicsEventParser {
   const StringId no_layer_name_name_id_;
   const StringId layer_name_key_id_;
   std::array<StringId, 11> event_type_name_ids_;
+
+  typedef struct trackData {
+    int64_t timestamp;
+    TrackId track_id;
+    StringId category;
+    StringId name;
+
+   public:
+    trackData(int64_t ts, TrackId tid, StringId cat, StringId n) {
+      timestamp = ts;
+      track_id = tid;
+      category = cat;
+      name = n;
+    }
+  }trackData;
+  std::unordered_map<uint64_t, trackData*> dequeueTimes;
+  std::unordered_map<uint64_t, int64_t> presentTimes;
+  std::multimap<uint64_t, std::pair<base::Optional<uint32_t>, uint32_t>> pendingSlices;
   // For VulkanMemoryEvent
   const StringId vulkan_allocated_host_memory_id_;
   const StringId vulkan_allocated_gpu_memory_id_;
