@@ -98,7 +98,8 @@ class TracingMuxerImpl : public TracingMuxer {
   // TracingMuxer implementation.
   bool RegisterDataSource(const DataSourceDescriptor&,
                           DataSourceFactory,
-                          DataSourceStaticState*) override;
+                          DataSourceStaticState*,
+                          uint32_t tls_index) override;
   std::unique_ptr<TraceWriterBase> CreateTraceWriter(
       DataSourceState*,
       BufferExhaustedPolicy buffer_exhausted_policy) override;

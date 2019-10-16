@@ -435,7 +435,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
 bool TracingMuxerImpl::RegisterDataSource(
     const DataSourceDescriptor& descriptor,
     DataSourceFactory factory,
-    DataSourceStaticState* static_state) {
+    DataSourceStaticState* static_state,
+    uint32_t tls_index) {
   // Ignore repeated registrations.
   if (static_state->index != kMaxDataSources)
     return true;
@@ -455,6 +456,7 @@ bool TracingMuxerImpl::RegisterDataSource(
     new (&static_state->instances[i]) DataSourceState{};
 
   static_state->index = new_index;
+  static_state->tls_index = tls_index < kMaxDataSources ? tls_index : new_index;
 
   task_runner_->PostTask([this, descriptor, factory, static_state] {
     data_sources_.emplace_back();
@@ -478,8 +480,27 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
   for (const auto& rds : data_sources_) {
     if (rds.descriptor.name() != cfg.name())
       continue;
-
     DataSourceStaticState& static_state = *rds.static_state;
+
+    // If this data source is already active for this tracing session, ignore
+    // it.
+    // TODO(skyostil): Make this configurable per data source.
+    bool active_for_buffer = false;
+    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+      if (!static_state.TryGet(i))
+        continue;
+      auto* internal_state =
+          reinterpret_cast<DataSourceState*>(&static_state.instances[i]);
+      if (internal_state->backend_id == backend_id &&
+          internal_state->buffer_id ==
+              static_cast<internal::BufferId>(cfg.target_buffer())) {
+        active_for_buffer = true;
+        break;
+      }
+    }
+    if (active_for_buffer)
+      continue;
+
     for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
       // Find a free slot.
       if (static_state.TryGet(i))
@@ -500,10 +521,11 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
 
       // This must be made at the end. See matching acquire-load in
       // DataSource::Trace().
-      static_state.valid_instances.fetch_or(1 << i, std::memory_order_acq_rel);
+      static_state.valid_instances.fetch_or(1 << i, std::memory_order_release);
 
       DataSourceBase::SetupArgs setup_args;
       setup_args.config = &cfg;
+      setup_args.internal_instance_index = i;
       internal_state->data_source->OnSetup(setup_args);
       return;
     }
@@ -511,6 +533,7 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
         "Maximum number of data source instances exhausted. "
         "Dropping data source %" PRIu64,
         instance_id);
+    break;
   }
 }
 
@@ -526,9 +549,12 @@ void TracingMuxerImpl::StartDataSource(TracingBackendId backend_id,
     return;
   }
 
+  DataSourceBase::StartArgs start_args{};
+  start_args.internal_instance_index = ds.instance_idx;
+
   std::lock_guard<std::recursive_mutex> guard(ds.internal_state->lock);
   ds.internal_state->trace_lambda_enabled = true;
-  ds.internal_state->data_source->OnStart(DataSourceBase::StartArgs{});
+  ds.internal_state->data_source->OnStart(start_args);
 }
 
 // Called by the service of one of the backends.
@@ -545,6 +571,7 @@ void TracingMuxerImpl::StopDataSource_AsyncBegin(
   }
 
   StopArgsImpl stop_args{};
+  stop_args.internal_instance_index = ds.instance_idx;
   stop_args.async_stop_closure = [this, backend_id, instance_id] {
     // TracingMuxerImpl is long lived, capturing |this| is okay.
     // The notification closure can be moved out of the StopArgs by the

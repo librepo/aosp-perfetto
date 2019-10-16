@@ -93,8 +93,11 @@ struct DataSourceStateStorage {
 
 // Per-DataSource-type global state.
 struct DataSourceStaticState {
-  uint32_t index =
-      kMaxDataSources;  // Unique ID, assigned at registration time.
+  // Unique index of the data source, assigned at registration time.
+  uint32_t index = kMaxDataSources;
+  // TLS index, assigned at registration time. Usually unique, but may be shared
+  // between specific data sources (e.g., track event).
+  uint32_t tls_index = kMaxDataSources;
 
   // A bitmap that tells about the validity of each |instances| entry. When the
   // i-th bit of the bitmap it's set, instances[i] is valid.
