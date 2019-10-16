@@ -20,6 +20,11 @@
   padding: 40px 20px;
 }
 
+.greyed-out {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 // The always-visible centered box that has menu and sections on the right.
 .record-container {
   position: relative;
@@ -479,15 +484,14 @@
     @include transition(0.3s);
     display: grid;
     grid-template-columns: 40px 1fr 130px 0;
-    grid-template-rows: 30px 1fr;
-    grid-template-areas: "hdr hdr hdr hdr" "icon slider label unit";
+    grid-template-rows: 30px min-content 1fr;
+    grid-template-areas: "hdr hdr hdr hdr" "descr descr descr descr" 
+    "icon slider label unit";
     margin-top: var(--record-section-padding);
 
     &.thin {
-      grid-template-columns: 1fr 3fr 100px 0;
-      grid-template-rows: 45px;
-      grid-template-areas: "hdr slider label unit";
-      margin-top: initial;
+      grid-template-areas: "hdr hdr hdr hdr" "descr descr descr descr" 
+      "slider slider label unit";
     }
 
     >* {
@@ -506,6 +510,11 @@
       opacity: 1;
       color: #666;
       font-size: 14px;
+    }
+
+    &.thin >header.descr {
+      grid-area: descr;
+      font-size: 12px;
     }
 
     &:hover > header {
@@ -527,6 +536,7 @@
       scroll-snap-type: mandatory;
       background-color : transparent;
       outline: none;
+      margin-left: -10px;
 
       &::-webkit-slider-runnable-track {
         margin: 10px;
