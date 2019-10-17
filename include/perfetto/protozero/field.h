@@ -159,8 +159,20 @@ class Field {
   void get(int64_t* val) const { *val = as_int64(); }
   void get(float* val) const { *val = as_float(); }
   void get(double* val) const { *val = as_double(); }
+  void get(std::string* val) const { *val = as_std_string(); }
   void get(ConstChars* val) const { *val = as_string(); }
   void get(ConstBytes* val) const { *val = as_bytes(); }
+
+  // For enum types.
+  template <typename T,
+            typename = typename std::enable_if<std::is_enum<T>::value, T>::type>
+  void get(T* val) const {
+    *val = static_cast<T>(as_int32());
+  }
+
+  // Serializes back the field into a proto-encoded byte stream and appends it
+  // to |dst|. |dst| is resized accordingly.
+  void SerializeAndAppendTo(std::string* dst);
 
  private:
   // Fields are deliberately not initialized to keep the class trivially

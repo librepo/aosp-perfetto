@@ -28,6 +28,7 @@ source_set("protozero") {
     "../../include/perfetto/ext/base",  # TODO(primiano): remove this
   ]
   sources = [
+    "field.cc",
     "message.cc",
     "message_handle.cc",
     "proto_decoder.cc",
