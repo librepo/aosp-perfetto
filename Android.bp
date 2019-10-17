@@ -4556,6 +4556,7 @@ filegroup {
     "src/trace_processor/heap_graph_tracker.cc",
     "src/trace_processor/heap_profile_allocation_table.cc",
     "src/trace_processor/heap_profile_tracker.cc",
+    "src/trace_processor/importers/proto/ftrace_tokenizer.cc",
     "src/trace_processor/instants_table.cc",
     "src/trace_processor/metadata_table.cc",
     "src/trace_processor/process_table.cc",
