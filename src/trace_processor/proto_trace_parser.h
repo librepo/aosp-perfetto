@@ -70,6 +70,16 @@ class ProtoTraceParser : public TraceParser {
   void ParseCpuIdle(int64_t timestamp, ConstBytes);
   void ParseGpuFreq(int64_t timestamp, ConstBytes);
   void ParsePrint(uint32_t cpu, int64_t timestamp, uint32_t pid, ConstBytes);
+  void ParseBinderTransaction(int64_t timestamp, uint32_t pid, ConstBytes);
+  void ParseBinderTransactionReceived(int64_t timestamp,
+                                      uint32_t pid,
+                                      ConstBytes);
+  void ParseBinderTransactionAllocBuf(int64_t timestamp,
+                                      uint32_t pid,
+                                      ConstBytes);
+  void ParseBinderLocked(int64_t timestamp, uint32_t pid, ConstBytes);
+  void ParseBinderLock(int64_t timestamp, uint32_t pid, ConstBytes);
+  void ParseBinderUnlock(int64_t timestamp, uint32_t pid, ConstBytes);
   void ParseZero(uint32_t cpu, int64_t timestamp, uint32_t pid, ConstBytes);
   void ParseSysStats(int64_t ts, ConstBytes);
   void ParseRssStat(int64_t ts, uint32_t pid, ConstBytes);

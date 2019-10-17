@@ -31,6 +31,7 @@
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/args_tracker.h"
+#include "src/trace_processor/binder_tracker.h"
 #include "src/trace_processor/clock_tracker.h"
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/ftrace_descriptors.h"
@@ -57,6 +58,7 @@
 #include "protos/perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_trace_event.pbzero.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+#include "protos/perfetto/trace/ftrace/binder.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_stats.pbzero.h"
@@ -864,6 +866,30 @@ void ProtoTraceParser::ParseFtracePacket(uint32_t cpu,
         ParseTaskRename(data);
         break;
       }
+      case protos::pbzero::FtraceEvent::kBinderTransactionFieldNumber: {
+        ParseBinderTransaction(ts, pid, data);
+        break;
+      }
+      case protos::pbzero::FtraceEvent::kBinderTransactionReceivedFieldNumber: {
+        ParseBinderTransactionReceived(ts, pid, data);
+        break;
+      }
+      case protos::pbzero::FtraceEvent::kBinderTransactionAllocBufFieldNumber: {
+        ParseBinderTransactionAllocBuf(ts, pid, data);
+        break;
+      }
+      case protos::pbzero::FtraceEvent::kBinderLockFieldNumber: {
+        ParseBinderLock(ts, pid, data);
+        break;
+      }
+      case protos::pbzero::FtraceEvent::kBinderUnlockFieldNumber: {
+        ParseBinderUnlock(ts, pid, data);
+        break;
+      }
+      case protos::pbzero::FtraceEvent::kBinderLockedFieldNumber: {
+        ParseBinderLocked(ts, pid, data);
+        break;
+      }
       default:
         break;
     }
@@ -1093,6 +1119,51 @@ void ProtoTraceParser::ParseTaskRename(ConstBytes blob) {
   StringId comm = context_->storage->InternString(evt.newcomm());
   context_->process_tracker->UpdateThreadName(tid, comm);
   context_->process_tracker->UpdateProcessNameFromThreadName(tid, comm);
+}
+
+void ProtoTraceParser::ParseBinderTransaction(int64_t timestamp,
+                                              uint32_t pid,
+                                              ConstBytes blob) {
+  protos::pbzero::BinderTransactionFtraceEvent::Decoder evt(blob.data,
+                                                            blob.size);
+  context_->binder_tracker->Transaction(timestamp, pid);
+}
+
+void ProtoTraceParser::ParseBinderTransactionReceived(int64_t timestamp,
+                                                      uint32_t pid,
+                                                      ConstBytes blob) {
+  protos::pbzero::BinderTransactionReceivedFtraceEvent::Decoder evt(blob.data,
+                                                                    blob.size);
+  context_->binder_tracker->TransactionReceived(timestamp, pid);
+}
+
+void ProtoTraceParser::ParseBinderTransactionAllocBuf(int64_t timestamp,
+                                                      uint32_t pid,
+                                                      ConstBytes blob) {
+  protos::pbzero::BinderTransactionAllocBufFtraceEvent::Decoder evt(blob.data,
+                                                                    blob.size);
+  context_->binder_tracker->TransactionAllocBuf(timestamp, pid);
+}
+
+void ProtoTraceParser::ParseBinderLocked(int64_t timestamp,
+                                         uint32_t pid,
+                                         ConstBytes blob) {
+  protos::pbzero::BinderLockedFtraceEvent::Decoder evt(blob.data, blob.size);
+  context_->binder_tracker->Locked(timestamp, pid);
+}
+
+void ProtoTraceParser::ParseBinderLock(int64_t timestamp,
+                                       uint32_t pid,
+                                       ConstBytes blob) {
+  protos::pbzero::BinderLockFtraceEvent::Decoder evt(blob.data, blob.size);
+  context_->binder_tracker->Lock(timestamp, pid);
+}
+
+void ProtoTraceParser::ParseBinderUnlock(int64_t timestamp,
+                                         uint32_t pid,
+                                         ConstBytes blob) {
+  protos::pbzero::BinderUnlockFtraceEvent::Decoder evt(blob.data, blob.size);
+  context_->binder_tracker->Unlock(timestamp, pid);
 }
 
 void ProtoTraceParser::ParsePrint(uint32_t,
