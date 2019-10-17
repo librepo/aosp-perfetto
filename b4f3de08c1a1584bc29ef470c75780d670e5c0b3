@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bec2e516_780de9a3",
+        "filename": "src/trace_processor/db/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T16:18:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1ae041f_6fa8c6c2",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6baed30_e4b12311",
         "filename": "src/trace_processor/db/bit_vector_iterators.cc",
         "patchSetId": 3
