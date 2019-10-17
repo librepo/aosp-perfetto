@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37468c42_e41c58e6",
+        "filename": "src/trace_processor/db/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T15:03:10Z",
+      "side": 1,
+      "message": "out of curiosity how come this is not inlined in the .h?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6baed30_e4b12311",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T15:03:10Z",
+      "side": 1,
+      "message": "I find this functioon a bit confusing. Why can\u0027t you have only one uint32_t bit-index that you use to iterate and derive block and bit offset as mod operations from it?\nCan\u0027t follow the part where you try to handle the bit_idx_in_start-block \u0026 set_bit_to_current_index",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d338672a_c96eb10a",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T15:03:10Z",
+      "side": 1,
+      "message": "I am not sure I follow what set_bit_idx is here",
+      "range": {
+        "startLine": 75,
+        "startChar": 47,
+        "endLine": 75,
+        "endChar": 58
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ca419a_28390d11",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T15:03:10Z",
+      "side": 1,
+      "message": "aren\u0027t these uint16 aa bit overkill? or are you relying on 16-bit wrapping because of kBits (in that case you need a static-assert to check that kBits is \u003d\u003d 64k)?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bfe029_89bdc66b",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T15:03:10Z",
+      "side": 1,
+      "message": "\"b\" as a name  really doesn\u0027t help. Hoow about calling this block_idx?",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22112378_cf918192",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T15:03:10Z",
+      "side": 1,
+      "message": "I am not sure I follow this logic? Isn\u0027t the deal that you should clear bit_idx_in_start_block when iterating (i.e. at the end of each iteration) in this loop instead of trying to deal with a branch here??",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 71
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9cb495_e0eceea6",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T15:03:10Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a4806d_936ebf5f",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-17T15:03:10Z",
+      "side": 1,
+      "message": "add a comment saying this is an array of indexes and each elements points to the positiono of the bit in the array (or in the batch?)",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 42
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
