@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b1ddb53_dec8ac4f",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-10-17T13:24:06Z",
+      "side": 1,
+      "message": "null category/name, yes.",
+      "parentUuid": "ada1cf2c_eaafbb68",
+      "range": {
+        "startLine": 151,
+        "startChar": 13,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba307363_7a2f8bb0",
         "filename": "src/trace_processor/slice_tracker.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-17T13:14:07Z",
       "side": 1,
       "message": "This should always be the case as the stack wouldn\u0027t exist if the duration was not kPendingDuration (if I remember correctly at least)",
+      "range": {
+        "startLine": 159,
+        "startChar": 61,
+        "endLine": 161,
+        "endChar": 15
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d00cb0_5417e212",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-10-17T13:24:06Z",
+      "side": 1,
+      "message": "Not necessarily. Slices will remain on the stack as long as it has a descendant with pending duration.\n\nThe case I was running into was even trickier: \n[    Slice1 (Incomplete)\n     [  Slice2 (Complete)     ]\n        Slice1 End Event ]\n\nSlice2 remained on the stack because the Slice 1 end event was not beyond the end of Slice2.",
+      "parentUuid": "ba307363_7a2f8bb0",
       "range": {
         "startLine": 159,
         "startChar": 61,
