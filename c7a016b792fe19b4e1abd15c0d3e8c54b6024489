@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "22ccb98c_ce3331c2",
+        "filename": "src/trace_processor/importers/proto/ftrace_tokenizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-17T17:07:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6d478ef_981d1a8e",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "c7a016b792fe19b4e1abd15c0d3e8c54b6024489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed9561de_0e21dc55",
         "filename": "src/trace_processor/proto_trace_parser_unittest.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c7a016b792fe19b4e1abd15c0d3e8c54b6024489",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53304322_c073f5d8",
+        "filename": "src/trace_processor/proto_trace_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-17T17:07:47Z",
+      "side": 1,
+      "message": "Probably. Mind if I keep this as a TODO for the future, since this will also require somehow reusing some of the test setup? :)",
+      "parentUuid": "ed9561de_0e21dc55",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 42
+      },
+      "revId": "c7a016b792fe19b4e1abd15c0d3e8c54b6024489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
