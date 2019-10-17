@@ -34,6 +34,7 @@ namespace internal {
 
 class BaseIterator;
 class AllBitsIterator;
+class SetBitsIterator;
 
 }  // namespace internal
 
@@ -42,6 +43,7 @@ class AllBitsIterator;
 class BitVector {
  public:
   using AllBitsIterator = internal::AllBitsIterator;
+  using SetBitsIterator = internal::SetBitsIterator;
 
   // Creates an empty bitvector.
   BitVector();
@@ -284,9 +286,18 @@ class BitVector {
   // }
   AllBitsIterator IterateAllBits() const;
 
+  // Iterate all the set bits in the BitVector.
+  //
+  // Usage:
+  // for (auto it = bv.IterateSetBits(); it; it.Next()) {
+  //   ...
+  // }
+  SetBitsIterator IterateSetBits() const;
+
  private:
   friend class internal::BaseIterator;
   friend class internal::AllBitsIterator;
+  friend class internal::SetBitsIterator;
 
   // Represents the offset of a bit within a block.
   struct BlockOffset {
@@ -307,7 +318,7 @@ class BitVector {
   // largest type which we can assume to be present on all platforms.
   class BitWord {
    public:
-    static constexpr uint32_t kBits = 64;
+    static constexpr uint16_t kBits = 64;
 
     // Returns whether the bit at the given index is set.
     bool IsSet(uint32_t idx) const {
