@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5959e413_d4ab8431",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T13:26:08Z",
+      "side": 1,
+      "message": "Can the comment be reworded to be a bit clearer? I find it confusing between the null of the return value vs the null of the name/cat",
+      "parentUuid": "7b1ddb53_dec8ac4f",
+      "range": {
+        "startLine": 151,
+        "startChar": 13,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba307363_7a2f8bb0",
         "filename": "src/trace_processor/slice_tracker.cc",
         "patchSetId": 4
@@ -93,6 +117,30 @@
       "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e4d951_8cb6d5f6",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T13:26:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16d00cb0_5417e212",
+      "range": {
+        "startLine": 159,
+        "startChar": 61,
+        "endLine": 161,
+        "endChar": 15
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
