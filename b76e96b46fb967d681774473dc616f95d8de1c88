@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "558001e8_13a6e226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-17T13:02:33Z",
+      "side": 1,
+      "message": "Right. This will actually break silently once we remove event category/name from END events (this is in the works, to save trace size when we split COMPLETE events into BEGIN/END on proto level).\n\nLet\u0027s fix this in v8 (too).",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "b76e96b46fb967d681774473dc616f95d8de1c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
