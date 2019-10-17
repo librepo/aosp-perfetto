@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3057d1a_9c279705",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-17T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a343db89_e832a0a4",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e26f4ea8_95ae7e33",
         "filename": "ui/src/assets/record.scss",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b917ccb_80e5c1ae",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-17T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26f4ea8_95ae7e33",
+      "range": {
+        "startLine": 488,
+        "startChar": 68,
+        "endLine": 488,
+        "endChar": 69
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "46827b4e_73771d3b",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-17T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288c88d4_ab7f08c5",
+      "range": {
+        "startLine": 493,
+        "startChar": 70,
+        "endLine": 493,
+        "endChar": 71
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db45c965_aa94a157",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fbfc2ba1_43a8c83a",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-17T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db45c965_aa94a157",
+      "range": {
+        "startLine": 437,
+        "startChar": 11,
+        "endLine": 439,
+        "endChar": 0
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81f3dd3a_daf346a4",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 8
@@ -108,6 +204,24 @@
       "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f2e9fb1_b766534b",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-17T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81f3dd3a_daf346a4",
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "de12741b_636a1643",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-17T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7c45d2_470e0af7",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 67
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfc2beb8_0113775a",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -154,6 +292,54 @@
       "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9430102c_f67f31e0",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-17T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc2beb8_0113775a",
+      "range": {
+        "startLine": 392,
+        "startChar": 79,
+        "endLine": 392,
+        "endChar": 80
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52e93e8d_a1c5fa11",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-17T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc2beb8_0113775a",
+      "range": {
+        "startLine": 392,
+        "startChar": 79,
+        "endLine": 392,
+        "endChar": 80
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
