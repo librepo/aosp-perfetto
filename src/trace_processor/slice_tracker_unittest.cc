@@ -235,6 +235,8 @@ TEST(SliceTrackerTest, DifferentTracks) {
   EXPECT_EQ(context.storage->nestable_slices().depths()[2], 1);
 }
 
+// TODO(before submitting CL): Write unittest for MatchingIncompleteSliceIndex.
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
