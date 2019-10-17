@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ada1cf2c_eaafbb68",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T13:14:07Z",
+      "side": 1,
+      "message": "null value meaning null category/duration?",
+      "range": {
+        "startLine": 151,
+        "startChar": 13,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba307363_7a2f8bb0",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T13:14:07Z",
+      "side": 1,
+      "message": "This should always be the case as the stack wouldn\u0027t exist if the duration was not kPendingDuration (if I remember correctly at least)",
+      "range": {
+        "startLine": 159,
+        "startChar": 61,
+        "endLine": 161,
+        "endChar": 15
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a225c8f9_ed6b292d",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T13:14:07Z",
+      "side": 1,
+      "message": "nit: !stack_idx or !stack_idx.has_value()",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 32
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa26127_f168c019",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T13:14:07Z",
+      "side": 1,
+      "message": "nit: *stack_idx",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 23
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35fa8dfc_8b12ccd0",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T13:14:07Z",
+      "side": 1,
+      "message": "nit don\u0027t need brackers.",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 45
+      },
+      "revId": "53faf0fbaeb85acbec121441b0e74f38519662f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
