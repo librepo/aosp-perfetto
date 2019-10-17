@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e6e330b_09cb20bd",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-17T21:05:39Z",
+      "side": 1,
+      "message": "Not necessary if you change to strtoll, but if not: maybe take a StringView so we don\u0027t need the strlen below.",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "7aa05abf65cf84e1f0a4994c74efa398070a1aef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "148fb7fc_50ae21f1",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-17T21:05:39Z",
+      "side": 1,
+      "message": "Why not strtoll?  Seems like the more appropriate API than sscanf to me.\n\nhttp://man7.org/linux/man-pages/man3/strtol.3.html\n\nWe use this in many places already, e.g. https://android.googlesource.com/platform/external/perfetto/+/master/tools/trace_to_text/local_symbolizer.cc#169",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "7aa05abf65cf84e1f0a4994c74efa398070a1aef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f16dddf_82a7a654",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-17T21:05:39Z",
+      "side": 1,
+      "message": "Why not strtod? Seems like the more appropriate API than sscanf to me.\n\nhttp://man7.org/linux/man-pages/man3/strtod.3.html",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "7aa05abf65cf84e1f0a4994c74efa398070a1aef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
