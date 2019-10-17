@@ -665,6 +665,8 @@ filegroup(
         "src/trace_processor/heap_profile_tracker.cc",
         "src/trace_processor/heap_profile_tracker.h",
         "src/trace_processor/importers/proto/ftrace_module.h",
+        "src/trace_processor/importers/proto/ftrace_tokenizer.cc",
+        "src/trace_processor/importers/proto/ftrace_tokenizer.h",
         "src/trace_processor/importers/proto/proto_importer_module.h",
         "src/trace_processor/importers/proto/track_event_module.h",
         "src/trace_processor/instants_table.cc",
