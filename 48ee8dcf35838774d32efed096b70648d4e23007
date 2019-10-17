@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a343db89_e832a0a4",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-17T09:21:01Z",
+      "side": 1,
+      "message": "Ideally we would disable the control using the disabled attribute\nrather than a class like this: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26f4ea8_95ae7e33",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-17T09:21:01Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 488,
+        "startChar": 68,
+        "endLine": 488,
+        "endChar": 69
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288c88d4_ab7f08c5",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-17T09:21:01Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 493,
+        "startChar": 70,
+        "endLine": 493,
+        "endChar": 71
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db45c965_aa94a157",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-17T09:21:01Z",
+      "side": 1,
+      "message": "nit: maybe [\u0027maxFileSizeBytes\u0027, \u0027pid\u0027, ...].includes(key)\nwould be cleaner",
+      "range": {
+        "startLine": 437,
+        "startChar": 11,
+        "endLine": 439,
+        "endChar": 0
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f3dd3a_daf346a4",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-17T09:21:01Z",
+      "side": 1,
+      "message": "This should probably not go here if we can avoid it, see comment on record page",
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f7c45d2_470e0af7",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-17T09:21:01Z",
+      "side": 1,
+      "message": "Rather than this could you use\ncfg.hpContinuousDumpsInterval \u003d\u003d\u003d 0\n?",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 67
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc2beb8_0113775a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-17T09:21:01Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 392,
+        "startChar": 79,
+        "endLine": 392,
+        "endChar": 80
+      },
+      "revId": "48ee8dcf35838774d32efed096b70648d4e23007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
