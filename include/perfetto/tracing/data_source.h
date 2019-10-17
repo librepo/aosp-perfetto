@@ -44,6 +44,9 @@
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
+namespace internal {
+class TracingMuxerImpl;
+}  // namespace internal
 
 class DataSourceConfig;
 
@@ -65,10 +68,17 @@ class PERFETTO_EXPORT DataSourceBase {
     // This is valid only within the scope of the OnSetup() call and must not
     // be retained.
     const DataSourceConfig* config = nullptr;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t internal_instance_index = 0;
   };
   virtual void OnSetup(const SetupArgs&);
 
-  class StartArgs {};
+  class StartArgs {
+   public:
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t internal_instance_index = 0;
+  };
   virtual void OnStart(const StartArgs&);
 
   class StopArgs {
@@ -94,6 +104,9 @@ class PERFETTO_EXPORT DataSourceBase {
     // other words, it is fine to accidentally hold onto this closure for too
     // long but, if that happens, some tracing data will be lost.
     virtual std::function<void()> HandleStopAsynchronously() const = 0;
+
+    // The index of this data source instance (0..kMaxDataSourceInstances - 1).
+    uint32_t internal_instance_index = 0;
   };
   virtual void OnStop(const StopArgs&);
 };
@@ -108,6 +121,8 @@ class PERFETTO_EXPORT DataSourceBase {
 // TraceContext::GetIncrementalState().
 template <typename DataSourceType, typename IncrementalStateType = void>
 class DataSource : public DataSourceBase {
+  struct DefaultTracePointTraits;
+
  public:
   // The BufferExhaustedPolicy to use for TraceWriters of this DataSource.
   // Override this in your DataSource class to change the default, which is to
@@ -167,6 +182,8 @@ class DataSource : public DataSourceBase {
           tls_inst_->incremental_state.get());
     }
 
+    uint32_t internal_instance_index() const { return instance_index_; }
+
    private:
     friend class DataSource;
     TraceContext(internal::DataSourceInstanceThreadLocalState* tls_inst,
@@ -189,24 +206,46 @@ class DataSource : public DataSourceBase {
   // twice within the same trace config).
   template <typename Lambda>
   static void Trace(Lambda tracing_fn) {
-    constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
+    CallIfEnabled<DefaultTracePointTraits>([&tracing_fn](uint32_t instances) {
+      TraceWithInstances<DefaultTracePointTraits>(instances,
+                                                  std::move(tracing_fn));
+    });
+  }
 
+  // An efficient trace point guard for checking if this data source is active.
+  // |callback| is a function which will only be called if there are active
+  // instances. It is given an instance state parameter, which should be passed
+  // to TraceWithInstances() to actually record trace data.
+  template <typename Traits = DefaultTracePointTraits, typename Callback>
+  static void CallIfEnabled(Callback callback) PERFETTO_ALWAYS_INLINE {
     // |instances| is a per-class bitmap that tells:
     // 1. If the data source is enabled at all.
-    // 2. The index of the slot within |valid_instances| that holds the instance
+    // 2. The index of the slot within |static_state_| that holds the instance
     //    state. In turn this allows to map the data source to the tracing
     //    session and buffers.
     // memory_order_relaxed is okay because:
     // - |instances| is re-read with an acquire barrier below if this succeeds.
     // - The code between this point and the acquire-load is based on static
     //    storage which has indefinite lifetime.
-    auto instances =
-        static_state_.valid_instances.load(std::memory_order_relaxed);
+    uint32_t instances =
+        Traits::GetActiveInstances()->load(std::memory_order_relaxed);
 
     // This is the tracing fast-path. Bail out immediately if tracing is not
     // enabled (or tracing is enabled but not for this data source).
     if (PERFETTO_LIKELY(!instances))
       return;
+    callback(instances);
+  }
+
+  // The "lower half" of a trace point which actually performs tracing after
+  // this data source has been determined to be active.
+  // |instances| must be the instance state value retrieved through
+  // CallIfEnabled().
+  // |tracing_fn| will be called to record trace data as in Trace().
+  template <typename Traits = DefaultTracePointTraits, typename Lambda>
+  static void TraceWithInstances(uint32_t instances, Lambda tracing_fn) {
+    PERFETTO_DCHECK(instances);
+    constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
 
     // TODO(primiano): all the stuff below should be outlined. Or at least
     // we should have some compile-time traits like kOptimizeBinarySize /
@@ -276,7 +315,7 @@ class DataSource : public DataSourceBase {
         // by TracingMuxerImpl::SetupDataSource(), to ensure that the backend_id
         // and buffer_id are consistent.
         instances =
-            static_state_.valid_instances.load(std::memory_order_acquire);
+            Traits::GetActiveInstances()->load(std::memory_order_acquire);
         instance_state = static_state_.TryGetCached(instances, i);
         if (!instance_state || !instance_state->trace_lambda_enabled)
           return;
@@ -305,7 +344,11 @@ class DataSource : public DataSourceBase {
   // documented below.
   // Can return false to signal failure if attemping to register more than
   // kMaxDataSources (32) data sources types.
-  static bool Register(const DataSourceDescriptor& descriptor) {
+  // If |tls_index| < kMaxDataSources, the data source is given the TLS state
+  // with that fixed index, allowing the sharing of wtrace writers and interning
+  // state between other data sources with the same index.
+  static bool Register(const DataSourceDescriptor& descriptor,
+                       uint32_t tls_index = internal::kMaxDataSources) {
     // Silences -Wunused-variable warning in case the trace method is not used
     // by the translation unit that declares the data source.
     (void)static_state_;
@@ -315,11 +358,24 @@ class DataSource : public DataSourceBase {
       return std::unique_ptr<DataSourceBase>(new DataSourceType());
     };
     auto* tracing_impl = internal::TracingMuxer::Get();
-    return tracing_impl->RegisterDataSource(descriptor, factory,
-                                            &static_state_);
+    return tracing_impl->RegisterDataSource(descriptor, factory, &static_state_,
+                                            tls_index);
   }
 
  private:
+  // Traits for customizing the behavior of a specific trace point.
+  struct DefaultTracePointTraits {
+    // By default, every call to DataSource::Trace() will record trace events
+    // for every active instance of that data source. A single trace point can,
+    // however, use a custom set of enable flags for more fine grained control
+    // of when that trace point is active. DANGER: when doing this, the data
+    // source must use the appropriate memory fences when changing the state of
+    // the bitmap.
+    static constexpr std::atomic<uint32_t>* GetActiveInstances() {
+      return &static_state_.valid_instances;
+    }
+  };
+
   // Create the user provided incremental state in the given thread-local
   // storage. Note: The second parameter here is used to specialize the case
   // where there is no incremental state type.
@@ -350,17 +406,12 @@ class DataSource : public DataSourceBase {
   static thread_local internal::DataSourceThreadLocalState* tls_state_;
 };
 
-}  // namespace perfetto
+template <typename T, typename D>
+internal::DataSourceStaticState DataSource<T, D>::static_state_;
+template <typename T, typename D>
+thread_local internal::DataSourceThreadLocalState* DataSource<T, D>::tls_state_;
 
-// If a data source is used across translation units, this declaration must be
-// placed into the header file defining the data source.
-#define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(...)       \
-  template <>                                                  \
-  perfetto::internal::DataSourceStaticState                    \
-      perfetto::DataSource<__VA_ARGS__>::static_state_;        \
-  template <>                                                  \
-  thread_local perfetto::internal::DataSourceThreadLocalState* \
-      perfetto::DataSource<__VA_ARGS__>::tls_state_
+}  // namespace perfetto
 
 // The API client must use this in a translation unit. This is because it needs
 // to instantiate the static storage for the datasource to allow the fastpath

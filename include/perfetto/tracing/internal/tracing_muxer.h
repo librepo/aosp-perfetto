@@ -62,12 +62,13 @@ class PERFETTO_EXPORT TracingMuxer {
   DataSourceThreadLocalState* GetOrCreateDataSourceTLS(
       DataSourceStaticState* static_state) {
     TracingTLS* root_tls = GetOrCreateTracingTLS();
-    auto* ds_tls = &root_tls->data_sources_tls[static_state->index];
+    auto* ds_tls = &root_tls->data_sources_tls[static_state->tls_index];
 
     // The per-type TLS is either zero-initialized or must have been initialized
     // for this specific data source type. We keep re-initializing as the
     // initialization is idempotent and not worth the code for extra checks.
-    assert(!ds_tls->static_state || ds_tls->static_state == static_state);
+    assert(!ds_tls->static_state ||
+           ds_tls->static_state->tls_index == static_state->tls_index);
     ds_tls->static_state = static_state;
     assert(!ds_tls->root_tls || ds_tls->root_tls == root_tls);
     ds_tls->root_tls = root_tls;
@@ -76,10 +77,14 @@ class PERFETTO_EXPORT TracingMuxer {
 
   // This method can fail and return false if trying to register more than
   // kMaxDataSources types.
+  // If |tls_index| < kMaxDataSources, the data source is given the TLS state
+  // with that fixed index, potentially allowing sharing TLS state across data
+  // sources.
   using DataSourceFactory = std::function<std::unique_ptr<DataSourceBase>()>;
   virtual bool RegisterDataSource(const DataSourceDescriptor&,
                                   DataSourceFactory,
-                                  DataSourceStaticState*) = 0;
+                                  DataSourceStaticState*,
+                                  uint32_t tls_index) = 0;
 
   // It identifies the right backend and forwards the call to it.
   // The returned TraceWriter must be used within the same sequence (for most
