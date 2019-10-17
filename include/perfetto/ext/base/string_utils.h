@@ -20,6 +20,9 @@
 #include <string>
 #include <vector>
 
+#include <inttypes.h>
+
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_view.h"
 
 namespace perfetto {
@@ -31,6 +34,36 @@ inline char Lowercase(char c) {
 
 inline char Uppercase(char c) {
   return ('a' <= c && c <= 'z') ? (c += 'A' - 'a') : c;
+}
+
+inline Optional<uint32_t> StringToUInt32(const char* s) {
+  uint32_t value = 0;
+  int read = 0;
+  int size = static_cast<int>(strlen(s));
+  Optional<uint32_t> result(base::nullopt);
+  if (sscanf(s, "%" PRIu32 "%n", &value, &read) > 0 && read == size)
+    result = value;
+  return result;
+}
+
+inline Optional<int32_t> StringToInt32(const char* s) {
+  int32_t value = 0;
+  int read = 0;
+  int size = static_cast<int>(strlen(s));
+  Optional<int32_t> result(base::nullopt);
+  if (sscanf(s, "%" PRId32 "%n", &value, &read) > 0 && read == size)
+    result = value;
+  return result;
+}
+
+inline Optional<double> StringToDouble(const char* s) {
+  double value = 0;
+  int read = 0;
+  int size = static_cast<int>(strlen(s));
+  Optional<double> result(base::nullopt);
+  if (sscanf(s, "%lf%n", &value, &read) > 0 && read == size)
+    result = value;
+  return result;
 }
 
 bool StartsWith(const std::string& str, const std::string& prefix);
