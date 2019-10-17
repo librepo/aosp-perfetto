@@ -62,6 +62,26 @@ void BaseIterator::OnBlockChange(uint32_t old_block, uint32_t new_block) {
 AllBitsIterator::AllBitsIterator(const BitVector* bv)
     : BaseIterator(const_cast<BitVector*>(bv)) {}
 
+SetBitsIterator::SetBitsIterator(const BitVector* bv)
+    : BaseIterator(const_cast<BitVector*>(bv)) {
+  set_bit_count_ = bv->GetNumBitsSet();
+  if (set_bit_count_ > 0) {
+    ReadSetBitBatch(0);
+  }
+}
+
+void SetBitsIterator::ReadSetBitBatch(uint32_t start_idx) {
+  uint32_t batch_idx = 0;
+  for (uint32_t i = start_idx; i < size(); ++i) {
+    if (bv().IsSet(i)) {
+      batch_[batch_idx++] = i;
+
+      if (batch_idx == kBatchSize)
+        return;
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace trace_processor
 }  // namespace perfetto

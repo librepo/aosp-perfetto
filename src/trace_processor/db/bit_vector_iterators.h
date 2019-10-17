@@ -88,6 +88,8 @@ class BaseIterator {
 
   uint32_t size() const { return size_; }
 
+  const BitVector& bv() const { return *bv_; }
+
  private:
   BaseIterator(const BaseIterator&) = delete;
   BaseIterator& operator=(const BaseIterator&) = delete;
@@ -122,6 +124,35 @@ class AllBitsIterator : public BaseIterator {
 
   // Returns whether the iterator is valid.
   operator bool() const { return index() < size(); }
+};
+
+// Iterator over all the bits in a bitvector.
+class SetBitsIterator : public BaseIterator {
+ public:
+  SetBitsIterator(const BitVector*);
+
+  // Increments the iterator to point to the next bit.
+  void Next() {
+    if (++set_bit_index_ >= set_bit_count_) {
+      return;
+    } else if (set_bit_index_ % kBatchSize == 0) {
+      ReadSetBitBatch(batch_.back() + 1);
+    }
+    SetIndex(batch_[set_bit_index_ % kBatchSize]);
+  }
+
+  // Returns whether the iterator is valid.
+  operator bool() const { return set_bit_index_ < set_bit_count_; }
+
+ private:
+  static constexpr uint32_t kBatchSize = 1024;
+
+  void ReadSetBitBatch(uint32_t start_idx);
+
+  uint32_t set_bit_index_ = 0;
+  std::array<uint32_t, kBatchSize> batch_;
+
+  uint32_t set_bit_count_ = 0;
 };
 
 }  // namespace internal
