@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1ae041f_6fa8c6c2",
+        "filename": "src/trace_processor/db/bit_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T15:52:15Z",
+      "side": 1,
+      "message": "We can\u0027t reference the SetBitsIterator because we just forward declare in the header - there would be a circular dependency.",
+      "parentUuid": "37468c42_e41c58e6",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6baed30_e4b12311",
         "filename": "src/trace_processor/db/bit_vector_iterators.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca5a3bf_6bcddf54",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T15:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6baed30_e4b12311",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5ff442b4_554889d7",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T15:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d338672a_c96eb10a",
+      "range": {
+        "startLine": 75,
+        "startChar": 47,
+        "endLine": 75,
+        "endChar": 58
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca419a_28390d11",
         "filename": "src/trace_processor/db/bit_vector_iterators.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9995952d_029716d3",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T15:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ca419a_28390d11",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "79e3dfbf_149fd120",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T15:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4bfe029_89bdc66b",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22112378_cf918192",
         "filename": "src/trace_processor/db/bit_vector_iterators.cc",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a9ba6e_1b402123",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T15:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22112378_cf918192",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 71
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "bfbac539_b9115050",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T15:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec9cb495_e0eceea6",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36a4806d_936ebf5f",
         "filename": "src/trace_processor/db/bit_vector_iterators.h",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc790e8_1717b3e0",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-17T15:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a4806d_936ebf5f",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 42
+      },
+      "revId": "b4f3de08c1a1584bc29ef470c75780d670e5c0b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
