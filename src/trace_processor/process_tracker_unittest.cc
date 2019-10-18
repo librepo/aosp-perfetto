@@ -18,6 +18,7 @@
 
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/event_tracker.h"
+#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -92,12 +93,12 @@ TEST_F(ProcessTrackerTest, UpdateThreadMatch) {
   static const char kCommProc2[] = "process2";
   int32_t prio = 1024;
 
-  context.event_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/1, kCommProc2,
-                                         prio, prev_state,
-                                         /*tid=*/4, kCommProc1, prio);
-  context.event_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/4,
-                                         kCommProc1, prio, prev_state,
-                                         /*tid=*/1, kCommProc2, prio);
+  context.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp, /*tid=*/1, kCommProc2, prio, prev_state,
+      /*tid=*/4, kCommProc1, prio);
+  context.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 1, /*tid=*/4, kCommProc1, prio, prev_state,
+      /*tid=*/1, kCommProc2, prio);
 
   context.process_tracker->SetProcessMetadata(2, base::nullopt, "test");
   context.process_tracker->UpdateThread(4, 2);
