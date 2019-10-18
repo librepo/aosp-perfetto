@@ -22,6 +22,30 @@
       "revId": "710076cb270363bcda1751837b51dcf6e97393f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feab7080_cdbf3426",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-18T16:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d5c5c5_47235eb7",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 39
+      },
+      "revId": "710076cb270363bcda1751837b51dcf6e97393f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
