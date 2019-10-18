@@ -18,6 +18,7 @@
 
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/event_tracker.h"
+#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/process_table.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
@@ -71,12 +72,12 @@ TEST_F(ThreadTableUnittest, Select) {
   static const char kThreadName2[] = "thread2";
   int32_t prio = 1024;
 
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/1,
-                                          kThreadName2, prio, prev_state,
-                                          /*tid=*/4, kThreadName1, prio);
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/4,
-                                          kThreadName1, prio, prev_state,
-                                          /*tid=*/1, kThreadName2, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp, /*tid=*/1, kThreadName2, prio, prev_state,
+      /*tid=*/4, kThreadName1, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 1, /*tid=*/4, kThreadName1, prio, prev_state,
+      /*tid=*/1, kThreadName2, prio);
 
   context_.process_tracker->SetProcessMetadata(2, base::nullopt, "test");
   context_.process_tracker->UpdateThread(4 /*tid*/, 2 /*pid*/);
@@ -99,15 +100,15 @@ TEST_F(ThreadTableUnittest, SelectWhere) {
   static const char kThreadName2[] = "thread2";
   int32_t prio = 1024;
 
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/1,
-                                          kThreadName2, prio, prev_state,
-                                          /*tid=*/4, kThreadName1, prio);
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/4,
-                                          kThreadName1, prio, prev_state,
-                                          /*tid=*/1, kThreadName2, prio);
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp + 2, /*tid=*/1,
-                                          kThreadName2, prio, prev_state,
-                                          /*tid=*/4, kThreadName1, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp, /*tid=*/1, kThreadName2, prio, prev_state,
+      /*tid=*/4, kThreadName1, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 1, /*tid=*/4, kThreadName1, prio, prev_state,
+      /*tid=*/1, kThreadName2, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 2, /*tid=*/1, kThreadName2, prio, prev_state,
+      /*tid=*/4, kThreadName1, prio);
 
   context_.process_tracker->SetProcessMetadata(2, base::nullopt, "test");
   context_.process_tracker->UpdateThread(4 /*tid*/, 2 /*pid*/);
@@ -132,12 +133,12 @@ TEST_F(ThreadTableUnittest, JoinWithProcess) {
   static const char kThreadName2[] = "thread2";
   int32_t prio = 1024;
 
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/1,
-                                          kThreadName2, prio, prev_state,
-                                          /*tid=*/4, kThreadName1, prio);
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/4,
-                                          kThreadName1, prio, prev_state,
-                                          /*tid=*/1, kThreadName2, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp, /*tid=*/1, kThreadName2, prio, prev_state,
+      /*tid=*/4, kThreadName1, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 1, /*tid=*/4, kThreadName1, prio, prev_state,
+      /*tid=*/1, kThreadName2, prio);
 
   // Also create a process for which we haven't seen any thread.
   context_.process_tracker->SetProcessMetadata(7, base::nullopt, "pid7");

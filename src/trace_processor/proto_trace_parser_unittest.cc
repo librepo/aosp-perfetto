@@ -22,6 +22,7 @@
 #include "src/trace_processor/clock_tracker.h"
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_module.h"
+#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
 #include "src/trace_processor/importers/proto/track_event_module.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
@@ -88,9 +89,31 @@ MATCHER_P(DoubleEq, exp, "Double matcher that satisfies -Wfloat-equal") {
   return fabs(d_arg - d_exp) < 1e-128;
 }
 
+class MockSchedEventTracker : public SchedEventTracker {
+ public:
+  MockSchedEventTracker(TraceProcessorContext* context,
+                        EventTracker* event_tracker)
+      : SchedEventTracker(context, event_tracker) {}
+  virtual ~MockSchedEventTracker() = default;
+
+  MOCK_METHOD9(PushSchedSwitch,
+               void(uint32_t cpu,
+                    int64_t timestamp,
+                    uint32_t prev_pid,
+                    base::StringView prev_comm,
+                    int32_t prev_prio,
+                    int64_t prev_state,
+                    uint32_t next_pid,
+                    base::StringView next_comm,
+                    int32_t next_prio));
+};
+
 class MockEventTracker : public EventTracker {
  public:
-  MockEventTracker(TraceProcessorContext* context) : EventTracker(context) {}
+  MockEventTracker(TraceProcessorContext* context) : EventTracker(context) {
+    mock_sched_tracker = new MockSchedEventTracker(context, this);
+    sched_tracker_.reset(mock_sched_tracker);
+  }
   virtual ~MockEventTracker() = default;
 
   MOCK_METHOD9(PushSchedSwitch,
@@ -119,6 +142,8 @@ class MockEventTracker : public EventTracker {
                      int64_t ref,
                      RefType ref_type,
                      bool resolve_utid_to_upid));
+
+  MockSchedEventTracker* mock_sched_tracker;
 };
 
 class MockProcessTracker : public ProcessTracker {
@@ -302,7 +327,7 @@ TEST_F(ProtoTraceParserTest, LoadSingleEvent) {
   sched_switch->set_next_pid(100);
   sched_switch->set_next_prio(1024);
 
-  EXPECT_CALL(*event_,
+  EXPECT_CALL(*event_->mock_sched_tracker,
               PushSchedSwitch(10, 1000, 10, base::StringView(kProc2Name), 256,
                               32, 100, base::StringView(kProc1Name), 1024));
   Tokenize();
@@ -447,11 +472,11 @@ TEST_F(ProtoTraceParserTest, LoadMultipleEvents) {
   sched_switch->set_next_pid(10);
   sched_switch->set_next_prio(512);
 
-  EXPECT_CALL(*event_,
+  EXPECT_CALL(*event_->mock_sched_tracker,
               PushSchedSwitch(10, 1000, 10, base::StringView(kProcName2), 256,
                               32, 100, base::StringView(kProcName1), 1024));
 
-  EXPECT_CALL(*event_,
+  EXPECT_CALL(*event_->mock_sched_tracker,
               PushSchedSwitch(10, 1001, 100, base::StringView(kProcName1), 256,
                               32, 10, base::StringView(kProcName2), 512));
 
@@ -493,11 +518,11 @@ TEST_F(ProtoTraceParserTest, LoadMultiplePackets) {
   sched_switch->set_next_pid(10);
   sched_switch->set_next_prio(512);
 
-  EXPECT_CALL(*event_,
+  EXPECT_CALL(*event_->mock_sched_tracker,
               PushSchedSwitch(10, 1000, 10, base::StringView(kProcName2), 256,
                               32, 100, base::StringView(kProcName1), 1024));
 
-  EXPECT_CALL(*event_,
+  EXPECT_CALL(*event_->mock_sched_tracker,
               PushSchedSwitch(10, 1001, 100, base::StringView(kProcName1), 256,
                               32, 10, base::StringView(kProcName2), 512));
   Tokenize();
@@ -519,7 +544,7 @@ TEST_F(ProtoTraceParserTest, RepeatedLoadSinglePacket) {
   sched_switch->set_next_comm(kProcName1);
   sched_switch->set_next_pid(100);
   sched_switch->set_next_prio(1024);
-  EXPECT_CALL(*event_,
+  EXPECT_CALL(*event_->mock_sched_tracker,
               PushSchedSwitch(10, 1000, 10, base::StringView(kProcName2), 256,
                               32, 100, base::StringView(kProcName1), 1024));
   Tokenize();
@@ -538,7 +563,7 @@ TEST_F(ProtoTraceParserTest, RepeatedLoadSinglePacket) {
   sched_switch->set_next_pid(10);
   sched_switch->set_next_prio(512);
 
-  EXPECT_CALL(*event_,
+  EXPECT_CALL(*event_->mock_sched_tracker,
               PushSchedSwitch(10, 1001, 100, base::StringView(kProcName1), 256,
                               32, 10, base::StringView(kProcName2), 512));
   Tokenize();
