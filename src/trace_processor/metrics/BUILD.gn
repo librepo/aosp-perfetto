@@ -36,6 +36,7 @@ sql_files = [
   "android/process_mem.sql",
   "android/mem_stats_priority_breakdown.sql",
   "android/span_view_stats.sql",
+  "android/top_five_processes.sql",
   "android/upid_span_view.sql",
   "android/unsymbolized_frames.sql",
 ]
@@ -71,8 +72,6 @@ source_set("lib") {
     "../../../gn:sqlite",
     "../../../include/perfetto/trace_processor",
     "../../../protos/perfetto/common:zero",
-    "../../../protos/perfetto/metrics:zero",
-    "../../../protos/perfetto/metrics/android:zero",
     "../../../protos/perfetto/trace_processor:metrics_impl_zero",
     "../../base",
     "../../protozero:protozero",
