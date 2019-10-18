@@ -68,6 +68,7 @@ SetBitsIterator::SetBitsIterator(const BitVector* bv)
 
   if (set_bit_count_ > 0) {
     ReadSetBitBatch(0);
+    SetIndex(batch_[0]);
   }
 }
 
