@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dab01c00_9a40ee5d",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a19d2c2_e854fa10",
+      "range": {
+        "startLine": 348,
+        "startChar": 52,
+        "endLine": 348,
+        "endChar": 53
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b434ab1_56428171",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 30
@@ -45,6 +69,30 @@
       "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aaefb4b_a2d0628f",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Not quite, the |trace_lambda_enabled| check in Trace() will still bail out even if we get that far before OnStart().",
+      "parentUuid": "4b434ab1_56428171",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c42fd16d_c8670496",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628f2c45_ce646b97",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "359fdd71_16b70a6f",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 30
@@ -91,6 +163,30 @@
       "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eaf2f99_35fa22fa",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Great point, to avoid very hard-to-debug failures I\u0027ve made RegisterDataSource sure automatically assigned TLS indices don\u0027t collide with anything.",
+      "parentUuid": "359fdd71_16b70a6f",
+      "range": {
+        "startLine": 104,
+        "startChar": 43,
+        "endLine": 104,
+        "endChar": 62
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f87ba763_62b1e59a",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b445e7e_dd3a3e32",
+      "range": {
+        "startLine": 36,
+        "startChar": 74,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b531f45a_a6e8a206",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 30
@@ -131,6 +251,24 @@
       "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "234a37b8_6bbbfdf4",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "b531f45a_a6e8a206",
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "6eb6b17a_62ab3e79",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b75a1f22_51557922",
+      "range": {
+        "startLine": 74,
+        "startChar": 61,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce81881f_5d28aac5",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 30
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "a5d6df26_6071011a",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce81881f_5d28aac5",
+      "range": {
+        "startLine": 84,
+        "startChar": 67,
+        "endLine": 84,
+        "endChar": 75
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d3e52c0_a1e2b2cd",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 30
@@ -197,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "86f5f849_268b3455",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "It would, but C++11 only lets you use one statement (\"return\") in a constexpr function :P",
+      "parentUuid": "2d3e52c0_a1e2b2cd",
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af5d520e_6ccb41e0",
         "filename": "src/tracing/api_integrationtest.cc",
         "patchSetId": 30
@@ -211,6 +415,24 @@
       "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7b1a77_98c2c4c8",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Agreed, those are pretty important invariants to maintain. Added a test for (a) and extended this to check (b).",
+      "parentUuid": "af5d520e_6ccb41e0",
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "5d326eea_c8c6bd42",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Obsolete now that we allocate TLS indices explicitly.",
+      "parentUuid": "480b71ab_69d62781",
+      "range": {
+        "startLine": 458,
+        "startChar": 16,
+        "endLine": 458,
+        "endChar": 18
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c45f041c_b591bdeb",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 30
@@ -257,6 +503,30 @@
       "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76e8787_6e31c6e2",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c45f041c_b591bdeb",
+      "range": {
+        "startLine": 500,
+        "startChar": 70,
+        "endLine": 500,
+        "endChar": 76
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -283,6 +553,30 @@
     },
     {
       "key": {
+        "uuid": "275ee84d_b6c1e66d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5576a4_2c9c3852",
+      "range": {
+        "startLine": 502,
+        "startChar": 19,
+        "endLine": 502,
+        "endChar": 22
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a62c65d7_3f9d2253",
         "filename": "src/tracing/test/tracing_module.h",
         "patchSetId": 30
@@ -303,6 +597,30 @@
       "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a54c0b_8061109a",
+        "filename": "src/tracing/test/tracing_module.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-18T17:33:36Z",
+      "side": 1,
+      "message": "I was going write a fancy gn rule that generates a golden disassembly of this function we can keep track of, but for now this is just manual:\n\n  $ objdump -d out/release/obj/src/tracing/test/client_api_integrationtests.tracing_module.o\n\nand/or clang++ -S (slightly simplified):\n\n        .section        .text._ZN14tracing_module25FunctionWithOneTrackEventEv,\"ax\",@progbits\n        #DEBUG_VALUE: load:__m \u003c- 0\n        #DEBUG_VALUE: __cxx_atomic_load\u003cunsigned char\u003e:__order \u003c- 0\n        pushq   %rax\n        movb    _ZN14tracing_module8internal24g_category_state_storageE(%rip), %al\n        #DEBUG_VALUE: CallIfEnabled\u003cperfetto::internal::TrackEventDataSource\u003ctracing_module::TrackEvent, \u0026tracing_module::internal::kCategoryRegistry\u003e::CategoryTracePointTraits\u003c0\u003e\n, (lambda at ../../include/perfetto/tracing/internal/track_event_data_source.h:63:9)\u003e:instances \u003c- $al\n        testb   %al, %al\n        jne     .LBB3_1                 # Jump to tracing code if tracing is enabled.\n        leaq    .L.str(%rip), %rdi\n        popq    %rax\n        jmp     puts@PLT                # TAILCALL",
+      "parentUuid": "a62c65d7_3f9d2253",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
