@@ -18,6 +18,7 @@
 
 #include <math.h>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/utils.h"
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
@@ -33,7 +34,9 @@ namespace perfetto {
 namespace trace_processor {
 
 EventTracker::EventTracker(TraceProcessorContext* context) : context_(context) {
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
   sched_tracker_.reset(new SchedEventTracker(context, this));
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 }
 
 EventTracker::~EventTracker() = default;
@@ -109,7 +112,9 @@ void EventTracker::FlushPendingEvents() {
   // TODO(lalitm): the day this method is called before end of trace, don't
   // flush the sched events as they will probably be pushed in the next round
   // of ftrace events.
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
   sched_tracker_->FlushPendingEvents();
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 
   for (const auto& pending_counter : pending_upid_resolution_counter_) {
     const auto& thread = context_->storage->GetThread(pending_counter.utid);
