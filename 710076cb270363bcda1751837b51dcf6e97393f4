@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1d5c5c5_47235eb7",
+        "filename": "src/trace_processor/db/bit_vector_iterators.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-18T15:17:50Z",
+      "side": 1,
+      "message": "Please explain what the set bit index is.\n\nAs far as I understand this describes that this is the n-th set bit. Random idea: maybe call this ordinal, to prevent the mix-up with .index()?",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 39
+      },
+      "revId": "710076cb270363bcda1751837b51dcf6e97393f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
