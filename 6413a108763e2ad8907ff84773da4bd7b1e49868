@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65631034_137032d5",
+        "filename": "src/trace_processor/db/bit_vector_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-18T12:51:09Z",
+      "side": 1,
+      "message": "Ack. Will resolve in a follow up.",
+      "parentUuid": "a6897b17_fdbaee79",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 7
+      },
+      "revId": "6413a108763e2ad8907ff84773da4bd7b1e49868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01b84607_2063dcf7",
         "filename": "src/trace_processor/db/row_map_benchmark.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6413a108763e2ad8907ff84773da4bd7b1e49868",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbc2fc4a_0ef75aed",
+        "filename": "src/trace_processor/db/row_map_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-18T12:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b84607_2063dcf7",
+      "range": {
+        "startLine": 170,
+        "startChar": 50,
+        "endLine": 170,
+        "endChar": 52
+      },
+      "revId": "6413a108763e2ad8907ff84773da4bd7b1e49868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
