@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/event_tracker.h"
 
+#include "perfetto/base/logging.h"
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/process_tracker.h"
@@ -42,6 +43,7 @@ class EventTrackerTest : public ::testing::Test {
   TraceProcessorContext context;
 };
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 TEST_F(EventTrackerTest, InsertSecondSched) {
   uint32_t cpu = 3;
   int64_t timestamp = 100;
@@ -105,6 +107,7 @@ TEST_F(EventTrackerTest, InsertThirdSched_SameThread) {
   ASSERT_EQ(context.storage->slices().utids().at(0),
             context.storage->slices().utids().at(2));
 }
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 
 TEST_F(EventTrackerTest, CounterDuration) {
   uint32_t cpu = 3;
