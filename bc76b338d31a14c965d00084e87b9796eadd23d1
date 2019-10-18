@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a19d2c2_e854fa10",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 348,
+        "startChar": 52,
+        "endLine": 348,
+        "endChar": 53
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b434ab1_56428171",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "does this mean we start recording events before OnStart()? Is that correct behavior?",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "628f2c45_ce646b97",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "nit: just \"category\"?",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359fdd71_16b70a6f",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "do we somehow have to prevent another data source accidentally also attempting to use this index?\n\nbasically, what happens if I register TrackEventDataSource and kMaxDataSources - 1 other data sources?",
+      "range": {
+        "startLine": 104,
+        "startChar": 43,
+        "endLine": 104,
+        "endChar": 62
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b445e7e_dd3a3e32",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "nit: duplicate \"in\"",
+      "range": {
+        "startLine": 36,
+        "startChar": 74,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b531f45a_a6e8a206",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "maybe add: If the program uses multiple track event namespaces, category \u0026 track event registration (see quickstart above) needs to happen for both namespaces separately.",
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75a1f22_51557922",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "nit: of",
+      "range": {
+        "startLine": 74,
+        "startChar": 61,
+        "endLine": 74,
+        "endChar": 62
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce81881f_5d28aac5",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "nit: \"track event\" for consistency with above comments",
+      "range": {
+        "startLine": 84,
+        "startChar": 67,
+        "endLine": 84,
+        "endChar": 75
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d3e52c0_a1e2b2cd",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "does it make sense to add a static_assert(category_index \u003c category_count)?",
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af5d520e_6ccb41e0",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "can we verify somehow that the two modules (a) register one data source each and (b) use the same trace writer / sequence id?",
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480b71ab_69d62781",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "btw, should this be \"greater\" instead of greater-equal since we subtract 1?\n\nEffectively, I think this will currently allow only kMaxDataSources - 1 data sources.",
+      "range": {
+        "startLine": 458,
+        "startChar": 16,
+        "endLine": 458,
+        "endChar": 18
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c45f041c_b591bdeb",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "nit: event",
+      "range": {
+        "startLine": 500,
+        "startChar": 70,
+        "endLine": 500,
+        "endChar": 76
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5576a4_2c9c3852",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "nit: event",
+      "range": {
+        "startLine": 502,
+        "startChar": 19,
+        "endLine": 502,
+        "endChar": 22
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62c65d7_3f9d2253",
+        "filename": "src/tracing/test/tracing_module.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-18T12:36:13Z",
+      "side": 1,
+      "message": "I assume this happens manually, or is there some fancy test for this?",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
