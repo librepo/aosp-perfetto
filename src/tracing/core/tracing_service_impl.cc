@@ -2362,7 +2362,7 @@ TracingServiceImpl::ConsumerEndpointImpl::ConsumerEndpointImpl(
 
 TracingServiceImpl::ConsumerEndpointImpl::~ConsumerEndpointImpl() {
   service_->DisconnectConsumer(this);
-  consumer_->OnDisconnect();
+  task_runner_->PostTask(std::bind(&Consumer::OnDisconnect, consumer_));
 }
 
 void TracingServiceImpl::ConsumerEndpointImpl::NotifyOnTracingDisabled() {
