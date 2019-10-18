@@ -32,18 +32,28 @@
 // Deliberately not pulling any non-public perfetto header to spot accidental
 // header public -> non-public dependency while building this file.
 
-// This is the only header allowed here, see comments in api_test_support.h.
+// These two are the only headers allowed here, see comments in
+// api_test_support.h.
 #include "src/tracing/test/api_test_support.h"
+#include "src/tracing/test/tracing_module.h"
 
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/trace_config.h"
 
+// Trace categories used in the tests.
+PERFETTO_DEFINE_CATEGORIES(PERFETTO_CATEGORY(test),
+                           PERFETTO_CATEGORY(foo),
+                           PERFETTO_CATEGORY(bar));
+PERFETTO_TRACK_EVENT_STATIC_STORAGE();
+
 namespace {
 
 using ::testing::_;
+using ::testing::HasSubstr;
 using ::testing::Invoke;
 using ::testing::InvokeWithoutArgs;
 using ::testing::NiceMock;
+using ::testing::Not;
 using ::testing::Property;
 using ::testing::StrEq;
 
@@ -156,6 +166,7 @@ class PerfettoApiTest : public ::testing::Test {
       perfetto::Tracing::Initialize(args);
       was_initialized = true;
       RegisterDataSource<MockDataSource>("my_data_source");
+      perfetto::TrackEvent::Register();
     }
     // Make sure our data source always has a valid handle.
     data_sources_["my_data_source"];
@@ -226,8 +237,6 @@ void MockDataSource::OnStop(const StopArgs& args) {
 // -------------
 
 TEST_F(PerfettoApiTest, TrackEvent) {
-  perfetto::TrackEvent::Initialize(/* TODO(skyostil): Register categories */);
-
   // Setup the trace config.
   perfetto::TraceConfig cfg;
   cfg.set_duration_ms(500);
@@ -241,8 +250,8 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   tracing_session->get()->StartBlocking();
 
   // Emit one complete track event.
-  perfetto::TrackEvent::Begin("test", "TestEvent");
-  perfetto::TrackEvent::End("test");
+  TRACE_EVENT_BEGIN("test", "TestEvent");
+  TRACE_EVENT_END("test");
   perfetto::TrackEvent::Flush();
 
   tracing_session->on_stop.Wait();
@@ -260,7 +269,7 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   bool end_found = false;
   bool process_descriptor_found = false;
   bool thread_descriptor_found = false;
-  auto now = perfetto::TrackEvent::GetTimeNs();
+  auto now = perfetto::test::GetWallTimeNs();
   uint32_t sequence_id = 0;
   int32_t cur_pid = perfetto::test::GetCurrentProcessId();
   for (const auto& packet : trace.packet()) {
@@ -330,6 +339,130 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   EXPECT_TRUE(end_found);
 }
 
+TEST_F(PerfettoApiTest, TrackEventCategories) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("bar");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Emit some track events.
+  TRACE_EVENT_BEGIN("foo", "NotEnabled");
+  TRACE_EVENT_END("foo");
+  TRACE_EVENT_BEGIN("bar", "Enabled");
+  TRACE_EVENT_END("bar");
+
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  std::string trace(raw_trace.data(), raw_trace.size());
+  // TODO(skyostil): Come up with a nicer way to verify trace contents.
+  EXPECT_THAT(trace, HasSubstr("Enabled"));
+  EXPECT_THAT(trace, Not(HasSubstr("NotEnabled")));
+}
+
+TEST_F(PerfettoApiTest, TrackEventCategoriesWithModule) {
+  // Check that categories defined in two different category registries are
+  // enabled and disabled correctly.
+  tracing_module::InitializeCategories();
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  // Only the "foo" category is enabled. It also exists both locally and in the
+  // existing module.
+  ds_cfg->set_legacy_config("foo");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Emit some track events locally and from the test module.
+  TRACE_EVENT_BEGIN("foo", "FooEventFromMain");
+  TRACE_EVENT_END("foo");
+  tracing_module::EmitTrackEvents();
+  tracing_module::EmitTrackEvents2();
+  TRACE_EVENT_BEGIN("bar", "DisabledEventFromMain");
+  TRACE_EVENT_END("bar");
+
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  std::string trace(raw_trace.data(), raw_trace.size());
+  EXPECT_THAT(trace, HasSubstr("FooEventFromMain"));
+  EXPECT_THAT(trace, Not(HasSubstr("DisabledEventFromMain")));
+  EXPECT_THAT(trace, HasSubstr("FooEventFromModule"));
+  EXPECT_THAT(trace, Not(HasSubstr("DisabledEventFromModule")));
+  EXPECT_THAT(trace, HasSubstr("FooEventFromModule2"));
+  EXPECT_THAT(trace, Not(HasSubstr("DisabledEventFromModule2")));
+}
+
+TEST_F(PerfettoApiTest, TrackEventConcurrentSessions) {
+  // Check that categories that are enabled and disabled in two parallel tracing
+  // sessions don't interfere.
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  // Session #1 enables the "foo" category.
+  ds_cfg->set_legacy_config("foo");
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Session #2 enables the "bar" category.
+  ds_cfg->set_legacy_config("bar");
+  auto* tracing_session2 = NewTrace(cfg);
+  tracing_session2->get()->StartBlocking();
+
+  // Emit some track events under both categories.
+  TRACE_EVENT_BEGIN("foo", "Session1_First");
+  TRACE_EVENT_END("foo");
+  TRACE_EVENT_BEGIN("bar", "Session2_First");
+  TRACE_EVENT_END("bar");
+
+  tracing_session->get()->StopBlocking();
+  TRACE_EVENT_BEGIN("foo", "Session1_Second");
+  TRACE_EVENT_END("foo");
+  TRACE_EVENT_BEGIN("bar", "Session2_Second");
+  TRACE_EVENT_END("bar");
+
+  tracing_session2->get()->StopBlocking();
+  TRACE_EVENT_BEGIN("foo", "Session1_Third");
+  TRACE_EVENT_END("foo");
+  TRACE_EVENT_BEGIN("bar", "Session2_Third");
+  TRACE_EVENT_END("bar");
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  std::string trace(raw_trace.data(), raw_trace.size());
+  EXPECT_THAT(trace, HasSubstr("Session1_First"));
+  EXPECT_THAT(trace, Not(HasSubstr("Session1_Second")));
+  EXPECT_THAT(trace, Not(HasSubstr("Session1_Third")));
+  EXPECT_THAT(trace, Not(HasSubstr("Session2_First")));
+  EXPECT_THAT(trace, Not(HasSubstr("Session2_Second")));
+  EXPECT_THAT(trace, Not(HasSubstr("Session2_Third")));
+
+  std::vector<char> raw_trace2 = tracing_session2->get()->ReadTraceBlocking();
+  std::string trace2(raw_trace2.data(), raw_trace2.size());
+  EXPECT_THAT(trace2, Not(HasSubstr("Session1_First")));
+  EXPECT_THAT(trace2, Not(HasSubstr("Session1_Second")));
+  EXPECT_THAT(trace2, Not(HasSubstr("Session1_Third")));
+  EXPECT_THAT(trace2, HasSubstr("Session2_First"));
+  EXPECT_THAT(trace2, HasSubstr("Session2_Second"));
+  EXPECT_THAT(trace2, Not(HasSubstr("Session2_Third")));
+}
+
 TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
   auto* data_source = &data_sources_["my_data_source"];
 
@@ -345,6 +478,9 @@ TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
   auto* tracing_session = NewTrace(cfg);
 
   MockDataSource::Trace([](MockDataSource::TraceContext) {
+    FAIL() << "Should not be called because the trace was not started";
+  });
+  MockDataSource::CallIfEnabled([](uint32_t) {
     FAIL() << "Should not be called because the trace was not started";
   });
 
@@ -369,11 +505,20 @@ TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
         packet = ctx.NewTracePacket();
       });
 
+  uint32_t active_instances = 0;
+  MockDataSource::CallIfEnabled([&active_instances](uint32_t instances) {
+    active_instances = instances;
+  });
+  EXPECT_EQ(1u, active_instances);
+
   data_source->on_stop.Wait();
   tracing_session->on_stop.Wait();
   EXPECT_EQ(trace_lambda_calls, 1);
 
   MockDataSource::Trace([](MockDataSource::TraceContext) {
+    FAIL() << "Should not be called because the trace is now stopped";
+  });
+  MockDataSource::CallIfEnabled([](uint32_t) {
     FAIL() << "Should not be called because the trace is now stopped";
   });
 
