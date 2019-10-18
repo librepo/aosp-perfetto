@@ -16,8 +16,10 @@
 
 #include "src/trace_processor/thread_table.h"
 
+#include "perfetto/base/logging.h"
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/event_tracker.h"
+#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/process_table.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
@@ -63,6 +65,7 @@ class ThreadTableUnittest : public ::testing::Test {
   ScopedStmt stmt_;
 };
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 TEST_F(ThreadTableUnittest, Select) {
   uint32_t cpu = 3;
   int64_t timestamp = 100;
@@ -71,12 +74,12 @@ TEST_F(ThreadTableUnittest, Select) {
   static const char kThreadName2[] = "thread2";
   int32_t prio = 1024;
 
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/1,
-                                          kThreadName2, prio, prev_state,
-                                          /*tid=*/4, kThreadName1, prio);
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/4,
-                                          kThreadName1, prio, prev_state,
-                                          /*tid=*/1, kThreadName2, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp, /*tid=*/1, kThreadName2, prio, prev_state,
+      /*tid=*/4, kThreadName1, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 1, /*tid=*/4, kThreadName1, prio, prev_state,
+      /*tid=*/1, kThreadName2, prio);
 
   context_.process_tracker->SetProcessMetadata(2, base::nullopt, "test");
   context_.process_tracker->UpdateThread(4 /*tid*/, 2 /*pid*/);
@@ -99,15 +102,15 @@ TEST_F(ThreadTableUnittest, SelectWhere) {
   static const char kThreadName2[] = "thread2";
   int32_t prio = 1024;
 
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/1,
-                                          kThreadName2, prio, prev_state,
-                                          /*tid=*/4, kThreadName1, prio);
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/4,
-                                          kThreadName1, prio, prev_state,
-                                          /*tid=*/1, kThreadName2, prio);
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp + 2, /*tid=*/1,
-                                          kThreadName2, prio, prev_state,
-                                          /*tid=*/4, kThreadName1, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp, /*tid=*/1, kThreadName2, prio, prev_state,
+      /*tid=*/4, kThreadName1, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 1, /*tid=*/4, kThreadName1, prio, prev_state,
+      /*tid=*/1, kThreadName2, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 2, /*tid=*/1, kThreadName2, prio, prev_state,
+      /*tid=*/4, kThreadName1, prio);
 
   context_.process_tracker->SetProcessMetadata(2, base::nullopt, "test");
   context_.process_tracker->UpdateThread(4 /*tid*/, 2 /*pid*/);
@@ -132,12 +135,12 @@ TEST_F(ThreadTableUnittest, JoinWithProcess) {
   static const char kThreadName2[] = "thread2";
   int32_t prio = 1024;
 
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/1,
-                                          kThreadName2, prio, prev_state,
-                                          /*tid=*/4, kThreadName1, prio);
-  context_.event_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/4,
-                                          kThreadName1, prio, prev_state,
-                                          /*tid=*/1, kThreadName2, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp, /*tid=*/1, kThreadName2, prio, prev_state,
+      /*tid=*/4, kThreadName1, prio);
+  context_.event_tracker->sched_tracker()->PushSchedSwitch(
+      cpu, timestamp + 1, /*tid=*/4, kThreadName1, prio, prev_state,
+      /*tid=*/1, kThreadName2, prio);
 
   // Also create a process for which we haven't seen any thread.
   context_.process_tracker->SetProcessMetadata(7, base::nullopt, "pid7");
@@ -175,6 +178,7 @@ TEST_F(ThreadTableUnittest, JoinWithProcess) {
 
   ASSERT_EQ(sqlite3_step(*stmt_), SQLITE_DONE);
 }
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 
 }  // namespace
 }  // namespace trace_processor
