@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f91abc2_d879d1ff",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-18T15:13:30Z",
+      "side": 1,
+      "message": "How I understand this: Set index to index after first batch? Is that correct?\n\nPlease add a comment.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "6b4b6b8b6d420041e81bc2b249cc92b477b4e66e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
