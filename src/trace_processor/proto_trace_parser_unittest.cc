@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/proto_trace_tokenizer.h"
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/trace_processor/args_tracker.h"
@@ -89,6 +90,7 @@ MATCHER_P(DoubleEq, exp, "Double matcher that satisfies -Wfloat-equal") {
   return fabs(d_arg - d_exp) < 1e-128;
 }
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 class MockSchedEventTracker : public SchedEventTracker {
  public:
   MockSchedEventTracker(TraceProcessorContext* context,
@@ -107,12 +109,15 @@ class MockSchedEventTracker : public SchedEventTracker {
                     base::StringView next_comm,
                     int32_t next_prio));
 };
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 
 class MockEventTracker : public EventTracker {
  public:
   MockEventTracker(TraceProcessorContext* context) : EventTracker(context) {
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
     mock_sched_tracker = new MockSchedEventTracker(context, this);
     sched_tracker_.reset(mock_sched_tracker);
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
   }
   virtual ~MockEventTracker() = default;
 
@@ -143,7 +148,9 @@ class MockEventTracker : public EventTracker {
                      RefType ref_type,
                      bool resolve_utid_to_upid));
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
   MockSchedEventTracker* mock_sched_tracker;
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 };
 
 class MockProcessTracker : public ProcessTracker {
@@ -246,7 +253,9 @@ class ProtoTraceParserTest : public ::testing::Test {
     context_.clock_tracker.reset(clock_);
     context_.sorter.reset(new TraceSorter(&context_, 0 /*window size*/));
     context_.parser.reset(new ProtoTraceParser(&context_));
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
     context_.systrace_parser.reset(new SystraceParser(&context_));
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
     context_.vulkan_memory_tracker.reset(new VulkanMemoryTracker(&context_));
     context_.ftrace_module.reset(
         new ProtoImporterModule<FtraceModule>(&context_));
