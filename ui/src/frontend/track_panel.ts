@@ -49,10 +49,20 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
   }
 
   view({attrs}: m.CVnode<TrackShellAttrs>) {
+    // The shell should be highlighted if the current search result is inside
+    // this track.
+    let highlightClass = '';
+    const searchIndex = globals.frontendLocalState.searchIndex;
+    if (searchIndex !== -1) {
+      const trackId = globals.currentSearchResults
+                          .trackIds[globals.frontendLocalState.searchIndex];
+      highlightClass = trackId === attrs.trackState.id ? '.flash' : '';
+    }
+
     const dragClass = this.dragging ? `.drag` : '';
     const dropClass = this.dropping ? `.drop-${this.dropping}` : '';
     return m(
-        `.track-shell${dragClass}${dropClass}[draggable=true]`,
+        `.track-shell${dragClass}${dropClass}${highlightClass}[draggable=true]`,
         {
           onmousedown: this.onmousedown.bind(this),
           ondragstart: this.ondragstart.bind(this),
