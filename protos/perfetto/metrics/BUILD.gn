@@ -15,15 +15,6 @@
 import("../../../gn/perfetto.gni")
 import("../../../gn/proto_library.gni")
 
-perfetto_proto_library("@TYPE@") {
-  deps = [
-    "android:@TYPE@",
-  ]
-  sources = [
-    "metrics.proto",
-  ]
-}
-
 if (perfetto_build_standalone) {
   perfetto_proto_library("descriptor") {
     proto_generators = [ "descriptor" ]

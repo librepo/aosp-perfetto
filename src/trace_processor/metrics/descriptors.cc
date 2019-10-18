@@ -74,8 +74,12 @@ util::Status DescriptorPool::AddExtensionField(const std::string& package_name,
   FieldDescriptorProto::Decoder f_decoder(field_desc_proto, size);
   auto field = CreateFieldFromDecoder(f_decoder);
 
-  auto extendee_name =
-      package_name + "." + base::StringView(f_decoder.extendee()).ToStdString();
+  std::string extendee_base_name =
+      base::StringView(f_decoder.extendee()).ToStdString();
+
+  auto extendee_name = (extendee_base_name.find(".") != std::string::npos)
+                           ? "." + extendee_base_name
+                           : package_name + "." + extendee_base_name;
   auto extendee = FindDescriptorIdx(extendee_name);
   if (!extendee.has_value()) {
     return util::ErrStatus("Extendee does not exist %s", extendee_name.c_str());

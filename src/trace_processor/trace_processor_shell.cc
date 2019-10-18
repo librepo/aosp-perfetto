@@ -36,6 +36,7 @@
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/trace_processor/read_trace.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/trace_processor/metrics/descriptor.descriptor.h"
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/proto_to_json.h"
 
@@ -896,6 +897,15 @@ int TraceProcessorMain(int argc, char** argv) {
   for (const auto& desc : root_desc_set.file()) {
     pool.BuildFile(desc);
   }
+
+  google::protobuf::FileDescriptorSet desc_desc_set;
+  desc_desc_set.ParseFromArray(kDescriptorDescriptor.data(),
+                               kDescriptorDescriptor.size());
+  for (const auto& desc : desc_desc_set.file()) {
+    pool.BuildFile(desc);
+  }
+  g_tp->ExtendMetricsProto(kDescriptorDescriptor.data(),
+                           kDescriptorDescriptor.size());
 
   if (!options.metric_extra.empty()) {
     util::Status status = RegisterExtraMetrics(options.metric_extra, "");

@@ -1,0 +1,12 @@
+// Copyright 2019 Google LLC.
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto2";
+
+package google.protobuf;
+
+import "protos/google/protobuf/descriptor.proto";
+
+extend MessageOptions {
+  optional string foo = 51234;
+}
