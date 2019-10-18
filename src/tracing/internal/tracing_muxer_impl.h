@@ -98,7 +98,8 @@ class TracingMuxerImpl : public TracingMuxer {
   // TracingMuxer implementation.
   bool RegisterDataSource(const DataSourceDescriptor&,
                           DataSourceFactory,
-                          DataSourceStaticState*) override;
+                          DataSourceStaticState*,
+                          uint32_t tls_index) override;
   std::unique_ptr<TraceWriterBase> CreateTraceWriter(
       DataSourceState*,
       BufferExhaustedPolicy buffer_exhausted_policy) override;
@@ -301,6 +302,9 @@ class TracingMuxerImpl : public TracingMuxer {
   std::vector<RegisteredBackend> backends_;
 
   std::atomic<TracingSessionGlobalID> next_tracing_session_id_{};
+
+  std::mutex tls_allocation_lock_;
+  std::bitset<kMaxDataSources> tls_allocation_{};
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };
