@@ -15,6 +15,92 @@
 import itertools
 import subprocess
 
+# Format: Sequence of tuples containing:
+# * String pattern or, if starting with a slash, a regular expression.
+# * Sequence of strings to show when the pattern matches.
+# * Error flag. True if a match is a presubmit error, otherwise it's a warning.
+# * Sequence of paths to *not* check (regexps).
+BANNED_CPP_FUNCTIONS = (
+    (
+        r'/\bNULL\b',
+        ('New code should not use NULL. Use nullptr instead.',),
+        False,
+        (),
+    ),
+    (
+        r'/\bstd::stoi\b',
+        (
+            'std::stoi uses exceptions to communicate results. ',
+            'Use base::StringToInt32() instead.',
+        ),
+        True,
+        [],
+    ),
+    (
+        r'/\bstd::stol\b',
+        (
+            'std::stol uses exceptions to communicate results. ',
+            'Use base::StringToInt32() instead.',
+        ),
+        True,
+        [],
+    ),
+    (
+        r'/\bstd::stoul\b',
+        (
+            'std::stoul uses exceptions to communicate results. ',
+            'Use base::StringToUint32() instead.',
+        ),
+        True,
+        [],
+    ),
+    (
+        r'/\bstd::stoll\b',
+        (
+            'std::stoll uses exceptions to communicate results. ',
+            'Use base::StringToInt64() instead.',
+        ),
+        True,
+        [],
+    ),
+    (
+        r'/\bstd::stoull\b',
+        (
+            'std::stoull uses exceptions to communicate results. ',
+            'Use base::StringToUint64() instead.',
+        ),
+        True,
+        [],
+    ),
+    (
+        r'/\bstd::stof\b',
+        (
+            'std::stof uses exceptions to communicate results. ',
+            'Use base::StringToDouble() instead.',
+        ),
+        True,
+        [],
+    ),
+    (
+        r'/\bstd::stod\b',
+        (
+            'std::stod uses exceptions to communicate results. ',
+            'Use base::StringToDouble() instead.',
+        ),
+        True,
+        [],
+    ),
+    (
+        r'/\bstd::stold\b',
+        (
+            'std::stold uses exceptions to communicate results. ',
+            'Use base::StringToDouble() instead.',
+        ),
+        True,
+        [],
+    ),
+)
+
 
 def CheckChange(input, output):
   # There apparently is no way to wrap strings in blueprints, so ignore long
@@ -44,7 +130,66 @@ def CheckChange(input, output):
   results += CheckBinaryDescriptors(input, output)
   results += CheckMergedTraceConfigProto(input, output)
   results += CheckWhitelist(input, output)
+  results += CheckNoBannedFunctions(input, output)
   return results
+
+
+def CheckNoBannedFunctions(input_api, output_api):
+  """Make sure that banned functions are not used."""
+  warnings = []
+  errors = []
+
+  def IsBlacklisted(affected_file, blacklist):
+    local_path = affected_file.LocalPath()
+    for item in blacklist:
+      if input_api.re.match(item, local_path):
+        return True
+    return False
+
+  def GetMessageForMatchingType(affected_file, line_number, line, type_name,
+                                message):
+    matched = False
+    if type_name[0:1] == '/':
+      regex = type_name[1:]
+      if input_api.re.search(regex, line):
+        matched = True
+    elif type_name in line:
+      matched = True
+
+    result = []
+    if matched:
+      result.append('    %s:%d:' % (affected_file.LocalPath(), line_number))
+      for message_line in message:
+        result.append('      %s' % message_line)
+
+    return result
+
+  def CheckForMatch(affected_file, line_num, line, func_name, message, error):
+    problems = GetMessageForMatchingType(f, line_num, line, func_name, message)
+    if problems:
+      if error:
+        errors.extend(problems)
+      else:
+        warnings.extend(problems)
+
+  file_filter = lambda f: f.LocalPath().endswith(('.cc', '.h'))
+  for f in input_api.AffectedFiles(file_filter=file_filter):
+    for line_num, line in f.ChangedContents():
+      for func_name, message, error, excluded_paths in BANNED_CPP_FUNCTIONS:
+        if IsBlacklisted(f, excluded_paths):
+          continue
+        CheckForMatch(f, line_num, line, func_name, message, error)
+
+  result = []
+  if (warnings):
+    result.append(
+        output_api.PresubmitPromptWarning('Banned functions were used.\n' +
+                                          '\n'.join(warnings)))
+  if (errors):
+    result.append(
+        output_api.PresubmitError('Banned functions were used.\n' +
+                                  '\n'.join(errors)))
+  return result
 
 
 def CheckChangeOnUpload(input_api, output_api):
@@ -106,6 +251,24 @@ def CheckIncludeGuards(input_api, output_api):
                                   ' to fix include guards.')
     ]
   return []
+
+
+def CheckExceptions(input_api, output_api):
+  tool = 'tools/fix_include_guards'
+
+  def file_filter(x):
+    return input_api.FilterSourceFile(
+        x, white_list=['.*[.]cc$', '.*[.]h$', tool])
+
+  if not input_api.AffectedSourceFiles(file_filter):
+    return []
+  if subprocess.call([tool, '--check-only']):
+    return [
+        output_api.PresubmitError('Please run ' + tool +
+                                  ' to fix include guards.')
+    ]
+  return []
+
 
 
 def CheckIncludeViolations(input_api, output_api):
