@@ -156,3 +156,19 @@ static void BM_RowMapBvSelectSingleRow(benchmark::State& state) {
   }
 }
 BENCHMARK(BM_RowMapBvSelectSingleRow);
+
+static void BM_RowMapBvRemoveIf(benchmark::State& state) {
+  RowMap rm(CreateRandomBitVector(kSize));
+
+  static constexpr uint32_t kRandomSeed = 123;
+  std::minstd_rand0 rnd_engine(kRandomSeed);
+  for (auto _ : state) {
+    state.PauseTiming();
+    RowMap copy = rm.Copy();
+    state.ResumeTiming();
+
+    copy.RemoveIf([](uint32_t row) { return row % 13 != 0; });
+    benchmark::ClobberMemory();
+  }
+}
+BENCHMARK(BM_RowMapBvRemoveIf);
