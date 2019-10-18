@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f9665d1_54017b24",
+        "filename": "src/trace_processor/db/bit_vector_iterators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-18T16:23:13Z",
+      "side": 1,
+      "message": "nit: bits",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "b78fa92a51140e60da2c3657c28efa26a7fbfda1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
