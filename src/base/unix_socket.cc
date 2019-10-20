@@ -18,6 +18,8 @@
 
 #include <errno.h>
 #include <fcntl.h>
+#include <netdb.h>
+#include <netinet/in.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
@@ -32,6 +34,7 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
@@ -48,6 +51,12 @@ namespace base {
 #endif
 
 namespace {
+
+union Sockaddr {
+  struct sockaddr_un unix;
+  struct sockaddr_in inet;
+};
+
 // MSG_NOSIGNAL is not supported on Mac OS X, but in that case the socket is
 // created with SO_NOSIGPIPE (See InitializeSocket()).
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
@@ -63,9 +72,22 @@ using CBufLenType = size_t;
 using CBufLenType = socklen_t;
 #endif
 
-inline int GetUnixSockType(SockType type) {
+inline int GetSockFamily(SockType type) {
   switch (type) {
     case SockType::kStream:
+    case SockType::kDgram:
+    case SockType::kSeqPacket:
+      return AF_UNIX;
+    case SockType::kTcpStream:
+      return AF_INET;
+  }
+  PERFETTO_CHECK(false);
+}
+
+inline int GetSockType(SockType type) {
+  switch (type) {
+    case SockType::kStream:
+    case SockType::kTcpStream:
       return SOCK_STREAM;
     case SockType::kDgram:
       return SOCK_DGRAM;
@@ -76,18 +98,36 @@ inline int GetUnixSockType(SockType type) {
 }
 
 bool MakeSockAddr(const std::string& socket_name,
-                  sockaddr_un* addr,
+                  Sockaddr* addr,
                   socklen_t* addr_size) {
   memset(addr, 0, sizeof(*addr));
+
+  if (StartsWith(socket_name, "tcp://")) {
+    auto parts = SplitString(StripPrefix(socket_name, "tcp://"), ":");
+    PERFETTO_CHECK(parts.size() == 2);
+    addr->inet.sin_family = AF_INET;
+    addr->inet.sin_port = htons(atoi(parts[1].c_str()));
+    auto* host_addr = gethostbyname(parts[0].c_str());
+    char ip_addr[4];
+    PERFETTO_CHECK(host_addr->h_length == sizeof(ip_addr));
+    memcpy(&ip_addr, host_addr->h_addr, sizeof(ip_addr));
+    memcpy(&addr->inet.sin_addr.s_addr, ip_addr, sizeof(ip_addr));
+    PERFETTO_DLOG("gethostbyname(%s) -> %d.%d.%d.%d", parts[0].c_str(),
+                  ip_addr[0], ip_addr[1], ip_addr[2], ip_addr[3]);
+    *addr_size = sizeof(struct sockaddr_in);
+    return true;
+  }
+
+  // This is a AF_UNIX socket.
   const size_t name_len = socket_name.size();
-  if (name_len >= sizeof(addr->sun_path)) {
+  if (name_len >= sizeof(addr->unix.sun_path)) {
     errno = ENAMETOOLONG;
     return false;
   }
-  memcpy(addr->sun_path, socket_name.data(), name_len);
-  if (addr->sun_path[0] == '@')
-    addr->sun_path[0] = '\0';
-  addr->sun_family = AF_UNIX;
+  memcpy(addr->unix.sun_path, socket_name.data(), name_len);
+  if (addr->unix.sun_path[0] == '@')
+    addr->unix.sun_path[0] = '\0';
+  addr->unix.sun_family = AF_UNIX;
   *addr_size = static_cast<socklen_t>(
       __builtin_offsetof(sockaddr_un, sun_path) + name_len + 1);
   return true;
@@ -124,7 +164,7 @@ void UnixSocketRaw::ShiftMsgHdr(size_t n, struct msghdr* msg) {
 // static
 std::pair<UnixSocketRaw, UnixSocketRaw> UnixSocketRaw::CreatePair(SockType t) {
   int fds[2];
-  if (socketpair(AF_UNIX, GetUnixSockType(t), 0, fds) != 0)
+  if (socketpair(GetSockFamily(t), GetSockType(t), 0, fds) != 0)
     return std::make_pair(UnixSocketRaw(), UnixSocketRaw());
 
   return std::make_pair(UnixSocketRaw(ScopedFile(fds[0]), t),
@@ -134,8 +174,9 @@ std::pair<UnixSocketRaw, UnixSocketRaw> UnixSocketRaw::CreatePair(SockType t) {
 UnixSocketRaw::UnixSocketRaw() = default;
 
 UnixSocketRaw::UnixSocketRaw(SockType type)
-    : UnixSocketRaw(ScopedFile(socket(AF_UNIX, GetUnixSockType(type), 0)),
-                    type) {}
+    : UnixSocketRaw(
+          ScopedFile(socket(GetSockFamily(type), GetSockType(type), 0)),
+          type) {}
 
 UnixSocketRaw::UnixSocketRaw(ScopedFile fd, SockType type)
     : fd_(std::move(fd)), type_(type) {
@@ -144,6 +185,14 @@ UnixSocketRaw::UnixSocketRaw(ScopedFile fd, SockType type)
   const int no_sigpipe = 1;
   setsockopt(*fd_, SOL_SOCKET, SO_NOSIGPIPE, &no_sigpipe, sizeof(no_sigpipe));
 #endif
+
+  if (type == SockType::kTcpStream) {
+    int flag = 1;
+    PERFETTO_CHECK(
+        !setsockopt(*fd_, SOL_SOCKET, SO_REUSEADDR, &flag, sizeof(flag)));
+    PERFETTO_CHECK(
+        !setsockopt(*fd_, SOL_SOCKET, SO_REUSEPORT, &flag, sizeof(flag)));
+  }
 
   // There is no reason why a socket should outlive the process in case of
   // exec() by default, this is just working around a broken unix design.
@@ -178,7 +227,7 @@ bool UnixSocketRaw::IsBlocking() const {
 
 bool UnixSocketRaw::Bind(const std::string& socket_name) {
   PERFETTO_DCHECK(fd_);
-  sockaddr_un addr;
+  Sockaddr addr;
   socklen_t addr_size;
   if (!MakeSockAddr(socket_name, &addr, &addr_size))
     return false;
@@ -193,13 +242,14 @@ bool UnixSocketRaw::Bind(const std::string& socket_name) {
 
 bool UnixSocketRaw::Listen() {
   PERFETTO_DCHECK(fd_);
-  PERFETTO_DCHECK(type_ == SockType::kStream || type_ == SockType::kSeqPacket);
+  PERFETTO_DCHECK(type_ == SockType::kStream || type_ == SockType::kSeqPacket ||
+                  type_ == SockType::kTcpStream);
   return listen(*fd_, SOMAXCONN) == 0;
 }
 
 bool UnixSocketRaw::Connect(const std::string& socket_name) {
   PERFETTO_DCHECK(fd_);
-  sockaddr_un addr;
+  Sockaddr addr;
   socklen_t addr_size;
   if (!MakeSockAddr(socket_name, &addr, &addr_size))
     return false;
@@ -522,6 +572,8 @@ void UnixSocket::DoConnect(const std::string& socket_name) {
 }
 
 void UnixSocket::ReadPeerCredentials() {
+  if (GetSockFamily(sock_raw_.type()) != AF_UNIX)
+    return;  // Peer credentials is supported only on AF_UNIX sockets.
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   struct ucred user_cred;
@@ -571,7 +623,7 @@ void UnixSocket::OnEvent() {
     // There could be more than one incoming connection behind each FD watch
     // notification. Drain'em all.
     for (;;) {
-      sockaddr_un cli_addr = {};
+      Sockaddr cli_addr = {};
       socklen_t size = sizeof(cli_addr);
       ScopedFile new_fd(PERFETTO_EINTR(accept(
           sock_raw_.fd(), reinterpret_cast<sockaddr*>(&cli_addr), &size)));

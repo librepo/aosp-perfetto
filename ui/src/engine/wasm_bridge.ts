@@ -14,26 +14,14 @@
 
 import {defer} from '../base/deferred';
 import {assertExists, assertTrue} from '../base/logging';
+import {WasmBridgeRequest, WasmBridgeResponse, WasmBridgeInterface} from './bridge_interfaces';
 import * as init_trace_processor from '../gen/trace_processor';
 
 function writeToUIConsole(line: string) {
   console.log(line);
 }
 
-export interface WasmBridgeRequest {
-  id: number;
-  serviceName: string;
-  methodName: string;
-  data: Uint8Array;
-}
-
-export interface WasmBridgeResponse {
-  id: number;
-  success: boolean;
-  data?: Uint8Array;
-}
-
-export class WasmBridge {
+export class WasmBridge implements WasmBridgeInterface {
   // When this promise has resolved it is safe to call callWasm.
   whenInitialized: Promise<void>;
 
@@ -59,7 +47,7 @@ export class WasmBridge {
     });
   }
 
-  callWasm(req: WasmBridgeRequest): WasmBridgeResponse {
+  async call(req: WasmBridgeRequest): Promise<WasmBridgeResponse> {
     if (this.aborted) {
       return {
         id: req.id,

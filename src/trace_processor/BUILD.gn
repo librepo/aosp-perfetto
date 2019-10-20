@@ -32,9 +32,9 @@ if (enable_perfetto_ui) {
     # outer "is_wasm" block.
     deps = [
       ":lib",
+      ":rpc",
       "../../gn:default_deps",
       "../../include/perfetto/ext/base",
-      "../../protos/perfetto/trace_processor:lite",
     ]
   }
 }
@@ -246,8 +246,39 @@ source_set("common") {
   ]
 }
 
+# This source_set is used both by WASM (for the function-call-based query
+# interface) and by the :httpd module below (for the HTTP interface).
+source_set("rpc") {
+  sources = [
+    "rpc.cc",
+    "rpc.h",
+  ]
+  deps = [
+    ":lib",
+    "../../gn:default_deps",
+    "../../include/perfetto/ext/base",
+    "../../include/perfetto/protozero",
+    "../../protos/perfetto/trace_processor:zero",
+  ]
+}
+
+source_set("httpd") {
+  sources = [
+    "httpd.cc",
+    "httpd.h",
+  ]
+  deps = [
+    ":rpc",
+    "../../gn:default_deps",
+    "../../protos/perfetto/trace_processor:zero",
+    "../base",
+    "../base:unix_socket",
+  ]
+}
+
 perfetto_host_executable("trace_processor_shell") {
   deps = [
+    ":httpd",
     ":lib",
     "../../gn:default_deps",
     "../../gn:protoc_lib",

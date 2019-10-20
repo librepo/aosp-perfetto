@@ -16,7 +16,7 @@ import * as protobufjs from 'protobufjs/light';
 import {Message, Method, rpc} from 'protobufjs/light';
 
 import {defer} from '../base/deferred';
-import {WasmBridgeRequest, WasmBridgeResponse} from '../engine/wasm_bridge';
+import { WasmBridgeRequest, WasmBridgeResponse } from '../engine/bridge_interfaces';
 
 import {Engine, LoadingTracker} from './engine';
 import {TraceProcessor} from './protos';

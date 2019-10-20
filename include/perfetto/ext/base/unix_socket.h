@@ -38,7 +38,15 @@ class TaskRunner;
 // Use arbitrarily high values to avoid that some code accidentally ends up
 // assuming that these enum values match the sysroot's SOCK_xxx defines rather
 // than using GetUnixSockType().
-enum class SockType { kStream = 100, kDgram, kSeqPacket };
+enum class SockType {
+  // These three are implicitly AF_UNIX.
+  kStream = 100,
+  kDgram,
+  kSeqPacket,
+
+  // This is PF_INET.
+  kTcpStream
+};
 
 // UnixSocketRaw is a basic wrapper around UNIX sockets. It exposes wrapper
 // methods that take care of most common pitfalls (e.g., marking fd as
