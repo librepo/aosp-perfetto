@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7326ab56_bcefcb33",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-21T13:56:34Z",
+      "side": 1,
+      "message": "nit: perfetto::base::ignore_result(db)",
+      "range": {
+        "startLine": 45,
+        "startChar": 49,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "b5eafa9ffab5e807eaff4b3c231b639b38cd420c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
