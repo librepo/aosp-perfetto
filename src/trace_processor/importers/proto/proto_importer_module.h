@@ -26,6 +26,7 @@
 namespace perfetto {
 namespace trace_processor {
 
+class ProtoTraceTokenizer;
 struct TimestampedTracePiece;
 class TraceProcessorContext;
 
@@ -121,9 +122,12 @@ class ProtoImporterModule {
   ModuleResult TokenizePacket(
       const protos::pbzero::TracePacket::Decoder& decoder,
       TraceBlobView* packet,
-      int64_t packet_timestamp) {
-    if (ModuleType::kEnabled)
-      return impl_->TokenizePacket(decoder, packet, packet_timestamp);
+      int64_t packet_timestamp,
+      ProtoTraceTokenizer* tokenizer) {
+    if (ModuleType::kEnabled) {
+      return impl_->TokenizePacket(decoder, packet, packet_timestamp,
+                                   tokenizer);
+    }
     return ModuleResult::Ignored();
   }
 
