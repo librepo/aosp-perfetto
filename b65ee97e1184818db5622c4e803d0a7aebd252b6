@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afe895f4_e44e12e2",
+        "filename": "src/trace_processor/db/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-21T18:49:29Z",
+      "side": 1,
+      "message": "Not sure this comment provides anything beyond the function name.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 63
+      },
+      "revId": "b65ee97e1184818db5622c4e803d0a7aebd252b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee87bd5_d163d74c",
+        "filename": "src/trace_processor/db/row_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-21T18:49:29Z",
+      "side": 1,
+      "message": "nit: AddToBitVectorAfter? Why does this have After but AddIndexVector does not?",
+      "range": {
+        "startLine": 68,
+        "startChar": 21,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "b65ee97e1184818db5622c4e803d0a7aebd252b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e3d719_15128f40",
+        "filename": "src/trace_processor/db/row_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-21T18:49:29Z",
+      "side": 1,
+      "message": "nit: AddToIndexVector?",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "b65ee97e1184818db5622c4e803d0a7aebd252b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcde740_1f609744",
+        "filename": "src/trace_processor/db/row_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-21T18:49:29Z",
+      "side": 1,
+      "message": "nit: ({ ... }) should be { ... }, right?",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "b65ee97e1184818db5622c4e803d0a7aebd252b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca4253af_46252125",
+        "filename": "src/trace_processor/db/row_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-21T18:49:29Z",
+      "side": 1,
+      "message": "nit: as above",
+      "range": {
+        "startLine": 107,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 66
+      },
+      "revId": "b65ee97e1184818db5622c4e803d0a7aebd252b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d69446d_5929eeb7",
+        "filename": "src/trace_processor/db/row_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-21T18:49:29Z",
+      "side": 1,
+      "message": "33u?",
+      "range": {
+        "startLine": 121,
+        "startChar": 39,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "b65ee97e1184818db5622c4e803d0a7aebd252b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
