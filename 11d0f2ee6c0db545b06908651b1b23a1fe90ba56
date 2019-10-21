@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d6e4f60_3fb5a587",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-21T13:55:32Z",
+      "side": 1,
+      "message": "Instead of doing this here, we should probably push this one layer up to the caller of EventTracker::FlushPendingEvents.",
+      "revId": "11d0f2ee6c0db545b06908651b1b23a1fe90ba56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
