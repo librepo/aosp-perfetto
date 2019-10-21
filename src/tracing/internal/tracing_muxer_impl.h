@@ -283,6 +283,7 @@ class TracingMuxerImpl : public TracingMuxer {
   explicit TracingMuxerImpl(const TracingInitArgs&);
   void Initialize(const TracingInitArgs& args);
   ConsumerImpl* FindConsumer(TracingSessionGlobalID session_id);
+  void RemoveConsumer(ConsumerImpl* consumer);
 
   struct FindDataSourceRes {
     FindDataSourceRes() = default;
