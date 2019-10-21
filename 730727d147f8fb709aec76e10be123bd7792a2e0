@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "107bcedc_11586fa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-21T16:37:16Z",
+      "side": 1,
+      "message": "nit: Keep title to one line",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "730727d147f8fb709aec76e10be123bd7792a2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40411419_fb83da6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-21T16:37:16Z",
+      "side": 1,
+      "message": "\"has run and the trace config\"?",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "730727d147f8fb709aec76e10be123bd7792a2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915b2576_a8babcf1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-21T16:37:16Z",
+      "side": 1,
+      "message": "typo: \\",
+      "range": {
+        "startLine": 20,
+        "startChar": 63,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "730727d147f8fb709aec76e10be123bd7792a2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f85d66a_3db069b5",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-21T16:37:16Z",
+      "side": 1,
+      "message": "\"a new\" \u003d\u003e 5 new (or just drop/rewrite the comment?)",
+      "range": {
+        "startLine": 241,
+        "startChar": 12,
+        "endLine": 241,
+        "endChar": 14
+      },
+      "revId": "730727d147f8fb709aec76e10be123bd7792a2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c83ebf1_f44932c0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-21T16:37:16Z",
+      "side": 1,
+      "message": "Maybe add a comment saying that the consumer might go away before we\u0027re about to send the connect notification, or something to that effect.",
+      "range": {
+        "startLine": 253,
+        "startChar": 7,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "730727d147f8fb709aec76e10be123bd7792a2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d53fc84_39aa7b10",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-21T16:37:16Z",
+      "side": 1,
+      "message": "Could you add a method on ConsumerImpl that this calls instead -- hopefully with a descriptive name? It seems a little weird to reach into the internals of ConsumerImpl here?",
+      "range": {
+        "startLine": 772,
+        "startChar": 17,
+        "endLine": 772,
+        "endChar": 25
+      },
+      "revId": "730727d147f8fb709aec76e10be123bd7792a2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
