@@ -250,6 +250,22 @@ source_set("common") {
   ]
 }
 
+# This source_set is used both by WASM (for the function-call-based query
+# interface) and by the :httpd module below (for the HTTP interface).
+source_set("rpc") {
+  sources = [
+    "rpc.cc",
+    "rpc.h",
+  ]
+  deps = [
+    ":lib",
+    "../../gn:default_deps",
+    "../../include/perfetto/ext/base",
+    "../../include/perfetto/protozero",
+    "../../protos/perfetto/trace_processor:zero",
+  ]
+}
+
 if (enable_perfetto_trace_processor_metrics) {  # shell requires metrics.
   perfetto_host_executable("trace_processor_shell") {
     deps = [
