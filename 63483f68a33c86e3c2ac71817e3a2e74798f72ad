@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "130e73f2_de9afaee",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 1,
+      "message": "this should be avaialable in the static_state_ already",
+      "range": {
+        "startLine": 362,
+        "startChar": 44,
+        "endLine": 362,
+        "endChar": 53
+      },
+      "revId": "63483f68a33c86e3c2ac71817e3a2e74798f72ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02c704dc_682878aa",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 1,
+      "message": "Does this mean one doesn\u0027t have to PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS anymore?",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 0
+      },
+      "revId": "63483f68a33c86e3c2ac71817e3a2e74798f72ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191cd46d_f1873755",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 1,
+      "message": "is this usually \u003d\u003d index, right? (If so I\u0027d mention explicitly)",
+      "range": {
+        "startLine": 103,
+        "startChar": 55,
+        "endLine": 103,
+        "endChar": 61
+      },
+      "revId": "63483f68a33c86e3c2ac71817e3a2e74798f72ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fc2b2a_31a57926",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 1,
+      "message": "Can\u0027t you take this argument from DataSurceStaticState-\u003etls_index ?",
+      "range": {
+        "startLine": 86,
+        "startChar": 56,
+        "endLine": 87,
+        "endChar": 52
+      },
+      "revId": "63483f68a33c86e3c2ac71817e3a2e74798f72ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "220b5c58_b49495b0",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 1,
+      "message": "hmm this is at most outlines per-TU (i.e. if youo have two trace points in the same TU the compiler should outline the call). But I think it can\u0027t be outlined across TUs (% LTO).\nIn a follow-up I\u0027d try to move this to a .cc file. The challenge is that in oroder to do so, I believe it needs to be type-erased.",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "63483f68a33c86e3c2ac71817e3a2e74798f72ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "994b7410_a2b3af36",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 1,
+      "message": "this is bug-prone if somebody manages to create precisely kMaxDataSources. Can we reserve kMaxDataSources + 1 in the TLS array and use kMaxDataSources here?",
+      "range": {
+        "startLine": 92,
+        "startChar": 45,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "63483f68a33c86e3c2ac71817e3a2e74798f72ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d55973_a56d85b1",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 1,
+      "message": "out of curiosity what do we need this for? (maybe add  comment, wasn\u0027t obvious for me while reading this)",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "63483f68a33c86e3c2ac71817e3a2e74798f72ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "465bc2e0_1d120b76",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 1,
+      "message": "Instead of doing this dynamic thing and plumb tls_index everywhere, can we:\n\n1. add an extra field to TracingTLS, something like:\n(existing code)  std::array\u003cDataSourceThreadLocalState, kMaxDataSources\u003e data_sources_tls{};\n+++ std::array\u003cDataSourceThreadLocalState, kMaxDataSources\u003e track_event_tls{};\n\n2. data_sources_tls[index] by defaualt but allow to override to \u0026track_event_tls via the traits?",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 3
+      },
+      "revId": "63483f68a33c86e3c2ac71817e3a2e74798f72ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

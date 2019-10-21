@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1969d863_11da4057",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-21T14:59:30Z",
+      "side": 0,
+      "message": "can we keep this macro (even if a no-op)? Some code outside of our repo is still using that",
+      "range": {
+        "startLine": 357,
+        "startChar": 8,
+        "endLine": 357,
+        "endChar": 51
+      },
+      "revId": "95524e4897be03c421570bdf0ce69c195d594168",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
