@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0f55142_b374f080",
+        "filename": "src/trace_processor/importers/proto/track_event_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-21T14:02:17Z",
+      "side": 1,
+      "message": "nit: here and below: Parse* -\u003e Tokenize.",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "fbad1c6fdbcb23a8e2abc19e8bd8d0945ed9668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
