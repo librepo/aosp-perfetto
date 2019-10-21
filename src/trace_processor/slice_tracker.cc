@@ -25,6 +25,43 @@
 #include "src/trace_processor/trace_storage.h"
 #include "src/trace_processor/track_tracker.h"
 
+static int event_count = 0;
+
+void PrettyPrintStack(std::vector& stack) {
+
+}
+
+#define TRACE_INPUT(event, end)                                                \
+  event_count++;                                                               \
+  do {                                                                         \
+    printf("Track %d:", track_id);                                             \
+    printf(" [#%d] %s", event_count, event);                                   \
+    printf(" %s", context_->storage->string_pool().Get(name).c_str());         \
+    /*printf(" | %s", context_->storage->string_pool().Get(category).c_str()); \
+     */                                                                        \
+    printf(" ts:%" PRId64, timestamp);                                         \
+    printf(" dur:%" PRId64, end);                                              \
+    printf("\n");                                                              \
+  } while (0)
+
+#define PRINT_STACK(stack)                                                     \
+  do {                                                                         \
+    printf("Track %d: Stack Size: %zu ---\n", track_id, stack.size());         \
+    const auto& __slices = context_->storage->nestable_slices();               \
+    for (int i = 0; i < static_cast<int>(stack.size()); i++) {                 \
+      uint32_t __slice_idx = stack[static_cast<size_t>(i)].first;              \
+      int64_t start_ts = __slices.start_ns()[__slice_idx];                     \
+      int64_t dur = __slices.durations()[__slice_idx];                         \
+      int64_t end_ts = dur == kPendingDuration ? -1 : start_ts + dur;          \
+      StringId slice_name = __slices.names()[__slice_idx];                     \
+      printf("Track %d: Stack lvl %d: ", track_id, i);                         \
+      printf("%s ", context_->storage->string_pool().Get(slice_name).c_str()); \
+      printf("[%ld, %ld]", start_ts, end_ts);                                  \
+      printf("\n");                                                            \
+    }                                                                          \
+    printf("Track %d: Finish Stack    ---\n", track_id);                       \
+  } while (0)
+
 namespace perfetto {
 namespace trace_processor {
 namespace {
@@ -58,6 +95,7 @@ base::Optional<uint32_t> SliceTracker::Begin(int64_t timestamp,
                                              StringId category,
                                              StringId name,
                                              SetArgsCallback args_callback) {
+  TRACE_INPUT("Begin", -1l);
   // At this stage all events should be globally timestamp ordered.
   if (timestamp < prev_timestamp_) {
     context_->storage->IncrementStats(stats::slice_out_of_order);
@@ -66,8 +104,10 @@ base::Optional<uint32_t> SliceTracker::Begin(int64_t timestamp,
   prev_timestamp_ = timestamp;
 
   MaybeCloseStack(timestamp, &stacks_[track_id]);
-  return StartSlice(timestamp, kPendingDuration, track_id, ref, ref_type,
-                    category, name, args_callback);
+  auto ret = StartSlice(timestamp, kPendingDuration, track_id, ref, ref_type,
+                        category, name, args_callback);
+  PRINT_STACK(stacks_[track_id]);
+  return ret;
 }
 
 base::Optional<uint32_t> SliceTracker::Scoped(int64_t timestamp,
@@ -78,6 +118,7 @@ base::Optional<uint32_t> SliceTracker::Scoped(int64_t timestamp,
                                               StringId name,
                                               int64_t duration,
                                               SetArgsCallback args_callback) {
+  TRACE_INPUT("Scoped", duration);
   // At this stage all events should be globally timestamp ordered.
   if (timestamp < prev_timestamp_) {
     context_->storage->IncrementStats(stats::slice_out_of_order);
@@ -87,8 +128,10 @@ base::Optional<uint32_t> SliceTracker::Scoped(int64_t timestamp,
 
   PERFETTO_DCHECK(duration >= 0);
   MaybeCloseStack(timestamp, &stacks_[track_id]);
-  return StartSlice(timestamp, duration, track_id, ref, ref_type, category,
-                    name, args_callback);
+  auto ret = StartSlice(timestamp, duration, track_id, ref, ref_type, category,
+                        name, args_callback);
+  PRINT_STACK(stacks_[track_id]);
+  return ret;
 }
 
 base::Optional<uint32_t> SliceTracker::StartSlice(
@@ -152,6 +195,7 @@ base::Optional<uint32_t> SliceTracker::End(int64_t timestamp,
                                            StringId category,
                                            StringId name,
                                            SetArgsCallback args_callback) {
+  TRACE_INPUT("End", -1l);
   // At this stage all events should be globally timestamp ordered.
   if (timestamp < prev_timestamp_) {
     context_->storage->IncrementStats(stats::slice_out_of_order);
@@ -162,18 +206,27 @@ base::Optional<uint32_t> SliceTracker::End(int64_t timestamp,
   MaybeCloseStack(timestamp, &stacks_[track_id]);
 
   auto& stack = stacks_[track_id];
-  if (stack.empty())
+  if (stack.empty()) {
+    printf("Track %d: Ignoring END event because stack is empty\n", track_id);
+    PRINT_STACK(stacks_[track_id]);
     return base::nullopt;
+  }
 
   auto* slices = context_->storage->mutable_nestable_slices();
   uint32_t slice_idx = stack.back().first;
 
   // If we are trying to close mismatching slices (e.g., slices that began
   // before tracing started), bail out.
-  if (!category.is_null() && slices->categories()[slice_idx] != category)
+  if (!name.is_null() && slices->names()[slice_idx] != name) {
+    printf("Track %d: Ignoring END event for mismatched name\n", track_id);
+    PRINT_STACK(stacks_[track_id]);
     return base::nullopt;
-  if (!name.is_null() && slices->names()[slice_idx] != name)
+  }
+  if (!category.is_null() && slices->categories()[slice_idx] != category) {
+    printf("Track %d: Ignoring END event for mismatched category\n", track_id);
+    PRINT_STACK(stacks_[track_id]);
     return base::nullopt;
+  }
 
   PERFETTO_DCHECK(slices->durations()[slice_idx] == kPendingDuration);
   slices->set_duration(slice_idx, timestamp - slices->start_ns()[slice_idx]);
@@ -184,18 +237,21 @@ base::Optional<uint32_t> SliceTracker::End(int64_t timestamp,
         TraceStorage::CreateRowId(TableId::kNestableSlices, slice_idx));
   }
 
-  return CompleteSlice(track_id);
+  auto ret = CompleteSlice(track_id);
+  printf("Track %d: Completing slice\n", track_id);
+  PRINT_STACK(stacks_[track_id]);
+  return ret;
   // TODO(primiano): auto-close B slices left open at the end.
 }
 
 void SliceTracker::FlushPendingSlices() {
-  // Clear the remaining stack entries. This ensures that any pending args are
-  // written to the storage. We don't close any slices with kPendingDuration so
-  // that the UI can still distinguish such "incomplete" slices.
+  // Clear the remaining stack entries. This ensures that any pending args are//
+  // written to the storage. We don't close any slices with kPendingDuration
+  // so that the UI can still distinguish such "incomplete" slices.
   //
   // TODO(eseckler): Reconsider whether we want to close pending slices by
-  // setting their duration to |trace_end - event_start|. Might still want some
-  // additional way of flagging these events as "incomplete" to the UI.
+  // setting their duration to |trace_end - event_start|. Might still want
+  // some additional way of flagging these events as "incomplete" to the UI.
   stacks_.clear();
 }
 
@@ -215,6 +271,7 @@ void SliceTracker::MaybeCloseStack(int64_t ts, SlicesStack* stack) {
     int64_t start_ts = slices.start_ns()[slice_idx];
     int64_t dur = slices.durations()[slice_idx];
     int64_t end_ts = start_ts + dur;
+    TrackId track_id = slices.track_id()[slice_idx];
     if (dur == kPendingDuration) {
       pending_dur_descendent = true;
     }
@@ -222,16 +279,21 @@ void SliceTracker::MaybeCloseStack(int64_t ts, SlicesStack* stack) {
     if (pending_dur_descendent) {
       PERFETTO_DCHECK(ts >= start_ts);
       // Some trace producers emit END events in the wrong order (even after
-      // sorting by timestamp), e.g. BEGIN A, BEGIN B, END A, END B. We discard
-      // the mismatching END A in End(). Because of this, we can end up in a
-      // situation where we attempt to close the stack on top of A at a
-      // timestamp beyond A's parent. To avoid crashing in such a case, we just
-      // emit a warning instead.
+      // sorting by timestamp), e.g. BEGIN A, BEGIN B, END A, END B. We
+      // discard the mismatching END A in End(). Because of this, we can end
+      // up in a situation where we attempt to close the stack on top of A at
+      // a timestamp beyond A's parent. To avoid crashing in such a case, we
+      // just emit a warning instead.
       if (dur != kPendingDuration && ts > end_ts) {
         PERFETTO_DLOG(
             "Incorrect ordering of begin/end slice events around timestamp "
             "%" PRId64,
             ts);
+        printf(
+            "Track %d: "
+            "Incorrect ordering of begin/end slice events around timestamp "
+            "%" PRId64 "\n",
+            track_id, ts);
       }
       continue;
     }
