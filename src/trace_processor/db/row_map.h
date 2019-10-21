@@ -147,8 +147,16 @@ class RowMap {
   void RemoveIf(Predicate p) {
     switch (mode_) {
       case Mode::kRange: {
-        // TODO(lalitm)
-        PERFETTO_FATAL("Implement this method");
+        bit_vector_.Resize(start_idx_, false);
+        for (uint32_t i = start_idx_; i < end_idx_; i++) {
+          if (p(i)) {
+            bit_vector_.AppendFalse();
+          } else {
+            bit_vector_.AppendTrue();
+          }
+        }
+        mode_ = Mode::kBitVector;
+        break;
       }
       case Mode::kBitVector: {
         for (auto it = bit_vector_.IterateSetBits(); it; it.Next()) {
@@ -163,6 +171,32 @@ class RowMap {
         break;
       }
     }
+  }
+
+  void Intersect(uint32_t index) {
+    switch (mode_) {
+      case Mode::kRange: {
+        if (start_idx_ <= index && index < end_idx_) {
+          start_idx_ = index;
+          end_idx_ = index + 1;
+        } else {
+          Clear();
+        }
+        break;
+      }
+      case Mode::kBitVector: {
+        PERFETTO_FATAL("Implement this method");
+      }
+      case Mode::kIndexVector: {
+        PERFETTO_FATAL("Implement this method");
+      }
+    }
+  }
+
+  void Clear() {
+    start_idx_ = 0;
+    end_idx_ = 0;
+    mode_ = Mode::kRange;
   }
 
  private:

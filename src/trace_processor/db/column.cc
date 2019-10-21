@@ -55,6 +55,16 @@ Column Column::IdColumn(Table* table, uint32_t col_idx, uint32_t row_map_idx) {
 }
 
 void Column::FilterInto(FilterOp op, SqlValue value, RowMap* iv) const {
+  if (type_ == ColumnType::kId && op == FilterOp::kEq) {
+    auto opt = row_map().IndexOf(static_cast<uint32_t>(value.long_value));
+    if (opt) {
+      iv->Intersect(*opt);
+    } else {
+      iv->Clear();
+    }
+    return;
+  }
+
   // TODO(lalitm): add special logic here to deal with kId and kSorted flags.
   switch (op) {
     case FilterOp::kLt:

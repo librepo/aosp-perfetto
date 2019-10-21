@@ -60,6 +60,14 @@ RowMap BVSelectRange(const BitVector& bv,
   PERFETTO_DCHECK(selector_start <= selector_end);
   PERFETTO_DCHECK(selector_end <= bv.GetNumBitsSet());
 
+  uint32_t select_count = selector_end - selector_start;
+  if (select_count == 0) {
+    return RowMap(0, 0);
+  } else if (select_count == 1) {
+    uint32_t ret = bv.IndexOfNthSet(selector_start);
+    return RowMap(ret, ret + 1);
+  }
+
   BitVector ret = bv.Copy();
   for (auto it = ret.IterateSetBits(); it; it.Next()) {
     auto set_idx = it.set_bit_index();
