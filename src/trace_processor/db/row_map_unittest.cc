@@ -25,6 +25,22 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
+TEST(RowMapUnittest, SmokeRange) {
+  RowMap rm(30, 47);
+
+  ASSERT_EQ(rm.size(), 17u);
+
+  ASSERT_EQ(rm.Get(0), 30u);
+  ASSERT_EQ(rm.Get(1), 31u);
+  ASSERT_EQ(rm.Get(16), 46u);
+
+  ASSERT_EQ(rm.IndexOf(29), base::nullopt);
+  ASSERT_EQ(rm.IndexOf(30), 0u);
+  ASSERT_EQ(rm.IndexOf(37), 7u);
+  ASSERT_EQ(rm.IndexOf(46), 16u);
+  ASSERT_EQ(rm.IndexOf(47), base::nullopt);
+}
+
 TEST(RowMapUnittest, SmokeBitVector) {
   RowMap rm(BitVector{true, false, false, false, true, true});
 
@@ -62,31 +78,85 @@ TEST(RowMapUnittest, SmokeIndexVector) {
   ASSERT_EQ(rm.IndexOf(1u), 5u);
 }
 
+// TODO(lalitm): add a test here for AddRangeBefore when we fix the issue
+// in RowMap which has incorrect behaviour for this case.
+
+TEST(RowMapUnittest, AddRangeAfter) {
+  RowMap rm(3, 7);
+  rm.Add(10u);
+
+  ASSERT_EQ(rm.size(), 5u);
+  ASSERT_EQ(rm.Get(4u), 10u);
+  ASSERT_EQ(rm.IndexOf(10u), 4u);
+}
+
 // TODO(lalitm): add a test here for AddBitVectorBefore when we fix the issue
 // in RowMap which has incorrect behaviour for this case.
 
 TEST(RowMapUnittest, AddBitVectorAfter) {
-  RowMap row_map(BitVector{true, false, true, true, false, true});
-  row_map.Add(10u);
+  RowMap rm(BitVector{true, false, true, true, false, true});
+  rm.Add(10u);
 
-  ASSERT_EQ(row_map.size(), 5u);
-  ASSERT_EQ(row_map.Get(4u), 10u);
-  ASSERT_EQ(row_map.IndexOf(10u), 4u);
+  ASSERT_EQ(rm.size(), 5u);
+  ASSERT_EQ(rm.Get(4u), 10u);
+  ASSERT_EQ(rm.IndexOf(10u), 4u);
 }
 
 TEST(RowMapUnittest, AddIndexVector) {
-  RowMap row_map(std::vector<uint32_t>{0u, 2u, 3u, 5u});
-  row_map.Add(10u);
+  RowMap rm(std::vector<uint32_t>{0u, 2u, 3u, 5u});
+  rm.Add(10u);
 
-  ASSERT_EQ(row_map.size(), 5u);
-  ASSERT_EQ(row_map.Get(4u), 10u);
-  ASSERT_EQ(row_map.IndexOf(10u), 4u);
+  ASSERT_EQ(rm.size(), 5u);
+  ASSERT_EQ(rm.Get(4u), 10u);
+  ASSERT_EQ(rm.IndexOf(10u), 4u);
+}
+
+TEST(RowMapUnittest, SelectRangeWithRange) {
+  RowMap rm(93, 157);
+  RowMap picker(4, 7);
+  auto res = rm.SelectRows(picker);
+
+  ASSERT_EQ(res.size(), 3u);
+  ASSERT_EQ(res.Get(0u), 97u);
+  ASSERT_EQ(res.Get(1u), 98u);
+  ASSERT_EQ(res.Get(2u), 99u);
+}
+
+TEST(RowMapUnittest, SelectBitVectorWithRange) {
+  RowMap rm(BitVector{true, false, false, true, false, true, false});
+  RowMap picker(1u, 3u);
+  auto res = rm.SelectRows(picker);
+
+  ASSERT_EQ(res.size(), 2u);
+  ASSERT_EQ(res.Get(0u), 3u);
+  ASSERT_EQ(res.Get(1u), 5u);
+}
+
+TEST(RowMapUnittest, SelectIndexVectorWithRange) {
+  RowMap rm(std::vector<uint32_t>{33, 2u, 45u, 7u, 8u, 9u});
+  RowMap picker(2, 5);
+  auto res = rm.SelectRows(picker);
+
+  ASSERT_EQ(res.size(), 3u);
+  ASSERT_EQ(res.Get(0u), 45u);
+  ASSERT_EQ(res.Get(1u), 7u);
+  ASSERT_EQ(res.Get(2u), 8u);
+}
+
+TEST(RowMapUnittest, SelectRangeWithBitVector) {
+  RowMap rm(27, 31);
+  RowMap picker(BitVector{true, false, false, true});
+  auto res = rm.SelectRows(picker);
+
+  ASSERT_EQ(res.size(), 2u);
+  ASSERT_EQ(res.Get(0u), 27u);
+  ASSERT_EQ(res.Get(1u), 30u);
 }
 
 TEST(RowMapUnittest, SelectBitVectorWithBitVector) {
-  RowMap row_map(BitVector({true, false, true, true, false, true}));
+  RowMap rm(BitVector({true, false, true, true, false, true}));
   RowMap picker(BitVector{true, false, false, true});
-  auto res = row_map.SelectRows(picker);
+  auto res = rm.SelectRows(picker);
 
   ASSERT_EQ(res.size(), 2u);
   ASSERT_EQ(res.Get(0u), 0u);
@@ -94,19 +164,33 @@ TEST(RowMapUnittest, SelectBitVectorWithBitVector) {
 }
 
 TEST(RowMapUnittest, SelectIndexVectorWithBitVector) {
-  RowMap row_map(std::vector<uint32_t>{0u, 2u, 3u, 5u});
+  RowMap rm(std::vector<uint32_t>{0u, 2u, 3u, 5u});
   RowMap picker(BitVector{true, false, false, true});
-  auto res = row_map.SelectRows(picker);
+  auto res = rm.SelectRows(picker);
 
   ASSERT_EQ(res.size(), 2u);
   ASSERT_EQ(res.Get(0u), 0u);
   ASSERT_EQ(res.Get(1u), 5u);
 }
 
-TEST(RowMapUnittest, SelectBitVectorWithIndexVector) {
-  RowMap row_map(BitVector({true, false, true, true, false, true}));
+TEST(RowMapUnittest, SelectRangeWithIndexVector) {
+  RowMap rm(27, 31);
   RowMap picker(std::vector<uint32_t>{3u, 2u, 0u, 1u, 1u, 3u});
-  auto res = row_map.SelectRows(picker);
+  auto res = rm.SelectRows(picker);
+
+  ASSERT_EQ(res.size(), 6u);
+  ASSERT_EQ(res.Get(0u), 30u);
+  ASSERT_EQ(res.Get(1u), 29u);
+  ASSERT_EQ(res.Get(2u), 27u);
+  ASSERT_EQ(res.Get(3u), 28u);
+  ASSERT_EQ(res.Get(4u), 28u);
+  ASSERT_EQ(res.Get(5u), 30u);
+}
+
+TEST(RowMapUnittest, SelectBitVectorWithIndexVector) {
+  RowMap rm(BitVector({true, false, true, true, false, true}));
+  RowMap picker(std::vector<uint32_t>{3u, 2u, 0u, 1u, 1u, 3u});
+  auto res = rm.SelectRows(picker);
 
   ASSERT_EQ(res.size(), 6u);
   ASSERT_EQ(res.Get(0u), 5u);
@@ -118,9 +202,9 @@ TEST(RowMapUnittest, SelectBitVectorWithIndexVector) {
 }
 
 TEST(RowMapUnittest, SelectIndexVectorWithIndexVector) {
-  RowMap row_map(std::vector<uint32_t>{33, 2u, 45u, 7u, 8u, 9u});
+  RowMap rm(std::vector<uint32_t>{33, 2u, 45u, 7u, 8u, 9u});
   RowMap picker(std::vector<uint32_t>{3u, 2u, 0u, 1u, 1u, 3u});
-  auto res = row_map.SelectRows(picker);
+  auto res = rm.SelectRows(picker);
 
   ASSERT_EQ(res.size(), 6u);
   ASSERT_EQ(res.Get(0u), 7u);
@@ -131,24 +215,33 @@ TEST(RowMapUnittest, SelectIndexVectorWithIndexVector) {
   ASSERT_EQ(res.Get(5u), 7u);
 }
 
-TEST(RowMapUnittest, RemoveIfBitVector) {
-  RowMap row_map(BitVector({true, false, true, true, false, true}));
-  row_map.RemoveIf([](uint32_t row) { return row == 2u || row == 5u; });
+TEST(RowMapUnittest, RemoveIfRange) {
+  RowMap rm(27, 31);
+  rm.RemoveIf([](uint32_t row) { return row == 27u || row == 29u; });
 
-  ASSERT_EQ(row_map.size(), 2u);
-  ASSERT_EQ(row_map.Get(0), 0u);
-  ASSERT_EQ(row_map.Get(1), 3u);
+  ASSERT_EQ(rm.size(), 2u);
+  ASSERT_EQ(rm.Get(0), 28u);
+  ASSERT_EQ(rm.Get(1), 30u);
+}
+
+TEST(RowMapUnittest, RemoveIfBitVector) {
+  RowMap rm(BitVector({true, false, true, true, false, true}));
+  rm.RemoveIf([](uint32_t row) { return row == 2u || row == 5u; });
+
+  ASSERT_EQ(rm.size(), 2u);
+  ASSERT_EQ(rm.Get(0), 0u);
+  ASSERT_EQ(rm.Get(1), 3u);
 }
 
 TEST(RowMapUnittest, RemoveIfIndexVector) {
-  RowMap row_map(std::vector<uint32_t>{3u, 2u, 0u, 1u, 1u, 3u});
-  row_map.RemoveIf([](uint32_t row) { return row == 3u; });
+  RowMap rm(std::vector<uint32_t>{3u, 2u, 0u, 1u, 1u, 3u});
+  rm.RemoveIf([](uint32_t row) { return row == 3u; });
 
-  ASSERT_EQ(row_map.size(), 4u);
-  ASSERT_EQ(row_map.Get(0), 2u);
-  ASSERT_EQ(row_map.Get(1), 0u);
-  ASSERT_EQ(row_map.Get(2), 1u);
-  ASSERT_EQ(row_map.Get(3), 1u);
+  ASSERT_EQ(rm.size(), 4u);
+  ASSERT_EQ(rm.Get(0), 2u);
+  ASSERT_EQ(rm.Get(1), 0u);
+  ASSERT_EQ(rm.Get(2), 1u);
+  ASSERT_EQ(rm.Get(3), 1u);
 }
 
 }  // namespace
