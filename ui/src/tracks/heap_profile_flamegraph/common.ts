@@ -18,6 +18,8 @@ import {TrackData} from '../../common/track_data';
 export const HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND = 'HeapProfileFlamegraphTrack';
 export const HeapProfileFlamegraphKey = 'heap-profile-flamegraph';
 
+export const ALLOC_NOT_FREED = 'space';
+
 export interface Data extends TrackData {
   flamegraph: CallsiteInfo[];
 }

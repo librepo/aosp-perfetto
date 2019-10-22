@@ -55,6 +55,7 @@ export class Flamegraph {
   // calculate it's own position in graph.
   // This one is store for base flamegraph when no clicking has happend.
   private baseMap = new Map<number, Node>();
+  private currentKeyData = '';
 
   constructor(flamegraphData: CallsiteInfo[]) {
     this.flamegraphData = flamegraphData;
@@ -68,11 +69,17 @@ export class Flamegraph {
     });
   }
 
-  private findTotalSize() {
+  private getViewingData(data: CallsiteInfo, key: string, defaultValue = 0):
+      number {
+    return data.viewingData.has(key) ? data.viewingData.get(key)! :
+                                       defaultValue;
+  }
+
+  private findTotalSize(key: string) {
     let totalSize = 0;
     this.flamegraphData.forEach((value: CallsiteInfo) => {
       if (value.parentHash === -1) {
-        totalSize += value.totalSize;
+        totalSize += this.getViewingData(value, key);
       }
     });
     return totalSize;
@@ -107,13 +114,11 @@ export class Flamegraph {
     this.flamegraphData = flamegraphData;
     this.clickedCallsite = undefined;
     this.findMaxDepth();
-    // Finding total size of roots.
-    this.totalSize = this.findTotalSize();
   }
 
   draw(
-      ctx: CanvasRenderingContext2D, width: number, height: number, x = 0,
-      y = 0, unit = 'B', fillHeight = false) {
+      ctx: CanvasRenderingContext2D, width: number, height: number,
+      keyForData: string, x = 0, y = 0, unit = 'B', fillHeight = false) {
     // TODO(tneda): Instead of pesimistic approach improve displaying text.
     const name = '____MMMMMMQQwwZZZZZZzzzzzznnnnnnwwwwwwWWWWWqq$$mmmmmm__';
     const charWidth = ctx.measureText(name).width / name.length;
@@ -125,6 +130,12 @@ export class Flamegraph {
       this.textSize = this.nodeHeight - 3 > 15 ? 15 : this.nodeHeight - 3;
     } else {
       this.nodeHeight = NODE_HEIGHT_DEFAULT;
+    }
+
+    if (this.currentKeyData !== keyForData) {
+      // Finding total size of roots.
+      this.totalSize = this.findTotalSize(keyForData);
+      this.currentKeyData = keyForData;
     }
 
     if (this.flamegraphData !== undefined) {
@@ -180,8 +191,10 @@ export class Flamegraph {
         const parent = value.parentHash;
         const parentSize = parent === -1 ? this.totalSize : parentNode.size;
         // Calculate node's width based on its proportion in parent.
-        const width =
-            (isFullWidth ? 1 : value.totalSize / parentSize) * parentNode.width;
+        const width = (isFullWidth ? 1 :
+                                     this.getViewingData(value, keyForData) /
+                               parentSize) *
+            parentNode.width;
 
         const currentX = parentNode.nextXForChildren;
         currentY = this.nodeHeight * (value.depth + 1);
@@ -214,7 +227,7 @@ export class Flamegraph {
         nodesMap.set(value.hash, {
           width,
           nextXForChildren: currentX,
-          size: value.totalSize,
+          size: this.getViewingData(value, keyForData),
           x: currentX
         });
         // Update next x coordinate in parent.
@@ -247,9 +260,11 @@ export class Flamegraph {
         // Draw the tooltip.
         const line1 = this.getCallsiteName(this.hoveredCallsite);
         const percentage =
-            this.hoveredCallsite.totalSize / this.totalSize * 100;
-        const line2 = `total: ${this.hoveredCallsite.totalSize}${unit} (${
-            percentage.toFixed(2)}%)`;
+            this.getViewingData(this.hoveredCallsite, keyForData) /
+            this.totalSize * 100;
+        const line2 =
+            `total: ${this.getViewingData(this.hoveredCallsite, keyForData)}${
+                unit} (${percentage.toFixed(2)}%)`;
         ctx.font = '12px Google Sans';
         const line1Width = ctx.measureText(line1).width;
         const line2Width = ctx.measureText(line2).width;
