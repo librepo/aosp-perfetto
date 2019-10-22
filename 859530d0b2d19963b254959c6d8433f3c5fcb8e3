@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b96ce279_cb8df4da",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T12:41:23Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "8ac86cf5_8bf05f62",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0fda741_5dea0fc1",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 6
@@ -187,6 +211,30 @@
       "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265de99b_202d37e6",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T12:41:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dad99b22_ee78f4f0",
+      "range": {
+        "startLine": 129,
+        "startChar": 28,
+        "endLine": 129,
+        "endChar": 41
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -281,6 +329,30 @@
       "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b1a04f_25e6cabf",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T12:41:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d16d4712_29057ae4",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 35
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
