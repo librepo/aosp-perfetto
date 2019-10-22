@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29955ba8_0b330538",
+        "filename": "src/trace_processor/rpc/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T16:54:29Z",
+      "side": 1,
+      "message": "nit: it\u0027s already here :D",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "e1975aacdcff56584c71b0654319a76cbe968a38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
