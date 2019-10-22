@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4379fad2_a83aff7d",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-22T14:38:23Z",
+      "side": 1,
+      "message": "Just realised this can be changed to a one-liner if you prefer\nMath.max(...this.flamegraphData.map(value \u003d\u003e value.depth));",
+      "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9c5763_7ea4b468",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-22T14:38:23Z",
+      "side": 1,
+      "message": "I thought of a good name for this!\nenableExpanding -\u003e interactive\nWhat do you think?",
+      "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c75498e9_b3a65a3f",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-22T14:38:23Z",
+      "side": 1,
+      "message": "I feel like this shouldn\u0027t be necessary? Since when you call draw with full height it sets the node height anyway right",
+      "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
