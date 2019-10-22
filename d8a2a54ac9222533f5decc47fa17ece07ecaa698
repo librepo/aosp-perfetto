@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba6b9b4c_811b8bd0",
+        "filename": "include/perfetto/ext/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T15:21:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure this target should be called trace_processor. Seems like it would confused people. Maybe just export_json. Also please add a comment saying that only Chrome should depend on this and this will be removed in the future.",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "d8a2a54ac9222533f5decc47fa17ece07ecaa698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f8bb49_4f418f81",
+        "filename": "src/trace_processor/export_json.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T15:21:38Z",
+      "side": 1,
+      "message": "We don\u0027t need this header anymore right?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "d8a2a54ac9222533f5decc47fa17ece07ecaa698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
