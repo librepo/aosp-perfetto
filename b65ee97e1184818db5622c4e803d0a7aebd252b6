@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "1f5201a6_583bb652",
+        "filename": "src/trace_processor/db/row_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T11:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "876688d0_63dc1139",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "b65ee97e1184818db5622c4e803d0a7aebd252b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca4253af_46252125",
         "filename": "src/trace_processor/db/row_map_unittest.cc",
         "patchSetId": 1
