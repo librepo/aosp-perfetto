@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72765b5a_8b42030a",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T13:08:38Z",
+      "side": 1,
+      "message": "nit: move this to the cc file?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "84f4b6ac35516db70df1377a744c0c6fd502de31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d7565a_16f74ddd",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T13:08:38Z",
+      "side": 1,
+      "message": "Should we move this to it\u0027s own header? Seems like it\u0027s big enough to be its own thing.",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 25
+      },
+      "revId": "84f4b6ac35516db70df1377a744c0c6fd502de31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb2f51e_e6bc75c4",
+        "filename": "src/trace_processor/proto_trace_tokenizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T13:08:38Z",
+      "side": 1,
+      "message": "Does this still need to be public?",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "84f4b6ac35516db70df1377a744c0c6fd502de31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
