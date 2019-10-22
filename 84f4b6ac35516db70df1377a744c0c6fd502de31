@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85c8a4ec_bbd073ff",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-22T14:38:16Z",
+      "side": 1,
+      "message": "need it for SliceTracker::SetArgsCallback :(",
+      "parentUuid": "72765b5a_8b42030a",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "84f4b6ac35516db70df1377a744c0c6fd502de31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1d7565a_16f74ddd",
         "filename": "src/trace_processor/proto_incremental_state.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "027b98f7_704f2cae",
+        "filename": "src/trace_processor/proto_incremental_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-22T14:38:16Z",
+      "side": 1,
+      "message": "Done. Also moved to importers/proto.",
+      "parentUuid": "d1d7565a_16f74ddd",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 25
+      },
+      "revId": "84f4b6ac35516db70df1377a744c0c6fd502de31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bb2f51e_e6bc75c4",
         "filename": "src/trace_processor/proto_trace_tokenizer.h",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "84f4b6ac35516db70df1377a744c0c6fd502de31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914a35e6_a6763378",
+        "filename": "src/trace_processor/proto_trace_tokenizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-22T14:38:16Z",
+      "side": 1,
+      "message": "Reverted to private :)",
+      "parentUuid": "5bb2f51e_e6bc75c4",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "84f4b6ac35516db70df1377a744c0c6fd502de31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
