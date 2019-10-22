@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01ccbf07_91b27783",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-22T14:51:57Z",
+      "side": 1,
+      "message": "honestly I can make little sense at this point of this code made of predicate, partition, and iterators distance.I can\u0027t tell what this does anymore.\nCan this be a good old for() loop?\n\nIs this just:\nfor (auto\u0026 consumer : backend.consumers) {\n  if (consumer-\u003esession_id \u003d\u003d session_id)\n    consumer-\u003eget()-\u003eDisconnect();\n}\n\n?",
+      "range": {
+        "startLine": 769,
+        "startChar": 3,
+        "endLine": 774,
+        "endChar": 69
+      },
+      "revId": "def8bc826aedcef2ba6dda6786566a0763028fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
