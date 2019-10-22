@@ -22,6 +22,30 @@
       "revId": "95524e4897be03c421570bdf0ce69c195d594168",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83683092_fc335a67",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-22T17:28:14Z",
+      "side": 0,
+      "message": "Fair point, let\u0027s keep an empty one around.",
+      "parentUuid": "1969d863_11da4057",
+      "range": {
+        "startLine": 357,
+        "startChar": 8,
+        "endLine": 357,
+        "endChar": 51
+      },
+      "revId": "95524e4897be03c421570bdf0ce69c195d594168",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
