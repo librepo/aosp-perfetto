@@ -22,6 +22,30 @@
       "revId": "4cea71ef6d64e80b4285fb0c648e74b4c7abce5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb28a71_eb581e1e",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-22T12:50:05Z",
+      "side": 1,
+      "message": "I don\u0027t know yet if the day we\u0027ll suport IPV6 (if ever) if this will be Inet4 + Inet6 or if  4/6 will be handled transparently (I suspect the latter), in which case we want just kInet.",
+      "parentUuid": "75cc06be_dbc26f11",
+      "range": {
+        "startLine": 42,
+        "startChar": 37,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "4cea71ef6d64e80b4285fb0c648e74b4c7abce5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
