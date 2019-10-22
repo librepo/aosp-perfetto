@@ -140,7 +140,11 @@ RowMap RowMap::Copy() const {
   }
 }
 
-RowMap RowMap::SelectRows(const RowMap& selector) const {
+RowMap RowMap::SelectRowsSlowPath(const RowMap& selector) const {
+  // We should only be in this function if we are actually on the slow
+  // path (i.e. the selector is not empty or a single row).
+  PERFETTO_DCHECK(selector.size() > 1);
+
   // Pick the strategy based on the selector as there is more common code
   // between selectors of the same mode than between the RowMaps being
   // selected of the same mode.
