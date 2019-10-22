@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45e364a4_d1fd23f5",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T10:02:40Z",
+      "side": 1,
+      "message": "optional: consider calling this AnySockaddr or similar?",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "498521c5_0968aa37",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T10:02:40Z",
+      "side": 1,
+      "message": "nit: Maybe prefer PERFETTO_FATAL(\"Unreachable.\"); // For GCC",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359c19d0_2d648f7d",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T10:02:40Z",
+      "side": 1,
+      "message": "This will not work with IPv6 addresses.\n\n[2001:db8:3333:4444:5555:6666:7777:8888]:1234 is a valid address.\n\nWe definitely want to support IPv6 as there are IPv6 only networks right now.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0fda741_5dea0fc1",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T10:02:40Z",
+      "side": 1,
+      "message": "gethostbyname is old API. Prefer getaddrinfo [1]. \n\nQuote https://pubs.opengroup.org/onlinepubs/009695399/functions/gethostbyaddr.html\n\"The getaddrinfo() and getnameinfo() functions are preferred over the gethostbyaddr() and gethostbyname() functions.\"\n\n[1] Prefer http://man7.org/linux/man-pages/man3/getaddrinfo.3.html",
+      "range": {
+        "startLine": 129,
+        "startChar": 28,
+        "endLine": 129,
+        "endChar": 41
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd62ea8b_7018127b",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T10:02:40Z",
+      "side": 1,
+      "message": "nit as above",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 24
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf956ac_d3a31a8a",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T10:02:40Z",
+      "side": 1,
+      "message": "Please add test with ::1 for IPv6 loopback.",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 35
+      },
+      "revId": "859530d0b2d19963b254959c6d8433f3c5fcb8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
