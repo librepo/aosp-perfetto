@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f15c7dc_6f9d934b",
+        "filename": "src/trace_processor/rpc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-22T18:36:08Z",
+      "side": 1,
+      "message": "This does not seem correct to me, how do these get set up the first time? It doesn\u0027t look like wasm_bridge sets eof \u003d true on the first chunk",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "0378311a48248dd442d5987f351263987661b939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
