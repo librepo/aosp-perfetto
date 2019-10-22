@@ -50,7 +50,7 @@ export interface CallsiteInfo {
   parentHash: number;
   depth: number;
   name?: string;
-  totalSize: number;
+  viewingData: Map<string, number>;
 }
 
 export interface HeapProfileDetails {

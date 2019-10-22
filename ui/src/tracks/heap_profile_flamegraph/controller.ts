@@ -20,6 +20,7 @@ import {
 import {CallsiteInfo} from '../../frontend/globals';
 
 import {
+  ALLOC_NOT_FREED,
   Config,
   Data,
   HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND,
@@ -174,7 +175,7 @@ class HeapProfileFlameraphTrackController extends
       const totalSize = callsites.columns[4].longValues![i];
       flamegraphData.push({
         hash: +hash,
-        totalSize: +totalSize,
+        viewingData: new Map([[ALLOC_NOT_FREED, +totalSize]]),
         depth: +depth,
         parentHash: +parentHash,
         name

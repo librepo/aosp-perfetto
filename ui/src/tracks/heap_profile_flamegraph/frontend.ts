@@ -20,6 +20,7 @@ import {Track} from '../../frontend/track';
 import {trackRegistry} from '../../frontend/track_registry';
 
 import {
+  ALLOC_NOT_FREED,
   Config,
   Data,
   HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND,
@@ -85,7 +86,8 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
       return;
     }
     this.changeFlamegraphData();
-    this.flamegraph.draw(ctx, this.getWidth(), this.getHeight());
+    this.flamegraph.draw(
+        ctx, this.getWidth(), this.getHeight(), ALLOC_NOT_FREED);
   }
 
   onMouseClick({x, y}: {x: number, y: number}): boolean {
