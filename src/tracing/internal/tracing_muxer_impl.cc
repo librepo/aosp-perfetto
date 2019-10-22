@@ -753,7 +753,9 @@ void TracingMuxerImpl::StopTracingSession(TracingSessionGlobalID session_id) {
     // stopping again.
     consumer->NotifyStopComplete();
   } else if (!consumer->trace_config_) {
-    PERFETTO_ELOG("Must call Setup(config) and Start() first");
+    PERFETTO_DLOG(
+        "Must call Setup(config) and Start() first (or already called Stop() "
+        "or StopBlocking())");
     return;
   } else {
     consumer->service_->DisableTracing();
