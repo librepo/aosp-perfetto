@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41014c43_21437852",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-22T10:09:26Z",
+      "side": 1,
+      "message": "How about just \"Disconnect\" and renaming RemoveConsumer \u003d\u003e OnConsumerDisconnected? I think that would highlight the overall flow better.",
+      "range": {
+        "startLine": 174,
+        "startChar": 37,
+        "endLine": 174,
+        "endChar": 65
+      },
+      "revId": "95fe8690046863e6b60fd116278e9af7857b18e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
