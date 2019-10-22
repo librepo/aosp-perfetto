@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89e335ce_7cccd0a5",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-22T14:20:58Z",
+      "side": 1,
+      "message": "Maybe this should be nested inside other css",
+      "revId": "7d3c5ea2acce48740405683ca31703ace2269897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6220d904_f628163e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-22T14:20:58Z",
+      "side": 1,
+      "message": "Change one of these for a pid to show you can use either",
+      "revId": "7d3c5ea2acce48740405683ca31703ace2269897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab31313_ff7648c5",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-22T14:20:58Z",
+      "side": 1,
+      "message": "The space between the title and description seems too large.\nAlso extra thought, can the slider take up more space and the number box less?\nI think the title/description should be a little bit closer to the slider too.",
+      "revId": "7d3c5ea2acce48740405683ca31703ace2269897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f3cdea_1b3a974b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-22T14:20:58Z",
+      "side": 1,
+      "message": "This should be split into a title and a description because I can\u0027t read the end of it",
+      "revId": "7d3c5ea2acce48740405683ca31703ace2269897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad10f4b_457ec201",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-22T14:20:58Z",
+      "side": 1,
+      "message": "Zero is interpreted of the default value -\u003e  Zero is interpreted as the default value",
+      "revId": "7d3c5ea2acce48740405683ca31703ace2269897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
