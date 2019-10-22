@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c132c81_c11ab0ee",
+        "filename": "protos/perfetto/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T10:47:48Z",
+      "side": 1,
+      "message": "I think you can get rid of this entirely because this is the default.",
+      "range": {
+        "startLine": 18,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 3
+      },
+      "revId": "d34f0ddd68485203ddaef1a0cb29128772511f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681e9660_8124bbe0",
+        "filename": "src/trace_processor/rpc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T10:47:48Z",
+      "side": 1,
+      "message": "nit: extract this as a constant?",
+      "range": {
+        "startLine": 44,
+        "startChar": 52,
+        "endLine": 44,
+        "endChar": 68
+      },
+      "revId": "d34f0ddd68485203ddaef1a0cb29128772511f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac49951_e9d42c83",
+        "filename": "src/trace_processor/rpc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-22T10:47:48Z",
+      "side": 1,
+      "message": "nit: Can we not just have the default destructor and remove this?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "d34f0ddd68485203ddaef1a0cb29128772511f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
