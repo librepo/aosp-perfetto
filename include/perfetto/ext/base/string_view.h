@@ -70,9 +70,18 @@ class StringView {
     return data_[pos];
   }
 
-  size_t find(char c) const {
-    for (size_t i = 0; i < size_; ++i) {
+  size_t find(char c, size_t start_pos = 0) const {
+    for (size_t i = start_pos; i < size_; ++i) {
       if (data_[i] == c)
+        return i;
+    }
+    return npos;
+  }
+
+  size_t find(const char* needle, size_t start_pos = 0) const {
+    size_t len = strlen(needle);
+    for (size_t i = start_pos; i + len <= size_; ++i) {
+      if (memcmp(&data_[i], needle, len) == 0)
         return i;
     }
     return npos;
@@ -91,6 +100,14 @@ class StringView {
       return StringView("", 0);
     size_t rcount = std::min(count, size_ - pos);
     return StringView(data_ + pos, rcount);
+  }
+
+  bool CaseInsensitiveEq(const StringView& other) {
+    if (size() != other.size())
+      return false;
+    if (size() == 0)
+      return true;
+    return strncasecmp(data(), other.data(), size()) == 0;
   }
 
   std::string ToStdString() const {
