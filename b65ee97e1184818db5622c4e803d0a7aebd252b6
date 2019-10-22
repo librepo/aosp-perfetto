@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "876688d0_63dc1139",
+        "filename": "src/trace_processor/db/row_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-22T10:56:44Z",
+      "side": 1,
+      "message": "Does not seem fixed in PS2.",
+      "parentUuid": "0b250c4f_983ed87d",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "b65ee97e1184818db5622c4e803d0a7aebd252b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca4253af_46252125",
         "filename": "src/trace_processor/db/row_map_unittest.cc",
         "patchSetId": 1
