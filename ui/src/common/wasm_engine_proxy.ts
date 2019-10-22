@@ -16,7 +16,7 @@ import * as protobufjs from 'protobufjs/light';
 import {Message, Method, rpc} from 'protobufjs/light';
 
 import {defer} from '../base/deferred';
-import {WasmBridgeRequest, WasmBridgeResponse} from '../engine/wasm_bridge';
+import {RpcBridgeRequest, RpcBridgeResponse} from '../engine/rpc';
 
 import {Engine, LoadingTracker} from './engine';
 import {TraceProcessor} from './protos';
@@ -95,7 +95,7 @@ export class WasmEngineProxy extends Engine {
 
   parse(data: Uint8Array): Promise<void> {
     const id = this.nextRequestId++;
-    const request: WasmBridgeRequest =
+    const request: RpcBridgeRequest =
         {id, serviceName: 'trace_processor', methodName: 'parse', data};
     const promise = defer<void>();
     this.pendingCallbacks.set(id, () => promise.resolve());
@@ -106,7 +106,7 @@ export class WasmEngineProxy extends Engine {
   notifyEof(): Promise<void> {
     const id = this.nextRequestId++;
     const data = Uint8Array.from([]);
-    const request: WasmBridgeRequest =
+    const request: RpcBridgeRequest =
         {id, serviceName: 'trace_processor', methodName: 'notifyEof', data};
     const promise = defer<void>();
     this.pendingCallbacks.set(id, () => promise.resolve());
@@ -115,7 +115,7 @@ export class WasmEngineProxy extends Engine {
   }
 
   onMessage(m: MessageEvent) {
-    const response = m.data as WasmBridgeResponse;
+    const response = m.data as RpcBridgeResponse;
     const callback = this.pendingCallbacks.get(response.id);
     if (callback === undefined) {
       throw new Error(`No such request: ${response.id}`);
@@ -132,7 +132,7 @@ export class WasmEngineProxy extends Engine {
     const methodName = method.name;
     const id = this.nextRequestId++;
     this.pendingCallbacks.set(id, callback);
-    const request: WasmBridgeRequest = {
+    const request: RpcBridgeRequest = {
       id,
       serviceName,
       methodName,

@@ -16,29 +16,18 @@ import {defer} from '../base/deferred';
 import {assertExists, assertTrue} from '../base/logging';
 import * as init_trace_processor from '../gen/trace_processor';
 
+import {RpcBridge, RpcBridgeRequest, RpcBridgeResponse} from './rpc';
+
 function writeToUIConsole(line: string) {
   console.log(line);
 }
 
-export interface WasmBridgeRequest {
-  id: number;
-  serviceName: string;
-  methodName: string;
-  data: Uint8Array;
-}
-
-export interface WasmBridgeResponse {
-  id: number;
-  success: boolean;
-  data?: Uint8Array;
-}
-
-export class WasmBridge {
+export class WasmBridge implements RpcBridge {
   // When this promise has resolved it is safe to call callWasm.
   whenInitialized: Promise<void>;
 
   private aborted: boolean;
-  private currentRequestResult: WasmBridgeResponse|null;
+  private currentRequestResult: RpcBridgeResponse|null;
   private connection: init_trace_processor.Module;
 
   constructor(init: init_trace_processor.InitWasm) {
@@ -59,7 +48,7 @@ export class WasmBridge {
     });
   }
 
-  callWasm(req: WasmBridgeRequest): WasmBridgeResponse {
+  async call(req: RpcBridgeRequest): Promise<RpcBridgeResponse> {
     if (this.aborted) {
       return {
         id: req.id,

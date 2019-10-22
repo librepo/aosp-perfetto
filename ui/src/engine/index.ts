@@ -14,7 +14,9 @@
 
 import * as init_trace_processor from '../gen/trace_processor';
 
-import {WasmBridge, WasmBridgeRequest} from './wasm_bridge';
+import {HttpRpcBridge} from './http_rpc_bridge';
+import {RpcBridge, RpcBridgeRequest, RpcBridgeResponse} from './rpc';
+import {WasmBridge} from './wasm_bridge';
 
 // tslint:disable no-any
 // Proxy all messages to WasmBridge#callWasm.
@@ -26,11 +28,19 @@ anySelf.onmessage = (msg: MessageEvent) => {
   msgQueue.push(msg);
 };
 
-const bridge = new WasmBridge(init_trace_processor);
+let bridge: RpcBridge;
+if (false) {
+  bridge = new WasmBridge(init_trace_processor);
+} else {
+  bridge = new HttpRpcBridge();
+}
+
 bridge.whenInitialized.then(() => {
   const handleMsg = (msg: MessageEvent) => {
-    const request: WasmBridgeRequest = msg.data;
-    anySelf.postMessage(bridge.callWasm(request));
+    const request: RpcBridgeRequest = msg.data;
+    bridge.call(request).then((response: RpcBridgeResponse) => {
+      anySelf.postMessage(response);
+    });
   };
 
   // Dispatch queued messages.
