@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02149c97_445a4854",
+        "filename": "protos/perfetto/trace/android/graphics_frame_event.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-10-23T23:13:08Z",
+      "side": 1,
+      "message": "You must not change the id, append whatever that is new to the end of the proto enum and use the next id",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "5837d1e478240aa1c66baf09bf7b794d95bc82a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba85a33_f6c09c4d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-10-23T23:13:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 595,
+        "endChar": 16
+      },
+      "revId": "5837d1e478240aa1c66baf09bf7b794d95bc82a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de17b21b_a22605f8",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-10-23T23:13:08Z",
+      "side": 1,
+      "message": "no need to change this",
+      "range": {
+        "startLine": 64,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "revId": "5837d1e478240aa1c66baf09bf7b794d95bc82a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
