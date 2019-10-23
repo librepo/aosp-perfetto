@@ -33,21 +33,36 @@ namespace trace_processor {
 // columns can refer to the same RowMap. The RowMap defines the access pattern
 // to iterate on rows.
 //
-// Behind the scenes, this class is impelemented using one of two backing
+// Implementation details:
+//
+// Behind the scenes, this class is impelemented using one of thre backing
 // data-structures:
+// 1. A start and end index (internally named 'range')
 // 1. BitVector
 // 2. std::vector<uint32_t>
 //
-// Generally a BitVector is used whenever possible because of its space
-// efficiency compared to the small overhead of searching through the
-// bitvector.
-// However, as soon as sorting or duplicate rows come into play, we cannot use a
-// BitVector anymore as ordering/duplicate row information cannot be captured by
-// a BitVector. At this point, we switch to using an std::vector<uint32_t> and
-// continue to do so even after the RowMap is modified to keep preserving
-// ordering/duplicates.
+// Generally the preference for data structures is range > BitVector >
+// std::vector<uint32>; this ordering is based mainly on memory efficincy as we
+// expect RowMaps to be large.
+//
+// However, BitVector and std::vector<uint32_t> allow things which are not
+// possible with the data-sturctures preferred to them:
+//  * a range (as the name suggests) can only store a compact set of indices
+//  with no holes. A BitVector works around this limitation by storing a 1 at an
+//  index where that row is part of the RowMap and 0 otherwise.
+//  * as soon as ordering or duplicate rows come into play, we cannot use a
+//   BitVector anymore as ordering/duplicate row information cannot be captured
+//   by a BitVector.
+//
+// For small, sparse RowMaps, it is possible that a std::vector<uint32_t> is
+// more efficient than a BitVector; in this case, we will make a best effort
+// switch to it but the cases where this happens is not precisely defined.
 class RowMap {
  public:
+  // Creates a RowMap containing all rows between |start| (inclusive) and |end|
+  // (exclusive).
+  explicit RowMap(uint32_t start, uint32_t end);
+
   // Creates a RowMap backed by a BitVector.
   explicit RowMap(BitVector bit_vector);
 
@@ -59,39 +74,71 @@ class RowMap {
 
   // Returns the size of the RowMap; that is the number of rows in the RowMap.
   uint32_t size() const {
-    return compact_ ? bit_vector_.GetNumBitsSet()
-                    : static_cast<uint32_t>(index_vector_.size());
+    switch (mode_) {
+      case Mode::kRange:
+        return end_idx_ - start_idx_;
+      case Mode::kBitVector:
+        return bit_vector_.GetNumBitsSet();
+      case Mode::kIndexVector:
+        return static_cast<uint32_t>(index_vector_.size());
+    }
   }
 
   // Returns the row at index |row|.
   uint32_t Get(uint32_t idx) const {
     PERFETTO_DCHECK(idx < size());
-    return compact_ ? bit_vector_.IndexOfNthSet(idx) : index_vector_[idx];
+    switch (mode_) {
+      case Mode::kRange:
+        return start_idx_ + idx;
+      case Mode::kBitVector:
+        return bit_vector_.IndexOfNthSet(idx);
+      case Mode::kIndexVector:
+        return index_vector_[idx];
+    }
   }
 
   // Returns the first index of the given |row| in the RowMap.
   base::Optional<uint32_t> IndexOf(uint32_t row) const {
-    if (compact_) {
-      return row < bit_vector_.size() && bit_vector_.IsSet(row)
-                 ? base::make_optional(bit_vector_.GetNumBitsSet(row))
-                 : base::nullopt;
-    } else {
-      auto it = std::find(index_vector_.begin(), index_vector_.end(), row);
-      return it != index_vector_.end()
-                 ? base::make_optional(static_cast<uint32_t>(
-                       std::distance(index_vector_.begin(), it)))
-                 : base::nullopt;
+    switch (mode_) {
+      case Mode::kRange: {
+        if (row < start_idx_ || row >= end_idx_)
+          return base::nullopt;
+        return row - start_idx_;
+      }
+      case Mode::kBitVector: {
+        return row < bit_vector_.size() && bit_vector_.IsSet(row)
+                   ? base::make_optional(bit_vector_.GetNumBitsSet(row))
+                   : base::nullopt;
+      }
+      case Mode::kIndexVector: {
+        auto it = std::find(index_vector_.begin(), index_vector_.end(), row);
+        return it != index_vector_.end()
+                   ? base::make_optional(static_cast<uint32_t>(
+                         std::distance(index_vector_.begin(), it)))
+                   : base::nullopt;
+      }
     }
   }
 
   // Adds the given |row| to the RowMap.
   void Add(uint32_t row) {
-    if (compact_) {
-      if (row >= bit_vector_.size())
-        bit_vector_.Resize(row + 1, false);
-      bit_vector_.Set(row);
-    } else {
-      index_vector_.emplace_back(row);
+    switch (mode_) {
+      case Mode::kRange:
+        bit_vector_.Resize(start_idx_, false);
+        bit_vector_.Resize(end_idx_, true);
+
+        start_idx_ = 0;
+        end_idx_ = 0;
+        mode_ = Mode::kBitVector;
+
+        AddToBitVector(row);
+        break;
+      case Mode::kBitVector:
+        AddToBitVector(row);
+        break;
+      case Mode::kIndexVector:
+        index_vector_.emplace_back(row);
+        break;
     }
   }
 
@@ -114,21 +161,59 @@ class RowMap {
   // Removes any row where |p(row)| returns false from this RowMap.
   template <typename Predicate>
   void RemoveIf(Predicate p) {
-    if (compact_) {
-      for (auto it = bit_vector_.IterateSetBits(); it; it.Next()) {
-        if (p(it.index()))
-          it.Clear();
+    switch (mode_) {
+      case Mode::kRange: {
+        bit_vector_.Resize(start_idx_, false);
+        for (uint32_t i = start_idx_; i < end_idx_; ++i) {
+          if (p(i))
+            bit_vector_.AppendFalse();
+          else
+            bit_vector_.AppendTrue();
+        }
+
+        start_idx_ = 0;
+        end_idx_ = 0;
+        mode_ = Mode::kBitVector;
+        break;
       }
-    } else {
-      auto it = std::remove_if(index_vector_.begin(), index_vector_.end(), p);
-      index_vector_.erase(it, index_vector_.end());
+      case Mode::kBitVector: {
+        for (auto it = bit_vector_.IterateSetBits(); it; it.Next()) {
+          if (p(it.index()))
+            it.Clear();
+        }
+        break;
+      }
+      case Mode::kIndexVector: {
+        auto it = std::remove_if(index_vector_.begin(), index_vector_.end(), p);
+        index_vector_.erase(it, index_vector_.end());
+        break;
+      }
     }
   }
 
  private:
-  // TODO(lalitm): add a mode with two indicies marking out a range as well
-  // or integrate this with BitVector.
-  bool compact_ = false;
+  enum class Mode {
+    kRange,
+    kBitVector,
+    kIndexVector,
+  };
+
+  void AddToBitVector(uint32_t row) {
+    PERFETTO_DCHECK(mode_ == Mode::kBitVector);
+
+    // TODO(lalitm): RowMap should be an ordered container and currently
+    // this behaviour does not preserve this behaviour. We should fix this by
+    // switching to index vector if we are going backwards.
+    if (row >= bit_vector_.size())
+      bit_vector_.Resize(row + 1, false);
+    bit_vector_.Set(row);
+  }
+
+  Mode mode_ = Mode::kRange;
+
+  // Only valid when |mode_| == Mode::kRange.
+  uint32_t start_idx_ = 0;
+  uint32_t end_idx_ = 0;
 
   // Only valid when |compact_| == true.
   BitVector bit_vector_;
