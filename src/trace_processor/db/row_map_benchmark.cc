@@ -26,6 +26,15 @@ namespace {
 static constexpr uint32_t kPoolSize = 100000;
 static constexpr uint32_t kSize = 123456;
 
+RowMap CreateRandomRange(uint32_t end) {
+  static constexpr uint32_t kRandomSeed = 32;
+  std::minstd_rand0 rnd_engine(kRandomSeed);
+
+  uint32_t start = rnd_engine() % end;
+  uint32_t size = rnd_engine() % (end - start);
+  return RowMap(start, start + size);
+}
+
 std::vector<uint32_t> CreateRandomIndexVector(uint32_t size, uint32_t mod) {
   static constexpr uint32_t kRandomSeed = 476;
   std::minstd_rand0 rnd_engine(kRandomSeed);
@@ -52,7 +61,19 @@ BitVector CreateRandomBitVector(uint32_t size) {
 
 }  // namespace
 
-static void BM_RowMapBitVectorGet(benchmark::State& state) {
+static void BM_RowMapRangeGet(benchmark::State& state) {
+  RowMap rm(CreateRandomRange(kSize));
+  auto pool_vec = CreateRandomIndexVector(kPoolSize, rm.size());
+
+  uint32_t pool_idx = 0;
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(rm.Get(pool_vec[pool_idx]));
+    pool_idx = (pool_idx + 1) % kPoolSize;
+  }
+}
+BENCHMARK(BM_RowMapRangeGet);
+
+static void BM_RowMapBvGet(benchmark::State& state) {
   RowMap rm(CreateRandomBitVector(kSize));
   auto pool_vec = CreateRandomIndexVector(kPoolSize, rm.size());
 
@@ -62,9 +83,9 @@ static void BM_RowMapBitVectorGet(benchmark::State& state) {
     pool_idx = (pool_idx + 1) % kPoolSize;
   }
 }
-BENCHMARK(BM_RowMapBitVectorGet);
+BENCHMARK(BM_RowMapBvGet);
 
-static void BM_RowMapIndexVectorGet(benchmark::State& state) {
+static void BM_RowMapIvGet(benchmark::State& state) {
   RowMap rm(CreateRandomIndexVector(kSize, kSize));
   auto pool_vec = CreateRandomIndexVector(kPoolSize, kSize);
 
@@ -74,12 +95,26 @@ static void BM_RowMapIndexVectorGet(benchmark::State& state) {
     pool_idx = (pool_idx + 1) % kPoolSize;
   }
 }
-BENCHMARK(BM_RowMapIndexVectorGet);
+BENCHMARK(BM_RowMapIvGet);
 
 // TODO(lalitm): add benchmarks for IndexOf after BitVector is made faster.
 // We can't add them right now because they are just too slow to run.
 
-static void BM_RowMapBitVectorAdd(benchmark::State& state) {
+static void BM_RowMapRangeAdd(benchmark::State& state) {
+  auto pool_vec = CreateRandomIndexVector(kPoolSize, kSize);
+
+  uint32_t pool_idx = 0;
+  for (auto _ : state) {
+    RowMap rm(0, 0);
+    rm.Add(pool_vec[pool_idx]);
+    pool_idx = (pool_idx + 1) % kPoolSize;
+
+    benchmark::ClobberMemory();
+  }
+}
+BENCHMARK(BM_RowMapRangeAdd);
+
+static void BM_RowMapBvAdd(benchmark::State& state) {
   auto pool_vec = CreateRandomIndexVector(kPoolSize, kSize);
 
   uint32_t pool_idx = 0;
@@ -94,9 +129,9 @@ static void BM_RowMapBitVectorAdd(benchmark::State& state) {
     benchmark::ClobberMemory();
   }
 }
-BENCHMARK(BM_RowMapBitVectorAdd);
+BENCHMARK(BM_RowMapBvAdd);
 
-static void BM_RowMapIndexVectorAdd(benchmark::State& state) {
+static void BM_RowMapIvAdd(benchmark::State& state) {
   auto pool_vec = CreateRandomIndexVector(kPoolSize, kSize);
 
   RowMap rm(std::vector<uint32_t>{});
@@ -107,9 +142,49 @@ static void BM_RowMapIndexVectorAdd(benchmark::State& state) {
     benchmark::ClobberMemory();
   }
 }
-BENCHMARK(BM_RowMapIndexVectorAdd);
+BENCHMARK(BM_RowMapIvAdd);
 
-static void BM_RowMapBvSelectBv(benchmark::State& state) {
+static void BM_RowMapSelectRangeWithRange(benchmark::State& state) {
+  RowMap rm(CreateRandomRange(kSize));
+  RowMap selector(CreateRandomRange(rm.size()));
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(rm.SelectRows(selector));
+  }
+}
+BENCHMARK(BM_RowMapSelectRangeWithRange);
+
+static void BM_RowMapSelectRangeWithBv(benchmark::State& state) {
+  RowMap rm(CreateRandomRange(kSize));
+  RowMap selector(CreateRandomBitVector(rm.size()));
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(rm.SelectRows(selector));
+  }
+}
+BENCHMARK(BM_RowMapSelectRangeWithBv);
+
+static void BM_RowMapSelectRangeWithIv(benchmark::State& state) {
+  RowMap rm(CreateRandomRange(kSize));
+  RowMap selector(CreateRandomIndexVector(rm.size(), rm.size()));
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(rm.SelectRows(selector));
+  }
+}
+BENCHMARK(BM_RowMapSelectRangeWithIv);
+
+static void BM_RowMapSelectBvWithRange(benchmark::State& state) {
+  RowMap rm(CreateRandomBitVector(kSize));
+  RowMap selector(CreateRandomRange(rm.size()));
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(rm.SelectRows(selector));
+  }
+}
+BENCHMARK(BM_RowMapSelectBvWithRange);
+
+static void BM_RowMapSelectBvWithBv(benchmark::State& state) {
   RowMap rm(CreateRandomBitVector(kSize));
   RowMap selector(CreateRandomBitVector(rm.size()));
 
@@ -117,12 +192,29 @@ static void BM_RowMapBvSelectBv(benchmark::State& state) {
     benchmark::DoNotOptimize(rm.SelectRows(selector));
   }
 }
-BENCHMARK(BM_RowMapBvSelectBv);
+BENCHMARK(BM_RowMapSelectBvWithBv);
 
-// TODO(lalitm): add benchmarks for BvSelectIv after BitVector is made faster.
-// We can't add them right now because they are just too slow to run.
+static void BM_RowMapSelectBvWithIv(benchmark::State& state) {
+  RowMap rm(CreateRandomBitVector(kSize));
+  RowMap selector(CreateRandomIndexVector(rm.size(), rm.size()));
 
-static void BM_RowMapIvSelectBv(benchmark::State& state) {
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(rm.SelectRows(selector));
+  }
+}
+BENCHMARK(BM_RowMapSelectBvWithIv);
+
+static void BM_RowMapSelectIvWithRange(benchmark::State& state) {
+  RowMap rm(CreateRandomIndexVector(kSize, kSize));
+  RowMap selector(CreateRandomRange(rm.size()));
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(rm.SelectRows(selector));
+  }
+}
+BENCHMARK(BM_RowMapSelectIvWithRange);
+
+static void BM_RowMapSelectIvWithBv(benchmark::State& state) {
   RowMap rm(CreateRandomIndexVector(kSize, kSize));
   RowMap selector(CreateRandomBitVector(rm.size()));
 
@@ -130,9 +222,9 @@ static void BM_RowMapIvSelectBv(benchmark::State& state) {
     benchmark::DoNotOptimize(rm.SelectRows(selector));
   }
 }
-BENCHMARK(BM_RowMapIvSelectBv);
+BENCHMARK(BM_RowMapSelectIvWithBv);
 
-static void BM_RowMapIvSelectIv(benchmark::State& state) {
+static void BM_RowMapSelectIvWithIv(benchmark::State& state) {
   RowMap rm(CreateRandomIndexVector(kSize, kSize));
   RowMap selector(CreateRandomIndexVector(rm.size(), rm.size()));
 
@@ -140,26 +232,7 @@ static void BM_RowMapIvSelectIv(benchmark::State& state) {
     benchmark::DoNotOptimize(rm.SelectRows(selector));
   }
 }
-BENCHMARK(BM_RowMapIvSelectIv);
-
-static void BM_RowMapBvSelectSingleRow(benchmark::State& state) {
-  // This benchmark tests the performance of selecting just a single
-  // row of a RowMap. We specially test this case as it occurs on every join
-  // based on id originating from SQLite; nested subqueries will be performed
-  // on the id column and will select just a single row.
-  RowMap rm(CreateRandomBitVector(kSize));
-
-  static constexpr uint32_t kRandomSeed = 123;
-  std::minstd_rand0 rnd_engine(kRandomSeed);
-  BitVector bv(rm.size(), false);
-  bv.Set(rnd_engine() % bv.size());
-  RowMap selector(std::move(bv));
-
-  for (auto _ : state) {
-    benchmark::DoNotOptimize(rm.SelectRows(selector));
-  }
-}
-BENCHMARK(BM_RowMapBvSelectSingleRow);
+BENCHMARK(BM_RowMapSelectIvWithIv);
 
 static void BM_RowMapBvRemoveIf(benchmark::State& state) {
   RowMap rm(CreateRandomBitVector(kSize));
@@ -178,3 +251,68 @@ static void BM_RowMapBvRemoveIf(benchmark::State& state) {
   }
 }
 BENCHMARK(BM_RowMapBvRemoveIf);
+
+// While the above benchmarks test all the various codepaths in the
+// implementation directly, the below benchmarks test interesting cases which
+// come up in real world usage of trace processor.
+
+static void BM_RowMapConstructLargeAllRows(benchmark::State& state) {
+  // This benchmark tests the situation where a large RowMap with all rows
+  // set is created.
+  auto pool_vec = CreateRandomIndexVector(kPoolSize, kSize);
+
+  // TODO(lalitm): when we switch to using a ranged RowMap in our production
+  // code, also change to using a range here.
+  uint32_t pool_idx = 0;
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(RowMap(BitVector(pool_vec[pool_idx], true)));
+    pool_idx = (pool_idx + 1) % kPoolSize;
+  }
+}
+BENCHMARK(BM_RowMapConstructLargeAllRows);
+
+static void BM_RowMapRangeAddAllRows(benchmark::State& state) {
+  // This benchmark tests the situation where a RowMap has all the rows
+  // selected and all Add calls occur at the exact end of the range. This
+  // can happen at ingestion time where the last RowMap for a table (which
+  // points to itself), will continously append rows to the end of the RowMap.
+
+  auto pool_vec = CreateRandomIndexVector(kPoolSize, kSize);
+
+  // TODO(lalitm): when we switch to using a ranged RowMap in our production
+  // code, also change to using a range here.
+  uint32_t pool_idx = 0;
+  for (auto _ : state) {
+    state.PauseTiming();
+    RowMap rm(BitVector(pool_vec[pool_idx], true));
+    state.ResumeTiming();
+
+    rm.Add(pool_vec[pool_idx]);
+    pool_idx = (pool_idx + 1) % kPoolSize;
+
+    benchmark::ClobberMemory();
+  }
+}
+BENCHMARK(BM_RowMapRangeAddAllRows);
+
+static void BM_RowMapSelectSingleRowFromBv(benchmark::State& state) {
+  // This benchmark tests the performance of selecting just a single
+  // row of a RowMap. We specially test this case as it occurs on every join
+  // based on id originating from SQLite; nested subqueries will be performed
+  // on the id column and will select just a single row.
+  RowMap rm(CreateRandomBitVector(kSize));
+
+  static constexpr uint32_t kRandomSeed = 123;
+  std::minstd_rand0 rnd_engine(kRandomSeed);
+
+  // TODO(lalitm): when we switch to using a ranged RowMap in our production
+  // code, also change to using a range here.
+  BitVector bv(rm.size(), false);
+  bv.Set(rnd_engine() % bv.size());
+  RowMap selector(std::move(bv));
+
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(rm.SelectRows(selector));
+  }
+}
+BENCHMARK(BM_RowMapSelectSingleRowFromBv);
