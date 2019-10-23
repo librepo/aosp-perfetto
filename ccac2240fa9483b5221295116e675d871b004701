@@ -140,6 +140,30 @@
     },
     {
       "key": {
+        "uuid": "e10996ad_f19ff8ce",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-23T13:04:42Z",
+      "side": 1,
+      "message": "Ah I wondered if you\u0027d say that. FYI you can see in patchset 1 what it looked like when Neda wrote it originally like that - it was only my comment that prompted her to change to this! But I understand what you mean about the API surface being increased. I don\u0027t think either option is totally ideal but I can see that keeping the complexity in the flamegraph class may be preferable.",
+      "parentUuid": "ae5f7ab5_c1f924d0",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fccab75_3ab376b4",
         "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
         "patchSetId": 6
