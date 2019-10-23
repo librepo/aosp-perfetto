@@ -236,6 +236,7 @@ class Globals {
   makeSelection(action: DeferredAction<{}>) {
     // A new selection should cancel the current search selection.
     globals.frontendLocalState.searchIndex = -1;
+    globals.frontendLocalState.currentTab = 'Current Selection';
     globals.dispatch(action);
   }
 
