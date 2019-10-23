@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb0d1cd4_35aa30e9",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "394f2dd5_1bdeaeac",
+      "range": {
+        "startLine": 38,
+        "startChar": 62,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd663196_ebfcfe8b",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2ce4cf_ebae97f3",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd663196_ebfcfe8b",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4fbeabb8_0e962212",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558541f2_3a48101f",
+      "range": {
+        "startLine": 45,
+        "startChar": 64,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43bfa903_096b969f",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc13dc0_fc8abcdf",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43bfa903_096b969f",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dd2977cc_939bc3ec",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51148ff9_bc3877aa",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 17
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1408c775_8d8fa533",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 7
@@ -128,6 +248,30 @@
       "writtenOn": "2019-10-23T16:26:00Z",
       "side": 1,
       "message": "drive-by: Why does this exist rather than copy / move ctor?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2cfa93c_26a5ca30",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "We do have a move constructor which we use but because these data structures own large chunks of memory, we want all copies to be very explicit and intentional - it\u0027s too easy to accidentally end up making copies and creating leaks otherwise.",
+      "parentUuid": "1408c775_8d8fa533",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b9da8ff8_8752eb9b",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "Agreed on both counts. Added two TODOs for this - don\u0027t want to do this right now because I want to keep the code simple to work out any bugs (e.g. off by one errors) hiding here by testing on real tables before coming back and tackling the improvements in performance available here.",
+      "parentUuid": "2822c88f_6f86cde4",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 24
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1827379_349fd122",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 7
@@ -174,6 +342,30 @@
       "writtenOn": "2019-10-23T16:26:00Z",
       "side": 1,
       "message": "Shouldn\u0027t we CHECK in this case, so that we do not get into weird behaviour from wrongly ordered rows?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 59
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4be8aaec_16badc0d",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1827379_349fd122",
       "range": {
         "startLine": 204,
         "startChar": 0,
@@ -206,6 +398,30 @@
       "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba8904a_4c17cd8c",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-23T17:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c499a5d_768f18d9",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 216,
+        "endChar": 24
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
