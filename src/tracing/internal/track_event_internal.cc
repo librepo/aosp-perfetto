@@ -111,7 +111,8 @@ void TrackEventInternal::WriteEvent(
     TrackEventTraceContext* ctx,
     const char* category,
     const char* name,
-    perfetto::protos::pbzero::TrackEvent::Type type) {
+    perfetto::protos::pbzero::TrackEvent::Type type,
+    TraceFunction trace_function) {
   PERFETTO_DCHECK(category);
   PERFETTO_DCHECK(g_main_thread);
   auto timestamp = GetTimeNs();
@@ -153,6 +154,10 @@ void TrackEventInternal::WriteEvent(
   if (name) {
     auto legacy_event = track_event->set_legacy_event();
     legacy_event->set_name_iid(name_iid);
+  }
+  if (trace_function) {
+    TrackEventContext event_ctx{track_event};
+    trace_function(event_ctx);
   }
 }
 

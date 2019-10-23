@@ -26,6 +26,13 @@
 namespace perfetto {
 class DataSourceConfig;
 
+struct TrackEventContext {
+  protos::pbzero::TrackEvent* event;
+  // TODO(skyostil): Add incremental data.
+};
+
+using TraceFunction = std::function<void(TrackEventContext)>;
+
 namespace internal {
 class TrackEventCategoryRegistry;
 
@@ -75,7 +82,8 @@ class TrackEventInternal {
   static void WriteEvent(TrackEventTraceContext*,
                          const char* category,
                          const char* name,
-                         perfetto::protos::pbzero::TrackEvent::Type);
+                         perfetto::protos::pbzero::TrackEvent::Type,
+                         TraceFunction trace_function = {});
 };
 
 }  // namespace internal
