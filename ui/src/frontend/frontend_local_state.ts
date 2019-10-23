@@ -95,6 +95,7 @@ export class FrontendLocalState {
   visibleTracks = new Set<string>();
   prevVisibleTracks = new Set<string>();
   searchIndex = -1;
+  currentTab: string|undefined = undefined;
   scrollToTrackId: undefined|string|number = undefined;
   private scrollBarWidth: undefined|number = undefined;
 
@@ -208,7 +209,8 @@ export class FrontendLocalState {
   selectTimeRange(startSec: number, endSec: number) {
     this._selectedTimeRange = {startSec, endSec, lastUpdate: Date.now() / 1000};
     this.selectTimeRangeDebounced();
-    globals.rafScheduler.scheduleRedraw();
+    globals.frontendLocalState.currentTab = 'Time Range';
+    globals.rafScheduler.scheduleFullRedraw();
   }
 
   removeTimeRange() {
@@ -218,7 +220,8 @@ export class FrontendLocalState {
       lastUpdate: Date.now() / 1000
     };
     this.selectTimeRangeDebounced();
-    globals.rafScheduler.scheduleRedraw();
+    globals.frontendLocalState.currentTab = undefined;
+    globals.rafScheduler.scheduleFullRedraw();
   }
 
   get selectedTimeRange(): SelectedTimeRange {
