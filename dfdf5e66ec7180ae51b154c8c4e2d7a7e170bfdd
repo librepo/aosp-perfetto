@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c303e51b_522941fc",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T10:26:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4379fad2_a83aff7d",
+      "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b9c5763_7ea4b468",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "889ad054_e09be41a",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T10:26:46Z",
+      "side": 1,
+      "message": "Cool, that\u0027s it!",
+      "parentUuid": "6b9c5763_7ea4b468",
+      "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c75498e9_b3a65a3f",
         "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2019-10-22T14:38:23Z",
       "side": 1,
       "message": "I feel like this shouldn\u0027t be necessary? Since when you call draw with full height it sets the node height anyway right",
+      "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24c6bdaa_4352ff21",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T10:26:46Z",
+      "side": 1,
+      "message": "It does, because for fullRedraw below, getHeight of the track is first called and it\u0027s calculated based on flamegraphs current height which before this will be as nodeHeight is 1px so it will stay little. Let me know if you  can think of a better way to solve this!",
+      "parentUuid": "c75498e9_b3a65a3f",
       "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
