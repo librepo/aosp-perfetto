@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b256aa69_e2b092f6",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T16:56:30Z",
+      "side": 1,
+      "message": "Is this supposed to be different from the others?",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2666f954_febef160",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T16:56:30Z",
+      "side": 1,
+      "message": "nit: ;",
+      "range": {
+        "startLine": 99,
+        "startChar": 43,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b932fffa_d162d66a",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T16:56:30Z",
+      "side": 1,
+      "message": "Thinking about this more don\u0027t we also need to scroll horizontally here? (I realize the old code has the same bug).",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70eca378_56e60d0f",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T16:56:30Z",
+      "side": 1,
+      "message": "could this be oassed by the class attr?",
+      "range": {
+        "startLine": 84,
+        "startChar": 17,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85fcfff5_f2edc0cd",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T16:56:30Z",
+      "side": 1,
+      "message": "nit:\nif (trackId \u003d\u003d\u003d attrs.trackState.id) {\n  highlightClass \u003d \u0027.flash\u0027;\n}\n\nmakes it clearer there is only one control flow that leads to highlightClass getting set to a non empty value.",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
