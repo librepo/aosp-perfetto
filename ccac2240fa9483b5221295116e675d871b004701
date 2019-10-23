@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "afb52d17_c6c0c862",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T15:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30812029_3734a595",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76f9230f_36847e2c",
         "filename": "ui/src/tracks/heap_profile/common.ts",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "ccac2240fa9483b5221295116e675d871b004701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "706d208d_990a4308",
+        "filename": "ui/src/tracks/heap_profile/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T15:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f9230f_36847e2c",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 60
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0d2a20b7_1c7be323",
+        "filename": "ui/src/tracks/heap_profile/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T15:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d461a951_7bd4ac20",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e6ca983_21fd053e",
         "filename": "ui/src/tracks/heap_profile/frontend.ts",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2019-10-23T11:45:30Z",
       "side": 1,
       "message": "It seems these colors are only used in this file? If so they could live in this file.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd681b7_5b716c4e",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T15:07:00Z",
+      "side": 1,
+      "message": "Lighter one is used inheap_profile_flamegraph/frontend as well, when we\u0027re drawing minimized flamegraph. Should I leave it then as is?\nDarker one is only used here, but probably is better to pair it with lighter one. WDYT?",
+      "parentUuid": "6e6ca983_21fd053e",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -114,6 +210,30 @@
       "revId": "ccac2240fa9483b5221295116e675d871b004701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f4bea6_a71bfd6a",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T15:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a5a2f6_8907255e",
+      "range": {
+        "startLine": 88,
+        "startChar": 32,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "8d16234d_0f7738e0",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T15:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e10996ad_f19ff8ce",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fccab75_3ab376b4",
         "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
         "patchSetId": 6
@@ -184,6 +328,30 @@
       "revId": "ccac2240fa9483b5221295116e675d871b004701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fcbb48f_358ffbf4",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-23T15:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fccab75_3ab376b4",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 28
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
