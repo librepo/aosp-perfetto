@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30812029_3734a595",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T11:45:30Z",
+      "side": 1,
+      "message": "nit: could this be flipped, e.g.\n\nfillStyle \u003d oneColor \u003d\u003d\u003d \u0027\u0027 ? \u0027grey\u0027 : oneColor;\n\nI fin conditionals are easier to read if they minimize the amount of flipping you have to do in your head",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f9230f_36847e2c",
+        "filename": "ui/src/tracks/heap_profile/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T11:45:30Z",
+      "side": 1,
+      "message": "nit: saturation",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 60
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d461a951_7bd4ac20",
+        "filename": "ui/src/tracks/heap_profile/common.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T11:45:30Z",
+      "side": 1,
+      "message": "In this case it might be clearer to write this as:\n\nexport const HEAP_PROFILE_COLOR \u003d \u0027hsl(224, 45%, 70%)\u0027;\nexport const HEAP_PROFILE_COLOR_DARKER \u003d \u0027hsl(224, 45%, 55%)\u0027;\n\nExtracting these out to variables is making everything a little more complicated without much benefit.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e6ca983_21fd053e",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T11:45:30Z",
+      "side": 1,
+      "message": "It seems these colors are only used in this file? If so they could live in this file.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a5a2f6_8907255e",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T11:45:30Z",
+      "side": 1,
+      "message": "If possible it would be good to give these colors semantic names, e.g.\n\nHEAP_PROFILE_HOVERED_COLOR",
+      "range": {
+        "startLine": 88,
+        "startChar": 32,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae5f7ab5_c1f924d0",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T11:45:30Z",
+      "side": 1,
+      "message": "Here we end up passing in isMinimized three different ways, while I see the logic in the idea that the flame chart ought no to know about minimization it\u0027s causing quite a lot increase in the API surface of the flamegraph (the flame chart must now know how to handle all combinations of fillHeight, oneColor, and interactive). Maybe it would be better to teach flamegraph about minimization as a first level concept, that would avoid some of this complexity.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fccab75_3ab376b4",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T11:45:30Z",
+      "side": 1,
+      "message": "We pass an `interactive` boolean to the FlameChart, could that be used to decide weather or not it should handle these events.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 28
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

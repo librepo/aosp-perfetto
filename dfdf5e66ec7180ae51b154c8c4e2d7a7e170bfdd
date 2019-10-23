@@ -104,6 +104,24 @@
       "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb37c712_412903b1",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-23T11:45:30Z",
+      "side": 1,
+      "message": "If we teach FlameChart about minimization could this be:\n\nthis.flamegraph.setMinimized(this.isMinimized);\n\nThis lets the flamegraph always compute the correct height which avoids this call which is a little awkward here.",
+      "parentUuid": "24c6bdaa_4352ff21",
+      "revId": "dfdf5e66ec7180ae51b154c8c4e2d7a7e170bfdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
