@@ -165,7 +165,25 @@ class RowMap {
   // for (idx : picker)
   //   rm[i++] = this[idx]
   // return rm;
-  RowMap SelectRows(const RowMap& picker) const;
+  RowMap SelectRows(const RowMap& selector) const {
+    uint32_t size = selector.size();
+
+    // If the selector is empty, just return an empty RowMap. This situation
+    // is very common on ID column joins.
+    if (size == 0u)
+      return RowMap(0u, 0u);
+
+    // If the selector is just picking a single row, just return that row
+    // without any additional overhead. This situation is also very comon on
+    // ID column joins.
+    if (size == 1u) {
+      uint32_t row = Get(selector.Get(0));
+      return RowMap(row, row + 1);
+    }
+
+    // For all other cases, go into the slow-path.
+    return SelectRowsSlowPath(selector);
+  }
 
   // Removes any row where |p(row)| returns false from this RowMap.
   template <typename Predicate>
@@ -173,15 +191,13 @@ class RowMap {
     switch (mode_) {
       case Mode::kRange: {
         bit_vector_.Resize(start_idx_, false);
-        for (uint32_t i = start_idx_; i < end_idx_; ++i) {
-          if (p(i))
+        for (uint32_t i = start_idx_; i < end_idx_; i++) {
+          if (p(i)) {
             bit_vector_.AppendFalse();
-          else
+          } else {
             bit_vector_.AppendTrue();
+          }
         }
-
-        start_idx_ = 0;
-        end_idx_ = 0;
         mode_ = Mode::kBitVector;
         break;
       }
@@ -198,6 +214,24 @@ class RowMap {
         break;
       }
     }
+  }
+
+  void Intersect(uint32_t row) {
+    auto opt_idx = IndexOf(row);
+    if (!opt_idx) {
+      Clear();
+      return;
+    }
+
+    start_idx_ = *opt_idx;
+    end_idx_ = *opt_idx + 1;
+    mode_ = Mode::kRange;
+  }
+
+  void Clear() {
+    start_idx_ = 0;
+    end_idx_ = 0;
+    mode_ = Mode::kRange;
   }
 
  private:
@@ -218,6 +252,8 @@ class RowMap {
     bit_vector_.Resize(row + 1, false);
     bit_vector_.Set(row);
   }
+
+  RowMap SelectRowsSlowPath(const RowMap& selector) const;
 
   Mode mode_ = Mode::kRange;
 
