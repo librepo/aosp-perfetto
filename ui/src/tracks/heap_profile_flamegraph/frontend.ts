@@ -12,12 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import * as m from 'mithril';
+
 import {TrackState} from '../../common/state';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {Flamegraph} from '../../frontend/flamegraph';
 import {globals} from '../../frontend/globals';
 import {Track} from '../../frontend/track';
+import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 import {trackRegistry} from '../../frontend/track_registry';
+import {HEAP_PROFILE_COLOR} from '../../tracks/heap_profile/common';
 
 import {
   Config,
@@ -31,6 +35,7 @@ const MARGIN = 10;
 export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
   static readonly kind = HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND;
   private flamegraph: Flamegraph;
+  private isMinimized = false;
 
   static create(trackState: TrackState): HeapProfileFlamegraphTrack {
     return new HeapProfileFlamegraphTrack(trackState);
@@ -59,6 +64,9 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
     if (data === undefined) {
       return 0;
     }
+    if (this.isMinimized) {
+      return super.getHeight();
+    }
     this.changeFlamegraphData();
     const height = this.flamegraph.getHeight();
     return Math.max(height + MARGIN, super.getHeight());
@@ -85,21 +93,52 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
       return;
     }
     this.changeFlamegraphData();
-    this.flamegraph.draw(ctx, this.getWidth(), this.getHeight());
+    this.flamegraph.draw(
+        ctx,
+        this.getWidth(),
+        this.getHeight(),
+        this.isMinimized,
+        this.isMinimized ? HEAP_PROFILE_COLOR : '',
+        !this.isMinimized);
   }
 
   onMouseClick({x, y}: {x: number, y: number}): boolean {
-    this.flamegraph.onMouseClick({x, y});
+    if (!this.isMinimized) {
+      this.flamegraph.onMouseClick({x, y});
+    }
     return true;
   }
 
   onMouseMove({x, y}: {x: number, y: number}): boolean {
-    this.flamegraph.onMouseMove({x, y});
+    if (!this.isMinimized) {
+      this.flamegraph.onMouseMove({x, y});
+    }
     return true;
   }
 
   onMouseOut() {
-    this.flamegraph.onMouseOut();
+    if (!this.isMinimized) {
+      this.flamegraph.onMouseOut();
+    }
+  }
+
+  getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
+    const buttons: Array<m.Vnode<TrackButtonAttrs>> = [];
+    buttons.push(m(TrackButton, {
+      action: () => {
+        this.isMinimized = !this.isMinimized;
+        if (!this.isMinimized) {
+          // We need to reset node height to default before redrawing so the
+          // track can have full height.
+          this.flamegraph.setNodeHeightToDefault();
+        }
+        globals.rafScheduler.scheduleFullRedraw();
+      },
+      i: this.isMinimized ? 'expand_more' : 'expand_less',
+      tooltip: this.isMinimized ? 'Maximize' : 'Minimize',
+      selected: this.isMinimized,
+    }));
+    return buttons;
   }
 }
 
