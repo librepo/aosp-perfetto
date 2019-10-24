@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f4dd26f_9436fb4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-10-24T00:02:39Z",
+      "side": 1,
+      "message": "Add a BUG please",
+      "revId": "78c4430a1ac861c93c6f6eeb26645d523ba65cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
