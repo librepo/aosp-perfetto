@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e778c4e9_f6a64f1c",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-24T12:59:53Z",
+      "side": 1,
+      "message": "See comment above (the tests depend on it and the tests can\u0027t run on win). Since this is not in public_deps of the lib (on purpose), it has to be listed here again explicitly.",
+      "parentUuid": "2137a8da_1197978c",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 74
+      },
+      "revId": "4a39b5a8ead6791cf8b24f7ee74717e04677db43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4419a861_0861a319",
         "filename": "src/trace_processor/export_json.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "4a39b5a8ead6791cf8b24f7ee74717e04677db43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba9962a_e2ea5d01",
+        "filename": "src/trace_processor/export_json.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-24T12:59:53Z",
+      "side": 1,
+      "message": "true, copy \u0026 paste error :) removed.",
+      "parentUuid": "4419a861_0861a319",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "4a39b5a8ead6791cf8b24f7ee74717e04677db43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
