@@ -26,9 +26,10 @@
 
 namespace perfetto {
 namespace trace_processor {
-namespace json {
 
 class TraceProcessor;
+
+namespace json {
 
 using ArgumentNameFilterPredicate = std::function<bool(const char* arg_name)>;
 using ArgumentFilterPredicate =
