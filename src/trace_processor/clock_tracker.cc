@@ -33,6 +33,9 @@ namespace trace_processor {
 
 using Clock = protos::pbzero::ClockSnapshot::Clock;
 
+// static
+constexpr ClockTracker::ClockId ClockTracker::kDefaultTraceTimeClockId;
+
 ClockTracker::ClockTracker(TraceProcessorContext* ctx)
     : context_(ctx), trace_time_clock_id_(Clock::BOOTTIME) {}
 
