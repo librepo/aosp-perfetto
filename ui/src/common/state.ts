@@ -103,6 +103,7 @@ export interface NoteSelection {
 export interface SliceSelection {
   kind: 'SLICE';
   id: number;
+  trackId: string;
 }
 
 export interface CounterSelection {
@@ -110,6 +111,7 @@ export interface CounterSelection {
   leftTs: number;
   rightTs: number;
   id: number;
+  trackId: string;
 }
 
 export interface HeapProfileSelection {
@@ -129,6 +131,7 @@ export interface HeapProfileFlamegraph {
 export interface ChromeSliceSelection {
   kind: 'CHROME_SLICE';
   id: number;
+  trackId: string;
 }
 
 export interface ThreadStateSelection {
@@ -138,6 +141,7 @@ export interface ThreadStateSelection {
   dur: number;
   state: string;
   cpu: number;
+  trackId: string;
 }
 
 type Selection = NoteSelection|SliceSelection|CounterSelection|
