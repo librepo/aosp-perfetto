@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a09c2707_c4af4f65",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T11:36:45Z",
+      "side": 1,
+      "message": "Yes, this is the text color rather than background color. When we open the track group the text usually becomes white, but when the flash is on the white is hard to read so this keeps the text it\u0027s original color.",
+      "parentUuid": "b256aa69_e2b092f6",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2666f954_febef160",
         "filename": "ui/src/frontend/scroll_helper.ts",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83bbd141_947b0135",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T11:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2666f954_febef160",
+      "range": {
+        "startLine": 99,
+        "startChar": 43,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "31a11fed_4a084309",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T11:36:45Z",
+      "side": 1,
+      "message": "Yeah you are right. I was assuming that since the timestamps are the same we don\u0027t have to but of course we could have scrolled somewhere else in the meantime.",
+      "parentUuid": "b932fffa_d162d66a",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70eca378_56e60d0f",
         "filename": "ui/src/frontend/track_group_panel.ts",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "caeb9bdc_2659c111",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T11:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70eca378_56e60d0f",
+      "range": {
+        "startLine": 84,
+        "startChar": 17,
+        "endLine": 84,
+        "endChar": 34
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85fcfff5_f2edc0cd",
         "filename": "ui/src/frontend/track_panel.ts",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a326d9_53e3772c",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T11:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85fcfff5_f2edc0cd",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "322e1f5103ca4c2ee57ecedc09708694d4eab95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
