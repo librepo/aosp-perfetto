@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe9c5cee_9648b703",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 11
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T16:21:37Z",
+      "side": 1,
+      "message": "Use the css style of variable that is used elsewhere e.g var(--record-text-color)\nSee common.scss\nIt\u0027s keeps everything consistent + css variables are available in the js if necessary",
+      "revId": "6b7400b77b6f8ccc1d187b839e981821fa666a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
