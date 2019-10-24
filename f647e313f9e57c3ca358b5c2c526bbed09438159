@@ -22,6 +22,30 @@
       "revId": "f647e313f9e57c3ca358b5c2c526bbed09438159",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d721a38_99fe7ade",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-24T16:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7162c86a_854cd9ac",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 38
+      },
+      "revId": "f647e313f9e57c3ca358b5c2c526bbed09438159",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
