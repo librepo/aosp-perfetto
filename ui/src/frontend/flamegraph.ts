@@ -14,6 +14,7 @@
 
 import {searchSegment} from '../base/binary_search';
 import {cropText} from '../common/canvas_utils';
+import {HEAP_PROFILE_COLOR} from '../tracks/heap_profile/common';
 
 import {CallsiteInfo} from './globals';
 
@@ -29,14 +30,13 @@ interface CallsiteInfoWidth {
   width: number;
 }
 
-const NODE_HEIGHT_MIN = 10;
 const NODE_HEIGHT_MAX = 25;
 const NODE_HEIGHT_DEFAULT = 15;
 
 export class Flamegraph {
   private nodeHeight = NODE_HEIGHT_DEFAULT;
-  // If selected, node height will be calculated based on space that is provided
-  // in draw method
+  private oldNodeHeight = NODE_HEIGHT_DEFAULT;
+  private thumbnail = false;
   private flamegraphData: CallsiteInfo[];
   private maxDepth = -1;
   private totalSize = -1;
@@ -62,10 +62,7 @@ export class Flamegraph {
   }
 
   private findMaxDepth() {
-    this.maxDepth = -1;
-    this.flamegraphData.forEach((value: CallsiteInfo) => {
-      this.maxDepth = this.maxDepth < value.depth ? value.depth : this.maxDepth;
-    });
+    this.maxDepth = Math.max(...this.flamegraphData.map(value => value.depth));
   }
 
   private findTotalSize() {
@@ -87,13 +84,18 @@ export class Flamegraph {
     return hash & 0xff;
   }
 
-  generateColor(name: string|undefined): string {
-    if (name === undefined) {
-      return 'grey';
+  generateColor(name: string|undefined, isGreyedOut = false): string {
+    if (this.thumbnail) {
+      return HEAP_PROFILE_COLOR;
+    }
+    if (isGreyedOut) {
+      return '#d9d9d9';
+    }
+    if (name === undefined || name === 'root') {
+      return '#c0c0c0';
     }
     const hue = this.hash(name);
-    const saturation = 50;
-    return `hsl(${hue}, ${saturation}%, 65%)`;
+    return `hsl(${hue}, 50%, 65%)`;
   }
 
   /**
@@ -118,13 +120,12 @@ export class Flamegraph {
     const name = '____MMMMMMQQwwZZZZZZzzzzzznnnnnnwwwwwwWWWWWqq$$mmmmmm__';
     const charWidth = ctx.measureText(name).width / name.length;
     if (fillHeight) {
-      const calcHeight = Math.round((height - 10) / (this.maxDepth + 2));
-      this.nodeHeight = calcHeight < NODE_HEIGHT_MIN ?
-          NODE_HEIGHT_MIN :
-          calcHeight > NODE_HEIGHT_MAX ? NODE_HEIGHT_MAX : calcHeight;
-      this.textSize = this.nodeHeight - 3 > 15 ? 15 : this.nodeHeight - 3;
+      const calcHeight =
+          Math.max(1, Math.round((height - 10) / (this.maxDepth + 2)));
+      this.nodeHeight = Math.min(calcHeight, NODE_HEIGHT_MAX);
+      this.textSize = Math.min(this.nodeHeight - 3, 15);
     } else {
-      this.nodeHeight = NODE_HEIGHT_DEFAULT;
+      this.nodeHeight = this.thumbnail ? 1 : NODE_HEIGHT_DEFAULT;
     }
 
     if (this.flamegraphData !== undefined) {
@@ -140,7 +141,7 @@ export class Flamegraph {
       this.xStartsPerDepth = new Map();
 
       // Draw root node.
-      ctx.fillStyle = 'grey';
+      ctx.fillStyle = this.generateColor('root', false);
       ctx.fillRect(x, currentY, width, this.nodeHeight);
       currentY += this.nodeHeight;
 
@@ -163,8 +164,9 @@ export class Flamegraph {
         let isGreyedOut = false;
 
         const oldNode = this.baseMap.get(value.hash);
-        if (clickedNode !== undefined && this.clickedCallsite !== undefined &&
-            oldNode !== undefined) {
+        // We want to display full shape if it's thumbnail.
+        if (!this.thumbnail && clickedNode !== undefined &&
+            this.clickedCallsite !== undefined && oldNode !== undefined) {
           isFullWidth = value.depth <= this.clickedCallsite.depth;
           isGreyedOut = value.depth < this.clickedCallsite.depth;
           shouldDraw = isFullWidth ? (oldNode.x <= clickedNode.x) &&
@@ -174,9 +176,11 @@ export class Flamegraph {
                   ((oldNode.x + oldNode.width <=
                     clickedNode.x + clickedNode.width));
         }
+
         if (!shouldDraw) {
           continue;
         }
+
         const parent = value.parentHash;
         const parentSize = parent === -1 ? this.totalSize : parentNode.size;
         // Calculate node's width based on its proportion in parent.
@@ -187,9 +191,28 @@ export class Flamegraph {
         currentY = this.nodeHeight * (value.depth + 1);
 
         // Draw node.
-        ctx.fillStyle =
-            isGreyedOut ? '#c0c0c0' : this.generateColor(value.name);
+        ctx.fillStyle = this.generateColor(value.name, isGreyedOut);
         ctx.fillRect(currentX, currentY, width, this.nodeHeight);
+
+        // Set current node's data in map for children to use.
+        nodesMap.set(value.hash, {
+          width,
+          nextXForChildren: currentX,
+          size: value.totalSize,
+          x: currentX
+        });
+        // Update next x coordinate in parent.
+        nodesMap.set(value.parentHash, {
+          width: parentNode.width,
+          nextXForChildren: currentX + width,
+          size: parentNode.size,
+          x: parentNode.x
+        });
+
+        // Thumbnail mode doesn't have name on nodes and click/hover behaviour.
+        if (this.thumbnail) {
+          continue;
+        }
 
         // Draw name.
         const name = this.getCallsiteName(value);
@@ -209,21 +232,6 @@ export class Flamegraph {
         ctx.lineWidth = 1;
         ctx.closePath();
         ctx.stroke();
-
-        // Set current node's data in map for children to use.
-        nodesMap.set(value.hash, {
-          width,
-          nextXForChildren: currentX,
-          size: value.totalSize,
-          x: currentX
-        });
-        // Update next x coordinate in parent.
-        nodesMap.set(value.parentHash, {
-          width: parentNode.width,
-          nextXForChildren: currentX + width,
-          size: parentNode.size,
-          x: parentNode.x
-        });
 
         // Add this node for recognizing in click/hover.
         // Map graphData contains one callsite which is on that depth and X
@@ -289,7 +297,9 @@ export class Flamegraph {
   }
 
   onMouseClick({x, y}: {x: number, y: number}) {
-    this.clickedCallsite = this.findSelectedCallsite(x, y);
+    if (!this.thumbnail) {
+      this.clickedCallsite = this.findSelectedCallsite(x, y);
+    }
     return this.clickedCallsite !== undefined;
   }
 
@@ -316,5 +326,12 @@ export class Flamegraph {
     return this.flamegraphData.length === 0 ?
         0 :
         (this.maxDepth + 2) * this.nodeHeight;
+  }
+
+  enableThumbnail(thumbnail: boolean) {
+    this.thumbnail = thumbnail;
+    this.oldNodeHeight =
+        this.nodeHeight === 1 ? this.oldNodeHeight : this.nodeHeight;
+    this.nodeHeight = thumbnail ? 1 : this.oldNodeHeight;
   }
 }

@@ -22,3 +22,6 @@ export interface Data extends TrackData {
 export interface Config {
   upid: number;
 }
+
+export const HEAP_PROFILE_COLOR = 'hsl(224, 45%, 70%)';
+export const HEAP_PROFILE_HOVERED_COLOR = 'hsl(224, 45%, 55%)';
