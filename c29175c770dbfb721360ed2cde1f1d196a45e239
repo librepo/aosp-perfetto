@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "331b36bc_e93693b8",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-10-24T13:09:11Z",
+      "side": 1,
+      "message": "Maybe remove this comment since it is not inside the same function anymore.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 31
+      },
+      "revId": "c29175c770dbfb721360ed2cde1f1d196a45e239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

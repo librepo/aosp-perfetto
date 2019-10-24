@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d828304e_1b9902ab",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-10-24T13:09:11Z",
+      "side": 1,
+      "message": "super nit: Add a couple new lines to highlight the \"DANGER\" part.",
+      "range": {
+        "startLine": 393,
+        "startChar": 43,
+        "endLine": 395,
+        "endChar": 18
+      },
+      "revId": "701a911026770eec6d045c1627452a0c6d062fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af983831_2f0c69d6",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 34
