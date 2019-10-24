@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "c5f4573a_f3d4f273",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-24T12:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2870396a_236994d7",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "29b926ae391846e54001ac6ada6f4b08d0391221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2822c88f_6f86cde4",
         "filename": "src/trace_processor/db/row_map.h",
         "patchSetId": 7
