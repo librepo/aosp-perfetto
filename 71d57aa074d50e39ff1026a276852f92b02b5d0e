@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a563a14e_9f18e11c",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T15:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1534f3_f6fd22b0",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "71d57aa074d50e39ff1026a276852f92b02b5d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "973ed710_c0ab3c93",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5a539d6b_724bb277",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T15:48:09Z",
+      "side": 1,
+      "message": "I added \u0026{trackId: string|undefined} to the Selection type - not sure if there may be a better way!",
+      "parentUuid": "973ed710_c0ab3c93",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "71d57aa074d50e39ff1026a276852f92b02b5d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4276d42_bff45763",
         "filename": "ui/src/frontend/slice_panel.ts",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "71d57aa074d50e39ff1026a276852f92b02b5d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34b6a2e_8590a4eb",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T15:48:09Z",
+      "side": 1,
+      "message": "Yes whoops, bad merge.",
+      "parentUuid": "a4276d42_bff45763",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "71d57aa074d50e39ff1026a276852f92b02b5d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
