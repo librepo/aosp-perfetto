@@ -26,6 +26,14 @@
 namespace perfetto {
 class DataSourceConfig;
 
+struct TrackEventCustomIncrementalState {
+  virtual ~TrackEventCustomIncrementalState() = default;
+};
+
+class TrackEventContext;
+
+using TraceArgumentFunction = std::function<void(TrackEventContext*)>;
+
 namespace internal {
 class TrackEventCategoryRegistry;
 
@@ -37,6 +45,10 @@ struct TrackEventIncrementalState {
   // dynamic strings too.
   std::unordered_map<const char*, uint64_t> event_names;
   std::unordered_map<const char*, uint64_t> categories;
+
+  std::unordered_map<const char*,
+                     std::unique_ptr<TrackEventCustomIncrementalState>>
+      custom_state;
 };
 
 class TrackEventTraceContext {
@@ -75,10 +87,39 @@ class TrackEventInternal {
   static void WriteEvent(TrackEventTraceContext*,
                          const char* category,
                          const char* name,
-                         perfetto::protos::pbzero::TrackEvent::Type);
+                         perfetto::protos::pbzero::TrackEvent::Type,
+                         TraceArgumentFunction trace_arg_function = {});
 };
 
 }  // namespace internal
+
+// FIXME: Where should these go?
+class TrackEventContext {
+ public:
+  TrackEventContext(protozero::MessageHandle<protos::pbzero::TracePacket>*,
+                    internal::TrackEventIncrementalState*);
+
+  protos::pbzero::TrackEvent* track_event();
+  protos::pbzero::InternedData* interned_data();
+
+  template <typename T>
+  T* GetIncrementalState(const char* key) {
+    // FIXME
+    auto it = incremental_state_->custom_state.find(key);
+    if (it == incremental_state_->custom_state.end()) {
+      incremental_state_->custom_state[key].reset(new T());
+      return reinterpret_cast<T*>(incremental_state_->custom_state[key].get());
+    }
+    return reinterpret_cast<T*>(it->second.get());
+  }
+
+ private:
+  protozero::MessageHandle<protos::pbzero::TracePacket>* trace_packet_;
+  internal::TrackEventIncrementalState* incremental_state_;
+  protos::pbzero::TrackEvent* track_event_{};
+  protos::pbzero::InternedData* interned_data_{};
+};
+
 }  // namespace perfetto
 
 #endif  // INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
