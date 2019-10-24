@@ -131,6 +131,8 @@ class ClockTracker {
   // This is typically called by the code that reads the ClockSnapshot packet.
   void AddSnapshot(const std::map<ClockId, int64_t>&);
 
+  bool HasSnapshots() const { return cur_snapshot_id_ > 0; }
+
   base::Optional<int64_t> Convert(ClockId src_clock_id,
                                   int64_t src_timestamp,
                                   ClockId target_clock_id);
