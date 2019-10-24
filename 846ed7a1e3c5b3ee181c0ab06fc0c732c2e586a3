@@ -22,6 +22,30 @@
       "revId": "846ed7a1e3c5b3ee181c0ab06fc0c732c2e586a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df85c52f_e46087c8",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-24T18:18:52Z",
+      "side": 1,
+      "message": "Yes I do want that case to be tested as well. In upcoming CLs, I\u0027m going to optimize the performance of filtering as a whole and there I will care about this (and I\u0027ll probably add other benchmarks here as well).",
+      "parentUuid": "861ee2aa_f41647dd",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "846ed7a1e3c5b3ee181c0ab06fc0c732c2e586a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
