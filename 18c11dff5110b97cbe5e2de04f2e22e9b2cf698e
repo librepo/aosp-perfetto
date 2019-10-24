@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b812e939_e37b27da",
+        "filename": "test/trace_processor/graphics_frame_events.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-10-24T17:42:07Z",
+      "side": 1,
+      "message": "Add test for new type.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "18c11dff5110b97cbe5e2de04f2e22e9b2cf698e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
