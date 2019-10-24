@@ -212,19 +212,32 @@ util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
     }
     auto trace_ts = context_->clock_tracker->ToTraceTime(clock_id, timestamp);
     if (!trace_ts.has_value()) {
-      // ToTraceTime() will increase the |clock_sync_failure| stat on failure.
-      static const char seq_extra_err[] =
-          " Because the clock id is sequence-scoped, the ClockSnapshot must be "
-          "emitted on the same TraceWriter sequence of the packet that refers "
-          "to that clock id.";
-      return util::ErrStatus(
-          "Failed to convert TracePacket's timestamp from clock_id=%" PRIu32
-          " seq_id=%" PRIu32
-          ". This is usually due to the lack of a prior ClockSnapshot proto.%s",
-          decoder.timestamp_clock_id(), seq_id,
-          is_seq_scoped ? seq_extra_err : "");
+      // If we see a packet that specifies a clock ID but haven't seen any clock
+      // snapshots before (not even from the service), then it's likely that
+      // this clock is the trace clock and the service's clock snapshots were
+      // disabled.
+      if (!context_->clock_tracker->HasSnapshots()) {
+        PERFETTO_DLOG("TracePacket with clock_id " PRIu32
+                      " but no ClockSnapshots seen in the trace. Assuming that "
+                      "this clock is the trace clock.",
+                      decoder.timestamp_clock_id());
+      } else {
+        // ToTraceTime() will increase the |clock_sync_failure| stat on failure.
+        static const char seq_extra_err[] =
+            " Because the clock id is sequence-scoped, the ClockSnapshot must "
+            "be emitted on the same TraceWriter sequence of the packet that "
+            "refers to that clock id.";
+        return util::ErrStatus(
+            "Failed to convert TracePacket's timestamp from clock_id=%" PRIu32
+            " seq_id=%" PRIu32
+            ". This is usually due to the lack of a prior ClockSnapshot "
+            "proto.%s",
+            decoder.timestamp_clock_id(), seq_id,
+            is_seq_scoped ? seq_extra_err : "");
+      }
+    } else {
+      timestamp = trace_ts.value();
     }
-    timestamp = trace_ts.value();
   } else if (decoder.has_chrome_events() || decoder.has_chrome_metadata()) {
     // Chrome timestamps are in MONOTONIC domain. Adjust to trace time if we
     // have a clock snapshot.
