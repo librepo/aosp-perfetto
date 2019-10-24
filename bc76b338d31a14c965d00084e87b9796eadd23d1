@@ -507,6 +507,30 @@
     },
     {
       "key": {
+        "uuid": "533c93fb_05c657dc",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-24T11:25:09Z",
+      "side": 1,
+      "message": "Ehm, yes, looks like an off-by-one :)",
+      "parentUuid": "82a6201a_4e6acf4f",
+      "range": {
+        "startLine": 458,
+        "startChar": 16,
+        "endLine": 458,
+        "endChar": 18
+      },
+      "revId": "bc76b338d31a14c965d00084e87b9796eadd23d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c45f041c_b591bdeb",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 30
