@@ -22,6 +22,30 @@
       "revId": "c29175c770dbfb721360ed2cde1f1d196a45e239",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edddabfb_f2e0a9b5",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-24T16:36:40Z",
+      "side": 1,
+      "message": "I think this is the stuff we still want to consider outlining from the trace point. Clarified this and moved the comment to a more appropriate location.",
+      "parentUuid": "331b36bc_e93693b8",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 31
+      },
+      "revId": "c29175c770dbfb721360ed2cde1f1d196a45e239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
