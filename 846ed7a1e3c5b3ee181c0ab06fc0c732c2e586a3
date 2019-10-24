@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "861ee2aa_f41647dd",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-24T18:17:19Z",
+      "side": 1,
+      "message": "For this we only have one partition, so a() is always 0. Is that intended?",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "846ed7a1e3c5b3ee181c0ab06fc0c732c2e586a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
