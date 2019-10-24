@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c964b91_0421d4e1",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-24T13:40:06Z",
+      "side": 1,
+      "message": "ci complaints:\n\n[00:00:53] In file included from ../../src/base/string_utils_unittest.cc:17:\n[00:00:53] ../../include/perfetto/ext/base/string_utils.h:33:38: error: operand of ? changes signedness: \u0027int\u0027 to \u0027char\u0027 [-Werror,-Wsign-conversion]\n[00:00:53]   return (\u0027A\u0027 \u003c\u003d c \u0026\u0026 c \u003c\u003d \u0027Z\u0027) ? (c - (\u0027A\u0027 - \u0027a\u0027)) : c;\n[00:00:53]   ~~~~~~                           ~~^~~~~~~~~~~~~\n[00:00:53] ../../include/perfetto/ext/base/string_utils.h:37:38: error: operand of ? changes signedness: \u0027int\u0027 to \u0027char\u0027 [-Werror,-Wsign-conversion]\n[00:00:53]   return (\u0027a\u0027 \u003c\u003d c \u0026\u0026 c \u003c\u003d \u0027z\u0027) ? (c + (\u0027A\u0027 - \u0027a\u0027)) : c;\n[00:00:53]   ~~~~~~                           ~~^~~~~~~~~~~~~\n[00:00:53] 2 errors generated.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "30fd084c37fcd438d8578269323ee61ac02b2667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
