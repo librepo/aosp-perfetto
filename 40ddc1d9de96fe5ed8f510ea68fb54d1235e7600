@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "736237db_1b1ba749",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T16:38:17Z",
+      "side": 1,
+      "message": "isGreyedOut should be and optional parameter with default set to false",
+      "revId": "40ddc1d9de96fe5ed8f510ea68fb54d1235e7600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5594d14e_f21ec111",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-24T16:38:17Z",
+      "side": 1,
+      "message": "If saturation is always 50 it can go inline in the return",
+      "revId": "40ddc1d9de96fe5ed8f510ea68fb54d1235e7600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
