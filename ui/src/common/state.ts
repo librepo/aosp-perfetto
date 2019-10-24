@@ -180,7 +180,7 @@ export interface State {
   permalink: PermalinkConfig;
   notes: ObjectById<Note>;
   status: Status;
-  currentSelection: Selection|null;
+  currentSelection: Selection&{trackId?: string}|null;
   currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
 
   logsPagination: LogsPagination;
