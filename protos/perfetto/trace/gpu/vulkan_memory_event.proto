@@ -27,7 +27,7 @@ package perfetto.protos;
 // stored in vulkan_memory_keys from
 // protos/perfetto/trace/interned_data/interned_data.proto.
 message VulkanMemoryEventAnnotation {
-  optional uint64 key_iid = 1;
+  optional uint32 key_iid = 1;
   oneof value {
     int64 int_value = 2;
     double double_value = 3;
@@ -69,7 +69,7 @@ message VulkanMemoryEvent {
   optional uint32 heap = 7;
   // Interned string. Original string value is stored in function_names from
   // protos/perfetto/trace/interned_data/interned_data.proto.
-  optional uint64 caller_iid = 8;  // caller api, interned string
+  optional uint32 caller_iid = 8;  // caller api, interned string
   optional fixed64 object_handle = 9;
   optional fixed64 memory_address = 10;
   optional uint64 memory_size = 11;
