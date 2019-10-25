@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2436338_b2b4b902",
+        "filename": "tools/run_test_like_ci",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-25T13:13:27Z",
+      "side": 1,
+      "message": "for the future, imho this amount of code is overkill for what it does. but fine for this CL given that you wrote it now.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "1ed6a049c7343423369498e91979d0a9cbe65467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c92d017_fe538a12",
+        "filename": "tools/run_test_like_ci",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-25T13:13:27Z",
+      "side": 1,
+      "message": "do we really need both of these?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "1ed6a049c7343423369498e91979d0a9cbe65467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
