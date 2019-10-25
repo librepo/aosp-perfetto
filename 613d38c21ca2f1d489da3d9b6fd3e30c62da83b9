@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00db66ef_70a6e35a",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-25T10:40:06Z",
+      "side": 1,
+      "message": "Dumb question: could we scroll using this in every code path? That might make stuff a bit simpler here",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 57
+      },
+      "revId": "613d38c21ca2f1d489da3d9b6fd3e30c62da83b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
