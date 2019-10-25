@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0d57486_2fa509c2",
+        "filename": "src/trace_processor/heap_profile_tracker_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-25T09:26:18Z",
+      "side": 1,
+      "message": "Any reason for this over EXPECT_THAT(…, ElementsAre(…))?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 25
+      },
+      "revId": "d4fcd6158da4cd3558cbd8f336e12ad46ba218de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "779a311f_0229f170",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-25T09:26:18Z",
+      "side": 1,
+      "message": "How does this fit into this CL? Is this a left-over from debugging?",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "d4fcd6158da4cd3558cbd8f336e12ad46ba218de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a066e92c_c07ed0f2",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-25T09:26:18Z",
+      "side": 1,
+      "message": "nit: implementation",
+      "range": {
+        "startLine": 161,
+        "startChar": 32,
+        "endLine": 161,
+        "endChar": 45
+      },
+      "revId": "d4fcd6158da4cd3558cbd8f336e12ad46ba218de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93f0c5a_a1eb3a28",
+        "filename": "src/trace_processor/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-25T09:26:18Z",
+      "side": 1,
+      "message": "nit: not moving this would make the diff nicer. But not a huge deal either way.",
+      "range": {
+        "startLine": 1401,
+        "startChar": 0,
+        "endLine": 1401,
+        "endChar": 74
+      },
+      "revId": "d4fcd6158da4cd3558cbd8f336e12ad46ba218de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
