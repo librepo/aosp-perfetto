@@ -156,6 +156,7 @@ source_set("lib") {
     "thread_table.h",
     "timestamped_trace_piece.h",
     "trace_blob_view.h",
+    "trace_parser.cc",
     "trace_parser.h",
     "trace_processor.cc",
     "trace_processor_context.cc",
@@ -259,6 +260,128 @@ source_set("lib") {
       "importers/fuchsia/fuchsia_trace_tokenizer.h",
       "importers/fuchsia/fuchsia_trace_utils.cc",
       "importers/fuchsia/fuchsia_trace_utils.h",
+    ]
+  }
+}
+
+if (enable_perfetto_trace_processor_json) {
+  perfetto_unittest_source_set("track_event_to_json_unittests_sources") {
+    testonly = true
+    sources = [
+      "track_event_to_json_unittest.cc",
+    ]
+    deps = [
+      ":track_event_to_json",
+      "../../gn:default_deps",
+      "../../gn:gtest_and_gmock",
+      "../../gn:gtest_main",
+    ]
+  }
+
+  test("track_event_to_json_unittests") {
+    deps = [
+      ":track_event_to_json_unittests_sources",
+    ]
+  }
+
+  source_set("track_event_to_json") {
+    sources = [
+      "args_tracker.cc",
+      "args_tracker.h",
+      "chunked_trace_reader.h",
+      "clock_tracker.cc",
+      "clock_tracker.h",
+      "event_tracker.cc",
+      "event_tracker.h",
+      "export_json.cc",
+      "export_json.h",
+      "heap_graph_tracker.cc",
+      "heap_graph_tracker.h",
+      "heap_profile_tracker.cc",
+      "heap_profile_tracker.h",
+      "importers/ftrace/ftrace_descriptors.h",
+      "importers/ftrace/ftrace_module.h",
+      "importers/ftrace/ftrace_parser.h",
+      "importers/ftrace/ftrace_tokenizer.h",
+      "importers/ftrace/sched_event_tracker.h",
+      "importers/fuchsia/fuchsia_provider_view.h",
+      "importers/json/json_trace_parser.cc",
+      "importers/json/json_trace_parser.h",
+      "importers/json/json_trace_tokenizer.cc",
+      "importers/json/json_trace_tokenizer.h",
+      "importers/json/json_trace_utils.cc",
+      "importers/json/json_trace_utils.h",
+      "importers/proto/android_probes_module.h",
+      "importers/proto/android_probes_parser.h",
+      "importers/proto/graphics_event_module.h",
+      "importers/proto/graphics_event_parser.h",
+      "importers/proto/packet_sequence_state.h",
+      "importers/proto/proto_importer_module.h",
+      "importers/proto/proto_incremental_state.h",
+      "importers/proto/proto_trace_parser.cc",
+      "importers/proto/proto_trace_parser.h",
+      "importers/proto/proto_trace_tokenizer.cc",
+      "importers/proto/proto_trace_tokenizer.h",
+      "importers/proto/system_probes_module.h",
+      "importers/proto/system_probes_parser.h",
+      "importers/proto/track_event_module.h",
+      "importers/proto/track_event_parser.cc",
+      "importers/proto/track_event_parser.h",
+      "importers/proto/track_event_tokenizer.cc",
+      "importers/proto/track_event_tokenizer.h",
+      "metadata.h",
+      "process_tracker.cc",
+      "process_tracker.h",
+      "slice_tracker.cc",
+      "slice_tracker.h",
+      "stack_profile_tracker.cc",
+      "stack_profile_tracker.h",
+      "stats.h",
+      "timestamped_trace_piece.h",
+      "trace_blob_view.h",
+      "trace_parser.cc",
+      "trace_parser.h",
+      "trace_processor_context.cc",
+      "trace_processor_context.h",
+      "trace_sorter.cc",
+      "trace_sorter.h",
+      "trace_storage.cc",
+      "trace_storage.h",
+      "track_event_to_json.cc",
+      "track_tracker.cc",
+      "track_tracker.h",
+      "variadic.h",
+
+      # TODO(eseckler): remove chunked_trace_reader.h and virtual_destructors.cc.
+      "virtual_destructors.cc",
+    ]
+
+    deps = [
+      ":common",
+      "../../gn:default_deps",
+      "../../gn:jsoncpp",
+
+      # TODO(eseckler): Remove zlib support.
+      "../../gn:zlib",
+      "../../protos/perfetto/common:zero",
+      "../../protos/perfetto/config:zero",
+      "../../protos/perfetto/trace:zero",
+      "../../protos/perfetto/trace/chrome:zero",
+      "../../protos/perfetto/trace/interned_data:zero",
+      "../../protos/perfetto/trace/perfetto:zero",
+      "../../protos/perfetto/trace/profiling:zero",
+      "../../protos/perfetto/trace/track_event:zero",
+      "../base",
+      "../protozero",
+      "../tracing",
+      "db:lib",
+      "tables",
+    ]
+
+    public_deps = [
+      "../../include/perfetto/ext/trace_processor:export_json",
+      "../../include/perfetto/ext/trace_processor:track_event_to_json",
+      "../../include/perfetto/trace_processor:basic_types",
     ]
   }
 }
