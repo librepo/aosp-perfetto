@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdff6f55_ccb0a23b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-10-25T09:05:53Z",
+      "side": 1,
+      "message": "nit: the name of the bottom-most frame.",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "4663e01fed809344b6cd195bd25998efe3423ebc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
