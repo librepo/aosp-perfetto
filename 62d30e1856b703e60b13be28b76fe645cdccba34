@@ -16,6 +16,24 @@
       "revId": "62d30e1856b703e60b13be28b76fe645cdccba34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "739ba876_e1bd26c5",
+        "filename": "tools/run_test_like_ci",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-25T13:14:15Z",
+      "side": 1,
+      "message": "Hmm I would defaault always on docker (I don\u0027t even know what podman is).\nThat would also get rid of the find_executable dependencies.",
+      "parentUuid": "12d83828_1d173127",
+      "revId": "62d30e1856b703e60b13be28b76fe645cdccba34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
