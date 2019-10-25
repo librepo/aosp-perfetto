@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/vulkan_memory_tracker.h"
 
+#include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/trace_processor_context.h"
 
@@ -23,6 +24,8 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+VulkanMemoryTracker::InternLookup::~InternLookup() = default;
 
 VulkanMemoryTracker::VulkanMemoryTracker(TraceProcessorContext* context)
     : context_(context), empty_(context_->storage->InternString({"", 0})) {
@@ -89,25 +92,21 @@ void VulkanMemoryTracker::SetupSourceAndTypeInternedStrings() {
   }
 }
 
-void VulkanMemoryTracker::AddString(SourceStringId id, StringId str) {
-  string_map_.emplace(id, str);
-}
-
-base::Optional<StringId> VulkanMemoryTracker::FindString(SourceStringId id) {
-  base::Optional<StringId> res;
-  if (id == 0) {
-    res = empty_;
-    return res;
-  }
-  auto it = string_map_.find(id);
-  if (it == string_map_.end()) {
+base::Optional<StringId> VulkanMemoryTracker::FindString(
+    SourceStringId id,
+    const InternLookup* intern_lookup,
+    VulkanMemoryTracker::InternedStringType type) {
+  if (!id)
+    return empty_;
+  auto strview = intern_lookup->GetString(id, type);
+  if (!strview || !strview.has_value()) {
     context_->storage->IncrementStats(
         stats::vulkan_allocations_invalid_string_id);
-    PERFETTO_DFATAL("Invalid string.");
-    return res;
+    PERFETTO_DFATAL("Invalid interned string.");
+    return empty_;
   }
-  res = it->second;
-  return res;
+  return context_->storage->InternString(
+      strview.has_value() ? strview.value() : base::StringView());
 }
 
 base::Optional<StringId> VulkanMemoryTracker::FindSourceString(
@@ -117,7 +116,6 @@ base::Optional<StringId> VulkanMemoryTracker::FindSourceString(
   if (it == source_string_map_.end()) {
     context_->storage->IncrementStats(
         stats::vulkan_allocations_invalid_string_id);
-    PERFETTO_DFATAL("Invalid  memory event source string.");
     return res;
   }
   res = it->second;
@@ -131,11 +129,32 @@ base::Optional<StringId> VulkanMemoryTracker::FindTypeString(
   if (it == type_string_map_.end()) {
     context_->storage->IncrementStats(
         stats::vulkan_allocations_invalid_string_id);
-    PERFETTO_DFATAL("Invalid  memory event type string.");
     return res;
   }
   res = it->second;
   return res;
+}
+
+base::Optional<base::StringView> VulkanMemoryEventInternLookup::GetString(
+    VulkanMemoryTracker::SourceStringId id,
+    VulkanMemoryTracker::InternedStringType type) const {
+  protos::pbzero::InternedString::Decoder* decoder = nullptr;
+  switch (type) {
+    case VulkanMemoryTracker::InternedStringType::kVulkanMemoryKey:
+      decoder = seq_state_->LookupInternedMessage<
+          protos::pbzero::InternedData::kVulkanMemoryKeysFieldNumber,
+          protos::pbzero::InternedString>(seq_state_generation_, id);
+      break;
+    case VulkanMemoryTracker::InternedStringType::kFunctionName:
+      decoder = seq_state_->LookupInternedMessage<
+          protos::pbzero::InternedData::kFunctionNamesFieldNumber,
+          protos::pbzero::InternedString>(seq_state_generation_, id);
+      break;
+  }
+  if (!decoder)
+    return base::nullopt;
+  return base::StringView(reinterpret_cast<const char*>(decoder->str().data),
+                          decoder->str().size);
 }
 
 }  // namespace trace_processor

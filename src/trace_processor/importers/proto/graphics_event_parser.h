@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "perfetto/protozero/field.h"
+#include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/trace_storage.h"
 
 namespace perfetto {
@@ -38,9 +39,12 @@ class GraphicsEventParser {
   void ParseGraphicsFrameEvent(int64_t timestamp, ConstBytes);
   void ParseGpuLog(int64_t ts, ConstBytes);
 
-  void ParseVulkanMemoryEvent(ConstBytes);
-  void UpdateVulkanMemoryAllocationCounters(
-      const tables::VulkanMemoryAllocationsTable::Row*);
+  void ParseVulkanMemoryEvent(PacketSequenceState*, size_t, ConstBytes);
+  void UpdateVulkanMemoryAllocationCounters(int64_t,
+                                            UniquePid,
+                                            int32_t,
+                                            int32_t,
+                                            uint32_t);
 
  private:
   TraceProcessorContext* const context_;

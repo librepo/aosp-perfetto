@@ -14,13 +14,15 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_VULKAN_MEMORY_TRACKER_H_
-#define SRC_TRACE_PROCESSOR_VULKAN_MEMORY_TRACKER_H_
+#ifndef SRC_TRACE_PROCESSOR_MEMORY_TRACKER_H_
+#define SRC_TRACE_PROCESSOR_MEMORY_TRACKER_H_
 
 #include <deque>
 
-#include "protos/perfetto/trace/gpu/vulkan_memory_event.pbzero.h"
+#include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/trace_storage.h"
+
+#include "protos/perfetto/trace/gpu/vulkan_memory_event.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -31,27 +33,54 @@ class VulkanMemoryTracker {
  public:
   using SourceStringId = uint64_t;
 
+  enum class InternedStringType {
+    kVulkanMemoryKey,
+    kFunctionName,
+  };
+
+  class InternLookup {
+   public:
+    virtual ~InternLookup();
+    virtual base::Optional<base::StringView> GetString(
+        VulkanMemoryTracker::SourceStringId,
+        VulkanMemoryTracker::InternedStringType) const = 0;
+  };
+
   explicit VulkanMemoryTracker(TraceProcessorContext* context);
   ~VulkanMemoryTracker() = default;
 
-  void AddString(SourceStringId, StringId);
-
-  base::Optional<StringId> FindString(SourceStringId);
-  base::Optional<StringId> FindSourceString(SourceStringId source);
-  base::Optional<StringId> FindTypeString(SourceStringId type);
+  base::Optional<StringId> FindString(SourceStringId,
+                                      const InternLookup*,
+                                      InternedStringType);
+  base::Optional<StringId> FindSourceString(SourceStringId);
+  base::Optional<StringId> FindTypeString(SourceStringId);
 
  private:
   TraceProcessorContext* const context_;
   const StringId empty_;
 
-  std::unordered_map<SourceStringId, StringId> string_map_;
   std::unordered_map<SourceStringId, StringId> source_string_map_;
   std::unordered_map<SourceStringId, StringId> type_string_map_;
 
   void SetupSourceAndTypeInternedStrings();
 };
 
+class VulkanMemoryEventInternLookup : public VulkanMemoryTracker::InternLookup {
+ public:
+  VulkanMemoryEventInternLookup(PacketSequenceState* seq_state,
+                                size_t seq_state_generation)
+      : seq_state_(seq_state), seq_state_generation_(seq_state_generation) {}
+
+  base::Optional<base::StringView> GetString(
+      VulkanMemoryTracker::SourceStringId,
+      VulkanMemoryTracker::InternedStringType) const override;
+
+ private:
+  PacketSequenceState* seq_state_;
+  size_t seq_state_generation_;
+};
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_TRACE_PROCESSOR_VULKAN_MEMORY_TRACKER_H_
+#endif  // SRC_TRACE_PROCESSOR_MEMORY_TRACKER_H_

@@ -324,106 +324,97 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
   }
 }
 
-void GraphicsEventParser::UpdateVulkanMemoryAllocationCounters(
-    const tables::VulkanMemoryAllocationsTable::Row* row) {
-  auto ts = row->timestamp;
-
-  if (row->source_iid == protos::pbzero::VulkanMemoryEvent_Source_HOST) {
-    if (row->type_iid == protos::pbzero::VulkanMemoryEvent_Type_CREATE) {
-      vulkan_allocated_host_memory_ += row->memory_size.value();
-    } else if (row->type_iid ==
-               protos::pbzero::VulkanMemoryEvent_Type_DESTROY) {
-      vulkan_allocated_host_memory_ -= row->memory_size.value();
+void GraphicsEventParser::UpdateVulkanMemoryAllocationCounters(int64_t ts,
+                                                               UniquePid upid,
+                                                               int32_t source,
+                                                               int32_t type,
+                                                               uint32_t size) {
+  if (source == protos::pbzero::VulkanMemoryEvent_Source_HOST) {
+    if (type == protos::pbzero::VulkanMemoryEvent_Type_CREATE) {
+      vulkan_allocated_host_memory_ += size;
+    } else if (type == protos::pbzero::VulkanMemoryEvent_Type_DESTROY) {
+      vulkan_allocated_host_memory_ -= size;
     }
     context_->event_tracker->PushCounter(ts, vulkan_allocated_host_memory_,
-                                         vulkan_allocated_host_memory_id_, 0,
-                                         RefType::kRefNoRef);
-  } else if (row->source_iid ==
+                                         vulkan_allocated_host_memory_id_, upid,
+                                         RefType::kRefUpid);
+  } else if (source ==
              protos::pbzero::VulkanMemoryEvent_Source_GPU_DEVICE_MEMORY) {
-    if (row->type_iid == protos::pbzero::VulkanMemoryEvent_Type_CREATE) {
-      vulkan_allocated_gpu_memory_ += row->memory_size.value();
-    } else if (row->type_iid ==
-               protos::pbzero::VulkanMemoryEvent_Type_DESTROY) {
-      vulkan_allocated_gpu_memory_ -= row->memory_size.value();
+    if (type == protos::pbzero::VulkanMemoryEvent_Type_CREATE) {
+      vulkan_allocated_gpu_memory_ += size;
+    } else if (type == protos::pbzero::VulkanMemoryEvent_Type_DESTROY) {
+      vulkan_allocated_gpu_memory_ -= size;
     }
     context_->event_tracker->PushCounter(ts, vulkan_allocated_gpu_memory_,
-                                         vulkan_allocated_gpu_memory_id_, 0,
-                                         RefType::kRefNoRef);
-  } else if (row->source_iid ==
-             protos::pbzero::VulkanMemoryEvent_Source_GPU_BUFFER) {
-    if (row->type_iid == protos::pbzero::VulkanMemoryEvent_Type_CREATE) {
+                                         vulkan_allocated_gpu_memory_id_, upid,
+                                         RefType::kRefUpid);
+  } else if (source == protos::pbzero::VulkanMemoryEvent_Source_GPU_BUFFER) {
+    if (type == protos::pbzero::VulkanMemoryEvent_Type_CREATE) {
       vulkan_live_buffer_objects_ += 1;
       context_->event_tracker->PushCounter(ts, vulkan_live_buffer_objects_,
-                                           vulkan_live_buffer_objects_id_, 0,
-                                           RefType::kRefNoRef);
-    } else if (row->type_iid ==
-               protos::pbzero::VulkanMemoryEvent_Type_DESTROY) {
+                                           vulkan_live_buffer_objects_id_, upid,
+                                           RefType::kRefUpid);
+    } else if (type == protos::pbzero::VulkanMemoryEvent_Type_DESTROY) {
       vulkan_live_buffer_objects_ -= 1;
       context_->event_tracker->PushCounter(ts, vulkan_live_buffer_objects_,
-                                           vulkan_live_buffer_objects_id_, 0,
-                                           RefType::kRefNoRef);
-    } else if (row->type_iid == protos::pbzero::VulkanMemoryEvent_Type_BIND) {
+                                           vulkan_live_buffer_objects_id_, upid,
+                                           RefType::kRefUpid);
+    } else if (type == protos::pbzero::VulkanMemoryEvent_Type_BIND) {
       vulkan_bound_buffer_objects_ += 1;
       context_->event_tracker->PushCounter(ts, vulkan_bound_buffer_objects_,
-                                           vulkan_bound_buffer_objects_id_, 0,
-                                           RefType::kRefNoRef);
-    } else if (row->type_iid ==
-               protos::pbzero::VulkanMemoryEvent_Type_DESTROY_BOUND) {
+                                           vulkan_bound_buffer_objects_id_,
+                                           upid, RefType::kRefUpid);
+    } else if (type == protos::pbzero::VulkanMemoryEvent_Type_DESTROY_BOUND) {
       vulkan_bound_buffer_objects_ -= 1;
       context_->event_tracker->PushCounter(ts, vulkan_bound_buffer_objects_,
-                                           vulkan_bound_buffer_objects_id_, 0,
-                                           RefType::kRefNoRef);
+                                           vulkan_bound_buffer_objects_id_,
+                                           upid, RefType::kRefUpid);
     }
-  } else if (row->source_iid ==
-             protos::pbzero::VulkanMemoryEvent_Source_GPU_IMAGE) {
-    if (row->type_iid == protos::pbzero::VulkanMemoryEvent_Type_CREATE) {
+  } else if (source == protos::pbzero::VulkanMemoryEvent_Source_GPU_IMAGE) {
+    if (type == protos::pbzero::VulkanMemoryEvent_Type_CREATE) {
       vulkan_live_image_objects_ += 1;
       context_->event_tracker->PushCounter(ts, vulkan_live_image_objects_,
-                                           vulkan_live_image_objects_id_, 0,
-                                           RefType::kRefNoRef);
-    } else if (row->type_iid ==
-               protos::pbzero::VulkanMemoryEvent_Type_DESTROY) {
+                                           vulkan_live_image_objects_id_, upid,
+                                           RefType::kRefUpid);
+    } else if (type == protos::pbzero::VulkanMemoryEvent_Type_DESTROY) {
       vulkan_live_image_objects_ -= 1;
       context_->event_tracker->PushCounter(ts, vulkan_live_image_objects_,
-                                           vulkan_live_image_objects_id_, 0,
-                                           RefType::kRefNoRef);
-    } else if (row->type_iid == protos::pbzero::VulkanMemoryEvent_Type_BIND) {
+                                           vulkan_live_image_objects_id_, upid,
+                                           RefType::kRefUpid);
+    } else if (type == protos::pbzero::VulkanMemoryEvent_Type_BIND) {
       vulkan_bound_image_objects_ += 1;
       context_->event_tracker->PushCounter(ts, vulkan_bound_image_objects_,
-                                           vulkan_bound_image_objects_id_, 0,
-                                           RefType::kRefNoRef);
-    } else if (row->type_iid ==
-               protos::pbzero::VulkanMemoryEvent_Type_DESTROY_BOUND) {
+                                           vulkan_bound_image_objects_id_, upid,
+                                           RefType::kRefUpid);
+    } else if (type == protos::pbzero::VulkanMemoryEvent_Type_DESTROY_BOUND) {
       vulkan_bound_image_objects_ -= 1;
       context_->event_tracker->PushCounter(ts, vulkan_bound_image_objects_,
-                                           vulkan_bound_image_objects_id_, 0,
-                                           RefType::kRefNoRef);
+                                           vulkan_bound_image_objects_id_, upid,
+                                           RefType::kRefUpid);
     }
   }
 }
 
-void GraphicsEventParser::ParseVulkanMemoryEvent(ConstBytes blob) {
+void GraphicsEventParser::ParseVulkanMemoryEvent(
+    PacketSequenceState* sequence_state,
+    size_t sequence_state_generation,
+    ConstBytes blob) {
   protos::pbzero::VulkanMemoryEvent::Decoder vulkan_memory_event(blob.data,
                                                                  blob.size);
+  VulkanMemoryEventInternLookup intern_lookup(sequence_state,
+                                              sequence_state_generation);
 
   tables::VulkanMemoryAllocationsTable::Row vulkan_memory_event_row;
-  if (vulkan_memory_event.has_source()) {
-    vulkan_memory_event_row.source_iid =
-        *(context_->vulkan_memory_tracker->FindSourceString(
-            static_cast<uint64_t>(vulkan_memory_event.source())));
-  }
-  if (vulkan_memory_event.has_type()) {
-    vulkan_memory_event_row.type_iid =
-        *(context_->vulkan_memory_tracker->FindTypeString(
-            static_cast<uint64_t>(vulkan_memory_event.type())));
-  }
-  if (vulkan_memory_event.has_timestamp())
-    vulkan_memory_event_row.timestamp = vulkan_memory_event.timestamp();
-  if (vulkan_memory_event.has_pid()) {
-    vulkan_memory_event_row.upid =
-        context_->process_tracker->GetOrCreateProcess(
-            vulkan_memory_event.pid());
-  }
+  vulkan_memory_event_row.source_iid =
+      *(context_->vulkan_memory_tracker->FindSourceString(
+          static_cast<uint64_t>(vulkan_memory_event.source())));
+  vulkan_memory_event_row.type_iid =
+      *(context_->vulkan_memory_tracker->FindTypeString(
+          static_cast<uint64_t>(vulkan_memory_event.type())));
+  vulkan_memory_event_row.timestamp = vulkan_memory_event.timestamp();
+  vulkan_memory_event_row.upid =
+      context_->process_tracker->GetOrCreateProcess(vulkan_memory_event.pid());
+
   if (vulkan_memory_event.has_device())
     vulkan_memory_event_row.device =
         static_cast<int64_t>(vulkan_memory_event.device());
@@ -435,7 +426,9 @@ void GraphicsEventParser::ParseVulkanMemoryEvent(ConstBytes blob) {
   if (vulkan_memory_event.has_caller_iid()) {
     vulkan_memory_event_row.caller_iid =
         *(context_->vulkan_memory_tracker->FindString(
-            static_cast<uint64_t>(vulkan_memory_event.caller_iid())));
+            static_cast<uint64_t>(vulkan_memory_event.caller_iid()),
+            &intern_lookup,
+            VulkanMemoryTracker::InternedStringType::kFunctionName));
   }
   if (vulkan_memory_event.has_object_handle())
     vulkan_memory_event_row.object_handle =
@@ -447,7 +440,12 @@ void GraphicsEventParser::ParseVulkanMemoryEvent(ConstBytes blob) {
     vulkan_memory_event_row.memory_size =
         static_cast<int64_t>(vulkan_memory_event.memory_size());
 
-  UpdateVulkanMemoryAllocationCounters(&vulkan_memory_event_row);
+  UpdateVulkanMemoryAllocationCounters(
+      vulkan_memory_event.timestamp(), vulkan_memory_event_row.upid.value(),
+      vulkan_memory_event.source(), vulkan_memory_event.type(),
+      vulkan_memory_event.has_memory_size()
+          ? static_cast<uint32_t>(vulkan_memory_event.memory_size())
+          : 0);
 
   auto row_id =
       context_->storage->mutable_vulkan_memory_allocations_table()->Insert(
@@ -456,25 +454,35 @@ void GraphicsEventParser::ParseVulkanMemoryEvent(ConstBytes blob) {
   if (vulkan_memory_event.has_annotations()) {
     auto global_row_id =
         TraceStorage::CreateRowId(TableId::kVulkanMemoryAllocation, row_id);
-    for (auto itt = vulkan_memory_event.annotations(); itt; ++itt) {
-      protos::pbzero::VulkanMemoryEventAnnotation::Decoder annotation(*itt);
-      auto annotation_id =
-          *(context_->vulkan_memory_tracker->FindString(annotation.key_iid()));
+
+    for (auto it = vulkan_memory_event.annotations(); it; ++it) {
+      protos::pbzero::VulkanMemoryEventAnnotation::Decoder annotation(*it);
+
+      auto key_iid =
+          context_->vulkan_memory_tracker
+              ->FindString(
+                  annotation.key_iid(), &intern_lookup,
+                  VulkanMemoryTracker::InternedStringType::kVulkanMemoryKey)
+              .value();
+
       if (annotation.has_int_value()) {
         context_->args_tracker->AddArg(
-            global_row_id, annotation_id, annotation_id,
+            global_row_id, key_iid, key_iid,
             Variadic::Integer(annotation.int_value()));
-
       } else if (annotation.has_double_value()) {
         context_->args_tracker->AddArg(
-            global_row_id, annotation_id, annotation_id,
+            global_row_id, key_iid, key_iid,
             Variadic::Real(annotation.double_value()));
 
       } else if (annotation.has_string_iid()) {
-        context_->args_tracker->AddArg(
-            global_row_id, annotation_id, annotation_id,
-            Variadic::String(*(context_->vulkan_memory_tracker->FindString(
-                annotation.string_iid()))));
+        auto string_iid =
+            context_->vulkan_memory_tracker
+                ->FindString(
+                    annotation.string_iid(), &intern_lookup,
+                    VulkanMemoryTracker::InternedStringType::kVulkanMemoryKey)
+                .value();
+        context_->args_tracker->AddArg(global_row_id, key_iid, key_iid,
+                                       Variadic::String(string_iid.id));
       }
     }
   }
