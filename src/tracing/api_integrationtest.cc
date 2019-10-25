@@ -24,9 +24,12 @@
 #include <vector>
 
 #include "perfetto/tracing.h"
+#include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/test_event.pbzero.h"
 #include "protos/perfetto/trace/trace.pb.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "protos/perfetto/trace/track_event/log_message.pbzero.h"
+#include "protos/perfetto/trace/track_event/source_location.pbzero.h"
 #include "test/gtest_and_gmock.h"
 
 // Deliberately not pulling any non-public perfetto header to spot accidental
@@ -615,6 +618,132 @@ TEST_F(PerfettoApiTest, TrackEventConcurrentSessions) {
   EXPECT_THAT(trace2, HasSubstr("Session2_First"));
   EXPECT_THAT(trace2, HasSubstr("Session2_Second"));
   EXPECT_THAT(trace2, Not(HasSubstr("Session2_Third")));
+}
+
+TEST_F(PerfettoApiTest, TrackEventTypedArgs) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("foo");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_BEGIN("foo", "EventWithTypedArg",
+                    [&](perfetto::TrackEventContext* ctx) {
+                      auto log = ctx->track_event()->set_log_message();
+                      log->set_source_location_iid(1);
+                      log->set_body_iid(2);
+                    });
+  TRACE_EVENT_END("foo");
+
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  std::string trace(raw_trace.data(), raw_trace.size());
+
+  perfetto::protos::Trace parsed_trace;
+  ASSERT_TRUE(
+      parsed_trace.ParseFromArray(raw_trace.data(), int(raw_trace.size())));
+
+  bool found_log = false;
+  for (const auto& packet : parsed_trace.packet()) {
+    if (!packet.has_track_event())
+      continue;
+    const auto& track_event = packet.track_event();
+    if (track_event.type() != perfetto::protos::TrackEvent::TYPE_SLICE_BEGIN)
+      continue;
+
+    EXPECT_TRUE(track_event.has_log_message());
+    const auto& log = track_event.log_message();
+    EXPECT_EQ(1u, log.source_location_iid());
+    EXPECT_EQ(2u, log.body_iid());
+    found_log = true;
+  }
+  EXPECT_TRUE(found_log);
+}
+
+TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterning) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("foo");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  struct Entry {
+    uint64_t iid;
+    std::string value;
+    bool was_emitted;
+  };
+
+  struct MyState : public perfetto::TrackEventCustomIncrementalState {
+    Entry LookupSourceLocation(const std::string& value) {
+      return Entry{++counter, value, false};
+    }
+
+    Entry LookupBody(const std::string& value) {
+      return Entry{++counter, value, false};
+    }
+
+    uint64_t counter = {};
+  };
+
+  TRACE_EVENT_BEGIN(
+      "foo", "EventWithState", [&](perfetto::TrackEventContext* ctx) {
+        auto state = ctx->GetIncrementalState<MyState>("my_state");
+        auto location = state->LookupSourceLocation("my_location");
+        auto body = state->LookupBody("my_body");
+
+        auto log = ctx->track_event()->set_log_message();
+        log->set_source_location_iid(location.iid);
+        log->set_body_iid(body.iid);
+
+        // Interned data must be written after the track event.
+        if (!location.was_emitted) {
+          auto loc = ctx->interned_data()->add_source_locations();
+          loc->set_iid(location.iid);
+          loc->set_file_name(location.value.c_str());
+        }
+        if (!body.was_emitted) {
+          auto loc = ctx->interned_data()->add_source_locations();
+          loc->set_iid(body.iid);
+          loc->set_file_name(body.value.c_str());
+        }
+      });
+  TRACE_EVENT_END("foo");
+
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  std::string trace(raw_trace.data(), raw_trace.size());
+
+  perfetto::protos::Trace parsed_trace;
+  ASSERT_TRUE(
+      parsed_trace.ParseFromArray(raw_trace.data(), int(raw_trace.size())));
+
+  bool found_log = false;
+  for (const auto& packet : parsed_trace.packet()) {
+    if (!packet.has_track_event())
+      continue;
+    const auto& track_event = packet.track_event();
+    if (track_event.type() != perfetto::protos::TrackEvent::TYPE_SLICE_BEGIN)
+      continue;
+
+    EXPECT_TRUE(track_event.has_log_message());
+    const auto& log = track_event.log_message();
+    EXPECT_EQ(1u, log.source_location_iid());
+    EXPECT_EQ(2u, log.body_iid());
+    found_log = true;
+  }
+  EXPECT_TRUE(found_log);
 }
 
 TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
