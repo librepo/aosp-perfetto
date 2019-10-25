@@ -49,7 +49,7 @@ std::vector<protos::TracePacket> ProfileRuntime(std::string app_name) {
   helper.WaitForConsumerConnect();
 
   TraceConfig trace_config;
-  trace_config.add_buffers()->set_size_kb(10 * 1024);
+  trace_config.add_buffers()->set_size_kb(20 * 1024);
   trace_config.set_duration_ms(6000);
 
   auto* ds_config = trace_config.add_data_sources()->mutable_config();
