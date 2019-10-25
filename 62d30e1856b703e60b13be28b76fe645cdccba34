@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12d83828_1d173127",
+        "filename": "tools/run_test_like_ci",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-25T10:18:55Z",
+      "side": 1,
+      "message": "Do you think we should default to `podman` if it is found on PATH?\n\nI\u0027ve been running the cross-compilation tests locally with podman and haven\u0027t had any issues.",
+      "revId": "62d30e1856b703e60b13be28b76fe645cdccba34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
