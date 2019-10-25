@@ -22,6 +22,30 @@
       "revId": "ce0e396860f7c7ab81c6395ea07b825b3170a742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "311bdc7f_00b06d38",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-25T10:46:25Z",
+      "side": 1,
+      "message": "Good point",
+      "parentUuid": "db605428_a2fe3f95",
+      "range": {
+        "startLine": 183,
+        "startChar": 29,
+        "endLine": 183,
+        "endChar": 48
+      },
+      "revId": "ce0e396860f7c7ab81c6395ea07b825b3170a742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
