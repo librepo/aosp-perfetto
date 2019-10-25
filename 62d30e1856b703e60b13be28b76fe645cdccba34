@@ -34,6 +34,24 @@
       "revId": "62d30e1856b703e60b13be28b76fe645cdccba34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c4191b0_deb9d731",
+        "filename": "tools/run_test_like_ci",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-25T14:12:12Z",
+      "side": 1,
+      "message": "`podman` is just `docker` but runs without root permissions, safely. This would help me out a lot but happy to remove it.",
+      "parentUuid": "739ba876_e1bd26c5",
+      "revId": "62d30e1856b703e60b13be28b76fe645cdccba34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
