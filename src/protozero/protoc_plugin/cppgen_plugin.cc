@@ -402,8 +402,8 @@ void CppObjGenerator::GenClassDecl(const Descriptor* msg, Printer* p) const {
                GetCppType(field, false), "n", field->lowercase_name());
       p->Print("void clear_$n$() { $n$_.clear(); }\n", "n",
                field->lowercase_name());
-      p->Print("$t$* add_$n$() { $n$_.emplace_back(); return &$n$_.back(); }\n",
-               "t", GetCppType(field, false), "n", field->lowercase_name());
+      p->Print("$t$* add_$n$();\n", "t", GetCppType(field, false), "n",
+               field->lowercase_name());
     }
   }
   p->Outdent();
@@ -460,6 +460,21 @@ void CppObjGenerator::GenClassDef(const Descriptor* msg, Printer* p) const {
   p->Print(";");
   p->Outdent();
   p->Print("\n}\n\n");
+
+  // Generate Accessor Definitons for repeated field,
+  // worksaround incomplete type error with MSSTL.
+  for (int i = 0; i < msg->field_count(); i++) {
+    const FieldDescriptor* field = msg->field(i);
+    if (field->is_repeated()) {
+      p->Print("$t$* $n$::add_$p$() {\n", "t", GetCppType(field, false), "n",
+               full_name, "p", field->lowercase_name());
+      p->Indent();
+      p->Print("$n$_.emplace_back();\n", "n", field->lowercase_name());
+      p->Print("return &$n$_.back();\n", "n", field->lowercase_name());
+      p->Outdent();
+      p->Print("}\n\n");
+    }
+  }
 
   std::string proto_type = GetFullName(msg, true);
 
