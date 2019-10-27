@@ -456,6 +456,38 @@ function downloadTrace(e: Event) {
 }
 
 
+const TogglePerfDebugButton: m.ClassComponent = {
+  view() {
+    return m(
+        'button',
+        {
+          onclick: () => globals.frontendLocalState.togglePerfDebug(),
+        },
+        m('i.material-icons',
+          {
+            title: 'Toggle Perf Debug Mode',
+          },
+          'assessment'));
+  }
+};
+
+const SidebarFooter: m.Component = {
+  view() {
+    let cssClass = '';
+    let title = 'Number of pending SQL queries';
+    if (false /*globals.state.hasHttpRpcEngine*/) {
+      cssClass = '.accelerated';
+      title += '\nNative Query Accelerator ENABLED';
+    }
+    const children = [
+      m(TogglePerfDebugButton),
+      m(`.num-queued-queries${cssClass}`, {title}, globals.numQueuedQueries),
+    ];
+    return m('.sidebar-footer', children);
+  }
+};
+
+
 export class Sidebar implements m.ClassComponent {
   view() {
     const vdomSections = [];
@@ -542,6 +574,12 @@ export class Sidebar implements m.ClassComponent {
                 'menu')),
             ),
         m('input[type=file]', {onchange: onInputElementFileSelectionChanged}),
-        m('.sidebar-content', ...vdomSections));
+        m('.sidebar-scroll',
+          m(
+              '.sidebar-scroll-container',
+              ...vdomSections,
+              m(SidebarFooter),
+              )),
+    );
   }
 }

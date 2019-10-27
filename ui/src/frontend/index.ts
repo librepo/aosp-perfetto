@@ -144,9 +144,9 @@ class FrontendApi {
     URL.revokeObjectURL(url);
   }
 
-  publishLoading(loading: boolean) {
-    globals.loading = loading;
-    globals.rafScheduler.scheduleRedraw();
+  publishLoading(numQueuedQueries: number) {
+    globals.numQueuedQueries = numQueuedQueries;
+    globals.rafScheduler.scheduleFullRedraw();
   }
 
   // For opening JSON/HTML traces with the legacy catapult viewer.
