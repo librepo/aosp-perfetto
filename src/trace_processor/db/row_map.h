@@ -215,11 +215,12 @@ class RowMap {
     switch (mode_) {
       case Mode::kRange: {
         bit_vector_.Resize(start_idx_, false);
-        for (uint32_t i = start_idx_; i < end_idx_; ++i) {
-          if (p(i))
+        for (uint32_t i = start_idx_; i < end_idx_; i++) {
+          if (p(i)) {
             bit_vector_.AppendFalse();
-          else
+          } else {
             bit_vector_.AppendTrue();
+          }
         }
         *this = RowMap(std::move(bit_vector_));
         break;

@@ -1405,7 +1405,8 @@ struct hash<
 
   result_type operator()(const argument_type& r) const {
     return std::hash<::perfetto::trace_processor::StringId>{}(r.name_id) ^
-           std::hash<int64_t>{}(r.mapping_row) ^ std::hash<int64_t>{}(r.rel_pc);
+           -std::hash<int64_t>{}(r.mapping_row) ^
+           std::hash<int64_t>{}(r.rel_pc);
   }
 };
 
