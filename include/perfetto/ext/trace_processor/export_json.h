@@ -17,27 +17,14 @@
 #ifndef INCLUDE_PERFETTO_EXT_TRACE_PROCESSOR_EXPORT_JSON_H_
 #define INCLUDE_PERFETTO_EXT_TRACE_PROCESSOR_EXPORT_JSON_H_
 
-#include <stdio.h>
-
-#include <functional>
+#include <string>
 
 #include "perfetto/base/export.h"
 #include "perfetto/trace_processor/status.h"
 
 namespace perfetto {
 namespace trace_processor {
-
-class TraceProcessor;
-
 namespace json {
-
-using ArgumentNameFilterPredicate = std::function<bool(const char* arg_name)>;
-using ArgumentFilterPredicate =
-    std::function<bool(const char* category_group_name,
-                       const char* event_name,
-                       ArgumentNameFilterPredicate*)>;
-using MetadataFilterPredicate = std::function<bool(const char* metadata_name)>;
-using LabelFilterPredicate = std::function<bool(const char* label_name)>;
 
 class PERFETTO_EXPORT OutputWriter {
  public:
@@ -47,13 +34,13 @@ class PERFETTO_EXPORT OutputWriter {
   virtual util::Status AppendString(const std::string&) = 0;
 };
 
-// Public for Chrome. Exports the trace loaded in TraceProcessor to json,
-// applying argument, metadata and label filtering using the callbacks.
-util::Status PERFETTO_EXPORT ExportJson(TraceProcessor*,
-                                        OutputWriter*,
-                                        ArgumentFilterPredicate = nullptr,
-                                        MetadataFilterPredicate = nullptr,
-                                        LabelFilterPredicate = nullptr);
+using ArgumentNameFilterPredicate = std::function<bool(const char* arg_name)>;
+using ArgumentFilterPredicate =
+    std::function<bool(const char* category_group_name,
+                       const char* event_name,
+                       ArgumentNameFilterPredicate*)>;
+using MetadataFilterPredicate = std::function<bool(const char* metadata_name)>;
+using LabelFilterPredicate = std::function<bool(const char* label_name)>;
 
 }  // namespace json
 }  // namespace trace_processor

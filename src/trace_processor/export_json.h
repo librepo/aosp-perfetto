@@ -30,7 +30,7 @@ namespace json {
 // Export trace to a file stream in json format.
 util::Status ExportJson(const TraceStorage*, FILE* output);
 
-// For testing.
+// Export trace to an OutputWriter in json format, optionally applying filters.
 util::Status ExportJson(const TraceStorage* storage,
                         OutputWriter*,
                         ArgumentFilterPredicate = nullptr,
