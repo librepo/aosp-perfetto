@@ -22,6 +22,30 @@
       "revId": "613d38c21ca2f1d489da3d9b6fd3e30c62da83b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2880300_72d325c0",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-10-28T11:40:41Z",
+      "side": 1,
+      "message": "I don\u0027t think it made it simpler when you take into account groups and whether they are open etc. I do think there is room for improvement here but it can be a future CL.",
+      "parentUuid": "00db66ef_70a6e35a",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 57
+      },
+      "revId": "613d38c21ca2f1d489da3d9b6fd3e30c62da83b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
