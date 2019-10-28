@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dfe4776_9fc98ff9",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-28T15:56:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure this meets the contract of onMouseClick? If we click in thumbnail mode we can never had selected anything so should always return true here (and probably reset this.clickedCallsite to undefined)",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 46
+      },
+      "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad4dfff_e6f366aa",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-28T15:56:34Z",
+      "side": 1,
+      "message": "nit: isThumbnail",
+      "range": {
+        "startLine": 331,
+        "startChar": 18,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f413814d_3c3db547",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-28T15:56:34Z",
+      "side": 1,
+      "message": "nit: isThumbnail\n\nOtherwise sounds like this variable has the thumbnail as an image.",
+      "range": {
+        "startLine": 332,
+        "startChar": 9,
+        "endLine": 332,
+        "endChar": 18
+      },
+      "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d56f6ee_f3613f8c",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-28T15:56:34Z",
+      "side": 1,
+      "message": "This state would ideally live in the track config, so it is preserved over permalink",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

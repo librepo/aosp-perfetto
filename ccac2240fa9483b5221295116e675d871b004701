@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "fa7b4d8f_0910fc66",
+        "filename": "ui/src/tracks/heap_profile/frontend.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-28T15:56:34Z",
+      "side": 1,
+      "message": "Ah, in this case the dependancy should go the other way round. Ideally\n\nsrc/track/foo can depend on src/frontend\n\nbut\n\nsrc/frontend should not depend on src/track/foo\n\nCan we move this into flamechart.ts?",
+      "parentUuid": "3cd681b7_5b716c4e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "ccac2240fa9483b5221295116e675d871b004701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20a5a2f6_8907255e",
         "filename": "ui/src/tracks/heap_profile/frontend.ts",
         "patchSetId": 6
