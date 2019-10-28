@@ -237,4 +237,16 @@ if (build_with_chromium) {
       "include/perfetto/trace_processor",
     ]
   }
+  component("libtrack_event_to_json") {
+    public_configs = [ "gn:public_config" ]
+    deps = [
+      "src/trace_processor:track_event_to_json",
+    ]
+    configs -= [ "//build/config/compiler:chromium_code" ]
+    configs += [ "//build/config/compiler:no_chromium_code" ]
+    public_deps = [
+      "include/perfetto/ext/trace_processor:track_event_to_json",
+      "include/perfetto/trace_processor:basic_types",
+    ]
+  }
 }
