@@ -18,43 +18,49 @@ COMMON_DEPS := Makefile *.py
 GCE_LOCAL_STARTUP_SCRIPT := worker/gce-startup-script.sh
 SCRIPT_HASH := $(shell git hash-object ${GCE_LOCAL_STARTUP_SCRIPT} | cut -c 1-8)
 GCE_STARTUP_SCRIPT := gs://perfetto/ci/worker-startup-script/${SCRIPT_HASH}
-
+BUILDER=docker
 
 help:
-	@echo "build:              Builds the worker and sandbox Docker containers"
+	@echo "build:              Builds the worker and sandbox containers"
 	@echo "push:               Pushes the containers to the registry"
 	@echo "deploy-controller:  Deploys and restarts the controller"
 	@echo "deploy-frontend:    Deploys and restarts the controller"
-	@echo "stop-workers:       Stops the whole workers GCE instace group"
-	@echo "start-workers:      Starts the whole workers GCE instace group"
-	@echo "restart-workers:    Restarts the whole workers GCE instace group"
+	@echo "stop-workers:       Stops the whole workers GCE instance group"
+	@echo "start-workers:      Starts the whole workers GCE instance group"
+	@echo "restart-workers:    Restarts the whole workers GCE instance group"
 
+build: ${WORKER_IMG} ${SANDBOX_IMG}
 
-build: .deps/build-worker .deps/build-sandbox
+${WORKER_IMG}: .deps/build-worker
+
+${SANDBOX_IMG}: .deps/build-sandbox
 
 push: build
-	docker push ${WORKER_IMG}
-	docker push ${SANDBOX_IMG}
+	${BUILDER} push ${WORKER_IMG}
+	${BUILDER} push ${SANDBOX_IMG}
 
 clean:
 	rm -rf .deps
 
-.deps/build-worker: worker/* ${COMMON_DEPS}
+.deps:
+	mkdir .deps
+
+.deps/build-worker: .deps worker/* ${COMMON_DEPS}
 	mkdir -p worker/tmp
 	cp -a config.py common_utils.py worker/tmp/
-	docker build --rm --force-rm -t ${WORKER_IMG} worker
+	${BUILDER} build --rm --force-rm -t ${WORKER_IMG} worker
 	rm -rf worker/tmp/
 	touch $@
 
-.deps/build-sandbox: sandbox/* ${COMMON_DEPS}
-	docker build --rm --force-rm -t ${SANDBOX_IMG} sandbox
+.deps/build-sandbox: .deps sandbox/* ${COMMON_DEPS}
+	${BUILDER} build --rm --force-rm -t ${SANDBOX_IMG} sandbox
 	touch $@
 
-.deps/upload-startup-script: ${GCE_LOCAL_STARTUP_SCRIPT} ${COMMON_DEPS}
+.deps/upload-startup-script: .deps ${GCE_LOCAL_STARTUP_SCRIPT} ${COMMON_DEPS}
 	gsutil -q cp -a public-read ${GCE_LOCAL_STARTUP_SCRIPT} ${GCE_STARTUP_SCRIPT}
 	touch $@
 
-.deps/gce-template: ${COMMON_DEPS} .deps/upload-startup-script
+.deps/gce-template: .deps ${COMMON_DEPS} .deps/upload-startup-script
 	gcloud compute --quiet --project=$(PROJECT) \
 		instance-templates delete --quiet ${GCE_TEMPLATE} || true
 	gcloud compute --quiet --project=$(PROJECT) \
@@ -129,4 +135,4 @@ cli:
 								"https://www.googleapis.com/auth/datastore"]'
 
 
-.PHONY: build push stop-workers start-workers deploy-controller deploy-frontend
+.PHONY: build ${WORKER_IMG} ${SANDBOX_IMG} push stop-workers start-workers deploy-controller deploy-frontend
