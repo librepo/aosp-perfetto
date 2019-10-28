@@ -20,6 +20,7 @@ import {ConvertTrace, ConvertTraceToPprof} from '../controller/trace_converter';
 import {
   AdbRecordingTarget,
   createEmptyState,
+  EngineMode,
   LogsPagination,
   OmniboxState,
   RecordConfig,
@@ -75,6 +76,7 @@ export const StateActions = {
     state.engines[id] = {
       id,
       ready: false,
+      mode: state.defaultEngineMode,
       source: args.file,
     };
     state.route = `/viewer`;
@@ -86,6 +88,7 @@ export const StateActions = {
     state.engines[id] = {
       id,
       ready: false,
+      mode: state.defaultEngineMode,
       source: args.buffer,
     };
     state.route = `/viewer`;
@@ -97,6 +100,7 @@ export const StateActions = {
     state.engines[id] = {
       id,
       ready: false,
+      mode: state.defaultEngineMode,
       source: args.url,
     };
     state.route = `/viewer`;
@@ -244,9 +248,23 @@ export const StateActions = {
         trackGroup.collapsed = !trackGroup.collapsed;
       },
 
-  setEngineReady(state: StateDraft, args: {engineId: string; ready: boolean}):
+  setDefaultEngineMode(state: StateDraft, args: {mode: EngineMode}): void {
+    state.defaultEngineMode = args.mode;
+  },
+
+  setEngineReady(state: StateDraft, args: {engineId: string; ready: boolean, mode: EngineMode}):
       void {
         state.engines[args.engineId].ready = args.ready;
+        state.engines[args.engineId].mode = args.mode;
+      },
+
+  setEngineFailed(state: StateDraft, args: {mode: EngineMode; failure: string}):
+      void {
+        for (const key of Object.keys(state.engines)) {
+          if (state.engines[key].mode === args.mode) {
+            state.engines[key].failed = args.failure;
+          }
+        }
       },
 
   createPermalink(state: StateDraft, _: {}): void {

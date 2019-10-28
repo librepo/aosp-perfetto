@@ -32,6 +32,8 @@ export type VisibleState =
 export type SelectedTimeRange =
     Timestamped<{startSec?: number; endSec?: number;}>;
 
+export type EngineMode = 'WASM'|'HTTP+RPC';
+
 export const MAX_TIME = 180;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
@@ -56,7 +58,9 @@ export interface TrackGroupState {
 
 export interface EngineConfig {
   id: string;
+  mode: EngineMode;
   ready: boolean;
+  failed?: string;  // If defined the engine has crashed with the given message.
   source: string|File|ArrayBuffer;
 }
 
@@ -169,6 +173,7 @@ export interface State {
   /**
    * Open traces.
    */
+  defaultEngineMode: EngineMode;
   engines: ObjectById<EngineConfig>;
   traceTime: TraceTime;
   trackGroups: ObjectById<TrackGroupState>;
@@ -362,6 +367,7 @@ export function createEmptyState(): State {
   return {
     route: null,
     nextId: 0,
+    defaultEngineMode: 'WASM',
     engines: {},
     traceTime: {...defaultTraceTime},
     tracks: {},
