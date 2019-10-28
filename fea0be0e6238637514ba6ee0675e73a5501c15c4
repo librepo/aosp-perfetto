@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36512f8d_ff47cef9",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-28T17:58:06Z",
+      "side": 1,
+      "message": "For reseting, we want to retain clicked state so when user maximize it, they don\u0027t loose previous state. WDYT?",
+      "parentUuid": "9dfe4776_9fc98ff9",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 46
+      },
+      "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ad4dfff_e6f366aa",
         "filename": "ui/src/frontend/flamegraph.ts",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e99aa8_c2a1ce58",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-28T17:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad4dfff_e6f366aa",
+      "range": {
+        "startLine": 331,
+        "startChar": 18,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3a3af046_3ca076c7",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-28T17:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f413814d_3c3db547",
+      "range": {
+        "startLine": 332,
+        "startChar": 9,
+        "endLine": 332,
+        "endChar": 18
+      },
+      "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d56f6ee_f3613f8c",
         "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6638442_2ebb30de",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-28T17:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d56f6ee_f3613f8c",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "fea0be0e6238637514ba6ee0675e73a5501c15c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
