@@ -22,6 +22,30 @@
       "revId": "c88e33cc86f6b6ce6c0c0248e01a51a3b1132359",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd10a36_5ed6c15a",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-10-28T11:26:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1471ae8e_63eb18a5",
+      "range": {
+        "startLine": 120,
+        "startChar": 30,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "c88e33cc86f6b6ce6c0c0248e01a51a3b1132359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
