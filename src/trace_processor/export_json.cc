@@ -979,17 +979,6 @@ util::Status ExportJson(const TraceStorage* storage,
   return util::OkStatus();
 }
 
-util::Status ExportJson(TraceProcessor* tp,
-                        OutputWriter* output,
-                        ArgumentFilterPredicate argument_filter,
-                        MetadataFilterPredicate metadata_filter,
-                        LabelFilterPredicate label_filter) {
-  const TraceStorage* storage =
-      reinterpret_cast<TraceProcessorImpl*>(tp)->context()->storage.get();
-  return ExportJson(storage, output, argument_filter, metadata_filter,
-                    label_filter);
-}
-
 util::Status ExportJson(const TraceStorage* storage, FILE* output) {
   FileWriter writer(output);
   return ExportJson(storage, &writer, nullptr, nullptr, nullptr);
