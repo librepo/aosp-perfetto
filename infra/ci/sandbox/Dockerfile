@@ -26,7 +26,10 @@ RUN set -ex; \
     apt-get -y install python git curl sudo lz4 tar ccache tini libpulse0 \
                        libgl1 libxml2 libc6-dev-i386 libtinfo5 gnupg2 \
                        pkg-config zip g++ zlib1g-dev unzip python3; \
-    apt-get -y -t testing install gcc-7 g++-7 clang; \
+    apt-get -y -t testing install gcc-7 g++-7 \
+                                  gcc-9 g++-9 \
+                                  gcc-9-aarch64-linux-gnu \
+                                  g++-9-aarch64-linux-gnu clang; \
     curl https://bootstrap.pypa.io/get-pip.py | python -; \
     pip install --quiet protobuf; \
     curl -LO https://github.com/bazelbuild/bazel/releases/download/0.29.1/bazel-0.29.1-installer-linux-x86_64.sh; \
@@ -35,6 +38,7 @@ RUN set -ex; \
     rm bazel-*-installer-linux-x86_64.sh; \
     bazel version; \
     useradd -d /ci/ramdisk perfetto; \
+    apt-get -y autoremove; \
     rm -rf /var/lib/apt/lists/* /usr/share/man/* /usr/share/doc/*;
 
 COPY testrunner.sh /ci/testrunner.sh

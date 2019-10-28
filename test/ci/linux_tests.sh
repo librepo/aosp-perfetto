@@ -19,6 +19,10 @@ source $(dirname ${BASH_SOURCE[0]})/common.sh
 tools/gn gen ${OUT_PATH} --args="${PERFETTO_TEST_GN_ARGS}" --check
 tools/ninja -C ${OUT_PATH} ${PERFETTO_TEST_NINJA_ARGS}
 
+if tools/gn args --short --list=target_cpu ${OUT_PATH} | grep -q arm; then
+  exit 0
+fi
+
 # Run the tests
 
 ${OUT_PATH}/perfetto_unittests
