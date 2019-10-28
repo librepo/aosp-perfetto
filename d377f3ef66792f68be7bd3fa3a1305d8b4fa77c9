@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d5112f9_46f6bcb6",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-28T10:48:57Z",
+      "side": 0,
+      "message": "moving this stuff to tracing_controller.ts as it seems used only there.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "d377f3ef66792f68be7bd3fa3a1305d8b4fa77c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
