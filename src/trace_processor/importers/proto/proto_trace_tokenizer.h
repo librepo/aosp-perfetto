@@ -25,7 +25,6 @@
 #include "src/trace_processor/chunked_trace_reader.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/trace_blob_view.h"
-#include "src/trace_processor/trace_processor_impl.h"
 
 namespace protozero {
 struct ConstBytes;
@@ -51,12 +50,13 @@ class ProtoTraceTokenizer : public ChunkedTraceReader {
   // ChunkedTraceReader implementation.
   util::Status Parse(std::unique_ptr<uint8_t[]>, size_t size) override;
 
+  util::Status ParsePacket(TraceBlobView);
+
  private:
   using ConstBytes = protozero::ConstBytes;
   util::Status ParseInternal(std::unique_ptr<uint8_t[]> owned_buf,
                              uint8_t* data,
                              size_t size);
-  util::Status ParsePacket(TraceBlobView);
   util::Status ParseClockSnapshot(ConstBytes blob, uint32_t seq_id);
   void HandleIncrementalStateCleared(
       const protos::pbzero::TracePacket::Decoder&);

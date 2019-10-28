@@ -78,9 +78,6 @@
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/metrics/metrics.h"
 #include "src/trace_processor/metrics/sql_metrics.h"
-
-#include "protos/perfetto/metrics/android/mem_metric.pbzero.h"
-#include "protos/perfetto/metrics/metrics.pbzero.h"
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
