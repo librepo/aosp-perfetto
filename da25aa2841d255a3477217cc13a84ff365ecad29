@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b5dc4a23_855129db",
+        "filename": "infra/ci/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-29T13:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6354b0f_cdae30b2",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "da25aa2841d255a3477217cc13a84ff365ecad29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77b2283c_aabba266",
         "filename": "infra/ci/config.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c8529f6a_d8950a2d",
+        "filename": "infra/ci/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-29T13:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b2283c_aabba266",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 15
+      },
+      "revId": "da25aa2841d255a3477217cc13a84ff365ecad29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "367e18cb_ea2bd749",
         "filename": "test/ci/linux_tests.sh",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "da25aa2841d255a3477217cc13a84ff365ecad29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c4059b1_9ef9cae4",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-29T13:31:03Z",
+      "side": 1,
+      "message": "Sure can :)",
+      "parentUuid": "367e18cb_ea2bd749",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "da25aa2841d255a3477217cc13a84ff365ecad29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
