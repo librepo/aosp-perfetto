@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cae3e17b_d7cf7f3c",
+        "filename": "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "uint64 should be fine for iids, I think that\u0027s what we use everywhere else.",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a5f958_d638e5fc",
+        "filename": "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "same :)",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869cff8c_da54461c",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "nit: why not pass the enum type, i.e. protos::pbzero::VulkanMemoryEvent::Source? (same for |type|)",
+      "range": {
+        "startLine": 329,
+        "startChar": 63,
+        "endLine": 329,
+        "endChar": 70
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9092c2ab_320636e5",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "btw, you can access these enum values as protos::pbzero::VulkanMemoryEvent::HOST (and ::CREATE etc.) as well, I believe\n\ntogether with a \"using protos::pbzero::VulkanMemoryEvent;\" in the .cc, that might save you some chars here :)",
+      "range": {
+        "startLine": 332,
+        "startChar": 32,
+        "endLine": 332,
+        "endChar": 61
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62535d2_e2945f6f",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "I wouldn\u0027t suffix these column names with \"_iid\" (or \"_id\"), since they are really string-value columns in trace processor. Basically, because you declare the column as \"StringPool::Id\" type, the SQL layer will automatically return the string values referenced by the StringPool::Ids when you query for the column\u0027s data.\n\nSame for the type_iid and caller_iid columns.",
+      "range": {
+        "startLine": 408,
+        "startChar": 26,
+        "endLine": 408,
+        "endChar": 36
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80ed8511_ecc48512",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "nit: you could just use \"vulkan_memory_event.memory_size()\" here - since it defaults to 0 if unspecified.",
+      "range": {
+        "startLine": 446,
+        "startChar": 6,
+        "endLine": 448,
+        "endChar": 13
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ebd2e6_de6ffcd7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "nit: key_id - iids are proto-level, StringPool uses just \"id\". You\u0027re \"converting\" the iid into a StringPool::Id.",
+      "range": {
+        "startLine": 461,
+        "startChar": 11,
+        "endLine": 461,
+        "endChar": 18
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5576ab4c_de75ec36",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "nit: string_id",
+      "range": {
+        "startLine": 478,
+        "startChar": 13,
+        "endLine": 478,
+        "endChar": 23
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3404478_5674f598",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "nit: add \"sequence_state_generation\" since that\u0027s otherwise unclear from the signature",
+      "range": {
+        "startLine": 42,
+        "startChar": 58,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b40364a_23ad028a",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "nit: same for these integer arguments. (UniquePid / PacketSequenceState etc are obvious, but the integer types on their own don\u0027t indicate what data should be passed)",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c13b79_3ff3651e",
+        "filename": "src/trace_processor/vulkan_memory_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "Is there a reason why you don\u0027t use kNullStringId instead of empty strings?",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4508444a_1b5a251a",
+        "filename": "src/trace_processor/vulkan_memory_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "I don\u0027t think you ever return nullopt, so why not just return StringId instead of base::Optional\u003cStringId\u003e?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa5bc84f_78c2efd0",
+        "filename": "src/trace_processor/vulkan_memory_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "!strview expands to !strview.has_value(), so both of these conditions check for the same thing right now.\n\nFWIW, this really shouldn\u0027t happen anyway, since invalid iids are already handled by LookupInternedMessage().",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9b0800_b0a8075d",
+        "filename": "src/trace_processor/vulkan_memory_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "you could probably just return a base::StringView here and get rid of the base::Optional, since you could use an invalid base::StringView() to denote \"not found\" -- then you only have to check for (!strview-\u003edata()) in the callsite.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 32
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d610a8_58f3bf83",
+        "filename": "src/trace_processor/vulkan_memory_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "I dunno if you really gain much by the indirection via InternedStringType (and maybe even InternLookup). It feels a bit more complicated than it needs to be :)\n\nEssentially, all you want to achieve here (AFAICT) is replace kNullStringId with an empty string. Can we simplify this to:\n\n  template \u003cuint32_t FieldId\u003e\n  StringId GetInternedString(SequenceState* state, size_t generation, uint64_t iid) {\n    auto* decoder \u003d state-\u003eLookupInternedMessage\u003c\n        FieldId, protos::pbzero::InternedString\u003e(sequence_state_generation, iid);\n    if (!decoder)\n      return empty_;  // Or kNullStringId maybe? Not sure what you want here.\n    return context_-\u003estorage-\u003eInternString(decoder.str());\n  }\n\nThere wouldn\u0027t be any need for the StringView, base::Optional\u003c\u003e, converting from the FieldId to InternedStringType, or additional error handling - LookupInternedMessage does this for you :)\n\nThe callsite would then pass the FieldId instead:\n\n  vulkan_memory_event_row.caller_iid \u003d\n      context_-\u003evulkan_memory_tracker-\u003e\n            GetInternedString\u003cInternedData::kFunctionNamesFieldNumber\u003e(\n                sequence_state, sequence_state_generation,\n                static_cast\u003cuint64_t\u003e(vulkan_memory_event.caller_iid());\n\nBut if you want to encapsulate the [sequence_state, sequence_state_generation] tuple into VulkanMemoryTraceker::InternLookup, that\u0027s fine, too. :)",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 3
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b21507e_b5f04af3",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-29T10:23:20Z",
+      "side": 1,
+      "message": "why the virtual inheritance rather than just defining the impl here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "f5cbbbe19c8d3824aa71e3c38ade4554841ab9f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
