@@ -460,9 +460,28 @@ const SidebarFooter: m.Component = {
   view() {
     let cssClass = '';
     let title = 'Number of pending SQL queries';
-    if (false /*globals.state.hasHttpRpcEngine*/) {
-      cssClass = '.accelerated';
-      title += '\nNative Query Accelerator ENABLED';
+    let label: string;
+    if (globals.state.defaultEngineMode === 'HTTP+RPC') {
+      cssClass = '.rpc';
+      label = 'RPC';
+      title += '\n(Query engine: native over HTTP+RPC)';
+    } else {
+      label = 'WSM';
+      title += '\n(Query engine: built-in WASM)';
+    }
+    for (const engine of Object.values(globals.state.engines)) {
+      if (engine.failed !== undefined) {
+        cssClass += '.failed';
+        title = 'Query engine crashed\n' + engine.failed;
+      }
+    }
+    let failed = false;
+    for (const engine of Object.values(globals.state.engines)) {
+      if (engine.failed !== undefined) {
+        cssClass += '.failed';
+        title = 'Query engine crashed\n' + engine.failed;
+        failed = true;
+      }
     }
     return m(
         '.sidebar-footer',
@@ -473,7 +492,10 @@ const SidebarFooter: m.Component = {
           m('i.material-icons',
             {title: 'Toggle Perf Debug Mode'},
             'assessment')),
-        m(`.num-queued-queries${cssClass}`, {title}, globals.numQueuedQueries),
+        m(`.num-queued-queries${cssClass}`,
+          {title},
+          m('div', label),
+          m('div', `${failed ? 'FAIL' : globals.numQueuedQueries}`)),
     );
   }
 };
@@ -566,7 +588,11 @@ export class Sidebar implements m.ClassComponent {
             ),
         m('input[type=file]', {onchange: onInputElementFileSelectionChanged}),
         m('.sidebar-scroll',
-          m('.sidebar-scroll-container', ...vdomSections, m(SidebarFooter))),
+          m(
+              '.sidebar-scroll-container',
+              ...vdomSections,
+              m(SidebarFooter),
+              )),
     );
   }
 }
