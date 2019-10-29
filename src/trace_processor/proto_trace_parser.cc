@@ -480,6 +480,10 @@ void ProtoTraceParser::ParseTracePacket(
         ts, packet.gpu_render_stage_event());
   }
 
+  if (packet.has_vulkan_api_event()) {
+    graphics_event_parser_->ParseVulkanApiEvent(packet.vulkan_api_event());
+  }
+
   if (packet.has_trace_config()) {
     ParseTraceConfig(packet.trace_config());
   }
