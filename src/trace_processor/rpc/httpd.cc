@@ -268,12 +268,12 @@ void HttpServer::HandleRequest(Client* client, const HttpRequest& req) {
     return HttpReply(client->sock.get(), "200 OK", headers);
   }
 
-  if (req.uri == "/notifyeof") {
+  if (req.uri == "/notify_eof") {
     trace_processor_rpc_.LoadTrace(nullptr, 0, /*eof=*/true);
     return HttpReply(client->sock.get(), "200 OK", headers);
   }
 
-  if (req.uri == "/rawquery") {
+  if (req.uri == "/raw_query") {
     PERFETTO_CHECK(req.body.size() > 0u);
     std::vector<uint8_t> response = trace_processor_rpc_.RawQuery(
         reinterpret_cast<const uint8_t*>(req.body.data()), req.body.size());
