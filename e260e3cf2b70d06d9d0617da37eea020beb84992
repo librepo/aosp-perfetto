@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02977b8e_7bdcbe5e",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-29T09:40:31Z",
+      "side": 1,
+      "message": "Yeah the chip. Added a todo. IMHO this should just go via the standard state at this point.",
+      "parentUuid": "85553ef9_ad64554e",
+      "range": {
+        "startLine": 149,
+        "startChar": 33,
+        "endLine": 149,
+        "endChar": 37
+      },
+      "revId": "e260e3cf2b70d06d9d0617da37eea020beb84992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50d93e2b_69356b3c",
         "filename": "ui/src/frontend/sidebar.ts",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e260e3cf2b70d06d9d0617da37eea020beb84992",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62fce51_d72509b2",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-29T09:40:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d93e2b_69356b3c",
+      "range": {
+        "startLine": 459,
+        "startChar": 31,
+        "endLine": 459,
+        "endChar": 45
+      },
+      "revId": "e260e3cf2b70d06d9d0617da37eea020beb84992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
