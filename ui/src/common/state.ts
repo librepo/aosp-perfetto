@@ -36,6 +36,17 @@ export const MAX_TIME = 180;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
+export class HttpRpcSource {
+  readonly traceName: string;
+  constructor(traceName: string) {
+    this.traceName = traceName;
+  }
+}
+
+export type EngineMode = 'NOT_INITIALIZED'|'WASM'|'HTTP+RPC';
+
+export type TraceSource = string|File|ArrayBuffer|HttpRpcSource;
+
 export interface TrackState {
   id: string;
   engineId: string;
@@ -56,8 +67,10 @@ export interface TrackGroupState {
 
 export interface EngineConfig {
   id: string;
+  mode: EngineMode;
   ready: boolean;
-  source: string|File|ArrayBuffer;
+  failed?: string;  // If defined the engine has crashed with the given message.
+  source: TraceSource;
 }
 
 export interface QueryConfig {

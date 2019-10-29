@@ -20,6 +20,8 @@ import {ConvertTrace, ConvertTraceToPprof} from '../controller/trace_converter';
 import {
   AdbRecordingTarget,
   createEmptyState,
+  EngineMode,
+  HttpRpcSource,
   LogsPagination,
   OmniboxState,
   RecordConfig,
@@ -28,6 +30,7 @@ import {
   State,
   Status,
   TargetOs,
+  TraceSource,
   TraceTime,
   TrackState,
   VisibleState,
@@ -75,6 +78,7 @@ export const StateActions = {
     state.engines[id] = {
       id,
       ready: false,
+      mode: 'NOT_INITIALIZED',
       source: args.file,
     };
     state.route = `/viewer`;
@@ -86,6 +90,7 @@ export const StateActions = {
     state.engines[id] = {
       id,
       ready: false,
+      mode: 'NOT_INITIALIZED',
       source: args.buffer,
     };
     state.route = `/viewer`;
@@ -97,7 +102,21 @@ export const StateActions = {
     state.engines[id] = {
       id,
       ready: false,
+      mode: 'NOT_INITIALIZED',
       source: args.url,
+    };
+    state.route = `/viewer`;
+  },
+
+
+  openTraceFromHttpRpc(state: StateDraft, args: {traceName: string}): void {
+    clearTraceState(state);
+    const id = `${state.nextId++}`;
+    state.engines[id] = {
+      id,
+      ready: false,
+      mode: 'NOT_INITIALIZED',
+      source: new HttpRpcSource(args.traceName),
     };
     state.route = `/viewer`;
   },
@@ -113,12 +132,9 @@ export const StateActions = {
     ConvertTrace(args.file, args.truncate);
   },
 
-  convertTraceToPprof(_: StateDraft, args: {
-    pid: number,
-    src: string|File|ArrayBuffer,
-    ts1: number,
-    ts2?: number
-  }): void {
+  convertTraceToPprof(
+      _: StateDraft,
+      args: {pid: number, src: TraceSource, ts1: number, ts2?: number}): void {
     ConvertTraceToPprof(args.pid, args.src, args.ts1, args.ts2);
   },
 
@@ -244,9 +260,19 @@ export const StateActions = {
         trackGroup.collapsed = !trackGroup.collapsed;
       },
 
-  setEngineReady(state: StateDraft, args: {engineId: string; ready: boolean}):
+  setEngineReady(
+      state: StateDraft,
+      args: {engineId: string; ready: boolean, mode: EngineMode}): void {
+    state.engines[args.engineId].ready = args.ready;
+    state.engines[args.engineId].mode = args.mode;
+  },
+
+  // Marks all engines matching the given |mode| as failed.
+  setEngineFailed(state: StateDraft, args: {mode: EngineMode; failure: string}):
       void {
-        state.engines[args.engineId].ready = args.ready;
+        for (const engine of Object.values(state.engines)) {
+          if (engine.mode === args.mode) engine.failed = args.failure;
+        }
       },
 
   createPermalink(state: StateDraft, _: {}): void {

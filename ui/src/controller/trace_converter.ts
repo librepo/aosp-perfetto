@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {Actions} from '../common/actions';
+import {HttpRpcSource, TraceSource} from '../common/state';
 import * as trace_to_text from '../gen/trace_to_text';
 
 import {globals} from './globals';
@@ -54,7 +55,7 @@ export function ConvertTrace(trace: Blob, truncate?: 'start'|'end') {
 }
 
 export async function ConvertTraceToPprof(
-    pid: number, src: string|File|ArrayBuffer, ts1: number, ts2?: number) {
+    pid: number, src: TraceSource, ts1: number, ts2?: number) {
   generateBlob(src).then(result => {
     const mod = trace_to_text({
       noInitialRun: true,
@@ -101,7 +102,7 @@ export async function ConvertTraceToPprof(
   });
 }
 
-async function generateBlob(src: string|ArrayBuffer|File) {
+async function generateBlob(src: TraceSource) {
   let blob: Blob = new Blob();
   if (typeof src === 'string') {
     const resp = await fetch(src);
@@ -111,6 +112,8 @@ async function generateBlob(src: string|ArrayBuffer|File) {
     blob = await resp.blob();
   } else if (src instanceof ArrayBuffer) {
     blob = new Blob([new Uint8Array(src, 0, src.byteLength)]);
+  } else if (src instanceof HttpRpcSource) {
+    throw new Error('TraceConverter not supported in the HTTP+RPC mode');
   } else {
     blob = src;
   }

@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {Actions} from '../common/actions';
+import {HttpRpcState} from '../common/http_rpc_engine';
 import {
   FrontendLocalState as FrontendState,
   OmniboxState,
@@ -96,6 +97,7 @@ export class FrontendLocalState {
   prevVisibleTracks = new Set<string>();
   searchIndex = -1;
   scrollToTrackId: undefined|string|number = undefined;
+  httpRpcState: HttpRpcState = {connected: false};
   private scrollBarWidth: undefined|number = undefined;
 
   private _omniboxState: OmniboxState = {
@@ -171,6 +173,11 @@ export class FrontendLocalState {
 
   toggleSidebar() {
     this.sidebarVisible = !this.sidebarVisible;
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  setHttpRpcState(httpRpcState: HttpRpcState) {
+    this.httpRpcState = httpRpcState;
     globals.rafScheduler.scheduleFullRedraw();
   }
 

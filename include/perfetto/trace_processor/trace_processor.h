@@ -122,6 +122,11 @@ class PERFETTO_EXPORT TraceProcessor {
   // the trace was loaded. It preserves the built-in tables/view created by the
   // loading process. Returns the number of table/views deleted.
   virtual size_t RestoreInitialTables() = 0;
+
+  // Returns the name of the currently loaded trace or an empty string if no
+  // trace is fully loaded yet.
+  virtual std::string GetCurrentTraceName() = 0;
+  virtual void SetCurrentTraceName(const std::string&) = 0;
 };
 
 // When set, logs SQLite actions on the console.

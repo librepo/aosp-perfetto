@@ -429,10 +429,24 @@ util::Status TraceProcessorImpl::Parse(std::unique_ptr<uint8_t[]> data,
       stats::parse_trace_duration_ns);
   util::Status status = context_.chunk_reader->Parse(std::move(data), size);
   unrecoverable_parse_error_ |= !status.ok();
+  bytes_parsed_ += size;
   return status;
 }
 
+std::string TraceProcessorImpl::GetCurrentTraceName() {
+  return current_trace_name_;
+}
+
+void TraceProcessorImpl::SetCurrentTraceName(const std::string& name) {
+  current_trace_name_ = name;
+}
+
 void TraceProcessorImpl::NotifyEndOfFile() {
+  if (current_trace_name_.empty()) {
+    current_trace_name_ = "Unnamed trace (" +
+                          std::to_string(bytes_parsed_ / 1024 / 1024) + " MB)";
+  }
+
   if (unrecoverable_parse_error_ || !context_.chunk_reader)
     return;
 

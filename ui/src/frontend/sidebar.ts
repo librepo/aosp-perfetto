@@ -16,6 +16,7 @@ import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
+import {HttpRpcSource} from '../common/state';
 
 import {globals} from './globals';
 import {toggleHelp} from './help_modal';
@@ -137,13 +138,13 @@ const SECTIONS = [
         t: 'Share',
         a: dispatchCreatePermalink,
         i: 'share',
-        disableInLocalOnlyMode: true,
+        checkDownloadDisabled: true,
       },
       {
         t: 'Download',
         a: downloadTrace,
         i: 'file_download',
-        disableInLocalOnlyMode: true,
+        checkDownloadDisabled: true,
       },
       {t: 'Legacy UI', a: openCurrentTraceWithOldUI, i: 'filter_none'},
     ],
@@ -412,13 +413,16 @@ function navigateViewer(e: Event) {
   globals.dispatch(Actions.navigate({route: '/viewer'}));
 }
 
-function localOnlyMode(): boolean {
-  return globals.frontendLocalState.localOnlyMode;
+function isDownloadAndShareDisabled(): boolean {
+  if (globals.frontendLocalState.localOnlyMode) return true;
+  const engine = Object.values(globals.state.engines)[0];
+  if (engine && engine.source instanceof HttpRpcSource) return true;
+  return false;
 }
 
 function dispatchCreatePermalink(e: Event) {
   e.preventDefault();
-  if (localOnlyMode() || !isTraceLoaded()) return;
+  if (isDownloadAndShareDisabled() || !isTraceLoaded()) return;
 
   const result = confirm(
       `Upload the trace and generate a permalink. ` +
@@ -428,7 +432,7 @@ function dispatchCreatePermalink(e: Event) {
 
 function downloadTrace(e: Event) {
   e.preventDefault();
-  if (!isTraceLoaded() || localOnlyMode()) return;
+  if (!isTraceLoaded() || isDownloadAndShareDisabled()) return;
 
   const engine = Object.values(globals.state.engines)[0];
   if (!engine) return;
@@ -460,9 +464,28 @@ const SidebarFooter: m.Component = {
   view() {
     let cssClass = '';
     let title = 'Number of pending SQL queries';
-    if (false /*globals.state.hasHttpRpcEngine*/) {
-      cssClass = '.accelerated';
-      title += '\nNative Query Accelerator ENABLED';
+    let label: string;
+    if (globals.frontendLocalState.httpRpcState.connected) {
+      cssClass = '.rpc';
+      label = 'RPC';
+      title += '\n(Query engine: native over HTTP+RPC)';
+    } else {
+      label = 'WSM';
+      title += '\n(Query engine: built-in WASM)';
+    }
+    for (const engine of Object.values(globals.state.engines)) {
+      if (engine.failed !== undefined) {
+        cssClass += '.failed';
+        title = 'Query engine crashed\n' + engine.failed;
+      }
+    }
+    let failed = false;
+    for (const engine of Object.values(globals.state.engines)) {
+      if (engine.failed !== undefined) {
+        cssClass += '.failed';
+        title = 'Query engine crashed\n' + engine.failed;
+        failed = true;
+      }
     }
     return m(
         '.sidebar-footer',
@@ -473,7 +496,10 @@ const SidebarFooter: m.Component = {
           m('i.material-icons',
             {title: 'Toggle Perf Debug Mode'},
             'assessment')),
-        m(`.num-queued-queries${cssClass}`, {title}, globals.numQueuedQueries),
+        m(`.num-queued-queries${cssClass}`,
+          {title},
+          m('div', label),
+          m('div', `${failed ? 'FAIL' : globals.numQueuedQueries}`)),
     );
   }
 };
@@ -491,8 +517,8 @@ export class Sidebar implements m.ClassComponent {
           href: typeof item.a === 'string' ? item.a : '#',
           disabled: false,
         };
-        if (globals.frontendLocalState.localOnlyMode &&
-            item.hasOwnProperty('disableInLocalOnlyMode')) {
+        if (isDownloadAndShareDisabled() &&
+            item.hasOwnProperty('checkDownloadDisabled')) {
           attrs = {
             onclick: () => alert('Can not download or share external trace.'),
             href: '#',
@@ -566,7 +592,11 @@ export class Sidebar implements m.ClassComponent {
             ),
         m('input[type=file]', {onchange: onInputElementFileSelectionChanged}),
         m('.sidebar-scroll',
-          m('.sidebar-scroll-container', ...vdomSections, m(SidebarFooter))),
+          m(
+              '.sidebar-scroll-container',
+              ...vdomSections,
+              m(SidebarFooter),
+              )),
     );
   }
 }

@@ -46,6 +46,11 @@ class TraceProcessor;
 // lifetime is tied to the lifetime of the Rpc instance.
 class Rpc {
  public:
+  // The unique_ptr argument is optional. If non-null it will adopt the passed
+  // instance and allow to directly query that. If null, a new instanace will be
+  // created internally by calling LoadTrace().
+  explicit Rpc(std::unique_ptr<TraceProcessor>);
+  Rpc() : Rpc(nullptr) {}
   ~Rpc();
 
   // Loads a trace into the trace processor. Chunked loading is supported for
@@ -69,7 +74,18 @@ class Rpc {
   // If the query fails the |error| RawQueryResult.field is set accordingly
   std::vector<uint8_t> RawQuery(const uint8_t* args, size_t len);
 
+  // Deletes all tables and view that have been create (by the UI or user) after
+  // the trace was loaded. It preserves the built-in tables/view created by the
+  // loading process.
+  void RestoreInitialTables();
+
+  // Returns the name of the currently loaded trace, or an empty string if no
+  // trace is currently loaded.
+  std::string GetCurrentTraceName();
+
  private:
+  bool has_loaded_trace() const { return eof_ && trace_processor_; }
+
   std::unique_ptr<TraceProcessor> trace_processor_;
   bool eof_ = true;  // Reset when calling LoadTrace(..., eof).
   int64_t t_parse_started_ = 0;
