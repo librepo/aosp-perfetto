@@ -140,6 +140,30 @@
       "revId": "da25aa2841d255a3477217cc13a84ff365ecad29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a926bee5_833f6c80",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-29T13:37:37Z",
+      "side": 1,
+      "message": "Actually, that could lead to a false positive if `arm` is anywhere in the GN_ARGS. Checking target_os would prevent that.",
+      "parentUuid": "2c4059b1_9ef9cae4",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "da25aa2841d255a3477217cc13a84ff365ecad29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
