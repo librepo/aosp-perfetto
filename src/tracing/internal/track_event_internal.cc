@@ -20,6 +20,7 @@
 #include "perfetto/ext/base/proc_utils.h"
 #include "perfetto/ext/base/thread_utils.h"
 #include "perfetto/tracing/core/data_source_config.h"
+#include "perfetto/tracing/track_event.h"
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
@@ -27,6 +28,9 @@
 
 namespace perfetto {
 namespace internal {
+
+BaseTrackEventInternedData::~BaseTrackEventInternedData() = default;
+
 namespace {
 
 std::atomic<perfetto::base::PlatformThreadID> g_main_thread;
@@ -111,7 +115,8 @@ void TrackEventInternal::WriteEvent(
     TrackEventTraceContext* ctx,
     const char* category,
     const char* name,
-    perfetto::protos::pbzero::TrackEvent::Type type) {
+    perfetto::protos::pbzero::TrackEvent::Type type,
+    TraceArgumentFunction trace_arg_function) {
   PERFETTO_DCHECK(category);
   PERFETTO_DCHECK(g_main_thread);
   auto timestamp = GetTimeNs();
@@ -123,36 +128,48 @@ void TrackEventInternal::WriteEvent(
   }
   auto packet = ctx->NewTracePacket();
   packet->set_timestamp(timestamp);
+  TrackEventContext event_ctx(&packet, incr_state);
 
   // We assume that |category| and |name| point to strings with static lifetime.
   // This means we can use their addresses as interning keys.
   uint64_t name_iid = GetNameIidOrZero(incr_state->event_names, name);
   uint64_t category_iid = GetNameIidOrZero(incr_state->categories, category);
-  if (PERFETTO_UNLIKELY((name && !name_iid) || !category_iid)) {
-    auto id = packet->set_interned_data();
-    if (name && !name_iid) {
-      auto event_name = id->add_event_names();
-      name_iid = incr_state->event_names.size() + 1;
-      event_name->set_name(name, strlen(name));
-      event_name->set_iid(name_iid);
-      incr_state->event_names[name] = name_iid;
-    }
-    if (!category_iid) {
-      auto category_name = id->add_event_categories();
-      category_iid = incr_state->categories.size() + 1;
-      category_name->set_name(category, strlen(category));
-      category_name->set_iid(category_iid);
-      incr_state->categories[category] = category_iid;
-    }
+  bool name_iid_emitted = true;
+  bool category_iid_emitted = true;
+  if (PERFETTO_UNLIKELY(name && !name_iid)) {
+    name_iid_emitted = false;
+    name_iid = incr_state->event_names.size() + 1;
+    incr_state->event_names[name] = name_iid;
+  }
+  if (PERFETTO_UNLIKELY(!category_iid)) {
+    category_iid_emitted = false;
+    category_iid = incr_state->categories.size() + 1;
+    incr_state->categories[category] = category_iid;
   }
 
-  auto track_event = packet->set_track_event();
+  auto track_event = event_ctx.track_event();
   track_event->set_type(type);
   // TODO(skyostil): Handle multiple categories.
   track_event->add_category_iids(category_iid);
   if (name) {
     auto legacy_event = track_event->set_legacy_event();
     legacy_event->set_name_iid(name_iid);
+  }
+  if (trace_arg_function)
+    trace_arg_function(&event_ctx);
+
+  if (!category_iid_emitted) {
+    auto id = event_ctx.interned_data();
+    auto category_name = id->add_event_categories();
+    category_name->set_name(category, strlen(category));
+    category_name->set_iid(category_iid);
+  }
+
+  if (!name_iid_emitted) {
+    auto id = event_ctx.interned_data();
+    auto event_name = id->add_event_names();
+    event_name->set_name(name, strlen(name));
+    event_name->set_iid(name_iid);
   }
 }
 
