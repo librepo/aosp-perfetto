@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3310a397_8b6c6828",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-29T12:02:47Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "6d38197ef9a404c350b30fdf567e6c4ff4055a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd3e32c_ead414e2",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-29T12:02:47Z",
+      "side": 1,
+      "message": "Should this be .tab[active]?",
+      "range": {
+        "startLine": 91,
+        "startChar": 23,
+        "endLine": 91,
+        "endChar": 29
+      },
+      "revId": "6d38197ef9a404c350b30fdf567e6c4ff4055a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06121338_d6301da6",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-29T12:02:47Z",
+      "side": 1,
+      "message": "nit: ? can be used for optional members like this:\n\ncurrentTab?: string;\n\nmeans the same as this.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "6d38197ef9a404c350b30fdf567e6c4ff4055a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b8fda1_4677bc23",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-29T12:02:47Z",
+      "side": 1,
+      "message": "Having the title also be the key for selecting the tab scares me a little, would it possible to make this \"time_range\" and specify the title elsewhere?",
+      "range": {
+        "startLine": 212,
+        "startChar": 45,
+        "endLine": 212,
+        "endChar": 56
+      },
+      "revId": "6d38197ef9a404c350b30fdf567e6c4ff4055a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a602d161_ba1a2320",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-29T12:02:47Z",
+      "side": 1,
+      "message": "nit:\n\naction.type \u003d\u003d\u003d \u0027deselect\u0027 ? undefined : \u0027Current Selection\u0027;\n\navoids the extra conditional flip",
+      "range": {
+        "startLine": 240,
+        "startChar": 20,
+        "endLine": 240,
+        "endChar": 23
+      },
+      "revId": "6d38197ef9a404c350b30fdf567e6c4ff4055a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
