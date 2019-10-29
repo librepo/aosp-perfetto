@@ -163,7 +163,7 @@ statsd-specific flags:
 Detach mode. DISCOURAGED, read https://docs.perfetto.dev/#/detached-mode :
   --detach=key          : Detach from the tracing session with the given key.
   --attach=key [--stop] : Re-attach to the session (optionally stop tracing once reattached).
-  --is_detached=key     : Check if the session can be re-attached (0:Yes, 2:No, 1:Error).
+  --is_detached=key     : Check if the session can be re-attached (0:Yes, 2:No, 1:Error) .
 )",
                 argv0);
   return 1;
