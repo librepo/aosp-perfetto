@@ -19,6 +19,7 @@ import {warmupWasmEngine} from '../common/wasm_engine_proxy';
 
 import {AppController} from './app_controller';
 import {globals} from './globals';
+import {HttpRpcEngine} from './http_rpc_engine';
 
 function main() {
   warmupWasmEngine();
@@ -38,6 +39,15 @@ function main() {
 
     globals.initialize(new AppController(extensionPort), frontend);
   };
+
+  // Try to connect to the external Trace Processor HTTP RPC accelerator (if
+  // available, often it isn't). If connected it will populate the
+  // |defaultEngineMode| in the globbal state. In turn that will show te UI chip
+  // in the sidebar. trace_controller.ts will repeat this check before trying to
+  // load a new trace. We do this ahead of time just to have a consistent UX
+  // (i.e. so that the user can tell if the RPC is working without having to
+  // open a trace).
+  HttpRpcEngine.checkConnection();
 }
 
 main();
