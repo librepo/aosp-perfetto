@@ -24,7 +24,7 @@ import {
 } from '../common/actions';
 import {Engine} from '../common/engine';
 import {NUM, NUM_NULL, rawQueryToRows, STR_NULL} from '../common/protos';
-import {SCROLLING_TRACK_GROUP} from '../common/state';
+import {EngineMode, SCROLLING_TRACK_GROUP} from '../common/state';
 import {toNs, toNsCeil, toNsFloor} from '../common/time';
 import {TimeSpan} from '../common/time';
 import {
@@ -50,6 +50,7 @@ import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state/common';
 
 import {Child, Children, Controller} from './controller';
 import {globals} from './globals';
+import {HttpRpcEngine} from './http_rpc_engine';
 import {LoadingManager} from './loading_manager';
 import {LogsController} from './logs_controller';
 import {QueryController, QueryControllerArgs} from './query_controller';
@@ -67,6 +68,13 @@ import {
 import {TrackControllerArgs, trackControllerRegistry} from './track_controller';
 
 type States = 'init'|'loading_trace'|'ready';
+
+declare interface FileReaderSync {
+  readAsArrayBuffer(blob: Blob): ArrayBuffer;
+}
+
+declare var FileReaderSync:
+    {prototype: FileReaderSync; new (): FileReaderSync;};
 
 interface ThreadSliceTrack {
   maxDepth: number;
@@ -99,17 +107,18 @@ export class TraceController extends Controller<States> {
         globals.dispatch(Actions.setEngineReady({
           engineId: this.engineId,
           ready: false,
+          mode: globals.state.defaultEngineMode,
         }));
         this.loadTrace()
-            .then(() => {
+            .then((engineMode: EngineMode) => {
               globals.dispatch(Actions.setEngineReady({
                 engineId: this.engineId,
                 ready: true,
+                mode: engineMode,
               }));
             })
             .catch(err => {
               this.updateStatus(`${err}`);
-              this.setState('init');
               console.error(err);
               return;
             });
@@ -168,15 +177,27 @@ export class TraceController extends Controller<States> {
     return;
   }
 
-  private async loadTrace() {
+  private async loadTrace(): Promise<EngineMode> {
     this.updateStatus('Creating trace processor');
     const engineCfg = assertExists(globals.state.engines[this.engineId]);
+    // Check if there is any instance of the trace_processor_shell running in
+    // HTTP RPC mode (i.e. trace_processor_shell -D).
+    const useHttpRpc = await HttpRpcEngine.checkConnection();
+    let engineMode: EngineMode;
+    if (useHttpRpc) {
+      console.log('Opening trace using native accelerator over HTTP+RPC');
+      engineMode = 'HTTP+RPC';
+      this.engine =
+          new HttpRpcEngine(this.engineId, LoadingManager.getInstance);
+    } else {
+      console.log('Opening trace using built-in WASM engine');
+      engineMode = 'WASM';
+      this.engine = new WasmEngineProxy(
+          this.engineId,
+          createWasmEngine(this.engineId),
+          LoadingManager.getInstance);
+    }
 
-    console.log('Opening trace using built-in WASM engine');
-    this.engine = new WasmEngineProxy(
-        this.engineId,
-        createWasmEngine(this.engineId),
-        LoadingManager.getInstance);
     let traceStream: TraceStream;
     if (engineCfg.source instanceof File) {
       traceStream = new TraceFileStream(engineCfg.source);
@@ -232,6 +253,7 @@ export class TraceController extends Controller<States> {
 
     await this.listThreads();
     await this.loadTimelineOverview(traceTime);
+    return engineMode;
   }
 
   private async listTracks() {
