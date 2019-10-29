@@ -164,6 +164,30 @@
       "revId": "da25aa2841d255a3477217cc13a84ff365ecad29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7adb1613_890ce10d",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-29T21:25:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a926bee5_833f6c80",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "da25aa2841d255a3477217cc13a84ff365ecad29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

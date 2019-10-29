@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "964d37b0_7a3b6ccb",
+        "filename": "infra/ci/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-29T21:25:56Z",
+      "side": 1,
+      "message": "Why are you changing these? they seemed to work. Whata\u0027s the problem you are trying to solve?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "b711d557511e4bd9e1a92038f6a8f5eef7e66c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9dbb750_194ccb57",
+        "filename": "infra/ci/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-29T21:25:56Z",
+      "side": 1,
+      "message": "you need to do this only if .deps doesn\u0027t exist, otherwise I get:\n\n$ make build\nmkdir .deps\nmkdir: cannot create directory ‘.deps’: File exists\n\nso needs to be:\n\nmake -d .deps || mkdir .deps\n\nBut still doesn\u0027t work because the first time when you don\u0027t have .deps the python script in the very first line will fail, because thhat will try to write into .deps/config.mk but deps doesn\u0027t exist yet.\nmaybe the python script should create .deps instead and we should remove this rule",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "b711d557511e4bd9e1a92038f6a8f5eef7e66c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
