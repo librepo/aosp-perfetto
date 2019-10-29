@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed01f6c1_34d4745f",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-29T10:13:56Z",
+      "side": 1,
+      "message": "You replaced this linux2 as well, I\u0027ve gone ahead and copied d8-linux2-5.7.492.65.tar.gz to d8-linux-5.7.492.65.tar.gz in our bucket so the bots should go green now.",
+      "range": {
+        "startLine": 217,
+        "startChar": 49,
+        "endLine": 217,
+        "endChar": 54
+      },
+      "revId": "40e48198e657100c7c2fcd5dfd1c0969f78b80f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
