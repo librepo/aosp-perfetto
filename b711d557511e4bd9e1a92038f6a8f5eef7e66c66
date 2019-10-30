@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa5de2f8_a3a07c48",
+        "filename": "infra/ci/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-30T09:43:33Z",
+      "side": 1,
+      "message": "I was trying to make it a bit more obvious when building the sandbox target\n\n    make -C infra eu.gcr.io/perfetto-ci/sandbox\n    # Seemed a little more obvious than\n    make -C infra .deps/build-sandbox\n\nAnd was trying to make it rebuild when the sandbox image was overridden:\n\n    make -C infra SANDBOX_IMG\u003dperfetto-ci/sandbox perfetto-ci/sandbox\n\nI wanted to be able to override the SANDBOX_IMG to avoid conflicting with the upstream built one when debugging.\n\nI don\u0027t think this would work though as the dependency stamp doesn\u0027t change.\n\nMaybe a better solution would be\n\n    build: build-worker build-sandbox\n\n    build-worker: .deps/$(subst /,-,${WORKER_IMG})\n\n    build-sandbox: .deps/$(subst /,-,${SANDBOX_IMG})\n\nThen both of these would force a rebuild\n\n    make -C infra build-sandbox\n    make -C infra SANDBOX_IMG\u003dperfetto-ci/sandbox build-sandbox\n\nIn fact looking at the Makefile script, if the variables are overridden then most targets won\u0027t rebuild as the variables are not part of the `.deps/*` filenames. Is that something we care about?",
+      "parentUuid": "964d37b0_7a3b6ccb",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "b711d557511e4bd9e1a92038f6a8f5eef7e66c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9dbb750_194ccb57",
         "filename": "infra/ci/Makefile",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "b711d557511e4bd9e1a92038f6a8f5eef7e66c66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "404793f2_c5ea8b4d",
+        "filename": "infra/ci/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-30T09:43:33Z",
+      "side": 1,
+      "message": "Yeah, sorry about that. Span a bit fast on the patch.\n\nMakes sense to put it into the Python script. Will do that.",
+      "parentUuid": "e9dbb750_194ccb57",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "b711d557511e4bd9e1a92038f6a8f5eef7e66c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
