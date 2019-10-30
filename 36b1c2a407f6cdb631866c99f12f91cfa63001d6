@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5581f298_55c08896",
+        "filename": "infra/ci/sandbox/Dockerfile",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-30T16:23:35Z",
+      "side": 1,
+      "message": "Installing the cross-compiler will remove the `gcc-multilib` support, which nukes `-m32` support on the normal host GCC. `-m32` is sorta legacy way of generating 32bit output, we can either use the actual 32bit cross-compiler (gcc-i686-linux-gnu) *or* clang with `--target\u003di686-linux-gnu`.\n\nIdeally, we would want our 32bit builds to be true cross-compilation to the i686-linux-gnu target. We currently use clang for our 32bit `-m32` build so the work here would allow cross-compilation with clang against any of the supported clang targets (as long as the sysroot was available)\n\nThe work is *almost* done here, supporting all the combinations of android/hermetic/gcc/clang/ci/embedders could be too much to complete the refactor though. Ideally the whole build should be dependent on `target_os`/`target_cpu` these would generate `target_triplet` and that would be the basis for the cross-compilation.",
+      "revId": "36b1c2a407f6cdb631866c99f12f91cfa63001d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
