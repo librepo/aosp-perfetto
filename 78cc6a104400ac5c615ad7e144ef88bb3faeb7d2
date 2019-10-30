@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5224a37d_748c1d94",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "I wonder if it makes sense to add a DCHECK that this is actually always called with the same \u003cT\u003e for the same field_number.\n\nIn TraceProcessor, I do something like this by storing away the __PRETTY_FUNCTION__: https://cs.chromium.org/chromium/src/third_party/perfetto/src/trace_processor/importers/proto/packet_sequence_state.h?q\u003dpretty_function+f%3Atrace_processor\u0026ss\u003dchromium\u0026l\u003d61",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f7334d_8390b4f0",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "nit: just TrackEventInternedData? The subclasses shouldn\u0027t have to use these right?",
+      "range": {
+        "startLine": 139,
+        "startChar": 39,
+        "endLine": 139,
+        "endChar": 72
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b116b83d_aa656a2c",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "btw, for chromium we\u0027ll want to use fixed-size std::array-backed traits (especially for categories \u0026 event names) - no growing containers :)\n\nWe can add those later of course.",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a15fd8e9_1880cd27",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 2
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bec89fd_135a963d",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "This is great! Such flexibility!",
+      "range": {
+        "startLine": 132,
+        "startChar": 19,
+        "endLine": 132,
+        "endChar": 25
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bdee1b5_4be2afa5",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "might be worth making lookup \u0026 add operations methods on the Traits too, so we can later use non-map types for the index.",
+      "range": {
+        "startLine": 144,
+        "startChar": 31,
+        "endLine": 144,
+        "endChar": 35
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068bb997_674062dc",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "I wonder a bit whether we want to use the log message body message for tests and source code comments/examples, since we were considering removing interning for log message bodies (at least from chrome - since the overhead of the interning might not be worth it for these std::strings, which are often dynamically generated).\n\nI guess we can keep supporting it in the proto either way though (even if we don\u0027t intern in chrome), so maybe this is fine.",
+      "range": {
+        "startLine": 737,
+        "startChar": 7,
+        "endLine": 737,
+        "endChar": 29
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c1ebd0a_e1c5f13d",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "do we have to reset this to 0 at test begin?",
+      "range": {
+        "startLine": 754,
+        "startChar": 28,
+        "endLine": 754,
+        "endChar": 40
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8d5763_fbc391c0",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:47:29Z",
+      "side": 1,
+      "message": "do you need this, really? I think there\u0027s a setter for nullterminated char*s, so you could just do: set_name(value)\n\n(same below)",
+      "range": {
+        "startLine": 50,
+        "startChar": 30,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
