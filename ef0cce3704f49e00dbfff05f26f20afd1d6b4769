@@ -68,6 +68,29 @@
       "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6885ba72_449f1e2c",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:31:55Z",
+      "side": 1,
+      "message": "btw, did you look into what this compiles down to now? e.g. does it create and pass some temporary std::function object that is bound to the captured context?",
+      "range": {
+        "startLine": 635,
+        "startChar": 20,
+        "endLine": 635,
+        "endChar": 59
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
