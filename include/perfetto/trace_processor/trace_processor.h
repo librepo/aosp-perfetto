@@ -20,6 +20,7 @@
 #include <memory>
 #include <vector>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
@@ -31,6 +32,7 @@ namespace trace_processor {
 // execution of SQL queries on the events in these traces.
 class PERFETTO_EXPORT TraceProcessor {
  public:
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
   class IteratorImpl;
 
   // Iterator returning SQL rows satisfied by a query.
@@ -70,6 +72,7 @@ class PERFETTO_EXPORT TraceProcessor {
    private:
     std::unique_ptr<IteratorImpl> iterator_;
   };
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
   // Creates a new instance of TraceProcessor.
   static std::unique_ptr<TraceProcessor> CreateInstance(const Config&);
@@ -91,6 +94,7 @@ class PERFETTO_EXPORT TraceProcessor {
   // without having to wait for their time window to expire.
   virtual void NotifyEndOfFile() = 0;
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
   // Executes a SQLite query on the loaded portion of the trace. The returned
   // iterator can be used to load rows from the result.
   virtual Iterator ExecuteQuery(const std::string& sql,
@@ -122,10 +126,13 @@ class PERFETTO_EXPORT TraceProcessor {
   // the trace was loaded. It preserves the built-in tables/view created by the
   // loading process. Returns the number of table/views deleted.
   virtual size_t RestoreInitialTables() = 0;
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 };
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 // When set, logs SQLite actions on the console.
 void PERFETTO_EXPORT EnableSQLiteVtableDebugging();
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 }  // namespace trace_processor
 }  // namespace perfetto

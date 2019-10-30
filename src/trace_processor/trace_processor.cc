@@ -16,8 +16,11 @@
 
 #include "perfetto/trace_processor/trace_processor.h"
 
-#include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/trace_processor_impl.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
+#include "src/trace_processor/sqlite/sqlite_table.h"
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 namespace perfetto {
 namespace trace_processor {
@@ -29,6 +32,8 @@ std::unique_ptr<TraceProcessor> TraceProcessor::CreateInstance(
 }
 
 TraceProcessor::~TraceProcessor() = default;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 TraceProcessor::Iterator::Iterator(std::unique_ptr<IteratorImpl> iterator)
     : iterator_(std::move(iterator)) {}
@@ -65,5 +70,8 @@ void EnableSQLiteVtableDebugging() {
   // which in turn requires sqlite headers.
   SqliteTable::debug = true;
 }
+
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
+
 }  // namespace trace_processor
 }  // namespace perfetto

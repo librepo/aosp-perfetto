@@ -17,8 +17,6 @@
 #ifndef SRC_TRACE_PROCESSOR_TRACE_PROCESSOR_IMPL_H_
 #define SRC_TRACE_PROCESSOR_TRACE_PROCESSOR_IMPL_H_
 
-#include <sqlite3.h>
-
 #include <atomic>
 #include <functional>
 #include <memory>
@@ -29,8 +27,13 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "perfetto/trace_processor/trace_processor.h"
-#include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/trace_processor_context.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
+#include <sqlite3.h>
+
+#include "src/trace_processor/sqlite/scoped_db.h"
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
 #include "src/trace_processor/metrics/descriptors.h"
@@ -53,6 +56,7 @@ class TraceProcessorImpl : public TraceProcessor {
 
   void NotifyEndOfFile() override;
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
   Iterator ExecuteQuery(const std::string& sql,
                         int64_t time_queued = 0) override;
 
@@ -69,6 +73,7 @@ class TraceProcessorImpl : public TraceProcessor {
   void InterruptQuery() override;
 
   size_t RestoreInitialTables() override;
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
   TraceProcessorContext* context() { return &context_; }
 
@@ -76,10 +81,14 @@ class TraceProcessorImpl : public TraceProcessor {
   // Needed for iterators to be able to delete themselves from the vector.
   friend class IteratorImpl;
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
   ScopedDb db_;  // Keep first.
+#endif           // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
+
   TraceProcessorContext context_;
   bool unrecoverable_parse_error_ = false;
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
   metrics::DescriptorPool pool_;
   std::vector<metrics::SqlMetricFile> sql_metrics_;
@@ -95,8 +104,10 @@ class TraceProcessorImpl : public TraceProcessor {
   // by RestoreInitialTables() to delete all the tables/view that have been
   // created after that point.
   std::vector<std::string> initial_tables_;
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 };
 
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 // The pointer implementation of TraceProcessor::Iterator.
 class TraceProcessor::IteratorImpl {
  public:
@@ -188,6 +199,7 @@ class TraceProcessor::IteratorImpl {
   uint32_t sql_stats_row_ = 0;
   bool called_next_ = false;
 };
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 }  // namespace trace_processor
 }  // namespace perfetto

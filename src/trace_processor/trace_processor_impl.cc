@@ -26,17 +26,11 @@
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
-#include "src/trace_processor/android_logs_table.h"
-#include "src/trace_processor/args_table.h"
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/clock_tracker.h"
-#include "src/trace_processor/counter_definitions_table.h"
-#include "src/trace_processor/counter_values_table.h"
-#include "src/trace_processor/cpu_profile_stack_sample_table.h"
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/forwarding_trace_parser.h"
 #include "src/trace_processor/heap_graph_tracker.h"
-#include "src/trace_processor/heap_profile_allocation_table.h"
 #include "src/trace_processor/heap_profile_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_module.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
@@ -48,14 +42,28 @@
 #include "src/trace_processor/importers/proto/track_event_module.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
 #include "src/trace_processor/importers/systrace/systrace_trace_parser.h"
+#include "src/trace_processor/process_tracker.h"
+#include "src/trace_processor/slice_tracker.h"
+#include "src/trace_processor/stack_profile_tracker.h"
+#include "src/trace_processor/syscall_tracker.h"
+#include "src/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/trace_sorter.h"
+#include "src/trace_processor/track_tracker.h"
+#include "src/trace_processor/vulkan_memory_tracker.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
+#include "src/trace_processor/android_logs_table.h"
+#include "src/trace_processor/args_table.h"
+#include "src/trace_processor/counter_definitions_table.h"
+#include "src/trace_processor/counter_values_table.h"
+#include "src/trace_processor/cpu_profile_stack_sample_table.h"
+#include "src/trace_processor/heap_profile_allocation_table.h"
 #include "src/trace_processor/instants_table.h"
 #include "src/trace_processor/metadata_table.h"
 #include "src/trace_processor/process_table.h"
-#include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/raw_table.h"
 #include "src/trace_processor/sched_slice_table.h"
 #include "src/trace_processor/slice_table.h"
-#include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/span_join_operator_table.h"
 #include "src/trace_processor/sql_stats_table.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
@@ -63,14 +71,8 @@
 #include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/stack_profile_frame_table.h"
 #include "src/trace_processor/stack_profile_mapping_table.h"
-#include "src/trace_processor/stack_profile_tracker.h"
 #include "src/trace_processor/stats_table.h"
-#include "src/trace_processor/syscall_tracker.h"
 #include "src/trace_processor/thread_table.h"
-#include "src/trace_processor/trace_blob_view.h"
-#include "src/trace_processor/trace_sorter.h"
-#include "src/trace_processor/track_tracker.h"
-#include "src/trace_processor/vulkan_memory_tracker.h"
 #include "src/trace_processor/window_operator_table.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
@@ -79,6 +81,7 @@
 #include "src/trace_processor/metrics/metrics.h"
 #include "src/trace_processor/metrics/sql_metrics.h"
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 #include "src/trace_processor/export_json.h"
@@ -86,16 +89,20 @@
 
 // In Android and Chromium tree builds, we don't have the percentile module.
 // Just don't include it.
-#if PERFETTO_BUILDFLAG(PERFETTO_TP_PERCENTILE)
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_PERCENTILE) && \
+    PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 // defined in sqlite_src/ext/misc/percentile.c
 extern "C" int sqlite3_percentile_init(sqlite3* db,
                                        char** error,
                                        const sqlite3_api_routines* api);
-#endif
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_PERCENTILE) &&
+        // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 namespace perfetto {
 namespace trace_processor {
 namespace {
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 const char kAllTablesQuery[] =
     "SELECT tbl_name, type FROM (SELECT * FROM sqlite_master UNION ALL SELECT "
@@ -314,17 +321,11 @@ void SetupMetrics(TraceProcessor* tp,
 }
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
 
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
+
 }  // namespace
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
-  sqlite3* db = nullptr;
-  PERFETTO_CHECK(sqlite3_initialize() == SQLITE_OK);
-  PERFETTO_CHECK(sqlite3_open(":memory:", &db) == SQLITE_OK);
-  InitializeSqlite(db);
-  CreateBuiltinTables(db);
-  CreateBuiltinViews(db);
-  db_.reset(std::move(db));
-
   context_.config = cfg;
   context_.storage.reset(new TraceStorage());
   context_.track_tracker.reset(new TrackTracker(&context_));
@@ -351,6 +352,15 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
       new ProtoImporterModule<AndroidProbesModule>(&context_));
   context_.graphics_event_module.reset(
       new ProtoImporterModule<GraphicsEventModule>(&context_));
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
+  sqlite3* db = nullptr;
+  PERFETTO_CHECK(sqlite3_initialize() == SQLITE_OK);
+  PERFETTO_CHECK(sqlite3_open(":memory:", &db) == SQLITE_OK);
+  InitializeSqlite(db);
+  CreateBuiltinTables(db);
+  CreateBuiltinViews(db);
+  db_.reset(std::move(db));
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
   CreateJsonExportFunction(this->context_.storage.get(), db);
@@ -408,11 +418,14 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg) {
   DbSqliteTable::RegisterTable(
       *db_, &storage->vulkan_memory_allocations_table(),
       storage->vulkan_memory_allocations_table().table_name());
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() {
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
   for (auto* it : iterators_)
     it->Reset();
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 }
 
 util::Status TraceProcessorImpl::Parse(std::unique_ptr<uint8_t[]> data,
@@ -443,6 +456,8 @@ void TraceProcessorImpl::NotifyEndOfFile() {
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
   context_.event_tracker->FlushPendingEvents();
   context_.slice_tracker->FlushPendingSlices();
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
   BuildBoundsTable(*db_, context_.storage->GetTraceTimestampBoundsNs());
 
   // Create a snapshot of all tables and views created so far. This is so later
@@ -455,7 +470,10 @@ void TraceProcessorImpl::NotifyEndOfFile() {
     PERFETTO_CHECK(value.type == SqlValue::Type::kString);
     initial_tables_.push_back(value.string_value);
   }
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 size_t TraceProcessorImpl::RestoreInitialTables() {
   std::vector<std::pair<std::string, std::string>> deletion_list;
@@ -631,6 +649,8 @@ void TraceProcessor::IteratorImpl::RecordFirstNextInSqlStats() {
   auto* sql_stats = trace_processor_->context_.storage->mutable_sql_stats();
   sql_stats->RecordQueryFirstNext(sql_stats_row_, t_first_next.count());
 }
+
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_SQLITE)
 
 }  // namespace trace_processor
 }  // namespace perfetto
