@@ -968,6 +968,7 @@ filegroup(
         "src/tracing/internal/track_event_internal.cc",
         "src/tracing/platform.cc",
         "src/tracing/tracing.cc",
+        "src/tracing/track_event.cc",
         "src/tracing/track_event_category_registry.cc",
         "src/tracing/virtual_destructors.cc",
     ],
