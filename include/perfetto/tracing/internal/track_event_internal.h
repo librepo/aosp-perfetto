@@ -25,11 +25,19 @@
 
 namespace perfetto {
 class DataSourceConfig;
+class TrackEventContext;
 
 namespace internal {
 class TrackEventCategoryRegistry;
 
-struct TrackEventIncrementalState {
+struct BaseTrackEventInternedData {
+  virtual ~BaseTrackEventInternedData();
+};
+
+class TrackEventIncrementalState {
+ public:
+  static constexpr size_t kMaxInternedDataFields = 32;
+
   bool was_cleared = true;
 
   // Interned data.
@@ -37,6 +45,31 @@ struct TrackEventIncrementalState {
   // dynamic strings too.
   std::unordered_map<const char*, uint64_t> event_names;
   std::unordered_map<const char*, uint64_t> categories;
+
+  template <typename T>
+  T* GetInternedData(size_t field_number) {
+    // Fast path: compare key addresses directly.
+    for (const auto& entry : interned_data_) {
+      if (entry.first == field_number)
+        return reinterpret_cast<T*>(entry.second.get());
+    }
+    // No match -- add a new entry for this key.
+    for (auto& entry : interned_data_) {
+      if (!entry.first) {
+        entry.second.reset(new T());
+        entry.first = field_number;
+        return reinterpret_cast<T*>(entry.second.get());
+      }
+    }
+    // Out of space in the interned data table.
+    PERFETTO_CHECK(false);
+  }
+
+ private:
+  using InternedDataDictionary =
+      std::pair<size_t, std::unique_ptr<BaseTrackEventInternedData>>;
+  std::array<InternedDataDictionary, kMaxInternedDataFields> interned_data_ =
+      {};
 };
 
 class TrackEventTraceContext {
@@ -62,6 +95,8 @@ class TrackEventTraceContext {
 // The backend portion of the track event trace point implemention. Outlined to
 // a separate .cc file so it can be shared by different track event category
 // namespaces.
+using TraceArgumentFunction =
+    std::function<void(::perfetto::TrackEventContext*)>;
 class TrackEventInternal {
  public:
   static void Initialize();
@@ -75,10 +110,12 @@ class TrackEventInternal {
   static void WriteEvent(TrackEventTraceContext*,
                          const char* category,
                          const char* name,
-                         perfetto::protos::pbzero::TrackEvent::Type);
+                         perfetto::protos::pbzero::TrackEvent::Type,
+                         TraceArgumentFunction trace_arg_function = {});
 };
 
 }  // namespace internal
+
 }  // namespace perfetto
 
 #endif  // INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
