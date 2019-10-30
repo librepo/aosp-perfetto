@@ -22,6 +22,7 @@
 #include "perfetto/tracing/data_source.h"
 #include "perfetto/tracing/internal/track_event_internal.h"
 #include "perfetto/tracing/track_event_category_registry.h"
+#include "protos/perfetto/common/data_source_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 #include <unordered_map>
@@ -79,10 +80,12 @@ class TrackEventDataSource
   // point.
   // TODO(skyostil): Investigate whether this should be fully outlined to reduce
   // binary size.
-  template <size_t CategoryIndex>
+  template <size_t CategoryIndex,
+            typename ArgumentFunction = TrackEventArgumentFunction>
   static void TraceForCategory(uint32_t instances,
                                const char* event_name,
-                               perfetto::protos::pbzero::TrackEvent::Type type)
+                               perfetto::protos::pbzero::TrackEvent::Type type,
+                               ArgumentFunction arg_function = {})
       PERFETTO_NO_INLINE {
     Base::template TraceWithInstances<CategoryTracePointTraits<CategoryIndex>>(
         instances, [&](typename Base::TraceContext ctx) {
@@ -92,7 +95,7 @@ class TrackEventDataSource
           // TODO(skyostil): Intern categories at compile time.
           TrackEventInternal::WriteEvent(
               &track_event_ctx, Registry->GetCategory(CategoryIndex)->name,
-              event_name, type);
+              event_name, type, std::move(arg_function));
         });
   }
 
