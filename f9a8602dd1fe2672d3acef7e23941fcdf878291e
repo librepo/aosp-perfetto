@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "497d596d_b38698a9",
+        "filename": "include/perfetto/tracing/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-30T16:41:54Z",
+      "side": 1,
+      "message": "N.B: this is needed for the C++ bindings to DataSourceDescriptor -- not sure why this was missed before.",
+      "range": {
+        "startLine": 18,
+        "startChar": 30,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "f9a8602dd1fe2672d3acef7e23941fcdf878291e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
