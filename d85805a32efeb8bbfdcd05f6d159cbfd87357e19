@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47cfabf3_dea9b5a3",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1143093
+      },
+      "writtenOn": "2019-10-30T11:59:29Z",
+      "side": 1,
+      "message": "This is now O(n^2) in the number of enums.",
+      "revId": "d85805a32efeb8bbfdcd05f6d159cbfd87357e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
