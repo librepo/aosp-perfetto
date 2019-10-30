@@ -65,6 +65,7 @@ std::vector<protos::TracePacket> ProfileRuntime(std::string app_name) {
 
   auto* ds_config = trace_config.add_data_sources()->mutable_config();
   ds_config->set_name("android.heapprofd");
+  ds_config->set_block_client(true);
   ds_config->set_target_buffer(0);
 
   protos::HeapprofdConfig heapprofd_config;
@@ -101,6 +102,7 @@ std::vector<protos::TracePacket> ProfileStartup(std::string app_name) {
 
   auto* ds_config = trace_config.add_data_sources()->mutable_config();
   ds_config->set_name("android.heapprofd");
+  ds_config->set_block_client(true);
   ds_config->set_target_buffer(0);
 
   protos::HeapprofdConfig heapprofd_config;
