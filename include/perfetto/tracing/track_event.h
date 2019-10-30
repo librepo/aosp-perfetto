@@ -19,9 +19,12 @@
 
 #include "perfetto/base/time.h"
 #include "perfetto/tracing/internal/track_event_data_source.h"
+#include "perfetto/tracing/internal/track_event_internal.h"
 #include "perfetto/tracing/internal/track_event_macros.h"
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+
+#include <functional>
 
 // This file contains a set of macros designed for instrumenting applications
 // with track event trace points. While the underlying TrackEvent API can also
@@ -95,10 +98,10 @@
 // Begin a thread-scoped slice under |category| with the title |name|. Both
 // strings must be static constants. The track event is only recorded if
 // |category| is enabled for a tracing session.
-#define TRACE_EVENT_BEGIN(category, name) \
-  PERFETTO_INTERNAL_TRACK_EVENT(          \
-      category, name,                     \
-      ::perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_BEGIN)
+#define TRACE_EVENT_BEGIN(category, name, ...) \
+  PERFETTO_INTERNAL_TRACK_EVENT(               \
+      category, name,                          \
+      ::perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_BEGIN, ##__VA_ARGS__)
 
 // End a thread-scoped slice under |category|.
 #define TRACE_EVENT_END(category) \
@@ -112,5 +115,47 @@
 // TODO(skyostil): Add flow events.
 // TODO(skyostil): Add instant events.
 // TODO(skyostil): Add counters.
+
+namespace perfetto {
+
+// A context object which is passed into the track event trace point. This can
+// be used to add custom arguments to the track event.
+class TrackEventContext {
+ public:
+  static constexpr size_t kMaxInternedDataPerTracePoint = 8;
+
+  ~TrackEventContext();
+
+  protos::pbzero::TrackEvent* track_event();
+
+ private:
+  friend class internal::TrackEventInternal;
+  template <typename, size_t, typename, typename>
+  friend class TrackEventInternedData;
+
+  TrackEventContext(protozero::MessageHandle<protos::pbzero::TracePacket>*,
+                    internal::TrackEventIncrementalState*);
+
+  // The following methods are used by TrackEventInternedData subclasses.
+  using InternedDataWriter = std::function<void(protos::pbzero::InternedData*)>;
+  void AddInternedData(InternedDataWriter);
+  template <typename T>
+  T* GetInternedData(size_t field_number) {
+    return incremental_state_->GetInternedData<T>(field_number);
+  }
+
+  protozero::MessageHandle<protos::pbzero::TracePacket>* trace_packet_;
+  internal::TrackEventIncrementalState* incremental_state_;
+  protos::pbzero::TrackEvent* track_event_{};
+
+  // Keeps a list of newly seen incremental data for this trace point. The
+  // incremental data will be flushed into the trace when the track event is
+  // finalized.
+  size_t new_interned_data_count_ = {};
+  std::array<InternedDataWriter, kMaxInternedDataPerTracePoint>
+      new_interned_data_;
+};
+
+}  // namespace perfetto
 
 #endif  // INCLUDE_PERFETTO_TRACING_TRACK_EVENT_H_
