@@ -187,6 +187,30 @@
       "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01eb7a0b_b304a740",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-30T19:22:05Z",
+      "side": 1,
+      "message": "Actually, on my way home I realized we can avoid the std::function completely if we make TrackEventInternal::WriteEvent return (move) TrackEventContext to the caller. Let me give that a try.",
+      "parentUuid": "7d2c6e60_e325f154",
+      "range": {
+        "startLine": 635,
+        "startChar": 20,
+        "endLine": 635,
+        "endChar": 59
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
