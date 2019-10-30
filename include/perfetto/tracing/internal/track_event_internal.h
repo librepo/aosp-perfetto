@@ -25,6 +25,7 @@
 
 namespace perfetto {
 class DataSourceConfig;
+class TrackEventContext;
 
 namespace internal {
 class TrackEventCategoryRegistry;
@@ -62,6 +63,8 @@ class TrackEventTraceContext {
 // The backend portion of the track event trace point implemention. Outlined to
 // a separate .cc file so it can be shared by different track event category
 // namespaces.
+using TraceArgumentFunction =
+    std::function<void(::perfetto::TrackEventContext*)>;
 class TrackEventInternal {
  public:
   static void Initialize();
@@ -75,7 +78,8 @@ class TrackEventInternal {
   static void WriteEvent(TrackEventTraceContext*,
                          const char* category,
                          const char* name,
-                         perfetto::protos::pbzero::TrackEvent::Type);
+                         perfetto::protos::pbzero::TrackEvent::Type,
+                         TraceArgumentFunction trace_arg_function = {});
 };
 
 }  // namespace internal
