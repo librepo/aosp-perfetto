@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27d66ff3_f7894f0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-30T18:33:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7937d5c_8f24ba58",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "775a6fad_de227476",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-30T17:03:53Z",
       "side": 1,
       "message": "bikeshed: TrackEventArgumentFunction? dunno, TraceArgumentFunction is probably fine too :)",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4a649a9_d1d9d58c",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-30T18:33:31Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a bit more obvious, done.",
+      "parentUuid": "775a6fad_de227476",
       "range": {
         "startLine": 66,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3904c81d_9411d1fa",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-30T18:33:31Z",
+      "side": 1,
+      "message": "I\u0027ve yet to see a compelling argument for adding arguments on end events, but we\u0027ll need it for Chrome compatibility so let\u0027s just go ahead and allow it.",
+      "parentUuid": "39636262_800d5f54",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6885ba72_449f1e2c",
         "filename": "src/tracing/api_integrationtest.cc",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2c6e60_e325f154",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-30T18:33:31Z",
+      "side": 1,
+      "message": "Great point -- I took a look at what this produces and with this version we get an extra function object that adds a bit of indirection:\n\n1. Call CallIfCategoryEnabled\n2. Construct std::function (no heap allocations though).\n3. Call TraceForCategory with std::function as parameter, which expands to...\n4. Unrolled tracing loop in TraceWithInstances.\n\nNow we specialize TraceForCategory, which removes one of the layers:\n\n1. Call CallIfCategoryEnabled\n2. Call TraceForCategory\u003cArgFunction\u003e, which expands to...\n3. Unrolled tracing loop in TraceWithInstances with std::function created on demand.\n\nNow, this does mean you get a unique copy of TraceForCategory for every combination of arguments, but I think that\u0027s fine since TRACE_EVENT0 is what dominates.",
+      "parentUuid": "6885ba72_449f1e2c",
+      "range": {
+        "startLine": 635,
+        "startChar": 20,
+        "endLine": 635,
+        "endChar": 59
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
