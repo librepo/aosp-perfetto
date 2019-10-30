@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7937d5c_8f24ba58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:03:53Z",
+      "side": 1,
+      "message": "nit: to add",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775a6fad_de227476",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:03:53Z",
+      "side": 1,
+      "message": "bikeshed: TrackEventArgumentFunction? dunno, TraceArgumentFunction is probably fine too :)",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39636262_800d5f54",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T17:03:53Z",
+      "side": 1,
+      "message": "why not support args on end as well? (I\u0027m also happy if we add this in a follow up though)",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
