@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5ddd62d4_baec43eb",
+        "filename": "infra/ci/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2019-10-30T10:03:30Z",
+      "side": 1,
+      "message": "Have used https://www.gnu.org/software/make/manual/html_node/Override-Directive.html to explicitly disallow command line overrides, except for BUILDER which can be set to docker/podman. The .deps files include the BUILDER so that rebuilds correctly occur when that variable is changed.",
+      "parentUuid": "aa5de2f8_a3a07c48",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "b711d557511e4bd9e1a92038f6a8f5eef7e66c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9dbb750_194ccb57",
         "filename": "infra/ci/Makefile",
         "patchSetId": 7
