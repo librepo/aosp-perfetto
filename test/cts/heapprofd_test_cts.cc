@@ -137,6 +137,7 @@ std::vector<protos::TracePacket> ProfileRuntime(std::string app_name) {
   auto* heapprofd_config = ds_config->mutable_heapprofd_config();
   heapprofd_config->set_sampling_interval_bytes(kTestSamplingInterval);
   *heapprofd_config->add_process_cmdline() = app_name.c_str();
+  heapprofd_config->set_block_client(true);
   heapprofd_config->set_all(false);
 
   // start tracing
@@ -172,6 +173,7 @@ std::vector<protos::TracePacket> ProfileStartup(std::string app_name) {
   auto* heapprofd_config = ds_config->mutable_heapprofd_config();
   heapprofd_config->set_sampling_interval_bytes(kTestSamplingInterval);
   *heapprofd_config->add_process_cmdline() = app_name.c_str();
+  heapprofd_config->set_block_client(true);
   heapprofd_config->set_all(false);
 
   // start tracing
