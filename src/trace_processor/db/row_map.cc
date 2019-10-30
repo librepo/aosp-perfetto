@@ -64,7 +64,7 @@ RowMap SelectBvWithRange(const BitVector& bv,
 
   BitVector ret = bv.Copy();
   for (auto it = ret.IterateSetBits(); it; it.Next()) {
-    auto set_idx = it.set_bit_index();
+    auto set_idx = it.ordinal();
     if (set_idx < selector_start || set_idx >= selector_end)
       it.Clear();
   }

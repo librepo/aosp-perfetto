@@ -163,10 +163,7 @@ class RowMap {
 
         bit_vector_.Resize(start_idx_, false);
         bit_vector_.Resize(end_idx_, true);
-
-        start_idx_ = 0;
-        end_idx_ = 0;
-        mode_ = Mode::kBitVector;
+        *this = RowMap(std::move(bit_vector_));
 
         AddToBitVector(row);
         break;
@@ -268,12 +265,108 @@ class RowMap {
     RemoveIf([&other](uint32_t row) { return !other.Contains(row); });
   }
 
+  template <typename Predicate>
+  void FilterInto(RowMap* out, Predicate p) const {
+    switch (mode_) {
+      case Mode::kRange:
+        FilterInto(out, RangeIterator(this), p);
+        break;
+      case Mode::kBitVector:
+        FilterInto(out, bit_vector_.IterateSetBits(), p);
+        break;
+      case Mode::kIndexVector:
+        FilterInto(out, IndexVectorIterator(this), p);
+        break;
+    }
+  }
+
  private:
   enum class Mode {
     kRange,
     kBitVector,
     kIndexVector,
   };
+
+  // Iterator for ranged mode of RowMap.
+  // This class should act as a drop-in replacement for
+  // BitVector::SetBitsIterator.
+  class RangeIterator {
+   public:
+    RangeIterator(const RowMap* rm) : rm_(rm), index_(rm->start_idx_) {}
+
+    void Next() { ++index_; }
+
+    operator bool() { return index_ < rm_->end_idx_; }
+
+    uint32_t index() const { return index_; }
+
+    bool ordinal() const { return index_ - rm_->start_idx_; }
+
+   private:
+    const RowMap* rm_ = nullptr;
+    uint32_t index_ = 0;
+  };
+
+  // Iterator for index vector mode of RowMap.
+  // This class should act as a drop-in replacement for
+  // BitVector::SetBitsIterator.
+  class IndexVectorIterator {
+   public:
+    IndexVectorIterator(const RowMap* rm) : rm_(rm) {}
+
+    void Next() { ++ordinal_; }
+
+    operator bool() { return ordinal_ < rm_->index_vector_.size(); }
+
+    uint32_t index() const { return rm_->index_vector_[ordinal_]; }
+
+    bool ordinal() const { return ordinal_; }
+
+   private:
+    const RowMap* rm_ = nullptr;
+    uint32_t ordinal_ = 0;
+  };
+
+  template <typename Iterator, typename Predicate>
+  void FilterInto(RowMap* out, Iterator it, Predicate p) const {
+    switch (out->mode_) {
+      case Mode::kRange: {
+        out->bit_vector_ = BitVector(out->start_idx_, false);
+
+        for (; it; it.Next()) {
+          uint32_t ordinal = it.ordinal();
+          if (ordinal < out->start_idx_)
+            continue;
+          if (ordinal >= out->end_idx_)
+            break;
+
+          if (p(it.index())) {
+            out->bit_vector_.AppendTrue();
+          } else {
+            out->bit_vector_.AppendFalse();
+          }
+        }
+        *out = RowMap(std::move(out->bit_vector_));
+        break;
+      }
+      case Mode::kBitVector: {
+        auto out_it = out->bit_vector_.IterateAllBits();
+        for (; it; it.Next(), out_it.Next()) {
+          if (out_it.IsSet() && !p(it.index()))
+            out_it.Clear();
+        }
+        break;
+      }
+      case Mode::kIndexVector: {
+        // TODO(lalitm): see if we need to optimize this in the future.
+        auto fn = [this, &p](uint32_t i) { return !p(Get(i)); };
+
+        auto iv_it = std::remove_if(out->index_vector_.begin(),
+                                    out->index_vector_.end(), fn);
+        out->index_vector_.erase(iv_it, out->index_vector_.end());
+      }
+    }
+  }
 
   void AddToBitVector(uint32_t row) {
     PERFETTO_DCHECK(mode_ == Mode::kBitVector);
