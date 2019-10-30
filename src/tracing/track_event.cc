@@ -21,14 +21,27 @@
 namespace perfetto {
 
 TrackEventContext::TrackEventContext(
-    protozero::MessageHandle<protos::pbzero::TracePacket>* trace_packet)
+    protozero::MessageHandle<protos::pbzero::TracePacket>* trace_packet,
+    internal::TrackEventIncrementalState* incremental_state)
     : trace_packet_(trace_packet),
+      incremental_state_(incremental_state),
       track_event_((*trace_packet_)->set_track_event()) {}
 
-TrackEventContext::~TrackEventContext() = default;
+TrackEventContext::~TrackEventContext() {
+  if (PERFETTO_LIKELY(!new_interned_data_count_))
+    return;
+  auto interned_data = (*trace_packet_)->set_interned_data();
+  for (size_t i = 0; i < new_interned_data_count_; i++)
+    new_interned_data_[i](interned_data);
+}
 
 protos::pbzero::TrackEvent* TrackEventContext::track_event() {
   return track_event_;
+}
+
+void TrackEventContext::AddInternedData(InternedDataWriter writer) {
+  PERFETTO_DCHECK(new_interned_data_count_ < kMaxInternedDataPerTracePoint);
+  new_interned_data_[new_interned_data_count_++] = std::move(writer);
 }
 
 }  // namespace perfetto
