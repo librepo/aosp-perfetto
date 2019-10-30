@@ -19,6 +19,7 @@
 
 #include "perfetto/base/time.h"
 #include "perfetto/tracing/internal/track_event_data_source.h"
+#include "perfetto/tracing/internal/track_event_internal.h"
 #include "perfetto/tracing/internal/track_event_macros.h"
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
@@ -95,10 +96,10 @@
 // Begin a thread-scoped slice under |category| with the title |name|. Both
 // strings must be static constants. The track event is only recorded if
 // |category| is enabled for a tracing session.
-#define TRACE_EVENT_BEGIN(category, name) \
-  PERFETTO_INTERNAL_TRACK_EVENT(          \
-      category, name,                     \
-      ::perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_BEGIN)
+#define TRACE_EVENT_BEGIN(category, name, ...) \
+  PERFETTO_INTERNAL_TRACK_EVENT(               \
+      category, name,                          \
+      ::perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_BEGIN, ##__VA_ARGS__)
 
 // End a thread-scoped slice under |category|.
 #define TRACE_EVENT_END(category) \
@@ -112,5 +113,26 @@
 // TODO(skyostil): Add flow events.
 // TODO(skyostil): Add instant events.
 // TODO(skyostil): Add counters.
+
+namespace perfetto {
+
+// A context object which is passed into the track event trace point. This can
+// be used to add custom arguments to the track event.
+class TrackEventContext {
+ public:
+  ~TrackEventContext();
+
+  protos::pbzero::TrackEvent* track_event();
+
+ private:
+  friend class internal::TrackEventInternal;
+
+  TrackEventContext(protozero::MessageHandle<protos::pbzero::TracePacket>*);
+
+  protozero::MessageHandle<protos::pbzero::TracePacket>* trace_packet_;
+  protos::pbzero::TrackEvent* track_event_;
+};
+
+}  // namespace perfetto
 
 #endif  // INCLUDE_PERFETTO_TRACING_TRACK_EVENT_H_
