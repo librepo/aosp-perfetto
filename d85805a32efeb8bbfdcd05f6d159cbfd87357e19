@@ -34,6 +34,24 @@
       "revId": "d85805a32efeb8bbfdcd05f6d159cbfd87357e19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "118f862a_86022552",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1143093
+      },
+      "writtenOn": "2019-10-30T12:26:38Z",
+      "side": 1,
+      "message": "As I said, my feedback is form an uninformed vantage point :) Maybe it\u0027s guaranteed this is in the tens.\n\nBut if this is input-dependent and there are .proto inputs where this becomes arbitrarily large, then my experience from working on compilers suggests that someone somewhere will write an input file that has $tons of the elements that hits your slow path. Usually years after a change like this.\n\nIf I read your reply right, then the number of entries here does depend on user input, so I\u0027d suggest to write the additional 10 lines to prevent quadratic time now, rather than have someone who doesn\u0027t know this code do it a few years down the road :)",
+      "parentUuid": "1b57f280_0cb2fdb0",
+      "revId": "d85805a32efeb8bbfdcd05f6d159cbfd87357e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
