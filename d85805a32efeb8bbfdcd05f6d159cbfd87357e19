@@ -16,6 +16,24 @@
       "revId": "d85805a32efeb8bbfdcd05f6d159cbfd87357e19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b57f280_0cb2fdb0",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-30T12:18:24Z",
+      "side": 1,
+      "message": "True. There\u0027s optimization potential here, but I\u0027m assuming here that the #entries in these vectors is rather small (it\u0027s the number of types defined and referenced in a single proto file, which is probably in the tens, but unlikely in the \u003e\u003d hundreds). If we see build time regressions here we should consider tracking both in a vector and a set. I\u0027d classify that as premature optimization until we know it\u0027s an issue :)",
+      "parentUuid": "47cfabf3_dea9b5a3",
+      "revId": "d85805a32efeb8bbfdcd05f6d159cbfd87357e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
