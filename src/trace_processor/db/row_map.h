@@ -163,10 +163,7 @@ class RowMap {
 
         bit_vector_.Resize(start_idx_, false);
         bit_vector_.Resize(end_idx_, true);
-
-        start_idx_ = 0;
-        end_idx_ = 0;
-        mode_ = Mode::kBitVector;
+        *this = RowMap(std::move(bit_vector_));
 
         AddToBitVector(row);
         break;
@@ -209,9 +206,33 @@ class RowMap {
     return SelectRowsSlow(selector);
   }
 
-  // Removes any row where |p(row)| returns false from this RowMap.
-  template <typename Predicate>
-  void RemoveIf(Predicate p) {
+  // Intersects |other| with |this| writing the result into |this|.
+  // By "intersect", we mean to keep only the rows present in both RowMaps. The
+  // order of the preserved rows will be the same as |this|.
+  //
+  // Conceptually, we are performing the following algorithm:
+  // for (idx : this)
+  //   if (!other.Contains(idx))
+  //     Remove(idx)
+  void Intersect(const RowMap& other) {
+    uint32_t size = other.size();
+
+    if (size == 0u) {
+      // If other is empty, then we will also end up being empty.
+      *this = RowMap();
+      return;
+    }
+
+    if (size == 1u) {
+      // If other just has a single row, see if we also have that row. If we
+      // do, then just return that row. Otherwise, make ourselves empty.
+      uint32_t row = other.Get(0);
+      *this = Contains(row) ? RowMap::SingleRow(row) : RowMap();
+      return;
+    }
+
+    // TODO(lalitm): improve efficiency of this if we end up needing it.
+    auto p = [&other](uint32_t row) { return !other.Contains(row); };
     switch (mode_) {
       case Mode::kRange: {
         bit_vector_.Resize(start_idx_, false);
@@ -239,33 +260,35 @@ class RowMap {
     }
   }
 
-  // Intersects |other| with |this| writing the result into |this|.
-  // By "intersect", we mean to keep only the rows present in both RowMaps. The
-  // order of the preserved rows will be the same as |this|.
+  // Filters the current RowMap into the RowMap given by |out| based on the
+  // return value of |p(idx)|.
+  // Specifically, the setup for each of the variables is as follows:
+  //  this: contains the RowMap indices which will be looked up and passed to
+  //        p to filter.
+  //  out : contains indicies into |this| and will be filtered down to only
+  //        contain indicies where p returns true.
+  //  p   : takes an index given by |this| and returns whether the index should
+  //        be retained in |out|.
   //
-  // Conceptually, we are performing the following algorithm:
-  // for (idx : this)
-  //   if (!other.Contains(idx))
-  //     Remove(idx)
-  void Intersect(const RowMap& other) {
-    uint32_t size = other.size();
-
-    if (size == 0u) {
-      // If other is empty, then we will also end up being empty.
-      *this = RowMap();
-      return;
+  // Concretely, the algorithm being invoked looks like (but more efficient
+  // based on the mode of |this| and |out|):
+  // for (idx : out)
+  //   this_idx = (*this)[idx]
+  //   if (!p(this_idx))
+  //     out->Remove(idx)
+  template <typename Predicate>
+  void FilterInto(RowMap* out, Predicate p) const {
+    switch (mode_) {
+      case Mode::kRange:
+        FilterInto(out, RangeIterator(this), p);
+        break;
+      case Mode::kBitVector:
+        FilterInto(out, bit_vector_.IterateSetBits(), p);
+        break;
+      case Mode::kIndexVector:
+        FilterInto(out, IndexVectorIterator(this), p);
+        break;
     }
-
-    if (size == 1u) {
-      // If other just has a single row, see if we also have that row. If we
-      // do, then just return that row. Otherwise, make ourselves empty.
-      uint32_t row = other.Get(0);
-      *this = Contains(row) ? RowMap::SingleRow(row) : RowMap();
-      return;
-    }
-
-    // TODO(lalitm): improve efficiency of this if we end up needing it.
-    RemoveIf([&other](uint32_t row) { return !other.Contains(row); });
   }
 
  private:
@@ -274,6 +297,95 @@ class RowMap {
     kBitVector,
     kIndexVector,
   };
+
+  // Iterator for ranged mode of RowMap.
+  // This class should act as a drop-in replacement for
+  // BitVector::SetBitsIterator.
+  class RangeIterator {
+   public:
+    RangeIterator(const RowMap* rm) : rm_(rm), index_(rm->start_idx_) {}
+
+    void Next() { ++index_; }
+
+    operator bool() { return index_ < rm_->end_idx_; }
+
+    uint32_t index() const { return index_; }
+
+    uint32_t ordinal() const { return index_ - rm_->start_idx_; }
+
+   private:
+    const RowMap* rm_ = nullptr;
+    uint32_t index_ = 0;
+  };
+
+  // Iterator for index vector mode of RowMap.
+  // This class should act as a drop-in replacement for
+  // BitVector::SetBitsIterator.
+  class IndexVectorIterator {
+   public:
+    IndexVectorIterator(const RowMap* rm) : rm_(rm) {}
+
+    void Next() { ++ordinal_; }
+
+    operator bool() { return ordinal_ < rm_->index_vector_.size(); }
+
+    uint32_t index() const { return rm_->index_vector_[ordinal_]; }
+
+    uint32_t ordinal() const { return ordinal_; }
+
+   private:
+    const RowMap* rm_ = nullptr;
+    uint32_t ordinal_ = 0;
+  };
+
+  template <typename Iterator, typename Predicate>
+  void FilterInto(RowMap* out, Iterator it, Predicate p) const {
+    switch (out->mode_) {
+      case Mode::kRange: {
+        out->bit_vector_ = BitVector(out->start_idx_, false);
+
+        for (; it; it.Next()) {
+          uint32_t ordinal = it.ordinal();
+          if (ordinal < out->start_idx_)
+            continue;
+          if (ordinal >= out->end_idx_)
+            break;
+
+          if (p(it.index())) {
+            out->bit_vector_.AppendTrue();
+          } else {
+            out->bit_vector_.AppendFalse();
+          }
+        }
+        *out = RowMap(std::move(out->bit_vector_));
+        break;
+      }
+      case Mode::kBitVector: {
+        auto out_it = out->bit_vector_.IterateAllBits();
+        for (; it; it.Next(), out_it.Next()) {
+          if (out_it.IsSet() && !p(it.index()))
+            out_it.Clear();
+        }
+        break;
+      }
+      case Mode::kIndexVector: {
+        PERFETTO_DCHECK(std::is_sorted(out->index_vector_.begin(),
+                                       out->index_vector_.end()));
+        auto fn = [&p, &it](uint32_t i) {
+          while (it.ordinal() < i) {
+            it.Next();
+            PERFETTO_DCHECK(it);
+          }
+          PERFETTO_DCHECK(it.ordinal() == i);
+          return !p(it.index());
+        };
+        auto iv_it = std::remove_if(out->index_vector_.begin(),
+                                    out->index_vector_.end(), fn);
+        out->index_vector_.erase(iv_it, out->index_vector_.end());
+        break;
+      }
+    }
+  }
 
   void AddToBitVector(uint32_t row) {
     PERFETTO_DCHECK(mode_ == Mode::kBitVector);
