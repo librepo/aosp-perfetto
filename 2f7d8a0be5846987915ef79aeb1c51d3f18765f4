@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "680ab944_9915ca4b",
+        "filename": "src/trace_processor/heap_graph_walker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T18:19:11Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "2f7d8a0be5846987915ef79aeb1c51d3f18765f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f34f146_bbc878d1",
+        "filename": "src/trace_processor/heap_graph_walker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T18:19:11Z",
+      "side": 1,
+      "message": "Could you insert the indexes here and not the pointers?\nIf seems like you always immediately look up the index in the map so being able to directly deference from the set would save some time. (Also memory in wasm)",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "2f7d8a0be5846987915ef79aeb1c51d3f18765f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0aee45a_21016609",
+        "filename": "src/trace_processor/heap_graph_walker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T18:19:11Z",
+      "side": 1,
+      "message": "Is this the same as:\n\nif (parent-\u003ecomponent \u003d\u003d component_id)\n\n?\n\nIf so maybe could dispense with component_node_rows and save a set",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 74
+      },
+      "revId": "2f7d8a0be5846987915ef79aeb1c51d3f18765f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da46b803_28041713",
+        "filename": "src/trace_processor/heap_graph_walker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T18:19:11Z",
+      "side": 1,
+      "message": "maybe component.orig_incoming_edges \u003d component.incoming_edges;\nhere? and avoid some incrementing above",
+      "revId": "2f7d8a0be5846987915ef79aeb1c51d3f18765f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94eeb7c1_b2fbff58",
+        "filename": "src/trace_processor/heap_graph_walker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T18:19:11Z",
+      "side": 1,
+      "message": "you need a fused multiple add for your fraction class ;P",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "2f7d8a0be5846987915ef79aeb1c51d3f18765f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b603f7_5575f0bb",
+        "filename": "src/trace_processor/heap_graph_walker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T18:19:11Z",
+      "side": 1,
+      "message": "I think if you move the booleans last you can avoid some alignment overhead",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 26
+      },
+      "revId": "2f7d8a0be5846987915ef79aeb1c51d3f18765f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20a0a35_8cf98b05",
+        "filename": "src/trace_processor/heap_graph_walker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T18:19:11Z",
+      "side": 1,
+      "message": "nit: could this live in the cc file? Also maybe a comment explaining this is from the context of an (unspecified) component",
+      "range": {
+        "startLine": 170,
+        "startChar": 9,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "2f7d8a0be5846987915ef79aeb1c51d3f18765f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b125c3b3_011a047e",
+        "filename": "src/trace_processor/heap_graph_walker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T18:19:11Z",
+      "side": 1,
+      "message": "Are the indexes sequential? If so a vector might be better.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 33
+      },
+      "revId": "2f7d8a0be5846987915ef79aeb1c51d3f18765f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
