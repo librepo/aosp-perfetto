@@ -153,7 +153,14 @@ TEST_F(TraceProcessorIntegrationTest, Clusterfuzz14753) {
 }
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_FUCHSIA)
-TEST_F(TraceProcessorIntegrationTest, Clusterfuzz14762) {
+
+#if defined(__i386__)
+#define MAYBE_Clusterfuzz14762 DISABLED_Clusterfuzz14762
+#else
+#define MAYBE_Clusterfuzz14762 Clusterfuzz14762
+#endif
+
+TEST_F(TraceProcessorIntegrationTest, MAYBE_Clusterfuzz14762) {
   ASSERT_TRUE(LoadTrace("clusterfuzz_14762", 4096 * 1024).ok());
   auto it = Query("select sum(value) from stats where severity = 'error';");
   ASSERT_TRUE(it.Next());
