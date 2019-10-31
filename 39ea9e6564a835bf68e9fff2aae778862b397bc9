@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "47368c60_2665b751",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-31T12:59:17Z",
+      "side": 1,
+      "message": "Would prefer the using approach as it better indicates the intent of the code below.",
+      "parentUuid": "a4ad0e9d_ea8eca79",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 11
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb20fbd_bbb28df0",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-31T12:59:17Z",
+      "side": 1,
+      "message": "Please put these using declarations inside the class. We don\u0027t want to make these public for anyone that includes this header accidentally.",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "341d8f1e_f49a3ab8",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
         "patchSetId": 5
