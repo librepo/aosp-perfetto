@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56dc1712_e5444e31",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-31T20:39:54Z",
+      "side": 1,
+      "message": "whaat do you need this for? If you really need this you need to move the dep to the :cpp target to public_deps.\nThis will make the build graph more serial though (because all TUs that depend on this header will depend on the protoc compilation, which is going to be most TUs in chrome).\nIs there any chance we can avoid this?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "c540a603b0e382def59b1816485d37d784a1db7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0aa353b_355e580e",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-31T20:39:54Z",
+      "side": 1,
+      "message": "this is misleading because the lambda is !\u003d and cheaper than a std::function. Maybe just make it a comment",
+      "range": {
+        "startLine": 85,
+        "startChar": 38,
+        "endLine": 85,
+        "endChar": 78
+      },
+      "revId": "c540a603b0e382def59b1816485d37d784a1db7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b8cd45_13b3ece5",
+        "filename": "include/perfetto/tracing/track_event_context.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-10-31T20:39:54Z",
+      "side": 1,
+      "message": "TBH this could be inlined. The only this this does is calling ~MessageHandleBase() which is outlined. So I think this wouln\u0027t save binary size but is just causing an extra dtor hop.\n\n(unless you are doing this for avoiding polluting #includes, in which case it\u0027s fine as it is)",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "c540a603b0e382def59b1816485d37d784a1db7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
