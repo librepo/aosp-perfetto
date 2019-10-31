@@ -22,6 +22,30 @@
       "revId": "d85805a32efeb8bbfdcd05f6d159cbfd87357e19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6629be31_5c03e050",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-31T14:24:46Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a78ca386_bf2f1cb4",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "d85805a32efeb8bbfdcd05f6d159cbfd87357e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

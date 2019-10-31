@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8068311c_5c8bae3a",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-31T14:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47368c60_2665b751",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 11
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbb20fbd_bbb28df0",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
         "patchSetId": 5
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d04d8a5e_89cbc6f2",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-31T14:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb20fbd_bbb28df0",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "341d8f1e_f49a3ab8",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
         "patchSetId": 5
@@ -86,6 +134,24 @@
       "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b152f0_30745d8b",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-31T14:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "341d8f1e_f49a3ab8",
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "c9acd083_ffe646b3",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-31T14:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c01fb7e5_0c52f94a",
+      "range": {
+        "startLine": 51,
+        "startChar": 51,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0457f9f9_155d666a",
         "filename": "src/trace_processor/vulkan_memory_tracker.h",
         "patchSetId": 5
@@ -132,6 +222,30 @@
       "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d99564_5e0433b2",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1527730
+      },
+      "writtenOn": "2019-10-31T14:24:46Z",
+      "side": 1,
+      "message": "Not building: https://paste.googleplex.com/4967910109872128\nThe issue seems to be the cast from ConstBytes to const char *.",
+      "parentUuid": "0457f9f9_155d666a",
+      "range": {
+        "startLine": 47,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
