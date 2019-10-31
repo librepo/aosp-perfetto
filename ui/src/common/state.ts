@@ -36,6 +36,14 @@ export const MAX_TIME = 180;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
+
+export interface TraceSource {
+  type: 'FILE'|'ARRAY_BUFFER'|'URL';
+  url?: string;
+  file?: File;
+  buffer?: ArrayBuffer;
+}
+
 export interface TrackState {
   id: string;
   engineId: string;
@@ -57,7 +65,7 @@ export interface TrackGroupState {
 export interface EngineConfig {
   id: string;
   ready: boolean;
-  source: string|File|ArrayBuffer;
+  source: TraceSource;
 }
 
 export interface QueryConfig {
