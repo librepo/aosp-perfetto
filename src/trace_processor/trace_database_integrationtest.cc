@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <algorithm>
 #include <map>
 #include <random>
 #include <string>
@@ -29,6 +30,8 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
+constexpr size_t kMaxChunkSize = 4 * 1024 * 1024;
+
 class TraceProcessorIntegrationTest : public ::testing::Test {
  public:
   TraceProcessorIntegrationTest()
@@ -41,7 +44,8 @@ class TraceProcessorIntegrationTest : public ::testing::Test {
     std::minstd_rand0 rnd_engine(0);
     std::uniform_int_distribution<> dist(min_chunk_size, 1024);
     while (!feof(*f)) {
-      size_t chunk_size = static_cast<size_t>(dist(rnd_engine));
+      size_t chunk_size =
+          std::min(static_cast<size_t>(dist(rnd_engine)), kMaxChunkSize);
       std::unique_ptr<uint8_t[]> buf(new uint8_t[chunk_size]);
       auto rsize = fread(reinterpret_cast<char*>(buf.get()), 1, chunk_size, *f);
       auto status = processor_->Parse(std::move(buf), rsize);
