@@ -53,6 +53,9 @@ class TraceProcessorImpl : public TraceProcessor {
 
   void NotifyEndOfFile() override;
 
+  std::string GetCurrentTraceName() override;
+  void SetCurrentTraceName(const std::string&) override;
+
   Iterator ExecuteQuery(const std::string& sql,
                         int64_t time_queued = 0) override;
 
@@ -79,6 +82,7 @@ class TraceProcessorImpl : public TraceProcessor {
   ScopedDb db_;  // Keep first.
   TraceProcessorContext context_;
   bool unrecoverable_parse_error_ = false;
+  uint64_t bytes_parsed_ = 0;
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
   metrics::DescriptorPool pool_;
@@ -95,6 +99,8 @@ class TraceProcessorImpl : public TraceProcessor {
   // by RestoreInitialTables() to delete all the tables/view that have been
   // created after that point.
   std::vector<std::string> initial_tables_;
+
+  std::string current_trace_name_;
 };
 
 // The pointer implementation of TraceProcessor::Iterator.

@@ -46,6 +46,7 @@ import {postMessageHandler} from './post_message_handler';
 import {RecordPage} from './record_page';
 import {updateAvailableAdbDevices} from './record_page';
 import {Router} from './router';
+import {CheckHttpRpcConnection} from './rpc_http_dialog';
 import {ViewerPage} from './viewer_page';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
@@ -310,6 +311,8 @@ function main() {
   router.navigateToCurrentHash();
 
   MicroModal.init();
+
+  CheckHttpRpcConnection();
 }
 
 main();
