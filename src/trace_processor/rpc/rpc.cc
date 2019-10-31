@@ -32,6 +32,9 @@ using ColumnDesc = protos::pbzero::RawQueryResult::ColumnDesc;
 // Writes a "Loading trace ..." update every N bytes.
 constexpr size_t kProgressUpdateBytes = 50 * 1000 * 1000;
 
+Rpc::Rpc(std::unique_ptr<TraceProcessor> preloaded_instance)
+    : trace_processor_(std::move(preloaded_instance)) {}
+
 Rpc::~Rpc() = default;
 
 util::Status Rpc::LoadTrace(const uint8_t* data, size_t len, bool eof) {
@@ -185,6 +188,17 @@ std::vector<uint8_t> Rpc::RawQuery(const uint8_t* args, size_t len) {
   PERFETTO_DLOG("[RPC] RawQuery > %d rows (err: %d)", rows, !status.ok());
 
   return result.SerializeAsArray();
+}
+
+std::string Rpc::GetCurrentTraceName() {
+  if (!has_loaded_trace())
+    return "";
+  return trace_processor_->GetCurrentTraceName();
+}
+
+void Rpc::RestoreInitialTables() {
+  if (has_loaded_trace())
+    trace_processor_->RestoreInitialTables();
 }
 
 }  // namespace trace_processor

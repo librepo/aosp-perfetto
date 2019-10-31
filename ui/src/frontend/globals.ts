@@ -81,6 +81,7 @@ type ThreadMap = Map<number, ThreadDesc>;
  * Global accessors for state/dispatch in the frontend.
  */
 class Globals {
+  private _initialized = false;
   private _dispatch?: Dispatch = undefined;
   private _controllerWorker?: Worker = undefined;
   private _state?: State = undefined;
@@ -127,6 +128,11 @@ class Globals {
     this._sliceDetails = {};
     this._counterDetails = {};
     this._heapDumpDetails = {};
+    this._initialized = true;
+  }
+
+  get initialized(): boolean {
+    return this._initialized;
   }
 
   get state(): State {
@@ -242,6 +248,7 @@ class Globals {
   }
 
   resetForTesting() {
+    this._initialized = false;
     this._dispatch = undefined;
     this._state = undefined;
     this._frontendLocalState = undefined;
