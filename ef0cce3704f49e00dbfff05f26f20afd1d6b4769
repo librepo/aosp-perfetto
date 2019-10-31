@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2a3e5841_e492f732",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-31T10:47:41Z",
+      "side": 1,
+      "message": "It\u0027s mostly useful when you want to trace a scoped computation of some sort and record the result of the computation in the event. (Though you could argue you can just write another nested event.)",
+      "parentUuid": "3904c81d_9411d1fa",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6885ba72_449f1e2c",
         "filename": "src/tracing/api_integrationtest.cc",
         "patchSetId": 13
