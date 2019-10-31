@@ -235,6 +235,30 @@
       "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a375322f_0e1cf895",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-10-31T18:51:01Z",
+      "side": 1,
+      "message": "Alright, done. Returning the context by value made the flow nice and tidy and simplified a lot of the other code too -- feels like a good thing overall.",
+      "parentUuid": "01eb7a0b_b304a740",
+      "range": {
+        "startLine": 635,
+        "startChar": 20,
+        "endLine": 635,
+        "endChar": 59
+      },
+      "revId": "ef0cce3704f49e00dbfff05f26f20afd1d6b4769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
