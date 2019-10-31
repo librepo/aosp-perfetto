@@ -22,6 +22,30 @@
       "revId": "2aacf9ec181c20145ff3bf91c40a08511221f60e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e110c47a_6a823288",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-10-31T15:50:38Z",
+      "side": 0,
+      "message": "I don\u0027t think it\u0027s relevant given the range of other tests here and below - they are all doing the same thing. I think we need some group level documentation for all four benchmarks.\n\nWill add in a follow up",
+      "parentUuid": "7c5a53a6_70636422",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "2aacf9ec181c20145ff3bf91c40a08511221f60e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
