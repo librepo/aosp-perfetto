@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb658bcd_02975745",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T15:31:59Z",
+      "side": 1,
+      "message": "not using rpcService any longer",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "1e18c3ee863927567855dab22629c10a787fd85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8198424a_929d9933",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-10-31T15:31:59Z",
+      "side": 1,
+      "message": "This can go now",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "1e18c3ee863927567855dab22629c10a787fd85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
