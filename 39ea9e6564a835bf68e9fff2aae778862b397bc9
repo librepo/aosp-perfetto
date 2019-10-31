@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4ad0e9d_ea8eca79",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-31T07:19:11Z",
+      "side": 1,
+      "message": "I\u0027d declare these const (or constexprs) and name them kMyVar:\n\nconstexpr auto kHost \u003d ..;\n\nAlternatively, just add a using here instead:\n\nusing protos::pbzero::VulkanMemoryEvent;\n..\nif (source \u003d\u003d VulkanMemoryEvent::HOST) { .. }",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 11
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "341d8f1e_f49a3ab8",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-31T07:19:11Z",
+      "side": 1,
+      "message": "nit: please run a \"git cl format\" to enforce line width limits :)\n\n(btw, if you use the \"git cl upload\" workflow for perfetto changes, it runs presubmits including a formatting check before upload, see [1] and links from there)\n\n[1] https://cs.chromium.org/chromium/src/third_party/perfetto/docs/contributing.md?l\u003d5",
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01fb7e5_0c52f94a",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-31T07:19:11Z",
+      "side": 1,
+      "message": "nit: no need to put these names into comments here - in declarations it\u0027s OK to name variables even if there\u0027s no body :)",
+      "range": {
+        "startLine": 51,
+        "startChar": 51,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0457f9f9_155d666a",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-31T07:19:11Z",
+      "side": 1,
+      "message": "nit: I think you should just be able to use decoder-\u003estr() here - protozero::ConstChars auto-converts to base::StringView :)\n\ni.e. InternString(decoder-\u003estr()) should work",
+      "range": {
+        "startLine": 47,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

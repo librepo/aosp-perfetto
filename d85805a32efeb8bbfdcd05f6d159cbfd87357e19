@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a78ca386_bf2f1cb4",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-31T07:19:11Z",
+      "side": 0,
+      "message": "nit: let\u0027s keep this include now that we call storage-\u003eInternString in the template method :)",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "d85805a32efeb8bbfdcd05f6d159cbfd87357e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
