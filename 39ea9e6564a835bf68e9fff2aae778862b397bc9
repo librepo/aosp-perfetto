@@ -294,6 +294,30 @@
       "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "408d3dac_aadf88be",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-31T14:34:38Z",
+      "side": 1,
+      "message": "Ah, Lalit just informed me that this is because InternedString::str is a \"bytes\" field rather than a \"string\" field. Nevermind. (We should probably fix that?)",
+      "parentUuid": "8a8b514e_d8447530",
+      "range": {
+        "startLine": 47,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
