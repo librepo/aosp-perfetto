@@ -246,6 +246,30 @@
       "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a8b514e_d8447530",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-10-31T14:31:16Z",
+      "side": 1,
+      "message": "Maybe you\u0027re missing an include for either the ConstChars or the StringView? It really should build - It works here for example: https://cs.chromium.org/chromium/src/third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.cc?bpv\u003d1\u0026bpt\u003d1\u0026l\u003d141\n\nSee also: https://cs.chromium.org/chromium/src/third_party/perfetto/include/perfetto/ext/base/string_view.h?q\u003dStringView+f%3Aperfetto\u0026ss\u003dchromium\u0026l\u003d45",
+      "parentUuid": "20d99564_5e0433b2",
+      "range": {
+        "startLine": 47,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "39ea9e6564a835bf68e9fff2aae778862b397bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
