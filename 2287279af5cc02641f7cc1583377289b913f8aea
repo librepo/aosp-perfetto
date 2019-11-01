@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f6728e6_e220bbd2",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-01T18:00:21Z",
+      "side": 1,
+      "message": "Oooh nice. Done.",
+      "parentUuid": "1df3496d_b95c6c87",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "2287279af5cc02641f7cc1583377289b913f8aea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d53c0e93_7107d94a",
         "filename": "ui/src/controller/permalink_controller.ts",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-01T15:56:09Z",
       "side": 1,
       "message": "I think this errors if engine.source.type \u003d\u003d\u003d \u0027URL\u0027 which is the easy case since you don\u0027t need to do anything if the trace is already a URL.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 12
+      },
+      "revId": "2287279af5cc02641f7cc1583377289b913f8aea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc5f2ea4_3cb0438a",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-01T18:00:21Z",
+      "side": 1,
+      "message": "As usuaal I screwed that in a last minute refactoring. you are right. fixed.",
+      "parentUuid": "d53c0e93_7107d94a",
       "range": {
         "startLine": 67,
         "startChar": 0,
