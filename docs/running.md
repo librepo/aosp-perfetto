@@ -79,5 +79,13 @@ Trace config
 an arbitrary trace config. See instructions in the
 [trace config](trace-config.md) page.
 
+UI
+--
+For building the UI see the [build instructions](build-instructions.md) page.
+To run the UI using your local build:
+
+```
+$ ui/run-dev-server out/[your_build_dir]
+```
 
 [dropbox]: https://developer.android.com/reference/android/os/DropBoxManager.html
