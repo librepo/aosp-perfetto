@@ -87,7 +87,15 @@ base::Optional<int64_t> StackProfileTracker::AddMapping(
   if (it != mapping_idx_.end()) {
     cur_row = it->second;
   } else {
-    cur_row = context_->storage->mutable_stack_profile_mappings()->Insert(row);
+    std::vector<int64_t> db_mappings =
+        context_->storage->mutable_stack_profile_mappings()->FindMappingRow(
+            row.name_id, row.build_id);
+    if (db_mappings.empty()) {
+      cur_row =
+          context_->storage->mutable_stack_profile_mappings()->Insert(row);
+    } else {
+      cur_row = db_mappings[0];
+    }
     mapping_idx_.emplace(row, cur_row);
   }
   mappings_.emplace(id, cur_row);
@@ -123,7 +131,11 @@ base::Optional<int64_t> StackProfileTracker::AddFrame(
   if (it != frame_idx_.end()) {
     cur_row = it->second;
   } else {
-    cur_row = context_->storage->mutable_stack_profile_frames()->Insert(row);
+    cur_row = context_->storage->stack_profile_frames().FindFrameRow(
+        static_cast<size_t>(mapping_row), frame.rel_pc);
+    if (cur_row == -1) {
+      cur_row = context_->storage->mutable_stack_profile_frames()->Insert(row);
+    }
     frame_idx_.emplace(row, cur_row);
   }
   frames_.emplace(id, cur_row);
