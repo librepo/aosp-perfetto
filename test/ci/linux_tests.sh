@@ -23,6 +23,13 @@ tools/ninja -C ${OUT_PATH} ${PERFETTO_TEST_NINJA_ARGS}
 
 ${OUT_PATH}/perfetto_unittests
 ${OUT_PATH}/perfetto_integrationtests
+
+# Stop here if this is a sanitizer build.
+USING_SANITIZER="$(tools/gn args --short --list=using_sanitizer ${OUT_PATH} | awk '{print $3}')"
+if [ "$USING_SANITIZER" == "true" ]; then
+  exit 0
+fi
+
 BENCHMARK_FUNCTIONAL_TEST_ONLY=true ${OUT_PATH}/perfetto_benchmarks
 
 # If this is a split host+target build, use the trace_processoer_shell binary
