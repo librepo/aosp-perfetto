@@ -16,6 +16,93 @@
       "revId": "36b1c2a407f6cdb631866c99f12f91cfa63001d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99bd914_f152a183",
+        "filename": "infra/ci/sandbox/Dockerfile",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-01T15:53:28Z",
+      "side": 1,
+      "message": "Thanks for the thorough explanation but I honestly don\u0027t know what to do.\nCan you figure out a way that makes the existing CI still work (maybe figure out what you need to do to the asan x86 32-bit) ?\nI don\u0027t have cycles to figure out what I need to change for this. The only chance of this to work is that you give something that JustWork(TM) and I\u0027ll happily test and push for you. ;)",
+      "parentUuid": "5581f298_55c08896",
+      "revId": "36b1c2a407f6cdb631866c99f12f91cfa63001d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "698ca9b3_8c18d442",
+        "filename": "test/ci/common.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-01T15:53:28Z",
+      "side": 1,
+      "message": "hjd fixed this in http://r.android.com/1154205",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "36b1c2a407f6cdb631866c99f12f91cfa63001d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b571012_3d9cd78e",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-01T15:53:28Z",
+      "side": 1,
+      "message": "add a comment plz",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 74
+      },
+      "revId": "36b1c2a407f6cdb631866c99f12f91cfa63001d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccebc919_d9162f45",
+        "filename": "tools/run_test_like_ci",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-01T15:53:28Z",
+      "side": 1,
+      "message": "if you do this then you have to remove the args.image",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 136,
+        "endChar": 21
+      },
+      "revId": "36b1c2a407f6cdb631866c99f12f91cfa63001d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
