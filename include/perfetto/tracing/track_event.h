@@ -24,6 +24,8 @@
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
+#include <functional>
+
 // This file contains a set of macros designed for instrumenting applications
 // with track event trace points. While the underlying TrackEvent API can also
 // be used directly, doing so efficiently requires some care (e.g., to avoid
