@@ -89,6 +89,12 @@ if (enable_perfetto_ipc) {
   }
 }
 
+source_set("perfetto_atoms") {
+  sources = [
+    "perfetto_atoms.h",
+  ]
+}
+
 source_set("test_support") {
   testonly = true
   deps = [
