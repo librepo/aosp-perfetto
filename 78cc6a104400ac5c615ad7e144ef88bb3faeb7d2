@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07087f45_1c8f65e1",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T18:08:55Z",
+      "side": 1,
+      "message": "Neat trick! Done.",
+      "parentUuid": "5224a37d_748c1d94",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8f7334d_8390b4f0",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec623bd_992a9238",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T18:08:55Z",
+      "side": 1,
+      "message": "True -- fixed.",
+      "parentUuid": "c8f7334d_8390b4f0",
+      "range": {
+        "startLine": 139,
+        "startChar": 39,
+        "endLine": 139,
+        "endChar": 72
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "9f51a8ac_c5b63bc2",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T18:08:55Z",
+      "side": 1,
+      "message": "What, you don\u0027t like the dramatic pause? Fine :)",
+      "parentUuid": "a15fd8e9_1880cd27",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 2
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bec89fd_135a963d",
         "filename": "include/perfetto/tracing/track_event_interned_data.h",
         "patchSetId": 2
@@ -105,6 +177,30 @@
       "writtenOn": "2019-10-30T17:47:29Z",
       "side": 1,
       "message": "This is great! Such flexibility!",
+      "range": {
+        "startLine": 132,
+        "startChar": 19,
+        "endLine": 132,
+        "endChar": 25
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "281fd170_fe975feb",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T18:08:55Z",
+      "side": 1,
+      "message": "Thanks, I hope not too much :D",
+      "parentUuid": "5bec89fd_135a963d",
       "range": {
         "startLine": 132,
         "startChar": 19,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "c0249e00_e58bb16b",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T18:08:55Z",
+      "side": 1,
+      "message": "Good point -- went with a combined LookUpOrInsert().",
+      "parentUuid": "3bdee1b5_4be2afa5",
+      "range": {
+        "startLine": 144,
+        "startChar": 31,
+        "endLine": 144,
+        "endChar": 35
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "068bb997_674062dc",
         "filename": "src/tracing/api_integrationtest.cc",
         "patchSetId": 2
@@ -151,6 +271,30 @@
       "writtenOn": "2019-10-30T17:47:29Z",
       "side": 1,
       "message": "I wonder a bit whether we want to use the log message body message for tests and source code comments/examples, since we were considering removing interning for log message bodies (at least from chrome - since the overhead of the interning might not be worth it for these std::strings, which are often dynamically generated).\n\nI guess we can keep supporting it in the proto either way though (even if we don\u0027t intern in chrome), so maybe this is fine.",
+      "range": {
+        "startLine": 737,
+        "startChar": 7,
+        "endLine": 737,
+        "endChar": 29
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ab18548_040db91f",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T18:08:55Z",
+      "side": 1,
+      "message": "Agreed, but the problem is that there aren\u0027t really other \"simple\" fields on InternedData that won\u0027t be handled by TrackEvent internally. LogMessage is a nice straightforward example, even if we\u0027re not likely going to use it much in production.",
+      "parentUuid": "068bb997_674062dc",
       "range": {
         "startLine": 737,
         "startChar": 7,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "ebf83d93_4b1dae79",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T18:08:55Z",
+      "side": 1,
+      "message": "Ah, right, otherwise --gtest_repeat won\u0027t work.",
+      "parentUuid": "7c1ebd0a_e1c5f13d",
+      "range": {
+        "startLine": 754,
+        "startChar": 28,
+        "endLine": 754,
+        "endChar": 40
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8d5763_fbc391c0",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 2
@@ -206,6 +374,30 @@
       "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae0f6de_f07117bc",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T18:08:55Z",
+      "side": 1,
+      "message": "Ah, missed that one -- thanks!",
+      "parentUuid": "3c8d5763_fbc391c0",
+      "range": {
+        "startLine": 50,
+        "startChar": 30,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "78cc6a104400ac5c615ad7e144ef88bb3faeb7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
