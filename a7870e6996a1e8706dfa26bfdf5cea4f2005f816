@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b687ed6c_d2466fcc",
+        "filename": "src/trace_processor/trace_processor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-01T11:32:30Z",
+      "side": 1,
+      "message": "nit: revert?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "a7870e6996a1e8706dfa26bfdf5cea4f2005f816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a802c0f_6ff9a59c",
+        "filename": "tools/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-01T11:32:30Z",
+      "side": 1,
+      "message": "Why do we need to do this?",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "a7870e6996a1e8706dfa26bfdf5cea4f2005f816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
