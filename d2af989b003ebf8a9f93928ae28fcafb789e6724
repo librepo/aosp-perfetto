@@ -22,6 +22,30 @@
       "revId": "d2af989b003ebf8a9f93928ae28fcafb789e6724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b3620f_3426c4e5",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-01T11:31:51Z",
+      "side": 1,
+      "message": "Here, we don\u0027t need the actual definition of these (we only pass on references). In the subclasses, the decoders are actually used in inline method definitions.\n\nThe reason why this is important here is that this header is transitively included in headers outside of the \"storage\" target in aosp/1154207 (whereas the subclasses aren\u0027t) - if I keep the pbzero.h includes here, I have to make the pbzero targets public_deps.",
+      "parentUuid": "ae8f6156_243a24fd",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "d2af989b003ebf8a9f93928ae28fcafb789e6724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
