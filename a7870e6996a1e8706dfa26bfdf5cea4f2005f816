@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "964dcfef_ef7c11b0",
+        "filename": "src/trace_processor/trace_processor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-01T11:52:57Z",
+      "side": 1,
+      "message": "Formatting-style-wise, this newline was missing before. I can move adding it into another patch, but that\u0027s probably overkill. :)",
+      "parentUuid": "b687ed6c_d2466fcc",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "a7870e6996a1e8706dfa26bfdf5cea4f2005f816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a802c0f_6ff9a59c",
         "filename": "tools/BUILD.gn",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "a7870e6996a1e8706dfa26bfdf5cea4f2005f816",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bee70b9_a4709aaa",
+        "filename": "tools/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-01T11:52:57Z",
+      "side": 1,
+      "message": "We can only compile trace_to_text when sql support in trace processor is enabled (just like we can only build the UI if sql support is enabled). This basically ensures that you don\u0027t get compile errors if you set \"enable_perfetto_trace_processor_sqlite \u003d false\" and attempt to build \"tools\" (e.g. as part of building \"all\").",
+      "parentUuid": "5a802c0f_6ff9a59c",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "a7870e6996a1e8706dfa26bfdf5cea4f2005f816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
