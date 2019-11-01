@@ -68,6 +68,7 @@ export class Flamegraph {
     });
   }
 
+  // TODO(tneda): Improve this so we use early break.
   private findTotalSize() {
     let totalSize = 0;
     this.flamegraphData.forEach((value: CallsiteInfo) => {

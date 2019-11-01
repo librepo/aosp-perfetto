@@ -85,6 +85,7 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
       return;
     }
     this.changeFlamegraphData();
+    console.log(`Real width = ${this.getWidth()}`);
     this.flamegraph.draw(ctx, this.getWidth(), this.getHeight());
   }
 
