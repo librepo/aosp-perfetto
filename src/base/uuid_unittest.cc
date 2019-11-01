@@ -18,6 +18,8 @@
 
 #include "test/gtest_and_gmock.h"
 
+#include "perfetto/ext/base/optional.h"
+
 namespace perfetto {
 namespace base {
 namespace {
@@ -31,6 +33,16 @@ TEST(Uuid, TwoUuidsShouldBeDifferent) {
 TEST(Uuid, CanRoundTripUuid) {
   Uuid uuid = Uuidv4();
   EXPECT_EQ(StringToUuid(UuidToString(uuid)), uuid);
+}
+
+TEST(Uuid, BytesToUuid) {
+  std::string empty = "";
+  std::string too_short = "abc";
+  std::string uuid = "abcdefghijklmnop";
+
+  EXPECT_EQ(BytesToUuid(empty.data(), empty.size()), nullopt);
+  EXPECT_EQ(BytesToUuid(uuid.data(), uuid.size()),
+            Optional<Uuid>(StringToUuid(uuid)));
 }
 
 }  // namespace

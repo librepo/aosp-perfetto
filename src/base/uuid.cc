@@ -51,5 +51,19 @@ Uuid StringToUuid(const std::string& s) {
   return uuid;
 }
 
+Optional<Uuid> BytesToUuid(const uint8_t* data, size_t size) {
+  return BytesToUuid(reinterpret_cast<const char*>(data), size);
+}
+
+Optional<Uuid> BytesToUuid(const char* s, size_t size) {
+  Uuid uuid;
+  if (size != uuid.size())
+    return nullopt;
+  for (size_t i = 0; i < uuid.size(); ++i) {
+    uuid[i] = static_cast<uint8_t>(s[i]);
+  }
+  return uuid;
+}
+
 }  // namespace base
 }  // namespace perfetto
