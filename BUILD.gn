@@ -233,8 +233,20 @@ if (build_with_chromium) {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
     public_deps = [
-      "include/perfetto/ext/trace_processor:export_json",
       "include/perfetto/trace_processor",
+    ]
+  }
+  component("libproto_to_json") {
+    public_configs = [ "gn:public_config" ]
+    deps = [
+      "src/trace_processor:export_json",
+      "src/trace_processor:storage",
+    ]
+    configs -= [ "//build/config/compiler:chromium_code" ]
+    configs += [ "//build/config/compiler:no_chromium_code" ]
+    public_deps = [
+      "include/perfetto/ext/trace_processor:export_json",
+      "include/perfetto/trace_processor:storage",
     ]
   }
 }
