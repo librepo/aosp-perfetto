@@ -36,9 +36,12 @@ export const MAX_TIME = 180;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
+export type EngineMode = 'NOT_INITIALIZED'|'WASM'|'HTTP_RPC';
+
+export type NewEngineMode = 'USE_HTTP_RPC_IF_AVAILABLE'|'FORCE_BUILTIN_WASM';
 
 export interface TraceSource {
-  type: 'FILE'|'ARRAY_BUFFER'|'URL';
+  type: 'FILE'|'ARRAY_BUFFER'|'URL'|'HTTP_RPC';
   url?: string;
   file?: File;
   buffer?: ArrayBuffer;
@@ -64,7 +67,9 @@ export interface TrackGroupState {
 
 export interface EngineConfig {
   id: string;
+  mode: EngineMode;
   ready: boolean;
+  failed?: string;  // If defined the engine has crashed with the given message.
   source: TraceSource;
 }
 
@@ -178,6 +183,7 @@ export interface State {
   /**
    * Open traces.
    */
+  newEngineMode: NewEngineMode;
   engines: ObjectById<EngineConfig>;
   traceTime: TraceTime;
   trackGroups: ObjectById<TrackGroupState>;
@@ -371,6 +377,7 @@ export function createEmptyState(): State {
   return {
     route: null,
     nextId: 0,
+    newEngineMode: 'USE_HTTP_RPC_IF_AVAILABLE',
     engines: {},
     traceTime: {...defaultTraceTime},
     tracks: {},
