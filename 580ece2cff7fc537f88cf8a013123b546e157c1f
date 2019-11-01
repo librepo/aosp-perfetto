@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d5f30d5_866f91f5",
+        "filename": "ui/src/common/http_rpc_engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T16:37:24Z",
+      "side": 1,
+      "message": "nit 19",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "580ece2cff7fc537f88cf8a013123b546e157c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1da9fa_ac864539",
+        "filename": "ui/src/common/http_rpc_engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T16:37:24Z",
+      "side": 1,
+      "message": "nit: I normally stick these in protos.ts (https://cs.corp.google.com/android/external/perfetto/ui/src/common/protos.ts?dr\u003dC\u0026q\u003df:perfetto+protos.ts\u0026g\u003d0\u0026l\u003d46) to avoid the super long name, but this is also fine.",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "580ece2cff7fc537f88cf8a013123b546e157c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "841f7516_dd04176b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T16:37:24Z",
+      "side": 1,
+      "message": "This is only for traces preloaded into HTTP_RPC right? Traces loaded though the UI into the server will still be permalinkable etc.",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "580ece2cff7fc537f88cf8a013123b546e157c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c440aa78_de632177",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T16:37:24Z",
+      "side": 1,
+      "message": "nit: could have just `mode \u003d\u003e {` here",
+      "range": {
+        "startLine": 104,
+        "startChar": 18,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "580ece2cff7fc537f88cf8a013123b546e157c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247964c5_da90ad6c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T16:37:24Z",
+      "side": 1,
+      "message": "then \n\n```\nglobals.dispatch(Actions.setEngineReady({\n  ...,\n  mode,\n}));\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "580ece2cff7fc537f88cf8a013123b546e157c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a64f25_f3dbf611",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T16:37:24Z",
+      "side": 1,
+      "message": "nit argument",
+      "range": {
+        "startLine": 222,
+        "startChar": 51,
+        "endLine": 222,
+        "endChar": 59
+      },
+      "revId": "580ece2cff7fc537f88cf8a013123b546e157c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "575afbb7_fed6ca64",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T16:37:24Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "580ece2cff7fc537f88cf8a013123b546e157c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "133a17e6_88c34681",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T16:37:24Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 47,
+        "startChar": 70,
+        "endLine": 47,
+        "endChar": 72
+      },
+      "revId": "580ece2cff7fc537f88cf8a013123b546e157c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
