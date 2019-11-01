@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "713294ea_810db7a9",
+        "filename": "src/base/uuid.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-01T15:38:09Z",
+      "side": 1,
+      "message": "I would have swapped the cast: make the real one the one that takes uin8t_t and have the const char one call the uint8_t, so you can avoid this cast here.\n\nAlso the other one can be defined in the header given that does just a cast",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "7dda049ab0c694651bfbbaeed75acdfffa6657cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f474bf8_480ab265",
+        "filename": "test/trace_processor/metadata.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-01T15:38:09Z",
+      "side": 1,
+      "message": "don\u0027t do select *, it will cause people to have to rebaseline test expectations if we add a column. Just add the columns you need",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "7dda049ab0c694651bfbbaeed75acdfffa6657cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
