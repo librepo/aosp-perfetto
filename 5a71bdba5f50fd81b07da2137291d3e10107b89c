@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "619da204_0a1816ff",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-01T17:41:14Z",
+      "side": 1,
+      "message": "Done. It\u0027ll work since we\u0027re using EXPECT_ (ASSERT_ would not behave as expected, since it terminates only the current function scope).",
+      "parentUuid": "ec8b23e0_23f326e7",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 39
+      },
+      "revId": "5a71bdba5f50fd81b07da2137291d3e10107b89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be75a1aa_e5b9e30b",
         "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5a71bdba5f50fd81b07da2137291d3e10107b89c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c96371_b020b22d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-01T17:41:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be75a1aa_e5b9e30b",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 39
+      },
+      "revId": "5a71bdba5f50fd81b07da2137291d3e10107b89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
