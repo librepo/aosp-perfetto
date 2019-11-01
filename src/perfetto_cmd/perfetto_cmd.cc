@@ -169,6 +169,8 @@ Detach mode. DISCOURAGED, read https://docs.perfetto.dev/#/detached-mode :
   return 1;
 }
 
+// */
+
 int PerfettoCmd::Main(int argc, char** argv) {
   umask(0000);  // make sure that file creation is not affected by umask.
 
@@ -450,9 +452,10 @@ int PerfettoCmd::Main(int argc, char** argv) {
     return 1;
   }
 
-  if (trace_config_->trace_uuid().empty() || !dropbox_tag_.empty()) {
+  if (trace_config_->trace_uuid().empty()) {
     trace_config_->set_trace_uuid(base::UuidToString(base::Uuidv4()));
   }
+  uuid_ = base::StringToUuid(trace_config_->trace_uuid());
 
   if (!trace_config_->incident_report_config().destination_package().empty()) {
     if (dropbox_tag_.empty()) {
@@ -537,6 +540,9 @@ int PerfettoCmd::Main(int argc, char** argv) {
   // connect as a consumer or run the trace. So bail out after processing all
   // the options.
   if (!triggers_to_activate.empty()) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    LogUploadEvent(android_internal::kPerfettoTriggerBegin);
+#endif
     bool finished_with_success = false;
     TriggerProducer producer(
         &task_runner_,
@@ -546,6 +552,13 @@ int PerfettoCmd::Main(int argc, char** argv) {
         },
         &triggers_to_activate);
     task_runner_.Run();
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    if (finished_with_success) {
+      LogUploadEvent(android_internal::kPerfettoTriggerSuccess);
+    } else {
+      LogUploadEvent(android_internal::kPerfettoTriggerFailure);
+    }
+#endif
     return finished_with_success ? 0 : 1;
   }
 
@@ -593,8 +606,20 @@ int PerfettoCmd::Main(int argc, char** argv) {
     expected_duration_ms_ = timeout_ms + max_stop_delay_ms;
   }
 
-  if (!limiter.ShouldTrace(args))
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  if (trace_config_->trigger_config().trigger_timeout_ms() == 0) {
+    LogUploadEvent(android_internal::kPerfettoTraceBegin);
+  } else {
+    LogUploadEvent(android_internal::kPerfettoBackgroundTraceBegin);
+  }
+#endif
+
+  if (!limiter.ShouldTrace(args)) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    LogUploadEvent(android_internal::kPerfettoHitGuardrails);
+#endif
     return 1;
+  }
 
   consumer_endpoint_ =
       ConsumerIPCClient::Connect(GetConsumerSocket(), this, &task_runner_);
@@ -606,6 +631,10 @@ int PerfettoCmd::Main(int argc, char** argv) {
 }
 
 void PerfettoCmd::OnConnect() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  LogUploadEvent(android_internal::kPerfettoOnConnect);
+#endif
+
   if (query_service_) {
     consumer_endpoint_->QueryServiceState(
         [this](bool success, const TracingServiceState& svc_state) {
@@ -658,6 +687,9 @@ void PerfettoCmd::OnDisconnect() {
 
 void PerfettoCmd::OnTimeout() {
   PERFETTO_ELOG("Timed out while waiting for trace from the service, aborting");
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  LogUploadEvent(android_internal::kPerfettoOnTimeout);
+#endif
   task_runner_.Quit();
 }
 
@@ -685,6 +717,10 @@ void PerfettoCmd::OnTraceData(std::vector<TracePacket> packets, bool has_more) {
 }
 
 void PerfettoCmd::OnTracingDisabled() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  LogUploadEvent(android_internal::kPerfettoOnTracingDisabled);
+#endif
+
   if (trace_config_->write_into_file()) {
     // If write_into_file == true, at this point the passed file contains
     // already all the packets.
@@ -700,6 +736,9 @@ void PerfettoCmd::OnTracingDisabled() {
 }
 
 void PerfettoCmd::FinalizeTraceAndExit() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  LogUploadEvent(android_internal::kPerfettoFinalizeTraceAndExit);
+#endif
   packet_writer_.reset();
 
   if (trace_out_stream_) {

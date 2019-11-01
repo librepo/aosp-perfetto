@@ -35,6 +35,10 @@
 
 #include "src/perfetto_cmd/perfetto_cmd_state.pb.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include "src/android_internal/statsd_logging.h"
+#endif
+
 namespace perfetto {
 
 class PacketWriter;
@@ -82,6 +86,7 @@ class PerfettoCmd : public Consumer {
   void SaveTraceIntoDropboxAndIncidentOrCrash();
   void SaveOutputToDropboxOrCrash();
   void SaveOutputToIncidentTraceOrCrash();
+  void LogUploadEvent(android_internal::PerfettoUploadEvent event);
 #endif
 
   base::UnixTaskRunner task_runner_;
@@ -104,6 +109,8 @@ class PerfettoCmd : public Consumer {
   bool redetach_once_attached_ = false;
   bool query_service_ = false;
   bool query_service_output_raw_ = false;
+
+  base::Uuid uuid_;
 
   // How long we expect to trace for or 0 if the trace is indefinite.
   uint32_t expected_duration_ms_ = 0;
