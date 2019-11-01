@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6337d2e3_f90a84b8",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T11:01:50Z",
+      "side": 1,
+      "message": "Good point -- this is needed for data source registration below. I\u0027ve now moved it into the .cc file.",
+      "parentUuid": "56dc1712_e5444e31",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "c540a603b0e382def59b1816485d37d784a1db7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0aa353b_355e580e",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 17
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "08c74971_a8d8eb77",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T11:01:50Z",
+      "side": 1,
+      "message": "This needs to be defaulted to something, because otherwise template deduction fails for cases where only the default argument is present. I\u0027ve turned this into a function pointer now which is cheap and matches the type of the default arg.",
+      "parentUuid": "f0aa353b_355e580e",
+      "range": {
+        "startLine": 85,
+        "startChar": 38,
+        "endLine": 85,
+        "endChar": 78
+      },
+      "revId": "c540a603b0e382def59b1816485d37d784a1db7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57b8cd45_13b3ece5",
         "filename": "include/perfetto/tracing/track_event_context.h",
         "patchSetId": 17
@@ -68,6 +116,30 @@
       "revId": "c540a603b0e382def59b1816485d37d784a1db7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22154cee_e09c2a8b",
+        "filename": "include/perfetto/tracing/track_event_context.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-01T11:01:50Z",
+      "side": 1,
+      "message": "The follow-up patch needs to do non-trivial stuff in the destructor (committing new incremental data), so let\u0027s leave this outlined.",
+      "parentUuid": "57b8cd45_13b3ece5",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "c540a603b0e382def59b1816485d37d784a1db7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
