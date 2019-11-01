@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1df3496d_b95c6c87",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T15:56:09Z",
+      "side": 1,
+      "message": "if you make this:\n\nexport type TraceSource \u003d TraceFileSource | TraceUrlSource;\n\nexport interface TraceFileSource {\n  type: \u0027FILE\u0027\n  file: File;\n}\n\nexport interface TraceUrlSource {\n  type: \u0027URL\u0027\n  url: string;\n}\n\nYou can avoid assertEqual everywhere.\n\n\nsee: \nhttp://www.typescriptlang.org/play/#code/KYDwDg9gTgLgBDAnmYcAqUCGBjYBlCAVylzgF50tcAxASwBt8iTUAfSnYAVSnoONwBuAFDDQkWHFoA7GMCgAzThxoMmA1AG9hcBMmAAuOAHJqASQAyAUWM64CtUbqMRAX1Hjo8GXMXKMnDx8zKTaukgoRsZcAEoWtrrE9EYAzjBQMgDmbqIKhNLYMLQQ0vYQEAAUKSRGAbj8LACUcGG6UgpwVSQAdBGoZAMmsfHNrW1t2CUpEIzd9BCZXdjdSY0i465wwPQpWnbjupPS07Pzi9XLDoxr+3Du7sJ5BUUlcABGmFBLtVTqTS23AD0gLgAGFMDBsAALYApOAAW1QmWAMCK0kyCBhcGwmF2cIA7lAShj8ZhEHAifkACYGW60DpLXr6ciDUyWGyjW7jI4nYBzBaM1brNqbba7AEHCZTGZ8s6Mq7AG4bYSbIA",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "2287279af5cc02641f7cc1583377289b913f8aea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53c0e93_7107d94a",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T15:56:09Z",
+      "side": 1,
+      "message": "I think this errors if engine.source.type \u003d\u003d\u003d \u0027URL\u0027 which is the easy case since you don\u0027t need to do anything if the trace is already a URL.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 12
+      },
+      "revId": "2287279af5cc02641f7cc1583377289b913f8aea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
