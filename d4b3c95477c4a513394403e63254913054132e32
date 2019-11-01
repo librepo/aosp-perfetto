@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8e09541_18c927ce",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T13:49:10Z",
+      "side": 1,
+      "message": "nit: spaces",
+      "range": {
+        "startLine": 51,
+        "startChar": 33,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "d4b3c95477c4a513394403e63254913054132e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dd153d5_6ec1b638",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-01T13:49:10Z",
+      "side": 1,
+      "message": "nit: indent",
+      "revId": "d4b3c95477c4a513394403e63254913054132e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
