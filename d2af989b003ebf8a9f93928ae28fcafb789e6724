@@ -46,6 +46,30 @@
       "revId": "d2af989b003ebf8a9f93928ae28fcafb789e6724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2c5046_5434c53d",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-01T11:41:34Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "b4b3620f_3426c4e5",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "d2af989b003ebf8a9f93928ae28fcafb789e6724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
