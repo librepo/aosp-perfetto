@@ -93,6 +93,30 @@
       "revId": "99dcaccd69bd66a8b66761b19951c38b215a9e9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b121f9_d5e31de6",
+        "filename": "test/trace_processor/systrace_html.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-04T14:30:19Z",
+      "side": 1,
+      "message": "Yeah probably. Can we get rid of row_id from this query in that case? It\u0027s very misleading to have that here anyway for the future.",
+      "parentUuid": "96460acd_c3d00bc5",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 104
+      },
+      "revId": "99dcaccd69bd66a8b66761b19951c38b215a9e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
