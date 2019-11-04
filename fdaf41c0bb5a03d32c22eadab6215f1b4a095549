@@ -22,6 +22,30 @@
       "revId": "fdaf41c0bb5a03d32c22eadab6215f1b4a095549",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15d2419_ae9c5381",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-11-04T17:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2384aa99_9d923bc0",
+      "range": {
+        "startLine": 91,
+        "startChar": 61,
+        "endLine": 91,
+        "endChar": 75
+      },
+      "revId": "fdaf41c0bb5a03d32c22eadab6215f1b4a095549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
