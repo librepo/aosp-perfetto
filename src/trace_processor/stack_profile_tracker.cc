@@ -82,12 +82,34 @@ base::Optional<int64_t> StackProfileTracker::AddMapping(
       static_cast<int64_t>(mapping.load_bias),
       context_->storage->InternString(base::StringView(path))};
 
-  int64_t cur_row;
+  TraceStorage::StackProfileMappings* mappings =
+      context_->storage->mutable_stack_profile_mappings();
+  int64_t cur_row = -1;
   auto it = mapping_idx_.find(row);
   if (it != mapping_idx_.end()) {
     cur_row = it->second;
   } else {
-    cur_row = context_->storage->mutable_stack_profile_mappings()->Insert(row);
+    std::vector<int64_t> db_mappings =
+        mappings->FindMappingRow(row.name_id, row.build_id);
+    for (auto& preexisting_row_id : db_mappings) {
+      PERFETTO_DCHECK(preexisting_row_id >= 0);
+      TraceStorage::StackProfileMappings::Row preexisting_row{
+          mappings->build_ids()[static_cast<size_t>(preexisting_row_id)],
+          mappings->exact_offsets()[static_cast<size_t>(preexisting_row_id)],
+          mappings->start_offsets()[static_cast<size_t>(preexisting_row_id)],
+          mappings->starts()[static_cast<size_t>(preexisting_row_id)],
+          mappings->ends()[static_cast<size_t>(preexisting_row_id)],
+          mappings->load_biases()[static_cast<size_t>(preexisting_row_id)],
+          mappings->names()[static_cast<size_t>(preexisting_row_id)]};
+
+      if (row == preexisting_row) {
+        cur_row = preexisting_row_id;
+      }
+    }
+    if (cur_row == -1) {
+      cur_row =
+          context_->storage->mutable_stack_profile_mappings()->Insert(row);
+    }
     mapping_idx_.emplace(row, cur_row);
   }
   mappings_.emplace(id, cur_row);
@@ -123,7 +145,11 @@ base::Optional<int64_t> StackProfileTracker::AddFrame(
   if (it != frame_idx_.end()) {
     cur_row = it->second;
   } else {
-    cur_row = context_->storage->mutable_stack_profile_frames()->Insert(row);
+    cur_row = context_->storage->stack_profile_frames().FindFrameRow(
+        static_cast<size_t>(mapping_row), frame.rel_pc);
+    if (cur_row == -1) {
+      cur_row = context_->storage->mutable_stack_profile_frames()->Insert(row);
+    }
     frame_idx_.emplace(row, cur_row);
   }
   frames_.emplace(id, cur_row);
