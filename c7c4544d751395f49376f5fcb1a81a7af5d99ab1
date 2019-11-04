@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc736ad3_3cc4e4cd",
+        "filename": "src/trace_processor/db/row_map.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-04T17:18:49Z",
+      "side": 1,
+      "message": "FATAL(\"For GCC\")?",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 188,
+        "endChar": 7
+      },
+      "revId": "c7c4544d751395f49376f5fcb1a81a7af5d99ab1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
