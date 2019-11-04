@@ -102,10 +102,11 @@ class TraceFormatWriter {
     if (label_filter_ && !label_filter_("traceEvents"))
       return;
 
-    if (!first_event_) {
-      output_->AppendString(",");
-    }
+    if (!first_event_)
+      output_->AppendString(",\n");
+
     Json::FastWriter writer;
+    writer.omitEndingLineFeed();
 
     ArgumentNameFilterPredicate argument_name_filter;
     bool strip_args =
@@ -137,10 +138,11 @@ class TraceFormatWriter {
     if (label_filter_ && !label_filter_("traceEvents"))
       return;
 
-    if (!first_event_) {
-      output_->AppendString(",");
-    }
+    if (!first_event_)
+      output_->AppendString(",\n");
+
     Json::FastWriter writer;
+    writer.omitEndingLineFeed();
     Json::Value value;
     value["ph"] = "M";
     value["cat"] = "__metadata";
@@ -216,6 +218,7 @@ class TraceFormatWriter {
     }
 
     Json::FastWriter writer;
+    writer.omitEndingLineFeed();
     if ((!label_filter_ || label_filter_("traceEvents")) &&
         !user_trace_data_.empty()) {
       user_trace_data_ += "]";
@@ -428,6 +431,7 @@ util::Status ExportSlices(const TraceStorage* storage,
     event["cat"] = GetNonNullString(storage, slices.categories()[i]);
     event["name"] = GetNonNullString(storage, slices.names()[i]);
     event["pid"] = 0;
+    event["tid"] = 0;
 
     event["args"] =
         args_builder.GetArgs(slices.arg_set_ids()[i]);  // Makes a copy.
@@ -547,6 +551,7 @@ util::Status ExportSlices(const TraceStorage* storage,
         PERFETTO_DCHECK(opt_process_row);
         uint32_t upid = process_track.upid()[*opt_process_row];
         event["pid"] = storage->GetProcess(upid).pid;
+        event["tid"] = storage->GetProcess(upid).pid;
 
         // Preserve original event IDs for legacy tracks. This is so that e.g.
         // memory dump IDs show up correctly in the JSON trace.
