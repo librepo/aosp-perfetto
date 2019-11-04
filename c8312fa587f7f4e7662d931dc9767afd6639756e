@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "901e52d9_47715e3c",
+        "filename": "src/trace_processor/importers/systrace/systrace_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-04T10:25:00Z",
+      "side": 1,
+      "message": "nit: snake case here and also for eventName",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 24
+      },
+      "revId": "c8312fa587f7f4e7662d931dc9767afd6639756e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
