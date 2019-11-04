@@ -46,6 +46,30 @@
       "revId": "70a23064b869f61cf5b37436024147bb1acc6c33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3af7f6_e3788632",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-04T15:30:19Z",
+      "side": 1,
+      "message": "Ah, makes sense. Do you always have to call Next before Get() then? Or is this skipping the first row?",
+      "parentUuid": "5f1c700c_20665df7",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "70a23064b869f61cf5b37436024147bb1acc6c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
