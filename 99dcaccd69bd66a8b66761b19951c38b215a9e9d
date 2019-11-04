@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89c2476b_8455dcaa",
+        "filename": "src/trace_processor/importers/systrace/systrace_trace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-04T14:25:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea87e51c_692a7ac1",
+      "range": {
+        "startLine": 128,
+        "startChar": 17,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "99dcaccd69bd66a8b66761b19951c38b215a9e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8df385e1_88f0b054",
         "filename": "test/trace_processor/systrace_html.out",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-04T14:17:29Z",
       "side": 1,
       "message": "Why is there such a big change in this file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 104
+      },
+      "revId": "99dcaccd69bd66a8b66761b19951c38b215a9e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96460acd_c3d00bc5",
+        "filename": "test/trace_processor/systrace_html.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-04T14:25:59Z",
+      "side": 1,
+      "message": "It looks like row_ids have changed.\nI did expect some changes because previously there were around 300 mismatched tids because of parsing errors.\nWould you expect this to change all of the row_ids?",
+      "parentUuid": "8df385e1_88f0b054",
       "range": {
         "startLine": 1,
         "startChar": 0,
