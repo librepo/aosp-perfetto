@@ -102,10 +102,11 @@ class TraceFormatWriter {
     if (label_filter_ && !label_filter_("traceEvents"))
       return;
 
-    if (!first_event_) {
-      output_->AppendString(",");
-    }
+    if (!first_event_)
+      output_->AppendString(",\n");
+
     Json::FastWriter writer;
+    writer.omitEndingLineFeed();
 
     ArgumentNameFilterPredicate argument_name_filter;
     bool strip_args =
@@ -137,17 +138,18 @@ class TraceFormatWriter {
     if (label_filter_ && !label_filter_("traceEvents"))
       return;
 
-    if (!first_event_) {
-      output_->AppendString(",");
-    }
+    if (!first_event_)
+      output_->AppendString(",\n");
+
     Json::FastWriter writer;
+    writer.omitEndingLineFeed();
     Json::Value value;
     value["ph"] = "M";
     value["cat"] = "__metadata";
     value["ts"] = 0;
     value["name"] = metadata_type;
-    value["tid"] = Json::UInt(tid);
-    value["pid"] = Json::UInt(pid);
+    value["tid"] = static_cast<int32_t>(tid);
+    value["pid"] = static_cast<int32_t>(pid);
 
     Json::Value args;
     args["name"] = metadata_value;
@@ -216,6 +218,7 @@ class TraceFormatWriter {
     }
 
     Json::FastWriter writer;
+    writer.omitEndingLineFeed();
     if ((!label_filter_ || label_filter_("traceEvents")) &&
         !user_trace_data_.empty()) {
       user_trace_data_ += "]";
@@ -428,6 +431,7 @@ util::Status ExportSlices(const TraceStorage* storage,
     event["cat"] = GetNonNullString(storage, slices.categories()[i]);
     event["name"] = GetNonNullString(storage, slices.names()[i]);
     event["pid"] = 0;
+    event["tid"] = 0;
 
     event["args"] =
         args_builder.GetArgs(slices.arg_set_ids()[i]);  // Makes a copy.
@@ -500,7 +504,8 @@ util::Status ExportSlices(const TraceStorage* storage,
       if (duration_ns == 0) {
         event["ph"] = "i";
         if (thread.upid) {
-          event["pid"] = storage->GetProcess(*thread.upid).pid;
+          event["pid"] =
+              static_cast<int32_t>(storage->GetProcess(*thread.upid).pid);
         }
         if (thread_ts_ns > 0) {
           event["tts"] = Json::Int64(thread_ts_ns / 1000);
@@ -508,7 +513,7 @@ util::Status ExportSlices(const TraceStorage* storage,
         if (thread_instruction_count > 0) {
           event["ticount"] = Json::Int64(thread_instruction_count);
         }
-        event["tid"] = thread.tid;
+        event["tid"] = static_cast<int32_t>(thread.tid);
         event["s"] = "t";
       } else {
         if (duration_ns > 0) {
@@ -519,9 +524,10 @@ util::Status ExportSlices(const TraceStorage* storage,
           // write a begin event without end event in this case.
           event["ph"] = "B";
         }
-        event["tid"] = thread.tid;
+        event["tid"] = static_cast<int32_t>(thread.tid);
         if (thread.upid) {
-          event["pid"] = storage->GetProcess(*thread.upid).pid;
+          event["pid"] =
+              static_cast<int32_t>(storage->GetProcess(*thread.upid).pid);
         }
         if (thread_ts_ns > 0) {
           event["tts"] = Json::Int64(thread_ts_ns / 1000);
@@ -546,7 +552,8 @@ util::Status ExportSlices(const TraceStorage* storage,
         // Legacy async tracks are always process-associated.
         PERFETTO_DCHECK(opt_process_row);
         uint32_t upid = process_track.upid()[*opt_process_row];
-        event["pid"] = storage->GetProcess(upid).pid;
+        event["pid"] = static_cast<int32_t>(storage->GetProcess(upid).pid);
+        event["tid"] = static_cast<int32_t>(storage->GetProcess(upid).pid);
 
         // Preserve original event IDs for legacy tracks. This is so that e.g.
         // memory dump IDs show up correctly in the JSON trace.
@@ -567,7 +574,8 @@ util::Status ExportSlices(const TraceStorage* storage,
         if (opt_process_row) {
           uint32_t upid = process_track.upid()[*opt_process_row];
           event["id2"]["local"] = PrintUint64(track_id);
-          event["pid"] = storage->GetProcess(upid).pid;
+          event["pid"] = static_cast<int32_t>(storage->GetProcess(upid).pid);
+          event["tid"] = static_cast<int32_t>(storage->GetProcess(upid).pid);
         } else {
           event["id2"]["global"] = PrintUint64(track_id);
         }
@@ -602,7 +610,7 @@ util::Status ExportSlices(const TraceStorage* storage,
             event["ticount"] = Json::Int64(
                 (thread_instruction_count + thread_instruction_delta));
           }
-          event.removeMember("args");
+          event["args"].clear();
           writer->WriteCommonEvent(event);
         }
       }
@@ -615,7 +623,7 @@ util::Status ExportSlices(const TraceStorage* storage,
           process_track.id().IndexOf(SqlValue::Long(track_id));
       if (opt_process_row.has_value()) {
         uint32_t upid = process_track.upid()[*opt_process_row];
-        event["pid"] = storage->GetProcess(upid).pid;
+        event["pid"] = static_cast<int32_t>(storage->GetProcess(upid).pid);
         event["s"] = "p";
       } else {
         event["s"] = "g";
@@ -636,9 +644,10 @@ Json::Value ConvertLegacyRawEventToJson(const TraceStorage* storage,
 
   UniqueTid utid = static_cast<UniqueTid>(events.utids()[index]);
   auto thread = storage->GetThread(utid);
-  event["tid"] = thread.tid;
+  event["tid"] = static_cast<int32_t>(thread.tid);
+  event["pid"] = 0;
   if (thread.upid) {
-    event["pid"] = storage->GetProcess(*thread.upid).pid;
+    event["pid"] = static_cast<int32_t>(storage->GetProcess(*thread.upid).pid);
   }
 
   // Raw legacy events store all other params in the arg set. Make a copy of
@@ -746,9 +755,10 @@ util::Status ExportCpuProfileSamples(const TraceStorage* storage,
 
     UniqueTid utid = static_cast<UniqueTid>(samples.utids()[i]);
     auto thread = storage->GetThread(utid);
-    event["tid"] = thread.tid;
+    event["tid"] = static_cast<int32_t>(thread.tid);
     if (thread.upid)
-      event["pid"] = storage->GetProcess(*thread.upid).pid;
+      event["pid"] =
+          static_cast<int32_t>(storage->GetProcess(*thread.upid).pid);
 
     event["ph"] = "I";
     event["cat"] = "disabled_by_default-cpu_profiler";

@@ -835,7 +835,8 @@ TEST_F(ExportJsonTest, AsyncEvent) {
   EXPECT_EQ(end_event["id2"]["local"].asString(), "0xeb");
   EXPECT_EQ(end_event["cat"].asString(), kCategory);
   EXPECT_EQ(end_event["name"].asString(), kName);
-  EXPECT_FALSE(end_event.isMember("args"));
+  EXPECT_TRUE(end_event["args"].isObject());
+  EXPECT_EQ(end_event["args"].size(), 0u);
   EXPECT_FALSE(end_event.isMember("tts"));
   EXPECT_FALSE(end_event.isMember("use_async_tts"));
 }
