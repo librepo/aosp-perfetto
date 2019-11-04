@@ -97,27 +97,6 @@
 namespace perfetto {
 namespace trace_processor {
 
-class Fraction {
- public:
-  Fraction() : Fraction(0, 1) {}
-
-  Fraction(const Fraction&) = default;
-  Fraction(uint64_t numerator, uint64_t denominator);
-  Fraction& operator+=(const Fraction& other);
-  bool operator==(uint64_t other) const;
-  Fraction operator*(const Fraction& other);
-
-  uint64_t numerator() const { return numerator_; }
-  uint64_t denominator() const { return denominator_; }
-
- private:
-  // Reduce fraction. E.g., turn 2 / 4 into 1 / 2.
-  void Reduce();
-
-  uint64_t numerator_;
-  uint64_t denominator_;
-};
-
 class HeapGraphWalker {
  public:
   class Delegate {
@@ -163,7 +142,8 @@ class HeapGraphWalker {
     uint64_t unique_retained_size = 0;
     size_t incoming_edges = 0;
     size_t orig_incoming_edges = 0;
-    std::map<int64_t, Fraction> children_components;
+    size_t pending_nodes = 0;
+    std::set<int64_t> children_components;
     uint64_t lowlink = 0;
   };
 
