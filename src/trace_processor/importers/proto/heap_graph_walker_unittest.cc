@@ -62,33 +62,6 @@ class HeapGraphWalkerTestDelegate : public HeapGraphWalker::Delegate {
   std::set<int64_t> reachable_;
 };
 
-TEST(FractionTest, BasicAdd) {
-  Fraction frac(1, 2);
-  frac += Fraction(1, 2);
-  EXPECT_EQ(frac, 1u);
-}
-
-TEST(FractionTest, NullAdd) {
-  Fraction frac;
-  frac += Fraction(1, 2);
-  EXPECT_EQ(frac.numerator(), 1u);
-  EXPECT_EQ(frac.denominator(), 2u);
-}
-
-TEST(FractionTest, ReduceAdd) {
-  Fraction frac(1, 6);
-  frac += Fraction(1, 6);
-  EXPECT_EQ(frac.numerator(), 1u);
-  EXPECT_EQ(frac.denominator(), 3u);
-}
-
-TEST(FractionTest, BasicMul) {
-  Fraction frac(1, 2);
-  auto result = frac * frac;
-  EXPECT_EQ(result.numerator(), 1u);
-  EXPECT_EQ(result.denominator(), 4u);
-}
-
 //     1     |
 //    ^^     |
 //   /  \    |
