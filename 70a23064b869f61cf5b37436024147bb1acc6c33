@@ -22,6 +22,30 @@
       "revId": "70a23064b869f61cf5b37436024147bb1acc6c33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1c700c_20665df7",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-04T15:23:48Z",
+      "side": 1,
+      "message": "it \u003d child.IterateRows();\nshould reset when it.Next() returns false (which happens at eof).",
+      "parentUuid": "f568863a_213c0514",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "70a23064b869f61cf5b37436024147bb1acc6c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
