@@ -60,8 +60,6 @@ source_set("storage") {
     "ftrace_utils.h",
     "gzip_trace_parser.cc",
     "gzip_trace_parser.h",
-    "heap_graph_tracker.cc",
-    "heap_graph_tracker.h",
     "heap_profile_tracker.cc",
     "heap_profile_tracker.h",
     "importers/ftrace/ftrace_descriptors.h",
@@ -74,6 +72,7 @@ source_set("storage") {
     "importers/proto/android_probes_parser.h",
     "importers/proto/graphics_event_module.h",
     "importers/proto/graphics_event_parser.h",
+    "importers/proto/heap_graph_tracker.h",
     "importers/proto/packet_sequence_state.h",
     "importers/proto/proto_importer_module.h",
     "importers/proto/proto_incremental_state.h",
@@ -174,6 +173,12 @@ source_set("storage") {
   }
   if (enable_perfetto_trace_processor_android_probes) {
     sources += [ "importers/proto/android_probes_parser.cc" ]
+  }
+  if (enable_perfetto_trace_processor_heap_graphs) {
+    sources += [
+      "importers/proto/heap_graph_module.cc",
+      "importers/proto/heap_graph_tracker.cc",
+    ]
   }
   if (enable_perfetto_trace_processor_graphics) {
     sources += [
