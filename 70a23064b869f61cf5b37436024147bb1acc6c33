@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f568863a_213c0514",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-04T15:22:31Z",
+      "side": 1,
+      "message": "Do you need to reset this iterator? Otherwise it seems like the\n\n    if (!it.Next()) {\n      it \u003d child.IterateRows();\n      it.Next();\n    }\n\npart will only be run once?",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "70a23064b869f61cf5b37436024147bb1acc6c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
