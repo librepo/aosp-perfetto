@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b48fe9_2e29bdf9",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-04T17:34:38Z",
+      "side": 1,
+      "message": "const int64_t\n\nMaybe cast and assign to a  temporary to make the code below a bit nicer?",
+      "range": {
+        "startLine": 94,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 14
+      },
+      "revId": "ac3feb6016d6d5eb6222e50c66d8d92e4ed4bfae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
