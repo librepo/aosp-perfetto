@@ -26,6 +26,83 @@ import {
   HeapProfileFlamegraphKey,
 } from './common';
 
+const MIN_PIXEL_DISPLAYED = 2;
+
+// Merge callsites that have approximately width less than
+// MIN_PIXEL_DISPLAYED. All small callsites in the same depth and with same
+// parent will be merged to one callsite with size of the biggest merged
+// callsite.
+export function mergeCallsites(
+    data: CallsiteInfo[],
+    width: number,
+    minPixelDisplayed = MIN_PIXEL_DISPLAYED) {
+  const rootSize = findTotalSize(data);
+  const mergedData: CallsiteInfo[] = new Array();
+  const mergedCallsites: Map<number, number> = new Map();
+  for (let i = 0; i < data.length; i++) {
+    if (mergedCallsites.has(data[i].hash)) {
+      continue;
+    }
+    const copiedCallsite = copyCallsite(data[i]);
+    copiedCallsite.parentHash =
+        getCallsitesParentHash(copiedCallsite, mergedCallsites);
+
+    if (isCallsiteSmall(copiedCallsite, width, rootSize, minPixelDisplayed) &&
+        i + 1 < data.length) {
+      let j = i + 1;
+      let nextCallsite = data[j];
+      while (j < data.length && copiedCallsite.depth === nextCallsite.depth) {
+        if (copiedCallsite.parentHash ===
+            getCallsitesParentHash(nextCallsite, mergedCallsites)) {
+          copiedCallsite.totalSize += nextCallsite.totalSize;
+          mergedCallsites.set(nextCallsite.hash, copiedCallsite.hash);
+        }
+        j++;
+        nextCallsite = data[j];
+      }
+    }
+    mergedData.push(copiedCallsite);
+  }
+  return mergedData;
+}
+
+function copyCallsite(callsite: CallsiteInfo) {
+  return {
+    hash: callsite.hash,
+    parentHash: callsite.parentHash,
+    depth: callsite.depth,
+    name: callsite.name,
+    totalSize: callsite.totalSize
+  };
+}
+
+function findTotalSize(data: CallsiteInfo[]) {
+  let totalSize = 0;
+  for (let i = 0; i < data.length; i++) {
+    if (data[i].depth !== 0) {
+      break;
+    }
+    totalSize += data[i].totalSize;
+  }
+  return totalSize;
+}
+
+function isCallsiteSmall(
+    callsite: CallsiteInfo,
+    rootWidth: number,
+    rootSize: number,
+    minPixelDisplayed = MIN_PIXEL_DISPLAYED) {
+  return callsite.totalSize / rootSize * rootWidth <= minPixelDisplayed;
+}
+
+function getCallsitesParentHash(
+    callsite: CallsiteInfo, map: Map<number, number>): number {
+  return map.has(callsite.parentHash) ? map.get(callsite.parentHash)! :
+                                        callsite.parentHash;
+}
+
+
+
 class HeapProfileFlameraphTrackController extends
     TrackController<Config, Data> {
   static readonly kind = HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND;
@@ -35,6 +112,8 @@ class HeapProfileFlameraphTrackController extends
   private length = 0;
   private lastSelectedTs?: number;
   private lastSelectedId?: number;
+
+  private flamegraphsData: Map<string, CallsiteInfo[]> = new Map();
 
   async onBoundsChange(start: number, end: number, resolution: number):
       Promise<Data> {
@@ -65,6 +144,7 @@ class HeapProfileFlameraphTrackController extends
         return;
       }
       const selectedId = selection.id;
+      const selectedUpid = selection.upid;
       const selectedKind = selection.kind;
       const selectedTs = selection.ts;
       this.lastSelectedId = selection.id;
@@ -76,26 +156,47 @@ class HeapProfileFlameraphTrackController extends
           'TrackData',
           {id: HeapProfileFlamegraphKey, data: this.generateEmptyData()});
 
-      this.getFlamegraphData(selection.ts, selection.upid).then(flamegraph => {
-        if (flamegraph !== undefined && selection &&
-            selection.kind === selectedKind && selection.id === selectedId &&
-            selection.ts === selectedTs) {
-          globals.publish('TrackData', {
-            id: HeapProfileFlamegraphKey,
-            data: {
-              start: this.start,
-              end: this.end,
-              resolution: this.resolution,
-              length: this.length,
-              flamegraph
+      const key = `${selectedUpid};${selectedTs}`;
+
+
+      this.getFlamegraphData(key, selection.ts, selectedUpid)
+          .then(flamegraphData => {
+            if (flamegraphData !== undefined && selection &&
+                selection.kind === selectedKind &&
+                selection.id === selectedId && selection.ts === selectedTs) {
+              const timeState = globals.state.frontendLocalState.visibleState;
+              const width = (timeState.endSec - timeState.startSec) /
+                  timeState.resolution;
+              const mergedFlamegraphData =
+                  mergeCallsites(flamegraphData, width);
+
+              globals.publish('TrackData', {
+                id: HeapProfileFlamegraphKey,
+                data: {
+                  start: this.start,
+                  end: this.end,
+                  resolution: this.resolution,
+                  length: this.length,
+                  flamegraph: mergedFlamegraphData
+                }
+              });
             }
           });
-        }
-      });
     }
   }
 
-  async getFlamegraphData(ts: number, upid: number) {
+  async getFlamegraphData(key: string, ts: number, upid: number) {
+    let currentData;
+    if (this.flamegraphsData.has(key)) {
+      currentData = this.flamegraphsData.get(key);
+    } else {
+      currentData = await this.getFlamegraphDataFromTables(ts, upid);
+      this.flamegraphsData.set(key, currentData);
+    }
+    return currentData;
+  }
+
+  async getFlamegraphDataFromTables(ts: number, upid: number) {
     // Collecting data for drawing flagraph for selected heap profile.
     // Data needs to be in following format:
     // id, name, parent_id, depth, total_size
