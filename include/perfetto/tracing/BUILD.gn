@@ -40,5 +40,6 @@ source_set("tracing") {
     "track_event.h",
     "track_event_category_registry.h",
     "track_event_context.h",
+    "track_event_interned_data.h",
   ]
 }

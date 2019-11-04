@@ -16,15 +16,29 @@
 
 #include "perfetto/tracing/track_event_context.h"
 
+#include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 namespace perfetto {
 
 TrackEventContext::TrackEventContext(
-    TrackEventContext::TracePacketHandle trace_packet)
+    TrackEventContext::TracePacketHandle trace_packet,
+    internal::TrackEventIncrementalState* incremental_state)
     : trace_packet_(std::move(trace_packet)),
-      track_event_(trace_packet_->set_track_event()) {}
+      track_event_(trace_packet_->set_track_event()),
+      incremental_state_(incremental_state) {}
 
-TrackEventContext::~TrackEventContext() = default;
+TrackEventContext::~TrackEventContext() {
+  if (PERFETTO_LIKELY(!new_interned_data_count_))
+    return;
+  auto interned_data = trace_packet_->set_interned_data();
+  for (size_t i = 0; i < new_interned_data_count_; i++)
+    new_interned_data_[i](interned_data);
+}
+
+void TrackEventContext::AddInternedData(InternedDataWriter writer) {
+  PERFETTO_DCHECK(new_interned_data_count_ < kMaxInternedDataPerTracePoint);
+  new_interned_data_[new_interned_data_count_++] = std::move(writer);
+}
 
 }  // namespace perfetto
