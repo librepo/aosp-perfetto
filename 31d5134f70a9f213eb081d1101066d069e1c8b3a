@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4913fd5_1ce6065b",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T13:13:12Z",
+      "side": 1,
+      "message": "nit: sp",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b31691_87ad2fb0",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T13:13:12Z",
+      "side": 1,
+      "message": "nit: /* is_non_null */",
+      "range": {
+        "startLine": 169,
+        "startChar": 42,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b15f66_c67b9875",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T13:13:12Z",
+      "side": 1,
+      "message": "IsNonNull is kind of awkward (especially below when we have !is_non_null), I can see why the flag is that way round (nullable is the default) but maybe this and below could be positive (IsNullable) that might make the rest of the code easier.",
+      "range": {
+        "startLine": 206,
+        "startChar": 7,
+        "endLine": 206,
+        "endChar": 16
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736a226c_aab6719b",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T13:13:12Z",
+      "side": 1,
+      "message": "If you say this is the best way I believe you, but can\u0027t the result be hard coded in the is_non_null\u003dtrue instance?\n\nif (is_non_null) {\n  if (op \u003d\u003d FilterOp::kIsNull) {\n    // Do nothing.\n  } else {\n    // Remove all rows.\n  } \n} else {\n  // ...\n}",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 70
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c36de6_b1f90358",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T13:13:12Z",
+      "side": 1,
+      "message": "kNonNull? Seems like you use the GetNonNull getter above",
+      "range": {
+        "startLine": 81,
+        "startChar": 59,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
