@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09202048_d88bbb78",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T19:57:07Z",
+      "side": 1,
+      "message": "nit: counted",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "1a75f7ca6789d930e32e94ed5b3fbd83a6d949a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce9e4d5_dd3c29a4",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T19:57:07Z",
+      "side": 1,
+      "message": "I think these have crept back to the middle of the struct, putting bools in the middle causes some padding, see https://godbolt.org/z/4PrS7r",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "1a75f7ca6789d930e32e94ed5b3fbd83a6d949a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
