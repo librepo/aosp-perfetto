@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76cf5f02_8540a378",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "add a comment saaying that this is used only for DCHECKs for checking that we don\u0027t ccess the same interned key under different types?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 48
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba017556_7641e6fe",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "FYI MSVC has __FUNCSIG__ which seems quite similar for this purpose.",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b440c0cb_929e9e16",
+        "filename": "include/perfetto/tracing/track_event_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "in other places we try using \u003d 0 unless {} is the only option (e.g. std::atomic)",
+      "range": {
+        "startLine": 75,
+        "startChar": 36,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0080b4ee_1b9689bb",
+        "filename": "include/perfetto/tracing/track_event_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "just checking: do you care about this being 0-initialized or is it always guarded by count_ ?",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f38c118_aeb84cde",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "what is InternedLogMessageBody in the example? I got a bit lost trying to understand if it\u0027s the proto typo within InternedMessge or something else.",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28795f5_30c20011",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "I think you can make this (and the ones below) faster by avoiding a double lookup and just use insert.\ninsert returns a pair\u003citeraator, bool\u003e that tells if the item actually was inserted, something like:\n\nnext_id \u003d container-\u003esize() + 1;\nauto it_and_inserted \u003d container-\u003einsert(std::make_pair(value, next_id))\nif (!it_and_inserted.second) {\n  *iid \u003d it_and_inserted-\u003efirst.second;\n  return true;\n}\n*iid \u003d next_id;\nreturn false;",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660bc10f_2b6076bb",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "this seems unused as Container is always \u003csize_t,size_t\u003e",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b4fcf1_0c501b9f",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 125,
+        "startChar": 38,
+        "endLine": 125,
+        "endChar": 49
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bf900cd_f9bc1834",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "might bee nice to add a comment to this one. Between \"typename\" \"traits\" \"template\" and \"container\", this thing could be virtually anything :)",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 56
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ba3d40_655e6db4",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "this is fine because it\u0027s a test but, just FYI, in a similar occasion, std streams turned out revealed to be binary-size-monsters: https://android-review.googlesource.com/c/platform/external/perfetto/+/589153/",
+      "range": {
+        "startLine": 299,
+        "startChar": 7,
+        "endLine": 302,
+        "endChar": 59
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49274155_0b6e6daf",
+        "filename": "src/tracing/track_event_context.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "auto*?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f93533_60304ee9",
+        "filename": "src/tracing/track_event_context.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-05T11:13:25Z",
+      "side": 1,
+      "message": "can you add a comment to the dtor? Can\u0027t really tell what this dtor is doing",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
