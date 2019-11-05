@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26d85744_aa7eb4f4",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-05T14:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4913fd5_1ce6065b",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68b31691_87ad2fb0",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 5
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "5f94341b_56107b2d",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-05T14:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b15f66_c67b9875",
+      "range": {
+        "startLine": 206,
+        "startChar": 7,
+        "endLine": 206,
+        "endChar": 16
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736a226c_aab6719b",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 5
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "adb2d34d_9ed01c8a",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-05T14:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736a226c_aab6719b",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 70
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39c36de6_b1f90358",
         "filename": "src/trace_processor/db/typed_column.h",
         "patchSetId": 5
@@ -105,6 +177,30 @@
       "writtenOn": "2019-11-05T13:13:12Z",
       "side": 1,
       "message": "kNonNull? Seems like you use the GetNonNull getter above",
+      "range": {
+        "startLine": 81,
+        "startChar": 59,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "31d5134f70a9f213eb081d1101066d069e1c8b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca63dceb_2c9a16e6",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-05T14:21:45Z",
+      "side": 1,
+      "message": "Documentation does say that it\u0027s ignored for string columns but no harm doing this I guess.",
+      "parentUuid": "39c36de6_b1f90358",
       "range": {
         "startLine": 81,
         "startChar": 59,
