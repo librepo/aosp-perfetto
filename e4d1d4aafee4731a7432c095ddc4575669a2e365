@@ -16,6 +16,24 @@
       "revId": "e4d1d4aafee4731a7432c095ddc4575669a2e365",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22dceb5_b45e38fa",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-05T15:05:36Z",
+      "side": 1,
+      "message": "Yeah that\u0027s much more logical, thanks!",
+      "parentUuid": "b579cbae_97cf6897",
+      "revId": "e4d1d4aafee4731a7432c095ddc4575669a2e365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
