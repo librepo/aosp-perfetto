@@ -35,6 +35,7 @@ const MARGIN = 10;
 export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
   static readonly kind = HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND;
   private flamegraph: Flamegraph;
+  private currentKey = '';
 
   static create(trackState: TrackState): HeapProfileFlamegraphTrack {
     return new HeapProfileFlamegraphTrack(trackState);
@@ -55,7 +56,9 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
     if (data === undefined) {
       this.flamegraph.updateDataIfChanged(new Array());
     } else {
-      this.flamegraph.updateDataIfChanged(data.flamegraph);
+      this.flamegraph.updateDataIfChanged(
+          data.flamegraph, data.clickedCallsite);
+      this.currentKey = data.key;
     }
   }
 
@@ -97,7 +100,9 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
   }
 
   onMouseClick({x, y}: {x: number, y: number}): boolean {
-    this.flamegraph.onMouseClick({x, y});
+    const id = this.flamegraph.onMouseClick({x, y});
+    globals.dispatch(
+        Actions.expandHeapProfileFlamegraph({key: this.currentKey, id}));
     return true;
   }
 
