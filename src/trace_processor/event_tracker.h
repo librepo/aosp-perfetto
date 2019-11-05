@@ -37,18 +37,14 @@ class EventTracker {
   EventTracker& operator=(const EventTracker&) = delete;
   virtual ~EventTracker();
 
-  // This method is called when a counter event is seen in the trace.
-  virtual RowId PushCounter(int64_t timestamp,
-                            double value,
-                            StringId name_id,
-                            int64_t ref,
-                            RefType ref_type,
-                            bool resolve_utid_to_upid = false);
+  // TODO(lalitm): write documentation for this method.
+  virtual RowId PushCounter(int64_t timestamp, double value, TrackId track_id);
 
-  // This method is called when a counter event is seen in the trace.
-  virtual RowId PushCounter(int64_t timestamp,
-                            double value,
-                            TraceStorage::CounterDefinitions::Id defn_id);
+  // TODO(lalitm): write documentation for this method.
+  virtual RowId PushProcessCounterForThread(int64_t timestamp,
+                                            double value,
+                                            StringId name_id,
+                                            UniqueTid utid);
 
   // This method is called when a instant event is seen in the trace.
   virtual RowId PushInstant(int64_t timestamp,
