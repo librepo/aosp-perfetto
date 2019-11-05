@@ -93,6 +93,30 @@
       "revId": "1a75f7ca6789d930e32e94ed5b3fbd83a6d949a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20d796d6_fffc7b89",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-05T20:03:23Z",
+      "side": 1,
+      "message": "https://godbolt.org/z/5PCE9N",
+      "parentUuid": "adbb88a8_c5a71bb8",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "1a75f7ca6789d930e32e94ed5b3fbd83a6d949a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
