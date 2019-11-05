@@ -16,6 +16,24 @@
       "revId": "2ac484b1ba0867c48d297c2b02ced7d9baa2b375",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75071489_50468653",
+        "filename": "src/perfetto_cmd/perfetto_atoms.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T15:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52bb9bec_276eeab5",
+      "revId": "2ac484b1ba0867c48d297c2b02ced7d9baa2b375",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
