@@ -129,7 +129,7 @@ const QueryConstraints& SqliteTable::ParseConstraints(int idxNum,
     qc_hash_ = idxNum;
     cache_hit = false;
   }
-  if (SqliteTable::debug) {
+  if (SqliteTable::debug && !cache_hit) {
     PERFETTO_LOG("[%s::ParseConstraints] constraints=%s argc=%d cache_hit=%d",
                  name_.c_str(), idxStr, argc, cache_hit);
   }
