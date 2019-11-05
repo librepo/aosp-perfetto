@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b579cbae_97cf6897",
+        "filename": "ui/src/controller/logs_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-05T14:59:34Z",
+      "side": 1,
+      "message": "Small thing, given we\u0027re adding a new side effect (setting hasLogs) might make sense to rejig this slightly to be something like: \n    \n    this.hasAnyLogs().then(exists \u003d\u003e {\n      this.hasLogs \u003d exists;\n      this.app.publish(\u0027TrackData\u0027, {\n        id: LogExistsKey,\n        data: {\n          exists,\n        },\n      });\n    }\n\nto keep all the side effects in one place, the fact publishHasAnyLogs returns anything was a little unexpected to me.",
+      "revId": "e4d1d4aafee4731a7432c095ddc4575669a2e365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
