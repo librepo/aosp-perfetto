@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b73b2dd_a7c3af1e",
+        "filename": "src/trace_processor/event_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-05T17:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f032407_ffe91a31",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "996a94e7_58157a94",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-05T16:07:37Z",
       "side": 1,
       "message": "nit: should we move this map into TrackTracker?",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 62
+      },
+      "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b293b1f1_f8a13be4",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-05T17:45:47Z",
+      "side": 1,
+      "message": "If you look into the details of how this map is used, it\u0027s actually quite subtle so I would prefer to not do it in this CL and instead confirm with GPU folk of the behaviour they want + address in a followup",
+      "parentUuid": "996a94e7_58157a94",
       "range": {
         "startLine": 58,
         "startChar": 40,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a7303ec8_2d8652e7",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-05T17:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a57fcb0d_6fbf2ab8",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffe74a57_fba5d46c",
         "filename": "src/trace_processor/track_tracker.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd88db9c_fe3a9d83",
+        "filename": "src/trace_processor/track_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-05T17:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe74a57_fba5d46c",
+      "range": {
+        "startLine": 93,
+        "startChar": 45,
+        "endLine": 93,
+        "endChar": 51
+      },
+      "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
