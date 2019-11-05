@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f032407_ffe91a31",
+        "filename": "src/trace_processor/event_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-05T16:07:37Z",
+      "side": 1,
+      "message": "nit: let\u0027s do it! 😊",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996a94e7_58157a94",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-05T16:07:37Z",
+      "side": 1,
+      "message": "nit: should we move this map into TrackTracker?",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 62
+      },
+      "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57fcb0d_6fbf2ab8",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-05T16:07:37Z",
+      "side": 1,
+      "message": "is this intended? (if so, why log cache_hit\u003d%d below?)",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 38
+      },
+      "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe74a57_fba5d46c",
+        "filename": "src/trace_processor/track_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-05T16:07:37Z",
+      "side": 1,
+      "message": "nit: a softirq?",
+      "range": {
+        "startLine": 93,
+        "startChar": 45,
+        "endLine": 93,
+        "endChar": 51
+      },
+      "revId": "9caceb0d3f30160ce9be8aac0b04795c8d29c158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
