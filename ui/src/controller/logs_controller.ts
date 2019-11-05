@@ -147,6 +147,7 @@ export class LogsController extends Controller<'main'> {
   private engine: Engine;
   private span: TimeSpan;
   private pagination: Pagination;
+  private hasLogs = false;
 
   constructor(args: LogsControllerArgs) {
     super('main');
@@ -154,7 +155,9 @@ export class LogsController extends Controller<'main'> {
     this.engine = args.engine;
     this.span = new TimeSpan(0, 10);
     this.pagination = new Pagination(0, 0);
-    this.publishHasAnyLogs();
+    this.publishHasAnyLogs().then(exists => {
+      this.hasLogs = exists;
+    });
   }
 
   async publishHasAnyLogs() {
@@ -168,9 +171,12 @@ export class LogsController extends Controller<'main'> {
         exists,
       },
     });
+    return exists;
   }
 
   run() {
+    if (!this.hasLogs) return;
+
     const traceTime = this.app.state.frontendLocalState.visibleState;
     const newSpan = new TimeSpan(traceTime.startSec, traceTime.endSec);
     const oldSpan = this.span;
