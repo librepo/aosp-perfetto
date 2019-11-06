@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "039c10a1_34c0cf0e",
+        "filename": "src/trace_processor/window_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-06T17:21:07Z",
+      "side": 1,
+      "message": "Just curious why can\u0027t we prune ts ordering if there are more orderings afterwards?",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "4e75681ee0f1b7cfb169f71a94a643d987a13b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
