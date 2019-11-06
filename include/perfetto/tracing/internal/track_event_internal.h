@@ -17,21 +17,13 @@
 #ifndef INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
 #define INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
 
+#include "perfetto/base/compiler.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/trace_writer_base.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 #include <unordered_map>
-
-// Only used to DCHECK that one interned data field isn't accidentally shared by
-// multiple TrackEventInternedData subclasses.
-// TODO(skyostil): Add __FUNCSIG__ for MSVC.
-#if PERFETTO_DCHECK_IS_ON() && defined(__GNUC__)
-#define PERFETTO_INTERNAL_TYPE_IDENTIFIER __PRETTY_FUNCTION__
-#else  // PERFETTO_DCHECK_IS_ON() && defined(__GNUC__)
-#define PERFETTO_INTERNAL_TYPE_IDENTIFIER ""
-#endif  // PERFETTO_DCHECK_IS_ON() && defined(__GNUC__)
 
 namespace perfetto {
 class DataSourceConfig;
@@ -72,11 +64,12 @@ class TrackEventIncrementalState {
     for (const auto& entry : interned_data_) {
       if (entry.first == field_number) {
 #if PERFETTO_DCHECK_IS_ON()
-        if (strcmp(PERFETTO_INTERNAL_TYPE_IDENTIFIER, entry.second->type_id_)) {
+        if (strcmp(PERFETTO_DEBUG_FUNCTION_IDENTIFIER(),
+                   entry.second->type_id_)) {
           PERFETTO_FATAL(
               "Interned data accessed under different types! Previous type: "
               "%s. New type: %s.",
-              entry.second->type_id_, PERFETTO_INTERNAL_TYPE_IDENTIFIER);
+              entry.second->type_id_, PERFETTO_DEBUG_FUNCTION_IDENTIFIER());
         }
 #endif  // PERFETTO_DCHECK_IS_ON()
         return reinterpret_cast<T*>(entry.second.get());
@@ -88,7 +81,7 @@ class TrackEventIncrementalState {
         entry.first = field_number;
         entry.second.reset(new T());
 #if PERFETTO_DCHECK_IS_ON()
-        entry.second->type_id_ = PERFETTO_INTERNAL_TYPE_IDENTIFIER;
+        entry.second->type_id_ = PERFETTO_DEBUG_FUNCTION_IDENTIFIER();
 #endif  // PERFETTO_DCHECK_IS_ON()
         return reinterpret_cast<T*>(entry.second.get());
       }
