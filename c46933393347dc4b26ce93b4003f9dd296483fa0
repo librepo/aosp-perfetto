@@ -22,6 +22,30 @@
       "revId": "c46933393347dc4b26ce93b4003f9dd296483fa0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee0ac0b_753aa859",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-06T16:39:08Z",
+      "side": 1,
+      "message": "Ah, I see, it\u0027s because of DCHECK_IS_ON. no worries.",
+      "parentUuid": "2f378d11_625d4df3",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "c46933393347dc4b26ce93b4003f9dd296483fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
