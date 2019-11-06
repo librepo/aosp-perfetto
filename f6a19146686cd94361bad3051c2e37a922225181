@@ -94,6 +94,30 @@
       "revId": "f6a19146686cd94361bad3051c2e37a922225181",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0452a0a8_15eb8b8f",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-06T19:34:24Z",
+      "side": 0,
+      "message": "That seems like the correct thing to do. We can re-land the part of this CL that dedups the modules.",
+      "parentUuid": "43b6dbf7_b6246edb",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "f6a19146686cd94361bad3051c2e37a922225181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
