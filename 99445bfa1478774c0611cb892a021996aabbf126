@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75f17f56_a183a27a",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-06T13:33:22Z",
+      "side": 1,
+      "message": "Not sure I fully get this. Ultimately what really matters is where cache lines end up, their virtual address shouldn\u0027t really matter? I mean: you want to be as much compact as possible in terms of working set, not sure why the allocator makes a big difference here if we are talking about memory areas that are *pages*-wide regardless",
+      "parentUuid": "91e6f130_04283142",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7c86286_fbff2d8c",
         "filename": "include/perfetto/protozero/packed_repeated_fields.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "99445bfa1478774c0611cb892a021996aabbf126",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51c40939_0e4a709f",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-06T13:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7c86286_fbff2d8c",
+      "range": {
+        "startLine": 83,
+        "startChar": 48,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "09f22e5d_6cbf5a7c",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-06T13:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cdab582_7d5d650f",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb3773f3_abac505b",
         "filename": "src/protozero/packed_repeated_fields.cc",
         "patchSetId": 1
@@ -105,6 +177,30 @@
       "writtenOn": "2019-11-06T12:50:29Z",
       "side": 1,
       "message": "should this do size doubling for amortizing the really large cases?",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90f6d51_260b0e57",
+        "filename": "src/protozero/packed_repeated_fields.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-06T13:33:22Z",
+      "side": 1,
+      "message": "Made it 2* until 64k and then 1.5. I\u0027ve seen cases where doubling goes extremely bad.",
+      "parentUuid": "cb3773f3_abac505b",
       "range": {
         "startLine": 29,
         "startChar": 50,
