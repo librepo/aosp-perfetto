@@ -48,7 +48,7 @@ uint32_t HeapProfileAllocationTable::RowCount() {
 
 int HeapProfileAllocationTable::BestIndex(const QueryConstraints& qc,
                                           BestIndexInfo* info) {
-  info->order_by_consumed = true;
+  info->ConsumeOrderBy();
   info->estimated_cost = HasEqConstraint(qc, "id") ? 1 : RowCount();
   return SQLITE_OK;
 }

@@ -136,9 +136,36 @@ class SqliteTable : public sqlite3_vtab {
   // Populated by a BestIndex call to allow subclasses to tweak SQLite's
   // handling of sets of constraints.
   struct BestIndexInfo {
-    bool order_by_consumed = false;
+    // Contains info about a single constraint/order by.
+    struct TermInfo {
+      // Gives the index of this constraint/order by in the QueryConstraints
+      // class.
+      uint32_t qc_idx = 0;
+
+      // Indicates whether this constraint/order by should be removed from the
+      // QueryConstraint class when passed to SqliteTable::Filter.
+      bool prune = false;
+
+      // Indiciates whether SQLite should omit double checking this
+      // constraint/order by. Setting this to true is only a hint (SQLite may
+      // check the constraint/order by) anyway but setting this to false always
+      // forces SQLite to check.
+      // If |prune| is set to true, this value where will be ignored and omit
+      // will be forced to be true.
+      bool sqlite_omit = false;
+    };
+
+    // Helper method which prunes all order by terms from the BestIndex call.
+    // This method is generally called when the table is natively ordered
+    // exactly by the order by terms specified in QueryConstraints.
+    void ConsumeOrderBy() {
+      for (auto& ob : order_by_info)
+        ob.prune = true;
+    }
+
+    std::vector<TermInfo> constraint_info;
+    std::vector<TermInfo> order_by_info;
     uint32_t estimated_cost = 0;
-    std::vector<bool> omit;
   };
 
   template <typename Context>

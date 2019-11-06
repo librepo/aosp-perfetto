@@ -58,54 +58,89 @@ int SqliteTable::OpenInternal(sqlite3_vtab_cursor** ppCursor) {
 }
 
 int SqliteTable::BestIndexInternal(sqlite3_index_info* idx) {
-  QueryConstraints query_constraints;
+  QueryConstraints in_qc;
+  BestIndexInfo info;
 
   for (int i = 0; i < idx->nOrderBy; i++) {
     int column = idx->aOrderBy[i].iColumn;
     bool desc = idx->aOrderBy[i].desc;
-    query_constraints.AddOrderBy(column, desc);
+    in_qc.AddOrderBy(column, desc);
+
+    BestIndexInfo::TermInfo term;
+    term.qc_idx = static_cast<uint32_t>(i);
+    info.order_by_info.emplace_back(term);
   }
 
   for (int i = 0; i < idx->nConstraint; i++) {
     const auto& cs = idx->aConstraint[i];
     if (!cs.usable)
       continue;
-    query_constraints.AddConstraint(cs.iColumn, cs.op);
+    in_qc.AddConstraint(cs.iColumn, cs.op);
 
+    BestIndexInfo::TermInfo term;
+    term.qc_idx = static_cast<uint32_t>(in_qc.constraints().size() - 1);
+    info.order_by_info.emplace_back(term);
+
+    // TODO(lalitm): redo this.
     // argvIndex is 1-based so use the current size of the vector.
-    int argv_index = static_cast<int>(query_constraints.constraints().size());
-    idx->aConstraintUsage[i].argvIndex = argv_index;
+    // int argv_index =
+    // static_cast<int>(query_constraints.constraints().size());
+    // idx->aConstraintUsage[i].argvIndex = argv_index;
   }
 
-  BestIndexInfo info;
-  info.omit.resize(query_constraints.constraints().size());
-
-  int ret = BestIndex(query_constraints, &info);
-
-  if (SqliteTable::debug) {
-    PERFETTO_LOG(
-        "[%s::BestIndex] constraints=%s orderByConsumed=%d estimatedCost=%d",
-        name_.c_str(), query_constraints.ToNewSqlite3String().get(),
-        info.order_by_consumed, info.estimated_cost);
-  }
+  int ret = BestIndex(in_qc, &info);
 
   if (ret != SQLITE_OK)
     return ret;
 
-  idx->orderByConsumed = info.order_by_consumed;
+  auto ob_fn = [](const BestIndexInfo::TermInfo& t) {
+    return t.prune || t.sqlite_omit;
+  };
+  const auto& cs_info = info.constraint_info;
+  idx->orderByConsumed = std::all_of(cs_info.begin(), cs_info.end(), ob_fn);
   idx->estimatedCost = info.estimated_cost;
 
-  size_t j = 0;
+  size_t qc_idx = 0;
   for (int i = 0; i < idx->nConstraint; i++) {
-    const auto& cs = idx->aConstraint[i];
-    if (cs.usable)
-      idx->aConstraintUsage[i].omit = info.omit[j++];
+    const auto& c = idx->aConstraint[i];
+    if (c.usable) {
+      auto cs_fn = [qc_idx](const BestIndexInfo::TermInfo& t) {
+        return t.qc_idx == qc_idx;
+      };
+      auto it = std::find_if(cs_info.begin(), cs_info.end(), cs_fn);
+      PERFETTO_DCHECK(it != cs_info.end());
+      idx->aConstraintUsage[i].omit = it->prune || it->sqlite_omit;
+      qc_idx++;
+    }
   }
 
-  if (!info.order_by_consumed)
-    query_constraints.ClearOrderBy();
+  QueryConstraints out_qc;
+  for (const auto& c_info : info.constraint_info) {
+    if (c_info.prune)
+      continue;
 
-  idx->idxStr = query_constraints.ToNewSqlite3String().release();
+    const auto& c = in_qc.constraints()[c_info.qc_idx];
+    out_qc.AddConstraint(c.iColumn, c.op);
+  }
+  for (const auto& c_info : info.order_by_info) {
+    // We should never be in a situation where we prune only some (but not all)
+    // of the constraints of an order by; this will basically end up with us
+    // ignoring necessary constraints in std::sort.
+    PERFETTO_CHECK(!c_info.prune || idx->orderByConsumed);
+
+    const auto& c = in_qc.order_by()[c_info.qc_idx];
+    out_qc.AddOrderBy(c.iColumn, c.desc);
+  }
+
+  auto out_qc_str = out_qc.ToNewSqlite3String();
+  if (SqliteTable::debug) {
+    PERFETTO_LOG(
+        "[%s::BestIndex] constraints=%s orderByConsumed=%d estimatedCost=%d",
+        name_.c_str(), out_qc_str.get(), idx->orderByConsumed,
+        idx->orderByConsumed);
+  }
+
+  idx->idxStr = out_qc_str.release();
   idx->needToFreeIdxStr = true;
   idx->idxNum = ++best_index_num_;
 
