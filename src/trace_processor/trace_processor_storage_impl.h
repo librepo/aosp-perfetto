@@ -19,6 +19,7 @@
 
 #include <memory>
 
+#include "perfetto/ext/base/hash.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "perfetto/trace_processor/trace_processor_storage.h"
@@ -39,6 +40,7 @@ class TraceProcessorStorageImpl : public TraceProcessorStorage {
 
  protected:
   TraceProcessorContext context_;
+  base::Hash trace_hash_;
   bool unrecoverable_parse_error_ = false;
 };
 

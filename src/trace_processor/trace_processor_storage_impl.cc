@@ -91,6 +91,9 @@ util::Status TraceProcessorStorageImpl::Parse(std::unique_ptr<uint8_t[]> data,
   if (unrecoverable_parse_error_)
     return util::ErrStatus(
         "Failed unrecoverably while parsing in a previous Parse call");
+
+  trace_hash_.Update(reinterpret_cast<const char*>(data.get()), size);
+
   if (!context_.chunk_reader)
     context_.chunk_reader.reset(new ForwardingTraceParser(&context_));
 
@@ -112,6 +115,10 @@ void TraceProcessorStorageImpl::NotifyEndOfFile() {
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
   context_.event_tracker->FlushPendingEvents();
   context_.slice_tracker->FlushPendingSlices();
+
+  context_.storage->SetMetadata(
+      metadata::trace_hash,
+      Variadic::Integer(static_cast<int64_t>(trace_hash_.digest())));
 }
 
 }  // namespace trace_processor
