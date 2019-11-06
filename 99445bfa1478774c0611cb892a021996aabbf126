@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91e6f130_04283142",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-06T12:50:29Z",
+      "side": 1,
+      "message": "non-actionable, but mentioning for completeness: one more hypothetical concern is that once we spill, we lose control over relative alignment of the buffers. Consider the case (like ftrace) where you\u0027re filling several buffers in a balanced way - I could imagine the allocator aligning the buffers in such a way that you\u0027d get load-store address aliasing. Not sure if it\u0027s a realistic concern, but something worth mentioning (that this approach is less deterministic due to relying on allocator decisions).",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7c86286_fbff2d8c",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-06T12:50:29Z",
+      "side": 1,
+      "message": "let\u0027s just do 8K, should be fine for the ftrace code",
+      "range": {
+        "startLine": 83,
+        "startChar": 48,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65555d1_620d53a6",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-06T12:50:29Z",
+      "side": 1,
+      "message": "not for this cl: as discussed, I\u0027d prefer this to be configurable as it both forces a minimum size for all uses of the packed buffers, as well as could impact performance (and the current spill breakpoint is hidden away in the implementation).",
+      "range": {
+        "startLine": 89,
+        "startChar": 39,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cdab582_7d5d650f",
+        "filename": "include/perfetto/protozero/packed_repeated_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-06T12:50:29Z",
+      "side": 1,
+      "message": "there are only two fixed-width wire types: fixed32 and fixed64, so it\u0027s worth keeping the static_assert that checks that sizeof(T) is exactly one or the other.",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb3773f3_abac505b",
+        "filename": "src/protozero/packed_repeated_fields.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-06T12:50:29Z",
+      "side": 1,
+      "message": "should this do size doubling for amortizing the really large cases?",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "99445bfa1478774c0611cb892a021996aabbf126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
