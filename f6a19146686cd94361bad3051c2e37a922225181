@@ -46,6 +46,30 @@
       "revId": "f6a19146686cd94361bad3051c2e37a922225181",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5f711fb_3254b70a",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-06T19:07:35Z",
+      "side": 0,
+      "message": "If the raws match exactly (name / rel_pc / mapping), we do not insert another frame. The code above does this\n\n  auto it \u003d frame_idx_.find(row);\n  if (it !\u003d frame_idx_.end()) {\n    cur_row \u003d it-\u003esecond;\n   }\n\nThe code you added folds frames with different names but the same rel_pc / mapping. This we do not want because it breaks for Java JIT frames. This should not be a problem for Chrome because all your frames with the same rel_pc should also have the same name (or no name if you do not have any symbol information, which is also fine).",
+      "parentUuid": "b0e240c8_4257e167",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "f6a19146686cd94361bad3051c2e37a922225181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
