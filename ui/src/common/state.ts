@@ -161,6 +161,12 @@ export interface ExpandHeapProfileFlamegraph {
   id: number;
 }
 
+export interface ChangeViewingOptionHeapProfileFlamegraph {
+  kind: 'CHANGE_VIEWING_OPTION_HEAP_PROFILE_FLAMEGRAPH';
+  key: string;
+  viewingOption: string;
+}
+
 export interface ChromeSliceSelection {
   kind: 'CHROME_SLICE';
   id: number;
@@ -219,7 +225,7 @@ export interface State {
   status: Status;
   currentSelection: Selection|null;
   currentHeapProfileFlamegraph: HeapProfileFlamegraph|
-      ExpandHeapProfileFlamegraph|null;
+      ExpandHeapProfileFlamegraph|ChangeViewingOptionHeapProfileFlamegraph|null;
 
   logsPagination: LogsPagination;
 
