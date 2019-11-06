@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38ff609b_d81480c8",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-06T21:14:03Z",
+      "side": 1,
+      "message": "I find easier to reason about this if:\n\n1. This is in the .h file next to IsReservedSeqScopedClockId\n2. The argument is called global_clock_id.\n3. A comment says something like \"If the id is \u003e 2**32, this is a sequence scoped clock id translated in the global namespace\" or similar",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "fb7c9e93b0fae6d78b2a532bc65448e920f9a895",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af4eac3_5694d5c4",
+        "filename": "src/trace_processor/clock_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-06T21:14:03Z",
+      "side": 1,
+      "message": "given that you use it only in one other place outside of this file (in the .cc file), I\u0027d much rather do the multiplication in the other place. I find the explicit * unit multiplier easier to understand than trying to guess what AbsoluteToNs really means.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 5
+      },
+      "revId": "fb7c9e93b0fae6d78b2a532bc65448e920f9a895",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
