@@ -436,7 +436,16 @@ export const StateActions = {
       kind: 'HEAP_PROFILE_FLAMEGRAPH',
       id: args.id,
       upid: args.upid,
-      ts: args.ts
+      ts: args.ts,
+    };
+  },
+
+  expandHeapProfileFlamegraph(
+      state: StateDraft, args: {key: string, id: number}): void {
+    state.currentHeapProfileFlamegraph = {
+      kind: 'EXPAND_HEAP_PROFILE_FLAMEGRAPH',
+      key: args.key,
+      id: args.id,
     };
   },
 

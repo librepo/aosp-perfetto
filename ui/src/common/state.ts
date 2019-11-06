@@ -155,6 +155,12 @@ export interface HeapProfileFlamegraph {
   ts: number;
 }
 
+export interface ExpandHeapProfileFlamegraph {
+  kind: 'EXPAND_HEAP_PROFILE_FLAMEGRAPH';
+  key: string;
+  id: number;
+}
+
 export interface ChromeSliceSelection {
   kind: 'CHROME_SLICE';
   id: number;
@@ -212,7 +218,8 @@ export interface State {
   notes: ObjectById<Note>;
   status: Status;
   currentSelection: Selection|null;
-  currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
+  currentHeapProfileFlamegraph: HeapProfileFlamegraph|
+      ExpandHeapProfileFlamegraph|null;
 
   logsPagination: LogsPagination;
 
