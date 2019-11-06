@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5125ef07_424e3086",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76cf5f02_8540a378",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 48
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba017556_7641e6fe",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551c2ea8_a5631fc8",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "Thanks for the tip -- I\u0027ll do a follow-up to add that here and to the other place where we do this.",
+      "parentUuid": "ba017556_7641e6fe",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "378024fc_77b00d7f",
+        "filename": "include/perfetto/tracing/track_event_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "Ack, not needed anymore. (Fixed in a few other places.)",
+      "parentUuid": "b440c0cb_929e9e16",
+      "range": {
+        "startLine": 75,
+        "startChar": 36,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0080b4ee_1b9689bb",
         "filename": "include/perfetto/tracing/track_event_context.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72bc242a_7425849c",
+        "filename": "include/perfetto/tracing/track_event_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "(Not needed anymore, but yes, this was guarded by count_ so no need to zero-init.)",
+      "parentUuid": "0080b4ee_1b9689bb",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "155810c4_991165d8",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "I was just trying to make the example realistic, but I can see how that can be misleading. Replaced with MyInternedData.",
+      "parentUuid": "8f38c118_aeb84cde",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e28795f5_30c20011",
         "filename": "include/perfetto/tracing/track_event_interned_data.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8f60a2_0899ceaa",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "Thanks, somehow I was thinking about this but forgot to do it in the end!",
+      "parentUuid": "e28795f5_30c20011",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "c750af0f_cfc1d8d0",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "Yeah, the hashed trait is a bit special. Rejigged a bit how traits are represented to remove the need for this.",
+      "parentUuid": "660bc10f_2b6076bb",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8b4fcf1_0c501b9f",
         "filename": "include/perfetto/tracing/track_event_interned_data.h",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f75d9e_1a6ecc56",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b4fcf1_0c501b9f",
+      "range": {
+        "startLine": 125,
+        "startChar": 38,
+        "endLine": 125,
+        "endChar": 49
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "46f304bc_317e6b3a",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "It\u0027s pretty wild, yeah :) Added a comment.",
+      "parentUuid": "6bf900cd_f9bc1834",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 56
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1ba3d40_655e6db4",
         "filename": "src/tracing/api_integrationtest.cc",
         "patchSetId": 4
@@ -229,6 +445,30 @@
       "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f256b3_d2d383fb",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "Yep, definitely steering clear of them in production code!",
+      "parentUuid": "b1ba3d40_655e6db4",
+      "range": {
+        "startLine": 299,
+        "startChar": 7,
+        "endLine": 302,
+        "endChar": 59
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "3b1a893d_c943bd7e",
+        "filename": "src/tracing/track_event_context.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "(Not needed anymore.)",
+      "parentUuid": "49274155_0b6e6daf",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79f93533_60304ee9",
         "filename": "src/tracing/track_event_context.cc",
         "patchSetId": 4
@@ -275,6 +539,30 @@
       "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d747fe7_4efd4512",
+        "filename": "src/tracing/track_event_context.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-06T12:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f93533_60304ee9",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "dcfc9f4debd9784f7cd753facd68855b68c3083d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
