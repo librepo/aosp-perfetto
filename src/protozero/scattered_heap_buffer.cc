@@ -20,8 +20,10 @@
 
 namespace protozero {
 
-ScatteredHeapBuffer::Slice::Slice(size_t size)
-    : buffer_(std::unique_ptr<uint8_t[]>(new uint8_t[size])),
+ScatteredHeapBuffer::Slice::Slice(size_t size,
+                                  std::unique_ptr<uint8_t[]> buffer)
+    : buffer_(buffer ? std::move(buffer)
+                     : std::unique_ptr<uint8_t[]>(new uint8_t[size])),
       size_(size),
       unused_bytes_(size) {
   PERFETTO_DCHECK(size);
@@ -33,6 +35,13 @@ ScatteredHeapBuffer::Slice::Slice(size_t size)
 ScatteredHeapBuffer::Slice::Slice(Slice&& slice) noexcept = default;
 
 ScatteredHeapBuffer::Slice::~Slice() = default;
+
+ScatteredHeapBuffer::Slice& ScatteredHeapBuffer::Slice::operator=(Slice&&) =
+    default;
+
+std::unique_ptr<uint8_t[]> ScatteredHeapBuffer::Slice::TakeBuffer() {
+  return std::move(buffer_);
+}
 
 ScatteredHeapBuffer::ScatteredHeapBuffer(size_t initial_slice_size_bytes,
                                          size_t maximum_slice_size_bytes)
@@ -48,7 +57,11 @@ protozero::ContiguousMemoryRange ScatteredHeapBuffer::GetNewBuffer() {
   PERFETTO_CHECK(writer_);
   AdjustUsedSizeOfCurrentSlice();
 
-  slices_.emplace_back(next_slice_size_);
+  if (cached_buffer_) {
+    slices_.emplace_back(cached_buffer_size_, std::move(cached_buffer_));
+  } else {
+    slices_.emplace_back(next_slice_size_);
+  }
   next_slice_size_ = std::min(maximum_slice_size_, next_slice_size_ * 2);
   return slices_.back().GetTotalRange();
 }
@@ -63,6 +76,14 @@ std::vector<uint8_t> ScatteredHeapBuffer::StitchSlices() {
   return buffer;
 }
 
+std::vector<protozero::ContiguousMemoryRange> ScatteredHeapBuffer::GetRanges() {
+  AdjustUsedSizeOfCurrentSlice();
+  std::vector<protozero::ContiguousMemoryRange> ranges;
+  for (const auto& slice : slices_)
+    ranges.push_back(slice.GetUsedRange());
+  return ranges;
+}
+
 void ScatteredHeapBuffer::AdjustUsedSizeOfCurrentSlice() {
   if (!slices_.empty())
     slices_.back().set_unused_bytes(writer_->bytes_available());
@@ -74,6 +95,14 @@ size_t ScatteredHeapBuffer::GetTotalSize() {
     total_size += slice.size();
   }
   return total_size;
+}
+
+void ScatteredHeapBuffer::Reset() {
+  if (slices_.empty())
+    return;
+  cached_buffer_size_ = slices_.front().size();
+  cached_buffer_ = slices_.front().TakeBuffer();
+  slices_.clear();
 }
 
 }  // namespace protozero

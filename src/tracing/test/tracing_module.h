@@ -21,7 +21,7 @@
 
 namespace perfetto {
 namespace internal {
-struct TrackEventIncrementalState;
+class TrackEventIncrementalState;
 }  // namespace internal
 }  // namespace perfetto
 
