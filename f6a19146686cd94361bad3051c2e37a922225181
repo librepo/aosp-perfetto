@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7baf624_05d88413",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-06T13:27:19Z",
+      "side": 0,
+      "message": "We cannot do this because JITed Java frames might have the same address (at different points in time) but different names.",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "f6a19146686cd94361bad3051c2e37a922225181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
