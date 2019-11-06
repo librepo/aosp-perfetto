@@ -22,6 +22,30 @@
       "revId": "f6a19146686cd94361bad3051c2e37a922225181",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0e240c8_4257e167",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-11-06T18:42:00Z",
+      "side": 0,
+      "message": "How are the names of those JITted frames stored? Can we use that as part of the lookup?\n\nThe main issue here is that ModuleSymbols only sets the symbol_set_id for the first matching frame it finds, which breaks most of Chrome symbolization. If we can\u0027t de-dupe the frames, then we have to loop through and symbolize all matching frames. Which is okay, but it\u0027d be nice to avoid the redundancy here since Chrome can have identical frames across a large number of sequences.",
+      "parentUuid": "d7baf624_05d88413",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "f6a19146686cd94361bad3051c2e37a922225181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
