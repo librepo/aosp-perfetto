@@ -20,6 +20,8 @@ export const HeapProfileFlamegraphKey = 'heap-profile-flamegraph';
 
 export interface Data extends TrackData {
   flamegraph: CallsiteInfo[];
+  clickedCallsite?: CallsiteInfo;
+  key: string;
 }
 
 export interface Config {

@@ -436,9 +436,17 @@ export const StateActions = {
       kind: 'HEAP_PROFILE_FLAMEGRAPH',
       id: args.id,
       upid: args.upid,
-      ts: args.ts
+      ts: args.ts,
+      expandedId: -1
     };
   },
+
+  expandHeapProfileFlamegraph(state: StateDraft, args: {expandedId: number}):
+      void {
+        if (state.currentHeapProfileFlamegraph !== null) {
+          state.currentHeapProfileFlamegraph.expandedId = args.expandedId;
+        }
+      },
 
   selectChromeSlice(state: StateDraft, args: {id: number, trackId: string}):
       void {

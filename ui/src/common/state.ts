@@ -153,6 +153,7 @@ export interface HeapProfileFlamegraph {
   id: number;
   upid: number;
   ts: number;
+  expandedId: number;
 }
 
 export interface ChromeSliceSelection {
