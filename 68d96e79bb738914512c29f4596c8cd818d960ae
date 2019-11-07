@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b24bde51_f6b857f6",
+        "filename": "include/perfetto/protozero/scattered_heap_buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "I think Finalize() makes more sense here to match SerializeAs{Array,String} and the example in the comment above this class. Lemme know if you disagree and I\u0027ll change all 3 as a follow-up?",
+      "parentUuid": "1e0cc192_b471aba5",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b01a0a2_ab026a6c",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b999716_b1836d0f",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b01a0a2_ab026a6c",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3d904d91_bc5f1626",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "Agreed. I like serialized_interned_data -- changed the text to match too.",
+      "parentUuid": "1b25e321_a3276fe7",
+      "range": {
+        "startLine": 67,
+        "startChar": 56,
+        "endLine": 67,
+        "endChar": 73
+      },
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7baa69a_17d7862a",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 9
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "faad3345_30b04384",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "Hmm, true, I think it makes more sense to move this to TrackEventInternedData since it\u0027s a bit more obvious there what this does (getting or creating an instance of the index).",
+      "parentUuid": "a7baa69a_17d7862a",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d5edc59_7bd3d13a",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 9
@@ -108,6 +204,24 @@
       "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f4f786_a9f3dcdd",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5edc59_7bd3d13a",
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "0c4d73c3_373f0a66",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f4cc709_2a97973e",
+      "range": {
+        "startLine": 102,
+        "startChar": 16,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70705445_055abc8d",
         "filename": "include/perfetto/tracing/track_event_interned_data.h",
         "patchSetId": 9
@@ -154,6 +292,30 @@
       "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbbdef50_cfe9801a",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "Went with index_for_field.",
+      "parentUuid": "70705445_055abc8d",
+      "range": {
+        "startLine": 172,
+        "startChar": 9,
+        "endLine": 172,
+        "endChar": 17
+      },
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "d53b3510_ba52d039",
+        "filename": "include/perfetto/tracing/track_event_interned_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "Right, this goes into the in-memory buffer. Add() sounds fine to me.",
+      "parentUuid": "5981012a_6557e37e",
+      "range": {
+        "startLine": 182,
+        "startChar": 22,
+        "endLine": 182,
+        "endChar": 28
+      },
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90396dd1_677a6a46",
         "filename": "src/tracing/track_event_context.cc",
         "patchSetId": 9
@@ -200,6 +386,30 @@
       "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5fbdf60_77a1782a",
+        "filename": "src/tracing/track_event_context.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-07T12:54:25Z",
+      "side": 1,
+      "message": "Agreed -- inlined at the call site instead.",
+      "parentUuid": "90396dd1_677a6a46",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 68
+      },
+      "revId": "68d96e79bb738914512c29f4596c8cd818d960ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
