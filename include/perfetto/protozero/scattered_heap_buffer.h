@@ -162,6 +162,8 @@ class HeapBuffered {
     PERFETTO_DCHECK(empty());
   }
 
+  ScatteredStreamWriter* writer() { return writer_; }
+
  private:
   ScatteredHeapBuffer shb_;
   ScatteredStreamWriter writer_;
