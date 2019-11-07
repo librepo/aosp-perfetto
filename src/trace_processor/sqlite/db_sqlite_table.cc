@@ -113,6 +113,19 @@ util::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
   return util::OkStatus();
 }
 
+int DbSqliteTable::ModifyConstraints(QueryConstraints* qc) {
+  // Try and order the id constraints before any of the others.
+  // TODO(lalitm): enhance this ordering to take other factors into account.
+  using C = QueryConstraints::Constraint;
+  auto* cs = qc->mutable_constraints();
+  std::sort(cs->begin(), cs->end(), [this](const C& a, const C& b) {
+    const auto& a_col = table_->GetColumn(static_cast<uint32_t>(a.iColumn));
+    const auto& b_col = table_->GetColumn(static_cast<uint32_t>(b.iColumn));
+    return a_col.IsId() && !b_col.IsId();
+  });
+  return SQLITE_OK;
+}
+
 int DbSqliteTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
   // TODO(lalitm): investigate SQLITE_INDEX_SCAN_UNIQUE for id columns.
   info->estimated_cost = static_cast<uint32_t>(EstimateCost(qc));
