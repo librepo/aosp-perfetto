@@ -84,6 +84,30 @@ message NestedA {
   }
   repeated NestedB repeated_a = 2;
   optional NestedB.NestedC super_nested = 3;
+  optional int32 int_val = 4;
+}
+
+// This message mimics a future version of NestedA, which adds new fields.
+// This is for testing that unknown fields being preserved in the
+// decode->reencode path.
+message NestedA_V2 {
+  message NestedB_V2 {
+    message NestedC_V2 {
+      optional int32 value_c = 1;
+      optional int32 value_c_v2 = 2;
+    }
+    optional NestedC_V2 value_b = 1;
+    optional int32 int_val_v2 = 2;
+  }
+  repeated NestedB_V2 repeated_a = 2;
+  optional NestedB_V2.NestedC_V2 super_nested = 3;
+  optional int32 int_val = 4;
+  optional int32 int_val_v2 = 5;
+  optional fixed32 fixed_val_v2 = 1002;  // Deliberately using high IDs.
+  optional SmallEnum enum_v2 = 1003;
+  optional string string_v2 = 1004;
+  repeated string repeated_string_v2 = 1005;
+  optional NestedB_V2 nested_v2 = 1006;
 }
 
 message CamelCaseFields {

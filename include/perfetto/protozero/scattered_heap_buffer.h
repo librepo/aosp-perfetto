@@ -133,6 +133,8 @@ class HeapBuffered {
     return std::string(reinterpret_cast<const char*>(vec.data()), vec.size());
   }
 
+  ScatteredStreamWriter* writer() { return writer_; }
+
  private:
   ScatteredHeapBuffer shb_;
   ScatteredStreamWriter writer_;

@@ -45,6 +45,9 @@ class ProtoDecoder {
   // Creates a ProtoDecoder using the given |buffer| with size |length| bytes.
   ProtoDecoder(const uint8_t* buffer, size_t length)
       : begin_(buffer), end_(buffer + length), read_ptr_(buffer) {}
+  ProtoDecoder(const std::string& str)
+      : ProtoDecoder(reinterpret_cast<const uint8_t*>(str.data()), str.size()) {
+  }
   ProtoDecoder(const ConstBytes& cb) : ProtoDecoder(cb.data, cb.size) {}
 
   // Reads the next field from the buffer and advances the read cursor. If a
