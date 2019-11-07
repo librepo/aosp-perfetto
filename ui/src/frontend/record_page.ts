@@ -19,10 +19,10 @@ import * as m from 'mithril';
 import {Actions} from '../common/actions';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
-  AdbRecordingTarget,
   isAndroidTarget,
   isChromeTarget,
   isLinuxTarget,
+  RecordingTarget,
   TargetOs
 } from '../common/state';
 import {MAX_TIME, RecordMode} from '../common/state';
@@ -102,6 +102,13 @@ FTRACE_CATEGORIES.set('sync/*', 'sync');
 FTRACE_CATEGORIES.set('task/*', 'task');
 FTRACE_CATEGORIES.set('task/*', 'task');
 FTRACE_CATEGORIES.set('vmscan/*', 'vmscan');
+
+const TARGET_OS_OPTIONS = new Map<TargetOs, string>();
+TARGET_OS_OPTIONS.set('Q', 'Android Q+');
+TARGET_OS_OPTIONS.set('P', 'Android P');
+TARGET_OS_OPTIONS.set('O', 'Android O-');
+TARGET_OS_OPTIONS.set('C', 'Chrome');
+TARGET_OS_OPTIONS.set('L', 'Linux desktop');
 
 function RecSettings(cssClass: string) {
   const S = (x: number) => x * 1000;
@@ -702,21 +709,20 @@ function RecordHeader() {
 function RecordingPlatformSelection() {
   if (globals.state.recordingInProgress) return [];
 
-  const baseTargets = [
-    m('option', {value: 'Q'}, 'Android Q+'),
-    m('option', {value: 'P'}, 'Android P'),
-    m('option', {value: 'O'}, 'Android O-'),
-    m('option', {value: 'C'}, 'Chrome'),
-    m('option', {value: 'L'}, 'Linux desktop')
-  ];
-  const availableAndroidDevices = globals.state.availableDevices;
-  const selected = globals.state.androidDeviceConnected;
-  const choices: m.Children[] =
-      availableAndroidDevices.map(d => m('option', {value: d.serial}, d.name));
+  const availableAndroidDevices = globals.state.availableAdbDevices;
+  const recordingTarget = globals.state.recordingTarget;
 
-  const selectedIndex = selected ? baseTargets.length +
-          availableAndroidDevices.findIndex(d => d.serial === selected.serial) :
-                                   0;
+  const targets = [];
+  for (const [os, desc] of TARGET_OS_OPTIONS) {
+    targets.push(m('option', {value: os}, desc));
+  }
+  for (const d of availableAndroidDevices) {
+    targets.push(m('option', {value: d.serial}, d.name));
+  }
+
+  const selectedIndex = recordingTarget.serial ?
+      targets.findIndex(node => node.attrs.value === recordingTarget.serial) :
+      targets.findIndex(node => node.attrs.value === recordingTarget.os);
 
   return m(
       '.target',
@@ -725,8 +731,7 @@ function RecordingPlatformSelection() {
           'Target platform:',
           m('select',
             {onchange: m.withAttr('value', onTargetChange), selectedIndex},
-            ...baseTargets,
-            ...choices),
+            ...targets),
           ),
       m('.chip',
         {onclick: addAndroidDevice},
@@ -734,16 +739,12 @@ function RecordingPlatformSelection() {
         m('i.material-icons', 'add')));
 }
 
-// Target can be the targetOS or the android serial
+// |target| can be the TargetOs or the android serial.
 function onTargetChange(target: string) {
-  const adbDevice =
-      globals.state.availableDevices.find(d => d.serial === target);
-  globals.dispatch(Actions.setAndroidDevice({target: adbDevice}));
-
-  const traceCfg = produce(globals.state.recordConfig, draft => {
-    draft.targetOS = adbDevice ? adbDevice.os as TargetOs : target as TargetOs;
-  });
-  globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
+  const recordingTarget =
+      globals.state.availableAdbDevices.find(d => d.serial === target) ||
+      {os: target as TargetOs, serial: undefined, name: undefined};
+  globals.dispatch(Actions.setRecordingTarget({target: recordingTarget}));
   globals.rafScheduler.scheduleFullRedraw();
 }
 
@@ -805,7 +806,7 @@ function RecordingNotes() {
       output directory. `,
         doc);
 
-  switch (globals.state.recordConfig.targetOS) {
+  switch (globals.state.recordingTarget.os) {
     case 'Q':
       break;
     case 'P':
@@ -829,7 +830,7 @@ function RecordingNotes() {
 }
 
 function RecordingSnippet() {
-  const targetOs = globals.state.recordConfig.targetOS;
+  const targetOs = globals.state.recordingTarget.os;
 
   // We don't need commands to start tracing on chrome
   if (isChromeTarget(targetOs)) {
@@ -877,7 +878,7 @@ function getRecordCommand(targetOs: TargetOs) {
 
 function recordingButtons() {
   const state = globals.state;
-  const realDeviceTarget = state.androidDeviceConnected !== undefined;
+  const target = state.recordingTarget;
   const recInProgress = state.recordingInProgress;
 
   const start =
@@ -899,15 +900,14 @@ function recordingButtons() {
 
   const buttons: m.Children = [];
 
-  const targetOs = state.recordConfig.targetOS;
-  if (isAndroidTarget(targetOs)) {
+  if (isAndroidTarget(target.os)) {
     if (!recInProgress) {
       buttons.push(showCmd);
-      if (realDeviceTarget) buttons.push(start);
+      if (target.serial) buttons.push(start);
     }
-  } else if (isChromeTarget(targetOs) && state.extensionInstalled) {
+  } else if (isChromeTarget(target.os) && state.extensionInstalled) {
     buttons.push(start);
-  } else if (isLinuxTarget(targetOs)) {
+  } else if (isLinuxTarget(target.os)) {
     buttons.push(showCmd);
   }
 
@@ -934,7 +934,7 @@ function onStartRecordingPressed() {
   location.href = '#!/record?p=instructions';
   globals.rafScheduler.scheduleFullRedraw();
 
-  const targetOs = globals.state.recordConfig.targetOS;
+  const targetOs = globals.state.recordingTarget.os;
   if (isAndroidTarget(targetOs) || isChromeTarget(targetOs)) {
     globals.dispatch(Actions.startRecording({}));
   }
@@ -978,7 +978,7 @@ async function addAndroidDevice() {
 export async function updateAvailableAdbDevices() {
   const devices = await new AdbOverWebUsb().getPairedDevices();
 
-  const availableAdbDevices: AdbRecordingTarget[] = [];
+  const availableAdbDevices: RecordingTarget[] = [];
   devices.forEach(d => {
     if (d.productName && d.serialNumber) {
       // TODO(nicomazz): At this stage, we can't know the OS version, so we
@@ -990,34 +990,41 @@ export async function updateAvailableAdbDevices() {
     }
   });
 
-  globals.dispatch(Actions.setAvailableDevices({devices: availableAdbDevices}));
+  globals.dispatch(
+      Actions.setAvailableAdbDevices({devices: availableAdbDevices}));
   selectAndroidDeviceIfAvailable(availableAdbDevices);
   globals.rafScheduler.scheduleFullRedraw();
   return availableAdbDevices;
 }
 
 function selectAndroidDeviceIfAvailable(
-    availableAdbDevices: AdbRecordingTarget[]) {
-  // If there is an android device attached, but not selected, select it by
-  // default.
-  if (!globals.state.androidDeviceConnected && availableAdbDevices.length) {
+    availableAdbDevices: RecordingTarget[]) {
+  const recordingTarget = globals.state.recordingTarget;
+  const deviceConnected = !!recordingTarget.serial;
+  const connectedDeviceDisconnected = deviceConnected &&
+      availableAdbDevices.find(e => e.serial === recordingTarget.serial) ===
+          undefined;
+
+  // If there is an android device attached, but not selected (or the currently
+  // selected device was disconnected), select it by default.
+  if ((!deviceConnected || connectedDeviceDisconnected) &&
+      availableAdbDevices.length) {
     globals.dispatch(
-        Actions.setAndroidDevice({target: availableAdbDevices[0]}));
+        Actions.setRecordingTarget({target: availableAdbDevices[0]}));
     return;
   }
 
-  // If a device was selected, but it's not available anymore, reset the
-  // androidConnectedDevice to null.
-  const deviceConnected = globals.state.androidDeviceConnected;
-  if (deviceConnected &&
-      availableAdbDevices.find(e => e.serial === deviceConnected.serial) ===
-          undefined) {
-    globals.dispatch(Actions.setAndroidDevice({target: undefined}));
+  // If the currently selected device was disconnected, reset the recording
+  // target to the default one.
+  if (connectedDeviceDisconnected) {
+    const defaultOs = TARGET_OS_OPTIONS.keys().next().value;
+    globals.dispatch(Actions.setRecordingTarget(
+        {target: {os: defaultOs, serial: undefined, name: undefined}}));
   }
 }
 
 function recordMenu(routePage: string) {
-  const targetOS = globals.state.recordConfig.targetOS;
+  const targetOS = globals.state.recordingTarget.os;
   const chromeProbe =
       m('a[href="#!/record?p=chrome"]',
         m(`li${routePage === 'chrome' ? '.active' : ''}`,

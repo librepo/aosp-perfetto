@@ -56,7 +56,7 @@ export abstract class AdbBaseConsumerPort extends RpcConsumerPort {
         if (!this.device) {
           this.state = AdbAuthState.DISCONNECTED;
           throw Error(`Device with serial ${
-              globals.state.serialAndroidDeviceConnected} not found.`);
+              globals.state.recordingTarget.serial} not found.`);
         }
 
         this.sendStatus(`Please allow USB debugging on device.
@@ -110,9 +110,9 @@ export abstract class AdbBaseConsumerPort extends RpcConsumerPort {
   }
 
   async findDevice(): Promise<USBDevice|undefined> {
-    const deviceConnected = globals.state.androidDeviceConnected;
-    if (!deviceConnected) return undefined;
+    const connectedDevice = globals.state.recordingTarget;
+    if (!connectedDevice.serial) return undefined;
     const devices = await navigator.usb.getDevices();
-    return devices.find(d => d.serialNumber === deviceConnected.serial);
+    return devices.find(d => d.serialNumber === connectedDevice.serial);
   }
 }

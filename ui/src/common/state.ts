@@ -178,10 +178,10 @@ export interface LogsPagination {
   count: number;
 }
 
-export interface AdbRecordingTarget {
-  serial: string;
-  name: string;
-  os: string;
+export interface RecordingTarget {
+  serial: string|undefined;
+  name: string|undefined;
+  os: TargetOs;
 }
 
 export interface State {
@@ -237,8 +237,8 @@ export interface State {
   recordingInProgress: boolean;
   recordingCancelled: boolean;
   extensionInstalled: boolean;
-  androidDeviceConnected?: AdbRecordingTarget;
-  availableDevices: AdbRecordingTarget[];
+  recordingTarget: RecordingTarget;
+  availableAdbDevices: RecordingTarget[];
   lastRecordingError?: string;
   recordingStatus?: string;
 
@@ -272,7 +272,6 @@ export interface RecordConfig {
   [key: string]: null|number|boolean|string|string[];
 
   // Global settings
-  targetOS: TargetOs;
   mode: RecordMode;
   durationMs: number;
   bufferSizeMb: number;
@@ -330,7 +329,6 @@ export interface RecordConfig {
 
 export function createEmptyRecordConfig(): RecordConfig {
   return {
-    targetOS: 'Q',
     mode: 'STOP_WHEN_FULL',
     durationMs: 10000.0,
     maxFileSizeMb: 100,
@@ -443,8 +441,8 @@ export function createEmptyState(): State {
     recordingInProgress: false,
     recordingCancelled: false,
     extensionInstalled: false,
-    androidDeviceConnected: undefined,
-    availableDevices: [],
+    recordingTarget: {os: 'Q', serial: undefined, name: undefined},
+    availableAdbDevices: [],
 
     chromeCategories: undefined,
   };
