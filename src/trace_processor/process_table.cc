@@ -74,39 +74,40 @@ ProcessTable::Cursor::Cursor(ProcessTable* table)
 
 int ProcessTable::Cursor::Filter(const QueryConstraints& qc,
                                  sqlite3_value** argv) {
-  min = 0;
-  max = static_cast<uint32_t>(storage_->process_count()) - 1;
-  desc = false;
+  min_ = 0;
+  max_ = static_cast<uint32_t>(storage_->process_count());
+  desc_ = false;
 
   for (size_t j = 0; j < qc.constraints().size(); j++) {
     const auto& cs = qc.constraints()[j];
     if (cs.iColumn == Column::kUpid) {
       auto constraint_upid = static_cast<UniquePid>(sqlite3_value_int(argv[j]));
       // Set the range of upids that we are interested in, based on the
-      // constraints in the query. Everything between min and max (inclusive)
+      // constraints in the query. Everything between min and max (exclusive)
       // will be returned.
       if (IsOpEq(cs.op)) {
-        min = constraint_upid;
-        max = constraint_upid;
+        min_ = constraint_upid;
+        max_ = constraint_upid + 1;
       } else if (IsOpGe(cs.op) || IsOpGt(cs.op)) {
-        min = IsOpGt(cs.op) ? constraint_upid + 1 : constraint_upid;
+        min_ = IsOpGt(cs.op) ? constraint_upid + 1 : constraint_upid;
       } else if (IsOpLe(cs.op) || IsOpLt(cs.op)) {
-        max = IsOpLt(cs.op) ? constraint_upid - 1 : constraint_upid;
+        max_ = IsOpLt(cs.op) ? constraint_upid : constraint_upid + 1;
       }
     }
   }
 
   for (const auto& ob : qc.order_by()) {
     if (ob.iColumn == Column::kUpid) {
-      desc = ob.desc;
+      desc_ = ob.desc;
     }
   }
-  current = desc ? max : min;
+  index_ = 0;
 
   return SQLITE_OK;
 }
 
 int ProcessTable::Cursor::Column(sqlite3_context* context, int N) {
+  uint32_t current = desc_ ? min_ + index_ : max_ - index_ - 1;
   switch (N) {
     case Column::kUpid: {
       sqlite3_result_int64(context, current);
@@ -158,16 +159,12 @@ int ProcessTable::Cursor::Column(sqlite3_context* context, int N) {
 }
 
 int ProcessTable::Cursor::Next() {
-  if (desc) {
-    --current;
-  } else {
-    ++current;
-  }
+  ++index_;
   return SQLITE_OK;
 }
 
 int ProcessTable::Cursor::Eof() {
-  return desc ? current < min : current > max;
+  return index_ == (max_ - min_);
 }
 
 }  // namespace trace_processor
