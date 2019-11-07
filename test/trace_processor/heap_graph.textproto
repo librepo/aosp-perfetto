@@ -32,6 +32,11 @@ packet {
       type_id: 2
       self_size: 32
     }
+    objects {
+      id: 0x03
+      type_id: 2
+      self_size: 128
+    }
     continued: true
     index: 1
   }
