@@ -22,6 +22,30 @@
       "revId": "4e75681ee0f1b7cfb169f71a94a643d987a13b02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c553572c_c826e5a8",
+        "filename": "src/trace_processor/window_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-07T09:16:08Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "039c10a1_34c0cf0e",
+      "range": {
+        "startLine": 66,
+        "startChar": 34,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "4e75681ee0f1b7cfb169f71a94a643d987a13b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
