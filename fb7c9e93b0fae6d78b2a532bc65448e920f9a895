@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e669d5f9_4d9bdd84",
+        "filename": "protos/perfetto/trace/clock_snapshot.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-07T09:00:38Z",
+      "side": 1,
+      "message": "The TracePacket\u0027s timestamp? This is pretty confusing right now as there are lot of timestamps floating around.",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 30
+      },
+      "revId": "fb7c9e93b0fae6d78b2a532bc65448e920f9a895",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38ff609b_d81480c8",
         "filename": "src/trace_processor/clock_tracker.cc",
         "patchSetId": 1
