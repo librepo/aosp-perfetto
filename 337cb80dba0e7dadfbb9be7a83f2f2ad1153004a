@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0bc0f0f_27f13d70",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T12:15:39Z",
+      "side": 1,
+      "message": "Don\u0027t we sometimes need both of these? If we are loading a heap profile from a link the state needs to know about the upid and ts of the current heap profile flamegraph as well as the id of the node that is clicked",
+      "revId": "337cb80dba0e7dadfbb9be7a83f2f2ad1153004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5bec7ad_026ee759",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T12:15:39Z",
+      "side": 1,
+      "message": "[]",
+      "revId": "337cb80dba0e7dadfbb9be7a83f2f2ad1153004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a120bce2_30f3bcd0",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T12:15:39Z",
+      "side": 1,
+      "message": "[]",
+      "revId": "337cb80dba0e7dadfbb9be7a83f2f2ad1153004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "653534f2_b39e1b99",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T12:15:39Z",
+      "side": 1,
+      "message": "flamegraph: []",
+      "revId": "337cb80dba0e7dadfbb9be7a83f2f2ad1153004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfca5a39_50c5e541",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T12:15:39Z",
+      "side": 1,
+      "message": "unnecessary?",
+      "revId": "337cb80dba0e7dadfbb9be7a83f2f2ad1153004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
