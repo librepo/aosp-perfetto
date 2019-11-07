@@ -22,6 +22,30 @@
       "revId": "e758b37bd0534d5de826e0ab88b80c36b24afd47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d30ac86d_52536c24",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-11-07T18:17:25Z",
+      "side": 1,
+      "message": "Correct, StackProfileTrackers per sequence is needed due to the indices from interning IDs to row IDs. The row -\u003e row ID indices could be shared, as an optimization. I\u0027ll add that as a TODO.",
+      "parentUuid": "3eb966f0_59fc1e3d",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 33
+      },
+      "revId": "e758b37bd0534d5de826e0ab88b80c36b24afd47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
