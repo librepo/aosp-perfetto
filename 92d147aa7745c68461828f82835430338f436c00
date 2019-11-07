@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52759be6_3a87d9d1",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "Consider changing this to a while loop to avoid the break?\nwhile(data[i].depth \u003d\u003d\u003d 0)",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f335c72_c2b47e1a",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "This should probably be 1 to avoid merging unless really necessary",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96a8f702_edc6830c",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "I\u0027ve definitely forgotten about this in some places but we should use [] rather than new Array()\nhttp://go/tsstyle#array-constructor",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb65c48_86f2859e",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "Took me a min to figure out why we can continue here. Maybe add a comment",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb7f95c_4afe1d71",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "A comment here explaining what the following section is doing would be useful",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db5cd84_18403254",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "If there are no callsites for the small one to merge with can we still make it\u0027s size the minimum so it is visible?",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b948a75_8e23be2c",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "Specify that this returns a CallsiteInfo object",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a47f1811_fc4c421d",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "This isn\u0027t actually returning the pixel size right? So maybe a better name is getMinSizeDisplayed",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ff1a318_65512449",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "rename flamegraphsData -\u003e flamegraphDatasets",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1c4e966_6b1d2677",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-07T11:30:47Z",
+      "side": 1,
+      "message": "Add a todo here to prevent lots of flamegraph queries being queued if a user clicks lots of the markers quickly.\nSee code in run() in track_controller.",
+      "revId": "92d147aa7745c68461828f82835430338f436c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
