@@ -73,6 +73,10 @@ class QueryConstraints {
 
   const std::vector<Constraint>& constraints() const { return constraints_; }
 
+  std::vector<OrderBy>* mutable_order_by() { return &order_by_; }
+
+  std::vector<Constraint>* mutable_constraints() { return &constraints_; }
+
  private:
   QueryConstraints(const QueryConstraints&) = delete;
   QueryConstraints& operator=(const QueryConstraints&) = delete;

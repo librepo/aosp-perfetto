@@ -61,13 +61,17 @@ std::unique_ptr<SqliteTable::Cursor> WindowOperatorTable::CreateCursor() {
   return std::unique_ptr<SqliteTable::Cursor>(new Cursor(this));
 }
 
-int WindowOperatorTable::BestIndex(const QueryConstraints& qc,
-                                   BestIndexInfo* info) {
+int WindowOperatorTable::BestIndex(const QueryConstraints&, BestIndexInfo*) {
+  return SQLITE_OK;
+}
+
+int WindowOperatorTable::ModifyConstraints(QueryConstraints* qc) {
   // Remove ordering on timestamp if it is the only ordering as we are already
   // sorted on TS. This makes span joining significantly faster.
-  const auto& ob = qc.order_by();
-  info->prune_order_by =
-      ob.size() == 1 && ob[0].iColumn == Column::kTs && !ob[0].desc;
+  const auto& ob = qc->order_by();
+  if (ob.size() == 1 && ob[0].iColumn == Column::kTs && !ob[0].desc) {
+    qc->mutable_order_by()->clear();
+  }
   return SQLITE_OK;
 }
 

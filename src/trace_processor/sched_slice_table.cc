@@ -52,8 +52,8 @@ int SchedSliceTable::BestIndex(const QueryConstraints& qc,
   // We should be able to handle any constraint and any order by clause given
   // to us.
   info->sqlite_omit_order_by = true;
-  for (auto& c_info : info->constraint_info)
-    c_info.sqlite_omit = true;
+  auto& omit_cs = info->sqlite_omit_constraint;
+  std::fill(omit_cs.begin(), omit_cs.end(), true);
 
   return SQLITE_OK;
 }
