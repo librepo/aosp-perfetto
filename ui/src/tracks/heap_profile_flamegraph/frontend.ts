@@ -24,10 +24,14 @@ import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 import {trackRegistry} from '../../frontend/track_registry';
 
 import {
+  ALLOC_SPACE_MEMORY_ALLOCATED_KEY,
   Config,
   Data,
   HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND,
-  HeapProfileFlamegraphKey
+  HeapProfileFlamegraphKey,
+  OBJECTS_ALLOCATED_KEY,
+  OBJECTS_ALLOCATED_NOT_FREED_KEY,
+  SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY
 } from './common';
 
 const MARGIN = 10;
@@ -36,6 +40,7 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
   static readonly kind = HEAP_PROFILE_FLAMEGRAPH_TRACK_KIND;
   private flamegraph: Flamegraph;
   private currentKey = '';
+  private currentViewingOption = SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY;
 
   static create(trackState: TrackState): HeapProfileFlamegraphTrack {
     return new HeapProfileFlamegraphTrack(trackState);
@@ -58,7 +63,12 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
     } else {
       this.flamegraph.updateDataIfChanged(
           data.flamegraph, data.clickedCallsite);
-      this.currentKey = data.key;
+      if (data.key !== undefined) {
+        this.currentKey = data.key;
+      }
+      if (data.viewingOption !== undefined) {
+        this.currentViewingOption = data.viewingOption;
+      }
     }
   }
 
@@ -96,13 +106,18 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
       return;
     }
     this.changeFlamegraphData();
-    this.flamegraph.draw(ctx, this.getWidth(), this.getHeight());
+    const unit =
+        this.currentViewingOption === SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY ||
+            this.currentViewingOption === ALLOC_SPACE_MEMORY_ALLOCATED_KEY ?
+        'B' :
+        '';
+    this.flamegraph.draw(ctx, this.getWidth(), this.getHeight(), 0, 0, unit);
   }
 
   onMouseClick({x, y}: {x: number, y: number}): boolean {
     const id = this.flamegraph.onMouseClick({x, y});
-    globals.dispatch(
-        Actions.expandHeapProfileFlamegraph({key: this.currentKey, id}));
+    globals.dispatch(Actions.expandHeapProfileFlamegraph(
+        {key: `${this.currentKey}-${this.currentViewingOption}`, id}));
     return true;
   }
 
@@ -117,20 +132,65 @@ export class HeapProfileFlamegraphTrack extends Track<Config, Data> {
 
   getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
     const buttons: Array<m.Vnode<TrackButtonAttrs>> = [];
-    buttons.push(m(TrackButton, {
-      action: () => {
-        const newIsMinimized = !this.config.isMinimized;
-        this.config.isMinimized = newIsMinimized;
-        Actions.updateTrackConfig(
-            {id: this.trackState.id, config: this.config});
-        this.flamegraph.enableThumbnail(newIsMinimized);
-        globals.rafScheduler.scheduleFullRedraw();
-      },
-      i: this.config.isMinimized ? 'expand_more' : 'expand_less',
-      tooltip: this.config.isMinimized ? 'Maximize' : 'Minimize',
-      selected: this.config.isMinimized,
-    }));
+    buttons.push(
+        // Minimize button
+        m(TrackButton, {
+          action: () => {
+            const newIsMinimized = !this.config.isMinimized;
+            this.config.isMinimized = newIsMinimized;
+            Actions.updateTrackConfig(
+                {id: this.trackState.id, config: this.config});
+            this.flamegraph.enableThumbnail(newIsMinimized);
+            globals.rafScheduler.scheduleFullRedraw();
+          },
+          i: this.config.isMinimized ? 'expand_more' : 'expand_less',
+          tooltip: this.config.isMinimized ? 'Maximize' : 'Minimize',
+          selected: this.config.isMinimized,
+        }),
+
+        // Viewing options buttons.
+        m(TrackButton, {
+          action: () => {
+            this.changeViewingOption(SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY);
+          },
+          i: 'cloud_circle',
+          tooltip: 'Memory allocated not freed',
+          selected: this.currentViewingOption ===
+              SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY,
+        }),
+        m(TrackButton, {
+          action: () => {
+            this.changeViewingOption(ALLOC_SPACE_MEMORY_ALLOCATED_KEY);
+          },
+          i: 'cloud',
+          tooltip: 'Memory allocated',
+          selected:
+              this.currentViewingOption === ALLOC_SPACE_MEMORY_ALLOCATED_KEY,
+        }),
+        m(TrackButton, {
+          action: () => {
+            this.changeViewingOption(OBJECTS_ALLOCATED_NOT_FREED_KEY);
+          },
+          i: 'arrow_drop_down_circle',
+          tooltip: 'Objects allocated not freed',
+          selected:
+              this.currentViewingOption === OBJECTS_ALLOCATED_NOT_FREED_KEY,
+        }),
+        m(TrackButton, {
+          action: () => {
+            this.changeViewingOption(OBJECTS_ALLOCATED_KEY);
+          },
+          i: 'arrow_drop_down',
+          tooltip: 'Objects allocated',
+          selected: this.currentViewingOption === OBJECTS_ALLOCATED_KEY,
+        }));
     return buttons;
+  }
+
+  private changeViewingOption(key: string) {
+    this.currentViewingOption = key;
+    globals.dispatch(Actions.changeViewingOptionHeapProfileFlamegraph(
+        {key: this.currentKey, viewingOption: this.currentViewingOption}));
   }
 }
 

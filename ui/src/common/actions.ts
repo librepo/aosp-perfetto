@@ -449,6 +449,15 @@ export const StateActions = {
     };
   },
 
+  changeViewingOptionHeapProfileFlamegraph(
+      state: StateDraft, args: {key: string, viewingOption: string}): void {
+    state.currentHeapProfileFlamegraph = {
+      kind: 'CHANGE_VIEWING_OPTION_HEAP_PROFILE_FLAMEGRAPH',
+      key: args.key,
+      viewingOption: args.viewingOption,
+    };
+  },
+
   selectChromeSlice(state: StateDraft, args: {id: number, trackId: string}):
       void {
         state.currentSelection = {
