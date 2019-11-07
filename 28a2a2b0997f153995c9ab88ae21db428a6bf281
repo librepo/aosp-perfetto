@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83f30675_1922d5eb",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-07T13:05:35Z",
+      "side": 1,
+      "message": "I\u0027m not clear what this is for, it feels like an action rather than a state.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 1
+      },
+      "revId": "28a2a2b0997f153995c9ab88ae21db428a6bf281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "680cfb93_7d6a2570",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/common.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-07T13:05:35Z",
+      "side": 1,
+      "message": "Could the selected viewingOption be recorded in Config? That would avoid the need for a custom action?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "28a2a2b0997f153995c9ab88ae21db428a6bf281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f37f8b_50140518",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-07T13:05:35Z",
+      "side": 1,
+      "message": "These come as both a name and a unit, could we relfect that in the type? (see https://cs.corp.google.com/piper///depot/google3/third_party/perfetto/protos/third_party/pprof/profile.proto?q\u003dperfetto+profile.proto\u0026dr\u003dC\u0026l\u003d56)",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "28a2a2b0997f153995c9ab88ae21db428a6bf281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
