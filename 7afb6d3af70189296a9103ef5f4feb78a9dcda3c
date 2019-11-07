@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb132428_5153cbc5",
+        "filename": "src/android_internal/statsd_logging.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-07T09:29:13Z",
+      "side": 1,
+      "message": "Minor nit but the file hosting this function is easier to codesearch if you call this StatsdLogEvent (also makes it clearer this is about statsd logging)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "7afb6d3af70189296a9103ef5f4feb78a9dcda3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b6c03cc_e9f17637",
+        "filename": "src/perfetto_cmd/perfetto_atoms.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-07T09:29:13Z",
+      "side": 1,
+      "message": "1. enum class (in whihc case you can drop the \"Perfetto\" prefix)\n2. maybe call it PerfettoAtoms or PerfettoStatsdAtoms.",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "7afb6d3af70189296a9103ef5f4feb78a9dcda3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5df3ee1_5027ebf9",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-07T09:29:13Z",
+      "side": 1,
+      "message": "do you want boot time or real time? I thought you were going to use realtime to correlate times?",
+      "range": {
+        "startLine": 138,
+        "startChar": 44,
+        "endLine": 138,
+        "endChar": 56
+      },
+      "revId": "7afb6d3af70189296a9103ef5f4feb78a9dcda3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
