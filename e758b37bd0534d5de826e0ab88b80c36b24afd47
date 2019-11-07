@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eb966f0_59fc1e3d",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-07T10:18:18Z",
+      "side": 1,
+      "message": "Do I understand correctly that this does not suffice because you have different StackProfileTrackers on different sequences? If that is so, it would probably be better to share this index between them.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 33
+      },
+      "revId": "e758b37bd0534d5de826e0ab88b80c36b24afd47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
