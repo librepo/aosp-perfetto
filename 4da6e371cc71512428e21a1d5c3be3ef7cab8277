@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bce705e8_b9ce5622",
+        "filename": "src/traced/probes/ftrace/compact_sched.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-07T16:51:21Z",
+      "side": 1,
+      "message": "Oh yeah, good catch, I was revisiting this code and forgot why it was structured as it was (and applied a flawed simplification). Reverted.",
+      "parentUuid": "2ef14060_046dbab3",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 76
+      },
+      "revId": "4da6e371cc71512428e21a1d5c3be3ef7cab8277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f00cd7bd_c858d5a6",
         "filename": "src/traced/probes/ftrace/compact_sched.cc",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "4da6e371cc71512428e21a1d5c3be3ef7cab8277",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a431f548_d946aaa3",
+        "filename": "src/traced/probes/ftrace/compact_sched.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-07T16:51:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f00cd7bd_c858d5a6",
+      "revId": "4da6e371cc71512428e21a1d5c3be3ef7cab8277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "4da6e371cc71512428e21a1d5c3be3ef7cab8277",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "457f19e9_b3ad918c",
+        "filename": "src/traced/probes/ftrace/compact_sched.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-07T16:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f124c3c_b7637a72",
+      "range": {
+        "startLine": 158,
+        "startChar": 46,
+        "endLine": 158,
+        "endChar": 47
+      },
+      "revId": "4da6e371cc71512428e21a1d5c3be3ef7cab8277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
