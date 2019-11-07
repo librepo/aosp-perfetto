@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2629217b_20d7b6ed",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-07T12:08:59Z",
+      "side": 1,
+      "message": "This could maybe make fuller use of the typesystem, something like:\n\ntype AndroidOs \u003d \u0027A\u0027 | \u0027B\u0027;\ntype PlatformOs \u003d \u0027C\u0027 | \u0027D\u0027;\ntype TargetOs \u003d AndroidOs | PlatformOs;\nconst availableAdbDevices: AndroidRecordingTarget[] \u003d [];\n\nexport type RecordingTarget \u003d PlatformRecordingTarget|AndroidRecordingTarget;\n\nexport interface PlatformRecordingTarget {\n  os: PlatformOs;\n}\n\nexport interface AndroidRecordingTarget {\n  os: AndroidOs;\n  name: string;\n  serial: string;\n}\n\nbut up to you",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 1
+      },
+      "revId": "8c8e3902e5483179f22f4f188d9afdff7ac210b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
