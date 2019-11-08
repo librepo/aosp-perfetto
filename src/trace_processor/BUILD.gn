@@ -328,30 +328,29 @@ source_set("common") {
   ]
 }
 
-if (enable_perfetto_trace_processor_metrics) {  # shell requires metrics.
-  perfetto_host_executable("trace_processor_shell") {
-    deps = [
-      ":lib",
-      "../../gn:default_deps",
-      "../../gn:protoc_lib",
-      "../base",
-      "metrics:lib",
-    ]
-    if (enable_perfetto_version_gen) {
-      deps += [ "../../gn/standalone:gen_git_revision" ]
-    }
-    if (enable_perfetto_trace_processor_linenoise) {
-      deps += [ "../../gn:linenoise" ]
-    }
-    if (enable_perfetto_trace_processor_httpd) {
-      deps += [ "rpc:httpd" ]
-    }
-    sources = [
-      "proto_to_json.cc",
-      "proto_to_json.h",
-      "trace_processor_shell.cc",
-    ]
+perfetto_host_executable("trace_processor_shell") {
+  enabled = enable_perfetto_trace_processor_metrics  # shell requires metrics.
+  deps = [
+    ":lib",
+    "../../gn:default_deps",
+    "../../gn:protoc_lib",
+    "../base",
+    "metrics:lib",
+  ]
+  if (enable_perfetto_version_gen) {
+    deps += [ "../../gn/standalone:gen_git_revision" ]
   }
+  if (enable_perfetto_trace_processor_linenoise) {
+    deps += [ "../../gn:linenoise" ]
+  }
+  if (enable_perfetto_trace_processor_httpd) {
+    deps += [ "rpc:httpd" ]
+  }
+  sources = [
+    "proto_to_json.cc",
+    "proto_to_json.h",
+    "trace_processor_shell.cc",
+  ]
 }
 
 perfetto_unittest_source_set("unittests") {
