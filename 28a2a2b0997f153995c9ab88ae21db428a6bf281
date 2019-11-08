@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ec56473_c224750b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-08T16:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f30675_1922d5eb",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 1
+      },
+      "revId": "28a2a2b0997f153995c9ab88ae21db428a6bf281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "680cfb93_7d6a2570",
         "filename": "ui/src/tracks/heap_profile_flamegraph/common.ts",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "020a50e2_0b5b786b",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/common.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-08T16:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "680cfb93_7d6a2570",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "28a2a2b0997f153995c9ab88ae21db428a6bf281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f37f8b_50140518",
         "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "28a2a2b0997f153995c9ab88ae21db428a6bf281",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ecca0fb_b20fd88e",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-08T16:45:05Z",
+      "side": 1,
+      "message": "Chatted offline, will ad todo and do it in next CL.",
+      "parentUuid": "e5f37f8b_50140518",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "28a2a2b0997f153995c9ab88ae21db428a6bf281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
