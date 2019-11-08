@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0fd719_a1a178f8",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-08T11:24:34Z",
+      "side": 1,
+      "message": "heap graph?",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "7176c48584ef5a451199c4ccda39d16315a8e3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4741561_6e8eb836",
+        "filename": "test/trace_processor/heap_graph.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-08T11:24:34Z",
+      "side": 1,
+      "message": "Maybe set a pid here?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "7176c48584ef5a451199c4ccda39d16315a8e3d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
