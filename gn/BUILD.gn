@@ -205,6 +205,7 @@ whitelisted_protobuf_full_deps = [
   "../src/ipc/protoc_plugin:*",
   "../src/protozero/protoc_plugin:*",
   "../src/trace_processor:trace_processor_shell",
+  "../src/trace_processor:trace_processor_shell_exec",
 ]
 
 group("protoc") {
