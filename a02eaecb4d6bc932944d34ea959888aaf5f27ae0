@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "020ba2cf_6b15fbc9",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-08T17:46:21Z",
+      "side": 1,
+      "message": "Oh yeah, the fuzzer, good point... back to DCHECK for this CL. Will revisit piping through a boolean in a separate cl.",
+      "parentUuid": "85c1a3c2_93a21397",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 50
+      },
+      "revId": "a02eaecb4d6bc932944d34ea959888aaf5f27ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "406078a2_39a7b077",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a02eaecb4d6bc932944d34ea959888aaf5f27ae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff390cf_cf6a3265",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-08T17:46:21Z",
+      "side": 1,
+      "message": "The referenced bug has an explanation:\n\"This is fairly harmless atm, as the kernel seems to only (conditionally) pad at the end of the tracing page, so us overshooting by 4 bytes doesn\u0027t change the outcome (we stop after the padding, as we\u0027re past the end of the buffer).\"",
+      "parentUuid": "406078a2_39a7b077",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 26
+      },
+      "revId": "a02eaecb4d6bc932944d34ea959888aaf5f27ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
