@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/trace_processor_impl.h"
 
+#include <cxxabi.h>
 #include <inttypes.h>
 #include <algorithm>
 
@@ -270,12 +271,49 @@ void Hash(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   sqlite3_result_int64(ctx, static_cast<int64_t>(hash.digest()));
 }
 
+void Demangle(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
+  if (argc > 1) {
+    sqlite3_result_error(ctx, "Unsupported number of arg passed to DEMANGLE",
+                         -1);
+  }
+  sqlite3_value* value = argv[0];
+  char* demangled_name;
+  switch (sqlite3_value_type(value)) {
+    case SQLITE_TEXT: {
+      const char* ptr =
+          reinterpret_cast<const char*>(sqlite3_value_text(value));
+      int ignored;
+      demangled_name = abi::__cxa_demangle(ptr, nullptr, nullptr, &ignored);
+      break;
+    }
+    default:
+      sqlite3_result_error(ctx, "Unsupported type of arg passed to DEMANGLE",
+                           -1);
+      return;
+  }
+  if (demangled_name) {
+    sqlite3_result_text(ctx, demangled_name, -1,
+                        sqlite_utils::kSqliteTransient);
+  } else {
+    sqlite3_result_null(ctx);
+  }
+}
+
 void CreateHashFunction(sqlite3* db) {
   auto ret = sqlite3_create_function_v2(
       db, "HASH", -1, SQLITE_UTF8 | SQLITE_DETERMINISTIC, nullptr, &Hash,
       nullptr, nullptr, nullptr);
   if (ret) {
     PERFETTO_ELOG("Error initializing HASH");
+  }
+}
+
+void CreateDemangledNameFunction(sqlite3* db) {
+  auto ret = sqlite3_create_function_v2(
+      db, "DEMANGLE", 1, SQLITE_UTF8 | SQLITE_DETERMINISTIC, nullptr, &Demangle,
+      nullptr, nullptr, nullptr);
+  if (ret) {
+    PERFETTO_ELOG("Error initializing DEMANGLE");
   }
 }
 
@@ -328,6 +366,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   CreateJsonExportFunction(this->context_.storage.get(), db);
 #endif
   CreateHashFunction(db);
+  CreateDemangledNameFunction(db);
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
   SetupMetrics(this, *db_, &sql_metrics_);
