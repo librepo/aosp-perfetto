@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85c1a3c2_93a21397",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-08T15:45:58Z",
+      "side": 1,
+      "message": "CHECK imho is too strong (and will fail the fuzzer).\nShould we set a bit somewhere (in the ftrace stats) and expose in the UI / console? I\u0027d prefer that TBH.\nI agree DCHECK is too silent",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 50
+      },
+      "revId": "a02eaecb4d6bc932944d34ea959888aaf5f27ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406078a2_39a7b077",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-08T15:45:58Z",
+      "side": 1,
+      "message": "out of curiosity, how come didn\u0027t this cause us a whole lot of problems until now ?",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 26
+      },
+      "revId": "a02eaecb4d6bc932944d34ea959888aaf5f27ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
