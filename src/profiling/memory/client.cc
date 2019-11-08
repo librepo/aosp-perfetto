@@ -307,7 +307,11 @@ bool Client::RecordMalloc(uint64_t sample_size,
 }
 
 bool Client::SendWireMessageWithRetriesIfBlocking(const WireMessage& msg) {
-  for (;;) {
+  ssize_t max_iters = -1;
+  if (client_config_.block_client_timeout_us)
+    max_iters = client_config_.block_client_timeout_us / kResendBackoffUs;
+  ssize_t i = 0;
+  do {
     if (PERFETTO_LIKELY(SendWireMessage(&shmem_, msg)))
       return true;
     // retry if in blocking mode and still connected
@@ -315,9 +319,9 @@ bool Client::SendWireMessageWithRetriesIfBlocking(const WireMessage& msg) {
       usleep(kResendBackoffUs);
       continue;
     }
-    PERFETTO_PLOG("Failed to write to shared ring buffer. Disconnecting.");
-    return false;
-  }
+  } while (max_iters == -1 || i < max_iters);
+  PERFETTO_PLOG("Failed to write to shared ring buffer. Disconnecting.");
+  return false;
 }
 
 bool Client::RecordFree(const uint64_t alloc_address) {
