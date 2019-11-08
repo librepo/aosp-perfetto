@@ -23,6 +23,7 @@
 #include "perfetto/tracing/internal/track_event_internal.h"
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "perfetto/tracing/track_event_context.h"
+#include "perfetto/tracing/track_event_track.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 #include <unordered_map>
@@ -94,6 +95,25 @@ class TrackEventDataSource
           arg_function(TrackEventInternal::WriteEvent(
               ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
               Registry->GetCategory(CategoryIndex)->name, event_name, type));
+        });
+  }
+
+  template <size_t CategoryIndex,
+            typename ArgumentFunction = void (*)(TrackEventContext)>
+  static void TraceForCategory(
+      uint32_t instances,
+      const char* event_name,
+      perfetto::protos::pbzero::TrackEvent::Type type,
+      TrackEventTrack track,
+      ArgumentFunction arg_function = [](TrackEventContext) {
+      }) PERFETTO_NO_INLINE {
+    Base::template TraceWithInstances<CategoryTracePointTraits<CategoryIndex>>(
+        instances, [&](typename Base::TraceContext ctx) {
+          // TODO(skyostil): Intern categories at compile time.
+          arg_function(TrackEventInternal::WriteEvent(
+              ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
+              track, Registry->GetCategory(CategoryIndex)->name, event_name,
+              type));
         });
   }
 
