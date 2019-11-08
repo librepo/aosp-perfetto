@@ -260,37 +260,33 @@ if (perfetto_build_standalone && (is_linux || is_android)) {
   }
 }
 
-if (enable_perfetto_trace_processor_sqlite) {
-  group("sqlite") {
-    if (perfetto_root_path == "//") {
-      public_deps = [
-        "//buildtools:sqlite",
-      ]
-    } else {
-      public_deps = [
-        "//third_party/sqlite:sqlite",
-      ]
-      public_configs = [ ":sqlite_third_party_include_path" ]
-    }
+group("sqlite") {
+  if (perfetto_root_path == "//") {
+    public_deps = [
+      "//buildtools:sqlite",
+    ]
+  } else {
+    public_deps = [
+      "//third_party/sqlite:sqlite",
+    ]
+    public_configs = [ ":sqlite_third_party_include_path" ]
   }
+}
 
-  config("sqlite_third_party_include_path") {
-    include_dirs = [ "//third_party/sqlite" ]
-  }
-}  # if (enable_perfetto_trace_processor_sqlite)
+config("sqlite_third_party_include_path") {
+  include_dirs = [ "//third_party/sqlite" ]
+}
 
-if (enable_perfetto_trace_processor_json) {
-  group("jsoncpp") {
-    if (perfetto_root_path == "//") {
-      public_configs = [ "//buildtools:jsoncpp_config" ]
-      public_deps = [
-        "//buildtools:jsoncpp",
-      ]
-    } else {
-      public_deps = [
-        "//third_party/jsoncpp:jsoncpp",
-      ]
-    }
+group("jsoncpp") {
+  if (perfetto_root_path == "//") {
+    public_configs = [ "//buildtools:jsoncpp_config" ]
+    public_deps = [
+      "//buildtools:jsoncpp",
+    ]
+  } else {
+    public_deps = [
+      "//third_party/jsoncpp:jsoncpp",
+    ]
   }
 }
 
