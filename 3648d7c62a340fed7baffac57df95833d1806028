@@ -22,6 +22,30 @@
       "revId": "3648d7c62a340fed7baffac57df95833d1806028",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16aca864_8f31d755",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-08T17:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4077af7_03b2cdb3",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "3648d7c62a340fed7baffac57df95833d1806028",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
