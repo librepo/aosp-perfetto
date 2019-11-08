@@ -21,38 +21,69 @@ import("perfetto.gni")
 # This template takes care takes care of building the target only on the host
 # toolchain and copy it over in the root build directory.
 template("perfetto_host_executable") {
+  _testonly = defined(invoker.testonly) && invoker.testonly
+
   if (current_toolchain == host_toolchain) {
-    executable(target_name) {
-      forward_variables_from(invoker, "*")
+    # The |enabled| property of the invoker allows disabling the target e.g.
+    # depending on gn arguments. It should be evaluated on the host toolchain,
+    # since that's where we build the executable.
+    _enabled = !defined(invoker.enabled) || invoker.enabled
+
+    if (_enabled) {
+      if (perfetto_build_with_embedder || is_perfetto_build_generator ||
+          current_toolchain == default_toolchain) {
+        not_needed([ "_testonly" ])
+
+        # Don't copy anything in GN embedder builds (chromium, v8, etc.) or if
+        # the host and target toolchain match. The copy could cause problems due
+        # to file suffixes on non-posix platforms (see crbug.com/1002599).
+        executable(target_name) {
+          forward_variables_from(invoker, "*")
+        }
+      } else {
+        _exec_target = target_name + "_exec"
+
+        # Executable that is copied below.
+        executable(_exec_target) {
+          forward_variables_from(invoker, "*")
+        }
+
+        # Copy the executable to the output directory of the target toolchain.
+        copy(target_name) {
+          testonly = _testonly
+          deps = [
+            ":$_exec_target",
+          ]
+          _target_toolchain_target = ":$target_name($default_toolchain)"
+          _target_toolchain_out_dir =
+              get_label_info(_target_toolchain_target, "root_out_dir")
+          sources = [
+            "$root_out_dir/$_exec_target",
+          ]
+          outputs = [
+            "$_target_toolchain_out_dir/$target_name",
+          ]
+        }
+      }
+    } else {
+      # If disabled, just create an empty group that the target toolchain target
+      # can depend on.
+      not_needed(invoker, "*", [ "testonly" ])
+      group(target_name) {
+        testonly = _testonly
+        deps = []
+      }
     }
   } else {
     not_needed(invoker, "*", [ "testonly" ])
     _host_target = ":$target_name($host_toolchain)"
-    _testonly = defined(invoker.testonly) && invoker.testonly
-    if (perfetto_build_with_embedder || is_perfetto_build_generator) {
-      # Don't copy anythin in Chromium, just add a dependency to the host
-      # target. V8 and other GN embedder builds. This causes problems on
-      # some bot (see crbug.com/1002599).
-      group(target_name) {
-        testonly = _testonly
-        deps = [
-          _host_target,
-        ]
-      }
-    } else {
-      copy(target_name) {
-        testonly = _testonly
-        deps = [
-          _host_target,
-        ]
-        _host_out_dir = get_label_info(_host_target, "root_out_dir")
-        sources = [
-          "$_host_out_dir/$target_name",
-        ]
-        outputs = [
-          "$root_out_dir/$target_name",
-        ]
-      }
+
+    # On the target toolchain, just depend on the host toolchain target.
+    group(target_name) {
+      testonly = _testonly
+      public_deps = [
+        _host_target,
+      ]
     }
   }
 }
