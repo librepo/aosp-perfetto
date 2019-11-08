@@ -111,8 +111,7 @@ template <class ModuleType>
 class ProtoImporterModule {
  public:
   ProtoImporterModule(TraceProcessorContext* context) {
-    if (ModuleType::kEnabled)
-      impl_.reset(new ModuleType(context));
+    Construct<ModuleType::kEnabled>(context);
   }
 
   // ModuleType may specify methods with the signatures below.
@@ -130,10 +129,8 @@ class ProtoImporterModule {
       TraceBlobView* packet,
       int64_t packet_timestamp,
       PacketSequenceState* state) {
-    if (ModuleType::kEnabled) {
-      return impl_->TokenizePacket(decoder, packet, packet_timestamp, state);
-    }
-    return ModuleResult::Ignored();
+    return TokenizePacketImpl<ModuleType::kEnabled>(decoder, packet,
+                                                    packet_timestamp, state);
   }
 
   // Wraps ModuleType::ParsePacket(). If the module is disabled, compiles into a
@@ -143,9 +140,7 @@ class ProtoImporterModule {
   // module.
   ModuleResult ParsePacket(const protos::pbzero::TracePacket_Decoder& decoder,
                            const TimestampedTracePiece& ttp) {
-    if (ModuleType::kEnabled)
-      return impl_->ParsePacket(decoder, ttp);
-    return ModuleResult::Ignored();
+    return ParsePacketImpl<ModuleType::kEnabled>(decoder, ttp);
   }
 
   // Wraps ModuleType::ParseTraceConfig(). If the module is disabled, compiles
@@ -153,9 +148,7 @@ class ProtoImporterModule {
   // config packets after the sorting stage.
   ModuleResult ParseTraceConfig(
       const protos::pbzero::TraceConfig_Decoder& decoder) {
-    if (ModuleType::kEnabled)
-      return impl_->ParseTraceConfig(decoder);
-    return ModuleResult::Ignored();
+    return ParseTraceConfigImpl<ModuleType::kEnabled>(decoder);
   }
 
   // For FtraceModule only. Wraps ModuleType::ParseFtracePacket(). If the module
@@ -167,12 +160,75 @@ class ProtoImporterModule {
   // module.
   ModuleResult ParseFtracePacket(uint32_t cpu,
                                  const TimestampedTracePiece& ttp) {
-    if (ModuleType::kEnabled)
-      return impl_->ParseFtracePacket(cpu, ttp);
-    return ModuleResult::Ignored();
+    return ParseFtracePacketImpl<ModuleType::kEnabled>(cpu, ttp);
   }
 
  private:
+  // These templates ensure that no calls to the respective module's methods
+  // will be attempted when the module is disabled.
+
+  template <bool Enabled>
+  void Construct(TraceProcessorContext*) {}
+
+  template <>
+  void Construct<true>(TraceProcessorContext* context) {
+    impl_.reset(new ModuleType(context));
+  }
+
+  template <bool Enabled>
+  ModuleResult TokenizePacketImpl(const protos::pbzero::TracePacket_Decoder&,
+                                  TraceBlobView*,
+                                  int64_t /*packet_timestamp*/,
+                                  PacketSequenceState*) {
+    return ModuleResult::Ignored();
+  }
+
+  template <>
+  ModuleResult TokenizePacketImpl<true>(
+      const protos::pbzero::TracePacket_Decoder& decoder,
+      TraceBlobView* packet,
+      int64_t packet_timestamp,
+      PacketSequenceState* state) {
+    return impl_->TokenizePacket(decoder, packet, packet_timestamp, state);
+  }
+
+  template <bool Enabled>
+  ModuleResult ParsePacketImpl(const protos::pbzero::TracePacket_Decoder&,
+                               const TimestampedTracePiece&) {
+    return ModuleResult::Ignored();
+  }
+
+  template <>
+  ModuleResult ParsePacketImpl<true>(
+      const protos::pbzero::TracePacket_Decoder& decoder,
+      const TimestampedTracePiece& ttp) {
+    return impl_->ParsePacket(decoder, ttp);
+  }
+
+  template <bool Enabled>
+  ModuleResult ParseTraceConfigImpl(
+      const protos::pbzero::TraceConfig_Decoder&) {
+    return ModuleResult::Ignored();
+  }
+
+  template <>
+  ModuleResult ParseTraceConfigImpl<true>(
+      const protos::pbzero::TraceConfig_Decoder& decoder) {
+    return impl_->ParseTraceConfig(decoder);
+  }
+
+  template <bool Enabled>
+  ModuleResult ParseFtracePacketImpl(uint32_t /*cpu*/,
+                                     const TimestampedTracePiece&) {
+    return ModuleResult::Ignored();
+  }
+
+  template <>
+  ModuleResult ParseFtracePacketImpl<true>(uint32_t cpu,
+                                           const TimestampedTracePiece& ttp) {
+    return impl_->ParseFtracePacket(cpu, ttp);
+  }
+
   // Only initialized if the module is enabled.
   std::unique_ptr<ModuleType> impl_;
 };
