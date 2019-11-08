@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4077af7_03b2cdb3",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-08T17:17:20Z",
+      "side": 1,
+      "message": "Add a comment about the semantics here ? (buffer is full, therefore the daemon will pick up the notification anyway - we want to still stop on disconnect)",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "3648d7c62a340fed7baffac57df95833d1806028",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
