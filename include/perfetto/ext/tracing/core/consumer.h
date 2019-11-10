@@ -20,14 +20,14 @@
 #include <vector>
 
 #include "perfetto/base/export.h"
+#include "perfetto/tracing/core/trace_config.h"
+#include "perfetto/ext/tracing/core/trace_stats.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "perfetto/ext/tracing/core/observable_events.h"
 
 namespace perfetto {
 
-class TraceConfig;
 class TracePacket;
-class TraceStats;
 class TracingServiceState;
 
 class PERFETTO_EXPORT Consumer {

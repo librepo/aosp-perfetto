@@ -74,7 +74,7 @@ void ConsumerIPCClientImpl::EnableTracing(const TraceConfig& trace_config,
   }
 
   protos::EnableTracingRequest req;
-  trace_config.ToProto(req.mutable_trace_config());
+  *req.mutable_trace_config() = trace_config;
   ipc::Deferred<protos::EnableTracingResponse> async_response;
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   async_response.Bind(
@@ -247,12 +247,11 @@ void ConsumerIPCClientImpl::Attach(const std::string& key) {
                             ipc::AsyncResult<protos::AttachResponse> response) {
       if (!weak_this)
         return;
-      TraceConfig trace_config;
       if (!response) {
-        weak_this->consumer_->OnAttach(/*success=*/false, trace_config);
+        weak_this->consumer_->OnAttach(/*success=*/false, TraceConfig());
         return;
       }
-      trace_config.FromProto(response->trace_config());
+      const TraceConfig& trace_config = response->trace_config();
 
       // If attached succesfully, also attach to the end-of-trace
       // notificaton callback, via EnableTracing(attach_notification_only).
@@ -288,13 +287,11 @@ void ConsumerIPCClientImpl::GetTraceStats() {
   // before having destroyed this class. Hence binding |this| here is safe.
   async_response.Bind(
       [this](ipc::AsyncResult<protos::GetTraceStatsResponse> response) {
-        TraceStats trace_stats;
         if (!response) {
-          consumer_->OnTraceStats(/*success=*/false, trace_stats);
+          consumer_->OnTraceStats(/*success=*/false, TraceStats());
           return;
         }
-        trace_stats.FromProto(response->trace_stats());
-        consumer_->OnTraceStats(/*success=*/true, trace_stats);
+        consumer_->OnTraceStats(/*success=*/true, response->trace_stats());
       });
   consumer_port_.GetTraceStats(req, std::move(async_response));
 }
@@ -322,9 +319,7 @@ void ConsumerIPCClientImpl::ObserveEvents(uint32_t enabled_event_types) {
           PERFETTO_DCHECK(!response.has_more());
           return;
         }
-        ObservableEvents events;
-        events.FromProto(response->events());
-        consumer_->OnObservableEvents(events);
+        consumer_->OnObservableEvents(response->events());
       });
   consumer_port_.ObserveEvents(req, std::move(async_response));
 }
@@ -343,9 +338,7 @@ void ConsumerIPCClientImpl::QueryServiceState(
       [callback](ipc::AsyncResult<protos::QueryServiceStateResponse> response) {
         if (!response)
           callback(false, TracingServiceState());
-        TracingServiceState svc_state;
-        svc_state.FromProto(response->service_state());
-        callback(true, svc_state);
+        callback(true, response->service_state());
       });
   consumer_port_.QueryServiceState(req, std::move(async_response));
 }

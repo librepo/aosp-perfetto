@@ -17,13 +17,25 @@ import("../../../gn/perfetto.gni")
 import("../../../gn/proto_library.gni")
 
 # IPC service definitions.
-ipc_library("ipc") {
-  deps = [
-    "../common:lite",
-    "../config:lite",
+perfetto_proto_library("@TYPE@") {
+  proto_generators = [
+    "ipc",
   ]
-  proto_in_dir = perfetto_root_path
-  proto_out_dir = perfetto_root_path
+  sources = [
+    "consumer_port.proto",
+    "producer_port.proto",
+  ]
+}
+
+perfetto_proto_library("@TYPE@") {
+  proto_generators = [
+    "zero",
+    "cpp",
+  ]
+  deps = [
+    "../common:@TYPE@",
+    "../config:@TYPE@",
+  ]
   sources = [
     "consumer_port.proto",
     "producer_port.proto",

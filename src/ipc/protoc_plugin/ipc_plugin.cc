@@ -256,7 +256,7 @@ bool IPCGenerator::Generate(const FileDescriptor* file,
 
   h_printer.Print(kBanner);
   h_printer.Print("#ifndef $guard$\n#define $guard$\n\n", "guard", guard);
-  h_printer.Print("#include \"$h$\"\n", "h", StripName(*file) + ".pb.h");
+  h_printer.Print("#include \"$h$\"\n", "h", StripName(*file) + ".gen.h");
   h_printer.Print("#include \"perfetto/ext/ipc/deferred.h\"\n");
   h_printer.Print("#include \"perfetto/ext/ipc/service.h\"\n");
   h_printer.Print("#include \"perfetto/ext/ipc/service_descriptor.h\"\n");

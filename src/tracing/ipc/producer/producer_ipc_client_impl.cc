@@ -152,21 +152,18 @@ void ProducerIPCClientImpl::OnServiceRequest(
 
   // This message is sent only when connecting to a service running Android Q+.
   // See comment below in kStartDataSource.
-  if (cmd.cmd_case() == protos::GetAsyncCommandResponse::kSetupDataSource) {
+  if (cmd.has_setup_data_source()) {
     const auto& req = cmd.setup_data_source();
     const DataSourceInstanceID dsid = req.new_instance_id();
-    DataSourceConfig cfg;
-    cfg.FromProto(req.config());
     data_sources_setup_.insert(dsid);
-    producer_->SetupDataSource(dsid, cfg);
+    producer_->SetupDataSource(dsid, req.config());
     return;
   }
 
-  if (cmd.cmd_case() == protos::GetAsyncCommandResponse::kStartDataSource) {
+  if (cmd.has_start_data_source()) {
     const auto& req = cmd.start_data_source();
     const DataSourceInstanceID dsid = req.new_instance_id();
-    DataSourceConfig cfg;
-    cfg.FromProto(req.config());
+    const DataSourceConfig& cfg = req.config();
     if (!data_sources_setup_.count(dsid)) {
       // When connecting with an older (Android P) service, the service will not
       // send a SetupDataSource message. We synthesize it here in that case.
@@ -176,14 +173,14 @@ void ProducerIPCClientImpl::OnServiceRequest(
     return;
   }
 
-  if (cmd.cmd_case() == protos::GetAsyncCommandResponse::kStopDataSource) {
+  if (cmd.has_stop_data_source()) {
     const DataSourceInstanceID dsid = cmd.stop_data_source().instance_id();
     producer_->StopDataSource(dsid);
     data_sources_setup_.erase(dsid);
     return;
   }
 
-  if (cmd.cmd_case() == protos::GetAsyncCommandResponse::kSetupTracing) {
+  if (cmd.has_setup_tracing()) {
     base::ScopedFile shmem_fd = ipc_channel_->TakeReceivedFD();
     PERFETTO_CHECK(shmem_fd);
 
@@ -198,7 +195,7 @@ void ProducerIPCClientImpl::OnServiceRequest(
     return;
   }
 
-  if (cmd.cmd_case() == protos::GetAsyncCommandResponse::kFlush) {
+  if (cmd.has_flush()) {
     // This cast boilerplate is required only because protobuf uses its own
     // uint64 and not stdint's uint64_t. On some 64 bit archs they differ on the
     // type (long vs long long) even though they have the same size.
@@ -212,8 +209,7 @@ void ProducerIPCClientImpl::OnServiceRequest(
     return;
   }
 
-  if (cmd.cmd_case() ==
-      protos::GetAsyncCommandResponse::kClearIncrementalState) {
+  if (cmd.has_clear_incremental_state()) {
     const auto* data_source_ids =
         cmd.clear_incremental_state().data_source_ids().data();
     static_assert(sizeof(data_source_ids[0]) == sizeof(DataSourceInstanceID),
@@ -225,8 +221,7 @@ void ProducerIPCClientImpl::OnServiceRequest(
     return;
   }
 
-  PERFETTO_DFATAL("Unknown async request %d received from tracing service",
-                  cmd.cmd_case());
+  PERFETTO_DFATAL("Unknown async request received from tracing service");
 }
 
 void ProducerIPCClientImpl::RegisterDataSource(
@@ -237,7 +232,7 @@ void ProducerIPCClientImpl::RegisterDataSource(
         "Cannot RegisterDataSource(), not connected to tracing service");
   }
   protos::RegisterDataSourceRequest req;
-  descriptor.ToProto(req.mutable_data_source_descriptor());
+  *req.mutable_data_source_descriptor() = descriptor;
   ipc::Deferred<protos::RegisterDataSourceResponse> async_response;
   async_response.Bind(
       [](ipc::AsyncResult<protos::RegisterDataSourceResponse> response) {
@@ -295,8 +290,6 @@ void ProducerIPCClientImpl::CommitData(const CommitDataRequest& req,
     PERFETTO_DLOG("Cannot CommitData(), not connected to tracing service");
     return;
   }
-  protos::CommitDataRequest proto_req;
-  req.ToProto(&proto_req);
   ipc::Deferred<protos::CommitDataResponse> async_response;
   // TODO(primiano): add a test that destroys ProducerIPCClientImpl soon after
   // this call and checks that the callback is dropped.
@@ -310,7 +303,7 @@ void ProducerIPCClientImpl::CommitData(const CommitDataRequest& req,
           callback();
         });
   }
-  producer_port_.CommitData(proto_req, std::move(async_response));
+  producer_port_.CommitData(req, std::move(async_response));
 }
 
 void ProducerIPCClientImpl::NotifyDataSourceStarted(DataSourceInstanceID id) {

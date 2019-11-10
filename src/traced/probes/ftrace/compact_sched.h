@@ -25,7 +25,6 @@
 #include "src/traced/probes/ftrace/event_info_constants.h"
 
 namespace perfetto {
-
 class FtraceConfig;
 
 // The subset of the sched_switch event's format that is used when parsing &
