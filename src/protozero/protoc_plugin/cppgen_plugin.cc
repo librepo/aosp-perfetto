@@ -515,8 +515,13 @@ void CppObjGenerator::GenClassDecl(const Descriptor* msg, Printer* p) const {
 
   std::string proto_type = GetFullName(msg, true);
   p->Print("// Raw proto decoding.\n");
-  p->Print("bool ParseRawProto(const std::string&);\n");
+  p->Print("bool ParseFromArray(const void*, size_t);\n");
+  p->Print("bool ParseRawProto(const std::string& str) { \n");
+  p->Print("  return ParseFromArray(str.data(), str.size());\n");
+  p->Print("}\n");
+
   p->Print("std::string SerializeAsString() const;\n");
+  p->Print("std::vector<uint8_t> SerializeAsArray() const;\n");
   p->Print("void Serialize($p$*) const;\n", "p",
            GetFullName(msg, true, ".pbzero"));
 
@@ -650,7 +655,7 @@ void CppObjGenerator::GenClassDef(const Descriptor* msg, Printer* p) const {
   std::string proto_type = GetFullName(msg, true);
 
   // Generate the ParseRawProto() method definition.
-  p->Print("bool $f$::ParseRawProto(const std::string& raw) {\n", "f",
+  p->Print("bool $f$::ParseFromArray(const void* raw, size_t size) {\n", "f",
            full_name);
   p->Indent();
   for (int i = 0; i < msg->field_count(); i++) {
@@ -661,7 +666,7 @@ void CppObjGenerator::GenClassDef(const Descriptor* msg, Printer* p) const {
   p->Print("unknown_fields_.clear();\n");
   p->Print("bool packed_error = false;\n");
   p->Print("\n");
-  p->Print("::protozero::ProtoDecoder dec(raw);\n");
+  p->Print("::protozero::ProtoDecoder dec(raw, size);\n");
   p->Print("for (auto field = dec.ReadField(); field.valid(); ");
   p->Print("field = dec.ReadField()) {\n");
   p->Indent();
@@ -732,6 +737,17 @@ void CppObjGenerator::GenClassDef(const Descriptor* msg, Printer* p) const {
            GetFullName(msg, true, ".pbzero"));
   p->Print("Serialize(msg.get());\n");
   p->Print("return msg.SerializeAsString();\n");
+  p->Outdent();
+  p->Print("}\n\n");
+
+  // Generate the SerializeAsArray() method definition.
+  p->Print("std::vector<uint8_t> $f$::SerializeAsArray() const {\n", "f",
+           full_name);
+  p->Indent();
+  p->Print("::protozero::HeapBuffered<$p$> msg;\n", "p",
+           GetFullName(msg, true, ".pbzero"));
+  p->Print("Serialize(msg.get());\n");
+  p->Print("return msg.SerializeAsArray();\n");
   p->Outdent();
   p->Print("}\n\n");
 
