@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b9f3503_467acd5c",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T14:10:39Z",
+      "side": 1,
+      "message": "FYI this does not produce a branch for the first Send, as the compiler can infer that max_shmem_tries_ \u003d\u003d 0 || i \u003c max_shmem_tries_ is always true for i\u003d0.\n\nhttps://godbolt.org/z/aCySdR",
+      "revId": "d6f07008f03c9be9f7b74920d116e7de93835a01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
