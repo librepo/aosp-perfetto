@@ -42,7 +42,6 @@ namespace perfetto {
 
 class ConsumerEndpoint;
 class DataSourceBase;
-class DataSourceConfig;
 class ProducerEndpoint;
 class TraceWriterBase;
 class TracingBackend;

@@ -24,10 +24,9 @@
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/producer.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
+#include "perfetto/tracing/core/data_source_config.h"
 
 namespace perfetto {
-
-class DataSourceConfig;
 
 // This is a producer that only sends the provided |triggers| to the service. It
 // will never register any data sources.

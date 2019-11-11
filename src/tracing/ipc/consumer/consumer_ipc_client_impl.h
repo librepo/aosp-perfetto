@@ -28,6 +28,7 @@
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "perfetto/ext/tracing/ipc/consumer_ipc_client.h"
+#include "perfetto/tracing/core/trace_config.h"
 
 #include "protos/perfetto/ipc/consumer_port.ipc.h"
 
@@ -42,7 +43,6 @@ class Client;
 }  // namespace ipc
 
 class Consumer;
-class TraceConfig;
 
 // Exposes a Service endpoint to Consumer(s), proxying all requests through a
 // IPC channel to the remote Service. This class is the glue layer between the
