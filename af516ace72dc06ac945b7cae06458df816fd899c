@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e16cbe5_c8f130fe",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T15:50:43Z",
+      "side": 1,
+      "message": "argc !\u003d 1. If argc \u003d\u003d 0, then we have an invalid memory access below.",
+      "range": {
+        "startLine": 275,
+        "startChar": 6,
+        "endLine": 275,
+        "endChar": 10
+      },
+      "revId": "af516ace72dc06ac945b7cae06458df816fd899c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c6682f_24ca95e9",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T15:50:43Z",
+      "side": 1,
+      "message": "return;",
+      "range": {
+        "startLine": 277,
+        "startChar": 24,
+        "endLine": 278,
+        "endChar": 3
+      },
+      "revId": "af516ace72dc06ac945b7cae06458df816fd899c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4eaf73a_389d354d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T15:50:43Z",
+      "side": 1,
+      "message": "Maybe easier if you do\n\nif (!demangled_name) {\n  sqlite3_result_null(ctx);\n  return;\n}\n...",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 23
+      },
+      "revId": "af516ace72dc06ac945b7cae06458df816fd899c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
