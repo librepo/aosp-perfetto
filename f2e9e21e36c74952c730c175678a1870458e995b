@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cc6d2a1_742a6887",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T14:31:32Z",
+      "side": 1,
+      "message": "Maybe slightly easier to read as\n\n  if (sqlite3_value_type(value) !\u003d SQLITE_TEXT) {\n    sqlite3_result_error(...);\n    return;\n  }\n  ...",
+      "range": {
+        "startLine": 281,
+        "startChar": 3,
+        "endLine": 281,
+        "endChar": 38
+      },
+      "revId": "f2e9e21e36c74952c730c175678a1870458e995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05321f19_10d8c4ae",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T14:31:32Z",
+      "side": 1,
+      "message": "ret !\u003d SQLITE_OK?",
+      "range": {
+        "startLine": 315,
+        "startChar": 6,
+        "endLine": 315,
+        "endChar": 9
+      },
+      "revId": "f2e9e21e36c74952c730c175678a1870458e995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d254d2a_2aa21c0d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T14:31:32Z",
+      "side": 1,
+      "message": "Include error message here? There is sqlite3_errmsg, see https://www.sqlite.org/c3ref/errcode.html",
+      "range": {
+        "startLine": 316,
+        "startChar": 38,
+        "endLine": 316,
+        "endChar": 46
+      },
+      "revId": "f2e9e21e36c74952c730c175678a1870458e995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
