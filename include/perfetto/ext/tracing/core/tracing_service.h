@@ -26,8 +26,11 @@
 #include "perfetto/base/export.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
+#include "perfetto/ext/tracing/core/commit_data_request.h"
 #include "perfetto/ext/tracing/core/shared_memory.h"
 #include "perfetto/tracing/buffer_exhausted_policy.h"
+#include "perfetto/tracing/core/data_source_descriptor.h"
+#include "perfetto/tracing/core/trace_config.h"
 
 namespace perfetto {
 
@@ -35,13 +38,10 @@ namespace base {
 class TaskRunner;
 }  // namespace base
 
-class CommitDataRequest;
 class Consumer;
-class DataSourceDescriptor;
 class Producer;
 class SharedMemoryArbiter;
 class TracingServiceState;
-class TraceConfig;
 class TraceWriter;
 
 // TODO: for the moment this assumes that all the calls happen on the same

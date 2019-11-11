@@ -68,8 +68,7 @@ void ConsumerIPCService::EnableTracing(const protos::EnableTracingRequest& req,
     remote_consumer->enable_tracing_response = std::move(resp);
     return;
   }
-  TraceConfig trace_config;
-  trace_config.FromProto(req.trace_config());
+  const TraceConfig& trace_config = req.trace_config();
   base::ScopedFile fd;
   if (trace_config.write_into_file())
     fd = ipc::Service::TakeReceivedFD();
@@ -90,9 +89,7 @@ void ConsumerIPCService::ChangeTraceConfig(
     const protos::ChangeTraceConfigRequest& req,
     DeferredChangeTraceConfigResponse resp) {
   RemoteConsumer* remote_consumer = GetConsumerForCurrentRequest();
-  TraceConfig trace_config;
-  trace_config.FromProto(req.trace_config());
-  remote_consumer->service_endpoint->ChangeTraceConfig(trace_config);
+  remote_consumer->service_endpoint->ChangeTraceConfig(req.trace_config());
   resp.Resolve(ipc::AsyncResult<protos::ChangeTraceConfigResponse>::Create());
 }
 
@@ -226,7 +223,7 @@ void ConsumerIPCService::OnQueryServiceCallback(
   pending_query_service_responses_.erase(pending_response_it);
   if (success) {
     auto resp = ipc::AsyncResult<protos::QueryServiceStateResponse>::Create();
-    svc_state.ToProto(resp->mutable_service_state());
+    *resp->mutable_service_state() = svc_state;
     response.Resolve(std::move(resp));
   } else {
     response.Reject();
@@ -326,7 +323,7 @@ void ConsumerIPCService::RemoteConsumer::OnAttach(
     return;
   }
   auto response = ipc::AsyncResult<protos::AttachResponse>::Create();
-  trace_config.ToProto(response->mutable_trace_config());
+  response->mutable_trace_config() = trace_config;
   std::move(attach_response).Resolve(std::move(response));
 }
 
@@ -337,7 +334,7 @@ void ConsumerIPCService::RemoteConsumer::OnTraceStats(bool success,
     return;
   }
   auto response = ipc::AsyncResult<protos::GetTraceStatsResponse>::Create();
-  stats.ToProto(response->mutable_trace_stats());
+  response->mutable_trace_stats() = stats;
   std::move(get_trace_stats_response).Resolve(std::move(response));
 }
 
@@ -348,7 +345,7 @@ void ConsumerIPCService::RemoteConsumer::OnObservableEvents(
 
   auto result = ipc::AsyncResult<protos::ObserveEventsResponse>::Create();
   result.set_has_more(true);
-  events.ToProto(result->mutable_events());
+  result->mutable_events() = events;
   observe_events_response.Resolve(std::move(result));
 }
 
