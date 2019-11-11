@@ -248,28 +248,48 @@ export class Flamegraph {
     if (this.hoveredX > -1 && this.hoveredY > -1 && this.hoveredCallsite) {
       // Draw the tooltip.
       const line1 = this.getCallsiteName(this.hoveredCallsite);
+      const line2 = this.hoveredCallsite.mapping;
       const percentage = this.hoveredCallsite.totalSize / this.totalSize * 100;
-      const line2 = `total: ${this.hoveredCallsite.totalSize}${unit} (${
+      const line3 = `total: ${this.displayTotalSize(this.hoveredCallsite.totalSize, unit)} (${
           percentage.toFixed(2)}%)`;
+      const line4 = `self: ${this.displayTotalSize(this.hoveredCallsite.selfSize, unit)} (${
+              percentage.toFixed(2)}%)`;
       ctx.font = '12px Google Sans';
       const line1Width = ctx.measureText(line1).width;
       const line2Width = ctx.measureText(line2).width;
-      const rectWidth = Math.max(line1Width, line2Width);
-      const rectYStart = this.hoveredY + 10;
-      const rectHeight = nodeHeight * 3;
-      const rectYEnd = rectYStart + rectHeight;
+      const line3Width = ctx.measureText(line3).width;
+      const line4Width = ctx.measureText(line4).width;
+      const rectWidth = Math.max(line1Width, line2Width, line3Width, line4Width) + 16;
+      const rectXStart = this.hoveredX + 8 + rectWidth > width ? width - rectWidth - 8 : this.hoveredX + 8;
+      const rectHeight = nodeHeight * 5;
+      const rectYStart = this.hoveredY + 4 + rectHeight > height ? height - rectHeight - 8 : this.hoveredY + 4;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.fillRect(this.hoveredX + 5, rectYStart, rectWidth + 16, rectHeight);
+      ctx.fillRect(rectXStart, rectYStart, rectWidth, rectHeight);
       ctx.fillStyle = 'hsl(200, 50%, 40%)';
       ctx.textAlign = 'left';
-      ctx.fillText(line1, this.hoveredX + 8, rectYStart + 18 /* 8 + 10s */);
-      ctx.fillText(line2, this.hoveredX + 8, rectYEnd - 8);
+      ctx.fillText(line1, rectXStart + 4, rectYStart + 18 /* 6 padding + 12px */);
+      ctx.fillText(line2, rectXStart + 4, rectYStart + 2 * 18);
+      ctx.fillText(line3, rectXStart + 4, rectYStart + 3 * 18);
+      ctx.fillText(line4, rectXStart + 4, rectYStart + 4 * 18);
     }
   }
 
   private getCallsiteName(value: CallsiteInfo): string {
     return value.name === undefined || value.name === '' ? 'unknown' :
                                                            value.name;
+  }
+
+  private displayTotalSize(totalSize: number, unit: string, step = 1024): string {
+    if (unit === '') {
+      return totalSize.toLocaleString();
+    }
+    const units = [
+      ['', 0, step],
+      ['K', step, step * step],
+      ['M', step * step, step * step * step],
+      ['G', step * step * step, step * step * step * step]];
+    const unitsIndex = Math.trunc(Math.log(totalSize) / Math.log(step));
+    return `${(totalSize / +units[unitsIndex][1]).toLocaleString()}${units[unitsIndex][0]}${unit}`;
   }
 
   onMouseMove({x, y}: {x: number, y: number}) {

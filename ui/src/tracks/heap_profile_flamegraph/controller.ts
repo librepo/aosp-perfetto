@@ -137,17 +137,17 @@ class HeapProfileFlameraphTrackController extends
     await this.query(
         `create view if not exists ${tableNameCallsiteHashNameSize} as
       with recursive callsite_table_names(
-        id, hash, name, size, parent_hash, depth) AS (
-      select id, hash(name) as hash, name, size, -1, depth
+        id, hash, name, map_name, size, parent_hash, depth) AS (
+      select id, hash(name) as hash, name, map_name, size, -1, depth
       from ${tableNameCallsiteNameSize}
       where depth = 0
       UNION ALL
-      SELECT cs.id, hash(cs.name, ctn.hash) as hash, cs.name, cs.size, ctn.hash,
+      SELECT cs.id, hash(cs.name, ctn.hash) as hash, cs.name, cs.map_name, cs.size, ctn.hash,
       cs.depth
       FROM callsite_table_names ctn
       INNER JOIN ${tableNameCallsiteNameSize} cs ON ctn.id = cs.parent_id
       )
-      SELECT hash, name, parent_hash, depth, SUM(size) as size
+      SELECT hash, name, map_name, parent_hash, depth, SUM(size) as size
       FROM callsite_table_names
       group by hash`);
 
@@ -161,17 +161,17 @@ class HeapProfileFlameraphTrackController extends
     //  the hash and sum all the sizes to get the cumulative size for each
     //  callsite hash.
     const callsites = await this.query(
-        `with recursive callsite_children(hash, name, parent_hash, depth, size)
+        `with recursive callsite_children(hash, name, map_name, parent_hash, depth, size)
         AS (
         select *
         from ${tableNameCallsiteHashNameSize}
         where size > 0
         union all
-        select chns.hash, chns.name, chns.parent_hash, chns.depth, cc.size
+        select chns.hash, chns.name, chns.map_name, chns.parent_hash, chns.depth, cc.size
         from ${tableNameCallsiteHashNameSize} chns
         inner join callsite_children cc on chns.hash = cc.parent_hash
         )
-        SELECT hash, name, parent_hash, depth, SUM(size) as size
+        SELECT hash, name, parent_hash, depth, SUM(size) as size, map_name, size as self_size
         from callsite_children
         group by hash
         order by depth, parent_hash, size desc, name`);
@@ -183,12 +183,16 @@ class HeapProfileFlameraphTrackController extends
       const parentHash = callsites.columns[2].longValues![i];
       const depth = callsites.columns[3].longValues![i];
       const totalSize = callsites.columns[4].longValues![i];
+      const mapping = callsites.columns[5].stringValues![i];
+      const selfSize = callsites.columns[6].longValues![i];
       flamegraphData.push({
         hash: +hash,
         totalSize: +totalSize,
         depth: +depth,
         parentHash: +parentHash,
-        name
+        name,
+        mapping,
+        selfSize: +selfSize
       });
     }
     return flamegraphData;
