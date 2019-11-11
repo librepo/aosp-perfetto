@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "503d0b8b_cedc78d6",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T13:29:31Z",
+      "side": 1,
+      "message": "No. Root means GC root, not root of the tree.",
+      "parentUuid": "c5142e7b_69c78fe7",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "1c0feb3a7918eca37bf9759cfd3a073c81d6d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "843363d9_c06f24e5",
         "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-11T13:24:25Z",
       "side": 1,
       "message": "Little confused about this, isn\u0027t it the case that if the component has no parents it must be a root component or else the whole component is garbage? (And so should be discarded before we get here).",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 37
+      },
+      "revId": "1c0feb3a7918eca37bf9759cfd3a073c81d6d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ea84d73_8bfd1d00",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T13:29:31Z",
+      "side": 1,
+      "message": "component.root should imply parents \u003d\u003d 0, yes, so this condition can just be component.root.\n\nBut this makes the two cases it handles a bit more explicit.\n\n* The parents \u003d\u003d 0 handles the case shown in HeapGraphWalkerTest::Diverge.\n* The component.root handles the one in ComponentWithRoot.",
+      "parentUuid": "843363d9_c06f24e5",
       "range": {
         "startLine": 246,
         "startChar": 0,
