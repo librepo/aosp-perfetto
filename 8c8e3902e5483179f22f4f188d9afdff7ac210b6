@@ -46,6 +46,30 @@
       "revId": "8c8e3902e5483179f22f4f188d9afdff7ac210b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cf848e2_47074b86",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-11T20:10:15Z",
+      "side": 1,
+      "message": "Ah, just re-read your comment. I added a slightly different abstraction for now - RecordingTarget vs. AdbRecordingTarget. Maybe that suffices for now and we can distinguish between more of them in a follow-up? 😊",
+      "parentUuid": "a1b0b1b3_abc3a3dc",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 1
+      },
+      "revId": "8c8e3902e5483179f22f4f188d9afdff7ac210b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
