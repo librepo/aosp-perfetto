@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1b88374a_de35fbc7",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-11T13:39:44Z",
+      "side": 1,
+      "message": "Oh, good catch. I moved the code around and missed this.",
+      "parentUuid": "7e960f1b_c16cbe3d",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "1c0feb3a7918eca37bf9759cfd3a073c81d6d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "843363d9_c06f24e5",
         "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
         "patchSetId": 13
