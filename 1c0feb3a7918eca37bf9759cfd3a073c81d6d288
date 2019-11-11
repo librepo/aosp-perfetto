@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7e960f1b_c16cbe3d",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-11T13:37:51Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something, it seems like the code is:\n\nif (child_component.root) {\n   // ...\n} else {\n   if (...) {\n     if (!child_component.root) {\n       // ...\n     }\n   } \n}\n\nchild_component.root so this if child_component.root must always be false unless something in IsUniqueOwner sets root.",
+      "parentUuid": "503d0b8b_cedc78d6",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "1c0feb3a7918eca37bf9759cfd3a073c81d6d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "843363d9_c06f24e5",
         "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
         "patchSetId": 13
@@ -93,6 +117,30 @@
       "revId": "1c0feb3a7918eca37bf9759cfd3a073c81d6d288",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd1e28d2_9a36af16",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-11T13:37:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ea84d73_8bfd1d00",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 37
+      },
+      "revId": "1c0feb3a7918eca37bf9759cfd3a073c81d6d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
