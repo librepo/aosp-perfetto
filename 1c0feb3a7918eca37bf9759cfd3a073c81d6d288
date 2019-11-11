@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5142e7b_69c78fe7",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-11T13:24:25Z",
+      "side": 1,
+      "message": "Isn\u0027t this always true?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "1c0feb3a7918eca37bf9759cfd3a073c81d6d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843363d9_c06f24e5",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-11T13:24:25Z",
+      "side": 1,
+      "message": "Little confused about this, isn\u0027t it the case that if the component has no parents it must be a root component or else the whole component is garbage? (And so should be discarded before we get here).",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 37
+      },
+      "revId": "1c0feb3a7918eca37bf9759cfd3a073c81d6d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
