@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e00a0011_2d530723",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-11T17:05:00Z",
+      "side": 1,
+      "message": "nit: \u003d 0 - I know we won\u0027t look at this but just in case that changes, don\u0027t want to end up with uninitialized memory.",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 14
+      },
+      "revId": "51f658a6c6d67994275107c25e5c0fbd6803b4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a4df7c_bb5b7b1e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-11T17:05:00Z",
+      "side": 1,
+      "message": "You\u0027re leaking memory here.\n\nQuoting from the standard: \n(The return value is) A pointer to the start of the NUL-terminated demangled name, or NULL if the demangling fails. The caller is responsible for deallocating this memory using free.\n\nEither change the return type of this call to base::ScopedResource\u003cchar*, free, nullptr\u003e (to allow correct RAII at the end of this function) or change sqlite_utils::kSqliteTransient -\u003e free to pass ownership to SQLite.",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 78
+      },
+      "revId": "51f658a6c6d67994275107c25e5c0fbd6803b4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
