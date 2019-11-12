@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "0056501d_8e00e623",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-12T12:07:18Z",
+      "side": 1,
+      "message": "can this be const protos::pbzero::VulkanMemoryEvent::Decoder\u0026 instead? I don\u0027t think you modify the decoder?",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 53
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba97c34f_4ac03034",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 4
@@ -82,6 +105,30 @@
       "writtenOn": "2019-11-12T00:52:42Z",
       "side": 1,
       "message": "I think the signature of this function must have changed recently (probably one of Lalit\u0027s recent refactors?). Looks like you have to intern a track first and then call PushCounter() with the track id.",
+      "range": {
+        "startLine": 320,
+        "startChar": 29,
+        "endLine": 320,
+        "endChar": 40
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09871cdd_488431d8",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-12T12:07:18Z",
+      "side": 1,
+      "message": "That\u0027s right. You want to pass all the track related data to track_tracker and only pass the ts, track id and value to PushCounter.",
+      "parentUuid": "ba97c34f_4ac03034",
       "range": {
         "startLine": 320,
         "startChar": 29,
@@ -140,6 +187,29 @@
     },
     {
       "key": {
+        "uuid": "9b139677_85ee43b9",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-12T12:07:18Z",
+      "side": 1,
+      "message": "nit: underscore at end of member variable.",
+      "range": {
+        "startLine": 70,
+        "startChar": 40,
+        "endLine": 70,
+        "endChar": 69
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a44d554c_c5e6dc88",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
         "patchSetId": 4
@@ -156,6 +226,29 @@
         "startChar": 7,
         "endLine": 71,
         "endChar": 39
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "279383cc_9c8b66d8",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-12T12:07:18Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 69
       },
       "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
