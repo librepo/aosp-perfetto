@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6716477_dbc38cc7",
+        "filename": "include/perfetto/protozero/field.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T18:27:24Z",
+      "side": 1,
+      "message": "nit: Serializes the field back into",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 37
+      },
+      "revId": "04884ed23184853ad75dc02a6709fbf63aaae0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0744c829_05be0eae",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T18:27:24Z",
+      "side": 1,
+      "message": "propagating",
+      "range": {
+        "startLine": 258,
+        "startChar": 18,
+        "endLine": 258,
+        "endChar": 29
+      },
+      "revId": "04884ed23184853ad75dc02a6709fbf63aaae0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9316eff_6099148d",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T18:27:24Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 500,
+        "startChar": 40,
+        "endLine": 500,
+        "endChar": 43
+      },
+      "revId": "04884ed23184853ad75dc02a6709fbf63aaae0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a91e01f_97500e0e",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T18:27:24Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 520,
+        "startChar": 56,
+        "endLine": 520,
+        "endChar": 57
+      },
+      "revId": "04884ed23184853ad75dc02a6709fbf63aaae0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28bebd5_5a5ceb7d",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T18:27:24Z",
+      "side": 1,
+      "message": "nit: Indent/Outdent avoids having to indent all these manually, but up to you",
+      "range": {
+        "startLine": 774,
+        "startChar": 18,
+        "endLine": 774,
+        "endChar": 20
+      },
+      "revId": "04884ed23184853ad75dc02a6709fbf63aaae0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
