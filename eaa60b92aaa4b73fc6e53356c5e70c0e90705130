@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f110fd_b320fcfc",
+        "filename": "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T00:52:42Z",
+      "side": 1,
+      "message": "nit: UNSPECIFIED (same below) https://developers.google.com/protocol-buffers/docs/style#enums",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142de76e_87e22662",
+        "filename": "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T00:52:42Z",
+      "side": 1,
+      "message": "Out of curiosity, are these not well enough defined for an enum?",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f707d2b_183d9ebf",
+        "filename": "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T00:52:42Z",
+      "side": 1,
+      "message": "Field IDs are getting quite large now, two suggestions:\n- If you don\u0027t plan further breaking changes, consider whether you might want to keep some of the low field IDs (\u003c16) reserved for frequent fields (not sure if all of these are always set?).\n- Maybe add a \"Next id: 15.\" comment to the message.",
+      "range": {
+        "startLine": 88,
+        "startChar": 53,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba97c34f_4ac03034",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T00:52:42Z",
+      "side": 1,
+      "message": "I think the signature of this function must have changed recently (probably one of Lalit\u0027s recent refactors?). Looks like you have to intern a track first and then call PushCounter() with the track id.",
+      "range": {
+        "startLine": 320,
+        "startChar": 29,
+        "endLine": 320,
+        "endChar": 40
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18a5a9a_1730007e",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T00:52:42Z",
+      "side": 1,
+      "message": "could this just be protos::pbzero::VulkanMemoryEvent::AllocationScope? would make it a bit clearer what\u0027s actually stored in this map 😊",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 29
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b83949f_1a8e2862",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T00:52:42Z",
+      "side": 1,
+      "message": "/* counter_value */",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44d554c_c5e6dc88",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T00:52:42Z",
+      "side": 1,
+      "message": "nit: unordered_map\u003cuint32_t /* memory_type */, int64_t /* counter_value */\u003e",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed594aaf_6ad6bb37",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T00:52:42Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing that you\u0027re passing \"SourceStringId\", even though it\u0027s\ni) not related to \"Source\"\nii) an enum value rather than a string ID\n\nii) sorta also applies to FindSourceString() though.\n\nHow about just passing the right enum types here? (protos::pbzero::VulkanMemoryEvent::Source, Operation, Allocation, ..)",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "eaa60b92aaa4b73fc6e53356c5e70c0e90705130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
