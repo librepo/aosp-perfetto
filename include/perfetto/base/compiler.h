@@ -42,7 +42,7 @@
 // in some environments we build in. Reenable when that environment supports
 // this.
 #if defined(__GLIBCXX__)
-#define PERFETTO_IS_TRIVIALLY_CONSTRUCTIBLE(T) true
+#define PERFETTO_IS_TRIVIALLY_CONSTRUCTIBLE(T) false
 #else
 #define PERFETTO_IS_TRIVIALLY_CONSTRUCTIBLE(T) \
   std::is_trivially_constructible<T>::value
@@ -52,7 +52,7 @@
 // in some environments we build in. Reenable when that environment supports
 // this.
 #if defined(__GLIBCXX__)
-#define PERFETTO_IS_TRIVIALLY_COPYABLE(T) true
+#define PERFETTO_IS_TRIVIALLY_COPYABLE(T) false
 #else
 #define PERFETTO_IS_TRIVIALLY_COPYABLE(T) std::is_trivially_copyable<T>::value
 #endif
