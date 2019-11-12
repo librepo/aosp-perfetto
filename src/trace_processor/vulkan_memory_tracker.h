@@ -29,10 +29,15 @@ namespace trace_processor {
 
 class TraceProcessorContext;
 
+struct ProtoEnumHasher {
+  template <typename T>
+  std::size_t operator()(T t) const {
+    return static_cast<std::size_t>(t);
+  }
+};
+
 class VulkanMemoryTracker {
  public:
-  using SourceStringId = uint64_t;
-
   explicit VulkanMemoryTracker(TraceProcessorContext* context);
   ~VulkanMemoryTracker() = default;
 
@@ -50,14 +55,37 @@ class VulkanMemoryTracker {
                          decoder->str().size));
   }
 
-  StringId FindSourceString(SourceStringId);
-  StringId FindTypeString(SourceStringId);
+  StringId FindSourceString(protos::pbzero::VulkanMemoryEvent::Source);
+  StringId FindOperationString(protos::pbzero::VulkanMemoryEvent::Operation);
+  StringId FindAllocationScopeString(
+      protos::pbzero::VulkanMemoryEvent::AllocationScope);
+  StringId FindAllocationScopeCounterString(
+      protos::pbzero::VulkanMemoryEvent::AllocationScope);
+  StringId FindMemoryTypeCounterString(uint32_t /*memory_type*/);
 
  private:
   TraceProcessorContext* const context_;
 
-  std::unordered_map<SourceStringId, StringId> source_string_map_;
-  std::unordered_map<SourceStringId, StringId> type_string_map_;
+  const std::string vulkan_driver_memory_counter_str_;
+  const std::string vulkan_device_memory_counter_str_;
+  std::unordered_map<protos::pbzero::VulkanMemoryEvent::Source,
+                     StringId,
+                     ProtoEnumHasher>
+      source_string_map_;
+  std::unordered_map<protos::pbzero::VulkanMemoryEvent::Operation,
+                     StringId,
+                     ProtoEnumHasher>
+      operation_string_map_;
+  std::unordered_map<protos::pbzero::VulkanMemoryEvent::AllocationScope,
+                     StringId,
+                     ProtoEnumHasher>
+      scope_string_map_;
+  std::unordered_map<protos::pbzero::VulkanMemoryEvent::AllocationScope,
+                     StringId,
+                     ProtoEnumHasher>
+      scope_counter_string_map_;
+  std::unordered_map<uint32_t /*memory_type*/, StringId>
+      memory_type_counter_string_map_;
 
   void SetupSourceAndTypeInternedStrings();
 };
