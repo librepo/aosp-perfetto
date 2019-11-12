@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d883787f_d655e8d5",
+        "filename": "src/trace_processor/sqlite/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T13:29:07Z",
+      "side": 1,
+      "message": "This seems to cause a bunch of casting a lot of people who read this compare it to either size_t or uint32_t.",
+      "revId": "07fbce56f657487a4569e722615703c7ae19cbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868feaf9_10659e96",
+        "filename": "src/trace_processor/sqlite/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T13:29:07Z",
+      "side": 1,
+      "message": "nit: array",
+      "range": {
+        "startLine": 48,
+        "startChar": 64,
+        "endLine": 48,
+        "endChar": 69
+      },
+      "revId": "07fbce56f657487a4569e722615703c7ae19cbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b00a5d6_55852be4",
+        "filename": "src/trace_processor/sqlite/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T13:29:07Z",
+      "side": 1,
+      "message": "SqliteTable",
+      "range": {
+        "startLine": 50,
+        "startChar": 41,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "07fbce56f657487a4569e722615703c7ae19cbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "923cb927_9d9c523c",
+        "filename": "src/trace_processor/sqlite/query_constraints.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T13:29:07Z",
+      "side": 1,
+      "message": "nit: aconstraint_idx reads kind of weird to me, a_constraint_idx or just constraint_idx seems better, but also not a big deal if you prefer this.",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "07fbce56f657487a4569e722615703c7ae19cbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc88061_4c9be631",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T13:29:07Z",
+      "side": 1,
+      "message": "Small thing, I think this it a little bad for padding, you end up with a gap between estimated_cost and constraint_info to align the vector ptr: https://godbolt.org/z/GG8hB6",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 45
+      },
+      "revId": "07fbce56f657487a4569e722615703c7ae19cbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
