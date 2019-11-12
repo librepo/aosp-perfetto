@@ -86,6 +86,10 @@ const uint8_t* StringPool::Block::TryInsert(base::StringView str) {
 
   // Update the end of the block and return the pointer to the string.
   pos_ = OffsetOf(end);
+
+  // Ensure that we commit up until the end of the string to memory.
+  mem_.EnsureCommitted(pos_);
+
   return begin;
 }
 
