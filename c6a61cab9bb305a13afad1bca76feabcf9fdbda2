@@ -22,6 +22,30 @@
       "revId": "c6a61cab9bb305a13afad1bca76feabcf9fdbda2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "528e5e1f_f2be4120",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-12T23:57:13Z",
+      "side": 1,
+      "message": "Good idea. We were already doing this in the main TrackEvent test, but let\u0027s be consistent and do that here too.",
+      "parentUuid": "50e9f973_ffad11f6",
+      "range": {
+        "startLine": 332,
+        "startChar": 17,
+        "endLine": 332,
+        "endChar": 34
+      },
+      "revId": "c6a61cab9bb305a13afad1bca76feabcf9fdbda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
