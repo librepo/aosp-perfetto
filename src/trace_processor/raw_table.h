@@ -26,9 +26,9 @@ namespace trace_processor {
 
 class RawTable : public StorageTable {
  public:
-  static void RegisterTable(sqlite3* db, const TraceStorage* storage);
+  static void RegisterTable(sqlite3* db, TraceStorage* storage);
 
-  RawTable(sqlite3*, const TraceStorage*);
+  RawTable(sqlite3*, TraceStorage*);
 
   // Table implementation.
   StorageSchema CreateStorageSchema() override;
@@ -41,9 +41,10 @@ class RawTable : public StorageTable {
                           ArgSetId arg_set_id,
                           base::StringWriter* writer);
   void ToSystrace(sqlite3_context* ctx, int argc, sqlite3_value** argv);
+  Variadic ParseGfpFlags(Variadic value);
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 
-  const TraceStorage* const storage_;
+  TraceStorage* const storage_;
 };
 
 }  // namespace trace_processor

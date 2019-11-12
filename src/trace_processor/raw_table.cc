@@ -19,6 +19,8 @@
 #include <inttypes.h>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "src/trace_processor/gfp_flags.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/variadic.h"
 
@@ -33,8 +35,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-RawTable::RawTable(sqlite3* db, const TraceStorage* storage)
-    : storage_(storage) {
+RawTable::RawTable(sqlite3* db, TraceStorage* storage) : storage_(storage) {
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
   auto fn = [](sqlite3_context* ctx, int argc, sqlite3_value** argv) {
     auto* thiz = static_cast<RawTable*>(sqlite3_user_data(ctx));
@@ -48,7 +49,7 @@ RawTable::RawTable(sqlite3* db, const TraceStorage* storage)
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 }
 
-void RawTable::RegisterTable(sqlite3* db, const TraceStorage* storage) {
+void RawTable::RegisterTable(sqlite3* db, TraceStorage* storage) {
   SqliteTable::Register<RawTable>(db, storage, "raw");
 }
 
@@ -83,6 +84,36 @@ int RawTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
 }
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
+Variadic RawTable::ParseGfpFlags(Variadic value) {
+  base::StringView system_name =
+      storage_->GetString(storage_->metadata()
+                              .GetScalarMetadata(metadata::KeyIDs::system_name)
+                              .string_value);
+  base::StringView system_release = storage_->GetString(
+      storage_->metadata()
+          .GetScalarMetadata(metadata::KeyIDs::system_release)
+          .string_value);
+
+  size_t first_dot_pos = system_release.find(".");
+  size_t second_dot_pos = system_release.find(".", first_dot_pos + 1);
+  auto major_version =
+      stoi(system_release.substr(0, first_dot_pos).ToStdString());
+  auto minor_version =
+      stoi(system_release
+               .substr(first_dot_pos + 1, second_dot_pos - (first_dot_pos + 1))
+               .ToStdString());
+
+  if (system_name != "Linux") {
+    return value;
+  }
+
+  std::string result =
+      PrintGfpFlag(value.uint_value, major_version, minor_version);
+  auto result_variadic =
+      Variadic::String(storage_->InternString(base::StringView(result)));
+  return result == "" ? value : result_variadic;
+}
+
 void RawTable::FormatSystraceArgs(NullTermStringView event_name,
                                   ArgSetId arg_set_id,
                                   base::StringWriter* writer) {
@@ -131,7 +162,9 @@ void RawTable::FormatSystraceArgs(NullTermStringView event_name,
     uint32_t arg_row = start_row + arg_idx;
     const auto& args = storage_->args();
     const auto& key = storage_->GetString(args.keys()[arg_row]);
-    const auto& value = args.arg_values()[arg_row];
+    const auto& value = (key == "gfp_flags")
+                            ? ParseGfpFlags(args.arg_values()[arg_row])
+                            : args.arg_values()[arg_row];
 
     writer->AppendChar(' ');
     writer->AppendString(key.c_str(), key.size());
