@@ -518,7 +518,8 @@ TEST(SquarePowerSetTest, Simple) {
   EXPECT_THAT(ps, UnorderedElementsAreArray(expected));
 }
 
-#if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD)
+#if PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD) && \
+    !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #define MAYBE_AllGraphs AllGraphs
 #else
 #define MAYBE_AllGraphs DISABLED_AllGraphs
