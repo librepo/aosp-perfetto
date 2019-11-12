@@ -16,9 +16,12 @@
 
 #include "src/trace_processor/trace_processor_impl.h"
 
-#include <cxxabi.h>
 #include <inttypes.h>
 #include <algorithm>
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <cxxabi.h>
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
@@ -271,6 +274,7 @@ void Hash(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   sqlite3_result_int64(ctx, static_cast<int64_t>(hash.digest()));
 }
 
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 void Demangle(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   if (argc != 1) {
     sqlite3_result_error(ctx, "Unsupported number of arg passed to DEMANGLE",
@@ -292,6 +296,7 @@ void Demangle(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   }
   sqlite3_result_text(ctx, demangled_name, -1, free);
 }
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 void CreateHashFunction(sqlite3* db) {
   auto ret = sqlite3_create_function_v2(
@@ -303,12 +308,17 @@ void CreateHashFunction(sqlite3* db) {
 }
 
 void CreateDemangledNameFunction(sqlite3* db) {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   auto ret = sqlite3_create_function_v2(
       db, "DEMANGLE", 1, SQLITE_UTF8 | SQLITE_DETERMINISTIC, nullptr, &Demangle,
       nullptr, nullptr, nullptr);
   if (ret != SQLITE_OK) {
     PERFETTO_ELOG("Error initializing DEMANGLE: %s", sqlite3_errmsg(db));
   }
+#else   // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  // TODO(eseckler): Support demangling on windows.
+  base::ignore_result(db);
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 }
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
