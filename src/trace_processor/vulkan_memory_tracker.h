@@ -51,13 +51,21 @@ class VulkanMemoryTracker {
   }
 
   StringId FindSourceString(SourceStringId);
-  StringId FindTypeString(SourceStringId);
+  StringId FindOperationString(SourceStringId);
+  StringId FindAllocationScopeString(SourceStringId);
+  StringId FindAllocationScopeCounterString(SourceStringId);
+  StringId FindMemoryTypeCounterString(SourceStringId);
 
  private:
   TraceProcessorContext* const context_;
 
+  const std::string vulkan_driver_memory_counter_str;
+  const std::string vulkan_device_memory_counter_str;
   std::unordered_map<SourceStringId, StringId> source_string_map_;
-  std::unordered_map<SourceStringId, StringId> type_string_map_;
+  std::unordered_map<SourceStringId, StringId> operation_string_map_;
+  std::unordered_map<SourceStringId, StringId> scope_string_map_;
+  std::unordered_map<SourceStringId, StringId> scope_counter_string_map_;
+  std::unordered_map<SourceStringId, StringId> memory_type_counter_string_map_;
 
   void SetupSourceAndTypeInternedStrings();
 };

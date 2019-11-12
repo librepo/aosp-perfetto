@@ -22,6 +22,7 @@
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/trace_storage.h"
+#include "src/trace_processor/vulkan_memory_tracker.h"
 
 #include "protos/perfetto/trace/gpu/vulkan_memory_event.pbzero.h"
 
@@ -35,7 +36,8 @@ class GraphicsEventParser {
  public:
   using ConstBytes = protozero::ConstBytes;
   using VulkanMemoryEventSource = protos::pbzero::VulkanMemoryEvent::Source;
-  using VulkanMemoryEventType = protos::pbzero::VulkanMemoryEvent::Type;
+  using VulkanMemoryEventOperation =
+      protos::pbzero::VulkanMemoryEvent::Operation;
   explicit GraphicsEventParser(TraceProcessorContext*);
 
   void ParseGpuCounterEvent(int64_t ts, ConstBytes);
@@ -46,16 +48,15 @@ class GraphicsEventParser {
   void ParseVulkanMemoryEvent(PacketSequenceState*,
                               size_t sequence_state_generation,
                               ConstBytes);
-  void UpdateVulkanMemoryAllocationCounters(int64_t ts,
-                                            UniquePid,
-                                            VulkanMemoryEventSource,
-                                            VulkanMemoryEventType,
-                                            size_t allocation_size);
+  void UpdateVulkanMemoryAllocationCounters(
+      UniquePid,
+      protos::pbzero::VulkanMemoryEvent::Decoder*);
 
  private:
   TraceProcessorContext* const context_;
   // For GpuCounterEvent
   std::unordered_map<uint32_t, TrackId> gpu_counter_track_ids_;
+
   // For GpuRenderStageEvent
   const StringId gpu_render_stage_scope_id_;
   std::vector<TrackId> gpu_hw_queue_ids_;
@@ -67,18 +68,8 @@ class GraphicsEventParser {
   const StringId layer_name_key_id_;
   std::array<StringId, 14> event_type_name_ids_;
   // For VulkanMemoryEvent
-  const StringId vulkan_allocated_host_memory_id_;
-  const StringId vulkan_allocated_gpu_memory_id_;
-  const StringId vulkan_live_image_objects_id_;
-  const StringId vulkan_live_buffer_objects_id_;
-  const StringId vulkan_bound_image_objects_id_;
-  const StringId vulkan_bound_buffer_objects_id_;
-  int64_t vulkan_allocated_host_memory_;
-  int64_t vulkan_allocated_gpu_memory_;
-  int64_t vulkan_live_image_objects_;
-  int64_t vulkan_live_buffer_objects_;
-  int64_t vulkan_bound_image_objects_;
-  int64_t vulkan_bound_buffer_objects_;
+  std::unordered_map<uint32_t, int64_t> vulkan_driver_memory_counters;
+  std::unordered_map<uint32_t, int64_t> vulkan_device_memory_counters;
   // For GpuLog
   const StringId gpu_log_track_name_id_;
   const StringId gpu_log_scope_id_;
