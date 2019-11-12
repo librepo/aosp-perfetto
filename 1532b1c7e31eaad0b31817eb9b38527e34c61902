@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8e4caa7_4d1f1676",
+        "filename": "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T17:13:10Z",
+      "side": 1,
+      "message": "nit: usually we put this in the message comment, see e.g. \nhttps://cs.chromium.org/chromium/src/third_party/perfetto/protos/perfetto/trace/trace_packet.proto?q\u003dtrace_packet.proto\u0026ss\u003dchromium\u0026l\u003d60",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "1532b1c7e31eaad0b31817eb9b38527e34c61902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b835dccc_fc394987",
+        "filename": "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T17:13:10Z",
+      "side": 1,
+      "message": "I\u0027d just use incremental IDs 1 to 8 for now (1 to 15 are all the same size). Means less need for looking through the message to find available IDs. Then, just add a \"Next reserved id: 9.\" at the message header. (There\u0027s no problem adding out-of-order field IDs later.)",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "1532b1c7e31eaad0b31817eb9b38527e34c61902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1b9c3b_9825681d",
+        "filename": "src/trace_processor/vulkan_memory_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T17:13:10Z",
+      "side": 1,
+      "message": "btw, an alternative to this (I think we do this in a few other places) is to just declare an array with the strings and index them by the enum values, e.g.:\n\nconst char kEventSources[][] \u003d {\"UNSPECIFIED\", \"DRIVER\", ...};\nfor (int i \u003d 0; i \u003c sizeof(kEventSources) / sizeof(char*); i++) {\n  source_string_map_.emplace(static_cast\u003cVulkanMemoryEvent::Source\u003e(i), kEventSources[i]);\n}\n\n(in other places we just store an std::vector\u003cStringId\u003e instead of maps, e.g.: https://cs.chromium.org/chromium/src/third_party/perfetto/src/trace_processor/importers/proto/system_probes_parser.cc?l\u003d66\u0026cl\u003d35ba8e3aad77f5ae3aae612adae97b6d7e41dd95\u0026bpv\u003d1\u0026bpt\u003d1)",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 9
+      },
+      "revId": "1532b1c7e31eaad0b31817eb9b38527e34c61902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e6be0cd_0feda82d",
+        "filename": "src/trace_processor/vulkan_memory_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T17:13:10Z",
+      "side": 1,
+      "message": "Ah, we\u0027re still at C++11 .. didn\u0027t realize this was necessary. seems fine though 😊",
+      "revId": "1532b1c7e31eaad0b31817eb9b38527e34c61902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
