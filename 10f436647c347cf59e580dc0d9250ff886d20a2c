@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8038e999_2c4b85d8",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T14:00:37Z",
+      "side": 1,
+      "message": "if you make this:\n\nexport function isAdbTarget(target: RecordingTarget): target is AdbRecordingTarget {\n  if ((target as AdbRecordingTarget).serial) return true;\n  return false;\n}\n\nThat is making the return type: `target is AdbRecordingTarget` you won\u0027t have to cast when you use isAdbTarget. See for example http://www.typescriptlang.org/play/?ssl\u003d12\u0026ssc\u003d2\u0026pln\u003d9\u0026pc\u003d1#code/KYDwDg9gTgLgBASwHY2FAZgQwMbDgJWG2gBNkBzAFUynOHgG8AoOOJTAW2AC44BnGFAoBuFnAh9eAcgCCUgD5SAQlNEBfJqEixEKNFlxwZJAEaFiUMkio068UKiQk+BIqQrVa9OM1Z80CJgANrwCQtbqTJrg0PDoAK5I2DAIEEiIfMYmnnYAYgggwCQAFDC29Lzm7tY59ACUvGVe8AguWVWWHuWMYgjocMWl3XCYbaYdVjbNdQB0-kLBdXBQ9PFQ6YLxwKKsKzBr6VhB-pFMCUkpaXAcmMj5hSVNdpVunTXdS76I-cWtWbUwe5FIbTT5iVjEJB8CBBYAzIIQcgguxzAKLHZwDQaaLaOKJZKpdJ-UwApRQCAAa2ASGRFVcFkmALBrD6A1p8FGRnGr0ZH1RCyCSz2Bzgm22YmF6zgRxOTGx5wJVxuyDJlOp7JeDK60x8vR+xOy3VVVJpT3qzNYcEh0Nh8MR7P5gUFGKxQA",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 54
+      },
+      "revId": "10f436647c347cf59e580dc0d9250ff886d20a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48998ba9_94281b93",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T14:00:37Z",
+      "side": 1,
+      "message": "See comment on isAdbTarget",
+      "range": {
+        "startLine": 61,
+        "startChar": 37,
+        "endLine": 61,
+        "endChar": 65
+      },
+      "revId": "10f436647c347cf59e580dc0d9250ff886d20a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c54aabe_e36b443e",
+        "filename": "ui/src/controller/adb_base_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T14:00:37Z",
+      "side": 1,
+      "message": "See comment on isAdbTarget",
+      "range": {
+        "startLine": 120,
+        "startChar": 33,
+        "endLine": 120,
+        "endChar": 71
+      },
+      "revId": "10f436647c347cf59e580dc0d9250ff886d20a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f32f83d_24f68cb3",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T14:00:37Z",
+      "side": 1,
+      "message": "nit: remove after adding return type to isAdbTarget",
+      "range": {
+        "startLine": 652,
+        "startChar": 43,
+        "endLine": 652,
+        "endChar": 72
+      },
+      "revId": "10f436647c347cf59e580dc0d9250ff886d20a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb95159_b25a8b0d",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T14:00:37Z",
+      "side": 1,
+      "message": "nit: remove after adding return type to isAdbTarget",
+      "range": {
+        "startLine": 670,
+        "startChar": 33,
+        "endLine": 670,
+        "endChar": 63
+      },
+      "revId": "10f436647c347cf59e580dc0d9250ff886d20a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c4c1fe_9b791ae1",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T14:00:37Z",
+      "side": 1,
+      "message": "nit: remove after adding return type to isAdbTarget",
+      "range": {
+        "startLine": 721,
+        "startChar": 14,
+        "endLine": 721,
+        "endChar": 53
+      },
+      "revId": "10f436647c347cf59e580dc0d9250ff886d20a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6eede6_5037e12b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T14:00:37Z",
+      "side": 1,
+      "message": "nit: remove after adding return type to isAdbTarget",
+      "range": {
+        "startLine": 1009,
+        "startChar": 29,
+        "endLine": 1009,
+        "endChar": 67
+      },
+      "revId": "10f436647c347cf59e580dc0d9250ff886d20a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
