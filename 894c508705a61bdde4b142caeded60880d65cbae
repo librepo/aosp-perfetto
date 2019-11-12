@@ -45,6 +45,30 @@
       "revId": "894c508705a61bdde4b142caeded60880d65cbae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c231cf2_19194388",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-12T14:05:00Z",
+      "side": 1,
+      "message": "Never mind, I should read more carefully.",
+      "parentUuid": "1c1f9fb3_2be43ed8",
+      "range": {
+        "startLine": 288,
+        "startChar": 69,
+        "endLine": 288,
+        "endChar": 76
+      },
+      "revId": "894c508705a61bdde4b142caeded60880d65cbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
