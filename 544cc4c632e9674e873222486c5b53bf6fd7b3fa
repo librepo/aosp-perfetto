@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48fa053b_b0652d85",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-12T17:08:13Z",
+      "side": 1,
+      "message": "Should we enforce it in the code?",
+      "range": {
+        "startLine": 1186,
+        "startChar": 14,
+        "endLine": 1186,
+        "endChar": 45
+      },
+      "revId": "544cc4c632e9674e873222486c5b53bf6fd7b3fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "622e5481_e5cde8cb",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-12T17:08:13Z",
+      "side": 1,
+      "message": "Is using that a good idea? Also, just set it to a super-large value to avoid the requirement to special-check when using it (uint max)?",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "544cc4c632e9674e873222486c5b53bf6fd7b3fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
