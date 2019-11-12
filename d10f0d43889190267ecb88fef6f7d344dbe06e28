@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "622b9eb5_e02e71e5",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-12T16:29:17Z",
+      "side": 1,
+      "message": "Why this is necessary, can\u0027t we just leave the previous data there until we publish the new data?",
+      "revId": "d10f0d43889190267ecb88fef6f7d344dbe06e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
