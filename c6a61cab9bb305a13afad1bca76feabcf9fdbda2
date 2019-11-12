@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50e9f973_ffad11f6",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-12T23:06:58Z",
+      "side": 1,
+      "message": "maybe also check that you saw incremental_state_cleared on the sequence \u0026 that sequence number doesn\u0027t change during trace (modulo service seq number, ie. 0)",
+      "range": {
+        "startLine": 332,
+        "startChar": 17,
+        "endLine": 332,
+        "endChar": 34
+      },
+      "revId": "c6a61cab9bb305a13afad1bca76feabcf9fdbda2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
