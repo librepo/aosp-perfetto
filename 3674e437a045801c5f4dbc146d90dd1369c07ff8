@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ddd220b8_2ae3e44f",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-13T17:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdca0ddb_d019ac26",
+      "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89d4854d_cfcc02ec",
         "filename": "ui/src/controller/trace_controller.ts",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471f55cc_1f73be2f",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-13T17:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d4854d_cfcc02ec",
+      "range": {
+        "startLine": 624,
+        "startChar": 31,
+        "endLine": 624,
+        "endChar": 38
+      },
+      "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "373c059f_e04479cb",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-13T17:35:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07057462_6419f213",
+      "range": {
+        "startLine": 663,
+        "startChar": 20,
+        "endLine": 663,
+        "endChar": 27
+      },
+      "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63af2dda_4050fa95",
         "filename": "ui/src/tracks/cpu_freq/common.ts",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3365471d_3ee89685",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-13T17:35:31Z",
+      "side": 1,
+      "message": "idleTrackId can be null so added ? there but freqTrackId should never be so left it out there.",
+      "parentUuid": "63af2dda_4050fa95",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
