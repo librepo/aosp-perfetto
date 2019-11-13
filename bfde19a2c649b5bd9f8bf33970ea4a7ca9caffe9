@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73e50a11_c3156949",
+        "filename": "include/perfetto/protozero/static_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-13T15:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20cf614_197d9b36",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8469986_3133e1f5",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-13T11:56:57Z",
       "side": 1,
       "message": "Isn\u0027t this more like 22?\n\nYou write two varints with tags so assuming the tags fit in 1 byte each\nin the worst case you can have 2 + 10 * 2 bytes",
+      "range": {
+        "startLine": 1548,
+        "startChar": 20,
+        "endLine": 1548,
+        "endChar": 39
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767c01df_bdbea901",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-13T15:38:42Z",
+      "side": 1,
+      "message": "True. Went for 32 to round up .",
+      "parentUuid": "d8469986_3133e1f5",
       "range": {
         "startLine": 1548,
         "startChar": 20,
@@ -68,6 +116,30 @@
       "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1b37833_c797da40",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-13T15:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85845cf0_33208c80",
+      "range": {
+        "startLine": 2167,
+        "startChar": 57,
+        "endLine": 2167,
+        "endChar": 58
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -114,6 +186,54 @@
       "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00b7092_2dec6dda",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-13T15:38:42Z",
+      "side": 1,
+      "message": "The problems is that Slice exists only in src/tracing, not in protozero/ and I don\u0027t want to pollute protozero too much.\nFor now Added a SerializeAndAppendPacket() method to avoid repeating. It does a copy (actually two) but it doesn\u0027t matter as none of those snapshots are fastpaths and they happen one-off",
+      "parentUuid": "9567b277_04155628",
+      "range": {
+        "startLine": 2298,
+        "startChar": 0,
+        "endLine": 2301,
+        "endChar": 52
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870a76e6_3446bd7f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-13T15:38:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e35b9bf_4883c3ce",
+      "range": {
+        "startLine": 2301,
+        "startChar": 27,
+        "endLine": 2301,
+        "endChar": 32
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
