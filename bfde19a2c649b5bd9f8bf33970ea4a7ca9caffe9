@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f20cf614_197d9b36",
+        "filename": "include/perfetto/protozero/static_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T11:56:57Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8469986_3133e1f5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T11:56:57Z",
+      "side": 1,
+      "message": "Isn\u0027t this more like 22?\n\nYou write two varints with tags so assuming the tags fit in 1 byte each\nin the worst case you can have 2 + 10 * 2 bytes",
+      "range": {
+        "startLine": 1548,
+        "startChar": 20,
+        "endLine": 1548,
+        "endChar": 39
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85845cf0_33208c80",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T11:56:57Z",
+      "side": 1,
+      "message": "nit: test",
+      "range": {
+        "startLine": 2167,
+        "startChar": 57,
+        "endLine": 2167,
+        "endChar": 58
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9567b277_04155628",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T11:56:57Z",
+      "side": 1,
+      "message": "This is kind of a weird pattern that we repeat a couple times, if we gave protozero::HeapBuffered a TakeSlices() method and gave TracePacket an AddSlices method I think this could be:\n\npackets-\u003eemplace_back();\npackets-\u003eback().AddSlices(packet.TakeSlices());\n\nAlthough maybe these are two different kinds of Slice I can\u0027t quite tell.",
+      "range": {
+        "startLine": 2298,
+        "startChar": 0,
+        "endLine": 2301,
+        "endChar": 52
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e35b9bf_4883c3ce",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T11:56:57Z",
+      "side": 1,
+      "message": "I think the constructor that takes a std::string only existed so we could\nuse release_str() on the Proto which we don\u0027t even use anymore: \n\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/tracing/core/slice.h;l\u003d37\n\nmaybe we should switch this to packet.SerializeAsArray and remove the string constructor/std::string unique_ptr from Slice",
+      "range": {
+        "startLine": 2301,
+        "startChar": 27,
+        "endLine": 2301,
+        "endChar": 32
+      },
+      "revId": "bfde19a2c649b5bd9f8bf33970ea4a7ca9caffe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
