@@ -29,7 +29,7 @@ export class DragGestureHandler {
   private onMouseDown(e: MouseEvent) {
     document.body.addEventListener('mousemove', this.boundOnMouseMove);
     document.body.addEventListener('mouseup', this.boundOnMouseUp);
-    this.clientRect = this.element.getBoundingClientRect() as DOMRect;
+    this.clientRect = this.element.getBoundingClientRect();
     this.onDragStarted(
         e.clientX - this.clientRect.left, e.clientY - this.clientRect.top);
 
