@@ -19,6 +19,7 @@
 
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/trace_writer_base.h"
+#include "perfetto/tracing/track_event_track.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
@@ -84,6 +85,14 @@ class TrackEventInternal {
   static perfetto::TrackEventContext WriteEvent(
       TraceWriterBase*,
       TrackEventIncrementalState*,
+      const char* category,
+      const char* name,
+      perfetto::protos::pbzero::TrackEvent::Type);
+
+  static perfetto::TrackEventContext WriteEvent(
+      TraceWriterBase*,
+      TrackEventIncrementalState*,
+      TrackEventTrack,
       const char* category,
       const char* name,
       perfetto::protos::pbzero::TrackEvent::Type);

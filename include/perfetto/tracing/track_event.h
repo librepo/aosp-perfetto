@@ -22,6 +22,7 @@
 #include "perfetto/tracing/internal/track_event_internal.h"
 #include "perfetto/tracing/internal/track_event_macros.h"
 #include "perfetto/tracing/track_event_category_registry.h"
+#include "perfetto/tracing/track_event_track.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 // This file contains a set of macros designed for instrumenting applications

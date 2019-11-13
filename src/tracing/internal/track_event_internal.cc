@@ -164,5 +164,39 @@ TrackEventContext TrackEventInternal::WriteEvent(
   return ctx;
 }
 
+TrackEventContext TrackEventInternal::WriteEvent(
+    TraceWriterBase* trace_writer,
+    TrackEventIncrementalState* incr_state,
+    TrackEventTrack,
+    const char* category,
+    const char* name,
+    perfetto::protos::pbzero::TrackEvent::Type type) {
+  PERFETTO_DCHECK(category);
+  PERFETTO_DCHECK(g_main_thread);
+  auto timestamp = GetTimeNs();
+
+  if (incr_state->was_cleared) {
+    incr_state->was_cleared = false;
+    WriteSequenceDescriptors(trace_writer, timestamp);
+  }
+  auto packet = trace_writer->NewTracePacket();
+  packet->set_timestamp(timestamp);
+
+  // We assume that |category| and |name| point to strings with static lifetime.
+  // This means we can use their addresses as interning keys.
+  TrackEventContext ctx(std::move(packet), incr_state);
+  size_t category_iid = InternedEventCategory::Get(&ctx, category);
+
+  auto track_event = ctx.track_event();
+  track_event->set_type(type);
+  // TODO(skyostil): Handle multiple categories.
+  track_event->add_category_iids(category_iid);
+  if (name) {
+    size_t name_iid = InternedEventName::Get(&ctx, name);
+    track_event->set_name_iid(name_iid);
+  }
+  return ctx;
+}
+
 }  // namespace internal
 }  // namespace perfetto

@@ -21,6 +21,7 @@
 #include <functional>
 #include <list>
 #include <mutex>
+#include <thread>
 #include <vector>
 
 #include "perfetto/tracing.h"
@@ -692,6 +693,35 @@ TEST_F(PerfettoApiTest, TrackEventConcurrentSessions) {
   EXPECT_THAT(trace2, HasSubstr("Session2_First"));
   EXPECT_THAT(trace2, HasSubstr("Session2_Second"));
   EXPECT_THAT(trace2, Not(HasSubstr("Session2_Third")));
+}
+
+TEST_F(PerfettoApiTest, TrackEventTrack) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("bar");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  uint64_t async_id = 123;
+  TRACE_EVENT_BEGIN("bar", "AsyncEvent", perfetto::AsyncTrack::Thread(async_id),
+                    [](perfetto::TrackEventContext) {});
+
+  TRACE_EVENT_BEGIN("bar", "AsyncEvent",
+                    perfetto::AsyncTrack::Thread(async_id));
+
+  std::thread thread(
+      [&] { TRACE_EVENT_END("bar", perfetto::AsyncTrack::Thread(async_id)); });
+  thread.join();
+
+  // TODO: Check scoped async event
+
+  tracing_session->get()->StopBlocking();
 }
 
 TEST_F(PerfettoApiTest, TrackEventTypedArgs) {
