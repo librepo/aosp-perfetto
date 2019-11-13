@@ -48,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "6d08115a_0c4f3451",
+        "filename": "src/trace_processor/gfp_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T19:22:43Z",
+      "side": 1,
+      "message": "Using tuples might make this easier, you can do something like:\n\nstd::make_tuple(3, 10) \u003c std::make_tuple(4, 4)",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "94e9d98c444f04bed0bb42a0e8cfbcca0ca2a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171804d5_0124c4bc",
+        "filename": "src/trace_processor/gfp_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T19:22:43Z",
+      "side": 1,
+      "message": "Rather than this being set here could it be part of the array data structures and/or be a null ({0,nullptr}) entry at the end of the arrays.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "94e9d98c444f04bed0bb42a0e8cfbcca0ca2a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eabed4b6_6399b99e",
         "filename": "src/trace_processor/gfp_flags.cc",
         "patchSetId": 3
@@ -64,6 +110,29 @@
         "startChar": 21,
         "endLine": 46,
         "endChar": 3
+      },
+      "revId": "94e9d98c444f04bed0bb42a0e8cfbcca0ca2a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c69d0d_70118ee9",
+        "filename": "src/trace_processor/gfp_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T19:22:43Z",
+      "side": 1,
+      "message": "It may be easier to always add a | then at the end remove the last character.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 18
       },
       "revId": "94e9d98c444f04bed0bb42a0e8cfbcca0ca2a4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -109,6 +178,29 @@
         "startLine": 33,
         "startChar": 27,
         "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "94e9d98c444f04bed0bb42a0e8cfbcca0ca2a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88c8f44_6279c923",
+        "filename": "src/trace_processor/gfp_flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T19:22:43Z",
+      "side": 1,
+      "message": "Could this be a constant? Or maybe a using alias?\n(e.g. using FlagArray \u003d std::array\u003cFlag, 36\u003e;)",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
         "endChar": 29
       },
       "revId": "94e9d98c444f04bed0bb42a0e8cfbcca0ca2a4cc",
