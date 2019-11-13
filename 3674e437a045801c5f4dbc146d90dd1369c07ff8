@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdca0ddb_d019ac26",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T17:28:29Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89d4854d_cfcc02ec",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T17:28:29Z",
+      "side": 1,
+      "message": "element.name?",
+      "range": {
+        "startLine": 624,
+        "startChar": 31,
+        "endLine": 624,
+        "endChar": 38
+      },
+      "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07057462_6419f213",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T17:28:29Z",
+      "side": 1,
+      "message": "element.name?",
+      "range": {
+        "startLine": 663,
+        "startChar": 20,
+        "endLine": 663,
+        "endChar": 27
+      },
+      "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63af2dda_4050fa95",
+        "filename": "ui/src/tracks/cpu_freq/common.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-13T17:28:29Z",
+      "side": 1,
+      "message": "it seems these can be undefined (from below) so they should have the question mark",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "3674e437a045801c5f4dbc146d90dd1369c07ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
