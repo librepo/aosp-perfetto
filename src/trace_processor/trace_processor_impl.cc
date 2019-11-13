@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/trace_processor_impl.h"
 
+#include <cxxabi.h>
 #include <inttypes.h>
 #include <algorithm>
 
