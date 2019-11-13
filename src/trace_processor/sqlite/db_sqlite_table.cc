@@ -158,10 +158,34 @@ DbSqliteTable::Cursor::Cursor(DbSqliteTable* table)
     : SqliteTable::Cursor(table), initial_db_table_(table->table_) {}
 
 int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
-                                  sqlite3_value** argv) {
+                                  sqlite3_value** argv,
+                                  bool same_qc_as_last) {
   // Clear out the iterator before filtering to ensure the destructor is run
   // before the table's destructor.
   iterator_ = base::nullopt;
+
+  // If we are repeatedly getting the same query constraint set on this cursor
+  // and there's only one equality constraint in the set, we speculate that we
+  // may see this constraint more in the future and check if we can cache an
+  // index into the column we are filtering on.
+  if (same_qc_as_last && qc.constraints().size() == 1 &&
+      sqlite_utils::IsOpEq(qc.constraints().front().op)) {
+    // If we've seen the same constraint set more than |kRepeatedCacheThreshold|
+    // times, we assume we will see it more in the future and thus cache a table
+    // sorted on the column. That way, future equality constraints can binary
+    // search for the value instead of doing a full table scan.
+    constexpr uint32_t kRepeatedThreshold = 3;
+    if (!sorted_cache_table_ && repeated_cache_count_++ > kRepeatedThreshold) {
+      const auto& c = qc.constraints().front();
+      uint32_t col = static_cast<uint32_t>(c.column);
+
+      std::vector<Order> ob{Order{col, false}};
+      sorted_cache_table_ = initial_db_table_->Sort(ob);
+    }
+  } else {
+    sorted_cache_table_ = base::nullopt;
+    repeated_cache_count_ = 0;
+  }
 
   // We reuse this vector to reduce memory allocations on nested subqueries.
   constraints_.resize(qc.constraints().size());
@@ -183,7 +207,11 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
     orders_[i] = Order{col, static_cast<bool>(ob.desc)};
   }
 
-  db_table_ = initial_db_table_->Filter(constraints_).Sort(orders_);
+  // Try and use the sorted cache table (if it exists) to speed up the sorting.
+  // Otherwise, just use the original table.
+  auto* source =
+      sorted_cache_table_ ? &*sorted_cache_table_ : &*initial_db_table_;
+  db_table_ = source->Filter(constraints_).Sort(orders_);
   iterator_ = db_table_->IterateRows();
 
   return SQLITE_OK;
