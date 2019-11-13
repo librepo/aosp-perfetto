@@ -38,7 +38,7 @@ class StatsTable : public SqliteTable {
     Cursor(StatsTable*);
 
     // Implementation of SqliteTable::Cursor.
-    int Filter(const QueryConstraints&, sqlite3_value**) override;
+    int Filter(const QueryConstraints&, sqlite3_value**, bool) override;
     int Next() override;
     int Eof() override;
     int Column(sqlite3_context*, int N) override;
