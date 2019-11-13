@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "239228b9_8342f0ed",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-13T10:04:20Z",
+      "side": 1,
+      "message": "Clarified comment.",
+      "parentUuid": "48fa053b_b0652d85",
+      "range": {
+        "startLine": 1186,
+        "startChar": 14,
+        "endLine": 1186,
+        "endChar": 45
+      },
+      "revId": "544cc4c632e9674e873222486c5b53bf6fd7b3fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "622e5481_e5cde8cb",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "544cc4c632e9674e873222486c5b53bf6fd7b3fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da13e540_d0c45bdf",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-13T10:04:20Z",
+      "side": 1,
+      "message": "I want to leave it there for \"I don\u0027t care how slow this is\" scenarios, especially when there is no user-interaction we can block as much as we want if the user really wants the data.\n\nLike this the compiler manages to optimize the first iteration of the loop, because it knows it is always taken (see https://godbolt.org/z/aCySdR) so non-blocking mode remains branch free.",
+      "parentUuid": "622e5481_e5cde8cb",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "544cc4c632e9674e873222486c5b53bf6fd7b3fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
