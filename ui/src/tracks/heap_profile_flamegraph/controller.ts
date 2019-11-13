@@ -112,16 +112,22 @@ class HeapProfileFlameraphTrackController extends
         // TODO(tneda|lalitm): get names from symbols to exactly replicate
         // pprof.
         `create view if not exists ${tableNameCallsiteNameSize} as
-      select cs.id, parent_id, depth, IFNULL(symbols.name, fr.name) as name,
-      SUM(IFNULL(size, 0)) as size
-      from stack_profile_callsite cs
-      join stack_profile_frame fr on cs.frame_id = fr.id
-      inner join (SELECT symbol_set_id, FIRST_VALUE(name) OVER(PARTITION BY
-        symbol_set_id) as name
-      FROM stack_profile_symbol GROUP BY symbol_set_id) as symbols
-        using(symbol_set_id)
-      left join heap_profile_allocation alloc on alloc.callsite_id = cs.id and
-      alloc.ts <= ${ts} and alloc.upid = ${upid} group by cs.id`);
+        select id, parent_id, depth, IFNULL(DEMANGLE(name), name) as name,
+          map_name, size from (
+            select cs.id as id, parent_id, depth,
+              IFNULL(symbols.name,
+                case when fr.name != '' then fr.name else map.name end) as name,
+              map.name as map_name, SUM(IFNULL(size, 0)) as size
+            from stack_profile_callsite cs
+            join stack_profile_frame fr on cs.frame_id = fr.id
+            join stack_profile_mapping map on fr.mapping = map.id
+            inner join (
+                      SELECT symbol_set_id, FIRST_VALUE(name) OVER(PARTITION BY
+                          symbol_set_id) as name
+                      FROM stack_profile_symbol GROUP BY symbol_set_id) as
+                      symbols using(symbol_set_id)
+            left join heap_profile_allocation alloc on alloc.callsite_id = cs.id
+            and alloc.ts <= ${ts} and alloc.upid = ${upid} group by cs.id)`);
 
     // Recursive query to compute the hash for each callsite based on names
     // rather than ids.
