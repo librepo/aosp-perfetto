@@ -137,6 +137,15 @@ export class Flamegraph {
     // Draw root node.
     ctx.fillStyle = this.generateColor('root', false);
     ctx.fillRect(x, currentY, width, nodeHeight);
+    ctx.font = `${this.textSize}px Google Sans`;
+    const text = cropText(
+        `root: ${
+            this.displaySize(
+                this.totalSize, unit, unit === 'B' ? 1024 : 1000)}`,
+        charWidth,
+        width - 2);
+    ctx.fillStyle = 'black';
+    ctx.fillText(text, x + 5, currentY + nodeHeight - 4);
     currentY += nodeHeight;
 
     const clickedNode = this.clickedCallsite !== undefined ?
@@ -247,29 +256,79 @@ export class Flamegraph {
 
     if (this.hoveredX > -1 && this.hoveredY > -1 && this.hoveredCallsite) {
       // Draw the tooltip.
+      const lines: string[] = [];
+      // Name
       const line1 = this.getCallsiteName(this.hoveredCallsite);
+      const line1Width = splitIfTooBig(ctx, line1, width, lines);
+
+      // Mapping
+      const line2 = this.hoveredCallsite.mapping;
+      const line2Width = splitIfTooBig(ctx, line2, width, lines);
+
+      // Total size
       const percentage = this.hoveredCallsite.totalSize / this.totalSize * 100;
-      const line2 = `total: ${this.hoveredCallsite.totalSize}${unit} (${
-          percentage.toFixed(2)}%)`;
+      const line3 = `total: ${
+          this.displaySize(
+              this.hoveredCallsite.totalSize,
+              unit,
+              unit === 'B' ? 1024 : 1000)} (${percentage.toFixed(2)}%)`;
+      const line3Width = splitIfTooBig(ctx, line3, width, lines);
+
+      // Self size if not 0
+      let line4Width = 0;
+      if (this.hoveredCallsite.selfSize > 0) {
+        const line4 = `self: ${
+            this.displaySize(
+                this.hoveredCallsite.selfSize,
+                unit,
+                unit === 'B' ? 1024 : 1000)} (${percentage.toFixed(2)}%)`;
+        line4Width = splitIfTooBig(ctx, line4, width, lines);
+      }
+
+      const rectWidth =
+          Math.max(line1Width, line2Width, line3Width, line4Width) + 16;
+      const rectXStart = this.hoveredX + 8 + rectWidth > width ?
+          width - rectWidth - 8 :
+          this.hoveredX + 8;
+      const rectHeight = nodeHeight * (lines.length + 1);
+      const rectYStart = this.hoveredY + 4 + rectHeight > height ?
+          height - rectHeight - 8 :
+          this.hoveredY + 4;
+
       ctx.font = '12px Google Sans';
-      const line1Width = ctx.measureText(line1).width;
-      const line2Width = ctx.measureText(line2).width;
-      const rectWidth = Math.max(line1Width, line2Width);
-      const rectYStart = this.hoveredY + 10;
-      const rectHeight = nodeHeight * 3;
-      const rectYEnd = rectYStart + rectHeight;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.fillRect(this.hoveredX + 5, rectYStart, rectWidth + 16, rectHeight);
+      ctx.fillRect(rectXStart, rectYStart, rectWidth, rectHeight);
       ctx.fillStyle = 'hsl(200, 50%, 40%)';
       ctx.textAlign = 'left';
-      ctx.fillText(line1, this.hoveredX + 8, rectYStart + 18 /* 8 + 10s */);
-      ctx.fillText(line2, this.hoveredX + 8, rectYEnd - 8);
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        ctx.fillText(line, rectXStart + 4, rectYStart + (i + 1) * 18);
+      }
     }
   }
 
   private getCallsiteName(value: CallsiteInfo): string {
     return value.name === undefined || value.name === '' ? 'unknown' :
                                                            value.name;
+  }
+
+  private displaySize(totalSize: number, unit: string, step = 1024): string {
+    if (unit === '') {
+      return totalSize.toLocaleString();
+    }
+    if (totalSize === 0) {
+      return `0 ${unit}`;
+    }
+    const units = [
+      ['', 0, step],
+      ['K', step, step * step],
+      ['M', step * step, step * step * step],
+      ['G', step * step * step, step * step * step * step]
+    ];
+    let unitsIndex = Math.trunc(Math.log(totalSize) / Math.log(step));
+    unitsIndex = unitsIndex > units.length - 1 ? units.length - 1 : unitsIndex;
+    return `${(totalSize / +units[unitsIndex][1]).toLocaleString()} ${
+        units[unitsIndex][0]}${unit}`;
   }
 
   onMouseMove({x, y}: {x: number, y: number}) {
@@ -329,4 +388,24 @@ export class Flamegraph {
   enableThumbnail(isThumbnail: boolean) {
     this.isThumbnail = isThumbnail;
   }
+}
+function splitIfTooBig(
+    ctx: CanvasRenderingContext2D,
+    line: string,
+    width: number,
+    lines: string[]) {
+  let lineWidth = ctx.measureText(line).width;
+  const charWidth = lineWidth / line.length;
+  const maxWidth = width - 32;
+  if (lineWidth > maxWidth) {
+    const text =
+        line.match(new RegExp(`.{1,${Math.trunc(maxWidth / charWidth)}}`, 'g'));
+    if (text !== null) {
+      text.forEach(value => lines.push(value));
+      lineWidth = maxWidth;
+    }
+  } else {
+    lines.push(line);
+  }
+  return lineWidth;
 }
