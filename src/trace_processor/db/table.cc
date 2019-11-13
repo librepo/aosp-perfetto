@@ -82,6 +82,7 @@ Table Table::Filter(const std::vector<Constraint>& cs) const {
     table.row_maps_.emplace_back(map.SelectRows(rm));
     PERFETTO_DCHECK(table.row_maps_.back().size() == table.size());
   }
+
   return table;
 }
 
