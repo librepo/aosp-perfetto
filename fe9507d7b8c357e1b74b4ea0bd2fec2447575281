@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "03a51495_1958deb4",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-14T21:44:04Z",
+      "side": 1,
+      "message": "at this point might be worth making Uuid a class with lsb(), msb() methods",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "fe9507d7b8c357e1b74b4ea0bd2fec2447575281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bafbdcae_dbe40fbf",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
