@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e7db9782_4318817d",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-14T13:12:57Z",
+      "side": 1,
+      "message": "Can this be part of the HeapProfileFlameGraph interface? Just the viewingOption property",
+      "revId": "28a2a2b0997f153995c9ab88ae21db428a6bf281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83f30675_1922d5eb",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 4
