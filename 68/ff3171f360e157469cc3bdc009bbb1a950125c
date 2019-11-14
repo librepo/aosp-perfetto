@@ -1,0 +1,7 @@
+Code-Review+2: Isabelle Taylor <taylori@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Neda Topoljanac <tneda@google.com>
+Submitted-at: Thu, 14 Nov 2019 14:27:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1159810
+Project: platform/external/perfetto
+Branch: refs/heads/master
