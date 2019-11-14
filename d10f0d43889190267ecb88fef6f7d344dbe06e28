@@ -16,6 +16,24 @@
       "revId": "d10f0d43889190267ecb88fef6f7d344dbe06e28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0a62cd_e8b3f636",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-14T11:05:19Z",
+      "side": 1,
+      "message": "Chatted offline, it\u0027s because we want user to see when data has changed if it takes longer to load. Without this track will stay empty or with old data and at some point it will just switch to new data.\nIt\u0027s done in controller because in frontend we don\u0027t know when flamegraph is requested.",
+      "parentUuid": "622b9eb5_e02e71e5",
+      "revId": "d10f0d43889190267ecb88fef6f7d344dbe06e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
