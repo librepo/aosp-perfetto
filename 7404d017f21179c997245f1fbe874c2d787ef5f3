@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "830587c0_621d7270",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-14T10:14:16Z",
+      "side": 1,
+      "message": "Missed this when making the auto -\u003e Iterator change. Done.",
+      "parentUuid": "9aa46156_7051e6a5",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 164,
+        "endChar": 10
+      },
+      "revId": "7404d017f21179c997245f1fbe874c2d787ef5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "067823f4_78638713",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 1
@@ -141,6 +165,30 @@
       "revId": "7404d017f21179c997245f1fbe874c2d787ef5f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960bfeda_50e6aa0a",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-14T10:14:16Z",
+      "side": 1,
+      "message": "Missed this when making the auto -\u003e Iterator change. Done.",
+      "parentUuid": "a7f6b458_f2bed67a",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 10
+      },
+      "revId": "7404d017f21179c997245f1fbe874c2d787ef5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
