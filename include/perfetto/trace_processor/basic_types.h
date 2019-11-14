@@ -57,6 +57,13 @@ struct PERFETTO_EXPORT SqlValue {
     return value;
   }
 
+  static SqlValue Double(double v) {
+    SqlValue value;
+    value.double_value = v;
+    value.type = Type::kDouble;
+    return value;
+  }
+
   static SqlValue String(const char* v) {
     SqlValue value;
     value.string_value = v;
