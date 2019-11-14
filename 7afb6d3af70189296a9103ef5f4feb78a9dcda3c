@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a572502d_0fcb1e54",
+        "filename": "src/android_internal/statsd_logging.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-14T15:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb132428_5153cbc5",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "7afb6d3af70189296a9103ef5f4feb78a9dcda3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b6c03cc_e9f17637",
         "filename": "src/perfetto_cmd/perfetto_atoms.h",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e031d487_9c9e6daa",
+        "filename": "src/perfetto_cmd/perfetto_atoms.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-14T15:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6c03cc_e9f17637",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "7afb6d3af70189296a9103ef5f4feb78a9dcda3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5df3ee1_5027ebf9",
         "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-07T09:29:13Z",
       "side": 1,
       "message": "do you want boot time or real time? I thought you were going to use realtime to correlate times?",
+      "range": {
+        "startLine": 138,
+        "startChar": 44,
+        "endLine": 138,
+        "endChar": 56
+      },
+      "revId": "7afb6d3af70189296a9103ef5f4feb78a9dcda3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37379d14_ac56a4d0",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-14T15:36:38Z",
+      "side": 1,
+      "message": "Atoms apparently come with time already according to yro@ so we\u0027ll can use what they have which is realtime I think.",
+      "parentUuid": "d5df3ee1_5027ebf9",
       "range": {
         "startLine": 138,
         "startChar": 44,
