@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9aa46156_7051e6a5",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-14T10:08:12Z",
+      "side": 1,
+      "message": "Hmm still not const? It\u0027s just easier to reason about the code knowing these are constant (imho).",
+      "parentUuid": "51311ce2_ab4bf44c",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 164,
+        "endChar": 10
+      },
+      "revId": "7404d017f21179c997245f1fbe874c2d787ef5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "067823f4_78638713",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a7f6b458_f2bed67a",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-14T10:08:12Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "86c0d53b_f4377692",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 10
+      },
+      "revId": "7404d017f21179c997245f1fbe874c2d787ef5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15db14e2_35c6e5ae",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 1
@@ -140,6 +188,30 @@
       "revId": "7404d017f21179c997245f1fbe874c2d787ef5f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fe7107_fa35e24d",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-14T10:08:12Z",
+      "side": 1,
+      "message": "Fair enough. Might be worth doing eventually if we want to use \u003calgorithm\u003e functions.",
+      "parentUuid": "f6e57f84_3ccdb3a9",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 19
+      },
+      "revId": "7404d017f21179c997245f1fbe874c2d787ef5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
