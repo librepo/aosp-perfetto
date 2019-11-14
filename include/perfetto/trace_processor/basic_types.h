@@ -69,36 +69,36 @@ struct PERFETTO_EXPORT SqlValue {
     return double_value;
   }
 
-  int Compare(const SqlValue& value) const {
+  bool operator<(const SqlValue& value) const {
     // TODO(lalitm): this is almost the same as what SQLite does with the
     // exception of comparisions between long and double - we choose (for
     // performance reasons) to omit comparisions between them.
     if (type != value.type)
-      return type - value.type;
+      return type < value.type;
 
     switch (type) {
       case Type::kNull:
         return 0;
       case Type::kLong:
-        return static_cast<int>(long_value - value.long_value);
-      case Type::kDouble: {
-        double diff = double_value - value.double_value;
-        return diff < 0 ? -1 : (diff > 0 ? 1 : 0);
-      }
+        return long_value < value.long_value;
+      case Type::kDouble:
+        return double_value < value.double_value;
       case Type::kString:
-        return strcmp(string_value, value.string_value);
+        return strcmp(string_value, value.string_value) < 0;
       case Type::kBytes: {
         size_t bytes = std::min(bytes_count, value.bytes_count);
         int ret = memcmp(bytes_value, value.bytes_value, bytes);
-        if (ret != 0)
-          return ret;
-        return static_cast<int>(bytes_count - value.bytes_count);
+        if (ret == 0)
+          return bytes_count < value.bytes_count;
+        return ret < 0;
       }
     }
     PERFETTO_FATAL("For GCC");
   }
-  bool operator==(const SqlValue& value) const { return Compare(value) == 0; }
-  bool operator<(const SqlValue& value) const { return Compare(value) < 0; }
+
+  bool operator==(const SqlValue& value) const {
+    return !(*this < value) && !(value < *this);
+  }
   bool operator!=(const SqlValue& value) const { return !(*this == value); }
   bool operator>=(const SqlValue& value) const { return !(*this < value); }
   bool operator<=(const SqlValue& value) const { return !(value < *this); }
