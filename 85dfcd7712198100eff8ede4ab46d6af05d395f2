@@ -22,6 +22,30 @@
       "revId": "85dfcd7712198100eff8ede4ab46d6af05d395f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8cceed2_079a0549",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 4952,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-14T17:29:58Z",
+      "side": 1,
+      "message": "Doing so in the CL I\u0027m writing now to update perfetto_cmd \u0026 trace_processor",
+      "parentUuid": "5b51c748_c4a28df9",
+      "range": {
+        "startLine": 4952,
+        "startChar": 0,
+        "endLine": 4952,
+        "endChar": 33
+      },
+      "revId": "85dfcd7712198100eff8ede4ab46d6af05d395f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
