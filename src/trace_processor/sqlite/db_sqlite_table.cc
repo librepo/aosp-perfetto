@@ -124,30 +124,60 @@ double DbSqliteTable::EstimateCost(const QueryConstraints& qc) {
   // enough for the simplest cases.
   // TODO(lalitm): flesh out this algorithm to cover more complex cases.
 
-  // If we have no constraints, we always return the size of the table as we
-  // want to discourage the query planner from taking this road.
-  const auto& constraints = qc.constraints();
-  if (constraints.empty())
-    return table_->size();
+  // We estimate the fixed cost of set-up and tear-down of a query interms of
+  // the number of rows scanned.
+  constexpr uint32_t kFixedQueryCost = 1000;
 
-  // This means we have at least one constraint. Check if any of the constraints
-  // is an equality constraint on an id column.
+  // Check if any of the constraints is an equality constraint on an id column.
+  const auto& cs = qc.constraints();
   auto id_filter = [this](const QueryConstraints::Constraint& c) {
     uint32_t col_idx = static_cast<uint32_t>(c.column);
     const auto& col = table_->GetColumn(col_idx);
     return sqlite_utils::IsOpEq(c.op) && col.IsId();
   };
 
-  // If we have a eq constraint on an id column, we return 0 as it's an O(1)
-  // operation regardless of all the other constriants.
-  auto it = std::find_if(constraints.begin(), constraints.end(), id_filter);
-  if (it != constraints.end())
-    return 1;
-
-  // Otherwise, we divide the number of rows in the table by the number of
+  // If we have a eq constraint on an id column, we'll only return one row.
+  // Otherwise, we scale the number of rows in the table by the number of
   // constraints as a simple way of indiciating the more constraints we have
-  // the better we can do.
-  return table_->size() / constraints.size();
+  // the fewer rows we'll probably return.
+  auto it = std::find_if(cs.begin(), cs.end(), id_filter);
+  uint32_t rows_post_filter =
+      it == cs.end() ? table_->size() / (cs.size() + 1) : 1u;
+
+  // Try and figure out the order by where there is not also a filter equality
+  // constraint on the same column.
+  auto minimal_ob = qc.order_by();
+  {
+    auto p = [&cs](const QueryConstraints::OrderBy& o) {
+      auto inner_p = [&o](const QueryConstraints::Constraint& c) {
+        return c.column == o.iColumn && sqlite_utils::IsOpEq(c.op);
+      };
+      return std::any_of(cs.begin(), cs.end(), inner_p);
+    };
+    auto remove_it = std::remove_if(minimal_ob.begin(), minimal_ob.end(), p);
+    minimal_ob.erase(remove_it, minimal_ob.end());
+  }
+
+  // If all the constraints are on sorted columns, we can eliminate the order
+  // by constraints entirely.
+  {
+    auto p = [this](const QueryConstraints::OrderBy& o) {
+      return table_->GetColumn(static_cast<uint32_t>(o.iColumn)).IsSorted();
+    };
+    bool all_sorted = std::all_of(minimal_ob.begin(), minimal_ob.end(), p);
+    if (all_sorted)
+      minimal_ob.clear();
+  }
+
+  // Now, to figure out the cost of sorting, multiply the final row count
+  // by |minimal_ob.size()| * log(row count). This should act as a crude
+  // estimation of the cost.
+  double sort_cost =
+      minimal_ob.size() * rows_post_filter * log2(rows_post_filter);
+
+  // To get the final cost, add the fixed cost with the row count post filter
+  // and the sort cost.
+  return kFixedQueryCost + rows_post_filter + sort_cost;
 }
 
 std::unique_ptr<SqliteTable::Cursor> DbSqliteTable::CreateCursor() {
