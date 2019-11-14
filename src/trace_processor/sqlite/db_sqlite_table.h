@@ -31,7 +31,7 @@ class DbSqliteTable : public SqliteTable {
     explicit Cursor(DbSqliteTable* table);
 
     // Implementation of SqliteTable::Cursor.
-    int Filter(const QueryConstraints& qc, sqlite3_value** argv) override;
+    int Filter(const QueryConstraints& qc, sqlite3_value** argv, bool) override;
     int Next() override;
     int Eof() override;
     int Column(sqlite3_context*, int N) override;
@@ -41,6 +41,9 @@ class DbSqliteTable : public SqliteTable {
 
     base::Optional<Table> db_table_;
     base::Optional<Table::Iterator> iterator_;
+
+    base::Optional<Table> sorted_cache_table_;
+    uint32_t repeated_cache_count_ = 0;
 
     std::vector<Constraint> constraints_;
     std::vector<Order> orders_;
