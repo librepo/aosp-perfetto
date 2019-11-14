@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-us">
+<head>
+  <title>Perfetto - Query</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css?family=Roboto|Roboto+Mono&display=swap" rel="stylesheet">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Roboto Mono", monospace;
+    }
+
+    #root {
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+
+    input[type=text] {
+      font-size: 150%;
+      width: 100%;
+    }
+
+    .query-list {
+    }
+
+    .query {
+      margin: 2rem 0;
+      border-left: 10px grey;
+      display: grid;
+      grid-template: "text    time"
+                     "content content";
+    }
+
+    .query-content {
+      grid-area: content;
+    }
+
+    .query-content:empty {
+      background: grey;
+    }
+
+    .query-text {
+      grid-area: text;
+      font-family: monospace;
+    }
+
+    .query-time{
+      grid-area: time;
+    }
+
+    table {
+      width: 100%;
+      margin-left: -1rem;
+    }
+
+    tr {
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      list-style-type: none;
+    }
+
+    tr:hover {
+      background-color: #0000000a;
+    }
+
+    th {
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    td {
+      padding: 0.25rem 0.25rem;
+    }
+
+    tr > td:first-child {
+      padding-left: 1rem;
+    }
+
+    tr > td:last-child {
+      padding-right: 1rem;
+    }
+
+    span.obj {
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Perfetto HeapWalker</h1>
+  <i>This is a <b>prototype</b> UI for Perfetto Java Heap Graphs while we work
+    on supporting them in ui.perfetto.dev. Any problems please reach out to
+    fmayer@.</i>
+  <div>
+    <dl>
+      <dt>retained:</dt> <dd>number of bytes in objects that are directly and indirectly referenced by this</dd>
+      <dt>unique retained:</dt> <dd>number of bytes in objects that are only retained through this object.
+      If this object were destroyed, this many bytes would free up.</dd>
+    </dl>
+    This table is objects sorted by unique retained size. Click to expand children.
+    Do not try to upload multiple dumps. Refresh page to do so.
+  </div>
+  <div id="error"></div>
+  <div id="control"></div>
+  <div id="root">
+  </div>
+  <br/>
+  <div>
+    <button id="more">1000 more rows</button>
+  </div>
+  <script src="heap_walker_bundle.js"></script>
+</body>
+</html>

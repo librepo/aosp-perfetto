@@ -53,6 +53,14 @@ group("query") {
   ]
 }
 
+group("heap_walker") {
+  deps = [
+    ":heap_walker_bundle_dist",
+    ":heap_walker_dist",
+    ":ui",
+  ]
+}
+
 # +----------------------------------------------------------------------------+
 # | Template used to run node binaries using the hermetic node toolchain.      |
 # +----------------------------------------------------------------------------+
@@ -190,6 +198,14 @@ bundle("query_bundle") {
   output = "$target_out_dir/query_bundle.js"
 }
 
+bundle("heap_walker_bundle") {
+  deps = [
+    ":transpile_all_ts",
+  ]
+  input = "$target_out_dir/heap_walker/index.js"
+  output = "$target_out_dir/heap_walker_bundle.js"
+}
+
 # +----------------------------------------------------------------------------+
 # | Protobuf: gen rules to create .js and .d.ts files from protos.             |
 # +----------------------------------------------------------------------------+
@@ -260,6 +276,7 @@ node_bin("transpile_all_ts") {
     "$target_out_dir/engine/index.js",
     "$target_out_dir/controller/index.js",
     "$target_out_dir/query/index.js",
+    "$target_out_dir/heap_walker/index.js",
     "$target_out_dir/chrome_extension/index.js",
   ]
 
@@ -353,6 +370,15 @@ copy("query_dist") {
   ]
 }
 
+copy("heap_walker_dist") {
+  sources = [
+    "heap_walker.html",
+  ]
+  outputs = [
+    "$ui_dir/heap_walker.html",
+  ]
+}
+
 copy("assets_dist") {
   sources = [
               "src/assets/logo-3d.png",
@@ -429,6 +455,14 @@ sorcery("query_bundle_dist") {
   ]
   input = "$target_out_dir/query_bundle.js"
   output = "$ui_dir/query_bundle.js"
+}
+
+sorcery("heap_walker_bundle_dist") {
+  deps = [
+    ":heap_walker_bundle",
+  ]
+  input = "$target_out_dir/heap_walker_bundle.js"
+  output = "$ui_dir/heap_walker_bundle.js"
 }
 
 copy("wasm_dist") {
