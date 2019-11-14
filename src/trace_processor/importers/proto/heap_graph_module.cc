@@ -72,14 +72,15 @@ void HeapGraphModule::ParseHeapGraph(int64_t ts, protozero::ConstBytes blob) {
   UniquePid upid = context_->process_tracker->GetOrCreateProcess(
       static_cast<uint32_t>(heap_graph.pid()));
   context_->heap_graph_tracker->SetPacketIndex(heap_graph.index());
+  bool parse_error = false;
   for (auto it = heap_graph.objects(); it; ++it) {
     protos::pbzero::HeapGraphObject::Decoder object(*it);
     HeapGraphTracker::SourceObject obj;
     obj.object_id = object.id();
     obj.self_size = object.self_size();
     obj.type_id = object.type_id();
-    auto ref_field_ids_it = object.reference_field_id();
-    auto ref_object_ids_it = object.reference_object_id();
+    auto ref_field_ids_it = object.reference_field_id(&parse_error);
+    auto ref_object_ids_it = object.reference_object_id(&parse_error);
     for (; ref_field_ids_it && ref_object_ids_it;
          ++ref_field_ids_it, ++ref_object_ids_it) {
       HeapGraphTracker::SourceObject::Reference ref;
@@ -118,7 +119,7 @@ void HeapGraphModule::ParseHeapGraph(int64_t ts, protozero::ConstBytes blob) {
 
     HeapGraphTracker::SourceRoot src_root;
     src_root.root_type = context_->storage->InternString(str_view);
-    for (auto obj_it = entry.object_ids(); obj_it; ++obj_it)
+    for (auto obj_it = entry.object_ids(&parse_error); obj_it; ++obj_it)
       src_root.object_ids.emplace_back(*obj_it);
     context_->heap_graph_tracker->AddRoot(upid, ts, std::move(src_root));
   }
