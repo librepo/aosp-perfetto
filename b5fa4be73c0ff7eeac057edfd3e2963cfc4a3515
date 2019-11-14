@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "706a21b2_13d5c161",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-14T11:47:53Z",
+      "side": 1,
+      "message": "Is there any reason to use this over default_seed?\n\nSeems like that is defined to be 1: https://timsong-cpp.github.io/cppwp/n3337/rand.eng.lcong#1",
+      "range": {
+        "startLine": 338,
+        "startChar": 3,
+        "endLine": 338,
+        "endChar": 38
+      },
+      "revId": "b5fa4be73c0ff7eeac057edfd3e2963cfc4a3515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "058ee237_46bc89e4",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-14T11:47:53Z",
+      "side": 1,
+      "message": "Is this necessary? The `m` of minst_rand0 is 2147483647 (and the type is std::uint_fast32_t).",
+      "range": {
+        "startLine": 341,
+        "startChar": 34,
+        "endLine": 341,
+        "endChar": 73
+      },
+      "revId": "b5fa4be73c0ff7eeac057edfd3e2963cfc4a3515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd9abf78_7e286817",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-14T11:47:53Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 363,
+        "startChar": 34,
+        "endLine": 363,
+        "endChar": 73
+      },
+      "revId": "b5fa4be73c0ff7eeac057edfd3e2963cfc4a3515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e666cda_d9650cac",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-14T11:47:53Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 389,
+        "startChar": 33,
+        "endLine": 389,
+        "endChar": 73
+      },
+      "revId": "b5fa4be73c0ff7eeac057edfd3e2963cfc4a3515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed5df27_5e3f889a",
+        "filename": "src/trace_processor/tables/macros_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-14T11:47:53Z",
+      "side": 1,
+      "message": "const uint32_t child_value?",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 9
+      },
+      "revId": "b5fa4be73c0ff7eeac057edfd3e2963cfc4a3515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
