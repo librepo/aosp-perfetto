@@ -80,7 +80,9 @@ class SqliteTable : public sqlite3_vtab {
     // Methods to be implemented by derived table classes.
 
     // Called to intialise the cursor with the constraints of the query.
-    virtual int Filter(const QueryConstraints& qc, sqlite3_value**) = 0;
+    virtual int Filter(const QueryConstraints& qc,
+                       sqlite3_value**,
+                       bool same_qc_as_last_filter) = 0;
 
     // Called to forward the cursor to the next row in the table.
     virtual int Next() = 0;
@@ -233,11 +235,12 @@ class SqliteTable : public sqlite3_vtab {
     module->xBestIndex = [](sqlite3_vtab* t, sqlite3_index_info* i) {
       return static_cast<TTable*>(t)->BestIndexInternal(i);
     };
-    module->xFilter = [](sqlite3_vtab_cursor* c, int i, const char* s, int a,
+    module->xFilter = [](sqlite3_vtab_cursor* vc, int i, const char* s, int a,
                          sqlite3_value** v) {
-      const auto& qc =
-          static_cast<Cursor*>(c)->table_->ParseConstraints(i, s, a);
-      return static_cast<TCursor*>(c)->Filter(qc, v);
+      auto* c = static_cast<Cursor*>(vc);
+      bool is_cached = c->table_->ReadConstraints(i, s, a);
+      return static_cast<TCursor*>(c)->Filter(c->table_->qc_cache_, v,
+                                              is_cached);
     };
     module->xNext = [](sqlite3_vtab_cursor* c) {
       return static_cast<TCursor*>(c)->Next();
@@ -315,9 +318,7 @@ class SqliteTable : public sqlite3_vtab {
     };
   }
 
-  const QueryConstraints& ParseConstraints(int idxNum,
-                                           const char* idxStr,
-                                           int argc);
+  bool ReadConstraints(int idxNum, const char* idxStr, int argc);
 
   // Overriden functions from sqlite3_vtab.
   int OpenInternal(sqlite3_vtab_cursor**);
