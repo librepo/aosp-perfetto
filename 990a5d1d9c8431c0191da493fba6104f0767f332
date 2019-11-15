@@ -22,6 +22,30 @@
       "revId": "990a5d1d9c8431c0191da493fba6104f0767f332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce221daf_b4b440da",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-15T14:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2171003e_e89248f8",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 26
+      },
+      "revId": "990a5d1d9c8431c0191da493fba6104f0767f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

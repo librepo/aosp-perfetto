@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30cb44f2_0d88e1bc",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-15T14:53:43Z",
+      "side": 1,
+      "message": "continue is for the for (auto it \u003d heap_graph.objects(); it; ++it) {\n\nso we never reach the iterators below? same for the new loop.",
+      "parentUuid": "6c6317bf_7b055ba8",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 14
+      },
+      "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bb6b516_c4f87441",
         "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9010fdb2_aafe4252",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-15T14:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb6b516_c4f87441",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "13e9a3e7_93a12322",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-15T14:53:43Z",
+      "side": 1,
+      "message": "This does not have a constructor like this.",
+      "parentUuid": "b0a9286d_3ca3d3f4",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 50
+      },
+      "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "072c1a99_05e014e2",
         "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042d730b_679529fd",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-15T14:53:43Z",
+      "side": 1,
+      "message": "No. See above.",
+      "parentUuid": "072c1a99_05e014e2",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
