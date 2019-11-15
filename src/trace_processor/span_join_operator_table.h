@@ -239,6 +239,8 @@ class SpanJoinOperatorTable : public SqliteTable {
     Cursor(Cursor&&) noexcept = default;
     Cursor& operator=(Cursor&&) = default;
 
+    int FindNext();
+
     bool IsOverlappingSpan();
     Query::StepRet StepUntilRealSlice();
 
