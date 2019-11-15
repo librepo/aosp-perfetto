@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "668757e8_e3d8b616",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-15T16:46:01Z",
+      "side": 1,
+      "message": "Not necessarily. You could imagine a RowMap with entries {1, 0, 1}. In that case, row 1 would have two ids with the same column. So it is still correct to only sort stably here.",
+      "parentUuid": "14ef690e_8a55adbe",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 11
+      },
+      "revId": "f176c27822498b2909775f0108a4f57888c4766e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "285168f4_3917a494",
         "filename": "src/trace_processor/db/table.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "f176c27822498b2909775f0108a4f57888c4766e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8977e0b_a9fb0ff3",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-15T16:46:01Z",
+      "side": 1,
+      "message": "Nice spot - was not sure if the code would be too complex to figure this out.\n\nThis is actually partly intentional on my part - I sort of want to preserve the ordering on ts/id on all the tables even when you sort on other columns - this is to allow elimination of order by constraints when a column is already sorted upon. I\u0027ll add a comment about this but it\u0027s not something I want to tackle right now.",
+      "parentUuid": "285168f4_3917a494",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "f176c27822498b2909775f0108a4f57888c4766e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
