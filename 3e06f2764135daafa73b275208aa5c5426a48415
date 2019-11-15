@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "564529a4_0ea0be48",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T13:42:34Z",
+      "side": 1,
+      "message": "Could these both be scoped to this method? They don\u0027t seem to be accessed out side but maybe I\u0027m missing something",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 30
+      },
+      "revId": "3e06f2764135daafa73b275208aa5c5426a48415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b112d92e_d2dc756d",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T13:42:34Z",
+      "side": 1,
+      "message": "nit: child-\u003eon_stack \u0026\u0026 child-\u003enode_index \u003c node-\u003elowlink?",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 44
+      },
+      "revId": "3e06f2764135daafa73b275208aa5c5426a48415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
