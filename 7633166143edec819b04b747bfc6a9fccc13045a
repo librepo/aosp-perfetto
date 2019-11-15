@@ -22,6 +22,30 @@
       "revId": "7633166143edec819b04b747bfc6a9fccc13045a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8557b94f_8fd9ec9d",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-15T10:33:33Z",
+      "side": 1,
+      "message": "Yes. Note this CL was still work in progress.",
+      "parentUuid": "fee0e1b5_d7f81908",
+      "range": {
+        "startLine": 82,
+        "startChar": 55,
+        "endLine": 82,
+        "endChar": 66
+      },
+      "revId": "7633166143edec819b04b747bfc6a9fccc13045a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
