@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "313c7db1_749bc23c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-15T17:11:11Z",
+      "side": 1,
+      "message": "OK makes sense",
+      "parentUuid": "dccc7b16_fad459d0",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 37
+      },
+      "revId": "fe9507d7b8c357e1b74b4ea0bd2fec2447575281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad6013f3_1318a565",
         "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
         "patchSetId": 2
