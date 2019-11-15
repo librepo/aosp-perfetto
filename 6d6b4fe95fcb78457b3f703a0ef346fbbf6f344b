@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5e42668_eb200741",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:00:54Z",
+      "side": 1,
+      "message": "nit: different from constant below",
+      "range": {
+        "startLine": 173,
+        "startChar": 56,
+        "endLine": 173,
+        "endChar": 79
+      },
+      "revId": "6d6b4fe95fcb78457b3f703a0ef346fbbf6f344b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "529af389_95a70dce",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:00:54Z",
+      "side": 1,
+      "message": "These two probably need a little explanation",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "6d6b4fe95fcb78457b3f703a0ef346fbbf6f344b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
