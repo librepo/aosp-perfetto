@@ -78,26 +78,19 @@
     }
   }
 
-  .details-panel-container {
-    .scroll-limiter {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      .panel:last-child {
-        flex-grow: 1;
-      }
-    }
-  }
 }
 
 .details-panel {
   padding: 10px;
   font-family: 'Google Sans';
   color: #3c4b5d;
+  overflow: visible;
 
   .details-panel-heading {
     font-size: 16px;
     padding-bottom: 5px;
+    position: sticky;
+    top: 0px;
   }
 
   table {
