@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03b274ce_f9308d8f",
+        "filename": "src/protozero/proto_utils_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:26:14Z",
+      "side": 1,
+      "message": "nit: subtle",
+      "range": {
+        "startLine": 210,
+        "startChar": 45,
+        "endLine": 210,
+        "endChar": 50
+      },
+      "revId": "a3bb6141380f0d8a8c4d71ce4872ee954c3b0ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
