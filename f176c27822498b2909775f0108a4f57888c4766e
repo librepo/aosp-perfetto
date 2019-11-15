@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14ef690e_8a55adbe",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:15:00Z",
+      "side": 1,
+      "message": "Is every entry in the id column guaranteed to be unique? If so maybe you can just sort rather than StableSort since you know no two rows will be equal?",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 11
+      },
+      "revId": "f176c27822498b2909775f0108a4f57888c4766e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "285168f4_3917a494",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:15:00Z",
+      "side": 1,
+      "message": "If I understand correctly the far right column only needs to be sorted not stably sorted? If so (and stable sort is slower than plain sort) maybe it\u0027s worth plain sorting the far right column (I guess often there will only be one column).",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "f176c27822498b2909775f0108a4f57888c4766e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
