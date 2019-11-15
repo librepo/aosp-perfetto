@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0992612_501bfb19",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-15T15:54:00Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all of this (and below) be uint64 rather than int64? I\u0027m always hesitant about UB when changing from signed integers to other things.",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "9dded8146191802403e5e44e877acb66611d94fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
