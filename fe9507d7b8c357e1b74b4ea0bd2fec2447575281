@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15a91d04_8df23a26",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T12:04:31Z",
+      "side": 1,
+      "message": "Done in follow up: https://android-review.googlesource.com/c/platform/external/perfetto/+/1167307/",
+      "parentUuid": "03a51495_1958deb4",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "fe9507d7b8c357e1b74b4ea0bd2fec2447575281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bafbdcae_dbe40fbf",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-14T19:46:29Z",
       "side": 1,
       "message": "This is a change in behaviour, is this intentional?",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 37
+      },
+      "revId": "fe9507d7b8c357e1b74b4ea0bd2fec2447575281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dccc7b16_fad459d0",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T12:04:31Z",
+      "side": 1,
+      "message": "This was intentional to match a change I made in the perfetto logging cl, I was finding the !dropbox_tag_ kind of hard to reason about, now it\u0027s much simpler: If you didn\u0027t have a UUID before then you have one now.",
+      "parentUuid": "bafbdcae_dbe40fbf",
       "range": {
         "startLine": 455,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "fe9507d7b8c357e1b74b4ea0bd2fec2447575281",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f658d0d1_0254485d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T12:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad6013f3_1318a565",
+      "range": {
+        "startLine": 608,
+        "startChar": 20,
+        "endLine": 608,
+        "endChar": 22
+      },
+      "revId": "fe9507d7b8c357e1b74b4ea0bd2fec2447575281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
