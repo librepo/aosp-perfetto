@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b533ca7_e7710aa8",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-15T14:47:39Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this extra \u0027unknown\u0027 option because is there that much difference to the user between undefined and unknown? Both should just show some kind of consistent empty string or unknown value on the node.",
+      "revId": "11cb55010c27bdb8101338ece6178d9f80641ad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
