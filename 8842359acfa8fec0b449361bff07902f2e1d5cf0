@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86f29f15_1c4b503f",
+        "filename": "src/trace_processor/basic_types_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T16:40:18Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8842359acfa8fec0b449361bff07902f2e1d5cf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c60b51_a2980178",
+        "filename": "src/trace_processor/basic_types_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T16:40:18Z",
+      "side": 1,
+      "message": "nit: I think we mostly just use \u0027Test\u0027 here",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "8842359acfa8fec0b449361bff07902f2e1d5cf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
