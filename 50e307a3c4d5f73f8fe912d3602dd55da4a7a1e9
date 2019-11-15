@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03736b91_fb914b1d",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-15T15:22:02Z",
+      "side": 1,
+      "message": "Can we rename these\nnameText\nnameTextWidth\n\nmappingText\nmappingTextWidth\n\nthen the comments are unnecessary 😊",
+      "revId": "50e307a3c4d5f73f8fe912d3602dd55da4a7a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937d68a3_efc3f0c6",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-15T15:22:02Z",
+      "side": 1,
+      "message": "This and the one below can probably both fit all on one line without the curly brackets\n if (unit \u003d\u003d\u003d \u0027\u0027) return totalSize.toLocaleString();",
+      "revId": "50e307a3c4d5f73f8fe912d3602dd55da4a7a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17540dea_b2bf0a71",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-15T15:22:02Z",
+      "side": 1,
+      "message": "Is units[unitsIndex][2] ever used? what is that for?\nAlso consider using Math.pow() instead, so someone reading the code doesn\u0027t have to count how many steps are multiplied together",
+      "revId": "50e307a3c4d5f73f8fe912d3602dd55da4a7a1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
