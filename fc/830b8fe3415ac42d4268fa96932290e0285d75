@@ -1,0 +1,7 @@
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Fri, 15 Nov 2019 15:38:09 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1167306
+Project: platform/external/perfetto
+Branch: refs/heads/master
