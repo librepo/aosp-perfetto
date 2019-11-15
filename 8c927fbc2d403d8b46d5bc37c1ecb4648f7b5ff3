@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c6317bf_7b055ba8",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:49:03Z",
+      "side": 1,
+      "message": "break?\n\nOtherwise I think you can overrun one of the iterators below I think",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 14
+      },
+      "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb6b516_c4f87441",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:49:03Z",
+      "side": 1,
+      "message": "maybe just a\nfor (size_t i\u003d0; i\u003cfield_ids.size(); ++i)\nstyle loop? The iterators don\u0027t seem to buy us much now.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a9286d_3ca3d3f4",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:49:03Z",
+      "side": 1,
+      "message": "nit:  obj.references.emplace_back(field_ids[i], object_ids[i])",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 50
+      },
+      "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "072c1a99_05e014e2",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-15T14:49:03Z",
+      "side": 1,
+      "message": "This will crash if there are different lengths I think",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "8c927fbc2d403d8b46d5bc37c1ecb4648f7b5ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
