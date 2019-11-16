@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51bafbad_b3ee3c48",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-16T01:07:00Z",
+      "side": 1,
+      "message": "why not just an (explicit) ctor?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "7e58ac23e152e2730b7d0c45eaa293d838274a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9cbf7fd_07dee6e3",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-16T01:07:00Z",
+      "side": 1,
+      "message": "iline is superfluous if you declare a member function .\nyou only need when defining global functions, to work around the compiler shouting \"no previous declaration for ...\"",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "7e58ac23e152e2730b7d0c45eaa293d838274a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056a827b_02719ded",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-16T01:07:00Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be just the default ctor?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "7e58ac23e152e2730b7d0c45eaa293d838274a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dfc218f_c2624df5",
+        "filename": "src/base/uuid.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-16T01:07:00Z",
+      "side": 1,
+      "message": "just memcpy(data, s.data(), s.size()) ?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "7e58ac23e152e2730b7d0c45eaa293d838274a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
