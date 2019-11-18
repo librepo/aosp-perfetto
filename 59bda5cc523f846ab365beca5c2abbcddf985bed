@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92521d42_e0b5625a",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T10:50:38Z",
+      "side": 1,
+      "message": "is frame name empty string if not set? Maybe we should make it nullable in the trace processor for consistency with the other columns",
+      "range": {
+        "startLine": 372,
+        "startChar": 26,
+        "endLine": 372,
+        "endChar": 39
+      },
+      "revId": "59bda5cc523f846ab365beca5c2abbcddf985bed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9089c5_6af25a45",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T10:50:38Z",
+      "side": 1,
+      "message": "Is the additional layer here necessary? Maybe this could be\n\nselect id, parent_id, depth,\n  coalesce(DEMANGLE(name), symbols.name, case when fr.name \u003d \u0027\u0027 then map.name else fr.name end) as name,\n\ncoalesce is documented here https://www.sqlite.org/lang_corefunc.html and might be better than nested ifnulls",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 372,
+        "endChar": 80
+      },
+      "revId": "59bda5cc523f846ab365beca5c2abbcddf985bed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "879ef47a_6e3d06c7",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T10:50:38Z",
+      "side": 1,
+      "message": "nit: could this go on it\u0027s own line",
+      "range": {
+        "startLine": 373,
+        "startChar": 34,
+        "endLine": 373,
+        "endChar": 63
+      },
+      "revId": "59bda5cc523f846ab365beca5c2abbcddf985bed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
