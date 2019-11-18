@@ -19,7 +19,7 @@ import {drawDoubleHeadedArrow} from '../common/canvas_utils';
 import {translateState} from '../common/thread_state';
 import {timeToCode, toNs} from '../common/time';
 
-import {globals} from './globals';
+import {globals, SliceDetails} from './globals';
 import {Panel, PanelSize} from './panel';
 import {scrollToTrackAndTs} from './scroll_helper';
 
@@ -33,7 +33,7 @@ export class SliceDetailsPanel extends Panel {
         sliceInfo.dur !== undefined) {
       return m(
           '.details-panel',
-          m('.details-panel-heading', `Slice Details:`),
+          this.getHeading(sliceInfo),
           m(
               '.details-table',
               [m('table',
@@ -64,13 +64,17 @@ export class SliceDetailsPanel extends Panel {
                  ])],
               ));
     } else {
-      return m(
-          '.details-panel',
-          m(
-              '.details-panel-heading',
-              `Slice Details:`,
-              ));
+      return m('.details-panel', this.getHeading(sliceInfo));
     }
+  }
+
+  getHeading(sliceInfo: SliceDetails) {
+    return m(
+        '.details-panel-heading',
+        m('h2', `Slice Details`),
+        (sliceInfo.wakeupTs && sliceInfo.wakerUtid) ?
+            m('h2', 'Scheduling Latency') :
+            '');
   }
 
   goToThread() {
@@ -113,13 +117,8 @@ export class SliceDetailsPanel extends Panel {
     // Show expanded details on the scheduling of the currently selected slice.
     if (details.wakeupTs && details.wakerUtid !== undefined) {
       const threadInfo = globals.threads.get(details.wakerUtid);
-      // Draw separation line.
-      ctx.fillStyle = '#3c4b5d';
-      ctx.fillRect(size.width / 2, 10, 1, size.height - 10);
-      ctx.font = '16px Google Sans';
-      ctx.fillText('Scheduling Latency:', size.width / 2 + 30, 30);
       // Draw diamond and vertical line.
-      const startDraw = {x: size.width / 2 + 30, y: 52};
+      const startDraw = {x: size.width / 2 + 20, y: 52};
       ctx.beginPath();
       ctx.moveTo(startDraw.x, startDraw.y + 28);
       ctx.fillStyle = 'black';
