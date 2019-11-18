@@ -316,6 +316,8 @@ void GraphicsEventParser::UpdateVulkanMemoryAllocationCounters(
       vulkan_driver_memory_counters_[allocation_scope] += event.memory_size();
     } else if (event.operation() == VulkanMemoryEvent::OP_DESTROY) {
       vulkan_driver_memory_counters_[allocation_scope] -= event.memory_size();
+    } else {
+      return;
     }
     StringId track_id =
         context_->vulkan_memory_tracker->FindAllocationScopeCounterString(
@@ -325,21 +327,44 @@ void GraphicsEventParser::UpdateVulkanMemoryAllocationCounters(
     context_->event_tracker->PushCounter(
         event.timestamp(), vulkan_driver_memory_counters_[allocation_scope],
         track);
+  } else if (event.source() == VulkanMemoryEvent::SOURCE_DEVICE_MEMORY) {
+    auto memory_type = static_cast<uint32_t>(event.memory_type());
+    if (event.operation() == VulkanMemoryEvent::OP_CREATE) {
+      vulkan_device_memory_counters_allocate_[memory_type] +=
+          event.memory_size();
+    } else if (event.operation() == VulkanMemoryEvent::OP_DESTROY) {
+      vulkan_device_memory_counters_allocate_[memory_type] -=
+          event.memory_size();
+    } else {
+      return;
+    }
+    StringId track_id =
+        context_->vulkan_memory_tracker->FindMemoryTypeCounterString(
+            memory_type,
+            VulkanMemoryTracker::DeviceCounterType::kAllocationCounter);
+    TrackId track =
+        context_->track_tracker->InternProcessCounterTrack(track_id, upid);
+    context_->event_tracker->PushCounter(
+        event.timestamp(), vulkan_device_memory_counters_allocate_[memory_type],
+        track);
   } else if (event.source() == VulkanMemoryEvent::SOURCE_BUFFER ||
              event.source() == VulkanMemoryEvent::SOURCE_IMAGE) {
     auto memory_type = static_cast<uint32_t>(event.memory_type());
     if (event.operation() == VulkanMemoryEvent::OP_BIND) {
-      vulkan_device_memory_counters_[memory_type] += event.memory_size();
+      vulkan_device_memory_counters_bind_[memory_type] += event.memory_size();
     } else if (event.operation() == VulkanMemoryEvent::OP_DESTROY_BOUND) {
-      vulkan_device_memory_counters_[memory_type] -= event.memory_size();
+      vulkan_device_memory_counters_bind_[memory_type] -= event.memory_size();
+    } else {
+      return;
     }
     StringId track_id =
         context_->vulkan_memory_tracker->FindMemoryTypeCounterString(
-            memory_type);
+            memory_type, VulkanMemoryTracker::DeviceCounterType::kBindCounter);
     TrackId track =
         context_->track_tracker->InternProcessCounterTrack(track_id, upid);
     context_->event_tracker->PushCounter(
-        event.timestamp(), vulkan_device_memory_counters_[memory_type], track);
+        event.timestamp(), vulkan_device_memory_counters_bind_[memory_type],
+        track);
   }
 }
 
