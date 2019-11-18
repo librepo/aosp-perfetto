@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d674c43_80263f68",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T12:59:30Z",
+      "side": 1,
+      "message": "The types in the proto are int64 I thought it better to match that and minimize the number of casts back and forth even if uint64 might be the better type.",
+      "parentUuid": "a0992612_501bfb19",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "9dded8146191802403e5e44e877acb66611d94fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1b72473_0d649184",
         "filename": "include/perfetto/ext/base/uuid.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "9dded8146191802403e5e44e877acb66611d94fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad8e8c9_4de8cf9c",
+        "filename": "include/perfetto/ext/base/uuid.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T12:59:30Z",
+      "side": 1,
+      "message": "Done in follow up, see aosp/1167307",
+      "parentUuid": "b1b72473_0d649184",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "9dded8146191802403e5e44e877acb66611d94fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
