@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68efc746_3b031028",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T16:58:16Z",
+      "side": 1,
+      "message": "Is this still the case? Also only when scrolling the details panel or when scrolling anything?",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 28
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edaaf18a_fae04c4f",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T16:58:16Z",
+      "side": 1,
+      "message": "Do you need this now?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfcfb64_3b063049",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T16:58:16Z",
+      "side": 1,
+      "message": "What does this do?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c745113_70dfee1f",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T16:58:16Z",
+      "side": 1,
+      "message": "How annoying is it to create some kind of wrapping element here to avoid the .parent below?",
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242a72b8_ec5b3e17",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T16:58:16Z",
+      "side": 1,
+      "message": "Could this be the other way round? e.g.:\n\nreturn m(\u0027.details-panel\u0027, ..., this.getDetails());\n\nfunction getDetails() {\n  if (!threadInfo || sliceInfo.ts \u003d\u003d\u003d undefined \u0026\u0026 sliceInfo.dur \u003d\u003d\u003d undefined) {\n    return null; \n  } else {\n    return m(\u0027.details-table\u0027, ...);\n  }\n}\n\nsince it\u0027s mostly the \u0027.details-table\u0027 bit that is mostly changing as opposed to the .details-panel-heading",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a14e63ac_99c8a3d6",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T16:58:16Z",
+      "side": 1,
+      "message": "can this be:\n\nsliceInfo.wakeupTs \u0026\u0026 sliceInfo.wakerUtid \u0026\u0026  m(\u0027h2\u0027, \u0027Scheduling Latency\u0027)\n\n? I forget if typescript lets you do that or not",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
