@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48f8a21e_25fda0f7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T16:47:28Z",
+      "side": 1,
+      "message": "Here and below:it might be better and clearer to start using switches instead of ifs now.",
+      "range": {
+        "startLine": 314,
+        "startChar": 34,
+        "endLine": 321,
+        "endChar": 5
+      },
+      "revId": "1d6c9dfa03f48fd9906995a544164db2f3bed88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e477981_f6bbe985",
+        "filename": "src/trace_processor/vulkan_memory_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T16:47:28Z",
+      "side": 1,
+      "message": "Maybe start using a switch?",
+      "revId": "1d6c9dfa03f48fd9906995a544164db2f3bed88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
