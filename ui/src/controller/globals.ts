@@ -73,7 +73,9 @@ class Globals implements App {
       const actions = this._queuedActions;
       this._queuedActions = new Array<DeferredAction>();
       for (const action of actions) {
-        patches.push(...this.applyAction(action));
+        for (const patch of this.applyAction(action)) {
+          patches.push(patch);
+        }
       }
       this._runningControllers = true;
       try {
@@ -109,7 +111,9 @@ class Globals implements App {
           (StateActions as any)[action.type](draft, action.args);
         },
         (morePatches, _) => {
-          patches.push(...morePatches);
+          for (const patch of morePatches) {
+            patches.push(patch);
+          }
         });
     return patches;
   }
