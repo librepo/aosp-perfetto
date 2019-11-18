@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27603f5a_bb1979c5",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T17:47:51Z",
+      "side": 1,
+      "message": "what is the return type of this?",
+      "range": {
+        "startLine": 368,
+        "startChar": 67,
+        "endLine": 368,
+        "endChar": 68
+      },
+      "revId": "cb697eb2ce45b5b2b130fbf3b7d6baa0be6574ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "675717a4_d08c7352",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T17:47:51Z",
+      "side": 1,
+      "message": "is lines an out parameter? If so it should probably be returned e.g.\n\nfunction foo(x, y, z): [number, string[]]\n\nor\n\nfunction foo(x, y, z): {lineWidth: number, lines: string[]}",
+      "range": {
+        "startLine": 368,
+        "startChar": 33,
+        "endLine": 368,
+        "endChar": 38
+      },
+      "revId": "cb697eb2ce45b5b2b130fbf3b7d6baa0be6574ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c115d58_f12bec2a",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T17:47:51Z",
+      "side": 1,
+      "message": "What does this do? if this code is to split a line if it is too long I\u0027m not sure a regex is the best thing for that, maybe something more like:\n\nconst maxLineLen \u003d Math.trunc(maxWidth / charWidth);\nwhile (line.length \u003e maxLineLen) {\n  lines.push(line.slice(0, maxLineLen));\n  line \u003d line.slice(maxLineLen);\n}\n\nor something",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 80
+      },
+      "revId": "cb697eb2ce45b5b2b130fbf3b7d6baa0be6574ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3eabc43_3d2d2104",
+        "filename": "ui/src/frontend/flamegraph_unittest.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-18T17:47:51Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "cb697eb2ce45b5b2b130fbf3b7d6baa0be6574ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
