@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3251872c_9bb1a5b8",
+        "filename": "src/trace_processor/gfp_flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T17:37:42Z",
+      "side": 1,
+      "message": "nit: add a TODO here saying that for newer version, we need to add more flags in the future.",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "fc78c1dd9c4fa6d813945c71b67f07bbdc76aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9d26e4_c7cf3972",
+        "filename": "src/trace_processor/gfp_flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T17:37:42Z",
+      "side": 1,
+      "message": "nit: comma.",
+      "range": {
+        "startLine": 44,
+        "startChar": 51,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "fc78c1dd9c4fa6d813945c71b67f07bbdc76aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9634ff_17daebec",
+        "filename": "src/trace_processor/gfp_flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T17:37:42Z",
+      "side": 1,
+      "message": "You should just be able to do result.c_str() - the result.size() - 1 below takes care of truncating the last |",
+      "range": {
+        "startLine": 72,
+        "startChar": 25,
+        "endLine": 72,
+        "endChar": 68
+      },
+      "revId": "fc78c1dd9c4fa6d813945c71b67f07bbdc76aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2bb32a4_99b7ed3f",
+        "filename": "src/trace_processor/gfp_flags.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T17:37:42Z",
+      "side": 1,
+      "message": "nit: could we move all of these to the cc file? I don\u0027t think they\u0027re referenced outside the cc (or at least I don\u0027t think they should be even if they are).",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "fc78c1dd9c4fa6d813945c71b67f07bbdc76aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b86fa2_7a5af395",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T17:37:42Z",
+      "side": 1,
+      "message": "You probably want to use base::StringToUInt32 here and below",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "fc78c1dd9c4fa6d813945c71b67f07bbdc76aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b90cc7_2715a1bc",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T17:37:42Z",
+      "side": 1,
+      "message": "nit: maybe pull this out into its own line to make the wrapping a bit nicer.",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 79
+      },
+      "revId": "fc78c1dd9c4fa6d813945c71b67f07bbdc76aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff61df88_3d5810ff",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-18T17:37:42Z",
+      "side": 1,
+      "message": "nit: as above",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 62
+      },
+      "revId": "fc78c1dd9c4fa6d813945c71b67f07bbdc76aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
