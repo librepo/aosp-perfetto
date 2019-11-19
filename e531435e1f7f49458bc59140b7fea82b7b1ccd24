@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2b432b61_4883a4b9",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-19T21:23:11Z",
+      "side": 1,
+      "message": "changed to valid().\n(Which expands to the same check. I originally thought it clearer to explicitly check the handle that\u0027s about to be munmap\u0027d, instead of going through valid().)",
+      "parentUuid": "6c495fbf_ad211eae",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40ad59e1_3513802e",
         "filename": "src/profiling/perf/event_reader.cc",
         "patchSetId": 3
@@ -68,6 +92,30 @@
       "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd29b894_7a03807f",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-19T21:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ad59e1_3513802e",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "12c81707_da27d83e",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-19T21:23:11Z",
+      "side": 1,
+      "message": "yes (I didn\u0027t look as far as whether it\u0027s just a convention, or actually necessary): https://elixir.bootlin.com/linux/v5.4-rc2/source/kernel/events/core.c#L5706",
+      "parentUuid": "409eebdb_65761c77",
+      "range": {
+        "startLine": 76,
+        "startChar": 54,
+        "endLine": 76,
+        "endChar": 64
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33be9354_cfbb83b8",
         "filename": "src/profiling/perf/event_reader.cc",
         "patchSetId": 3
@@ -105,6 +177,30 @@
       "writtenOn": "2019-11-19T18:42:19Z",
       "side": 1,
       "message": "are these expected never to wrap 2^64?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59a5d28_1f3a98a4",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-19T21:23:11Z",
+      "side": 1,
+      "message": "Firstly, to clarify: both values are only incremented, wrapping is done when they are used.\n\nPractically, I don\u0027t expect 2^64 bytes to be written to the ring buffer. So am not very bothered about the wrapping breaking the \"data_sz\" calculation below. WDYT?",
+      "parentUuid": "33be9354_cfbb83b8",
       "range": {
         "startLine": 102,
         "startChar": 0,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "90d4b358_ca350a4e",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-19T21:23:11Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not yet sure how this will end up looking. My current rambling thoughts:\n\nFirstly, note that this isn\u0027t per-event, but rather for the whole available chunk of the buffer.\n\nFor the simple example here, we could indeed memcpy to a static buffer (to not deal with wrapping), and then synchronously parse it by invoking an EventReader-supplied callback/lambda.\n\nConsider the \"heavy\" case of a read corresponding to many callstacks to be unwound:\n* if we have a single thread, we might still want to not do all of the work at once (to make sure that e.g. ipc is not starved), implying the use of TaskRunner tasks, at which point we\u0027d need to start worrying about lifetime of the read-but-not-yet-parsed data.\n* if we get to the point of needing dedicated unwinding threads -\u003e again, have to manage the buffers between reading \u0026 parsing.\n\nAlso, if we consider that the common case is that these samples will corresponds to stacks that require unwinding, a dynamic memory allocation doesn\u0027t feel like a big overhead.\n\nOTOH non-synchronous parsing will also require us to consider the not-keeping-up case, to make sure there\u0027s no backlog accumulation (\u0026 associated memory leak). Maybe doing the data_tail store only after parsing (letting the ring_buffer capacity be the effective rate-limit), is the way forward.\n\nSo, uh, I went with std::vector\u003cchar\u003e for v1, do tell if you have architectural suggestions though!\n\nPS: I don\u0027t think we can do [buffer][buffer] mmap(MAP_FIXED) trick here to avoid the wrapping-case memcpy.",
+      "parentUuid": "9cf79c8d_6ecb4633",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e3346b5_8b9af337",
         "filename": "src/profiling/perf/event_reader.cc",
         "patchSetId": 3
@@ -151,6 +271,30 @@
       "writtenOn": "2019-11-19T18:42:19Z",
       "side": 1,
       "message": "I\u0027m a bit confused my this barrier is needed",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493084d3_a2cc8192",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-19T21:23:11Z",
+      "side": 1,
+      "message": "Explanations here:\nhttps://elixir.bootlin.com/linux/v5.4-rc6/source/include/uapi/linux/perf_event.h#L595\nhttps://elixir.bootlin.com/linux/v5.4-rc2/source/kernel/events/ring_buffer.c#L84\nhttps://elixir.bootlin.com/linux/v5.4-rc2/source/kernel/events/ring_buffer.c#L206\n\nI\u0027m kind of rusty at barriers, but it vaguely makes sense (making the kernel side see the ordering between the data reads and the store to the otherwise-independent tail offset).",
+      "parentUuid": "3e3346b5_8b9af337",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -183,6 +327,30 @@
       "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9f3383_7eabb990",
+        "filename": "src/profiling/perf/event_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-19T21:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c931d7d6_ae37bf19",
+      "range": {
+        "startLine": 59,
+        "startChar": 42,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +397,30 @@
       "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e08fcfa_f6eb60cd",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-19T21:23:11Z",
+      "side": 1,
+      "message": "yes, these will become necessary once we hook up stack unwinding. For now they\u0027re opened to make sure we keep hitting the relevant security checks.",
+      "parentUuid": "1e748b53_11a23ca1",
+      "range": {
+        "startLine": 71,
+        "startChar": 46,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
