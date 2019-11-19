@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b19a4bd_7deb8af4",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-19T16:00:38Z",
+      "side": 1,
+      "message": "Yes unfortunately. It just happens when scrolling the details panel because it is specifically the sticky header that flickers and nothing else has a sticky header.",
+      "parentUuid": "68efc746_3b031028",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 28
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edaaf18a_fae04c4f",
         "filename": "ui/src/assets/details.scss",
         "patchSetId": 4
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9fb462ef_7042201b",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-19T16:00:38Z",
+      "side": 1,
+      "message": "Yeah I realised this should be more specific, not for all h2.\nOn the slice details panel we want two h2s that take up 50% each",
+      "parentUuid": "dbfcfb64_3b063049",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c745113_70dfee1f",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 4
@@ -153,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "dcaa65c3_a3172309",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-19T16:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242a72b8_ec5b3e17",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a14e63ac_99c8a3d6",
         "filename": "ui/src/frontend/slice_panel.ts",
         "patchSetId": 4
@@ -173,6 +245,30 @@
       "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac71587b_ab4def3b",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-19T16:00:38Z",
+      "side": 1,
+      "message": "Hmm it seems to always put the title there, even if the prior conditions are false.",
+      "parentUuid": "a14e63ac_99c8a3d6",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "441574ba57199633d178dfef4b03b67a4f0ad6a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
