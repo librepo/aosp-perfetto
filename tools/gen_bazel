@@ -121,6 +121,8 @@ custom_actions = {
 # End of configuration.
 # ------------------------------------------------------------------------------
 
+def sortuniq(list_like, key=None):
+  return list(sorted(set(list_like), key=key))
 
 class Error(Exception):
   pass
@@ -252,9 +254,9 @@ def gen_proto_labels(target):
   sources_label.comment = target.name
   assert (all(x.startswith('//') for x in target.sources))
   assert (all(x.endswith('.proto') for x in target.sources))
-  sources_label.srcs = sorted([x[2:] for x in target.sources])  # Strip //.
+  sources_label.srcs = sortuniq([x[2:] for x in target.sources])  # Strip //.
   deps = [':' + get_sources_label(x) for x in target.proto_deps]
-  sources_label.deps = sorted(deps)
+  sources_label.deps = sortuniq(deps)
 
   if target.name in proto_targets:
     sources_label.visibility = ['//visibility:public']
@@ -314,10 +316,10 @@ def gen_target(gn_target):
   # instead and make everything start with : sort as if it started with |
   # As | > all other normal ASCII characters, this will lead to all : targets
   # starting with : to be sorted to the end.
-  label.srcs = sorted(label.srcs, key=lambda x: x.replace(':', '|'))
+  label.srcs = sortuniq(label.srcs, key=lambda x: x.replace(':', '|'))
 
-  label.deps = sorted(label.deps)
-  label.hdrs = sorted(label.hdrs)
+  label.deps = sortuniq(label.deps)
+  label.hdrs = sortuniq(label.hdrs)
   return [label]
 
 
