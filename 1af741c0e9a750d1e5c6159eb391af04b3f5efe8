@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "722961d4_9f1182d6",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-19T16:42:47Z",
+      "side": 1,
+      "message": "As discussed, given this is an unrelated bug-fix can we split this out to its own CL along with a corresponding test?",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 32
+      },
+      "revId": "1af741c0e9a750d1e5c6159eb391af04b3f5efe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cceb3ef1_28142c3a",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-19T16:42:47Z",
+      "side": 1,
+      "message": "Can we replace the std::max logic with something more explicit that only accounts for -1? I feel max is a bit more confusing to read (w.r.t. the intent)",
+      "range": {
+        "startLine": 344,
+        "startChar": 19,
+        "endLine": 344,
+        "endChar": 27
+      },
+      "revId": "1af741c0e9a750d1e5c6159eb391af04b3f5efe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
