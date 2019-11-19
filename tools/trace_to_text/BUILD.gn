@@ -128,6 +128,8 @@ source_set("common") {
     ":pprofbuilder",
     ":symbolizer",
     ":utils",
+    "../../include/perfetto/profiling:deobfuscator",
+    "../../src/profiling:deobfuscator",
   ]
   public_deps = [
     "../../gn:default_deps",
@@ -143,6 +145,8 @@ source_set("common") {
     "../../src/trace_processor:lib",
   ]
   sources = [
+    "deobfuscate_profile.cc",
+    "deobfuscate_profile.h",
     "main.cc",
     "symbolize_profile.cc",
     "symbolize_profile.h",
