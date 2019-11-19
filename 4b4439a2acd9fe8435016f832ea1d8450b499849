@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68e16798_87c36ab8",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T16:56:15Z",
+      "side": 1,
+      "message": "Could we start this at -Infinity? It could be that start \u003d 0 which would cause us to miss the first line I think",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "4b4439a2acd9fe8435016f832ea1d8450b499849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87cce493_72df27d4",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T16:56:15Z",
+      "side": 1,
+      "message": "nit: previousTimestamp",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "4b4439a2acd9fe8435016f832ea1d8450b499849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e75d7d_1faef07f",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T16:56:15Z",
+      "side": 1,
+      "message": "Please leave a comment explaining this",
+      "revId": "4b4439a2acd9fe8435016f832ea1d8450b499849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e93c66_80a6017f",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T16:56:15Z",
+      "side": 1,
+      "message": "nit: timestamp",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "4b4439a2acd9fe8435016f832ea1d8450b499849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e582ff61_33892e12",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T16:56:15Z",
+      "side": 1,
+      "message": "Does Number.EPSILON not work here?",
+      "range": {
+        "startLine": 82,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "4b4439a2acd9fe8435016f832ea1d8450b499849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
