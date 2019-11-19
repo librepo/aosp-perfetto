@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eb0c731_9a8de6de",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "Not necessarily needed in this CL but if would be nice to have a test for this as it seems like one of those methods that will gradually increase in complexity over time as more options are added to the config and conditions start to appear in the struct below.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c495fbf_ad211eae",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "nit: valid_ ?",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ad59e1_3513802e",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "nit: may be good to note this is a hard requirement of the API rather than for some other reason",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409eebdb_65761c77",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "IS MAP_SHARED required?",
+      "range": {
+        "startLine": 76,
+        "startChar": 54,
+        "endLine": 76,
+        "endChar": 64
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33be9354_cfbb83b8",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "are these expected never to wrap 2^64?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf79c8d_6ecb4633",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "Whats the eventual plan for reading the data? I assume we won\u0027t allocate\nnew memory for each read",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3346b5_8b9af337",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused my this barrier is needed",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c931d7d6_ae37bf19",
+        "filename": "src/profiling/perf/event_reader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "data_buf_sz_ ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 42,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f799b884_ff218c3a",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "In the long run this conversion (from the proto to your own struct) is somewhere you\u0027ll want to be able to reject invalid proto configs that don\u0027t make sense so it might be better to make this a method that returns an Optional/unique_ptr rather than a constructor",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 27
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e748b53_11a23ca1",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-19T18:42:19Z",
+      "side": 1,
+      "message": "Will these be failures in the long run?",
+      "range": {
+        "startLine": 71,
+        "startChar": 46,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
