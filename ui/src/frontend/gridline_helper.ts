@@ -72,12 +72,17 @@ export function gridlines(width: number, span: TimeSpan, timescale: TimeScale):
   const step = getGridStepSize(span.duration, desiredSteps);
   const start = Math.round(span.start / step) * step;
   const lines: Array<[number, number]> = [];
-  for (let s = start; s < span.end; s += step) {
+  let previousS = 0;
+  for (let i = 0; i < desiredSteps; i++) {
     let xPos = TRACK_SHELL_WIDTH;
+    const s = start + i * step;
     xPos += Math.floor(timescale.timeToPx(s));
     if (xPos < TRACK_SHELL_WIDTH) continue;
     if (xPos > width) break;
-    lines.push([xPos, s]);
+    if (Math.abs(s - previousS) > 1e-10) {
+      previousS = s;
+      lines.push([xPos, s]);
+    }
   }
   return lines;
 }
