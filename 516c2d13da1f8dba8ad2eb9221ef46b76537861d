@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d2e89c9_5cb41eeb",
+        "filename": "src/trace_processor/raw_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-19T17:52:31Z",
+      "side": 1,
+      "message": "nit: this DCHECK is pointless because .value() also DCHECKs and will be more specific.",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "516c2d13da1f8dba8ad2eb9221ef46b76537861d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
