@@ -22,8 +22,10 @@
 namespace perfetto {
 namespace trace_processor {
 
-StringPool::StringPool() {
-  blocks_.emplace_back(kDefaultBlockSize);
+StringPool::StringPool(size_t block_size_bytes)
+    : block_size_bytes_(block_size_bytes > 0 ? block_size_bytes
+                                             : kDefaultBlockSize) {
+  blocks_.emplace_back(block_size_bytes_);
 
   // Reserve a slot for the null string.
   PERFETTO_CHECK(blocks_.back().TryInsert(NullTermStringView()));
@@ -45,11 +47,11 @@ StringPool::Id StringPool::InsertString(base::StringView str, uint64_t hash) {
 
     // Add a new block to store the data. If the string is larger that the
     // default block size, add a bigger block exlusively for this string.
-    if (str.size() + kMaxMetadataSize > kDefaultBlockSize) {
+    if (str.size() + kMaxMetadataSize > block_size_bytes_) {
       blocks_.emplace_back(str.size() +
                            base::AlignUp<base::kPageSize>(kMaxMetadataSize));
     } else {
-      blocks_.emplace_back(kDefaultBlockSize);
+      blocks_.emplace_back(block_size_bytes_);
     }
 
     // Try and reserve space again - this time we should definitely succeed.
