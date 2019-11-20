@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "44fa83cd_8ba7afcf",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T16:56:27Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "f59a5d28_1f3a98a4",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cf79c8d_6ecb4633",
         "filename": "src/profiling/perf/event_reader.cc",
         "patchSetId": 3
@@ -328,6 +352,30 @@
       "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1002f2_0245babf",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T16:56:27Z",
+      "side": 1,
+      "message": "Yes thanks, thinking more carefully that makes sense.",
+      "parentUuid": "493084d3_a2cc8192",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
