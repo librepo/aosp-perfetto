@@ -98,8 +98,8 @@ base::Optional<PerfRingBuffer> PerfRingBuffer::Allocate(
   ret.mmap_sz_ = ret.data_buf_sz_ + base::kPageSize;
 
   // If PROT_WRITE, kernel won't overwrite unread samples.
-  void* mmap_addr = mmap(nullptr, ret.mmap_sz_, PROT_READ | PROT_WRITE,
-                         MAP_SHARED, perf_fd, 0);
+  void* mmap_addr =
+      mmap(nullptr, ret.mmap_sz_, PROT_READ | PROT_WRITE, 0, perf_fd, 0);
   if (mmap_addr == MAP_FAILED) {
     PERFETTO_PLOG("failed mmap (check perf_event_mlock_kb in procfs)");
     return base::nullopt;
