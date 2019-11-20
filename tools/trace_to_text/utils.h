@@ -29,7 +29,9 @@
 #include <zlib.h>
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/paged_memory.h"
+#include "perfetto/profiling/deobfuscator.h"
 #include "perfetto/profiling/symbolizer.h"
 #include "perfetto/trace_processor/trace_processor.h"
 
@@ -58,12 +60,20 @@ void ForEachPacketInTrace(
     const std::function<void(const protos::TracePacket&)>&);
 
 std::vector<std::string> GetPerfettoBinaryPath();
+base::Optional<std::string> GetPerfettoProguardMap();
 
 bool ReadTrace(trace_processor::TraceProcessor* tp, std::istream* input);
+
+void WriteTracePacket(const std::string& str, std::ostream* output);
 
 void SymbolizeDatabase(
     trace_processor::TraceProcessor* tp,
     Symbolizer* symbolizer,
+    std::function<void(perfetto::protos::TracePacket)> callback);
+
+void DeobfuscateDatabase(
+    trace_processor::TraceProcessor* tp,
+    const std::map<std::string, profiling::ObfuscatedClass>& mapping,
     std::function<void(perfetto::protos::TracePacket)> callback);
 
 class TraceWriter {
