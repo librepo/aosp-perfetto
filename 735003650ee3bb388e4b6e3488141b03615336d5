@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0671e76f_7d676f21",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-20T11:21:06Z",
+      "side": 0,
+      "message": "So we used to doublestep when mixed partitioning for real slices? Or would this end up in the non-partitioned branch of StepToPartition?",
+      "range": {
+        "startLine": 324,
+        "startChar": 9,
+        "endLine": 324,
+        "endChar": 13
+      },
+      "revId": "735003650ee3bb388e4b6e3488141b03615336d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
