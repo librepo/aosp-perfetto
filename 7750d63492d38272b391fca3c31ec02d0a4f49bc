@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9453daa6_e926b0a8",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-20T11:36:53Z",
+      "side": 1,
+      "message": "no longer true",
+      "range": {
+        "startLine": 342,
+        "startChar": 5,
+        "endLine": 342,
+        "endChar": 23
+      },
+      "revId": "7750d63492d38272b391fca3c31ec02d0a4f49bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b61f70f_20f984ba",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-20T11:36:53Z",
+      "side": 1,
+      "message": "It is not immediately obvious to me why dur \u003d\u003d -1 implies t1_start \u003d\u003d -1 (also below we do the same for t1_end - that\u0027s reasonable given end \u003d start + dur perhaps but can be confusing?)",
+      "range": {
+        "startLine": 344,
+        "startChar": 19,
+        "endLine": 344,
+        "endChar": 33
+      },
+      "revId": "7750d63492d38272b391fca3c31ec02d0a4f49bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
