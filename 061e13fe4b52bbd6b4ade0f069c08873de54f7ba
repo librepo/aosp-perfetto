@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28ac6af9_8bf97d5b",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-20T22:57:35Z",
+      "side": 1,
+      "message": "nit: applies to the if clause, move it?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "061e13fe4b52bbd6b4ade0f069c08873de54f7ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
