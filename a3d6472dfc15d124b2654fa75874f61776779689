@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66c20fc7_469e7b09",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "I\u0027m confused why this is going back to unit32, I think it ends up as a double in sqlite?",
+      "range": {
+        "startLine": 119,
+        "startChar": 25,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c6a2fc2_4ae8cdec",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "I think you can std::tie and assign directly into the struct.\nIt probably doesn\u0027t mean anything to the compiler though:\n\nhttps://godbolt.org/z/pQ62EB",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1268c258_1638f842",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "hmm not sure this is accurate anymore XD",
+      "range": {
+        "startLine": 154,
+        "startChar": 48,
+        "endLine": 154,
+        "endChar": 64
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b7efe8_ab0c5be7",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "nit: sp",
+      "range": {
+        "startLine": 156,
+        "startChar": 64,
+        "endLine": 156,
+        "endChar": 75
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e85263_e6ed94ea",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 159,
+        "startChar": 67,
+        "endLine": 159,
+        "endChar": 74
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b566b8_8ddc0320",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "should?",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f686c79_d2af83b5",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "What happens if there are zero rows in the table given the above?",
+      "range": {
+        "startLine": 167,
+        "startChar": 31,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31aedbc_60032987",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "break;?\n\nOtherwise if we have both an id constraint and other constraints we\u0027ll end up overriding the current_row_count",
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b912ac8e_b80dae2f",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 187,
+        "startChar": 12,
+        "endLine": 187,
+        "endChar": 23
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "744e1873_0c07139f",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 192,
+        "startChar": 35,
+        "endLine": 192,
+        "endChar": 42
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eda7464_807d29c0",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "Does this method actually modify the underlying constraints?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 50
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918268ed_2e60bc4f",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "If I understand this correctly:\n- Any order by\u0027s where we also have an eq constraint on that column can be ignored\n- If all the remaining order by\u0027s are on sorted columns then the sort cost is zero\n- Otherwise the cost is #remaining orderby\u0027s * * current_row_count * log2(current_row_count);\n\nIs that correct?\nDoes this mean we get no benefit from sorted columns when doing order by unless they are all sorted?\n\nIf that is correct maybe the code could be converted into a single pass,something like:\nsize_t number_of_constraints \u003d 0;\nsize_t number_of_sorted_constraints \u003d 0;\nfor (size_t i\u003d0; i\u003corders.size(); ++i) {\n  if (HasEqConstraint()) {\n    continue;\n  }\n  if (IsSorted()) {\n    number_of_sorted_constraints++;\n  }\n  number_of_constraints++;\n}\n\nsort_cost \u003d 0;\nif (number_of_constraints !\u003d number_of_sorted_constraints) {\n     sort_cost \u003d number_of_constraints * current_row_count * log2(current_row_count);\n}\n\nThis would avoid moving around the memory so much",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4552c65c_07810e8c",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 233,
+        "startChar": 32,
+        "endLine": 233,
+        "endChar": 35
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f7a3b57_de743e29",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-20T13:28:42Z",
+      "side": 1,
+      "message": "What is this for?",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
