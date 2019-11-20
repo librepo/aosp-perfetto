@@ -1108,6 +1108,34 @@ TEST_F(PerfettoApiTest, TrackEventInstant) {
   EXPECT_THAT(slices, ElementsAre("I:test.TestEvent", "I:test.AnotherEvent"));
 }
 
+TEST_F(PerfettoApiTest, TrackEventDebugAnnotations) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("test");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_BEGIN("test", "E", "bool", false);
+  TRACE_EVENT_BEGIN("test", "E", "int", 123);
+  TRACE_EVENT_BEGIN("test", "E", "uint", 456u);
+  TRACE_EVENT_BEGIN("test", "E", "float", 3.14159262f);
+  TRACE_EVENT_BEGIN("test", "E", "double", 6.22);
+  TRACE_EVENT_BEGIN("test", "E", "str", "string", "str2",
+                    std::string("string2"));
+  TRACE_EVENT_BEGIN("test", "E", "ptr", reinterpret_cast<void*>(0xbaadf00d));
+  perfetto::TrackEvent::Flush();
+
+  tracing_session->get()->StopBlocking();
+  auto slices = ReadSlicesFromTrace(tracing_session->get());
+  EXPECT_THAT(slices, ElementsAre("B:test.A", "B:test.A"));
+}
+
 TEST_F(PerfettoApiTest, OneDataSourceOneEvent) {
   auto* data_source = &data_sources_["my_data_source"];
 
