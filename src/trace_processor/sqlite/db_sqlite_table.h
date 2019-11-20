@@ -79,7 +79,7 @@ class DbSqliteTable : public SqliteTable {
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override;
 
  private:
-  double EstimateCost(const QueryConstraints& qc);
+  std::pair<double, uint32_t> EstimateCost(const QueryConstraints& qc);
 
   const Table* table_ = nullptr;
 };
