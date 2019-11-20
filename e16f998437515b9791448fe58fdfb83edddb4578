@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b255d80c_480b9326",
+        "filename": "include/perfetto/profiling/deobfuscator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-20T16:42:53Z",
+      "side": 1,
+      "message": "How should a false be interpreted? Total failure? Partial failure? Expected?\n\nCould we add a comment explaining and (potentially / nit) have a better return type such as Status?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "e16f998437515b9791448fe58fdfb83edddb4578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
