@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1665cd08_1809e35a",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-20T15:35:07Z",
+      "side": 1,
+      "message": "Added a hello-world unit test (right now there isn\u0027t much to test here).",
+      "parentUuid": "5eb0c731_9a8de6de",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c495fbf_ad211eae",
         "filename": "src/profiling/perf/event_reader.cc",
         "patchSetId": 3
@@ -374,6 +398,30 @@
       "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b24a2762_e8e6059d",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-20T15:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f799b884_ff218c3a",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 27
+      },
+      "revId": "e531435e1f7f49458bc59140b7fea82b7b1ccd24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
