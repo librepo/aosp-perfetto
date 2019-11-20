@@ -22,6 +22,30 @@
       "revId": "735003650ee3bb388e4b6e3488141b03615336d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c53d5e_8abc35c3",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-20T13:17:49Z",
+      "side": 0,
+      "message": "So because we added Step into StepToPartition and gor rid of Step in FindOverlapping span, it should be the same behaviour.",
+      "parentUuid": "0671e76f_7d676f21",
+      "range": {
+        "startLine": 324,
+        "startChar": 9,
+        "endLine": 324,
+        "endChar": 13
+      },
+      "revId": "735003650ee3bb388e4b6e3488141b03615336d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
