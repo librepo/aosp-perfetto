@@ -28,6 +28,11 @@ namespace perfetto {
 class EventContext;
 class DataSourceConfig;
 class DataSourceDescriptor;
+namespace protos {
+namespace pbzero {
+class DebugAnnotation;
+}  // namespace pbzero
+}  // namespace protos
 
 namespace internal {
 class TrackEventCategoryRegistry;
@@ -87,6 +92,35 @@ class TrackEventInternal {
       const char* category,
       const char* name,
       perfetto::protos::pbzero::TrackEvent::Type);
+
+  template <typename T>
+  static void AddDebugAnnotation(perfetto::EventContext* event_ctx,
+                                 const char* name,
+                                 T value) {
+    auto annotation = AddDebugAnnotation(event_ctx, name);
+    WriteDebugAnnotation(annotation, value);
+  }
+
+ private:
+  static protos::pbzero::DebugAnnotation* AddDebugAnnotation(
+      perfetto::EventContext*,
+      const char* name);
+
+  // Overloads for all the supported debug annotation types.
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*, bool);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*, uint64_t);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*, unsigned);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*, int64_t);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*, int);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*, double);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*, float);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*,
+                                   const char*);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*,
+                                   const std::string&);
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation*,
+                                   const void*);
+  // TODO(skyostil): Support structured debug annotations.
 };
 
 }  // namespace internal

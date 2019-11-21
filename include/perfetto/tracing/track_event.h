@@ -54,8 +54,12 @@
 //
 //       int main() {
 //         perfetto::TrackEvent::Register();
+//
+//         // A basic trace event with just a name.
 //         TRACK_EVENT("category", "MyEvent");
-//         ...
+//
+//         // A trace event with (up to two) debug annotations.
+//         TRACK_EVENT("category", "MyEvent", "parameter", 42);
 //       }
 //
 // ====================
