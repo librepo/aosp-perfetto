@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c15fd5c_8eb0c7d6",
+        "filename": "src/trace_processor/string_pool.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T13:54:46Z",
+      "side": 1,
+      "message": "This check would no longer be valid right?",
+      "range": {
+        "startLine": 43,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "1eb8242d2b9f451630f9edc22d8005ff20673da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
