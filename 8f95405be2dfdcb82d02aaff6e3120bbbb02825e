@@ -22,6 +22,30 @@
       "revId": "8f95405be2dfdcb82d02aaff6e3120bbbb02825e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20343bc6_5316472d",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-21T14:26:18Z",
+      "side": 1,
+      "message": "Yep, I\u0027m gonna try this out locally. But your okay with this in theory if it can be made to work?",
+      "parentUuid": "db40cc06_30388758",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 7
+      },
+      "revId": "8f95405be2dfdcb82d02aaff6e3120bbbb02825e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
