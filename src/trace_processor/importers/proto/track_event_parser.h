@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_TRACK_EVENT_PARSER_H_
 
 #include "perfetto/protozero/field.h"
+#include "src/trace_processor/importers/proto/chrome_compositor_scheduler_state_handler.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/trace_storage.h"
 
@@ -75,6 +76,11 @@ class TrackEventParser {
                        base::Optional<UniqueTid>,
                        ArgsTracker*,
                        RowId);
+  void ParseCCScheduler(protozero::ConstBytes cc_scheduler,
+                        PacketSequenceState*,
+                        size_t sequence_state_generation,
+                        ArgsTracker* args_tracker,
+                        RowId row);
 
  private:
   TraceProcessorContext* context_;
@@ -104,6 +110,7 @@ class TrackEventParser {
   const StringId flow_direction_value_in_id_;
   const StringId flow_direction_value_out_id_;
   const StringId flow_direction_value_inout_id_;
+  ChromeCompositorSchedulerStateHandler cc_scheduler_handler_;
 };
 
 }  // namespace trace_processor

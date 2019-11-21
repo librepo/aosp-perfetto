@@ -70,6 +70,10 @@ source_set("storage") {
     "importers/fuchsia/fuchsia_provider_view.h",
     "importers/proto/android_probes_module.h",
     "importers/proto/android_probes_parser.h",
+
+    # chrome_compositor_scheduler_state_handler is used by track_event_parser.
+    "importers/proto/chrome_compositor_scheduler_state_handler.cc",
+    "importers/proto/chrome_compositor_scheduler_state_handler.h",
     "importers/proto/graphics_event_module.h",
     "importers/proto/graphics_event_parser.h",
     "importers/proto/heap_graph_module.h",
