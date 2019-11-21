@@ -1,3 +1,5 @@
+import {CallsiteInfo} from 'src/frontend/globals';
+
 // Copyright (C) 2018 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -149,10 +151,13 @@ export interface HeapProfileSelection {
 }
 
 export interface HeapProfileFlamegraph {
-  kind: 'HEAP_PROFILE_FLAMEGRAPH';
+  kind: 'HEAP_PROFILE_FLAMEGRAPH'|'EXPAND_HEAP_PROFILE_FLAMEGRAPH'|
+      'CHANGE_VIEW_HEAP_PROFILE_FLAMEGRAPH';
   id: number;
   upid: number;
   ts: number;
+  expandedCallsite?: CallsiteInfo;
+  viewingOption?: string;
 }
 
 export interface ChromeSliceSelection {
