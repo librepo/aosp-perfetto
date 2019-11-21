@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1c9aa3fa_a2f0247e",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3771,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-21T14:12:47Z",
+      "side": 1,
+      "message": "Right, people will look at them manually, but small format/scheme changes don\u0027t really matter too much in that use case.",
+      "parentUuid": "0fd6d590_39817ff7",
+      "range": {
+        "startLine": 3771,
+        "startChar": 36,
+        "endLine": 3771,
+        "endChar": 47
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f575a077_28c9a3d0",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 3
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "As far as I can tell this is only ever set to one value [1] so we can always infer it for the CCScheduler, but I also don\u0027t know why we have the field it at all? Perhaps this shares a structure that someone uses in tooling? and expects \"type\" values to be different? If that is the case we could drop this field and just reconstruct it in the JSON export.\n\n[1] https://cs.chromium.org/chromium/src/components/viz/common/frame_sinks/begin_frame_args.cc?l\u003d87\u0026rcl\u003d42817161b5b64bed60981d7c35b6eb861bdf95e6",
       "parentUuid": "96855327_00d1bc6e",
+      "range": {
+        "startLine": 3883,
+        "startChar": 30,
+        "endLine": 3883,
+        "endChar": 34
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b13dbe_35e01a30",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3883,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-21T14:12:47Z",
+      "side": 1,
+      "message": "I think we can also remove it from the JSON export since as far as I know no-one is directly consuming that format.\n\n(If they are, maybe we\u0027ll hear about it through this and convince them to switch to protos :)",
+      "parentUuid": "b634f228_f17006e0",
       "range": {
         "startLine": 3883,
         "startChar": 30,
