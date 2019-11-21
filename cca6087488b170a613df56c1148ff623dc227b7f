@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6075f0b_cf4fde3e",
+        "filename": "src/trace_processor/importers/proto/chrome_compositor_scheduler_state_handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:51:18Z",
+      "side": 1,
+      "message": "They\u0027d all need to be member variables. You could have more than one \"TraceProcessor\" instance in the process, in which case \"static\" variables won\u0027t work.\n\nIn other places, we just store an array of StringIds though, e.g.\nmy_string_ids[0] \u003d InternString(\"my_string_for_enum_value_0\");\nmy_string_ids[1] \u003d InternString(\"my_string_for_enum_value_1\");\n\nMakes the lookup easier:\nStringId my_string_id \u003d my_string_ids[enum_value];",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "cca6087488b170a613df56c1148ff623dc227b7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee74e9e_70565733",
+        "filename": "src/trace_processor/importers/proto/chrome_compositor_scheduler_state_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:51:18Z",
+      "side": 1,
+      "message": "nit: Parser",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "cca6087488b170a613df56c1148ff623dc227b7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
