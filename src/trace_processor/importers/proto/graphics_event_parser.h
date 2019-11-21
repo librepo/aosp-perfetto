@@ -41,6 +41,12 @@ struct ProtoEnumHasher {
 // Class for parsing graphics related events.
 class GraphicsEventParser {
  public:
+  static int64_t previous_timestamp;
+  static char present_frame[4096];
+  static char present_frame_layer[4096];
+  static base::StringWriter present_frame_name;
+  static base::StringWriter present_frame_layer_name;
+  static StringId present_event_name_id;
   using ConstBytes = protozero::ConstBytes;
   using VulkanMemoryEventSource = VulkanMemoryEvent::Source;
   using VulkanMemoryEventOperation = VulkanMemoryEvent::Operation;
