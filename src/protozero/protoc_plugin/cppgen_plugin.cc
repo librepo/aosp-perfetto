@@ -58,14 +58,12 @@ static const char kHeader[] =
 // perfetto.protos.DataSourceDescriptor to be generated as
 // perfetto::DataSourceDescriptor. Once libprotobuf is gone we'll be able to
 // move this back into the protos namespace.
-std::string StripPackage(const std::string& pkg) {
-  return StripSuffix(pkg, ".protos");
+std::string StripPackage(std::string pkg) {
+  return pkg + ".gen";
 }
 
 template <typename T = Descriptor>
-std::string GetFullName(const T* msg,
-                        bool with_namespace = false,
-                        const std::string& extra_namespace = "") {
+std::string GetFullName(const T* msg, bool with_namespace = false) {
   std::string full_type;
   full_type.append(msg->name());
   for (const Descriptor* par = msg->containing_type(); par;
@@ -74,8 +72,8 @@ std::string GetFullName(const T* msg,
   }
   if (with_namespace) {
     std::string pkg = msg->file()->package();
-    pkg = extra_namespace == "" ? StripPackage(pkg) : pkg;
-    auto namespaces = SplitString(pkg + extra_namespace, ".");
+    pkg = StripPackage(pkg);
+    auto namespaces = SplitString(pkg, ".");
     for (auto it = namespaces.rbegin(); it != namespaces.rend(); it++) {
       full_type.insert(0, *it + "::");
     }
