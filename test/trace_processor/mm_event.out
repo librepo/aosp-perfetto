@@ -1,4 +1,4 @@
-"ts","name","value","ref","ref_type"
+"ts","name","value","upid"
 1409847208580693,"mem.mm.min_flt.count",1.000000,0,"upid"
 1409847208580693,"mem.mm.min_flt.max_lat",9.000000,0,"upid"
 1409847208580693,"mem.mm.min_flt.avg_lat",9.000000,0,"upid"
