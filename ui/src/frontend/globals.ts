@@ -56,11 +56,17 @@ export interface CallsiteInfo {
 }
 
 export interface HeapProfileDetails {
+  id?: number;
   ts?: number;
   tsNs?: number;
   allocated?: number;
   allocatedNotFreed?: number;
   pid?: number;
+  upid?: number;
+  flamegraph?: CallsiteInfo[];
+  expandedCallsite?: CallsiteInfo;
+  viewingOption?: string;
+  expandedId?: number;
 }
 
 export interface QuantizedLoad {
