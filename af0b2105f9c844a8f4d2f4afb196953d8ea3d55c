@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "515a3f5a_42e47722",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T17:50:59Z",
+      "side": 1,
+      "message": "The link is in the CL description, Sami requested it in the proto comments as well. Note that the link hard codes a CL so it will always display the old state.\n\nMy opinion was to keep the Milliseconds comments and remove them once its been landed for a bit. I honestly don\u0027t think anyone is going to read this proto except for me who will appreciate this reminder while I\"m working on exporting this back to JSON. 😊\n\nSo unless you feel strongly I\u0027ll leave them for now and clean them up as part of the TODO verify.",
+      "parentUuid": "8238aeb6_21f1cf36",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa94b7ef_ec4042f4",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0ae474f9_a1c0f691",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T17:50:59Z",
+      "side": 1,
+      "message": "Replied above I\u0027d prefer to leave this for now. Some things were already in us so the only thing calling out the difference are these comments.",
+      "parentUuid": "aa94b7ef_ec4042f4",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46cd3a2f_9aa516eb",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-21T16:04:54Z",
       "side": 1,
       "message": "why double? Let\u0027s make these uint64 like the other timestamps/durations in the protos. And if we need nano second granularity here, change the unit :)\n\nMore generally, let\u0027s also specify (on a per-field-basis?) whether it\u0027s an absolute timestamp (in CLOCK_MONOTONIC?) or a TimeDelta (duration). It\u0027s not entirely clear to me for some of them :)\n\nSame for the other timestamps/durations below.",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f5490f_0fa3c601",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T17:50:59Z",
+      "side": 1,
+      "message": "They are currently logged as doubles in the code. example: https://cs.chromium.org/chromium/src/cc/scheduler/scheduler.cc?l\u003d899\u0026rcl\u003dab2373818de40f143076c84ff2d63c8bacb0d8e7\n\nI assume this is because json doesn\u0027t support int64, should I switch all of these to int64? I have opinion on which is better, shall I use int64? Note that you will lose fractional precision.\n\nAll of these are TimeDeltas as far as I can tell when they are converted to doubles.\n\nBUT most of them use since_origin() on TimeTicks, which is (looking at the code) the same as an absolute time...\n\nShould I investigate each one and prepend \"absolute\" or \"delta\" depending on what is being computed?\n\nOr just leave it as doubles and with the field names?",
+      "parentUuid": "46cd3a2f_9aa516eb",
       "range": {
         "startLine": 67,
         "startChar": 11,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "d89799ea_d2d350fa",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T17:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a84380_96180557",
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93fb90d8_6b2697df",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -108,6 +198,30 @@
       "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e4e1b9d_537c4e54",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T17:50:59Z",
+      "side": 1,
+      "message": "Again a note to myself, I\u0027m happy to clean up done the line but I think these have value for now.",
+      "parentUuid": "93fb90d8_6b2697df",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 41
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "368ec85c_5ee094d9",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T17:50:59Z",
+      "side": 1,
+      "message": "symbol_level !\u003d is_debug\n\nWhy not handle this regardless? its only one more field in a sea of fields? Seems better to handle it from the start.",
+      "parentUuid": "d4994b61_71e3eda9",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "feb6fd70_cef4d790",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "8da9ac2e_88f54f09",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T17:50:59Z",
+      "side": 1,
+      "message": "This will change the resulting protos, but we\u0027re already doing that so should be fine.",
+      "parentUuid": "feb6fd70_cef4d790",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc94ebed_06722a22",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -177,6 +339,30 @@
       "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000849a3_731f3c1b",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T17:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc94ebed_06722a22",
+      "range": {
+        "startLine": 231,
+        "startChar": 31,
+        "endLine": 231,
+        "endChar": 47
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
