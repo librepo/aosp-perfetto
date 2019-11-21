@@ -40,6 +40,7 @@ source_set("tracing") {
     "tracing.h",
     "tracing_backend.h",
     "track_event.h",
+    "track_event_annotation.h",
     "track_event_category_registry.h",
     "track_event_interned_data_index.h",
   ]
