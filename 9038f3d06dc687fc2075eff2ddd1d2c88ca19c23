@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4122c13f_1e51ed11",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T13:22:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88da0f28_072410f2",
+      "range": {
+        "startLine": 3741,
+        "startChar": 3,
+        "endLine": 3741,
+        "endChar": 12
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc9af02d_1e4e428b",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd6d590_39817ff7",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3771,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T13:22:34Z",
+      "side": 1,
+      "message": "You don\u0027t think anyone even in all the DevTools users look at a trace with schuduler state in it?\n\nBut I can remove these comments, enums don\u0027t exist in json so they have to be strings anyway. removed comments.",
+      "parentUuid": "dc9af02d_1e4e428b",
+      "range": {
+        "startLine": 3771,
+        "startChar": 36,
+        "endLine": 3771,
+        "endChar": 47
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "21edc6f9_16a05a26",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3775,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T13:22:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f575a077_28c9a3d0",
+      "range": {
+        "startLine": 3775,
+        "startChar": 27,
+        "endLine": 3775,
+        "endChar": 29
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96855327_00d1bc6e",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-11-21T12:31:29Z",
       "side": 1,
       "message": "Do we need this or should subtype just become this?",
+      "range": {
+        "startLine": 3883,
+        "startChar": 30,
+        "endLine": 3883,
+        "endChar": 34
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b634f228_f17006e0",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3883,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T13:22:34Z",
+      "side": 1,
+      "message": "As far as I can tell this is only ever set to one value [1] so we can always infer it for the CCScheduler, but I also don\u0027t know why we have the field it at all? Perhaps this shares a structure that someone uses in tooling? and expects \"type\" values to be different? If that is the case we could drop this field and just reconstruct it in the JSON export.\n\n[1] https://cs.chromium.org/chromium/src/components/viz/common/frame_sinks/begin_frame_args.cc?l\u003d87\u0026rcl\u003d42817161b5b64bed60981d7c35b6eb861bdf95e6",
+      "parentUuid": "96855327_00d1bc6e",
       "range": {
         "startLine": 3883,
         "startChar": 30,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "31d21839_98b2ef18",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3911,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T13:22:34Z",
+      "side": 1,
+      "message": "Went with source_location_iid, posted_from was copied from TaskExecution but doesn\u0027t actually mean the same thing here.",
+      "parentUuid": "11a6194d_3f928813",
+      "range": {
+        "startLine": 3911,
+        "startChar": 19,
+        "endLine": 3911,
+        "endChar": 34
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286e2e81_93d77f89",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "313fe5c2_58252cbe",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3935,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T13:22:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286e2e81_93d77f89",
+      "range": {
+        "startLine": 3935,
+        "startChar": 28,
+        "endLine": 3935,
+        "endChar": 30
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dcaa39c_a0282a52",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler.proto",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8248865e_8e9c8238",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T13:22:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dcaa39c_a0282a52",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
