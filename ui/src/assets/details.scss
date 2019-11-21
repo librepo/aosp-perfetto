@@ -97,6 +97,37 @@
         width: 50%;
       }
     }
+    &.heap-profile {
+      display: grid;
+      grid-template-columns: auto auto auto auto;
+      grid-template-rows: 50px;
+      padding: 0px;
+      * {
+        align-self: center;
+      }
+      button {
+        width: fit-content;
+        margin: 10px;
+        &.download {
+          justify-self: end;
+          margin-top: 15px;
+        }
+        &.chosen {
+          background-color: #fff;
+          color: #262f3c;
+          border: 3px solid #262f3c;
+          outline: none;
+          box-shadow: inset 0px 0px 5px #262f3c;
+        }
+      }
+      .head {
+        justify-self: start;
+        margin-left: 20px;
+      }
+      .time {
+        justify-self: end;
+      }
+    }
   }
 
   table {
