@@ -14,6 +14,7 @@
 
 source_set("core") {
   public_deps = [
+    ":forward_decls",
     "../../../../protos/perfetto/common:cpp",
     "../../../../protos/perfetto/config:cpp",
   ]
@@ -23,5 +24,11 @@ source_set("core") {
     "data_source_descriptor.h",
     "trace_config.h",
     "tracing_service_state.h",
+  ]
+}
+
+source_set("forward_decls") {
+  sources = [
+    "proto_forward_decls.h",
   ]
 }
