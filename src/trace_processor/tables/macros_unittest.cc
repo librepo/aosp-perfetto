@@ -125,6 +125,24 @@ TEST(TableMacrosUnittest, InsertChild) {
   ASSERT_EQ(cpu_slice.end_state().GetString(0), "R");
 }
 
+TEST(TableMacrosUnittest, StringIsNotNull) {
+  StringPool pool;
+  TestEventTable event(&pool, nullptr);
+  TestSliceTable slice(&pool, &event);
+  TestCpuSliceTable cpu_slice(&pool, &slice);
+
+  TestCpuSliceTable::Row row;
+  row.end_state = pool.InternString("R");
+  cpu_slice.Insert(row);
+
+  Table out = cpu_slice.Filter({cpu_slice.end_state().is_not_null()});
+  const auto& end_state = out.GetColumn(*out.FindColumnIdxByName("end_state"));
+
+  ASSERT_EQ(out.size(), 1u);
+
+  ASSERT_STREQ(end_state.Get(0).string_value, "R");
+}
+
 TEST(TableMacrosUnittest, Sort) {
   StringPool pool;
   TestEventTable event(&pool, nullptr);
