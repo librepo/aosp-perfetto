@@ -24,4 +24,6 @@
 // TODO(primiano): cleanup call-sites and remove this header.
 #include "protos/perfetto/config/chrome/chrome_config.gen.h"
 
+using ChromeConfig = ::perfetto::protos::gen::ChromeConfig;
+
 #endif  // INCLUDE_PERFETTO_TRACING_CORE_CHROME_CONFIG_H_

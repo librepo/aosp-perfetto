@@ -24,4 +24,6 @@
 // TODO(primiano): cleanup call-sites and remove this header.
 #include "protos/perfetto/common/observable_events.gen.h"
 
+using ObservableEvents = ::perfetto::protos::gen::ObservableEvents;
+
 #endif  // INCLUDE_PERFETTO_EXT_TRACING_CORE_OBSERVABLE_EVENTS_H_

@@ -21,6 +21,7 @@ source_set("core") {
     "chrome_config.h",
     "data_source_config.h",
     "data_source_descriptor.h",
+    "proto_forward_decls.h",
     "trace_config.h",
     "tracing_service_state.h",
   ]

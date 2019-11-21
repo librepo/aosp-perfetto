@@ -24,4 +24,6 @@
 // TODO(primiano): cleanup call-sites and remove this header.
 #include "protos/perfetto/config/data_source_config.gen.h"
 
+using DataSourceConfig = ::perfetto::protos::gen::DataSourceConfig;
+
 #endif  // INCLUDE_PERFETTO_TRACING_CORE_DATA_SOURCE_CONFIG_H_

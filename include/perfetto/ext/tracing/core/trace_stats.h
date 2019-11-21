@@ -24,4 +24,6 @@
 // TODO(primiano): cleanup call-sites and remove this header.
 #include "protos/perfetto/common/trace_stats.gen.h"
 
+using TraceStats = ::perfetto::protos::gen::TraceStats;
+
 #endif  // INCLUDE_PERFETTO_EXT_TRACING_CORE_TRACE_STATS_H_

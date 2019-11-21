@@ -24,4 +24,6 @@
 // TODO(primiano): cleanup call-sites and remove this header.
 #include "protos/perfetto/common/commit_data_request.gen.h"
 
+using CommitDataRequest = ::perfetto::protos::gen::CommitDataRequest;
+
 #endif  // INCLUDE_PERFETTO_EXT_TRACING_CORE_COMMIT_DATA_REQUEST_H_

@@ -25,4 +25,6 @@
 // TODO(primiano): cleanup call-sites and remove this header.
 #include "protos/perfetto/common/tracing_service_state.gen.h"
 
+using TracingServiceState = ::perfetto::protos::gen::TracingServiceState;
+
 #endif  // INCLUDE_PERFETTO_TRACING_CORE_TRACING_SERVICE_STATE_H_
