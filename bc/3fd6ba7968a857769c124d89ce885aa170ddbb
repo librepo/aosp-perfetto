@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Lalit Maganti <lalitm@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Submitted-by: Lalit Maganti <lalitm@google.com>
+Submitted-at: Thu, 21 Nov 2019 18:58:08 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1172099
+Project: platform/external/perfetto
+Branch: refs/heads/master
