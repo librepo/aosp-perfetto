@@ -34,6 +34,12 @@
 namespace perfetto {
 namespace trace_processor {
 
+int64_t GraphicsEventParser::previous_timestamp = 0;
+StringId GraphicsEventParser::present_event_name_id = 0;
+char GraphicsEventParser::present_frame[];
+base::StringWriter GraphicsEventParser::present_frame_name(GraphicsEventParser::present_frame, sizeof(GraphicsEventParser::present_frame));
+char GraphicsEventParser::present_frame_layer[];
+base::StringWriter GraphicsEventParser::present_frame_layer_name(GraphicsEventParser::present_frame_layer, sizeof(GraphicsEventParser::present_frame_layer));
 GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
     : context_(context),
       gpu_render_stage_scope_id_(
@@ -303,6 +309,79 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
     row.slice_id = slice_id.value();
     row.frame_id = frame_number;
     context_->storage->mutable_gpu_slice_table()->Insert(row);
+  }
+
+  /* Displayed Frame track */
+  if (event.type() == 8) {
+    char present_buffer[4096];
+    base::StringWriter present_track_name(present_buffer, sizeof(present_buffer));
+    present_track_name.AppendLiteral("DisplayedFrame");
+    const StringId present_track_name_id =
+        context_->storage->InternString(present_track_name.GetStringView());
+    if (previous_timestamp == 0) {
+      present_frame_name.AppendUnsignedInt(buffer_id);
+      previous_timestamp = timestamp;
+      present_event_name_id = context_->storage->InternString(present_frame_name.GetStringView());
+      present_frame_layer_name.AppendString(event.layer_name());
+      tables::GpuTrackTable::Row present_track(present_track_name_id.id);
+      present_track.scope = graphics_event_scope_id_;
+      TrackId present_track_id = context_->track_tracker->InternGpuTrack(present_track);
+      const auto present_slice_id = context_->slice_tracker->Begin(
+          previous_timestamp, present_track_id, present_track_id, RefType::kRefTrack, 0 /* cat */,
+          present_event_name_id,
+          [this, layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
+          });
+
+      if (present_slice_id) {
+        tables::GpuSliceTable::Row row;
+        row.slice_id = present_slice_id.value();
+        row.frame_id = frame_number;
+        context_->storage->mutable_gpu_slice_table()->Insert(row);
+      }
+    }
+    else if (previous_timestamp == timestamp) {
+      present_frame_name.AppendLiteral(", ");
+      present_frame_name.AppendUnsignedInt(buffer_id);
+      present_frame_layer_name.AppendLiteral(", ");
+      present_frame_layer_name.AppendString(event.layer_name());
+    }
+    else {
+      tables::GpuTrackTable::Row present_track(present_track_name_id.id);
+      present_track.scope = graphics_event_scope_id_;
+      TrackId present_track_id = context_->track_tracker->InternGpuTrack(present_track);
+      StringId present_frame_layer_name_id = context_->storage->InternString(present_frame_layer_name.GetStringView());
+
+      const auto present_slice_id_end = context_->slice_tracker->End(
+          timestamp, present_track_id, 0, present_event_name_id,
+          [this, present_frame_layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
+            args_tracker->AddArg(row_id, layer_name_key_id_, layer_name_key_id_,
+                                Variadic::String(present_frame_layer_name_id));
+          });
+      if (present_slice_id_end) {
+        context_->storage->mutable_nestable_slices()
+            ->set_name(present_slice_id_end.value(),
+                       context_->storage->InternString(present_frame_name.GetStringView()));
+      }
+      previous_timestamp = timestamp;
+      present_frame_name.reset();
+      present_frame_name.AppendUnsignedInt(buffer_id);
+      present_frame_layer_name.reset();
+      present_frame_layer_name.AppendString(event.layer_name());
+      present_event_name_id = context_->storage->InternString(present_frame_name.GetStringView());
+      present_track.scope = graphics_event_scope_id_;
+      const auto present_slice_id = context_->slice_tracker->Begin(
+          timestamp, present_track_id, present_track_id, RefType::kRefTrack, 0 /* cat */,
+          present_event_name_id,
+          [this, layer_name_id](ArgsTracker* args_tracker, RowId row_id) {
+          });
+
+      if (present_slice_id) {
+        tables::GpuSliceTable::Row row;
+        row.slice_id = present_slice_id.value();
+        row.frame_id = frame_number;
+        context_->storage->mutable_gpu_slice_table()->Insert(row);
+      }
+    }
   }
 }
 
