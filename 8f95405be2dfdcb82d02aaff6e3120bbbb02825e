@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db40cc06_30388758",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-21T13:00:49Z",
+      "side": 1,
+      "message": "I think this can\u0027t be just \"on boot\", the /data partition needs to be mounted.\nI think this needs to be on post-fs-data\nAlso not 100% sure you can use post-fs-data in these init files.\nI never rremember the details but the \"system-wide\" initrc files are different than the per-service ones. check",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 7
+      },
+      "revId": "8f95405be2dfdcb82d02aaff6e3120bbbb02825e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
