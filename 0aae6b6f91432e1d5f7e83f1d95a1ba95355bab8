@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e381bc3b_4f571897",
+        "filename": "src/profiling/deobfuscator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-21T19:13:02Z",
+      "side": 1,
+      "message": "More like \u0027member redefinition\u0027 (given we check the deobf matches)?",
+      "range": {
+        "startLine": 140,
+        "startChar": 21,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63f4641_94ed9247",
+        "filename": "tools/trace_to_text/deobfuscate_profile.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-21T19:13:02Z",
+      "side": 1,
+      "message": "You do not *need* to allocate and free these since getline should take care of realloc internally iirc.\n\nIf you prefer it that way, then I guess you don\u0027t really need to specify \u0026n (given line is null, getline should allocate it).\n\nMore generally, is std::getline prohibited in this codebase?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a8b6cd_3b1cd93b",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-21T19:13:02Z",
+      "side": 1,
+      "message": "Why not always fatal? This is indicative of a serious problem. Ditto for the other cursor status check.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 51
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f280e14b_40bf4b54",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-21T19:13:02Z",
+      "side": 1,
+      "message": "GetPerfettoProguardMapPath? Also, can just return empty string for absent?",
+      "range": {
+        "startLine": 221,
+        "startChar": 28,
+        "endLine": 221,
+        "endChar": 50
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce50596_4a466813",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-21T19:13:02Z",
+      "side": 1,
+      "message": "Should there be a log here as well? What is the expectation here? Given a valid mapping should they always be present?",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 15
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bd6731_bb174d8d",
+        "filename": "tools/trace_to_text/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-21T19:13:02Z",
+      "side": 1,
+      "message": "nit: I\u0027d add some comments to what these do (even if internal)",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
