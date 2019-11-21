@@ -173,5 +173,55 @@ void HeapGraphModule::ParseHeapGraph(int64_t ts, protozero::ConstBytes blob) {
   }
 }
 
+void HeapGraphModule::ParseDeobfuscationMapping(protozero::ConstBytes blob) {
+  // TODO(fmayer): Support multiple profiles in the same trace.
+  protos::pbzero::DeobfuscationMapping::Decoder deobfuscation_mapping(
+      blob.data, blob.size);
+  for (auto class_it = deobfuscation_mapping.obfuscated_classes(); class_it;
+       ++class_it) {
+    protos::pbzero::ObfuscatedClass::Decoder cls(*class_it);
+    auto obfuscated_name_id =
+        context_->storage->string_pool().GetId(cls.obfuscated_name());
+    if (!obfuscated_name_id) {
+      PERFETTO_DLOG("String %s not found (%zd)",
+                    cls.obfuscated_name().ToStdString().c_str(),
+                    cls.obfuscated_name().size);
+      continue;
+    }
+    const std::vector<int64_t>* cls_objects =
+        context_->heap_graph_tracker->RowsForType(*obfuscated_name_id);
+
+    if (cls_objects) {
+      auto interned_deobfuscated_name =
+          context_->storage->InternString(cls.deobfuscated_name());
+      for (int64_t row : *cls_objects) {
+        context_->storage->mutable_heap_graph_object_table()
+            ->mutable_deobfuscated_type_name()
+            ->Set(static_cast<uint32_t>(row), interned_deobfuscated_name);
+      }
+    } else {
+      PERFETTO_DLOG("%s not found (%zd)",
+                    cls.obfuscated_name().ToStdString().c_str(),
+                    cls.obfuscated_name().size);
+    }
+    for (auto member_it = cls.obfuscated_members(); member_it; ++member_it) {
+      protos::pbzero::ObfuscatedMember::Decoder member(*class_it);
+
+      const std::vector<int64_t>* field_references =
+          context_->heap_graph_tracker->RowsForField(
+              context_->storage->InternString(member.obfuscated_name()));
+      if (field_references) {
+        auto interned_deobfuscated_name =
+            context_->storage->InternString(member.deobfuscated_name());
+        for (int64_t row : *field_references) {
+          context_->storage->mutable_heap_graph_reference_table()
+              ->mutable_deobfuscated_field_name()
+              ->Set(static_cast<uint32_t>(row), interned_deobfuscated_name);
+        }
+      }
+    }
+  }
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto
