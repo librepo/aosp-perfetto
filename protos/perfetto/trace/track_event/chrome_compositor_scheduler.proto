@@ -1,0 +1,248 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+option optimize_for = LITE_RUNTIME;
+
+import "protos/perfetto/trace/track_event/source_location.proto";
+
+package perfetto.protos;
+
+// Describes the chromium scheduler's current state and associated variables.
+// Verified has all values.
+message ChromeCompositorScheduler {
+  enum Action {
+    ACTION_NONE = 0;
+    ACTION_SEND_BEGIN_MAIN_FRAME = 1;
+    ACTION_COMMIT = 2;
+    ACTION_ACTIVATE_SYNC_TREE = 3;
+    ACTION_DRAW_IF_POSSIBLE = 4;
+    ACTION_DRAW_FORCED = 5;
+    ACTION_DRAW_ABORT = 6;
+    ACTION_BEGIN_LAYER_TREE_FRAME_SINK_CREATION = 7;
+    ACTION_PREPARE_TILES = 8;
+    ACTION_INVALIDATE_LAYER_TREE_FRAME_SINK = 9;
+    ACTION_PERFORM_IMPL_SIDE_INVALIDATION = 10;
+    ACTION_NOTIFY_BEGIN_MAIN_FRAME_NOT_EXPECTED_UNTIL = 11;
+    ACTION_NOTIFY_BEGIN_MAIN_FRAME_NOT_EXPECTED_SOON = 12;
+  }
+  enum BeginImplFrameDeadlineMode {
+    DEADLINE_MODE_NONE = 0;
+    DEADLINE_MODE_IMMEDIATE = 1;
+    DEADLINE_MODE_REGULAR = 2;
+    DEADLINE_MODE_LATE = 3;
+    DEADLINE_MODE_BLOCKED = 4;
+  }
+  optional ChromeCompositorStateMachine state_machine = 1;
+  optional bool observing_begin_frame_source = 2;
+  optional bool begin_impl_frame_deadline_task = 3;
+  optional bool pending_begin_frame_task = 4;
+  optional bool skipped_last_frame_missed_exceeded_deadline = 5;
+  optional bool skipped_last_frame_to_reduce_latency = 6;
+  // Represented by a string in the JSON format.
+  optional Action inside_action = 7;
+  // Represented by a string in the JSON format.
+  optional BeginImplFrameDeadlineMode deadline_mode = 8;
+  optional double deadline_ms = 9;
+  optional double deadline_scheduled_at_ms = 10;
+  optional double now_ms = 11;
+  optional double now_to_deadline_ms = 12;
+  optional double now_to_deadline_scheduled_at_ms = 13;
+  optional BeginImplFrameArgs begin_impl_frame_args = 14;
+  optional BeginFrameObserverState begin_frame_observer_state = 15;
+  optional BeginFrameSourceState begin_frame_source_state = 16;
+  optional CompositorTimingHistory compositor_timing_history = 17;
+}
+
+// Verified has all values.
+message ChromeCompositorStateMachine {
+  // Verified has all values.
+  message MajorState {
+    enum BeginImplFrameState {
+      BEGIN_FRAME_IDLE = 0;
+      BEGIN_FRAME_INSIDE_BEGIN_FRAME = 1;
+      BEGIN_FRAME_INSIDE_DEADLINE = 2;
+    }
+    enum LayerTreeFrameSinkState {
+      LAYER_TREE_FRAME_NONE = 0;
+      LAYER_TREE_FRAME_ACTIVE = 1;
+      LAYER_TREE_FRAME_CREATING = 2;
+      LAYER_TREE_FRAME_WAITING_FOR_FIRST_COMMIT = 3;
+      LAYER_TREE_FRAME_WAITING_FOR_FIRST_ACTIVATION = 4;
+    }
+    enum ForcedRedrawOnTimeoutState {
+      FORCED_REDRAW_IDLE = 0;
+      FORCED_REDRAW_WAITING_FOR_COMMIT = 1;
+      FORCED_REDRAW_WAITING_FOR_ACTIVATION = 2;
+      FORCED_REDRAW_WAITING_FOR_DRAW = 3;
+    }
+    // All of these were represented by strings in the JSON format.
+    optional ChromeCompositorScheduler.Action next_action = 1;
+    optional BeginImplFrameState begin_impl_frame_state = 2;
+    optional BeginImplFrameState begin_main_frame_state = 3;
+    optional LayerTreeFrameSinkState layer_tree_frame_sink_state = 4;
+    optional ForcedRedrawOnTimeoutState forced_redraw_state = 5;
+  }
+  optional MajorState major_state = 1;
+  // Verified has all values.
+  message MinorState {
+    enum TreePriority {
+      TREE_PRIORITY_UNKNOWN = 0;
+      TREE_PRIORITY_SAME_PRIORITY_FOR_BOTH_TREES = 1;
+      TREE_PRIORITY_SMOOTHNESS_TAKES_PRIORITY = 2;
+      TREE_PRIORITY_NEW_CONTENT_TAKES_PRIORITY = 3;
+    }
+    enum ScrollHandlerState {
+      SCROLL_AFFECTS_SCROLL_HANDLER = 0;
+      SCROLL_DOES_NOT_AFFECT_SCROLL_HANDLER = 1;
+    }
+    optional int32 commit_count = 1;
+    optional int32 current_frame_number = 2;
+    optional int32 last_frame_number_submit_performed = 3;
+    optional int32 last_frame_number_draw_performed = 4;
+    optional int32 last_frame_number_begin_main_frame_sent = 5;
+    optional bool did_draw = 6;
+    optional bool did_send_begin_main_frame_for_current_frame = 7;
+    optional bool did_notify_begin_main_frame_not_expected_until = 8;
+    optional bool did_notify_begin_main_frame_not_expected_soon = 9;
+    optional bool wants_begin_main_frame_not_expected = 10;
+    optional bool did_commit_during_frame = 11;
+    optional bool did_invalidate_layer_tree_frame_sink = 12;
+    optional bool did_perform_impl_side_invalidaion = 13;
+    optional bool did_prepare_tiles = 14;
+    optional int32 consecutive_checkerboard_animations = 15;
+    optional int32 pending_submit_frames = 16;
+    optional int32 submit_frames_with_current_layer_tree_frame_sink = 17;
+    optional bool needs_redraw = 18;
+    optional bool needs_prepare_tiles = 19;
+    optional bool needs_begin_main_frame = 20;
+    optional bool needs_one_begin_impl_frame = 21;
+    optional bool visible = 22;
+    optional bool begin_frame_source_paused = 23;
+    optional bool can_draw = 24;
+    optional bool resourceless_draw = 25;
+    optional bool has_pending_tree = 26;
+    optional bool pending_tree_is_ready_for_activation = 27;
+    optional bool active_tree_needs_first_draw = 28;
+    optional bool active_tree_is_ready_to_draw = 29;
+    optional bool did_create_and_initialize_first_layer_tree_frame_sink = 30;
+    // Represented by a string in the JSON format.
+    optional TreePriority tree_priority = 31;
+    // Represented by a string in the JSON format.
+    optional ScrollHandlerState scroll_handler_state = 32;
+    optional bool critical_begin_main_frame_to_activate_is_fast = 33;
+    optional bool main_thread_missed_last_deadline = 34;
+    optional bool skip_next_begin_main_frame_to_reduce_latency = 35;
+    optional bool video_needs_begin_frames = 36;
+    optional bool defer_begin_main_frame = 37;
+    optional bool last_commit_had_no_updates = 38;
+    optional bool did_draw_in_last_frame = 39;
+    optional bool did_submit_in_last_frame = 40;
+    optional bool needs_impl_side_invalidation = 41;
+    optional bool current_pending_tree_is_impl_side = 42;
+    optional bool previous_pending_tree_was_impl_side = 43;
+    optional bool processing_animation_worklets_for_active_tree = 44;
+    optional bool processing_animation_worklets_for_pending_tree = 45;
+    optional bool processing_paint_worklets_for_pending_tree = 46;
+  }
+  optional MinorState minor_state = 2;
+}
+
+// Verified has all values.
+message BeginFrameArgs {
+  enum BeginFrameArgsType { BEGIN_FRAME_ARGS_TYPE = 0; }
+  // Originally was just a string value of the "type" field in the JSON
+  // dictionary that was always set to "BeginFrameArgs".
+  optional BeginFrameArgsType type = 1;
+  enum BeginFrameArgsSubtype {
+    BEGIN_FRAME_SUBTYPE_INVALID = 0;
+    BEGIN_FRAME_SUBTYPE_NORMAL = 1;
+    BEGIN_FRAME_SUBTYPE_MISSED = 3;
+  }
+  // Originally was a string |subtype| generated from the c++ BeginFrameArgsType
+  // enum.
+  optional BeginFrameArgsSubtype subtype = 2;
+  optional uint64 source_id = 3;
+  optional uint64 sequence_number = 4;
+  optional double frame_time_us = 5;
+  optional double deadline_us = 6;
+  optional double interval_us = 7;
+  optional bool on_critical_path = 8;
+  optional bool animate_only = 9;
+  // Originally was string "created_from" which just string encoded
+  // SourceLocation OR a program counter.
+  oneof created_from {
+    // If we don't have a source location we fall back on the program counter.
+    uint64 program_counter = 10;
+    // The interned SourceLocation.
+    uint64 posted_from_iid = 11;
+    // The SourceLocation that this args was created from.
+    // TODO(nuskos): Eventually we will support interning inside of
+    // TypedArgument TraceEvents and then we shouldn't need this SourceLocation
+    // since we can emit it as part of the InternedData message. When we can
+    // remove this |source_location|.
+    SourceLocation source_location = 12;
+  }
+}
+
+// Verified has all values.
+message BeginImplFrameArgs {
+  optional double updated_at_ms = 1;
+  optional double finished_at_ms = 2;
+  enum State {
+    BEGIN_FRAME_FINISHED = 0;
+    BEGIN_FRAME_USING = 1;
+  }
+  // Stored as the string "FINISHED" or "USING" in the JSON.
+  optional State state = 3;
+  oneof args {
+    // Only set if |state| is BEGIN_FRAME_FINISHED.
+    BeginFrameArgs current_args = 4;
+    // Only set if |state| is BEGIN_FRAME_USING.
+    BeginFrameArgs last_args = 5;
+  }
+  message MajorTimestampsInMs {
+    // In JSON these are 0_interval, 1_now_to_deadline, but proto doesn't
+    // support a number being the first character in an identifier.
+    optional double interval_0 = 1;
+    optional double now_to_deadline_1 = 2;
+    optional double frame_time_to_now_2 = 3;
+    optional double frame_time_to_deadline_3 = 4;
+    optional double now_4 = 5;
+    optional double frame_time_5 = 6;
+    optional double deadline_6 = 7;
+  }
+  optional MajorTimestampsInMs major_time_in_ms = 6;
+}
+
+message BeginFrameObserverState {
+  optional int64 dropped_begin_frame_args = 1;
+  optional BeginFrameArgs last_begin_frame_args = 2;
+}
+
+message BeginFrameSourceState {
+  optional uint32 source_id = 1;
+}
+
+message CompositorTimingHistory {
+  optional double begin_main_frame_queue_critical_estimate_ms = 1;
+  optional double begin_main_frame_queue_not_critical_estimate_ms = 2;
+  optional double begin_main_frame_start_to_ready_to_commit_estimate_ms = 3;
+  optional double commit_to_ready_to_activate_estimate_ms = 4;
+  optional double prepare_tiles_estimate_ms = 5;
+  optional double activate_estimate_ms = 6;
+  optional double draw_estimate_ms = 7;
+}
