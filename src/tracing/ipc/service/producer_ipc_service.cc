@@ -127,8 +127,7 @@ void ProducerIPCService::RegisterDataSource(
     return;
   }
 
-  DataSourceDescriptor dsd;
-  dsd.FromProto(req.data_source_descriptor());
+  const DataSourceDescriptor& dsd = req.data_source_descriptor();
   GetProducerForCurrentRequest()->service_endpoint->RegisterDataSource(dsd);
 
   // RegisterDataSource doesn't expect any meaningful response.
@@ -214,7 +213,7 @@ void ProducerIPCService::UnregisterTraceWriter(
   }
 }
 
-void ProducerIPCService::CommitData(const protos::CommitDataRequest& proto_req,
+void ProducerIPCService::CommitData(const protos::CommitDataRequest& req,
                                     DeferredCommitDataResponse resp) {
   RemoteProducer* producer = GetProducerForCurrentRequest();
   if (!producer) {
@@ -224,8 +223,6 @@ void ProducerIPCService::CommitData(const protos::CommitDataRequest& proto_req,
       resp.Reject();
     return;
   }
-  CommitDataRequest req;
-  req.FromProto(proto_req);
 
   // We don't want to send a response if the client didn't attach a callback to
   // the original request. Doing so would generate unnecessary wakeups and
@@ -357,7 +354,7 @@ void ProducerIPCService::RemoteProducer::SetupDataSource(
   auto cmd = ipc::AsyncResult<protos::GetAsyncCommandResponse>::Create();
   cmd.set_has_more(true);
   cmd->mutable_setup_data_source()->set_new_instance_id(dsid);
-  cfg.ToProto(cmd->mutable_setup_data_source()->mutable_config());
+  *cmd->mutable_setup_data_source()->mutable_config() = cfg;
   async_producer_commands.Resolve(std::move(cmd));
 }
 
@@ -375,7 +372,7 @@ void ProducerIPCService::RemoteProducer::StartDataSource(
   auto cmd = ipc::AsyncResult<protos::GetAsyncCommandResponse>::Create();
   cmd.set_has_more(true);
   cmd->mutable_start_data_source()->set_new_instance_id(dsid);
-  cfg.ToProto(cmd->mutable_start_data_source()->mutable_config());
+  *cmd->mutable_start_data_source()->mutable_config() = cfg;
   async_producer_commands.Resolve(std::move(cmd));
 }
 

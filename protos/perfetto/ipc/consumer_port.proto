@@ -22,7 +22,7 @@ import "protos/perfetto/common/tracing_service_state.proto";
 import "protos/perfetto/common/trace_stats.proto";
 import "protos/perfetto/config/trace_config.proto";
 
-package perfetto.protos;
+package perfetto.protos.ipc;
 
 // IPC interface definition for the consumer port of the tracing service.
 service ConsumerPort {

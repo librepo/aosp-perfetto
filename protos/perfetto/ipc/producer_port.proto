@@ -21,7 +21,7 @@ import "protos/perfetto/common/commit_data_request.proto";
 import "protos/perfetto/config/data_source_config.proto";
 import "protos/perfetto/common/data_source_descriptor.proto";
 
-package perfetto.protos;
+package perfetto.protos.ipc;
 
 // IPC interface definition for the producer port of the tracing service.
 service ProducerPort {

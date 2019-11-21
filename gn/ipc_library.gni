@@ -24,7 +24,7 @@ if (perfetto_root_path == "//") {
 template("ipc_library") {
   proto_library(target_name) {
     perfetto_root_path = invoker.perfetto_root_path
-
+    generate_cc = false
     generate_python = false
     generator_plugin_label =
         "$perfetto_root_path/src/ipc/protoc_plugin:ipc_plugin"

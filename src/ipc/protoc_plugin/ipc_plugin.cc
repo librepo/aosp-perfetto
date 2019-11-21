@@ -134,11 +134,12 @@ void ForEachMethod(const ServiceDescriptor& svc,
   }
 }
 
-void GenerateServiceHeader(const FileDescriptor& file,
+void GenerateServiceHeader(const FileDescriptor&,  // file,
                            const ServiceDescriptor& svc,
                            Printer* printer) {
   printer->Print("\n");
-  std::vector<std::string> namespaces = SplitString(file.package(), ".");
+  std::vector<std::string> namespaces{
+      "perfetto"};  // = SplitString(file.package(), ".");
   for (const std::string& ns : namespaces)
     printer->Print("namespace $ns$ {\n", "ns", ns);
 
@@ -180,12 +181,13 @@ void GenerateServiceHeader(const FileDescriptor& file,
   printer->Print("\n");
 }
 
-void GenerateServiceCpp(const FileDescriptor& file,
+void GenerateServiceCpp(const FileDescriptor&,  // file,
                         const ServiceDescriptor& svc,
                         Printer* printer) {
   printer->Print("\n");
 
-  std::vector<std::string> namespaces = SplitString(file.package(), ".");
+  std::vector<std::string> namespaces{
+      "perfetto"};  // = SplitString(file.package(), ".");
   for (const std::string& ns : namespaces)
     printer->Print("namespace $ns$ {\n", "ns", ns);
 
@@ -256,7 +258,7 @@ bool IPCGenerator::Generate(const FileDescriptor* file,
 
   h_printer.Print(kBanner);
   h_printer.Print("#ifndef $guard$\n#define $guard$\n\n", "guard", guard);
-  h_printer.Print("#include \"$h$\"\n", "h", StripName(*file) + ".pb.h");
+  h_printer.Print("#include \"$h$\"\n", "h", StripName(*file) + ".gen.h");
   h_printer.Print("#include \"perfetto/ext/ipc/deferred.h\"\n");
   h_printer.Print("#include \"perfetto/ext/ipc/service.h\"\n");
   h_printer.Print("#include \"perfetto/ext/ipc/service_descriptor.h\"\n");
