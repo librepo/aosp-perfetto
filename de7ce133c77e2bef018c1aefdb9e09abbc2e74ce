@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d752ab83_d0701684",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T18:50:07Z",
+      "side": 1,
+      "message": "nit: remove extra line",
+      "revId": "de7ce133c77e2bef018c1aefdb9e09abbc2e74ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8dc7efbb_00838499",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T18:50:07Z",
+      "side": 1,
+      "message": "As you say, they will only be either absolute CLOCK_MONOTONIC timestamps or a duration delta. But yeah, best to check which ones are which 😊\n\nYou could do something like \"All non-delta timestamps are absolute CLOCK_MONOTONIC timestamps.\" and suffix those that are deltas with _delta_us (e.g. now_to_deadline_delta_us).\n\nint64 is the way to go for timestamps in our protos. I don\u0027t think we need nanos support here (since no other tracing timestamps in chrome have them), so keeping them micro-second int64s is probably OK.",
+      "parentUuid": "89f5490f_0fa3c601",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97a84380_96180557",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -225,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "b201cf28_4ab52809",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T18:50:07Z",
+      "side": 1,
+      "message": "sg. An alternative is to make these more compact \u0026 about \"this is what happens during JSON conversion\", rather than \"this once was\". For example:\n\n\"Exported to JSON as string.\"\n\nor\n\n\"Exported to JSON as millisecond double.\"\n\nThen I wouldn\u0027t mind if we kept those comments forever :P",
+      "parentUuid": "6e4e1b9d_537c4e54",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 41
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4994b61_71e3eda9",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -272,6 +320,30 @@
     },
     {
       "key": {
+        "uuid": "d55293a1_c27c9630",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T18:50:07Z",
+      "side": 1,
+      "message": "It\u0027s not useful and it\u0027s in the wrong place. It\u0027d have to be part of the SourceLocation message instead (where we already have a TODO to support symbol addresses).\n\nNobody can currently make sense of SourceLocations that are program counters in a chrome trace, so there\u0027s no point exporting them. I\u0027d add this later when we know how and where we want to store them (e.g. we would also need mappings of address ranges to binary modules per process to symbolize). And then there\u0027s the security/privacy issue of \"can we write real memory addresses into a trace?\". Best to leave this problem for the future - it\u0027s easy to add a proto field later 😊",
+      "parentUuid": "368ec85c_5ee094d9",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "feb6fd70_cef4d790",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -307,6 +379,30 @@
       "side": 1,
       "message": "This will change the resulting protos, but we\u0027re already doing that so should be fine.",
       "parentUuid": "feb6fd70_cef4d790",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ce9968c_f98ff62d",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T18:50:07Z",
+      "side": 1,
+      "message": "I\u0027d always go for \"chose a sensible proto data format\" rather than \"make the data format as compatible with existing JSON as possible\" 😊",
+      "parentUuid": "8da9ac2e_88f54f09",
       "range": {
         "startLine": 219,
         "startChar": 10,
