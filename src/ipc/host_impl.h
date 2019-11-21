@@ -30,9 +30,16 @@
 #include "src/ipc/buffered_frame_deserializer.h"
 
 namespace perfetto {
+
+namespace protos {
+namespace gen {
+class IPCFrame;
+}  // namespace gen
+}  // namespace protos
+
 namespace ipc {
 
-class Frame;
+using Frame = ::perfetto::protos::gen::IPCFrame;
 
 class HostImpl : public Host, public base::UnixSocket::EventListener {
  public:
