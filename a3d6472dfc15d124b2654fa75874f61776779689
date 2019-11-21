@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec4906d7_ce688d8c",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c20fc7_469e7b09",
+      "range": {
+        "startLine": 119,
+        "startChar": 25,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c6a2fc2_4ae8cdec",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f1a6bdd_f211cad7",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c6a2fc2_4ae8cdec",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6dc60cfd_1b059c73",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1268c258_1638f842",
+      "range": {
+        "startLine": 154,
+        "startChar": 48,
+        "endLine": 154,
+        "endChar": 64
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03b7efe8_ab0c5be7",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5a56ccd_87f1ba7e",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b7efe8_ab0c5be7",
+      "range": {
+        "startLine": 156,
+        "startChar": 64,
+        "endLine": 156,
+        "endChar": 75
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "09b8ebbf_a8a9912a",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e85263_e6ed94ea",
+      "range": {
+        "startLine": 159,
+        "startChar": 67,
+        "endLine": 159,
+        "endChar": 74
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33b566b8_8ddc0320",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97a802f_746b4fe1",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b566b8_8ddc0320",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a9b9d43a_6cf0d7a7",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f686c79_d2af83b5",
+      "range": {
+        "startLine": 167,
+        "startChar": 31,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c31aedbc_60032987",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 4
@@ -174,6 +342,24 @@
       "writtenOn": "2019-11-20T13:28:42Z",
       "side": 1,
       "message": "break;?\n\nOtherwise if we have both an id constraint and other constraints we\u0027ll end up overriding the current_row_count",
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd365f0_1a91b9b8",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "That\u0027s ok - we actually do still want to collect up the cost of filtering the other constraints and all the remaining constraints won\u0027t change the row_count.",
+      "parentUuid": "c31aedbc_60032987",
       "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "c3bca74e_cf2591ef",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b912ac8e_b80dae2f",
+      "range": {
+        "startLine": 187,
+        "startChar": 12,
+        "endLine": 187,
+        "endChar": 23
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "744e1873_0c07139f",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 4
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "06591d6f_19c79e97",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "744e1873_0c07139f",
+      "range": {
+        "startLine": 192,
+        "startChar": 35,
+        "endLine": 192,
+        "endChar": 42
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5eda7464_807d29c0",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 4
@@ -237,6 +471,30 @@
       "writtenOn": "2019-11-20T13:28:42Z",
       "side": 1,
       "message": "Does this method actually modify the underlying constraints?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 50
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff1d44e_4e810b62",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "No - it\u0027s creating a copy and modifying the copy.",
+      "parentUuid": "5eda7464_807d29c0",
       "range": {
         "startLine": 209,
         "startChar": 0,
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "a306e7ba_815056b5",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "I\u0027ve removed all of this code and moved it to ModifyConstraints in the parent CL. This comment made me realise that we actually do want to change the real constraint set as even the logic in Filter and Sort will want to utilise the filtered down constraint set.",
+      "parentUuid": "918268ed_2e60bc4f",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4552c65c_07810e8c",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 4
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "29ebcdfe_4ee02f28",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4552c65c_07810e8c",
+      "range": {
+        "startLine": 233,
+        "startChar": 32,
+        "endLine": 233,
+        "endChar": 35
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f7a3b57_de743e29",
         "filename": "src/trace_processor/sqlite/sqlite_table.cc",
         "patchSetId": 4
@@ -315,6 +621,30 @@
       "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7fc3ba_db42f9f0",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-21T16:22:56Z",
+      "side": 1,
+      "message": "Debugging artifact",
+      "parentUuid": "9f7a3b57_de743e29",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "a3d6472dfc15d124b2654fa75874f61776779689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
