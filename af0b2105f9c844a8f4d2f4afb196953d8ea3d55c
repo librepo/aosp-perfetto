@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8238aeb6_21f1cf36",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:04:54Z",
+      "side": 1,
+      "message": "yeah, that paragraph above doesn\u0027t make a lot of sense once the code for this is gone in chrome 😊\n\nAlternatively, just mention the link in this CL\u0027s description instead of the source code.\n\nI\u0027d instead put something here like \"These protos and enums were adapted from the corresponding original JSON trace event for the scheduler state. In contrast to the JSON, we use strongly typed enum values instead of strings for many fields, and microsecond-granularity timestamps.\" (see comment below)\n\nThen you can get rid of the myriad of \"These were all milliseconds..\" comments throughout the file. It\u0027s not really that important for the reader of these protos where all this came from (we may just have to keep it in mind when we convert to JSON).",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa94b7ef_ec4042f4",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:04:54Z",
+      "side": 1,
+      "message": "I don\u0027t think these comments are necessary here (see comment above). During JSON conversion, we could convert them back to ms if this turns out to be necessary.\n\nIf you want to mention that timestamp units / field types have changed, I\u0027d put that in a short generic comment at the top of the file.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 79
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46cd3a2f_9aa516eb",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:04:54Z",
+      "side": 1,
+      "message": "why double? Let\u0027s make these uint64 like the other timestamps/durations in the protos. And if we need nano second granularity here, change the unit :)\n\nMore generally, let\u0027s also specify (on a per-field-basis?) whether it\u0027s an absolute timestamp (in CLOCK_MONOTONIC?) or a TimeDelta (duration). It\u0027s not entirely clear to me for some of them :)\n\nSame for the other timestamps/durations below.",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a84380_96180557",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:04:54Z",
+      "side": 1,
+      "message": "might be worth adding \"Next id: x.\" comment to the long messages 😊",
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93fb90d8_6b2697df",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:04:54Z",
+      "side": 1,
+      "message": "same, this comment is probably also not necessary",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 41
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4994b61_71e3eda9",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:04:54Z",
+      "side": 1,
+      "message": "AFAICT BeginFrameArgs only writes the source location in debug builds where we should have more than just a program counter.\n\nEither way, I think we can leave the program counter out for the time being, and maybe later introduce it to SourceLocation once we support symbolizing this.",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb6fd70_cef4d790",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:04:54Z",
+      "side": 1,
+      "message": "TimestampsInUs? (since there don\u0027t seem to be \"minor\" timestamps?)",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc94ebed_06722a22",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-21T16:04:54Z",
+      "side": 1,
+      "message": "nit: timestamps_in_us",
+      "range": {
+        "startLine": 231,
+        "startChar": 31,
+        "endLine": 231,
+        "endChar": 47
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
