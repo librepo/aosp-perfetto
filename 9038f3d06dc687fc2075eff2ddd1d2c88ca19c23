@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88da0f28_072410f2",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-21T12:31:29Z",
+      "side": 1,
+      "message": "Let\u0027s add a code search / repository link to the code that corresponds to this.",
+      "range": {
+        "startLine": 3741,
+        "startChar": 3,
+        "endLine": 3741,
+        "endChar": 12
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc9af02d_1e4e428b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3771,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-21T12:31:29Z",
+      "side": 1,
+      "message": "FWIW I don\u0027t think any tool consumes the JSON format so we don\u0027t need to worry too much about what that looks. If necessary we can change that format slightly too.",
+      "range": {
+        "startLine": 3771,
+        "startChar": 36,
+        "endLine": 3771,
+        "endChar": 47
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f575a077_28c9a3d0",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3775,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-21T12:31:29Z",
+      "side": 1,
+      "message": "I wonder if we should take the opportunity to unify the timestamp units? We\u0027re using at least ms and μs here.",
+      "range": {
+        "startLine": 3775,
+        "startChar": 27,
+        "endLine": 3775,
+        "endChar": 29
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96855327_00d1bc6e",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3883,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-21T12:31:29Z",
+      "side": 1,
+      "message": "Do we need this or should subtype just become this?",
+      "range": {
+        "startLine": 3883,
+        "startChar": 30,
+        "endLine": 3883,
+        "endChar": 34
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a6194d_3f928813",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3911,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-21T12:31:29Z",
+      "side": 1,
+      "message": "Should this be posted_from (or alternatively should posted_from_iid be source_location_iid)?",
+      "range": {
+        "startLine": 3911,
+        "startChar": 19,
+        "endLine": 3911,
+        "endChar": 34
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286e2e81_93d77f89",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3935,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-21T12:31:29Z",
+      "side": 1,
+      "message": "IMO we should just drop these suffixes. If we ultimately display the proto in field order that\u0027s already readable enough.",
+      "range": {
+        "startLine": 3935,
+        "startChar": 28,
+        "endLine": 3935,
+        "endChar": 30
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
