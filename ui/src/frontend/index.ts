@@ -28,12 +28,10 @@ import {
   LogExistsKey
 } from '../common/logs';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
-import {
-  HeapProfileFlamegraphKey
-} from '../tracks/heap_profile_flamegraph/common';
 
 import {maybeShowErrorDialog} from './error_dialog';
 import {
+  CallsiteInfo,
   CounterDetails,
   globals,
   HeapProfileDetails,
@@ -44,11 +42,12 @@ import {
 import {HomePage} from './home_page';
 import {openBufferWithLegacyTraceViewer} from './legacy_trace_viewer';
 import {postMessageHandler} from './post_message_handler';
-import {RecordPage} from './record_page';
-import {updateAvailableAdbDevices} from './record_page';
+import {RecordPage, updateAvailableAdbDevices} from './record_page';
 import {Router} from './router';
 import {CheckHttpRpcConnection} from './rpc_http_dialog';
 import {ViewerPage} from './viewer_page';
+
+
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
@@ -100,8 +99,6 @@ class FrontendApi {
     if ([LogExistsKey, LogBoundsKey, LogEntriesKey].includes(args.id)) {
       const data = globals.trackDataStore.get(LogExistsKey) as LogExists;
       if (data && data.exists) globals.rafScheduler.scheduleFullRedraw();
-    } else if (HeapProfileFlamegraphKey === args.id) {
-      globals.rafScheduler.scheduleFullRedraw();
     } else {
       globals.rafScheduler.scheduleRedraw();
     }
@@ -132,6 +129,17 @@ class FrontendApi {
 
   publishHeapDumpDetails(click: HeapProfileDetails) {
     globals.heapDumpDetails = click;
+    this.redraw();
+  }
+
+  publishHeapProfileFlamegraph(args: {
+    flamegraph: CallsiteInfo[],
+    expandedCallsite?: CallsiteInfo,
+    viewingOption?: string
+  }) {
+    globals.heapDumpDetails.flamegraph = args.flamegraph;
+    globals.heapDumpDetails.expandedCallsite = args.expandedCallsite;
+    globals.heapDumpDetails.viewingOption = args.viewingOption;
     this.redraw();
   }
 

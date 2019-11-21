@@ -17,6 +17,8 @@
  * We use this instead of using |Map| object since it is simpler and faster to
  * serialize for use in postMessage.
  */
+import {CallsiteInfo} from '../frontend/globals';
+
 export interface ObjectById<Class extends{id: string}> { [id: string]: Class; }
 
 export type Timestamped<T> = {
@@ -149,10 +151,13 @@ export interface HeapProfileSelection {
 }
 
 export interface HeapProfileFlamegraph {
-  kind: 'HEAP_PROFILE_FLAMEGRAPH';
+  kind: 'HEAP_PROFILE_FLAMEGRAPH'|'EXPAND_HEAP_PROFILE_FLAMEGRAPH'|
+      'CHANGE_VIEW_HEAP_PROFILE_FLAMEGRAPH';
   id: number;
   upid: number;
   ts: number;
+  expandedCallsite?: CallsiteInfo;
+  viewingOption?: string;
 }
 
 export interface ChromeSliceSelection {

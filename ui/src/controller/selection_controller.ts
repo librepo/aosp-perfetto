@@ -154,13 +154,7 @@ export class SelectionController extends Controller<'main'> {
             ts} and upid = ${upid}`);
     const allocatedNotFreed = allocatedNotFreedMemory.columns[0].longValues![0];
     const startTime = fromNs(ts) - globals.state.traceTime.startSec;
-    return {
-      ts: startTime,
-      allocated,
-      allocatedNotFreed,
-      tsNs: ts,
-      pid,
-    };
+    return {ts: startTime, allocated, allocatedNotFreed, tsNs: ts, pid, upid};
   }
 
   async counterDetails(ts: number, rightTs: number, id: number) {
