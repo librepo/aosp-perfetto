@@ -71,6 +71,12 @@ class GraphicsEventParser {
   const StringId no_layer_name_name_id_;
   const StringId layer_name_key_id_;
   std::array<StringId, 14> event_type_name_ids_;
+  int64_t previous_timestamp = 0;
+  char present_frame[4096];
+  char present_frame_layer[4096];
+  StringId present_event_name_id;
+  base::StringWriter present_frame_name;
+  base::StringWriter present_frame_layer_name;
   // For VulkanMemoryEvent
   std::unordered_map<VulkanMemoryEvent::AllocationScope,
                      int64_t /*counter_value*/,
