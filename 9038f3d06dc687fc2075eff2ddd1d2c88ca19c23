@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "1959a7b1_b1101389",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3935,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-21T13:34:22Z",
+      "side": 1,
+      "message": "Actually done somehow I must have made the change and reverted it.",
+      "parentUuid": "313fe5c2_58252cbe",
+      "range": {
+        "startLine": 3935,
+        "startChar": 28,
+        "endLine": 3935,
+        "endChar": 30
+      },
+      "revId": "9038f3d06dc687fc2075eff2ddd1d2c88ca19c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dcaa39c_a0282a52",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler.proto",
         "patchSetId": 3
