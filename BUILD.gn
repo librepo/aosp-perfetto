@@ -145,6 +145,14 @@ group("default") {
   ]
 }
 
+executable("repro") {
+     deps = [
+      "gn:default_deps",
+      "src/base",
+    ]
+  sources = [ "repro_1.cc", "repro_2.cc" ]
+}
+
 # +----------------------------------------------------------------------------+
 # | Other definitions: root targets that don't belong to any other subdirectory|
 # +----------------------------------------------------------------------------+
