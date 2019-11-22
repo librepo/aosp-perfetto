@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd154e93_a87f94a1",
+        "filename": "ui/src/tracks/heap_profile_flamegraph/controller_unittest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 0,
+      "message": "We still want these tests right? Just moved to work with the new code",
+      "revId": "f4c59418b30559a04b5f934db91afa752479383b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

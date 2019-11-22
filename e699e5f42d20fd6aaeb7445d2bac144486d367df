@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d7e426_c5c63a0a",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "Is this no longer used now?",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80fbb399_e27187b7",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "nit - remove",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d515f41_f99bb9c7",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "Do you need these kinds? Can\u0027t you just tell whether you need to expand a callsite by if expandedCallsite is set and same for viewingOption",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 164,
+        "endChar": 44
+      },
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c4fd46_defbd0be",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "Just a note that this is probably a good todo to fix in your last week :)",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fafde357_ac3b09ca",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "Why do you need the pid and the upid?",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39f04e2c_ac282eaa",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "Give this a name - headerHeight?",
+      "range": {
+        "startLine": 53,
+        "startChar": 66,
+        "endLine": 53,
+        "endChar": 68
+      },
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd62790e_971830f8",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "const flamegraphData \u003d (data.flamegraph \u003d\u003d\u003d undefined) ? [] : data.flamegraph;\nMight allow below to be simplified",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e208ae_96ce4211",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "delete commented out code?",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f6ffc4_64d0c1d9",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-22T11:09:47Z",
+      "side": 1,
+      "message": "Why 50+5?",
+      "range": {
+        "startLine": 172,
+        "startChar": 58,
+        "endLine": 172,
+        "endChar": 64
+      },
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
