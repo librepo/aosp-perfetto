@@ -126,6 +126,18 @@ if (perfetto_build_standalone) {
   ]
 }
 
+executable("perf_event_test") {
+  deps = [
+    "gn:default_deps",
+    "src/base",
+  ]
+  sources = [
+    "perf_event_test.cc",
+  ]
+}
+
+all_targets += [ ":perf_event_test" ]
+
 group("all") {
   testonly = true  # allow to build also test targets
   deps = all_targets
