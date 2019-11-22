@@ -22,6 +22,30 @@
       "revId": "f7b7af94e2af82986449fdd2c38da4531cf58f70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15862c31_4920b02b",
+        "filename": "test/trace_processor/b120605557.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-22T17:32:40Z",
+      "side": 1,
+      "message": "Removed. This tests all counter events which do not have null tracks (i.e. all valid counter events)",
+      "parentUuid": "68d9a78b_66254d3a",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 11
+      },
+      "revId": "f7b7af94e2af82986449fdd2c38da4531cf58f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
