@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e482f912_32c21678",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-22T11:41:22Z",
+      "side": 1,
+      "message": "This is a great question. I think debug annotations are a core feature of TrackEvent, and therefore we should have some kind of API for them. Also, pragmatically we need a compatibility layer between old style TRACE_EVENTs and these, and that means we need some way to map TracedValue into debug annotations (ideally without a huge amount of binary overhead at the call sites).\n\nNow, on the other hand we definitely want to guide folks toward protos in the long term, so we should probably position debug annotations more explicitly a debugging-only feature.\n\nEdit: we had a quick chat with Primiano about this. Turns out V8 only uses TracedValues through the JSON-only backdoor (legacy_json_value). Given this, I don\u0027t think we want to implement general structured annotation support in TrackEvent, but instead either 1) as a separate legacy helper, or 2) by adapting the code in V8 and Chrome to serialize the annotations through a \"backdoor\" in TrackEvent (i.e., some kind of adapter that can accept serialized DebugAnnotation bytes).\n\nI think (2) probably makes more sense since TracedValue code already lives in both V8 and Chrome. I\u0027ll poke around a bit to see what that would look like.",
+      "parentUuid": "1b4daf8e_057b78f4",
+      "range": {
+        "startLine": 123,
+        "startChar": 21,
+        "endLine": 123,
+        "endChar": 57
+      },
+      "revId": "74ee9dc654e85b97f0a565ac8b6964f17dc79385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "535132e1_bc6b7bc2",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 3
@@ -62,6 +86,24 @@
       "revId": "74ee9dc654e85b97f0a565ac8b6964f17dc79385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b925e96c_732e605e",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-22T11:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "535132e1_bc6b7bc2",
+      "revId": "74ee9dc654e85b97f0a565ac8b6964f17dc79385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
