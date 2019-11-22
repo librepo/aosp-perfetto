@@ -60,13 +60,14 @@ DROP VIEW IF EXISTS oom_score_span;
 
 CREATE VIEW oom_score_span AS
 SELECT
-  ts,
-  LEAD(ts, 1, (SELECT end_ts + 1 FROM trace_bounds))
-    OVER(PARTITION BY counter_id ORDER BY ts) - ts AS dur,
-  ref AS upid,
-  CAST(value AS INT) AS oom_score_val
-FROM counters
-WHERE name = 'oom_score_adj' AND ref IS NOT NULL;
+  c.ts,
+  LEAD(c.ts, 1, (SELECT end_ts + 1 FROM trace_bounds))
+    OVER(PARTITION BY t.id ORDER BY c.ts) - c.ts AS dur,
+  t.upid,
+  CAST(c.value AS INT) AS oom_score_val
+FROM counter c
+INNER JOIN process_counter_track t on c.track_id = t.id
+WHERE t.name = 'oom_score_adj';
 
 DROP TABLE IF EXISTS anon_rss_by_oom_span;
 
