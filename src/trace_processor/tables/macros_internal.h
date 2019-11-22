@@ -159,7 +159,8 @@ class MacroTable : public Table {
 #define PERFETTO_TP_ROW_DEFINITION(type, name, ...) type name = {};
 
 // Used to generate an equality implementation on Table::Row.
-#define PERFETTO_TP_ROW_EQUALS(type, name, ...) other.name == name&&
+#define PERFETTO_TP_ROW_EQUALS(type, name, ...) \
+  std::equal_to<type>()(other.name, name)&&
 
 // Defines the parent row field in Insert.
 #define PERFETTO_TP_PARENT_ROW_INSERT(type, name, ...) row.name,
