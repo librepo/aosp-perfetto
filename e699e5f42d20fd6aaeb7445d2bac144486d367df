@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23aa9d9e_f3c7b9e2",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d7e426_c5c63a0a",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80fbb399_e27187b7",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc6691a_ef830c63",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80fbb399_e27187b7",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "70e5787c_aac0b1da",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d515f41_f99bb9c7",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 164,
+        "endChar": 44
+      },
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f196f649_dbd4e8cd",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d515f41_f99bb9c7",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 164,
+        "endChar": 44
+      },
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18c4fd46_defbd0be",
         "filename": "ui/src/controller/heap_profile_controller.ts",
         "patchSetId": 7
@@ -76,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "3a856f81_e4742fd1",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Sounds good, thanks!",
+      "parentUuid": "18c4fd46_defbd0be",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fafde357_ac3b09ca",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 7
@@ -87,6 +189,24 @@
       "writtenOn": "2019-11-22T11:09:47Z",
       "side": 1,
       "message": "Why do you need the pid and the upid?",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "470b4f64_a1c279b1",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Pid is for downloading heap profile and upid for quering db for flamegraph. Do you think that I should change it, to find pid after we click on the button?",
+      "parentUuid": "fafde357_ac3b09ca",
       "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -116,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "90554239_039e80b1",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f04e2c_ac282eaa",
+      "range": {
+        "startLine": 53,
+        "startChar": 66,
+        "endLine": 53,
+        "endChar": 68
+      },
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd62790e_971830f8",
         "filename": "ui/src/frontend/heap_profile_panel.ts",
         "patchSetId": 7
@@ -133,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "9e49198d_606af1da",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd62790e_971830f8",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25e208ae_96ce4211",
         "filename": "ui/src/frontend/heap_profile_panel.ts",
         "patchSetId": 7
@@ -147,6 +309,24 @@
       "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2fb9868_2f64b5e1",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e208ae_96ce4211",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -170,6 +350,30 @@
       "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81279493_1ecac3c7",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-22T15:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47f6ffc4_64d0c1d9",
+      "range": {
+        "startLine": 172,
+        "startChar": 58,
+        "endLine": 172,
+        "endChar": 64
+      },
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
