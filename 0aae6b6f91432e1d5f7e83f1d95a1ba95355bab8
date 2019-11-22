@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a42993f_07ecd082",
+        "filename": "src/profiling/deobfuscator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-22T13:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e381bc3b_4f571897",
+      "range": {
+        "startLine": 140,
+        "startChar": 21,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b63f4641_94ed9247",
         "filename": "tools/trace_to_text/deobfuscate_profile.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e040669_d0069ad5",
+        "filename": "tools/trace_to_text/deobfuscate_profile.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-22T13:09:15Z",
+      "side": 1,
+      "message": "I don\u0027t see how I can get around specifying \u0026n? The manpage does not say you can pass NULL instead.\n\nMoved free out of the loop to let getline reuse the buffer.\n\nWe tend to avoid streams due to binary size concerns.",
+      "parentUuid": "b63f4641_94ed9247",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "75a195bb_4ba8ba4b",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-22T13:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48a8b6cd_3b1cd93b",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 51
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f280e14b_40bf4b54",
         "filename": "tools/trace_to_text/utils.cc",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e82b511_bfe26c0a",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-22T13:09:15Z",
+      "side": 1,
+      "message": "Done.\n\nI think the Optional is more explicit and this does not require high performance.",
+      "parentUuid": "f280e14b_40bf4b54",
+      "range": {
+        "startLine": 221,
+        "startChar": 28,
+        "endLine": 221,
+        "endChar": 50
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "44a546c5_24304c2f",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-22T13:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ce50596_4a466813",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 15
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8bd6731_bb174d8d",
         "filename": "tools/trace_to_text/utils.h",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a10a0ae2_114e03a2",
+        "filename": "tools/trace_to_text/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-22T13:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8bd6731_bb174d8d",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "0aae6b6f91432e1d5f7e83f1d95a1ba95355bab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
