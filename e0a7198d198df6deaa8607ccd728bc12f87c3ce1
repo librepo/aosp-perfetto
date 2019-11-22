@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f11f50d_36ca7475",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-22T16:39:30Z",
+      "side": 1,
+      "message": "not actionable: noting that this will end up always writing the message (so on Windows, it\u0027ll be set but empty). The difference shouldn\u0027t matter in practice though.",
+      "range": {
+        "startLine": 2310,
+        "startChar": 2,
+        "endLine": 2310,
+        "endChar": 39
+      },
+      "revId": "e0a7198d198df6deaa8607ccd728bc12f87c3ce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
