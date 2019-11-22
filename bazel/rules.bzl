@@ -88,6 +88,7 @@ def perfetto_cc_protozero_library(name, deps, **kwargs):
         deps = deps,
         suffix = "pbzero",
         plugin = PERFETTO_CONFIG.root + ":protozero_plugin",
+        wrapper_namespace = "pbzero",
         protoc = PERFETTO_CONFIG.deps.protoc[0],
         root = PERFETTO_CONFIG.root,
     )
@@ -115,12 +116,16 @@ def perfetto_cc_ipc_library(name, deps, **kwargs):
     # Takes care of generating .pb.{cc,h}.
     perfetto_cc_proto_library(name = name + "_pb", deps = deps)
 
+    # Generates the .gen.{cc,h} files.
+    perfetto_cc_protocpp_library(name = name + "_gen", deps = deps)
+
     # Generates .ipc.{cc,h}.
     proto_gen(
         name = name + "_src",
         deps = deps,
         suffix = "ipc",
         plugin = PERFETTO_CONFIG.root + ":ipc_plugin",
+        wrapper_namespace = "gen",
         protoc = PERFETTO_CONFIG.deps.protoc[0],
         root = PERFETTO_CONFIG.root,
     )
@@ -136,13 +141,10 @@ def perfetto_cc_ipc_library(name, deps, **kwargs):
         srcs = [":" + name + "_src"],
         hdrs = [":" + name + "_h"],
         deps = [
-            ":" + name + "_pb",
-
+            ":" + name + "_gen",
             # Generated .ipc.{cc,h} depend on this.
             PERFETTO_CONFIG.root + ":perfetto_ipc",
-
-            # Generated .pb.{cc,h} depend on this.
-        ] + PERFETTO_CONFIG.deps.protobuf_lite,
+        ],
         **kwargs
     )
 
@@ -171,6 +173,7 @@ def perfetto_cc_protocpp_library(name, deps, **kwargs):
         deps = _proto_deps,
         suffix = "gen",
         plugin = PERFETTO_CONFIG.root + ":cppgen_plugin",
+        wrapper_namespace = "gen",
         protoc = PERFETTO_CONFIG.deps.protoc[0],
         root = PERFETTO_CONFIG.root,
     )
