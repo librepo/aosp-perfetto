@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/proto/graphics_event_module.h"
+#include "perfetto/ext/tracing/core/trace_packet.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -28,6 +29,7 @@ GraphicsEventModule::GraphicsEventModule(TraceProcessorContext* context)
   RegisterForField(TracePacket::kGpuLogFieldNumber, context);
   RegisterForField(TracePacket::kGraphicsFrameEventFieldNumber, context);
   RegisterForField(TracePacket::kVulkanMemoryEventFieldNumber, context);
+  RegisterForField(TracePacket::kVulkanApiEventFieldNumber, context);
 }
 
 GraphicsEventModule::~GraphicsEventModule() = default;
@@ -54,6 +56,9 @@ void GraphicsEventModule::ParsePacket(const TracePacket::Decoder& decoder,
       parser_.ParseVulkanMemoryEvent(ttp.packet_sequence_state,
                                      ttp.packet_sequence_state_generation,
                                      decoder.vulkan_memory_event());
+      return;
+    case TracePacket::kVulkanApiEventFieldNumber:
+      parser_.ParseVulkanApiEvent(decoder.vulkan_api_event());
       return;
   }
 }
