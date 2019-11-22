@@ -28,7 +28,10 @@ perfetto_proto_library("@TYPE@") {
 # This needs to be split from the above because of the {common,config} deps,
 # which don't affect .ipc.{cc,h} generation.
 perfetto_proto_library("@TYPE@") {
-  proto_generators = [ "lite" ]  # TODO(primiano): remove in next CLs.
+  proto_generators = [
+    "zero",
+    "cpp",
+  ]
   deps = [
     "../common:@TYPE@",
     "../config:@TYPE@",
