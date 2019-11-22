@@ -46,6 +46,30 @@
       "revId": "e0a7198d198df6deaa8607ccd728bc12f87c3ce1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ad27a1e_907d4069",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-11-22T16:52:42Z",
+      "side": 1,
+      "message": "I think this version is fine (hence \"non actionable\"), just wanted to highlight the small side-effect for informational purposes.",
+      "parentUuid": "568be18d_97c027a2",
+      "range": {
+        "startLine": 2310,
+        "startChar": 2,
+        "endLine": 2310,
+        "endChar": 39
+      },
+      "revId": "e0a7198d198df6deaa8607ccd728bc12f87c3ce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
