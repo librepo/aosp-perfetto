@@ -101,7 +101,9 @@ class GraphicsEventParser {
   const StringId log_message_id_;
   std::array<StringId, 7> log_severity_ids_;
   // For Vulkan events.
-  std::unordered_map<uint64_t, ::protozero::ConstChars> debug_marker_names_;
+  std::unordered_map<int32_t,
+                     std::unordered_map<uint64_t, ::protozero::ConstChars>>
+      debug_marker_names_;
 };
 }  // namespace trace_processor
 }  // namespace perfetto

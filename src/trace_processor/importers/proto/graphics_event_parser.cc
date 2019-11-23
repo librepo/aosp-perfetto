@@ -21,6 +21,7 @@
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/slice_tracker.h"
+#include "src/trace_processor/timestamped_trace_piece.h"
 #include "src/trace_processor/trace_processor_context.h"
 #include "src/trace_processor/track_tracker.h"
 
@@ -35,6 +36,159 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+namespace {
+
+// https://www.khronos.org/registry/vulkan/specs/1.1-extensions/man/html/VkObjectType.html
+typedef enum VkObjectType {
+  VK_OBJECT_TYPE_UNKNOWN = 0,
+  VK_OBJECT_TYPE_INSTANCE = 1,
+  VK_OBJECT_TYPE_PHYSICAL_DEVICE = 2,
+  VK_OBJECT_TYPE_DEVICE = 3,
+  VK_OBJECT_TYPE_QUEUE = 4,
+  VK_OBJECT_TYPE_SEMAPHORE = 5,
+  VK_OBJECT_TYPE_COMMAND_BUFFER = 6,
+  VK_OBJECT_TYPE_FENCE = 7,
+  VK_OBJECT_TYPE_DEVICE_MEMORY = 8,
+  VK_OBJECT_TYPE_BUFFER = 9,
+  VK_OBJECT_TYPE_IMAGE = 10,
+  VK_OBJECT_TYPE_EVENT = 11,
+  VK_OBJECT_TYPE_QUERY_POOL = 12,
+  VK_OBJECT_TYPE_BUFFER_VIEW = 13,
+  VK_OBJECT_TYPE_IMAGE_VIEW = 14,
+  VK_OBJECT_TYPE_SHADER_MODULE = 15,
+  VK_OBJECT_TYPE_PIPELINE_CACHE = 16,
+  VK_OBJECT_TYPE_PIPELINE_LAYOUT = 17,
+  VK_OBJECT_TYPE_RENDER_PASS = 18,
+  VK_OBJECT_TYPE_PIPELINE = 19,
+  VK_OBJECT_TYPE_DESCRIPTOR_SET_LAYOUT = 20,
+  VK_OBJECT_TYPE_SAMPLER = 21,
+  VK_OBJECT_TYPE_DESCRIPTOR_POOL = 22,
+  VK_OBJECT_TYPE_DESCRIPTOR_SET = 23,
+  VK_OBJECT_TYPE_FRAMEBUFFER = 24,
+  VK_OBJECT_TYPE_COMMAND_POOL = 25,
+  VK_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION = 1000156000,
+  VK_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE = 1000085000,
+  VK_OBJECT_TYPE_SURFACE_KHR = 1000000000,
+  VK_OBJECT_TYPE_SWAPCHAIN_KHR = 1000001000,
+  VK_OBJECT_TYPE_DISPLAY_KHR = 1000002000,
+  VK_OBJECT_TYPE_DISPLAY_MODE_KHR = 1000002001,
+  VK_OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT = 1000011000,
+  VK_OBJECT_TYPE_OBJECT_TABLE_NVX = 1000086000,
+  VK_OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NVX = 1000086001,
+  VK_OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT = 1000128000,
+  VK_OBJECT_TYPE_VALIDATION_CACHE_EXT = 1000160000,
+  VK_OBJECT_TYPE_ACCELERATION_STRUCTURE_NV = 1000165000,
+  VK_OBJECT_TYPE_PERFORMANCE_CONFIGURATION_INTEL = 1000210000,
+  VK_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR =
+      VK_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE,
+  VK_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION_KHR =
+      VK_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION,
+  VK_OBJECT_TYPE_MAX_ENUM = 0x7FFFFFFF
+} VkObjectType;
+
+// https://www.khronos.org/registry/vulkan/specs/1.1-extensions/man/html/VkDebugReportObjectTypeEXT.html
+// VkObjectType is a superset of VkDebugReportObjectTypeEXT.
+typedef enum VkDebugReportObjectTypeEXT {
+  VK_DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT = 0,
+  VK_DEBUG_REPORT_OBJECT_TYPE_INSTANCE_EXT = 1,
+  VK_DEBUG_REPORT_OBJECT_TYPE_PHYSICAL_DEVICE_EXT = 2,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DEVICE_EXT = 3,
+  VK_DEBUG_REPORT_OBJECT_TYPE_QUEUE_EXT = 4,
+  VK_DEBUG_REPORT_OBJECT_TYPE_SEMAPHORE_EXT = 5,
+  VK_DEBUG_REPORT_OBJECT_TYPE_COMMAND_BUFFER_EXT = 6,
+  VK_DEBUG_REPORT_OBJECT_TYPE_FENCE_EXT = 7,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DEVICE_MEMORY_EXT = 8,
+  VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_EXT = 9,
+  VK_DEBUG_REPORT_OBJECT_TYPE_IMAGE_EXT = 10,
+  VK_DEBUG_REPORT_OBJECT_TYPE_EVENT_EXT = 11,
+  VK_DEBUG_REPORT_OBJECT_TYPE_QUERY_POOL_EXT = 12,
+  VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_VIEW_EXT = 13,
+  VK_DEBUG_REPORT_OBJECT_TYPE_IMAGE_VIEW_EXT = 14,
+  VK_DEBUG_REPORT_OBJECT_TYPE_SHADER_MODULE_EXT = 15,
+  VK_DEBUG_REPORT_OBJECT_TYPE_PIPELINE_CACHE_EXT = 16,
+  VK_DEBUG_REPORT_OBJECT_TYPE_PIPELINE_LAYOUT_EXT = 17,
+  VK_DEBUG_REPORT_OBJECT_TYPE_RENDER_PASS_EXT = 18,
+  VK_DEBUG_REPORT_OBJECT_TYPE_PIPELINE_EXT = 19,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_SET_LAYOUT_EXT = 20,
+  VK_DEBUG_REPORT_OBJECT_TYPE_SAMPLER_EXT = 21,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_POOL_EXT = 22,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_SET_EXT = 23,
+  VK_DEBUG_REPORT_OBJECT_TYPE_FRAMEBUFFER_EXT = 24,
+  VK_DEBUG_REPORT_OBJECT_TYPE_COMMAND_POOL_EXT = 25,
+  VK_DEBUG_REPORT_OBJECT_TYPE_SURFACE_KHR_EXT = 26,
+  VK_DEBUG_REPORT_OBJECT_TYPE_SWAPCHAIN_KHR_EXT = 27,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT_EXT = 28,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DISPLAY_KHR_EXT = 29,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DISPLAY_MODE_KHR_EXT = 30,
+  VK_DEBUG_REPORT_OBJECT_TYPE_OBJECT_TABLE_NVX_EXT = 31,
+  VK_DEBUG_REPORT_OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NVX_EXT = 32,
+  VK_DEBUG_REPORT_OBJECT_TYPE_VALIDATION_CACHE_EXT_EXT = 33,
+  VK_DEBUG_REPORT_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION_EXT = 1000156000,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_EXT = 1000085000,
+  VK_DEBUG_REPORT_OBJECT_TYPE_ACCELERATION_STRUCTURE_NV_EXT = 1000165000,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DEBUG_REPORT_EXT =
+      VK_DEBUG_REPORT_OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT_EXT,
+  VK_DEBUG_REPORT_OBJECT_TYPE_VALIDATION_CACHE_EXT =
+      VK_DEBUG_REPORT_OBJECT_TYPE_VALIDATION_CACHE_EXT_EXT,
+  VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR_EXT =
+      VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_EXT,
+  VK_DEBUG_REPORT_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION_KHR_EXT =
+      VK_DEBUG_REPORT_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION_EXT,
+  VK_DEBUG_REPORT_OBJECT_TYPE_MAX_ENUM_EXT = 0x7FFFFFFF
+} VkDebugReportObjectTypeEXT;
+
+// Maps VkDebugReportObjectTypeEXT to VkObjectType.
+int32_t GetVkObjectType(int32_t vk_debug_report_object_type) {
+#define CASE(OBJ)                               \
+  case VK_DEBUG_REPORT_OBJECT_TYPE_##OBJ##_EXT: \
+    return VK_OBJECT_TYPE_##OBJ
+
+  switch (vk_debug_report_object_type) {
+    CASE(UNKNOWN);
+    CASE(INSTANCE);
+    CASE(PHYSICAL_DEVICE);
+    CASE(DEVICE);
+    CASE(QUEUE);
+    CASE(SEMAPHORE);
+    CASE(COMMAND_BUFFER);
+    CASE(FENCE);
+    CASE(DEVICE_MEMORY);
+    CASE(BUFFER);
+    CASE(IMAGE);
+    CASE(EVENT);
+    CASE(QUERY_POOL);
+    CASE(BUFFER_VIEW);
+    CASE(IMAGE_VIEW);
+    CASE(SHADER_MODULE);
+    CASE(PIPELINE_CACHE);
+    CASE(PIPELINE_LAYOUT);
+    CASE(RENDER_PASS);
+    CASE(PIPELINE);
+    CASE(DESCRIPTOR_SET_LAYOUT);
+    CASE(SAMPLER);
+    CASE(DESCRIPTOR_POOL);
+    CASE(DESCRIPTOR_SET);
+    CASE(FRAMEBUFFER);
+    CASE(COMMAND_POOL);
+    CASE(SURFACE_KHR);
+    CASE(SWAPCHAIN_KHR);
+    CASE(DEBUG_REPORT_CALLBACK_EXT);
+    CASE(DISPLAY_KHR);
+    CASE(DISPLAY_MODE_KHR);
+    CASE(OBJECT_TABLE_NVX);
+    CASE(INDIRECT_COMMANDS_LAYOUT_NVX);
+    CASE(VALIDATION_CACHE_EXT);
+    CASE(SAMPLER_YCBCR_CONVERSION);
+    CASE(DESCRIPTOR_UPDATE_TEMPLATE);
+    CASE(ACCELERATION_STRUCTURE_NV);
+    default:
+      return VK_OBJECT_TYPE_UNKNOWN;
+  }
+#undef CASE
+}
+
+}  // end anonymous namespace
 
 GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
     : context_(context),
@@ -185,10 +339,12 @@ const StringId GraphicsEventParser::GetFullStageName(
     char buffer[256];
     base::StringWriter str_writer(buffer, sizeof(buffer));
     str_writer.AppendString(context_->storage->GetString(stage_name));
+    auto framebuffer_names =
+        debug_marker_names_[static_cast<int32_t>(VK_OBJECT_TYPE_FRAMEBUFFER)];
     auto debug_marker_name =
-        debug_marker_names_.find(event.render_target_handle());
+        framebuffer_names.find(event.render_target_handle());
     str_writer.AppendChar('[');
-    if (debug_marker_name == debug_marker_names_.end()) {
+    if (debug_marker_name == framebuffer_names.end()) {
       str_writer.AppendLiteral("0x");
       str_writer.AppendHexInt(event.render_target_handle());
     } else {
@@ -557,10 +713,17 @@ void GraphicsEventParser::ParseGpuLog(int64_t ts, ConstBytes blob) {
 
 void GraphicsEventParser::ParseVulkanApiEvent(ConstBytes blob) {
   protos::pbzero::VulkanApiEvent::Decoder vk_event(blob.data, blob.size);
-  if (vk_event.has_vk_debug_utils_object_name()) {
-    protos::pbzero::VulkanApiEvent_VkDebugUtilsObjectName::Decoder event(
-        vk_event.vk_debug_utils_object_name());
-    debug_marker_names_[event.object()] = event.object_name();
+  if (vk_event.has_vk_set_debug_utils_object_name_ext()) {
+    protos::pbzero::VulkanApiEvent_VkSetDebugUtilsObjectNameEXT::Decoder event(
+        vk_event.vk_set_debug_utils_object_name_ext());
+    debug_marker_names_[event.object_type()][event.object_handle()] =
+        event.object_name();
+  }
+  if (vk_event.has_vk_debug_marker_set_object_name_ext()) {
+    protos::pbzero::VulkanApiEvent_VkDebugMarkerSetObjectNameEXT::Decoder event(
+        vk_event.vk_debug_marker_set_object_name_ext());
+    auto vk_object_type = GetVkObjectType(event.object_type());
+    debug_marker_names_[vk_object_type][event.object()] = event.object_name();
   }
 }
 
