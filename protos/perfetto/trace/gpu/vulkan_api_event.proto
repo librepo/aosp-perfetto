@@ -21,14 +21,31 @@ package perfetto.protos;
 
 // Message for recording the Vulkan call.
 message VulkanApiEvent {
-  oneof event { VkDebugUtilsObjectName vk_debug_utils_object_name = 1; }
+  oneof event {
+    VkSetDebugUtilsObjectNameEXT vk_set_debug_utils_object_name_ext = 1;
+    VkDebugMarkerSetObjectNameEXT vk_debug_marker_set_object_name_ext = 2;
+  }
 
-  // For recording vkSetDebugUtilsObjectNameEXT and
-  // vkDebugMarkerSetObjectNameEXT
-  message VkDebugUtilsObjectName {
+  // For recording VkSetDebugUtilsObjectNameEXT
+  message VkSetDebugUtilsObjectNameEXT {
     optional int32 pid = 1;
     optional uint64 vk_device = 2;
-    optional uint64 object = 3;
-    optional string object_name = 4;
+    // VkObjectType.  Value must match
+    // https://www.khronos.org/registry/vulkan/specs/1.1-extensions/man/html/VkObjectType.html.
+    optional int32 object_type = 3;
+    optional uint64 object_handle = 4;
+    optional string object_name = 5;
+  }
+
+  // For recording VkDebugMarkerSetObjectNameEXT.  This is similar to
+  // VkSetDebugUtilsObjectNameEXT, but object type has different meaning.
+  message VkDebugMarkerSetObjectNameEXT {
+    optional int32 pid = 1;
+    optional uint64 vk_device = 2;
+    // VkDebugReportObjectTypeEXT.  Value must match
+    // https://www.khronos.org/registry/vulkan/specs/1.1-extensions/man/html/VkDebugReportObjectTypeEXT.html.
+    optional int32 object_type = 3;
+    optional uint64 object = 4;
+    optional string object_name = 5;
   }
 }
