@@ -184,9 +184,11 @@ class TraceViewer implements m.ClassComponent {
         return onTimeRangeBoundary(currentPx) !== null;
       },
       onDrag: (
-          dragStartPx: number,
-          prevPx: number,
-          currentPx: number,
+          dragStartX: number,
+          dragStartY: number,
+          prevX: number,
+          currentX: number,
+          currentY: number,
           editing: boolean) => {
         const traceTime = globals.state.traceTime;
         const scale = frontendLocalState.timeScale;
@@ -195,23 +197,33 @@ class TraceViewer implements m.ClassComponent {
           const startSec = frontendLocalState.selectedTimeRange.startSec;
           const endSec = frontendLocalState.selectedTimeRange.endSec;
           if (startSec !== undefined && endSec !== undefined) {
-            const newTime = scale.pxToTime(currentPx - TRACK_SHELL_WIDTH);
+            const newTime = scale.pxToTime(currentX - TRACK_SHELL_WIDTH);
             // Have to check again for when one boundary crosses over the other.
-            const curBoundary = onTimeRangeBoundary(prevPx);
+            const curBoundary = onTimeRangeBoundary(prevX);
             if (curBoundary == null) return;
             const keepTime = curBoundary === 'START' ? endSec : startSec;
-            frontendLocalState.selectTimeRange(
-                Math.max(Math.min(keepTime, newTime), traceTime.startSec),
-                Math.min(Math.max(keepTime, newTime), traceTime.endSec));
+            frontendLocalState.selectTimeRange({
+              startSec:
+                  Math.max(Math.min(keepTime, newTime), traceTime.startSec),
+              endSec: Math.min(Math.max(keepTime, newTime), traceTime.endSec)
+            });
           }
         } else {
+          if (dragStartX === prevX) {
+            console.log('started drag');
+            globals.frontendLocalState.dragging = true;
+            globals.frontendLocalState.selectTimeRange({startY: dragStartY});
+          }
           frontendLocalState.setShowTimeSelectPreview(false);
-          const dragStartTime = scale.pxToTime(dragStartPx - TRACK_SHELL_WIDTH);
-          const dragEndTime = scale.pxToTime(currentPx - TRACK_SHELL_WIDTH);
-          frontendLocalState.selectTimeRange(
-              Math.max(
-                  Math.min(dragStartTime, dragEndTime), traceTime.startSec),
-              Math.min(Math.max(dragStartTime, dragEndTime), traceTime.endSec));
+          const dragStartTime = scale.pxToTime(dragStartX - TRACK_SHELL_WIDTH);
+          const dragEndTime = scale.pxToTime(currentX - TRACK_SHELL_WIDTH);
+          frontendLocalState.selectTimeRange({
+            startSec: Math.max(
+                Math.min(dragStartTime, dragEndTime), traceTime.startSec),
+            endSec: Math.min(
+                Math.max(dragStartTime, dragEndTime), traceTime.endSec),
+            endY: currentY
+          });
         }
         globals.rafScheduler.scheduleRedraw();
       }

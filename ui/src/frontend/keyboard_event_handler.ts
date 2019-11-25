@@ -80,7 +80,8 @@ function findTimeRangeOfSelection() {
 function selectSliceSpan() {
   const range = findTimeRangeOfSelection();
   if (range.startTs !== -1 && range.endTs !== -1) {
-    globals.frontendLocalState.selectTimeRange(range.startTs, range.endTs);
+    globals.frontendLocalState.selectTimeRange(
+        {startSec: range.startTs, endSec: range.endTs});
   }
 }
 

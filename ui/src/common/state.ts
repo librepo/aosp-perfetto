@@ -29,8 +29,14 @@ export type OmniboxState =
 export type VisibleState =
     Timestamped<{startSec: number; endSec: number; resolution: number;}>;
 
-export type SelectedTimeRange =
-    Timestamped<{startSec?: number; endSec?: number;}>;
+export type TimestampedTimeRange = Timestamped<TimeRange>;
+export interface TimeRange {
+  startSec?: number;
+  endSec?: number;
+  startY?: number;
+  endY?: number;
+  tracks?: string[];
+}
 
 export const MAX_TIME = 180;
 
@@ -108,7 +114,7 @@ export interface TraceTime {
 export interface FrontendLocalState {
   omniboxState: OmniboxState;
   visibleState: VisibleState;
-  selectedTimeRange: SelectedTimeRange;
+  selectedTimeRange: TimestampedTimeRange;
 }
 
 export interface Status {

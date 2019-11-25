@@ -41,6 +41,8 @@ function drawVerticalLine(ctx: CanvasRenderingContext2D,
     ctx.lineWidth = prevLineWidth;
 }
 
+// This draws two shaded rectangles outside of the area of interest. Effectivly
+// highlighting an area by colouring/darkening the outside areas.
 export function drawVerticalSelection(
     ctx: CanvasRenderingContext2D,
     timeScale: TimeScale,
