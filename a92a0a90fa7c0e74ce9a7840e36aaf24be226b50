@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2feb11c8_18276232",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-25T16:29:08Z",
+      "side": 1,
+      "message": "should be const? ditto for the other one",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 69
+      },
+      "revId": "a92a0a90fa7c0e74ce9a7840e36aaf24be226b50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
