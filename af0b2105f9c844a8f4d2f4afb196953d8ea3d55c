@@ -321,6 +321,30 @@
     },
     {
       "key": {
+        "uuid": "029c2a98_21674fd2",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-25T20:26:03Z",
+      "side": 1,
+      "message": "Ah, I see. I thought you wanted to keep the original units in JS, but yeah I doubt anyone will care if the unit in JSON changes.",
+      "parentUuid": "47ddb5af_1380279d",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 41
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4994b61_71e3eda9",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -404,6 +428,30 @@
       "side": 1,
       "message": "Its pretty easy to remove one as well :) (at least stop writing it).",
       "parentUuid": "d55293a1_c27c9630",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1736f402_fd4441d5",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-25T20:26:03Z",
+      "side": 1,
+      "message": "But you\u0027ll have lost the field ID, and this has bitten us in the past in too many places 😊",
+      "parentUuid": "61631847_7cee8814",
       "range": {
         "startLine": 189,
         "startChar": 11,

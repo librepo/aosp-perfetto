@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0412f2d3_50cf814f",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-25T20:26:03Z",
+      "side": 1,
+      "message": "I think these are all deltas too",
+      "range": {
+        "startLine": 243,
+        "startChar": 17,
+        "endLine": 249,
+        "endChar": 34
+      },
+      "revId": "a8da075a638cf4db01c3358d992fcdc749930d1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
