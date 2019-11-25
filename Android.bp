@@ -6285,3 +6285,12 @@ cc_binary {
     "perfetto_defaults",
   ],
 }
+
+sh_test_host {
+  name: "trace_processor_shell_test",
+  src: "test/trace_processor_shell_test.sh",
+  filename: "trace_processor_shell_test.sh",
+  test_suites: ["general-tests"],
+  required: [":trace_processor_shell"],
+}
+
