@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "550a457b_057d6eb7",
+        "filename": "src/trace_processor/importers/proto/chrome_compositor_scheduler_state_handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-25T21:01:16Z",
+      "side": 1,
+      "message": "Reflection partly solved this for us..",
+      "parentUuid": "62091857_f2e99d0e",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "cca6087488b170a613df56c1148ff623dc227b7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee74e9e_70565733",
         "filename": "src/trace_processor/importers/proto/chrome_compositor_scheduler_state_handler.h",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "cca6087488b170a613df56c1148ff623dc227b7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c4dbf4_73c642ca",
+        "filename": "src/trace_processor/importers/proto/chrome_compositor_scheduler_state_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-25T21:01:16Z",
+      "side": 1,
+      "message": "Class doesn\u0027t exist anymore.",
+      "parentUuid": "bee74e9e_70565733",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "cca6087488b170a613df56c1148ff623dc227b7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
