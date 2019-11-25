@@ -464,6 +464,30 @@
     },
     {
       "key": {
+        "uuid": "5c10c56b_eb9b5835",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-25T21:39:50Z",
+      "side": 1,
+      "message": "the main proto is already way to large to worry about optimization like tag size.",
+      "parentUuid": "1736f402_fd4441d5",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "feb6fd70_cef4d790",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
