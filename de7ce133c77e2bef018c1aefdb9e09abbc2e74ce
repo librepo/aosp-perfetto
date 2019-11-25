@@ -16,6 +16,24 @@
       "revId": "de7ce133c77e2bef018c1aefdb9e09abbc2e74ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9bc1e77_1aaae457",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-25T19:42:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d752ab83_d0701684",
+      "revId": "de7ce133c77e2bef018c1aefdb9e09abbc2e74ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "af6dde3b_e2463c24",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-25T19:42:51Z",
+      "side": 1,
+      "message": "I think I updated all timestamps to have delta in their name if they are deltas. PTAL and verify but should be good.\n\nAlso switched to int64s.",
+      "parentUuid": "8dc7efbb_00838499",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97a84380_96180557",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -273,6 +297,30 @@
     },
     {
       "key": {
+        "uuid": "47ddb5af_1380279d",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-25T19:42:51Z",
+      "side": 1,
+      "message": "But we\u0027re going to try to export it as microsecond and see if anyone complains :p so this comment was about this temporary state. But I don\u0027t care enough to keep pushing, removed them all.",
+      "parentUuid": "b201cf28_4ab52809",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 41
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4994b61_71e3eda9",
         "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
         "patchSetId": 6
@@ -341,6 +389,30 @@
       "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61631847_7cee8814",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-25T19:42:51Z",
+      "side": 1,
+      "message": "Its pretty easy to remove one as well :) (at least stop writing it).",
+      "parentUuid": "d55293a1_c27c9630",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "af0b2105f9c844a8f4d2f4afb196953d8ea3d55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
