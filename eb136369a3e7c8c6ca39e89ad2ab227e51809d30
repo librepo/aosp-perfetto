@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e22b7fd_17dd1543",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-25T17:35:06Z",
+      "side": 1,
+      "message": "If you\u0027re keeping the last of every value maybe it makes sense to store it in a HeapProfileFlamegraph object instead",
+      "revId": "eb136369a3e7c8c6ca39e89ad2ab227e51809d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "939d6d09_393e170e",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-25T17:35:06Z",
+      "side": 1,
+      "message": "Remove details to match above",
+      "range": {
+        "startLine": 105,
+        "startChar": 60,
+        "endLine": 105,
+        "endChar": 67
+      },
+      "revId": "eb136369a3e7c8c6ca39e89ad2ab227e51809d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

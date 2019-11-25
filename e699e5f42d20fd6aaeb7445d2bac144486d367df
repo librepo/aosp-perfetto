@@ -213,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "5eeeeaa0_e0fd4471",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-25T17:35:06Z",
+      "side": 1,
+      "message": "No I think that\u0027s fine",
+      "parentUuid": "470b4f64_a1c279b1",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39f04e2c_ac282eaa",
         "filename": "ui/src/frontend/heap_profile_panel.ts",
         "patchSetId": 7
