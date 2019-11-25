@@ -63,10 +63,16 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
 
     const dragClass = this.dragging ? `drag` : '';
     const dropClass = this.dropping ? `drop-${this.dropping}` : '';
+    const selectedTracks = globals.frontendLocalState.selectedTimeRange.tracks;
+    const markSelectedClass =
+        selectedTracks && selectedTracks.includes(attrs.trackState.id) ?
+        'selected' :
+        '';
     return m(
         `.track-shell[draggable=true]`,
         {
-          class: `${highlightClass} ${dragClass} ${dropClass}`,
+          class: `${highlightClass} ${markSelectedClass} ${dragClass} ${
+              dropClass}`,
           onmousedown: this.onmousedown.bind(this),
           ondragstart: this.ondragstart.bind(this),
           ondragend: this.ondragend.bind(this),
@@ -149,6 +155,7 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
 }
 
 export interface TrackContentAttrs { track: Track; }
+
 export class TrackContent implements m.ClassComponent<TrackContentAttrs> {
   view({attrs}: m.CVnode<TrackContentAttrs>) {
     return m('.track-content', {
@@ -159,6 +166,9 @@ export class TrackContent implements m.ClassComponent<TrackContentAttrs> {
       onmouseout: () => {
         attrs.track.onMouseOut();
         globals.rafScheduler.scheduleRedraw();
+      },
+      onmouseup: () => {
+        globals.frontendLocalState.dragging = false;
       },
       onclick: (e: MouseEvent) => {
         // If we are selecting a time range - do not pass the click to the
@@ -187,6 +197,7 @@ interface TrackComponentAttrs {
   trackState: TrackState;
   track: Track;
 }
+
 class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
   view({attrs}: m.CVnode<TrackComponentAttrs>) {
     return m(
@@ -280,13 +291,13 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
                              size.height,
                              `rgb(52,69,150)`);
     }
-    if (globals.frontendLocalState.selectedTimeRange.startSec !== undefined &&
-        globals.frontendLocalState.selectedTimeRange.endSec !== undefined) {
+    if (localState.selectedTimeRange.startSec !== undefined &&
+        localState.selectedTimeRange.endSec !== undefined) {
       drawVerticalSelection(
           ctx,
           localState.timeScale,
-          globals.frontendLocalState.selectedTimeRange.startSec,
-          globals.frontendLocalState.selectedTimeRange.endSec,
+          localState.selectedTimeRange.startSec,
+          localState.selectedTimeRange.endSec,
           size.height,
           `rgba(0,0,0,0.5)`);
     }

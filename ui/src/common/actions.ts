@@ -27,9 +27,9 @@ import {
   RecordConfig,
   RecordingTarget,
   SCROLLING_TRACK_GROUP,
-  SelectedTimeRange,
   State,
   Status,
+  TimestampedTimeRange,
   TraceSource,
   TraceTime,
   TrackState,
@@ -512,7 +512,7 @@ export const StateActions = {
     state.frontendLocalState.omniboxState = args;
   },
 
-  selectTimeRange(state: StateDraft, args: SelectedTimeRange): void {
+  selectTimeRange(state: StateDraft, args: TimestampedTimeRange): void {
     state.frontendLocalState.selectedTimeRange = args;
   },
 

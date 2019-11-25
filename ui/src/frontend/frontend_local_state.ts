@@ -17,8 +17,9 @@ import {HttpRpcState} from '../common/http_rpc_engine';
 import {
   FrontendLocalState as FrontendState,
   OmniboxState,
-  SelectedTimeRange,
+  TimeRange,
   Timestamped,
+  TimestampedTimeRange,
   VisibleState,
 } from '../common/state';
 import {TimeSpan} from '../common/time';
@@ -97,6 +98,7 @@ export class FrontendLocalState {
   visibleTracks = new Set<string>();
   prevVisibleTracks = new Set<string>();
   searchIndex = -1;
+  dragging = false;
   currentTab?: Tab;
   scrollToTrackId?: string|number;
   httpRpcState: HttpRpcState = {connected: false};
@@ -115,7 +117,7 @@ export class FrontendLocalState {
     resolution: 1,
   };
 
-  private _selectedTimeRange: SelectedTimeRange = {
+  private _selectedTimeRange: TimestampedTimeRange = {
     lastUpdate: 0,
   };
 
@@ -214,8 +216,32 @@ export class FrontendLocalState {
     globals.dispatch(Actions.selectTimeRange(this._selectedTimeRange));
   }, 20);
 
-  selectTimeRange(startSec: number, endSec: number) {
-    this._selectedTimeRange = {startSec, endSec, lastUpdate: Date.now() / 1000};
+
+  selectTimeRange(timeRange: TimeRange) {
+    // Any unspecified options should keep previous value.
+    if (timeRange.startSec === undefined) {
+      timeRange.startSec = this._selectedTimeRange.startSec;
+    }
+    if (timeRange.endSec === undefined) {
+      timeRange.endSec = this._selectedTimeRange.endSec;
+    }
+    if (timeRange.startY === undefined) {
+      timeRange.startY = this._selectedTimeRange.startY;
+    }
+    if (timeRange.endY === undefined) {
+      timeRange.endY = this._selectedTimeRange.endY;
+    }
+    if (timeRange.tracks === undefined) {
+      timeRange.tracks = this._selectedTimeRange.tracks;
+    }
+    this._selectedTimeRange = {
+      startSec: timeRange.startSec,
+      endSec: timeRange.endSec,
+      startY: timeRange.startY,
+      endY: timeRange.endY,
+      tracks: timeRange.tracks,
+      lastUpdate: Date.now() / 1000
+    };
     this.selectTimeRangeDebounced();
     globals.frontendLocalState.currentTab = 'time_range';
     globals.rafScheduler.scheduleFullRedraw();
@@ -223,8 +249,6 @@ export class FrontendLocalState {
 
   removeTimeRange() {
     this._selectedTimeRange = {
-      startSec: undefined,
-      endSec: undefined,
       lastUpdate: Date.now() / 1000
     };
     this.selectTimeRangeDebounced();
@@ -232,7 +256,7 @@ export class FrontendLocalState {
     globals.rafScheduler.scheduleFullRedraw();
   }
 
-  get selectedTimeRange(): SelectedTimeRange {
+  get selectedTimeRange(): TimestampedTimeRange {
     return this._selectedTimeRange;
   }
 
