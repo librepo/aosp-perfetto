@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d42d94a1_327a0eac",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-25T16:14:08Z",
+      "side": 1,
+      "message": "Yes it matters. The order of the columns determines the order of the lexiograhical sort so we can only eliminate constraints at the end of the list which are already sorted.",
+      "parentUuid": "5797999d_a11fa931",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 47
+      },
+      "revId": "a871e9442140e732c6250718015ef1f3b80cad1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "938ab7af_d5165f6e",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "a871e9442140e732c6250718015ef1f3b80cad1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a298960c_39038238",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-25T16:14:08Z",
+      "side": 1,
+      "message": "Would be -std::distance(ob-\u003erend(), first_non_sorted_it) which I think is less intuitive than the code here so keeping the existing code.",
+      "parentUuid": "938ab7af_d5165f6e",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 59
+      },
+      "revId": "a871e9442140e732c6250718015ef1f3b80cad1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
