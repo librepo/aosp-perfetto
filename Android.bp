@@ -5867,6 +5867,18 @@ cc_binary_host {
     "-DHAVE_HIDDEN",
   ],
   static_executable: true,
+  compile_multilib: "both",
+  multilib: {
+    lib32: {
+        suffix: "32",
+    },
+    lib64: {
+        suffix: "64",
+    },
+  },
+  strip: {
+    all: true
+  }
 }
 
 // GN: //tools/trace_to_text:trace_to_text
@@ -6284,4 +6296,12 @@ cc_binary {
   defaults: [
     "perfetto_defaults",
   ],
+}
+
+cc_test_host {
+  name: "trace_processor_shell_test",
+  srcs: ["test/trace_processor_shell_test.cc"],
+  test_suites: ["general-tests"],
+  data: [":trace_processor_shell"],
+  required: [":trace_processor_shell"],
 }
