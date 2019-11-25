@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5797999d_a11fa931",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-25T14:21:12Z",
+      "side": 1,
+      "message": "Does it matter which way round the sort is requested?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 47
+      },
+      "revId": "a871e9442140e732c6250718015ef1f3b80cad1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938ab7af_d5165f6e",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-25T14:21:12Z",
+      "side": 1,
+      "message": "is this the same as as std::distance(ob-\u003erend(), first_non_sorted_it)?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 59
+      },
+      "revId": "a871e9442140e732c6250718015ef1f3b80cad1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
