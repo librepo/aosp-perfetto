@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {TimestampedTimeRange} from 'src/common/state';
 
 import {assertExists, assertTrue} from '../base/logging';
 
@@ -37,10 +38,17 @@ const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
 // tslint:disable-next-line:no-any
 export type AnyAttrsVnode = m.Vnode<any, {}>;
 
-interface Attrs {
+export interface Attrs {
   panels: AnyAttrsVnode[];
   doesScroll: boolean;
   kind: 'TRACKS'|'OVERVIEW'|'DETAILS';
+}
+
+interface PanelPosition {
+  height: number;
+  width: number;
+  x: number;
+  y: number;
 }
 
 export class PanelContainer implements m.ClassComponent<Attrs> {
@@ -48,9 +56,10 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
   private parentWidth = 0;
   private parentHeight = 0;
   private scrollTop = 0;
-  private panelHeights: number[] = [];
+  private panelPositions: PanelPosition[] = [];
   private totalPanelHeight = 0;
   private canvasHeight = 0;
+  private prevTimeRange?: TimestampedTimeRange;
 
   private panelPerfStats = new WeakMap<Panel, RunningStatistics>();
   private perfStats = {
@@ -72,6 +81,63 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
 
   get canvasOverdrawFactor() {
     return this.attrs.doesScroll ? SCROLLING_CANVAS_OVERDRAW_FACTOR : 1;
+  }
+
+  getPanelsInRegion(startX: number, endX: number, startY: number, endY: number):
+      AnyAttrsVnode[] {
+    const minX = Math.min(startX, endX);
+    const maxX = Math.max(startX, endX);
+    const minY = Math.min(startY, endY);
+    const maxY = Math.max(startY, endY);
+    const panels: AnyAttrsVnode[] = [];
+    for (let i = 0; i < this.panelPositions.length; i++) {
+      const pos = this.panelPositions[i];
+      if (pos.x + pos.width >= minX && pos.x <= maxX &&
+          pos.y + pos.height >= minY && pos.y <= maxY) {
+        panels.push(this.attrs.panels[i]);
+      }
+    }
+    return panels;
+  }
+
+  handleTimeRangeSelection(dom: Element) {
+    const timeRange = globals.frontendLocalState.selectedTimeRange;
+    if (this.prevTimeRange &&
+        this.prevTimeRange.lastUpdate >= timeRange.lastUpdate) {
+      return;
+    }
+    if (timeRange.startSec === undefined || timeRange.endSec === undefined ||
+        timeRange.endY === undefined || timeRange.startY === undefined ||
+        (timeRange.startY === -1 && timeRange.endY === -1)) {
+      return;
+    }
+    // The Y value is given from the top of the pan and zoom region, we want it
+    // from the top of the panel container. This offset corrects that.
+    const offsetY =
+        dom.parentElement!.parentElement!.getBoundingClientRect().top;
+    const panels = this.getPanelsInRegion(
+        globals.frontendLocalState.timeScale.timeToPx(timeRange.startSec),
+        globals.frontendLocalState.timeScale.timeToPx(timeRange.endSec),
+        timeRange.startY + offsetY,
+        timeRange.endY + offsetY);
+    // Get the track ids from the panels.
+    const tracks = [];
+    for (const panel of panels) {
+      if (panel.attrs.id !== undefined) {
+        tracks.push(panel.attrs.id);
+        continue;
+      }
+      if (panel.attrs.trackGroupId !== undefined) {
+        const trackGroup = globals.state.trackGroups[panel.attrs.trackGroupId];
+        // Only select a track group and all child tracks if it is closed.
+        if (trackGroup.collapsed) {
+          tracks.push(panel.attrs.trackGroupId);
+          tracks.push(...trackGroup.tracks);
+        }
+      }
+    }
+    globals.frontendLocalState.selectTimeRange({tracks});
+    this.prevTimeRange = globals.frontendLocalState.selectedTimeRange;
   }
 
   constructor(vnode: m.CVnode<Attrs>) {
@@ -153,6 +219,10 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     const totalPanelHeightChanged = this.readPanelHeightsFromDom(vnodeDom.dom);
     const parentSizeChanged = this.readParentSizeFromDom(vnodeDom.dom);
 
+    if (this.attrs.kind === 'TRACKS') {
+      this.handleTimeRangeSelection(vnodeDom.dom);
+    }
+
     const canvasSizeShouldChange =
         parentSizeChanged || !this.attrs.doesScroll && totalPanelHeightChanged;
     if (canvasSizeShouldChange) {
@@ -210,15 +280,16 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
    */
   private readPanelHeightsFromDom(dom: Element): boolean {
     const prevHeight = this.totalPanelHeight;
-    this.panelHeights = [];
+    this.panelPositions = [];
     this.totalPanelHeight = 0;
 
     const panels = dom.parentElement!.querySelectorAll('.panel');
     assertTrue(panels.length === this.attrs.panels.length);
     for (let i = 0; i < panels.length; i++) {
-      const height = panels[i].getBoundingClientRect().height;
-      this.panelHeights[i] = height;
-      this.totalPanelHeight += height;
+      const rect = panels[i].getBoundingClientRect() as DOMRect;
+      this.panelPositions[i] =
+          {height: rect.height, width: rect.width, x: rect.x, y: rect.y};
+      this.totalPanelHeight += rect.height;
     }
 
     return this.totalPanelHeight !== prevHeight;
@@ -237,11 +308,11 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
 
     let panelYStart = 0;
     const panels = assertExists(this.attrs).panels;
-    assertTrue(panels.length === this.panelHeights.length);
+    assertTrue(panels.length === this.panelPositions.length);
     let totalOnCanvas = 0;
     for (let i = 0; i < panels.length; i++) {
       const panel = panels[i];
-      const panelHeight = this.panelHeights[i];
+      const panelHeight = this.panelPositions[i].height;
       const yStartOnCanvas = panelYStart - canvasYStart;
 
       if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
