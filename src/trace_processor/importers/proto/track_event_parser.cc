@@ -20,11 +20,14 @@
 
 #include "perfetto/base/logging.h"
 #include "src/trace_processor/args_tracker.h"
+#include "src/trace_processor/importers/proto/args_table_utils.h"
+#include "src/trace_processor/importers/proto/chrome_compositor_scheduler_state.descriptor.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/process_tracker.h"
 #include "src/trace_processor/track_tracker.h"
 
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.pbzero.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "protos/perfetto/trace/track_event/log_message.pbzero.h"
 #include "protos/perfetto/trace/track_event/source_location.pbzero.h"
@@ -94,6 +97,7 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context)
       flow_direction_value_in_id_(context->storage->InternString("in")),
       flow_direction_value_out_id_(context->storage->InternString("out")),
       flow_direction_value_inout_id_(context->storage->InternString("inout")) {}
+// cc_scheduler_handler_(context) {}
 
 void TrackEventParser::ParseTrackEvent(int64_t ts,
                                        int64_t tts,
@@ -365,6 +369,10 @@ void TrackEventParser::ParseTrackEvent(int64_t ts,
       ParseLogMessage(event.log_message(), sequence_state,
                       sequence_state_generation, ts, utid, args_tracker,
                       row_id);
+    }
+    if (event.has_cc_scheduler_state()) {
+      ParseCCScheduler(event.cc_scheduler_state(), sequence_state,
+                       sequence_state_generation, row_id);
     }
 
     if (legacy_tid) {
@@ -910,6 +918,21 @@ void TrackEventParser::ParseLogMessage(ConstBytes blob,
   args_tracker->AddArg(row, log_message_body_key_id_, log_message_body_key_id_,
                        Variadic::String(log_message_id));
   // TODO(nicomazz): Add the source location as an argument.
+}
+
+void TrackEventParser::ParseCCScheduler(ConstBytes cc,
+                                        PacketSequenceState* sequence_state,
+                                        size_t sequence_state_generation,
+                                        RowId row) {
+  ProtoToArgsTable helper(sequence_state, sequence_state_generation, context_,
+                          "", 79);
+  PERFETTO_DCHECK(helper
+                      .AddProtoFileDescriptor(
+                          kChromeCompositorSchedulerStateDescriptor.data(),
+                          kChromeCompositorSchedulerStateDescriptor.size())
+                      .ok());
+  helper.PutProtoIntoArgsTable(
+      cc, ".perfetto.protos.ChromeCompositorSchedulerState", {}, row);
 }
 
 }  // namespace trace_processor
