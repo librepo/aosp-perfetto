@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba7e1348_83884547",
+        "filename": "include/perfetto/protozero/cpp_message_obj.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-25T10:45:45Z",
+      "side": 1,
+      "message": "super-nit: extra line",
+      "revId": "cb8cea232456c3e1322c4461b4177a8ba5539f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe1d7c90_f57daaec",
+        "filename": "include/perfetto/tracing/core/forward_decls.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-25T10:45:45Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 27,
+        "startChar": 40,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "cb8cea232456c3e1322c4461b4177a8ba5539f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b84542c1_b3d8ec33",
+        "filename": "src/protozero/virtual_destructors.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-25T10:45:45Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "cb8cea232456c3e1322c4461b4177a8ba5539f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
