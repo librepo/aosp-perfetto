@@ -81,7 +81,8 @@ export class PanAndZoomHandler {
   private boundOnKeyDown = this.onKeyDown.bind(this);
   private boundOnKeyUp = this.onKeyUp.bind(this);
   private shiftDown = false;
-  private dragStartPx = -1;
+  private dragStartX = -1;
+  private dragStartY = -1;
   private panning: Pan = Pan.None;
   private panOffsetPx = 0;
   private targetPanOffsetPx = 0;
@@ -97,8 +98,8 @@ export class PanAndZoomHandler {
   private onZoomed: (zoomPositionPx: number, zoomRatio: number) => void;
   private shouldDrag: (currentPx: number) => boolean;
   private onDrag:
-      (dragStartPx: number, prevPx: number, currentPx: number,
-       editing: boolean) => void;
+      (dragStartX: number, dragStartY: number, prevX: number, currentX: number,
+       currentY: number, editing: boolean) => void;
 
   constructor(
       {element, contentOffsetX, onPanned, onZoomed, shouldDrag, onDrag}: {
@@ -108,8 +109,8 @@ export class PanAndZoomHandler {
         onZoomed: (zoomPositionPx: number, zoomRatio: number) => void,
         shouldDrag: (currentPx: number) => boolean,
         onDrag:
-            (dragStartPx: number, prevPx: number, currentPx: number,
-             editing: boolean) => void,
+            (dragStartX: number, dragStartY: number, prevX: number,
+             currentX: number, currentY: number, editing: boolean) => void,
       }) {
     this.element = element;
     this.contentOffsetX = contentOffsetX;
@@ -127,19 +128,21 @@ export class PanAndZoomHandler {
     let drag = false;
     new DragGestureHandler(
         this.element,
-        x => {
+        (x, y) => {
           // If we started our drag on a time range boundary or shift is down
           // then we are drag selecting rather than panning.
           if (drag || this.shiftDown) {
-            this.onDrag(this.dragStartPx, lastX, x, !this.shiftDown);
+            this.onDrag(
+                this.dragStartX, this.dragStartY, lastX, x, y, !this.shiftDown);
           } else {
             this.onPanned(lastX - x);
           }
           lastX = x;
         },
-        x => {
+        (x, y) => {
           lastX = x;
-          this.dragStartPx = x;
+          this.dragStartX = x;
+          this.dragStartY = y;
           drag = this.shouldDrag(x);
           // Set the cursor style based on where the cursor is when the drag
           // starts.
@@ -153,7 +156,8 @@ export class PanAndZoomHandler {
           // Reset the cursor now the drag has ended.
           this.element.style.cursor =
               this.shiftDown ? SHIFT_CURSOR : DEFAULT_CURSOR;
-          this.dragStartPx = -1;
+          this.dragStartX = -1;
+          this.dragStartY = -1;
         });
   }
 
