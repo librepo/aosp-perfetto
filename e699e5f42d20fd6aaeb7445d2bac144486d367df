@@ -231,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "c3eab17c_514f7436",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-26T12:46:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eeeeaa0_e0fd4471",
+      "revId": "e699e5f42d20fd6aaeb7445d2bac144486d367df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39f04e2c_ac282eaa",
         "filename": "ui/src/frontend/heap_profile_panel.ts",
         "patchSetId": 7
