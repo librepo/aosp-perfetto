@@ -233,6 +233,30 @@
     },
     {
       "key": {
+        "uuid": "0e4fc5cf_f7be5945",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-26T18:20:00Z",
+      "side": 1,
+      "message": "As the TODO says in the header.\n\n\"// TODO(nuskos): Consider where this should live. Perhaps these functions should\n// live in a separate file so users of args_table_utils don\u0027t need to see this\n// symbol.\"\n\nIt felt a bit awkward to me. Note this CL was sent out for suggestions for a better method of parsing overrides it is not ready for a general review.",
+      "parentUuid": "1affd25a_37b055ac",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 42
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "184d9e66_695e9da0",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 6
@@ -273,6 +297,24 @@
     },
     {
       "key": {
+        "uuid": "3bc881e6_355a7fe1",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-26T18:20:00Z",
+      "side": 1,
+      "message": "Good point Will fix.",
+      "parentUuid": "a08c00d5_776061fd",
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34cbd50c_3bee4bf9",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 6
@@ -307,6 +349,24 @@
       "writtenOn": "2019-11-26T12:28:25Z",
       "side": 1,
       "message": "nit: add newline before class decl \u0026 maybe add a class comment too",
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afaba23d_49e94ecb",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-26T18:20:00Z",
+      "side": 1,
+      "message": "This wasn\u0027t ready for a indepth review. I wanted comments on the override design. Will add the class comment when ready for review.",
+      "parentUuid": "6fef42e5_339a49c7",
       "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
