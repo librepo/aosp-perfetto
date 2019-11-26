@@ -1,0 +1,590 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0480408_86baed99",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "Hm, this might be bad for binary size on android (see also enable_perfetto_trace_processor_metrics gn arg) 😞\n\nWe should probably split the descriptors into a separate target (since metrics:lib comes with a bunch of other static stuff we don\u0027t need - though maybe the linker gets rid of most of that?). Either way we should verify the descriptors aren\u0027t horribly sized.\n\nYou can check by running an android-binary-size trybot in chromium, see https://skia.org/dev/chrome/multi_repo_trybots for how to do this with a pending third-party-patch like this one.",
+      "range": {
+        "startLine": 144,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "235618ca_21f0d99f",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "I\u0027d move this condition and the \"Invalid field\" check out of the loop - i.e.\n\nfor (..; field.valid(); ..) {..}\n\nif (decoder.bytes_left() \u003e 0)\n  return util::Status(\"Invalid field\");",
+      "range": {
+        "startLine": 159,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33dfa3de_f4664790",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "Really? What if you have an old trace as input with data from a field that was subsequently deprecated \u0026 removed from the .proto file? In that case, I don\u0027t think we\u0027d have a descriptor for it. I think we should just skip such fields (and maybe dlog or something)",
+      "range": {
+        "startLine": 163,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a1f2ef_edd6cd4c",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: child (or message1.message2.field like in your header)",
+      "range": {
+        "startLine": 181,
+        "startChar": 45,
+        "endLine": 181,
+        "endChar": 52
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c71759_b866a763",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 182,
+        "startChar": 23,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365e26fb_57cb37a4",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "uber-nit: suffix",
+      "range": {
+        "startLine": 182,
+        "startChar": 33,
+        "endLine": 182,
+        "endChar": 37
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f36662d_32094f42",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: prefix was already appended above?",
+      "range": {
+        "startLine": 186,
+        "startChar": 55,
+        "endLine": 186,
+        "endChar": 72
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "184d9e66_695e9da0",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: variant",
+      "range": {
+        "startLine": 255,
+        "startChar": 57,
+        "endLine": 255,
+        "endChar": 64
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a08c00d5_776061fd",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "we should somehow make sure that the non-interned and interned variants of things get the same keys in the table. Does this happen here? (I think not, because the non-interned variant would go into \"[..].source_location.file_name\" and this one into \"[..].file_name\".)",
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34cbd50c_3bee4bf9",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "yeah, I guess we\u0027ll have to settle on this for now. Lalit or Primiano might know if its feasible to support enum values in the descriptors.",
+      "range": {
+        "startLine": 327,
+        "startChar": 46,
+        "endLine": 328,
+        "endChar": 12
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fef42e5_339a49c7",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: add newline before class decl \u0026 maybe add a class comment too",
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0ba326_0f6aed2c",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "If we have to let the callback decide whether to handle the field anyway, should we just register the overrides generically for all field names and compare the field names in the callbacks too? That way, if you want to handle something based on field type rather than field name (e.g. because an enum appears in multiple places), you could do so freely without registering multiple callbacks.\n\nI\u0027d also consider making the registered overrides more stateful in this class, e.g.\n\nProtoToArgsTable converter;\nconverter.AddProtoDescriptor(..);\nconverter.AddParsingOverride([](const metrics::ProtoDescriptor\u0026,\n                                const metrics::FieldDescriptor\u0026 desc,\n                                const protozero::Field\u0026 field,\n                                ..) {\n  if (desc.resolved_type_name() !\u003d \"my_enum\")  // or check field name or whatever.\n    return false;\n  // Convert it!\n  return true;\n});\n..\nconverter.PutProtoIntoArgsTable(..);",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 78
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3114af4_13545acc",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: since you didn\u0027t give the args any names in the callback signature, you\u0027ll have to refer to them by their types in these comments (e.g. |Field|) - or give them names (same for all the other args).",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9cc8932_e7a5c9a8",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: getters",
+      "range": {
+        "startLine": 39,
+        "startChar": 45,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "825a7129_cfb8ee87",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "maybe also the FieldDescriptor of the field?",
+      "range": {
+        "startLine": 45,
+        "startChar": 50,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16b0430_d668fef4",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: this arg probably deserves a name even in this signature",
+      "range": {
+        "startLine": 49,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b13d1b5_d66eb935",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "this makes it sounds like it deallocates |append|, which is a const str\u0026...\n\nmaybe: \"and erases the appended suffix from |dest| again when it goes out of scope\"?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc95114f_8ab12788",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: \"just append\"?",
+      "range": {
+        "startLine": 55,
+        "startChar": 70,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62cd601_ababf55a",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: ..generation",
+      "range": {
+        "startLine": 72,
+        "startChar": 27,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2711abd_b54bdc4f",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "this one seems to have been removed?",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdb7252_ec206cdd",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: interested in",
+      "range": {
+        "startLine": 92,
+        "startChar": 63,
+        "endLine": 92,
+        "endChar": 73
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b97dd59_35818224",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "uber nit: no need for comma (or put one after |type| too to be consistent)",
+      "range": {
+        "startLine": 98,
+        "startChar": 26,
+        "endLine": 98,
+        "endChar": 27
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b99b0e7f_370abdbc",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "maybe also mention in what state the args table will be left after this. Will all fields encountered up to the error still be in the args table?",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 62
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a845ee7_beec7b28",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "nit: descriptors",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 15
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5acef6d1_12f7d10b",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "uber-nit: add colon?\n\nalso, should this be a TODO?",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa2c71a_a7709341",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-26T12:28:25Z",
+      "side": 1,
+      "message": "Yup, feels like this should live in a chrome-specific proto parser module and be provided to ProtoToArgsTable.",
+      "range": {
+        "startLine": 146,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
