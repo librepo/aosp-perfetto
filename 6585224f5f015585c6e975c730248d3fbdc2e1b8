@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28d441a1_1d70f90e",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-26T15:49:29Z",
+      "side": 1,
+      "message": "I\u0027m still confused about this. |current_row_count| is a local variable here which you end up passing as |rows| in in the QueryCost struct. So I understand this comment as: \"We shouldn\u0027t ever pass 0 as rows in the QueryCost struct becuase sqlite will do something weird\" - but then you immediately set |row| to 0 on line 196 so I must be misunderstanding something.",
+      "range": {
+        "startLine": 190,
+        "startChar": 23,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "6585224f5f015585c6e975c730248d3fbdc2e1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e16e58_582e6895",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-26T15:49:29Z",
+      "side": 1,
+      "message": "To get RVO I think you need follow a pattern of:\n\nQueryCost result;\n\n// ...\n\nif (x) {\n  result.rows \u003d ...;\n  result.bar \u003d ...;\n  return result;\n}\n\n// ...\n\nresult.rows \u003d ...;\nresult.bar \u003d ...;\nreturn result;\n\nNot sure how often this is called/if this is important here.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 41
+      },
+      "revId": "6585224f5f015585c6e975c730248d3fbdc2e1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c329d4f5_833b3ecb",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-26T15:49:29Z",
+      "side": 1,
+      "message": "Great to add tests for this, however it seems like if the tiniest thing in the cost estimation is changed (for example you adjust the fixed cost to 2000) all of these will break and they\u0027ll all have to be updated. If every change to the production code requires matching changes to the all tests the tests have little value.\n\nFor this it might be better to compare pairs of query plans, for example:\n\n- id\u003dfoo should be cheaper than a\u003dfoo\n- id\u003dfoo should be cheaper than a\u003ebar\n- order by (sorted column) is cheaper than order by (unsorted column)\n- if the table is empty then the cost of id\u003d1 will be the same as a\u003e2 etc\n\nThat way when the you change the production code in future you can\nensure you preserve the good properties that it has.",
+      "revId": "6585224f5f015585c6e975c730248d3fbdc2e1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
