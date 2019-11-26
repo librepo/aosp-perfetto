@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d516aac_92e5fcfc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-26T14:14:37Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 11,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "c6356ea34b7d37c7564284deba66a6702dfdf620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597b97bd_82e94200",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-11-26T14:14:37Z",
+      "side": 1,
+      "message": "std::move",
+      "range": {
+        "startLine": 564,
+        "startChar": 57,
+        "endLine": 564,
+        "endChar": 70
+      },
+      "revId": "c6356ea34b7d37c7564284deba66a6702dfdf620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
