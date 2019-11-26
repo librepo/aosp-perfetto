@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "8b412c80_7f247dd8",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-26T17:38:25Z",
+      "side": 1,
+      "message": "don\u0027t we get these from the descriptor?",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "235618ca_21f0d99f",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 6
@@ -59,6 +82,30 @@
       "writtenOn": "2019-11-26T12:28:25Z",
       "side": 1,
       "message": "Really? What if you have an old trace as input with data from a field that was subsequently deprecated \u0026 removed from the .proto file? In that case, I don\u0027t think we\u0027d have a descriptor for it. I think we should just skip such fields (and maybe dlog or something)",
+      "range": {
+        "startLine": 163,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85929c49_50cad8e9",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-26T17:38:25Z",
+      "side": 1,
+      "message": "+1 to what Eric said",
+      "parentUuid": "33dfa3de_f4664790",
       "range": {
         "startLine": 163,
         "startChar": 7,
@@ -156,6 +203,29 @@
         "startChar": 55,
         "endLine": 186,
         "endChar": 72
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1affd25a_37b055ac",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-26T17:38:25Z",
+      "side": 1,
+      "message": "how come args_table_utils has some special casing for the compositor?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 42
       },
       "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
