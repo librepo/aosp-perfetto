@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a813870b_d018026a",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-26T13:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef53bbf_e8c06ef6",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 58
+      },
+      "revId": "4d735c1d0dd66dacd487d35f09b41829c23ba9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8289b2a6_f0ad3617",
         "filename": "bazel/rules.bzl",
         "patchSetId": 25
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-26T13:12:16Z",
       "side": 1,
       "message": "Does this depend on protozero?",
+      "range": {
+        "startLine": 153,
+        "startChar": 20,
+        "endLine": 153,
+        "endChar": 21
+      },
+      "revId": "4d735c1d0dd66dacd487d35f09b41829c23ba9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f398f15_d479d671",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-26T13:35:30Z",
+      "side": 1,
+      "message": "oh true.\n(in practice it was getting indirectly by depending on _gen above). Added explicitly.\nDone.",
+      "parentUuid": "8289b2a6_f0ad3617",
       "range": {
         "startLine": 153,
         "startChar": 20,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa62120f_29940313",
+        "filename": "include/perfetto/tracing/core/forward_decls.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-26T13:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dc9d4ac_358dedd7",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "4d735c1d0dd66dacd487d35f09b41829c23ba9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7de7db0_dd4dde23",
         "filename": "src/ipc/protoc_plugin/ipc_plugin.cc",
         "patchSetId": 25
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "67e084ed_60b8f7d1",
+        "filename": "src/ipc/protoc_plugin/ipc_plugin.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-26T13:35:30Z",
+      "side": 1,
+      "message": "no this is to allow the build system to pass wrapper_namespace\u003d(empty) and avoid special casing it at the (various) build system levels.",
+      "parentUuid": "d7de7db0_dd4dde23",
+      "range": {
+        "startLine": 255,
+        "startChar": 57,
+        "endLine": 255,
+        "endChar": 72
+      },
+      "revId": "4d735c1d0dd66dacd487d35f09b41829c23ba9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67f75ebb_ff593b1a",
         "filename": "src/ipc/protoc_plugin/ipc_plugin.cc",
         "patchSetId": 25
@@ -105,6 +201,30 @@
       "writtenOn": "2019-11-26T13:12:16Z",
       "side": 1,
       "message": "nit: May be better to avoid \"identifiers with special meaning\" https://en.cppreference.com/w/cpp/keyword if only for the linter",
+      "range": {
+        "startLine": 290,
+        "startChar": 26,
+        "endLine": 290,
+        "endChar": 32
+      },
+      "revId": "4d735c1d0dd66dacd487d35f09b41829c23ba9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "768cdb1d_9657cf45",
+        "filename": "src/ipc/protoc_plugin/ipc_plugin.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-26T13:35:30Z",
+      "side": 1,
+      "message": "ohh fair enough. done",
+      "parentUuid": "67f75ebb_ff593b1a",
       "range": {
         "startLine": 290,
         "startChar": 26,
