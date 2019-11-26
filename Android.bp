@@ -1082,6 +1082,7 @@ cc_test {
     "-DGOOGLE_PROTOBUF_NO_RTTI",
     "-DGOOGLE_PROTOBUF_NO_STATIC_INITIALIZER",
   ],
+  test_suites: ["device-tests"],
 }
 
 // GN: //protos/perfetto/common:cpp

@@ -2,6 +2,9 @@
   "presubmit": [
     {
       "name": "CtsPerfettoTestCases"
+    },
+    {
+      "name": "perfetto_integrationtests"
     }
   ]
 }
