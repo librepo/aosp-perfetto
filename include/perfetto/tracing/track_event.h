@@ -144,13 +144,24 @@
 
 // Begin a thread-scoped slice which gets automatically closed when going out of
 // scope.
-#define TRACE_EVENT(category, name, ...)               \
-  TRACE_EVENT_BEGIN(category, name, ##__VA_ARGS__);    \
-  struct {                                             \
-    struct EventFinalizer {                            \
-      ~EventFinalizer() { TRACE_EVENT_END(category); } \
-    } finalizer;                                       \
-  } PERFETTO_INTERNAL_UID(scoped_event)
+#define TRACE_EVENT(category, name, ...)                                      \
+  struct {                                                                    \
+    struct EventFinalizer {                                                   \
+      ~EventFinalizer() { TRACE_EVENT_END(category); }                        \
+      /* The variable |x| is an implementation detail. It allows the       */ \
+      /* anonymous struct to use aggregate initialization to invoke the    */ \
+      /* lambda which emits the BEGIN event with the proper reference      */ \
+      /* capture for any TrackEventArgumentFunction in |__VA_ARGS__|.      */ \
+      /* This is required so that the scoped event is exactly ONE line     */ \
+      /* and can't escape the scope if used in a single line if statement. */ \
+      int x;                                                                  \
+    } finalizer;                                                              \
+  } PERFETTO_INTERNAL_UID(scoped_event) {                                     \
+    [&]() {                                                                   \
+      TRACE_EVENT_BEGIN(category, name, ##__VA_ARGS__);                       \
+      return 0;                                                               \
+    }()                                                                       \
+  }
 
 // Emit a thread-scoped slice which has zero duration.
 // TODO(skyostil): Add support for process-wide and global instant events.
