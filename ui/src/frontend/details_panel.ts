@@ -32,6 +32,23 @@ const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
 const DRAG_HANDLE_HEIGHT_PX = 28;
 const DEFAULT_DETAILS_HEIGHT_PX = 230 + DRAG_HANDLE_HEIGHT_PX;
+let HEAP_RPOFILE_DETAILS_HEIGHT_PX = DEFAULT_DETAILS_HEIGHT_PX;
+
+function generateHeapProfileHeight() {
+  const panelContainer =
+      document.querySelector('.scrolling-panel-container') as HTMLElement;
+  if (HEAP_RPOFILE_DETAILS_HEIGHT_PX === DEFAULT_DETAILS_HEIGHT_PX &&
+      panelContainer !== null) {
+    HEAP_RPOFILE_DETAILS_HEIGHT_PX = panelContainer.clientHeight;
+  }
+}
+
+function getHeightForDetailsPanel(): number {
+  return globals.state.currentSelection &&
+          globals.state.currentSelection.kind === 'HEAP_PROFILE' ?
+      HEAP_RPOFILE_DETAILS_HEIGHT_PX :
+      DEFAULT_DETAILS_HEIGHT_PX;
+}
 
 function hasLogs(): boolean {
   const data = globals.trackDataStore.get(LogExistsKey) as LogExists;
@@ -116,7 +133,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
             onclick: () => {
               if (this.height === DRAG_HANDLE_HEIGHT_PX) {
                 this.isClosed = false;
-                this.resize(DEFAULT_DETAILS_HEIGHT_PX);
+                this.resize(getHeightForDetailsPanel());
               } else {
                 this.isClosed = true;
                 this.resize(DRAG_HANDLE_HEIGHT_PX);
@@ -133,6 +150,7 @@ export class DetailsPanel implements m.ClassComponent {
   private detailsHeight = DRAG_HANDLE_HEIGHT_PX;
   // Used to set details panel to default height on selection.
   private showDetailsPanel = true;
+  private lastSelectedKind?: string;
 
   view() {
     const detailsPanels: Map<Tab, AnyAttrsVnode> = new Map();
@@ -159,6 +177,7 @@ export class DetailsPanel implements m.ClassComponent {
           detailsPanels.set(
               'current_selection',
               m(HeapProfileDetailsPanel, {key: 'heap_profile'}));
+          generateHeapProfileHeight();
           break;
         case 'CHROME_SLICE':
           detailsPanels.set('current_selection', m(ChromeSliceDetailsPanel));
@@ -186,12 +205,13 @@ export class DetailsPanel implements m.ClassComponent {
       detailsPanels.set('time_range', m(AggregationPanel));
     }
 
-    const wasShowing = this.showDetailsPanel;
+    const wasShowing = this.showDetailsPanel && curSelection &&
+        this.lastSelectedKind === curSelection.kind;
     this.showDetailsPanel = detailsPanels.size > 0;
+    this.lastSelectedKind = curSelection ? curSelection.kind : undefined;
     // Pop up details panel on first selection.
-    if (!wasShowing && this.showDetailsPanel &&
-        this.detailsHeight === DRAG_HANDLE_HEIGHT_PX) {
-      this.detailsHeight = DEFAULT_DETAILS_HEIGHT_PX;
+    if (!wasShowing && this.showDetailsPanel) {
+      this.detailsHeight = getHeightForDetailsPanel();
     }
 
     const panel = globals.frontendLocalState.currentTab ?
