@@ -22,6 +22,30 @@
       "revId": "a9311ed0110ff8addbffc63dad4e3abf0cb56010",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a91a6a_cb94d0bc",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-27T11:08:39Z",
+      "side": 1,
+      "message": "As discussed offline.\n\nMoved it to a constructor that takes an int parameter. This makes it clear we don\u0027t store the return value.\n\nAlso moved the implementation of the macros to internal/track_event_macros.h so it isn\u0027t visible to users reading the API while looking at track_event.h.\n\nSami PTAL.",
+      "parentUuid": "91fd2a60_de2c0fd0",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 14
+      },
+      "revId": "a9311ed0110ff8addbffc63dad4e3abf0cb56010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
