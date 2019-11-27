@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12a0096e_b45aa8a1",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-27T15:27:32Z",
+      "side": 1,
+      "message": "Maybe this should be named AreaSelection or something? It\u0027s a little odd that TimeRange has a startY, endY \u0026 tracks",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f85037_2b8dab86",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-27T15:27:32Z",
+      "side": 1,
+      "message": "How come all of these are optional? Presumably only some combinations of these make sense. Also is there a difference between tracks \u003d\u003d undefined and tracks \u003d\u003d []",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed70cb0e_4cb2dd19",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-27T15:27:32Z",
+      "side": 1,
+      "message": "How come?",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 58
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d704c4c_14c9a005",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-27T15:27:32Z",
+      "side": 1,
+      "message": "This seems almost the same as this.dragStartX, can they be the same?",
+      "range": {
+        "startLine": 136,
+        "startChar": 50,
+        "endLine": 136,
+        "endChar": 55
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15e99f63_9c97d687",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-27T15:27:32Z",
+      "side": 1,
+      "message": "This seems local to this object, can we close over them (as with lastX) rather than have them as properties?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e22349_ca4c8052",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-27T15:27:32Z",
+      "side": 1,
+      "message": "As I discovered it\u0027s better not to use this idiom when the # args can be unbounded",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 43
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3982ebb2_20bdb14a",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-27T15:27:32Z",
+      "side": 1,
+      "message": "So this only happens when we do a dom redraw?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 5
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b899f11_3e865205",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-27T15:27:32Z",
+      "side": 1,
+      "message": "Does this mean you can only stop dragging on a Track?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 8
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
