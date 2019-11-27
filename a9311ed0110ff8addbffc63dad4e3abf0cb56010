@@ -46,6 +46,30 @@
       "revId": "a9311ed0110ff8addbffc63dad4e3abf0cb56010",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00d4b5fa_a9b04535",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-27T12:36:56Z",
+      "side": 1,
+      "message": "For posterity: The lambda constructor I suggested doesn\u0027t work because templates are forbidden inside unnamed classes/structs 😞",
+      "parentUuid": "56a91a6a_cb94d0bc",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 14
+      },
+      "revId": "a9311ed0110ff8addbffc63dad4e3abf0cb56010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
