@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d37a58b1_066386b2",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-27T22:30:35Z",
+      "side": 1,
+      "message": "does the copy instead of reference still make sense for large but copyable types? e.g. if I define a struct with a dozen fields that just serializes to JSON when you call \"Add()\" but only has a copy constructor and no move constructor? or do we just assume that you\u0027ll delete the copy constructor if you don\u0027t want your struct to be copied for trace macros?",
+      "revId": "c5da4f57704facaf1d09293528ac3120abd86b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba17d8c6_28c0564b",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-27T22:30:35Z",
+      "side": 1,
+      "message": "what\u0027s the inner function ? TraceFor..Annotations? or WriteEvent? if the former, how do we achieve that it is outlined?\n\nedit: ah, maybe there is a PERFETTO_NO_INLINE missing in the 1arg version of the former below?",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "c5da4f57704facaf1d09293528ac3120abd86b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
