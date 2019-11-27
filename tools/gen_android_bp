@@ -155,7 +155,7 @@ additional_args = {
         ('required', {'libperfetto_android_internal', 'trigger_perfetto'}),
     ],
     'libperfetto_android_internal': [('static_libs', {'libhealthhalutils'}),],
-    'trace_processor_shell': [('static_executable', True),],
+    'trace_processor_shell': [('dist', {'targets': ['sdk_repo']})],
 }
 
 
@@ -262,6 +262,9 @@ def write_blueprint_key_value(output, name, value, sort=True):
   if isinstance(value, Target):
     value.to_string(output)
     return
+  if isinstance(value, dict):
+    output.append('  %s: %s,' % (name, json.dumps(value)))
+    return
   output.append('  %s: "%s",' % (name, value))
 
 
@@ -320,7 +323,7 @@ class Module(object):
     self.android = Target('android')
     self.host = Target('host')
     self.lto = None
-    self.static_executable = False
+    self.dist = dict()
     self.data = set()
     # The genrule_XXX below are properties that must to be propagated back
     # on the module(s) that depend on the genrule.
@@ -349,7 +352,7 @@ class Module(object):
     self._output_field(output, 'include_dirs')
     self._output_field(output, 'header_libs')
     self._output_field(output, 'required')
-    self._output_field(output, 'static_executable')
+    self._output_field(output, 'dist')
     self._output_field(output, 'tool_files')
     self._output_field(output, 'data')
 
@@ -627,6 +630,8 @@ def create_modules_from_target(blueprint, gn, gn_target_name):
       curr.update(add_val)
     elif isinstance(add_val, bool) and isinstance(curr, bool):
       setattr(module, key, add_val)
+    elif isinstance(add_val, dict) and isinstance(curr, dict):
+      curr.update(add_val)
     else:
       raise Error('Unimplemented type of additional_args: %r' % key)
 
