@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4623f928_033f8afe",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-27T14:54:41Z",
+      "side": 1,
+      "message": "So my comment here is a bit incomplete. I meant to say that we should never return 0 unless we are absolutely certain that no rows will be returned. In all cases with filtering, we cannot be certain we will return no rows - we can only be certain if the row count of the table itself is 0.\n\nUpdated the comment to make this more clear.",
+      "parentUuid": "28d441a1_1d70f90e",
+      "range": {
+        "startLine": 190,
+        "startChar": 23,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "6585224f5f015585c6e975c730248d3fbdc2e1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02e16e58_582e6895",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-26T15:49:29Z",
       "side": 1,
       "message": "To get RVO I think you need follow a pattern of:\n\nQueryCost result;\n\n// ...\n\nif (x) {\n  result.rows \u003d ...;\n  result.bar \u003d ...;\n  return result;\n}\n\n// ...\n\nresult.rows \u003d ...;\nresult.bar \u003d ...;\nreturn result;\n\nNot sure how often this is called/if this is important here.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 41
+      },
+      "revId": "6585224f5f015585c6e975c730248d3fbdc2e1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2548e79d_85bbfe00",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-27T14:54:41Z",
+      "side": 1,
+      "message": "This should only be called a handful of times so I don\u0027t think RVO is super important here. This function is well off the critical path.",
+      "parentUuid": "02e16e58_582e6895",
       "range": {
         "startLine": 196,
         "startChar": 0,
@@ -62,6 +110,24 @@
       "revId": "6585224f5f015585c6e975c730248d3fbdc2e1b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce54ec6_0790abca",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-27T14:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c329d4f5_833b3ecb",
+      "revId": "6585224f5f015585c6e975c730248d3fbdc2e1b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
