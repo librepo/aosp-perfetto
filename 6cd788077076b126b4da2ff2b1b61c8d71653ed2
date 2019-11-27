@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e17a940_9fcfd0d0",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-27T15:14:12Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that sometimes we use Get(idx) and sometimes GetNonNull(idx) inside if(is_nullable) in the different \"case:\"s.\n\ne.g. kLt uses is_nullable -\u003e Get(), otherwise GetNonNull()\nbut kGe uses is_nullable -\u003e GetNonNull(), otherwise Get().\n\nI see the other functions above do something similar so guessing this is correct? How come though?",
+      "range": {
+        "startLine": 532,
+        "startChar": 43,
+        "endLine": 532,
+        "endChar": 46
+      },
+      "revId": "6cd788077076b126b4da2ff2b1b61c8d71653ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b2845e_e3dff2f4",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-27T15:14:12Z",
+      "side": 1,
+      "message": "Is this intended? (if so, add TODO?)",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 5
+      },
+      "revId": "6cd788077076b126b4da2ff2b1b61c8d71653ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
