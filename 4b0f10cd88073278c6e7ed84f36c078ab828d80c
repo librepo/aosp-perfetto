@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "914ca837_716cec7c",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-27T15:18:24Z",
+      "side": 1,
+      "message": "I think this would make more sense separated into two variables calling the one you add something like changedSelection\nAnd then check both variables in the if",
+      "revId": "4b0f10cd88073278c6e7ed84f36c078ab828d80c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
