@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dfac9e1_9862f6ad",
+        "filename": "src/trace_processor/metrics/android/android_lmk_reason.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-27T14:06:05Z",
+      "side": 1,
+      "message": "nit: I think this is just SPAN_LEFT_JOIN",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "103ae5d76f5e17c6a585959da9c630ceac2e6734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
