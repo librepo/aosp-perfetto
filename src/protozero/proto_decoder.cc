@@ -34,6 +34,8 @@ using namespace proto_utils;
 namespace {
 
 struct ParseFieldResult {
+  enum ParseResult { kAbort, kSkip, kOk };
+  ParseResult parse_res;
   const uint8_t* next;
   Field field;
 };
@@ -42,7 +44,7 @@ struct ParseFieldResult {
 // field to parse. If parsing fails, the returned |next| == |buffer|.
 PERFETTO_ALWAYS_INLINE ParseFieldResult
 ParseOneField(const uint8_t* const buffer, const uint8_t* const end) {
-  ParseFieldResult res{buffer, Field{}};
+  ParseFieldResult res{ParseFieldResult::kAbort, buffer, Field{}};
 
   // The first byte of a proto field is structured as follows:
   // The least 3 significant bits determine the field type.
@@ -131,14 +133,18 @@ ParseOneField(const uint8_t* const buffer, const uint8_t* const end) {
       return res;
   }
 
+  res.next = new_pos;
+
   if (PERFETTO_UNLIKELY(field_id > std::numeric_limits<uint16_t>::max())) {
-    // PERFETTO_DFATAL("Cannot parse proto field ids > 0xFFFF");
+    PERFETTO_DLOG("Skipping field %u. Fields > 0xFFFF are not supported",
+                  field_id);
+    res.parse_res = ParseFieldResult::kSkip;
     return res;
   }
 
+  res.parse_res = ParseFieldResult::kOk;
   res.field.initialize(static_cast<uint16_t>(field_id), field_type, int_value,
                        size);
-  res.next = new_pos;
   return res;
 }
 
@@ -160,8 +166,11 @@ Field ProtoDecoder::FindField(uint32_t field_id) {
 
 PERFETTO_ALWAYS_INLINE
 Field ProtoDecoder::ReadField() {
-  ParseFieldResult res = ParseOneField(read_ptr_, end_);
-  read_ptr_ = res.next;
+  ParseFieldResult res;
+  do {
+    res = ParseOneField(read_ptr_, end_);
+    read_ptr_ = res.next;
+  } while (PERFETTO_UNLIKELY(res.parse_res == ParseFieldResult::kSkip));
   return res.field;
 }
 
@@ -170,11 +179,15 @@ void TypedProtoDecoderBase::ParseAllFields() {
   ParseFieldResult res;
   for (;;) {
     res = ParseOneField(cur, end_);
-    if (res.next == cur)
-      break;
-    PERFETTO_DCHECK(res.field.valid());
+    PERFETTO_DCHECK(res.parse_res != ParseFieldResult::kOk || res.next != cur);
     cur = res.next;
-
+    if (res.parse_res == ParseFieldResult::kSkip) {
+      continue;
+    } else if (res.parse_res == ParseFieldResult::kAbort) {
+      break;
+    }
+    PERFETTO_DCHECK(res.parse_res == ParseFieldResult::kOk);
+    PERFETTO_DCHECK(res.field.valid());
     auto field_id = res.field.id();
     if (PERFETTO_UNLIKELY(field_id >= num_fields_))
       continue;

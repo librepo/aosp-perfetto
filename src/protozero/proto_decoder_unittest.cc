@@ -532,5 +532,72 @@ TEST(ProtoDecoderTest, MalformedPackedVarIntBuffer) {
   ASSERT_TRUE(parse_error);
 }
 
+// Tests that big field ids (> 0xffff) are just skipped but don't fail parsing.
+// This is a regression test for b/145339282 (DataSourceConfig.for_testing
+// having a very large ID == 268435455 until Android R).
+TEST(ProtoDecoderTest, SkipBigFieldIds) {
+  Message message;
+  ScatteredHeapBuffer delegate(512, 512);
+  ScatteredStreamWriter writer(&delegate);
+  delegate.set_writer(&writer);
+  message.Reset(&writer);
+  message.AppendVarInt(/*field_id=*/1, 11);
+  message.AppendVarInt(/*field_id=*/1000000, 0);  // Will be skipped
+  message.AppendVarInt(/*field_id=*/65535, 99);
+  message.AppendVarInt(/*field_id=*/268435455, 0);  // Will be skipped
+  message.AppendVarInt(/*field_id=*/2, 12);
+  message.AppendVarInt(/*field_id=*/2000000, 0);  // Will be skipped
+  std::vector<uint8_t> data = delegate.StitchSlices();
+
+  // Check the iterator-based ProtoDecoder.
+  {
+    ProtoDecoder decoder(data.data(), data.size());
+    Field field = decoder.ReadField();
+    ASSERT_TRUE(field.valid());
+    ASSERT_EQ(field.id(), 1u);
+    ASSERT_EQ(field.as_int32(), 11);
+
+    field = decoder.ReadField();
+    ASSERT_TRUE(field.valid());
+    ASSERT_EQ(field.id(), 65535u);
+    ASSERT_EQ(field.as_int32(), 99);
+
+    field = decoder.ReadField();
+    ASSERT_TRUE(field.valid());
+    ASSERT_EQ(field.id(), 2u);
+    ASSERT_EQ(field.as_int32(), 12);
+
+    field = decoder.ReadField();
+    ASSERT_FALSE(field.valid());
+  }
+
+  // Test the one-shot-read TypedProtoDecoder.
+  // Note: field 65535 will be also skipped because this TypedProtoDecoder has
+  // a cap on MAX_FIELD_ID = 3.
+  {
+    TypedProtoDecoder<3, true> tpd(data.data(), data.size());
+    EXPECT_EQ(tpd.Get(1).as_int32(), 11);
+    EXPECT_EQ(tpd.Get(2).as_int32(), 12);
+  }
+}
+
+// Edge case for SkipBigFieldIds, the message contains only one field with a
+// very big id. Test that we skip it and return an invalid field, inistead of
+// geetting stuck in some loop.
+TEST(ProtoDecoderTest, OneBigFieldIdOnly) {
+  Message message;
+  ScatteredHeapBuffer delegate(512, 512);
+  ScatteredStreamWriter writer(&delegate);
+  delegate.set_writer(&writer);
+  message.Reset(&writer);
+  message.AppendVarInt(/*field_id=*/268435455, 0);
+  std::vector<uint8_t> data = delegate.StitchSlices();
+
+  // Check the iterator-based ProtoDecoder.
+  ProtoDecoder decoder(data.data(), data.size());
+  Field field = decoder.ReadField();
+  ASSERT_FALSE(field.valid());
+}
+
 }  // namespace
 }  // namespace protozero
