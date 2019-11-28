@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e9a7430_95083357",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-28T15:22:49Z",
+      "side": 1,
+      "message": "Yeah i tried the possible combinations but nope.\nMy hope is that compiler will seee through this because it\u0027s in the anon namespace and just to register-based moves",
+      "parentUuid": "444d99f0_e08c7eb0",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "7a6c6c2e8cde4ea7a4b1632f9f182144076850c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ab7e960_1012f345",
         "filename": "src/protozero/proto_decoder.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-28T13:53:34Z",
       "side": 1,
       "message": "Here this means that we report a variable length packet with size\u003d0. With this new mechanism you added we could actually skip this field. May not be worth changing this now though.",
+      "range": {
+        "startLine": 104,
+        "startChar": 56,
+        "endLine": 104,
+        "endChar": 63
+      },
+      "revId": "7a6c6c2e8cde4ea7a4b1632f9f182144076850c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dcc57d8_e5b349cf",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-28T15:22:49Z",
+      "side": 1,
+      "message": "ah very good point. rearranged a bit and done.",
+      "parentUuid": "7ab7e960_1012f345",
       "range": {
         "startLine": 104,
         "startChar": 56,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "26bbfb73_d7183b15",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-28T15:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b79ddb_0e8030ec",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 59
+      },
+      "revId": "7a6c6c2e8cde4ea7a4b1632f9f182144076850c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4397674_5fc6cd8a",
         "filename": "src/protozero/proto_decoder_unittest.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "7a6c6c2e8cde4ea7a4b1632f9f182144076850c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0384c20_90291ac1",
+        "filename": "src/protozero/proto_decoder_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-28T15:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4397674_5fc6cd8a",
+      "range": {
+        "startLine": 585,
+        "startChar": 66,
+        "endLine": 585,
+        "endChar": 74
+      },
+      "revId": "7a6c6c2e8cde4ea7a4b1632f9f182144076850c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "37accc12_c40a9db7",
+        "filename": "test/client_api_example.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-28T15:22:49Z",
+      "side": 1,
+      "message": "Oh yeah. Done",
+      "parentUuid": "3118191a_ff42ad2e",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "7a6c6c2e8cde4ea7a4b1632f9f182144076850c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eabf8438_a15d7bc2",
         "filename": "test/client_api_example.cc",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "7a6c6c2e8cde4ea7a4b1632f9f182144076850c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3508e13d_ea3fda7b",
+        "filename": "test/client_api_example.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-11-28T15:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabf8438_a15d7bc2",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "7a6c6c2e8cde4ea7a4b1632f9f182144076850c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
