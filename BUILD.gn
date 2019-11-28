@@ -28,7 +28,7 @@ import("gn/test.gni")
 # target that happens to be defined in the same BUILD.gn that contains targets
 # incompatible with the chromium build will cause build/roll failures.
 
-all_targets = [ "protos/perfetto/trace:perfetto_trace_protos" ]
+all_targets = [ "protos/perfetto/trace:perfetto_trace_protos", ":regex_crash" ]
 
 if (enable_perfetto_platform_services) {
   all_targets += [
@@ -80,6 +80,11 @@ if (enable_perfetto_integration_tests) {
     ":perfetto_integrationtests",
     "test:client_api_example",
   ]
+}
+
+executable("regex_crash") {
+  deps = ["gn:default_deps"]
+  sources = ["regex_crash.cc"]
 }
 
 if (enable_perfetto_benchmarks) {

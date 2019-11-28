@@ -16,6 +16,8 @@
 
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
 
+#include <regex>
+
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -24,6 +26,14 @@ namespace systrace_utils {
 namespace {
 
 using Result = SystraceParseResult;
+
+TEST(SystraceParserTest, Regex) {
+  std::string s(389, ' ');
+  std::regex r(R"(\s+\s*(\d+|-+)?\)?\s?\[)");
+  std::smatch matches;
+  bool result = std::regex_search(s, matches, r);
+  EXPECT_TRUE(result);
+}
 
 TEST(SystraceParserTest, SystraceEvent) {
   SystraceTracePoint result{};
