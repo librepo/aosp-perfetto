@@ -197,8 +197,8 @@ DbSqliteTable::QueryCost DbSqliteTable::EstimateCost(
   // If the table is empty, any constraint set only pays the fixed cost. Also we
   // can return 0 as the row count as we are certain that we will return no
   // rows.
-  if (current_row_count == 0)
-    return QueryCost{kFixedQueryCost, 0};
+  if (current_row_count <= 1)
+    return QueryCost{kFixedQueryCost, current_row_count};
 
   // Setup the variables for estimating the cost of filtering.
   double filter_cost = 0.0;
