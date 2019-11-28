@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "316e0e9b_91da18e0",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-28T17:28:40Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 0
+      },
+      "revId": "1abc8200dabe3e31df9d4169e1571601aec5e876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
