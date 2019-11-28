@@ -75,6 +75,7 @@ source_set("storage") {
     "importers/proto/heap_graph_module.h",
     "importers/proto/heap_graph_tracker.h",
     "importers/proto/heap_graph_walker.h",
+    "importers/proto/module_interface.cc",
     "importers/proto/packet_sequence_state.h",
     "importers/proto/proto_importer_module.h",
     "importers/proto/proto_incremental_state.h",
@@ -158,6 +159,7 @@ source_set("storage") {
   if (enable_perfetto_trace_processor_ftrace) {
     sources += [
       "importers/ftrace/ftrace_descriptors.cc",
+      "importers/ftrace/ftrace_module.cc",
       "importers/ftrace/ftrace_parser.cc",
       "importers/ftrace/ftrace_tokenizer.cc",
       "importers/ftrace/sched_event_tracker.cc",

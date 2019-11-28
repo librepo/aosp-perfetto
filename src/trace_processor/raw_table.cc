@@ -36,6 +36,7 @@ namespace perfetto {
 namespace trace_processor {
 
 namespace {
+#if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 std::tuple<uint32_t, uint32_t> ParseKernelReleaseVersion(
     base::StringView system_release) {
   size_t first_dot_pos = system_release.find(".");
@@ -48,6 +49,7 @@ std::tuple<uint32_t, uint32_t> ParseKernelReleaseVersion(
           .ToStdString());
   return std::make_tuple(major_version.value(), minor_version.value());
 }
+#endif
 }  // namespace
 
 RawTable::RawTable(sqlite3* db, const TraceStorage* storage)
