@@ -32,14 +32,28 @@ template <typename T>
 struct TypedColumn : public Column {
   using StoredType = T;
 
+  // Returns the data in the column at index |row|.
   T operator[](uint32_t row) const {
     return sparse_vector<T>().GetNonNull(row_map().Get(row));
   }
+
+  // Sets the data in the column at index |row|.
   void Set(uint32_t row, T value) {
     mutable_sparse_vector<T>()->Set(row_map().Get(row), value);
   }
+
+  // Inserts the value at the end of the column.
   void Append(T value) { mutable_sparse_vector<T>()->Append(value); }
 
+  // Implements equality between two items of type |T|.
+  static bool Equals(T a, T b) {
+    // We need to use equal_to here as it could be T == double and because we
+    // enable all compile time warnings, we will get complaints if we just use
+    // a == b.
+    return std::equal_to<T>()(a, b);
+  }
+
+  // Encodes the default flags for a column of the current type.
   static constexpr uint32_t default_flags() { return Flag::kNonNull; }
 };
 
@@ -47,17 +61,33 @@ template <typename T>
 struct TypedColumn<base::Optional<T>> : public Column {
   using StoredType = T;
 
+  // Returns the data in the column at index |row|.
   base::Optional<T> operator[](uint32_t row) const {
     return sparse_vector<T>().Get(row_map().Get(row));
   }
+
+  // Sets the data in the column at index |row|.
   void Set(uint32_t row, T value) {
     mutable_sparse_vector<T>()->Set(row_map().Get(row), value);
   }
 
+  // Inserts the value at the end of the column.
   void Append(base::Optional<T> value) {
     mutable_sparse_vector<T>()->Append(value);
   }
 
+  // Implements equality between two items of type |T|.
+  static bool Equals(base::Optional<T> a, base::Optional<T> b) {
+    // We need to use equal_to here as it could be T == double and because we
+    // enable all compile time warnings, we will get complaints if we just use
+    // a == b. This is the same reason why we can't also just use equal_to using
+    // a and b directly because the optional implementation of equality uses
+    // == which again causes complaints.
+    return a.has_value() == b.has_value() &&
+           (!a.has_value() || std::equal_to<T>()(*a, *b));
+  }
+
+  // Encodes the default flags for a column of the current type.
   static constexpr uint32_t default_flags() { return Flag::kNoFlag; }
 };
 
@@ -65,18 +95,29 @@ template <>
 struct TypedColumn<StringPool::Id> : public Column {
   using StoredType = StringPool::Id;
 
+  // Returns the data in the column at index |row|.
   StringPool::Id operator[](uint32_t row) const {
     return sparse_vector<StringPool::Id>().GetNonNull(row_map().Get(row));
   }
+
+  // Returns the string in the column by looking up the id at |row| in the
+  // StringPool.
   NullTermStringView GetString(uint32_t row) const {
     return GetStringPoolStringAtIdx(row_map().Get(row));
   }
+
+  // Sets the data in the column at index |row|.
   void Set(uint32_t row, StringPool::Id value) {
     mutable_sparse_vector<StringPool::Id>()->Set(row_map().Get(row), value);
   }
+
+  // Inserts the value at the end of the column.
   void Append(StringPool::Id value) {
     mutable_sparse_vector<StringPool::Id>()->Append(value);
   }
+
+  // Implements equality between two items of type |T|.
+  static bool Equals(StringPool::Id a, StringPool::Id b) { return a == b; }
 
   static constexpr uint32_t default_flags() { return Flag::kNonNull; }
 };
@@ -84,6 +125,7 @@ struct TypedColumn<StringPool::Id> : public Column {
 template <>
 struct TypedColumn<base::Optional<StringPool::Id>>
     : public TypedColumn<StringPool::Id> {
+  // Inserts the value at the end of the column.
   void Append(base::Optional<StringPool::Id> value) {
     // Since StringPool::Id == 0 is always treated as null, rewrite
     // base::nullopt -> 0 to remove an extra check at filter time for
@@ -95,6 +137,12 @@ struct TypedColumn<base::Optional<StringPool::Id>>
     // in the stringpool.
     return TypedColumn<StringPool::Id>::Append(value ? *value
                                                      : StringPool::Id(0u));
+  }
+
+  // Implements equality between two items of type |T|.
+  static bool Equals(base::Optional<StringPool::Id> a,
+                     base::Optional<StringPool::Id> b) {
+    return a == b;
   }
 
   static constexpr uint32_t default_flags() { return Flag::kNonNull; }
