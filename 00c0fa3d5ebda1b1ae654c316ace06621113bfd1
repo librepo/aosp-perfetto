@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb9743df_69faa127",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-28T13:24:03Z",
+      "side": 1,
+      "message": "FWIW, since BOOTTIME and MONOTONIC are the same on win/mac, we technically don\u0027t even need this right now. happy to keep it for total correctness though.",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 18
+      },
+      "revId": "00c0fa3d5ebda1b1ae654c316ace06621113bfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
