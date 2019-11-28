@@ -50,8 +50,8 @@ SystraceTraceParser::SystraceTraceParser(TraceProcessorContext* ctx)
     : context_(ctx),
       sched_wakeup_name_id_(ctx->storage->InternString("sched_wakeup")),
       cpu_idle_name_id_(ctx->storage->InternString("cpuidle")),
-      line_matcher_(std::regex(R"(-(\d+)\s+\(?\s*(\d+|-+)?\)?\s?\[(\d+)\]\s*)"
-                               R"([a-zA-Z0-9.]{0,4}\s+(\d+\.\d+):\s+(\S+):)")) {
+      line_matcher_(std::regex(R"(\s+\s*(\d+|-+)?\)?\s?\[)")) {
+
 }
 SystraceTraceParser::~SystraceTraceParser() = default;
 
@@ -126,7 +126,14 @@ util::Status SystraceTraceParser::ParseSingleSystraceEvent(
   // manually)
 
   std::smatch matches;
-  bool matched = std::regex_search(buffer, matches, line_matcher_);
+  PERFETTO_ELOG("abc %zu: %scba", buffer.size(), buffer.c_str());
+  std::string s = buffer.substr(30, buffer.size());
+  std::string r;
+  for (size_t i=0; i<s.size(); ++i)
+    r += std::to_string(s[i]) + " ";
+  PERFETTO_ELOG("%s %s %zu", s.c_str(), r.c_str(), s.size());
+  bool matched = std::regex_search(s, matches, line_matcher_);
+  PERFETTO_ELOG("abc");
   if (!matched) {
     return util::Status("Not a known systrace event format");
   }
