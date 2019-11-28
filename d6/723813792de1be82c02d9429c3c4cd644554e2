@@ -1,0 +1,9 @@
+Autosubmit+1: Rafal Slawik <rslawik@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 28 Nov 2019 11:31:23 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1177505
+Project: platform/external/perfetto
+Branch: refs/heads/master
