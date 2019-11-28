@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dc78d25_3aa83358",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-11-28T18:28:00Z",
+      "side": 1,
+      "message": "Should we just do rm -f to avoid the failure messages? This is an expected case",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "dedfd76b38cb5f89d0e3c06cf33cb16014d63041",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
