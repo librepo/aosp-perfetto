@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90eaaa51_8a45feb0",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-28T11:13:44Z",
+      "side": 1,
+      "message": "In your example if the struct doesn\u0027t have a move constructor, this code will make it get passed by reference -- which is what we want I believe. Or in other words, we always prefer to move (which also covers basic types) but fall back to references when we don\u0027t have any other choice. In other words, I think this is already doing the right thing, right?",
+      "parentUuid": "d37a58b1_066386b2",
+      "revId": "c5da4f57704facaf1d09293528ac3120abd86b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba17d8c6_28c0564b",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "c5da4f57704facaf1d09293528ac3120abd86b0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a40439_081043e4",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-11-28T11:13:44Z",
+      "side": 1,
+      "message": "Ah, good catch! I\u0027ve updated the comment to make this a bit clearer too.",
+      "parentUuid": "ba17d8c6_28c0564b",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "c5da4f57704facaf1d09293528ac3120abd86b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
