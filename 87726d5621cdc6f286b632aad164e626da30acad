@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44051606_ef1dab2f",
+        "filename": "src/trace_processor/metrics/android/android_lmk_reason.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-11-28T18:09:41Z",
+      "side": 1,
+      "message": "Are you hitting this in practice?",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 58
+      },
+      "revId": "87726d5621cdc6f286b632aad164e626da30acad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
