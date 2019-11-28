@@ -194,6 +194,26 @@ class ProtoImporterModuleBase {
   TraceProcessorContext* context_;
 };
 
+class ModuleInterface {
+ public:
+  virtual ModuleResult TokenizePacket(
+      const protos::pbzero::TracePacket_Decoder&,
+      TraceBlobView*,
+      int64_t,
+      PacketSequenceState*);
+
+  virtual ModuleResult ParsePacket(const protos::pbzero::TracePacket_Decoder&,
+                                   const TimestampedTracePiece&);
+
+  virtual ModuleResult ParseTraceConfig(
+      const protos::pbzero::TraceConfig_Decoder&);
+
+  virtual ModuleResult ParseFtracePacket(uint32_t,
+                                         const TimestampedTracePiece&);
+
+  virtual ~ModuleInterface();
+};
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
