@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "459b2c21_f293d615",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-28T11:32:57Z",
+      "side": 1,
+      "message": "std::is_move_constructible returns true for types that have a custom copy constructor (and thus no default move constructor) if you don\u0027t explicitly \"\u003d delete\" the move constructor.\n\nAfter chatting offline, it\u0027s probably fine to copy in such an edge case. We don\u0027t really intend many users of this API other than v8 \u0026 chrome, and there can make sure to pass things with explicit \u003ddeleted move constructor.",
+      "parentUuid": "90eaaa51_8a45feb0",
+      "revId": "c5da4f57704facaf1d09293528ac3120abd86b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba17d8c6_28c0564b",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 1
