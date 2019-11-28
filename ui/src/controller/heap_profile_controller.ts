@@ -36,6 +36,8 @@ const MIN_PIXEL_DISPLAYED = 1;
 export class HeapProfileController extends Controller<'main'> {
   private flamegraphDatasets: Map<string, CallsiteInfo[]> = new Map();
   private lastSelectedHeapProfile?: HeapProfileFlamegraph;
+  private requestingData = false;
+  private queuedRequest = false;
 
   constructor(private args: HeapProfileControllerArgs) {
     super('main');
@@ -46,16 +48,12 @@ export class HeapProfileController extends Controller<'main'> {
 
     if (!selection) return;
 
-    if (selection.kind === 'HEAP_PROFILE_FLAMEGRAPH') {
-      if (this.lastSelectedHeapProfile === undefined ||
-          (this.lastSelectedHeapProfile !== undefined &&
-           (this.lastSelectedHeapProfile.id !== selection.id ||
-            this.lastSelectedHeapProfile.ts !== selection.ts ||
-            this.lastSelectedHeapProfile.upid !== selection.upid ||
-            this.lastSelectedHeapProfile.viewingOption !==
-                selection.viewingOption ||
-            this.lastSelectedHeapProfile.expandedCallsite !==
-                selection.expandedCallsite))) {
+    if (this.shouldRequestData(selection)) {
+      if (this.requestingData) {
+        this.queuedRequest = true;
+      } else {
+        this.requestingData = true;
+
         const selectedId = selection.id;
         const selectedUpid = selection.upid;
         const selectedKind = selection.kind;
@@ -82,8 +80,6 @@ export class HeapProfileController extends Controller<'main'> {
 
         const key = `${selectedUpid};${selectedTs}`;
 
-        // TODO(tneda): Prevent lots of flamegraph queries being queued if a
-        // user clicks lots of the markers quickly.
         this.getFlamegraphData(
                 key, lastSelectedViewingOption, selection.ts, selectedUpid)
             .then(flamegraphData => {
@@ -98,9 +94,29 @@ export class HeapProfileController extends Controller<'main'> {
                     rootSize,
                     this.lastSelectedHeapProfile!.expandedCallsite);
               }
+            })
+            .finally(() => {
+              this.requestingData = false;
+              if (this.queuedRequest) {
+                this.queuedRequest = false;
+                this.run();
+              }
             });
       }
     }
+  }
+
+  private shouldRequestData(selection: HeapProfileFlamegraph) {
+    return selection.kind === 'HEAP_PROFILE_FLAMEGRAPH' &&
+        (this.lastSelectedHeapProfile === undefined ||
+         (this.lastSelectedHeapProfile !== undefined &&
+          (this.lastSelectedHeapProfile.id !== selection.id ||
+           this.lastSelectedHeapProfile.ts !== selection.ts ||
+           this.lastSelectedHeapProfile.upid !== selection.upid ||
+           this.lastSelectedHeapProfile.viewingOption !==
+               selection.viewingOption ||
+           this.lastSelectedHeapProfile.expandedCallsite !==
+               selection.expandedCallsite)));
   }
 
   private prepareAndMergeCallsites(
