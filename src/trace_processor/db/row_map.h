@@ -439,6 +439,20 @@ class RowMap {
   void FilterInto(RowMap* out, Predicate p) const {
     PERFETTO_DCHECK(size() >= out->size());
 
+    // If the output already doesn't have any rows, then we don't need to do
+    // anything.
+    if (out->size() == 0)
+      return;
+
+    // If there's only one row in the output, just check that one row and if
+    // the predicate returns false, empty |out|.
+    if (out->size() == 1) {
+      auto idx = Get(out->Get(0));
+      if (!p(idx))
+        *out = RowMap();
+      return;
+    }
+
     switch (mode_) {
       case Mode::kRange:
         FilterInto(out, RangeIterator(this), p);
