@@ -16,6 +16,24 @@
       "revId": "07481ec63299e25ec617ccc17f385f43d13c28fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512fd5e8_e2a06892",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2019-11-28T16:10:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "064bb603_e7a0d20b",
+      "revId": "07481ec63299e25ec617ccc17f385f43d13c28fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
