@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8d7fcd4_1dd346f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-29T08:02:07Z",
+      "side": 1,
+      "message": "nit: is there a verb missing? :)",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "4509df17222aa407d0c593a4efb047842fbe0fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb0cb02_52e010bf",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-29T08:02:07Z",
+      "side": 1,
+      "message": "nit: name",
+      "range": {
+        "startLine": 102,
+        "startChar": 17,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "4509df17222aa407d0c593a4efb047842fbe0fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3922d0d0_694e9cb3",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-11-29T08:02:07Z",
+      "side": 1,
+      "message": "nit: the other sources use \"lower_case.dot_syntax\", dunno if it\u0027s too late to change this though?",
+      "range": {
+        "startLine": 102,
+        "startChar": 24,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "4509df17222aa407d0c593a4efb047842fbe0fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
