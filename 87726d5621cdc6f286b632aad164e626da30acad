@@ -46,6 +46,30 @@
       "revId": "87726d5621cdc6f286b632aad164e626da30acad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f711e7_2802b524",
+        "filename": "src/trace_processor/metrics/android/android_lmk_reason.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2019-11-29T11:11:56Z",
+      "side": 1,
+      "message": "I verified that a span_join with (ts, 0 dur) works here. The trade-off is an additional virtual table to perform that join.\nI believe `x.ts between y.ts and y.ts + MAX(y.dur - 1, 0)` is good enough. Let me know if I should switch to span_joins.",
+      "parentUuid": "c5de9715_837ee170",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 58
+      },
+      "revId": "87726d5621cdc6f286b632aad164e626da30acad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
