@@ -4190,6 +4190,14 @@ message TrackDescriptor {
   // TODO(eseckler): Support track hierarchies.
   // uint64 parent_uuid = X;
 
+  enum Type {
+    // A track is considered synchronous by default.
+    TYPE_UNSPECIFIED = 0;
+    TYPE_SYNC = 1;
+    TYPE_ASYNC = 2;
+  };
+  optional Type type = 5;
+
   // Name of the track.
   optional string name = 2;
 

@@ -21,6 +21,7 @@
 #include <functional>
 #include <list>
 #include <mutex>
+#include <thread>
 #include <vector>
 
 #include "perfetto/tracing.h"
@@ -30,7 +31,9 @@
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "protos/perfetto/trace/track_event/log_message.pbzero.h"
+#include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/source_location.pbzero.h"
+#include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 #include "test/gtest_and_gmock.h"
 
 // Deliberately not pulling any non-public perfetto header to spot accidental
@@ -808,6 +811,48 @@ TEST_F(PerfettoApiTest, TrackEventConcurrentSessions) {
   EXPECT_THAT(trace2, HasSubstr("Session2_First"));
   EXPECT_THAT(trace2, HasSubstr("Session2_Second"));
   EXPECT_THAT(trace2, Not(HasSubstr("Session2_Third")));
+}
+
+TEST_F(PerfettoApiTest, TrackEventTrack) {
+  // Thread and process descriptors can be set before tracing is enabled.
+  perfetto::TrackEvent::SetProcessDescriptor(
+      [](perfetto::protos::pbzero::ProcessDescriptor* desc) {
+        // TODO: pid/tid should be set automatically.
+        desc->add_cmdline("hello.exe");
+      });
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("bar");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  uint64_t async_id = 123;
+  TRACE_EVENT_BEGIN("bar", "AsyncEvent", perfetto::AsyncTrack::Thread(async_id),
+                    [](perfetto::EventContext) {});
+
+  TRACE_EVENT_BEGIN("bar", "AsyncEvent",
+                    perfetto::AsyncTrack::Thread(async_id));
+
+  std::thread thread([&] {
+    perfetto::TrackEvent::SetThreadDescriptor(
+        [](perfetto::protos::pbzero::ThreadDescriptor* desc) {
+          // TODO: pid/tid should be set automatically.
+          desc->set_thread_name("TestThread");
+        });
+    TRACE_EVENT_END("bar", perfetto::AsyncTrack::Thread(async_id));
+  });
+  thread.join();
+
+  // TODO: Check scoped async event
+
+  tracing_session->get()->StopBlocking();
 }
 
 TEST_F(PerfettoApiTest, TrackEventTypedArgs) {

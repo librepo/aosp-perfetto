@@ -16,9 +16,9 @@
 
 #include "perfetto/tracing/internal/track_event_internal.h"
 
+#include "perfetto/base/proc_utils.h"
+#include "perfetto/base/thread_utils.h"
 #include "perfetto/base/time.h"
-#include "perfetto/ext/base/proc_utils.h"
-#include "perfetto/ext/base/thread_utils.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/track_event.h"
 #include "perfetto/tracing/track_event_category_registry.h"
@@ -30,6 +30,7 @@
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
 
 namespace perfetto {
 namespace internal {
@@ -177,6 +178,18 @@ void TrackEventInternal::DisableTracing(
 }
 
 // static
+void TrackEventInternal::SetProcessDescriptor(
+    std::function<void(::perfetto::protos::pbzero::ProcessDescriptor*)>) {
+  // TODO
+}
+
+// static
+void TrackEventInternal::SetThreadDescriptor(
+    std::function<void(::perfetto::protos::pbzero::ThreadDescriptor*)>) {
+  // TODO
+}
+
+// static
 EventContext TrackEventInternal::WriteEvent(
     TraceWriterBase* trace_writer,
     TrackEventIncrementalState* incr_state,
@@ -216,6 +229,39 @@ protos::pbzero::DebugAnnotation* TrackEventInternal::AddDebugAnnotation(
   auto annotation = event_ctx->event()->add_debug_annotations();
   annotation->set_name_iid(InternedDebugAnnotationName::Get(event_ctx, name));
   return annotation;
+}
+
+EventContext TrackEventInternal::WriteEvent(
+    TraceWriterBase* trace_writer,
+    TrackEventIncrementalState* incr_state,
+    TrackEventTrack track,
+    const char* category,
+    const char* name,
+    perfetto::protos::pbzero::TrackEvent::Type type) {
+  // If this track is seen for the first time (on this thread), emit a track
+  // descriptor for it.
+  bool track_found = false;
+  for (auto& entry : incr_state->track_history) {
+    if (entry == track.uuid) {
+      track_found = true;
+      break;
+    }
+  }
+  if (!track_found) {
+    std::copy(incr_state->track_history.begin(),
+              incr_state->track_history.end() - 1,
+              incr_state->track_history.begin() + 1);
+    incr_state->track_history[0] = track.uuid;
+
+    auto timestamp = GetTimeNs();
+    auto packet = NewTracePacket(trace_writer, timestamp);
+    auto td = packet->set_track_descriptor();
+    td->set_uuid(track.uuid);
+    if (track.name)
+      td->set_name(track.name);
+  }
+  auto ctx = WriteEvent(trace_writer, incr_state, category, name, type);
+  return ctx;
 }
 
 }  // namespace internal

@@ -17,20 +17,23 @@
 #ifndef INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
 #define INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
 
-#include <unordered_map>
-
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/debug_annotation.h"
 #include "perfetto/tracing/trace_writer_base.h"
+#include "perfetto/tracing/track_event_track.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+
+#include <functional>
 
 namespace perfetto {
 class EventContext;
 namespace protos {
 namespace pbzero {
 class DebugAnnotation;
+class ProcessDescriptor;
+class ThreadDescriptor;
 }  // namespace pbzero
 }  // namespace protos
 
@@ -70,6 +73,9 @@ struct TrackEventIncrementalState {
                 std::unique_ptr<BaseTrackEventInternedDataIndex>>;
   std::array<InternedDataIndex, kMaxInternedDataFields> interned_data_indices =
       {};
+
+  static constexpr size_t kTrackHistorySize = 16;
+  std::array<uint64_t /* track uuid */, kTrackHistorySize> track_history = {};
 };
 
 // The backend portion of the track event trace point implemention. Outlined to
@@ -86,9 +92,24 @@ class TrackEventInternal {
   static void DisableTracing(const TrackEventCategoryRegistry& registry,
                              uint32_t instance_index);
 
+  static void SetProcessDescriptor(
+      std::function<void(::perfetto::protos::pbzero::ProcessDescriptor*)>
+          callback);
+  static void SetThreadDescriptor(
+      std::function<void(::perfetto::protos::pbzero::ThreadDescriptor*)>
+          callback);
+
   static perfetto::EventContext WriteEvent(
       TraceWriterBase*,
       TrackEventIncrementalState*,
+      const char* category,
+      const char* name,
+      perfetto::protos::pbzero::TrackEvent::Type);
+
+  static perfetto::EventContext WriteEvent(
+      TraceWriterBase*,
+      TrackEventIncrementalState*,
+      TrackEventTrack,
       const char* category,
       const char* name,
       perfetto::protos::pbzero::TrackEvent::Type);
