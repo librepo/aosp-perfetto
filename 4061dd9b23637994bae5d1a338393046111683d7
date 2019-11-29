@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "652945b4_3d3ee665",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-29T19:18:28Z",
+      "side": 1,
+      "message": "nit: Maybe add [\u0026]? so its clear where the dynamic_name is coming from?",
+      "range": {
+        "startLine": 99,
+        "startChar": 41,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "4061dd9b23637994bae5d1a338393046111683d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f580dac3_7288a930",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-29T19:18:28Z",
+      "side": 1,
+      "message": "I believe you that this works, but I\u0027m actually confused. Could you explain what the brackets around the |name| variable are doing? Just ensuring that it gets compared with nullptr rather then being evaluated?\n\n\nAlso this doesn\u0027t seem to work locally with const char* is that intended? seems quite restrictive.\n\n\n  #include \u003cstring\u003e\n  \n  int main() {\n    const char* name \u003d \"name\";\n    static_assert((name) \u003d\u003d nullptr || (name) !\u003d nullptr, \"Not static string\");\n    return 0;\n  }\n\nFails with\n\n\"\n/usr/local/google/home/nuskos/test.cc: In function ‘int main()’:\n/usr/local/google/home/nuskos/test.cc:5:35: error: non-constant condition for static assertion\n   static_assert((name) \u003d\u003d nullptr || (name) !\u003d nullptr, \"Not static string\");\n                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~\n/usr/local/google/home/nuskos/test.cc:5:35: error: the value of ‘name’ is not usable in a constant expression\n/usr/local/google/home/nuskos/test.cc:4:15: note: ‘name’ was not declared ‘constexpr’\n   const char* name \u003d \"name\";\n\"\n\nswitching the type to const char name[] or constexpr char name[] seems to work, but should const char* never work?",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 57
+      },
+      "revId": "4061dd9b23637994bae5d1a338393046111683d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
