@@ -58,6 +58,8 @@ SELECT
     'shared_uid', shared_uid,
     'package_name', package_name,
     'apk_version_code', version_code,
-    'debuggable', debuggable
+    'debuggable', debuggable,
+    'package', NULL,
+    'packages', NULL
   ) AS metadata
 FROM process_metadata_table;
