@@ -45,6 +45,30 @@
       "revId": "4061dd9b23637994bae5d1a338393046111683d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb118d2_c20992e8",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-11-29T19:26:54Z",
+      "side": 1,
+      "message": "Since const char* doesn\u0027t work this will break code in Chromium like https://cs.chromium.org/chromium/src/base/task/sequence_manager/sequence_manager_impl.cc?l\u003d497\u0026rcl\u003df5b6bc1c76848efc49f03722c2d32a73fbe1d70f\n\nWhich is used in a TRACE_EVENT: https://cs.chromium.org/chromium/src/base/task/sequence_manager/sequence_manager_impl.cc?l\u003d532\u0026rcl\u003df5b6bc1c76848efc49f03722c2d32a73fbe1d70f",
+      "parentUuid": "f580dac3_7288a930",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 57
+      },
+      "revId": "4061dd9b23637994bae5d1a338393046111683d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
