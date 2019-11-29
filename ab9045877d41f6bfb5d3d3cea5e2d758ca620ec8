@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7891791_bc43b0e4",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-11-29T11:30:40Z",
+      "side": 1,
+      "message": "Could this go before listTracks? Otherwise I think it is possible to race the creation on the views with the tracks requesting data",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 38
+      },
+      "revId": "ab9045877d41f6bfb5d3d3cea5e2d758ca620ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
