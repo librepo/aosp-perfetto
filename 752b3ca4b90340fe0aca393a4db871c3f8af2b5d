@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce416f22_6c118471",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-29T16:13:29Z",
+      "side": 1,
+      "message": "Perhaps change the name of this to relate to the fact that this is the selection data",
+      "revId": "752b3ca4b90340fe0aca393a4db871c3f8af2b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

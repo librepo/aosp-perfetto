@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d46fc868_4d0a44c4",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-29T16:13:29Z",
+      "side": 1,
+      "message": "Can this go in getFlameGraphData? Because otherwise I worry since we have the queue handling for that but not for this so it might get out of sync",
+      "revId": "03f80a1fa325828cd239114057bb64da684ca418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
