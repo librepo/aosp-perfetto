@@ -19,10 +19,29 @@ option optimize_for = LITE_RUNTIME;
 package perfetto.protos;
 
 message AndroidProcessMetadata {
+  // Process name. Usually, cmdline or <package_name>(:<custom_name>)?.
   optional string name = 1;
+
+  // User id under which this process runs.
   optional int64 uid = 2;
+
   optional string package_name = 3;
   optional int64 apk_version_code = 4;
   optional bool debuggable = 5;
   optional bool shared_uid = 6;
+
+  message Package {
+    optional string package_name = 1;
+    optional int64 apk_version_code = 2;
+  }
+
+  // Best match package that if this process belongs to an APK.
+  // The match is determined based on the uid and name.
+  optional Package package = 7;
+
+  // All packages using this uid.
+  //
+  // Shared uid documentation:
+  // https://developer.android.com/guide/topics/manifest/manifest-element#uid
+  repeated Package packages = 8;
 }
