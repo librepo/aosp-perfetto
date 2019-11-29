@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc29447d_3f871571",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-29T16:48:29Z",
+      "side": 1,
+      "message": "nit: delete",
+      "range": {
+        "startLine": 350,
+        "startChar": 37,
+        "endLine": 350,
+        "endChar": 38
+      },
+      "revId": "384864fc8ac0c7f5a9dc9c07ff2bc78e1e26a84d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f8bdfe_849d8df9",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-29T16:48:29Z",
+      "side": 1,
+      "message": "nit: delete",
+      "revId": "384864fc8ac0c7f5a9dc9c07ff2bc78e1e26a84d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cfd4017_9d30540d",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-11-29T16:48:29Z",
+      "side": 1,
+      "message": "nit: delete",
+      "revId": "384864fc8ac0c7f5a9dc9c07ff2bc78e1e26a84d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
