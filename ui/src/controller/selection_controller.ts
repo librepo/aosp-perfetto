@@ -73,7 +73,7 @@ export class SelectionController extends Controller<'main'> {
         if (results !== undefined && selection &&
             selection.kind === selectedKind && selection.id === selectedId) {
           Object.assign(selected, results);
-          globals.publish('HeapProfileDetails', selected);
+       //   globals.publish('HeapProfileDetails', selected);
         }
       });
     } else if (selection.kind === 'COUNTER') {

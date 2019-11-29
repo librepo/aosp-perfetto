@@ -169,7 +169,10 @@ export class HeapProfileDetailsPanel extends
             this.currentViewingOption === ALLOC_SPACE_MEMORY_ALLOCATED_KEY ?
         'B' :
         '';
+        const t0 = performance.now();
+        console.log(`time draw - ${t0}`);
     this.flamegraph.draw(ctx, size.width, size.height, 0, HEADER_HEIGHT, unit);
+    console.log(`time after draw - ${performance.now() - t0}`);
   }
 
   onMouseClick({x, y}: {x: number, y: number}): boolean {

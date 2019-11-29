@@ -100,9 +100,12 @@ export class Flamegraph {
   updateDataIfChanged(
       flamegraphData: CallsiteInfo[], clickedCallsite?: CallsiteInfo) {
     this.clickedCallsite = clickedCallsite;
+    const t0 = performance.now();
     if (this.flamegraphData === flamegraphData) {
+      console.log(`eq: ${performance.now() - t0}`);
       return;
     }
+    console.log(`eq: ${performance.now() - t0}`);
     this.flamegraphData = flamegraphData;
     this.clickedCallsite = clickedCallsite;
     this.findMaxDepth();

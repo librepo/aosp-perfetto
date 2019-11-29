@@ -27,6 +27,8 @@ import {CallsiteInfo, HeapProfileFlamegraph} from '../common/state';
 
 import {Controller} from './controller';
 import {globals} from './globals';
+import { fromNs } from '../common/time';
+import { HeapProfileDetails } from '../frontend/globals';
 
 export interface HeapProfileControllerArgs {
   engine: Engine;
@@ -36,6 +38,8 @@ const MIN_PIXEL_DISPLAYED = 1;
 export class HeapProfileController extends Controller<'main'> {
   private flamegraphDatasets: Map<string, CallsiteInfo[]> = new Map();
   private lastSelectedHeapProfile?: HeapProfileFlamegraph;
+  private requestingData = false;
+  private queuedRequest = false;
 
   constructor(private args: HeapProfileControllerArgs) {
     super('main');
@@ -46,24 +50,33 @@ export class HeapProfileController extends Controller<'main'> {
 
     if (!selection) return;
 
-    if (selection.kind === 'HEAP_PROFILE_FLAMEGRAPH') {
-      if (this.lastSelectedHeapProfile === undefined ||
-          (this.lastSelectedHeapProfile !== undefined &&
-           (this.lastSelectedHeapProfile.id !== selection.id ||
-            this.lastSelectedHeapProfile.ts !== selection.ts ||
-            this.lastSelectedHeapProfile.upid !== selection.upid ||
-            this.lastSelectedHeapProfile.viewingOption !==
-                selection.viewingOption ||
-            this.lastSelectedHeapProfile.expandedCallsite !==
-                selection.expandedCallsite))) {
+    console.log(`Clicked - ${selection.id} should = ${this.shouldRequestData(selection)}`);
+    
+
+    if (this.shouldRequestData(selection)) {
+      if (this.requestingData) {
+        this.queuedRequest = true;
+        console.log(`Skipped - ${selection.id}`);
+    
+      } else {
+        console.log(`Doing - ${selection.id}`);
+    
+        this.requestingData = true;
+
+
         const selectedId = selection.id;
         const selectedUpid = selection.upid;
         const selectedKind = selection.kind;
         const selectedTs = selection.ts;
         const selectedExpandedCallsite = selection.expandedCallsite;
-        const lastSelectedViewingOption = selection.viewingOption ?
-            selection.viewingOption :
-            DEFAULT_VIEWING_OPTION;
+        const selectedViewingOption = selection.viewingOption;
+
+        this.heapDumpDetails(selectedTs, selectedUpid).then(result => {
+            if (result !== undefined) {
+              const selected: HeapProfileDetails = {};
+              Object.assign(selected, result);
+              globals.publish('HeapProfileDetails', selected);
+            }
 
         this.lastSelectedHeapProfile = {
           kind: selectedKind,
@@ -71,7 +84,7 @@ export class HeapProfileController extends Controller<'main'> {
           upid: selectedUpid,
           ts: selectedTs,
           expandedCallsite: selectedExpandedCallsite,
-          viewingOption: lastSelectedViewingOption
+          viewingOption: selectedViewingOption
         };
 
         const expandedId =
@@ -83,7 +96,9 @@ export class HeapProfileController extends Controller<'main'> {
         const key = `${selectedUpid};${selectedTs}`;
 
         this.getFlamegraphData(
-                key, lastSelectedViewingOption, selection.ts, selectedUpid)
+                key, selectedViewingOption  ?
+                selectedViewingOption :
+                DEFAULT_VIEWING_OPTION, selection.ts, selectedUpid)
             .then(flamegraphData => {
               if (flamegraphData !== undefined && selection &&
                   selection.kind === selectedKind &&
@@ -96,9 +111,37 @@ export class HeapProfileController extends Controller<'main'> {
                     rootSize,
                     this.lastSelectedHeapProfile!.expandedCallsite);
               }
+            })
+            .finally(() => {
+              this.requestingData = false;
+              if (this.queuedRequest) {
+                this.queuedRequest = false;
+                this.run();
+                console.log(`rerun - ${selection.id}`);
+    
+              }
             });
+
+        });
       }
     }
+  }
+
+  private shouldRequestData(selection: HeapProfileFlamegraph) {
+    console.log(`selection`);
+    console.log(selection);
+    console.log(`last selection`);
+    console.log(this.lastSelectedHeapProfile);
+    return selection.kind === 'HEAP_PROFILE_FLAMEGRAPH' &&
+        (this.lastSelectedHeapProfile === undefined ||
+         (this.lastSelectedHeapProfile !== undefined &&
+          (this.lastSelectedHeapProfile.id !== selection.id ||
+           this.lastSelectedHeapProfile.ts !== selection.ts ||
+           this.lastSelectedHeapProfile.upid !== selection.upid ||
+           this.lastSelectedHeapProfile.viewingOption !==
+               selection.viewingOption ||
+           this.lastSelectedHeapProfile.expandedCallsite !==
+               selection.expandedCallsite)));
   }
 
   private prepareAndMergeCallsites(
@@ -107,9 +150,14 @@ export class HeapProfileController extends Controller<'main'> {
       rootSize?: number, expandedCallsite?: CallsiteInfo) {
     const mergedFlamegraphData = mergeCallsites(
         flamegraphData, this.getMinSizeDisplayed(flamegraphData, rootSize));
+
+        const t0 = performance.now();
+        console.log(`time publish - ${t0}`);
     globals.publish(
         'HeapProfileFlamegraph',
         {flamegraph: mergedFlamegraphData, expandedCallsite, viewingOption});
+      
+        console.log(`time published after - ${performance.now() - t0}`);
   }
 
 
@@ -307,5 +355,31 @@ export class HeapProfileController extends Controller<'main'> {
       rootSize = findRootSize(flamegraphData);
     }
     return MIN_PIXEL_DISPLAYED * rootSize / width;
+  }
+
+  async heapDumpDetails(ts: number, upid: number) {
+
+    // Don't do anything if selectionf of the marker stayed the same.
+    if (!(this.lastSelectedHeapProfile === undefined ||
+      (this.lastSelectedHeapProfile !== undefined &&
+        (this.lastSelectedHeapProfile.ts !== ts || this.lastSelectedHeapProfile.upid !== upid)))) {
+      return undefined;
+    }
+
+    // Collecting data for more information about heap profile, such as:
+    // total memory allocated, memory that is allocated and not freed.
+    const pidValue = await this.args.engine.query(
+        `select pid from process where upid = ${upid}`);
+    const pid = pidValue.columns[0].longValues![0];
+    const allocatedMemory = await this.args.engine.query(
+        `select sum(size) from heap_profile_allocation where ts <= ${
+            ts} and size > 0 and upid = ${upid}`);
+    const allocated = allocatedMemory.columns[0].longValues![0];
+    const allocatedNotFreedMemory = await this.args.engine.query(
+        `select sum(size) from heap_profile_allocation where ts <= ${
+            ts} and upid = ${upid}`);
+    const allocatedNotFreed = allocatedNotFreedMemory.columns[0].longValues![0];
+    const startTime = fromNs(ts) - globals.state.traceTime.startSec;
+    return {ts: startTime, allocated, allocatedNotFreed, tsNs: ts, pid, upid};
   }
 }
