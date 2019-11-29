@@ -126,7 +126,15 @@ class FrontendApi {
   }
 
   publishHeapProfileDetails(click: HeapProfileDetails) {
-    globals.heapProfileDetails = click;
+    if (globals.heapProfileDetails === undefined) {
+      globals.heapProfileDetails = {};
+    }
+    globals.heapProfileDetails.ts = click.ts;
+    globals.heapProfileDetails.allocated = click.allocated;
+    globals.heapProfileDetails.allocatedNotFreed = click.allocatedNotFreed;
+    globals.heapProfileDetails.tsNs = click.tsNs;
+    globals.heapProfileDetails.pid = click.pid;
+    globals.heapProfileDetails.upid = click.upid;
     this.redraw();
   }
 
@@ -138,7 +146,7 @@ class FrontendApi {
     globals.heapProfileDetails.flamegraph = args.flamegraph;
     globals.heapProfileDetails.expandedCallsite = args.expandedCallsite;
     globals.heapProfileDetails.viewingOption = args.viewingOption;
-    this.redraw();
+    globals.rafScheduler.scheduleRedraw();
   }
 
   publishFileDownload(args: {file: File, name?: string}) {
