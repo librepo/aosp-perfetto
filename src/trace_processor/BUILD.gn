@@ -70,6 +70,8 @@ source_set("storage") {
     "importers/fuchsia/fuchsia_provider_view.h",
     "importers/proto/android_probes_module.h",
     "importers/proto/android_probes_parser.h",
+    "importers/proto/args_table_utils.cc",
+    "importers/proto/args_table_utils.h",
     "importers/proto/graphics_event_module.h",
     "importers/proto/graphics_event_parser.h",
     "importers/proto/heap_graph_module.h",
@@ -139,6 +141,7 @@ source_set("storage") {
     "../../protos/perfetto/trace/track_event:zero",
     "../base",
     "../protozero",
+    "metrics:descriptors",
     "tables",
   ]
   public_deps = [
@@ -364,6 +367,7 @@ perfetto_unittest_source_set("unittests") {
     "event_tracker_unittest.cc",
     "forwarding_trace_parser_unittest.cc",
     "heap_profile_tracker_unittest.cc",
+    "importers/proto/args_table_utils_unittest.cc",
     "importers/proto/proto_trace_parser_unittest.cc",
     "importers/systrace/systrace_parser_unittest.cc",
     "null_term_string_view_unittest.cc",
@@ -392,7 +396,9 @@ perfetto_unittest_source_set("unittests") {
     "../base",
     "../protozero",
     "db:unittests",
+    "metrics:lib",
     "tables:unittests",
+    "//src/protozero:testing_messages_zero",
   ]
   if (enable_perfetto_trace_processor_sqlite) {
     sources += [
