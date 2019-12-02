@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0d73f18_b838add1",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "We never use absolute paths as this will break in Chrome. This should be changed to a relative path.",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 44
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce8def8_8b1ef4c1",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "I\u0027d put this at the bottom of the file as it\u0027s not really the most relevant part of this file.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e56ebdad_d24e5883",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "nit: here and throughout - in trace processor, the convention is to prefix with opt_ for fields which are optionals. This should be changed from maybe_ to opt_ to be consistent.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd26c27f_ad9e2979",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "nit: I\u0027d flip the two branches of the if around to avoid the negative here.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 58
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c07a4c64_d6d493e1",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 9
@@ -94,6 +186,29 @@
     },
     {
       "key": {
+        "uuid": "e9580835_8cd96d6c",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "nit \":\" instead of \".\"?",
+      "range": {
+        "startLine": 51,
+        "startChar": 37,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b1b8977_ffe3f7e7",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 9
@@ -110,6 +225,29 @@
         "startChar": 55,
         "endLine": 54,
         "endChar": 66
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84fcf0fc_d3610512",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "nit: I\u0027d just put this all on the next line and indent.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 69
       },
       "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -140,6 +278,52 @@
     },
     {
       "key": {
+        "uuid": "99e23f7f_dd39d74d",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "Does it make sense this is a const param? To me, it\u0027s counter intuitive that you have non-const access to the member variables to a const param.",
+      "range": {
+        "startLine": 79,
+        "startChar": 35,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767be944_aaec93ce",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "nit: new line?",
+      "range": {
+        "startLine": 104,
+        "startChar": 21,
+        "endLine": 104,
+        "endChar": 58
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46fc33f8_421a19d9",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 9
@@ -156,6 +340,29 @@
         "startChar": 8,
         "endLine": 121,
         "endChar": 18
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba2941e7_dda83b44",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "Put seems to be the wrong prefix. Feel Intern is more accurate because if the proto has been seen before, we\u0027ll actually get the the same arg_set_id as before.",
+      "range": {
+        "startLine": 143,
+        "startChar": 15,
+        "endLine": 143,
+        "endChar": 36
       },
       "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -209,6 +416,98 @@
     },
     {
       "key": {
+        "uuid": "874973a5_18c9b4d0",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "nit: capitalization",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 7
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6962ca13_c93a02bf",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "nit: with?",
+      "range": {
+        "startLine": 166,
+        "startChar": 70,
+        "endLine": 166,
+        "endChar": 72
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef1e8746_34430d25",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "Add a using declaration for this?",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 64
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b067f177_140e0b5a",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "DescriptorPool should probably be pulled out of metrics into trace processor proper (eventually, we should actually move it into protozero but let\u0027s not do that in this CL).",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 25
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0ee9b7f_0b5e8484",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
@@ -225,6 +524,29 @@
         "startChar": 23,
         "endLine": 935,
         "endChar": 31
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "387e8976_d2ca812e",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "We should pull this out as a constant and put the above comment on that constant.",
+      "range": {
+        "startLine": 938,
+        "startChar": 51,
+        "endLine": 938,
+        "endChar": 53
       },
       "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -255,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "696504f2_bc88b5e4",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "8b8077d6_65a5b82e",
+      "range": {
+        "startLine": 947,
+        "startChar": 6,
+        "endLine": 948,
+        "endChar": 39
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3de7f900_14ec165f",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
@@ -271,6 +617,76 @@
         "startChar": 20,
         "endLine": 958,
         "endChar": 28
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07891374_fce3a6c1",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "This should also be a static const []",
+      "parentUuid": "3de7f900_14ec165f",
+      "range": {
+        "startLine": 958,
+        "startChar": 20,
+        "endLine": 958,
+        "endChar": 28
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28526288_72e90110",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "nit: Cc to follow style guide. Acronyms should always only capitalize the first letter.",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2876eefc_5e0d3106",
+        "filename": "src/trace_processor/metrics/descriptors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T20:10:49Z",
+      "side": 1,
+      "message": "Overloading this name doesn\u0027t make sense as the name and tag variants are quite different. Can we make this FindFieldIdxByName and the below FindFieldIdxByTag?",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 39
       },
       "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
