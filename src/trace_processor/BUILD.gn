@@ -121,6 +121,7 @@ source_set("storage") {
 
   deps = [
     ":common",
+    ":safe_regex",
     "../../gn:default_deps",
     "../../gn:zlib",
     "../../protos/perfetto/common:zero",
@@ -330,6 +331,18 @@ source_set("common") {
   ]
 }
 
+source_set("safe_regex") {
+  sources = [
+    "safe_regex.cc",
+    "safe_regex.h",
+  ]
+  deps = [
+    "../../gn:default_deps",
+    "../base",
+  ]
+  configs -= [ "//gn/standalone:no_exceptions" ]
+}
+
 if (enable_perfetto_trace_processor_metrics) {  # shell requires metrics.
   perfetto_host_executable("trace_processor_shell") {
     deps = [
@@ -366,6 +379,7 @@ perfetto_unittest_source_set("unittests") {
     "heap_profile_tracker_unittest.cc",
     "importers/proto/proto_trace_parser_unittest.cc",
     "importers/systrace/systrace_parser_unittest.cc",
+    "importers/systrace/systrace_trace_parser_unittest.cc",
     "null_term_string_view_unittest.cc",
     "process_tracker_unittest.cc",
     "slice_tracker_unittest.cc",

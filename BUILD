@@ -753,6 +753,15 @@ filegroup(
     ],
 )
 
+# GN target: //src/trace_processor:safe_regex
+filegroup(
+    name = "src_trace_processor_safe_regex",
+    srcs = [
+        "src/trace_processor/safe_regex.cc",
+        "src/trace_processor/safe_regex.h",
+    ],
+)
+
 # GN target: //src/trace_processor:storage
 filegroup(
     name = "src_trace_processor_storage",
@@ -2489,6 +2498,7 @@ perfetto_cc_library(
         ":src_trace_processor_export_json",
         ":src_trace_processor_lib",
         ":src_trace_processor_metrics_lib",
+        ":src_trace_processor_safe_regex",
         ":src_trace_processor_sqlite_sqlite",
         ":src_trace_processor_storage",
         ":src_trace_processor_tables_tables",
@@ -2567,6 +2577,7 @@ perfetto_cc_binary(
         ":src_trace_processor_metrics_lib",
         ":src_trace_processor_rpc_httpd",
         ":src_trace_processor_rpc_rpc",
+        ":src_trace_processor_safe_regex",
         ":src_trace_processor_sqlite_sqlite",
         ":src_trace_processor_storage",
         ":src_trace_processor_tables_tables",
@@ -2716,6 +2727,7 @@ perfetto_cc_binary(
         ":src_trace_processor_export_json",
         ":src_trace_processor_lib",
         ":src_trace_processor_metrics_lib",
+        ":src_trace_processor_safe_regex",
         ":src_trace_processor_sqlite_sqlite",
         ":src_trace_processor_storage",
         ":src_trace_processor_tables_tables",

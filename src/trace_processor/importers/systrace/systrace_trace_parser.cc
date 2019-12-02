@@ -16,6 +16,11 @@
 
 #include "src/trace_processor/importers/systrace/systrace_trace_parser.h"
 
+#include <inttypes.h>
+
+#include <string>
+#include <unordered_map>
+
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/args_tracker.h"
@@ -23,12 +28,9 @@
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
 #include "src/trace_processor/process_tracker.h"
+#include "src/trace_processor/safe_regex.h"
 #include "src/trace_processor/slice_tracker.h"
 #include "src/trace_processor/track_tracker.h"
-
-#include <inttypes.h>
-#include <string>
-#include <unordered_map>
 
 namespace perfetto {
 namespace trace_processor {
@@ -126,7 +128,7 @@ util::Status SystraceTraceParser::ParseSingleSystraceEvent(
   // manually)
 
   std::smatch matches;
-  bool matched = std::regex_search(buffer, matches, line_matcher_);
+  bool matched = SafeRegexSearch(buffer, matches, line_matcher_);
   if (!matched) {
     return util::Status("Not a known systrace event format");
   }
