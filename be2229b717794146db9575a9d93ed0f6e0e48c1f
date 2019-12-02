@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3187fb1c_75a33d9a",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T21:14:54Z",
+      "side": 1,
+      "message": "nit: should use the using declaration",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 80
+      },
+      "revId": "be2229b717794146db9575a9d93ed0f6e0e48c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4886b4cc_6d5e34bf",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T21:14:54Z",
+      "side": 1,
+      "message": "nit: add a todo here for tracking this.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 12
+      },
+      "revId": "be2229b717794146db9575a9d93ed0f6e0e48c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

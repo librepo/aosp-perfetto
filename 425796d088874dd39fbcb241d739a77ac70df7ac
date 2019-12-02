@@ -1036,6 +1036,30 @@
     },
     {
       "key": {
+        "uuid": "466d1341_774b4533",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T21:14:54Z",
+      "side": 1,
+      "message": "I meant move it out of the metrics folder entirely as its use is not limited to metrics only anymore.",
+      "parentUuid": "51c10fcf_d753e159",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 25
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0ee9b7f_0b5e8484",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
@@ -1189,6 +1213,30 @@
       "side": 1,
       "message": "Currently we can\u0027t because the function pointer can\u0027t have any state passed in.\n\nShould we store these as std::functions? In which case we could do something like this.\n\nThe idea was this was no worse then if you had to do each field manually like before using reflection. *shurg*\n\nLet me know your preferences.",
       "parentUuid": "696504f2_bc88b5e4",
+      "range": {
+        "startLine": 947,
+        "startChar": 6,
+        "endLine": 948,
+        "endChar": 39
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad3168f_cfe9df35",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T21:14:54Z",
+      "side": 1,
+      "message": "We\u0027re not capturing state here anyway so we should be able to make these helper functions with no change?",
+      "parentUuid": "8f1d5ee2_d68870e4",
       "range": {
         "startLine": 947,
         "startChar": 6,
