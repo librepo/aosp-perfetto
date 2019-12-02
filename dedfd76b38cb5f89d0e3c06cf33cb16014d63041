@@ -22,6 +22,30 @@
       "revId": "dedfd76b38cb5f89d0e3c06cf33cb16014d63041",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ba6aa2_4752700a",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-02T10:24:44Z",
+      "side": 1,
+      "message": "We can\u0027t, the \u0027rm\u0027 here isn\u0027t a command to be run it\u0027s magic init syntax which gets turned into an unlink call. It is possible to exec /bin/rm to get around this and pass whatever args you like but this turned out to be a pain, you have to ensure the user init uses to run rm has permissions to delete the file, I tried a couple times and I couldn\u0027t find a user which worked in all cases.",
+      "parentUuid": "6dc78d25_3aa83358",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "dedfd76b38cb5f89d0e3c06cf33cb16014d63041",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
