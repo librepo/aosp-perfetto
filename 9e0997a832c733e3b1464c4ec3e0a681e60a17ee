@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8f765c01_86cae0c1",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-02T13:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12a0096e_b45aa8a1",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9f85037_2b8dab86",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dbc2608_e5c1fc92",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-02T13:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f85037_2b8dab86",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "43ab94f6_93d65519",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-02T13:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed70cb0e_4cb2dd19",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 58
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d704c4c_14c9a005",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020f2c11_d88bbb28",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-02T13:29:50Z",
+      "side": 1,
+      "message": "Unfortunately no, dragStart is where the drag event began. And the lastX is where the drag was in the previous drag frame.\nSo lastX and x continuously update on every frame whereas dragStart stays the same.",
+      "parentUuid": "2d704c4c_14c9a005",
+      "range": {
+        "startLine": 136,
+        "startChar": 50,
+        "endLine": 136,
+        "endChar": 55
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9b64055b_354cda69",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-02T13:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e99f63_9c97d687",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87e22349_ca4c8052",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3087d1_aaf7abc5",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-02T13:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e22349_ca4c8052",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 43
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6efb2fcd_c3abc929",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-02T13:29:50Z",
+      "side": 1,
+      "message": "Yeah good point, it should really be on canvas redraw. Done.",
+      "parentUuid": "3982ebb2_20bdb14a",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 5
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b899f11_3e865205",
         "filename": "ui/src/frontend/track_panel.ts",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa14f3e4_3bc06930",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-02T13:29:50Z",
+      "side": 1,
+      "message": "I wasn\u0027t actually using this dragging variable in the final version, deleted it.",
+      "parentUuid": "7b899f11_3e865205",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 8
+      },
+      "revId": "9e0997a832c733e3b1464c4ec3e0a681e60a17ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
