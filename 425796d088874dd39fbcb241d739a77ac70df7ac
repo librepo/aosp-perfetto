@@ -1249,6 +1249,30 @@
     },
     {
       "key": {
+        "uuid": "7b625af5_f1b80a9f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-02T21:17:43Z",
+      "side": 1,
+      "message": "you could use the lambda to pass in the prefix, e.g. something like\n\n[](const ProtoToArgsTable::ParsingOverrideState\u0026 state,\n         const protozero::Field\u0026 field) {\n  return MaybeParseSourceLocation(\"begin_impl_frame_args.current_args\", state, field);\n}",
+      "parentUuid": "8f1d5ee2_d68870e4",
+      "range": {
+        "startLine": 947,
+        "startChar": 6,
+        "endLine": 948,
+        "endChar": 39
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3de7f900_14ec165f",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
