@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64e82c96_cf079e4d",
+        "filename": "src/trace_processor/metrics/android/process_metadata.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-02T11:52:32Z",
+      "side": 1,
+      "message": "Can we remove these fields here if this is deprecated?",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "26a0e09bf2ed7a3d90ed261eff21a546f05a15c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
