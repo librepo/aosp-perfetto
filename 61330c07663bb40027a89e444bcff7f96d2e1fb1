@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "062e10b3_1ccded1c",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-02T17:00:40Z",
+      "side": 1,
+      "message": "sg. Let\u0027s hope this passes the tryjobs in chrome then 😊",
+      "parentUuid": "bc29ee6a_bbd8cc7e",
+      "range": {
+        "startLine": 144,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 16
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b412c80_7f247dd8",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 6
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "So can\u0027t quite do that. decoder.bytes_left() \u003e 0 is true for all but the last field.\n\nOriginally I though I would just have that as the conditional, but the last field read will have bytes_left() \u003d\u003d 0 and be valid so I was skipping one in the tests.\n\nI don\u0027t actually know the cases when a field can be invalid. but we want to keep looping as long as we have bytes. I\u0027ve switched it to looping as long as field.valid and then DCHECKing that we read all the byes.",
       "parentUuid": "235618ca_21f0d99f",
+      "range": {
+        "startLine": 159,
+        "startChar": 7,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "61330c07663bb40027a89e444bcff7f96d2e1fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b4124af_a2c349ac",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-02T17:00:40Z",
+      "side": 1,
+      "message": "Yup, what you\u0027ve done makes sense to me 😊 DCHECK and/or returning an error seems fine.",
+      "parentUuid": "804fc5d5_fe416c74",
       "range": {
         "startLine": 159,
         "startChar": 7,
