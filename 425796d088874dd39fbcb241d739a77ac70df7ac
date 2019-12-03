@@ -1060,6 +1060,30 @@
     },
     {
       "key": {
+        "uuid": "a3da1489_f094c795",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-03T10:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "466d1341_774b4533",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 25
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0ee9b7f_0b5e8484",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
@@ -1273,6 +1297,30 @@
     },
     {
       "key": {
+        "uuid": "c0b3989f_8be78519",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-03T10:12:43Z",
+      "side": 1,
+      "message": "So the way I went about making a helper function was to capture the \"prefix\" in a helper lambda to make lambda, I should have thought about making a free standing function which I invoke with an additional parameter instead... I guess I had blinders on 😊",
+      "parentUuid": "7b625af5_f1b80a9f",
+      "range": {
+        "startLine": 947,
+        "startChar": 6,
+        "endLine": 948,
+        "endChar": 39
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3de7f900_14ec165f",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
@@ -1341,6 +1389,30 @@
       "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23810e90_9dc4c285",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-03T10:12:43Z",
+      "side": 1,
+      "message": "This became a string with scoped appending so no longer constexpr.",
+      "parentUuid": "fc85030c_8b1648b9",
+      "range": {
+        "startLine": 958,
+        "startChar": 20,
+        "endLine": 958,
+        "endChar": 28
+      },
+      "revId": "425796d088874dd39fbcb241d739a77ac70df7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
