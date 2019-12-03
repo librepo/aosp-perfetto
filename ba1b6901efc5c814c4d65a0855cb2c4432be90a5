@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "338f3008_6f59cfba",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3758,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-03T11:45:33Z",
+      "side": 1,
+      "message": "nit: in other places we use \"_UNSPECIFIED\" for the 0 value suffix (as go/protostyle recommends).",
+      "range": {
+        "startLine": 3758,
+        "startChar": 22,
+        "endLine": 3758,
+        "endChar": 29
+      },
+      "revId": "ba1b6901efc5c814c4d65a0855cb2c4432be90a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
