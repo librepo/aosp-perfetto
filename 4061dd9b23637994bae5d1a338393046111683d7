@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20078f84_f7c8c9c0",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-03T08:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652945b4_3d3ee665",
+      "range": {
+        "startLine": 99,
+        "startChar": 41,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "4061dd9b23637994bae5d1a338393046111683d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f580dac3_7288a930",
         "filename": "include/perfetto/tracing/internal/track_event_macros.h",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "4061dd9b23637994bae5d1a338393046111683d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0e5035_c990c9af",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-03T08:05:26Z",
+      "side": 1,
+      "message": "We can turn that into a \"constexpr const char*\" (I\u0027m not totally sure why just \"constexpr char*\" doesn\u0027t work.)\n\nThe brackets are there to avoid surprise with operator precedence if the macro parameter consist of several subexpressions, e.g., TRACE_EVENT(\"cat\", foo ? \"something\" : \"something else\", ...). That particular example happens to work even without brackets, but in general it makes sense to be a little paranoid here. (Admittedly it\u0027s overkill for when just passing the parameter forward so removed that.)",
+      "parentUuid": "9eb118d2_c20992e8",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 57
+      },
+      "revId": "4061dd9b23637994bae5d1a338393046111683d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
