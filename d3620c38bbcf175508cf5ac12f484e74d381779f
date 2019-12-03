@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d04578b_994c33e9",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2019-12-03T23:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3a1495_0573fdfe",
+      "range": {
+        "startLine": 315,
+        "startChar": 41,
+        "endLine": 315,
+        "endChar": 55
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40a3d190_0a0a44c8",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230a5f91_86c7ae79",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2019-12-03T23:18:46Z",
+      "side": 1,
+      "message": "Multiple args with the same key doesn\u0027t work with GAPID at least. It raises an exception saying that there were multiple arguments found with the same key. I think the exceptions comes from the trace processor part.",
+      "parentUuid": "40a3d190_0a0a44c8",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 65
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ed792173_c717e14b",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2019-12-03T23:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1cba799_a25fa96a",
+      "range": {
+        "startLine": 335,
+        "startChar": 14,
+        "endLine": 335,
+        "endChar": 30
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d96448_2710a61c",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-03T22:50:39Z",
       "side": 1,
       "message": "When is this not true?",
+      "range": {
+        "startLine": 351,
+        "startChar": 12,
+        "endLine": 351,
+        "endChar": 32
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d774ebe_695febc1",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2019-12-03T23:18:46Z",
+      "side": 1,
+      "message": "Ideally, when the function calls to slice_tracker are un-successful. However, the return type is optional for these functions. I added this if check to align with the rest of the code where the row is inserted if this slice id is present.",
+      "parentUuid": "70d96448_2710a61c",
       "range": {
         "startLine": 351,
         "startChar": 12,
@@ -114,6 +210,30 @@
       "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "928e46b1_791d5171",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2019-12-03T23:18:46Z",
+      "side": 1,
+      "message": "Same",
+      "parentUuid": "0b01cbd0_ff7595c7",
+      "range": {
+        "startLine": 375,
+        "startChar": 10,
+        "endLine": 375,
+        "endChar": 26
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
