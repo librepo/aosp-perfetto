@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce3a1495_0573fdfe",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-12-03T22:50:39Z",
+      "side": 1,
+      "message": "Displayed Frame",
+      "range": {
+        "startLine": 315,
+        "startChar": 41,
+        "endLine": 315,
+        "endChar": 55
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a3d190_0a0a44c8",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-12-03T22:50:39Z",
+      "side": 1,
+      "message": "Does perfetto support multiple args with the same key?  If so, that would probably be better to present this in case someone want to look up the value using SQL.",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 65
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1cba799_a25fa96a",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-12-03T22:50:39Z",
+      "side": 1,
+      "message": "If you store the track id as a member variable, you save a few lookups.",
+      "range": {
+        "startLine": 335,
+        "startChar": 14,
+        "endLine": 335,
+        "endChar": 30
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d96448_2710a61c",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-12-03T22:50:39Z",
+      "side": 1,
+      "message": "When is this not true?",
+      "range": {
+        "startLine": 351,
+        "startChar": 12,
+        "endLine": 351,
+        "endChar": 32
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b01cbd0_ff7595c7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-12-03T22:50:39Z",
+      "side": 1,
+      "message": "When is this not true?",
+      "range": {
+        "startLine": 375,
+        "startChar": 10,
+        "endLine": 375,
+        "endChar": 26
+      },
+      "revId": "d3620c38bbcf175508cf5ac12f484e74d381779f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
