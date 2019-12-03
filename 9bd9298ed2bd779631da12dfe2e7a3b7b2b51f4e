@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e522df7_6213b4b1",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-03T15:38:26Z",
+      "side": 1,
+      "message": "Nope it needs to be prevX because that is the value that the selected area currently is and the value that the drag frame starts at. Would it make more sense if I renamed them to currrentX and newX?",
+      "parentUuid": "988fd9b3_8aaaae75",
+      "range": {
+        "startLine": 200,
+        "startChar": 52,
+        "endLine": 200,
+        "endChar": 57
+      },
+      "revId": "9bd9298ed2bd779631da12dfe2e7a3b7b2b51f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6449c142_e059e884",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-03T15:05:25Z",
       "side": 1,
       "message": "I\u0027m confused, this seems like it will sometimes falsely reset frontendLocalState.areaY.start if we happen to move the mouse over the same X coordinate we started with.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 11
+      },
+      "revId": "9bd9298ed2bd779631da12dfe2e7a3b7b2b51f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c8fa7a_b3578e0b",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2019-12-03T15:38:26Z",
+      "side": 1,
+      "message": "So dragStartY will always be the same value thoughout the drag so even if it\u0027s set again, it doesn\u0027t change anything. I think this was an attempt for it to not unnecessarily set the Y start on every drag frame because it will be the same value - but if it just adds confusion I can just set it every time with line 221.",
+      "parentUuid": "6449c142_e059e884",
       "range": {
         "startLine": 210,
         "startChar": 0,
