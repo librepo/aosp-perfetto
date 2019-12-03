@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4086d68_8eccab25",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-03T13:15:59Z",
+      "side": 1,
+      "message": "nit: can we extract this as a constant?",
+      "range": {
+        "startLine": 313,
+        "startChar": 22,
+        "endLine": 313,
+        "endChar": 23
+      },
+      "revId": "eb0c09c346afeff576f90e690f63545b167fdfce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0305cd4_2e8883e0",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-03T13:15:59Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need to do any of this. You can just intern \"DisplayedFrame\" directly.",
+      "revId": "eb0c09c346afeff576f90e690f63545b167fdfce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbdfc12_4d2bd340",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-03T13:15:59Z",
+      "side": 1,
+      "message": "Without the context of our meeting, I wouldn\u0027t understand what this code is trying to do. Can we add more comments explaining the algorithm and why we are having the if checks?",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 320,
+        "endChar": 34
+      },
+      "revId": "eb0c09c346afeff576f90e690f63545b167fdfce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "525fb866_cf99f7c0",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-03T13:15:59Z",
+      "side": 1,
+      "message": "nit: can we add some spaces and comments here to break up this code and make it clearer what is going on?",
+      "range": {
+        "startLine": 324,
+        "startChar": 78,
+        "endLine": 325,
+        "endChar": 64
+      },
+      "revId": "eb0c09c346afeff576f90e690f63545b167fdfce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b08d4f_ee695e14",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-03T13:15:59Z",
+      "side": 1,
+      "message": "Most of this code is identical to the first if branch. Can we not merge the brances together to reduce duplication?",
+      "range": {
+        "startLine": 345,
+        "startChar": 12,
+        "endLine": 383,
+        "endChar": 7
+      },
+      "revId": "eb0c09c346afeff576f90e690f63545b167fdfce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca2923f_6d404079",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-03T13:15:59Z",
+      "side": 1,
+      "message": "all member variables should be suffixed with _",
+      "range": {
+        "startLine": 73,
+        "startChar": 48,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "eb0c09c346afeff576f90e690f63545b167fdfce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
