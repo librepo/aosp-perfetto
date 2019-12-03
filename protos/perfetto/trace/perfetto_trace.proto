@@ -4278,7 +4278,7 @@ message TrackDescriptor {
 // their default track association) can be emitted as part of a
 // TrackEventDefaults message.
 //
-// Next reserved id: 12 (up to 15). Next id: 25.
+// Next reserved id: 12 (up to 15). Next id: 28.
 message TrackEvent {
   // Names of categories of the event. In the client library, categories are a
   // way to turn groups of individual events on or off.
@@ -4374,6 +4374,9 @@ message TrackEvent {
   optional TaskExecution task_execution = 5;
   optional LogMessage log_message = 21;
   optional ChromeCompositorSchedulerState cc_scheduler_state = 24;
+  // removed field with id 25
+  // removed field with id 26
+  // removed field with id 27
   // New argument types go here :)
 
   // ---------------------------------------------------------------------------
