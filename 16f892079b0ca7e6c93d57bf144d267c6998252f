@@ -22,6 +22,30 @@
       "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c727a9_ae4982b8",
+        "filename": "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-04T07:34:34Z",
+      "side": 1,
+      "message": "yeah, I looked at that yesterday and we absolutely do. I\u0027m envisaging a big switch statement to convert to the proto enum. Since they are legacy IPC, noone should be adding new values to the enum, but removing old ones would mean also having to remove them from the switch.",
+      "parentUuid": "0609ff72_deaa2a98",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
