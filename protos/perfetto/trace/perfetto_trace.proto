@@ -4374,6 +4374,7 @@ message TrackEvent {
   optional TaskExecution task_execution = 5;
   optional LogMessage log_message = 21;
   optional ChromeCompositorSchedulerState cc_scheduler_state = 24;
+  // removed field with id 25
   // New argument types go here :)
 
   // ---------------------------------------------------------------------------
