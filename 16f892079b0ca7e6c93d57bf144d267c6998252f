@@ -46,6 +46,30 @@
       "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f683a5_0f69a200",
+        "filename": "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-04T07:45:47Z",
+      "side": 1,
+      "message": "Oh, I see, we wouldn\u0027t map the Chrome ids to the enum directly but through a translation layer? That seems fine.",
+      "parentUuid": "39c727a9_ae4982b8",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
