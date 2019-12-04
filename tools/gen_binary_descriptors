@@ -31,6 +31,9 @@ SOURCE_TARGET = {
         'src/perfetto_cmd/perfetto_config.descriptor.h',
     'protos/perfetto/metrics/metrics.proto':
         'src/trace_processor/metrics/metrics.descriptor.h',
+    'protos/google/protobuf/descriptor.proto':
+        # TODO: Call this google_protobuf_descriptor or something better like that.
+        'src/trace_processor/metrics/descriptor.descriptor.h',
 }
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))

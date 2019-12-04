@@ -36,6 +36,7 @@
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/trace_processor/read_trace.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/trace_processor/metrics/descriptor.descriptor.h"
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/proto_to_json.h"
 
@@ -283,6 +284,27 @@ class ErrorPrinter : public google::protobuf::io::ErrorCollector {
   }
 };
 
+// class DescriptorPoolErrorPrinter
+//     : public google::protobuf::DescriptorPool::ErrorCollector {
+//   void AddError(const std::string& filename,
+//                 const std::string& element_name,
+//                 const google::protobuf::Message*,
+//                 ErrorLocation,
+//                 const std::string& message) override {
+//     PERFETTO_ELOG("%s %s %s", filename.c_str(), element_name.c_str(),
+//                   message.c_str());
+//   }
+
+//   void AddWarning(const std::string& filename,
+//                   const std::string& element_name,
+//                   const google::protobuf::Message*,
+//                   ErrorLocation,
+//                   const std::string& message) override {
+//     PERFETTO_ILOG("%s %s %s", filename.c_str(), element_name.c_str(),
+//                   message.c_str());
+//   }
+// };
+
 util::Status RegisterMetric(const std::string& register_metric) {
   std::string sql;
   base::ReadFile(register_metric, &sql);
@@ -295,6 +317,28 @@ util::Status RegisterMetric(const std::string& register_metric) {
 
   return g_tp->RegisterMetric(path, sql);
 }
+
+// util::Status ExtendForAnnotations(google::protobuf::DescriptorPool* pool) {
+//   google::protobuf::FileDescriptorSet desc_set;
+//   const char* filename = "extension_fields.proto";
+//   base::ScopedFile file(base::OpenFile(filename, O_RDONLY));
+//   if (file.get() == -1) {
+//     return util::ErrStatus("Failed to open proto file %s", filename);
+//   }
+
+//   google::protobuf::io::FileInputStream stream(file.get());
+//   ErrorPrinter printer;
+//   google::protobuf::io::Tokenizer tokenizer(&stream, &printer);
+
+//   auto* proto = desc_set.add_file();
+//   google::protobuf::compiler::Parser parser;
+//   parser.Parse(&tokenizer, proto);
+//   proto->set_name(filename);
+//   pool->BuildFile(*proto);
+//   auto* check = pool->FindMessageTypeByName("google.protobuf.FieldOptions");
+//   PERFETTO_ELOG("Field options now exist in pool: %d", check != nullptr);
+//   return util::OkStatus();
+// }
 
 util::Status ExtendMetricsProto(const std::string& extend_metrics_proto,
                                 google::protobuf::DescriptorPool* pool) {
@@ -312,7 +356,9 @@ util::Status ExtendMetricsProto(const std::string& extend_metrics_proto,
 
   auto* proto = desc_set.add_file();
   google::protobuf::compiler::Parser parser;
+  PERFETTO_ELOG("Before parse");
   parser.Parse(&tokenizer, proto);
+  PERFETTO_ELOG("After parse");
 
   auto basename_idx = extend_metrics_proto.rfind('/');
   auto basename = basename_idx == std::string::npos
@@ -948,6 +994,18 @@ int TraceProcessorMain(int argc, char** argv) {
     pool.BuildFile(desc);
   }
 
+  google::protobuf::FileDescriptorSet desc_desc_set;
+  desc_desc_set.ParseFromArray(kDescriptorDescriptor.data(),
+                               kDescriptorDescriptor.size());
+  for (int k = 0; k < desc_desc_set.file_size(); k++) {
+    auto* desc = desc_desc_set.mutable_file(k);
+    PERFETTO_ELOG("desc desc files being added");
+    desc->set_name("google/protobuf/descriptor.proto");
+    pool.BuildFile(*desc);
+  }
+  // g_tp->ExtendMetricsProto(kDescriptorDescriptor.data(),
+  // kDescriptorDescriptor.size());
+
   if (!options.metric_extra.empty()) {
     util::Status status = RegisterExtraMetrics(options.metric_extra, "");
     if (!status.ok()) {
@@ -991,12 +1049,60 @@ int TraceProcessorMain(int argc, char** argv) {
         return 1;
       }
 
+      // status = ExtendForAnnotations(&pool);
+      // if (!status.ok()) {
+      //   PERFETTO_ELOG("Unable to extend metrics for annotations");
+      //   return 1;
+      // }
+
       status = ExtendMetricsProto(no_ext_name + ".proto", &pool);
       if (!status.ok()) {
         PERFETTO_ELOG("Unable to extend metrics proto %s: %s",
                       metric_or_path.c_str(), status.c_message());
         return 1;
       }
+
+      //////////////////////////////////////////////////////////////////////////
+      // This is dproy@ trying to access the custom options.
+      auto* metric_desc =
+          pool.FindMessageTypeByName("perfetto.protos.ConsoleErrorMetric");
+      PERFETTO_ELOG("#### Descriptor found: %d", metric_desc != nullptr);
+      for (int j = 0; j < metric_desc->field_count(); j++) {
+        const google::protobuf::FieldDescriptor* field_desc =
+            metric_desc->field(j);
+        const google::protobuf::FieldOptions& field_options =
+            field_desc->options();
+        const google::protobuf::Descriptor* options_desc =
+            field_options.GetDescriptor();
+        const google::protobuf::FieldDescriptor* foo_field =
+            options_desc->FindExtensionByName("foo");
+        const google::protobuf::Reflection* options_refl =
+            field_options.GetReflection();
+
+        PERFETTO_ELOG("#### Field name: %s", field_desc->name().c_str());
+        PERFETTO_ELOG("#### Options name: %s", options_desc->name().c_str());
+        PERFETTO_ELOG("#### Foo Option found: %d", foo_field != nullptr);
+        PERFETTO_ELOG("#### Extension Count: %d",
+                      options_desc->extension_count());
+        PERFETTO_ELOG("#### Uninterpreted options count: %d",
+                      field_options.uninterpreted_option_size());
+        int unknown_field_count =
+            options_refl->GetUnknownFields(field_options).field_count();
+        PERFETTO_ELOG("#### Unknown field count: %d", unknown_field_count);
+        PERFETTO_ELOG("#### Message Size: %d",
+                      options_refl->SpaceUsed(field_options));
+        for (int k = 0; k < unknown_field_count; k++) {
+          auto& field = options_refl->GetUnknownFields(field_options).field(k);
+          int tag_number = field.number();
+          PERFETTO_ELOG("#### Unknown field #%d (tag %d) string value: %s", k,
+                        tag_number,
+                        options_refl->GetUnknownFields(field_options)
+                            .field(k)
+                            .length_delimited()
+                            .c_str());
+        }
+      }
+      //////////////////////////////////////////////////////////////////////////
 
       auto slash_idx = no_ext_name.rfind('/');
       std::string basename = slash_idx == std::string::npos

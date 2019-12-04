@@ -28,6 +28,7 @@ perfetto_proto_library("@TYPE@") {
     "powrails_metric.proto",
     "process_metadata.proto",
     "startup_metric.proto",
+    "top_five_processes.proto",
     "unsymbolized_frames.proto",
   ]
 }
