@@ -473,8 +473,8 @@ TEST(FtraceControllerTest, PeriodicDrainConfig) {
 
 TEST(FtraceMetadataTest, Clear) {
   FtraceMetadata metadata;
-  metadata.inode_and_device.push_back(std::make_pair(1, 1));
-  metadata.pids.push_back(2);
+  metadata.inode_and_device.insert(std::make_pair(1, 1));
+  metadata.pids.insert(2);
   metadata.last_seen_device_id = 100;
   metadata.Clear();
   EXPECT_THAT(metadata.inode_and_device, IsEmpty());
