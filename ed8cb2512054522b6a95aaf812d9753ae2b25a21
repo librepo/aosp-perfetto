@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b494f7e_50c42ceb",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1604861
+      },
+      "writtenOn": "2019-12-04T10:56:58Z",
+      "side": 1,
+      "message": "We could remove this and pass nullptr to getopt_long (same in traced_probes). I kept it because traced_probes did it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "ed8cb2512054522b6a95aaf812d9753ae2b25a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
