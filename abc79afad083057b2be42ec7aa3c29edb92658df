@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0393f34a_8cab5d09",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2019-12-04T01:32:47Z",
+      "side": 1,
+      "message": "This can be put inside the following if-block",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 59
+      },
+      "revId": "abc79afad083057b2be42ec7aa3c29edb92658df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
