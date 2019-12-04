@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "e2dfd787_8f12f637",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4379,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-04T10:14:08Z",
+      "side": 1,
+      "message": "You need to add the proto files to the whitelist in tools/gen_merged_protos",
+      "range": {
+        "startLine": 4377,
+        "startChar": 0,
+        "endLine": 4379,
+        "endChar": 29
+      },
+      "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e257c91_48d69acc",
+        "filename": "protos/perfetto/trace/track_event/chrome_keyed_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-04T10:14:08Z",
+      "side": 1,
+      "message": "Think you said these are all static strings could we call that out?",
+      "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0609ff72_deaa2a98",
         "filename": "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
         "patchSetId": 1
