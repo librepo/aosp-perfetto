@@ -292,8 +292,8 @@ class GeneratorJob {
       stack.pop_back();
       // Having imports under different packages leads to unnecessary
       // complexity with namespaces.
-      if (import->package() != package_)
-        Abort("Imported proto must be in the same package.");
+      // if (import->package() != package_)
+      //   Abort("Imported proto must be in the same package.");
 
       for (int i = 0; i < import->public_dependency_count(); ++i) {
         stack.push_back(import->public_dependency(i));

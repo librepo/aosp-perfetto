@@ -1,0 +1,24 @@
+// Copyright 2019 Google LLC.
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+import "protos/perfetto/metrics/metrics.proto";
+
+import "google/protobuf/descriptor.proto";
+// TODO: Move this to a more appropriate location.
+extend google.protobuf.FieldOptions {
+  optional string foo = 50002;
+}
+
+message ConsoleErrorMetric {
+  optional int64 all_errors = 1 [(foo) = "test-value"];
+  optional int64 js_errors = 2;
+  optional int64 network_errors = 3;
+}
+
+extend TraceMetrics {
+  optional ConsoleErrorMetric console_error_metric = 450;
+}
