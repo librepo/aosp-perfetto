@@ -1,0 +1,9 @@
+Autosubmit+1: Eric Seckler <eseckler@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Presubmit-Ready+1: Eric Seckler <eseckler@google.com>
+Submitted-by: Eric Seckler <eseckler@google.com>
+Submitted-at: Wed, 04 Dec 2019 16:41:09 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1180211
+Project: platform/external/perfetto
+Branch: refs/heads/master
