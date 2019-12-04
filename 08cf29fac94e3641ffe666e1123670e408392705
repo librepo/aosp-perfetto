@@ -46,6 +46,30 @@
       "revId": "08cf29fac94e3641ffe666e1123670e408392705",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3403e10f_2fb0022f",
+        "filename": "src/android_internal/statsd_logging.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-04T19:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d25725_b3f3843d",
+      "range": {
+        "startLine": 26,
+        "startChar": 45,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "08cf29fac94e3641ffe666e1123670e408392705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
