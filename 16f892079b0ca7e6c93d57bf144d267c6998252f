@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d313d9b1_e631ffa5",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4379,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-04T11:06:00Z",
+      "side": 1,
+      "message": "Good point, done!",
+      "parentUuid": "e2dfd787_8f12f637",
+      "range": {
+        "startLine": 4377,
+        "startChar": 0,
+        "endLine": 4379,
+        "endChar": 29
+      },
+      "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e257c91_48d69acc",
         "filename": "protos/perfetto/trace/track_event/chrome_keyed_service.proto",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e890359_ed1724b4",
+        "filename": "protos/perfetto/trace/track_event/chrome_keyed_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-04T11:06:00Z",
+      "side": 1,
+      "message": "Done (also in user event)",
+      "parentUuid": "2e257c91_48d69acc",
+      "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
