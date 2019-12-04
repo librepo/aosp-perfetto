@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d31b59ea_b05af197",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-12-04T15:21:58Z",
+      "side": 1,
+      "message": "Current output: \n```\ntrace_processor_shell.cc #### Descriptor found: 1\ntrace_processor_shell.cc #### Field name: all_errors\ntrace_processor_shell.cc #### Options name: FieldOptions\ntrace_processor_shell.cc #### Foo Option found: 0\ntrace_processor_shell.cc #### Extension Count: 0\ntrace_processor_shell.cc #### Uninterpreted options count: 0\ntrace_processor_shell.cc #### Unknown field count: 1\ntrace_processor_shell.cc #### Message Size: 424\ntrace_processor_shell.cc #### Unknown field #0 (tag 50002) string value: test-value\ntrace_processor_shell.cc #### Field name: js_errors\ntrace_processor_shell.cc #### Options name: FieldOptions\ntrace_processor_shell.cc #### Foo Option found: 0\ntrace_processor_shell.cc #### Extension Count: 0\ntrace_processor_shell.cc #### Uninterpreted options count: 0\ntrace_processor_shell.cc #### Unknown field count: 0\ntrace_processor_shell.cc #### Message Size: 96\ntrace_processor_shell.cc #### Field name: network_errors\ntrace_processor_shell.cc #### Options name: FieldOptions\ntrace_processor_shell.cc #### Foo Option found: 0\ntrace_processor_shell.cc #### Extension Count: 0\ntrace_processor_shell.cc #### Uninterpreted options count: 0\ntrace_processor_shell.cc #### Unknown field count: 0\ntrace_processor_shell.cc #### Message Size: 96\n```",
+      "range": {
+        "startLine": 1103,
+        "startChar": 0,
+        "endLine": 1103,
+        "endChar": 80
+      },
+      "revId": "2b83d3f4618b7a36c66716d1f2fbd08506def217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
