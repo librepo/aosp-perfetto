@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0609ff72_deaa2a98",
+        "filename": "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-04T04:21:01Z",
+      "side": 1,
+      "message": "I wonder if we ever change these in non-compatible ways? Let\u0027s double check the version history on the IPC header?",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "16f892079b0ca7e6c93d57bf144d267c6998252f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
