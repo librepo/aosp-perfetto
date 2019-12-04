@@ -3986,6 +3986,16 @@ message CompositorTimingHistory {
 
 // End of protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto
 
+// Begin of protos/perfetto/trace/track_event/chrome_histogram_sample.proto
+
+message ChromeHistogramSample {
+  optional uint64 name_hash = 1;
+  optional string name = 2;
+  optional int64 sample = 3;
+}
+
+// End of protos/perfetto/trace/track_event/chrome_histogram_sample.proto
+
 // Begin of protos/perfetto/trace/track_event/chrome_keyed_service.proto
 
 // Details about one of Chrome's keyed services associated with the event.
@@ -4458,6 +4468,7 @@ message TrackEvent {
   optional ChromeUserEvent chrome_user_event = 25;
   optional ChromeKeyedService chrome_keyed_service = 26;
   optional ChromeLegacyIpc chrome_legacy_ipc = 27;
+  optional ChromeHistogramSample chrome_histogram_sample = 28;
   // New argument types go here :)
 
   // ---------------------------------------------------------------------------
