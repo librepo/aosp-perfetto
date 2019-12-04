@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "912b6f9b_b6386ab4",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-04T18:57:01Z",
+      "side": 1,
+      "message": "oh yes, right.",
+      "parentUuid": "9b5e86e1_b1d52d79",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "6bf13f3f6a8adbdc070cbe9d38edf185257d62af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a3f0aef_31b52d2b",
         "filename": "src/base/logging.cc",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "07ccf8a4_ce26e33d",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-04T18:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a3f0aef_31b52d2b",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "6bf13f3f6a8adbdc070cbe9d38edf185257d62af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7b152d4_2cf304b4",
         "filename": "src/base/logging.cc",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2019-12-03T17:27:58Z",
       "side": 1,
       "message": "Is this to truncate the number? Please add a comment.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "6bf13f3f6a8adbdc070cbe9d38edf185257d62af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67fdc7c_2050e443",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-04T18:57:01Z",
+      "side": 1,
+      "message": "The comment is above \"we don\u0027t really care about the actual time...The wall time % 1000 is good enough.\"",
+      "parentUuid": "d7b152d4_2cf304b4",
       "range": {
         "startLine": 105,
         "startChar": 0,
