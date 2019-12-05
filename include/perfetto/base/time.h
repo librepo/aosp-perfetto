@@ -120,6 +120,12 @@ inline TimeNanos GetTimeInternalNs(clockid_t clk_id) {
   return FromPosixTimespec(ts);
 }
 
+#if !defined(CLOCK_BOOTTIME)
+#define CLOCK_BOOTTIME 7
+#endif
+#if !defined(CLOCK_THREAD_CPUTIME_ID)
+#define CLOCK_THREAD_CPUTIME_ID 3
+#endif
 // Return ns from boot. Conversely to GetWallTimeNs, this clock counts also time
 // during suspend (when supported).
 inline TimeNanos GetBootTimeNs() {
