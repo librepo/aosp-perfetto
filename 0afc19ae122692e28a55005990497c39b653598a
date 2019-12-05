@@ -46,6 +46,30 @@
       "revId": "0afc19ae122692e28a55005990497c39b653598a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d0d326_34609d57",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1604861
+      },
+      "writtenOn": "2019-12-05T11:17:26Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m missing something, what is the api breaking change? As I explained in the last reply to Patch Set 2, \"d\" in struct option does nothing, it only makes a difference is you also specify \"d\" in getopt_long. So since I\u0027m using a big value for long-only option \"version\", I thought that for consistency I should do the same for \"cleanup-after-crash\", as it\u0027s also long-only.",
+      "parentUuid": "1f42f267_20c625bb",
+      "range": {
+        "startLine": 52,
+        "startChar": 41,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "0afc19ae122692e28a55005990497c39b653598a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
