@@ -194,6 +194,29 @@ class ProtoImporterModuleBase {
   TraceProcessorContext* context_;
 };
 
+// TODO(b/141459049): Rename this to ProtoImporterModule after all modules
+// are based on it.
+class NewProtoImporterModule {
+ public:
+  NewProtoImporterModule();
+
+  virtual ~NewProtoImporterModule();
+
+  virtual ModuleResult TokenizePacket(
+      const protos::pbzero::TracePacket_Decoder&,
+      TraceBlobView* /*packet*/,
+      int64_t /*packet_timestamp*/,
+      PacketSequenceState*);
+
+  virtual void ParsePacket(const protos::pbzero::TracePacket_Decoder&,
+                           const TimestampedTracePiece&);
+
+  virtual void ParseTraceConfig(const protos::pbzero::TraceConfig_Decoder&);
+
+ protected:
+  void RegisterForField(size_t field_id, TraceProcessorContext*);
+};
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
