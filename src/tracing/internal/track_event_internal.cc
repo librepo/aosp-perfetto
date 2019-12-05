@@ -185,6 +185,8 @@ EventContext TrackEventInternal::WriteEvent(
     perfetto::protos::pbzero::TrackEvent::Type type) {
   PERFETTO_DCHECK(category);
   PERFETTO_DCHECK(g_main_thread);
+  PERFETTO_DCHECK(IsStaticString(category));
+  PERFETTO_DCHECK(IsStaticString(name));
   auto timestamp = GetTimeNs();
 
   if (incr_state->was_cleared) {
