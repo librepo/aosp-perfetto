@@ -215,8 +215,8 @@ if (build_with_chromium) {
   component("libperfetto") {
     public_configs = [ "gn:public_config" ]
     deps = [
+      "src/trace_processor:chrome_storage",
       "src/trace_processor:export_json",
-      "src/trace_processor:storage",
       "src/tracing",
     ]
     configs -= [ "//build/config/compiler:chromium_code" ]
