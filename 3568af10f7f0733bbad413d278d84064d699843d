@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2824b770_68406acb",
+        "filename": "test/trace_processor/process_metadata_matching.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-12-05T02:50:31Z",
+      "side": 1,
+      "message": "Looks line this newline is causing a test expectation fail :P",
+      "revId": "3568af10f7f0733bbad413d278d84064d699843d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
