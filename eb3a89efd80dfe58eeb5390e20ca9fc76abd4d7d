@@ -46,6 +46,53 @@
       "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdb2730_c19e235b",
+        "filename": "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T07:52:08Z",
+      "side": 1,
+      "message": "I\u0027m fine keeping both an interned and a non-interned variant of the name field (we do this in many other places already). adding the non-interned now and later an interned sgtm.",
+      "parentUuid": "4defc15f_fc8a0c25",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe1a64d_3b2e9ce1",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T07:52:08Z",
+      "side": 1,
+      "message": "nit: update please :)",
+      "range": {
+        "startLine": 90,
+        "startChar": 45,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
