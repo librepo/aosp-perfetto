@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "00c692e1_30ac384c",
+        "filename": "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-12-05T19:01:55Z",
+      "side": 1,
+      "message": "Yep agreed. The name_hash is the important thing to get in right now, the rest might change depending on how we post-process this.",
+      "parentUuid": "cbdb2730_c19e235b",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe1a64d_3b2e9ce1",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 6
@@ -93,6 +117,30 @@
       "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7deea1_0e028bed",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2019-12-05T19:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe1a64d_3b2e9ce1",
+      "range": {
+        "startLine": 90,
+        "startChar": 45,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
