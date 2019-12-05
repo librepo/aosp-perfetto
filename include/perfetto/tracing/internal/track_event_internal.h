@@ -26,6 +26,13 @@
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+// Symbols pointing to the start and end of the program binary in memory.
+// Filled in by the linker.
+extern const char __executable_start;
+extern const char _end;
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+
 namespace perfetto {
 class EventContext;
 namespace protos {
@@ -99,6 +106,17 @@ class TrackEventInternal {
                                  T&& value) {
     auto annotation = AddDebugAnnotation(event_ctx, name);
     WriteDebugAnnotation(annotation, value);
+  }
+
+  // Checks that the given string is (possibly) a static as opposed to a heap
+  // allocated string. On Linux we do this by checking if the address points
+  // into the executable.
+  static inline constexpr bool IsStaticString(const char* string) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+    return !string || (string > &__executable_start && string < &_end);
+#else
+    return true || string;
+#endif
   }
 
  private:
