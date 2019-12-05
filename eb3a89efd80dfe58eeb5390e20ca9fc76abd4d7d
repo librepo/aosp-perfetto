@@ -22,6 +22,30 @@
       "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02d0356_4d19f83b",
+        "filename": "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-12-05T07:50:26Z",
+      "side": 1,
+      "message": "Thinking more do we have a generic way for interning in typed event arguments in the proto?\n\nInterning seems like a good idea since we will store processed traces after \"symbolization\" of the histogram events. But, not a big deal considering the complexity on the perfetto side.",
+      "parentUuid": "4defc15f_fc8a0c25",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
