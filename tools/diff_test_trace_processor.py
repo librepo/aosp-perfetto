@@ -14,6 +14,7 @@
 # limitations under the License.
 
 import argparse
+import datetime
 import difflib
 import glob
 import importlib
@@ -35,8 +36,8 @@ class PerfResult(object):
   def __init__(self, trace_name, query_or_metric, ingest_time, real_time):
     self.trace_name = trace_name
     self.query_or_metric = query_or_metric
-    self.ingest_time = ingest_time
-    self.real_time = real_time
+    self.ingest_time = int(ingest_time)
+    self.real_time = int(real_time)
 
 
 def create_message_factory(descriptor_file_path, proto_type):
@@ -90,12 +91,15 @@ def write_diff(expected, actual):
 
 class TestResult(object):
 
-  def __init__(self, test_type, input_name, cmd, expected, actual):
+  def __init__(self, test_type, input_name, trace, cmd, expected, actual,
+               stderr):
     self.test_type = test_type
     self.input_name = input_name
+    self.trace = trace
     self.cmd = cmd
     self.expected = expected
     self.actual = actual
+    self.stderr = stderr
 
 
 def run_metrics_test(trace_processor_path, gen_trace_path, metric,
@@ -113,7 +117,10 @@ def run_metrics_test(trace_processor_path, gen_trace_path, metric,
       '--perf-file',
       perf_path,
   ]
-  actual = subprocess.check_output(cmd)
+  tp = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+  (stdout, stderr) = tp.communicate()
+
+  actual = stdout.decode('utf-8')
 
   if json_output:
     expected_text = expected
@@ -133,7 +140,8 @@ def run_metrics_test(trace_processor_path, gen_trace_path, metric,
     expected_text = text_format.MessageToString(expected_message)
     actual_text = text_format.MessageToString(actual_message)
 
-  return TestResult('metric', metric, cmd, expected_text, actual_text)
+  return TestResult('metric', metric, gen_trace_path, cmd, expected_text,
+                    actual_text, stderr)
 
 
 def run_query_test(trace_processor_path, gen_trace_path, query_path,
@@ -149,65 +157,21 @@ def run_query_test(trace_processor_path, gen_trace_path, query_path,
       '--perf-file',
       perf_path,
   ]
-  actual = subprocess.check_output(cmd).decode('utf-8')
 
-  return TestResult('query', query_path, cmd, expected, actual)
+  tp = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+  (stdout, stderr) = tp.communicate()
+
+  actual = stdout.decode('utf-8')
+  return TestResult('query', query_path, gen_trace_path, cmd, expected, actual,
+                    stderr)
 
 
-def main():
-  parser = argparse.ArgumentParser()
-  parser.add_argument('--test-type', type=str, default='queries')
-  parser.add_argument('--trace-descriptor', type=str)
-  parser.add_argument('--metrics-descriptor', type=str)
-  parser.add_argument('--perf-file', type=str)
-  parser.add_argument(
-      'trace_processor', type=str, help='location of trace processor binary')
-  args = parser.parse_args()
-
-  test_dir = os.path.join(ROOT_DIR, 'test')
-  if args.test_type == 'queries':
-    index = os.path.join(test_dir, 'trace_processor', 'index')
-  elif args.test_type == 'metrics':
-    index = os.path.join(test_dir, 'metrics', 'index')
-  else:
-    print('Unknown test type {}. Supported: queries, metircs'.format(
-        args.test_type))
-    return 1
-
-  with open(index, 'r') as file:
-    index_lines = file.readlines()
-
-  if args.trace_descriptor:
-    trace_descriptor_path = args.trace_descriptor
-  else:
-    out_path = os.path.dirname(args.trace_processor)
-    trace_protos_path = os.path.join(out_path, 'gen', 'protos', 'perfetto',
-                                     'trace')
-    trace_descriptor_path = os.path.join(trace_protos_path, 'trace.descriptor')
-
-  if args.metrics_descriptor:
-    metrics_descriptor_path = args.metrics_descriptor
-  else:
-    out_path = os.path.dirname(args.trace_processor)
-    metrics_protos_path = os.path.join(out_path, 'gen', 'protos', 'perfetto',
-                                       'metrics')
-    metrics_descriptor_path = os.path.join(metrics_protos_path,
-                                           'metrics.descriptor')
-
-  metrics_message_factory = create_metrics_message_factory(
-      metrics_descriptor_path)
-
+def run_all_tests(args, test_dir, index_dir, trace_descriptor_path,
+                  metrics_message_factory, test_lines):
   perf_data = []
   test_failure = 0
-  index_dir = os.path.dirname(index)
-  for line in index_lines:
-    stripped = line.strip()
-    if stripped.startswith('#'):
-      continue
-    elif not stripped:
-      continue
-
-    [trace_fname, query_fname_or_metric, expected_fname] = stripped.split(' ')
+  for line in test_lines:
+    [trace_fname, query_fname_or_metric, expected_fname] = line.split(' ')
 
     trace_path = os.path.abspath(os.path.join(index_dir, trace_fname))
     expected_path = os.path.abspath(os.path.join(index_dir, expected_fname))
@@ -233,6 +197,10 @@ def main():
       gen_trace_path = trace_path
 
     with tempfile.NamedTemporaryFile() as tmp_perf_file:
+      sys.stderr.write('[ RUN      ] {} {}\n'.format(
+          os.path.basename(query_fname_or_metric),
+          os.path.basename(trace_path)))
+
       tmp_perf_path = tmp_perf_file.name
       if args.test_type == 'queries':
         query_path = os.path.abspath(
@@ -265,7 +233,15 @@ def main():
       perf_result = PerfResult(trace_shortpath, query_fname_or_metric,
                                perf_numbers[0], perf_numbers[1])
       perf_data.append(perf_result)
+
+      sys.stderr.write(
+          '[       OK ] {} {} (ingest: {} ms, query: {} ms)\n'.format(
+              os.path.basename(query_fname_or_metric),
+              os.path.basename(trace_path), perf_result.ingest_time / 1000000,
+              perf_result.real_time / 1000000))
     else:
+      sys.stderr.write(result.stderr)
+
       sys.stderr.write(
           'Expected did not match actual for trace {} and {} {}\n'.format(
               trace_path, result.test_type, result.input_name))
@@ -274,11 +250,83 @@ def main():
 
       write_diff(result.expected, result.actual)
 
+      sys.stderr.write('[     FAIL ] {} {}\n'.format(
+          os.path.basename(query_fname_or_metric),
+          os.path.basename(trace_path)))
+
       test_failure += 1
 
-  if test_failure == 0:
-    print('All tests passed successfully')
+  return test_failure, perf_data
 
+
+def main():
+  parser = argparse.ArgumentParser()
+  parser.add_argument('--test-type', type=str, default='queries')
+  parser.add_argument('--trace-descriptor', type=str)
+  parser.add_argument('--metrics-descriptor', type=str)
+  parser.add_argument('--perf-file', type=str)
+  parser.add_argument(
+      'trace_processor', type=str, help='location of trace processor binary')
+  args = parser.parse_args()
+
+  test_dir = os.path.join(ROOT_DIR, 'test')
+  if args.test_type == 'queries':
+    index = os.path.join(test_dir, 'trace_processor', 'index')
+  elif args.test_type == 'metrics':
+    index = os.path.join(test_dir, 'metrics', 'index')
+  else:
+    print('Unknown test type {}. Supported: queries, metircs'.format(
+        args.test_type))
+    return 1
+
+  index_dir = os.path.dirname(index)
+  with open(index, 'r') as file:
+    index_lines = file.readlines()
+
+  if args.trace_descriptor:
+    trace_descriptor_path = args.trace_descriptor
+  else:
+    out_path = os.path.dirname(args.trace_processor)
+    trace_protos_path = os.path.join(out_path, 'gen', 'protos', 'perfetto',
+                                     'trace')
+    trace_descriptor_path = os.path.join(trace_protos_path, 'trace.descriptor')
+
+  if args.metrics_descriptor:
+    metrics_descriptor_path = args.metrics_descriptor
+  else:
+    out_path = os.path.dirname(args.trace_processor)
+    metrics_protos_path = os.path.join(out_path, 'gen', 'protos', 'perfetto',
+                                       'metrics')
+    metrics_descriptor_path = os.path.join(metrics_protos_path,
+                                           'metrics.descriptor')
+
+  metrics_message_factory = create_metrics_message_factory(
+      metrics_descriptor_path)
+
+  test_lines = []
+  for line in index_lines:
+    stripped = line.strip()
+    if stripped.startswith('#'):
+      continue
+    elif not stripped:
+      continue
+    test_lines.append(stripped)
+
+  sys.stderr.write('[==========] Running {} tests.\n'.format(len(test_lines)))
+
+  test_run_start = datetime.datetime.now()
+  test_failure, perf_data = run_all_tests(args, test_dir, index_dir,
+                                          trace_descriptor_path,
+                                          metrics_message_factory, test_lines)
+  test_run_end = datetime.datetime.now()
+
+  sys.stderr.write('[==========] {} tests ran. ({} ms total)\n'.format(
+      len(test_lines),
+      int((test_run_end - test_run_start).total_seconds() * 1000)))
+  sys.stderr.write(
+      '[  PASSED  ] {} tests.\n'.format(len(test_lines) - test_failure))
+
+  if test_failure == 0:
     if args.perf_file:
       metrics = [[{
           'metric': 'tp_perf_test_ingest_time',
@@ -311,7 +359,7 @@ def main():
         perf_file.write(json.dumps(output_data, indent=2))
     return 0
   else:
-    print('Total failures: {}'.format(test_failure))
+    sys.stderr.write('[  FAILED  ] {} tests.\n'.format(test_failure))
     return 1
 
 
