@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de92389a_af9d57f6",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1604861
+      },
+      "writtenOn": "2019-12-05T07:32:35Z",
+      "side": 1,
+      "message": "So I replaced \u0027d\u0027 with OPT_CLEANUP_AFTER_CRASH. If \u0027d\u0027 was actually meant to be the short option for --cleanup-after-crash, then \"d\" should be added here.",
+      "range": {
+        "startLine": 52,
+        "startChar": 41,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "0afc19ae122692e28a55005990497c39b653598a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
