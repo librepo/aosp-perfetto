@@ -22,6 +22,30 @@
       "revId": "b738f72d77dcd4f5e4646cccf6c95f90a46404db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4c965d2_3e78f793",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-05T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a96df8d_6d529859",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "b738f72d77dcd4f5e4646cccf6c95f90a46404db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
