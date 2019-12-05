@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04bd7db4_a71acff7",
+        "filename": "include/perfetto/ext/base/flat_set.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-05T12:05:26Z",
+      "side": 1,
+      "message": "Specify that this is for uniformly random insertion order",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "217031a95ab4dbc540765037d1e4125202b49a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6bdd915_e42d56b5",
+        "filename": "include/perfetto/ext/base/flat_set.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-05T12:05:26Z",
+      "side": 1,
+      "message": "Specify that this is for \u003c 4096 insertions.\n\nIn the general case this cannot be correct for large sets, when you e.g. insert in reverse sorted order, so you always have to move everything to keep the vector sorted.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "217031a95ab4dbc540765037d1e4125202b49a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d0afff_5ff9fec1",
+        "filename": "include/perfetto/ext/base/flat_set.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-05T12:05:26Z",
+      "side": 1,
+      "message": "std::move?",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "217031a95ab4dbc540765037d1e4125202b49a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e026b7_839d3b8c",
+        "filename": "src/base/flat_set_benchmark.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-05T12:05:26Z",
+      "side": 1,
+      "message": "Technically this is BM_SetInsert",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "217031a95ab4dbc540765037d1e4125202b49a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831f4389_310c9b54",
+        "filename": "src/base/flat_set_benchmark.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-05T12:05:26Z",
+      "side": 1,
+      "message": "int",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "217031a95ab4dbc540765037d1e4125202b49a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
