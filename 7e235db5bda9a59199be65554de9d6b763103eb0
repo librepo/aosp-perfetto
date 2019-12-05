@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06748ae7_902fd0a5",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-05T17:42:41Z",
+      "side": 1,
+      "message": "name this last_mixed_partition_ or something?",
+      "range": {
+        "startLine": 383,
+        "startChar": 8,
+        "endLine": 383,
+        "endChar": 24
+      },
+      "revId": "7e235db5bda9a59199be65554de9d6b763103eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910f14a1_a097353b",
+        "filename": "src/trace_processor/span_join_operator_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-05T17:42:41Z",
+      "side": 1,
+      "message": "Can we name these more descriptively?\nkPartitionShadow and kMissingPartitionShadow (and explain latter case \u003d\u003d no data for partition key)",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 28
+      },
+      "revId": "7e235db5bda9a59199be65554de9d6b763103eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64356a33_8e64d189",
+        "filename": "src/trace_processor/span_join_operator_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-05T17:42:41Z",
+      "side": 1,
+      "message": "Name it rewind (and call out the use case mixed partitioning)?",
+      "range": {
+        "startLine": 173,
+        "startChar": 17,
+        "endLine": 173,
+        "endChar": 38
+      },
+      "revId": "7e235db5bda9a59199be65554de9d6b763103eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e873dfd_440636be",
+        "filename": "src/trace_processor/span_join_operator_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-05T17:42:41Z",
+      "side": 1,
+      "message": "Comment on this being [closed, closed] and that it works because partition keys are integral?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 36
+      },
+      "revId": "7e235db5bda9a59199be65554de9d6b763103eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88cb779a_a2367a2e",
+        "filename": "src/trace_processor/span_join_operator_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-05T17:42:41Z",
+      "side": 1,
+      "message": "Perhaps hide this and have an interface for raw_duration (or something). So that client code only sees the adjusted ts",
+      "range": {
+        "startLine": 208,
+        "startChar": 12,
+        "endLine": 208,
+        "endChar": 18
+      },
+      "revId": "7e235db5bda9a59199be65554de9d6b763103eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
