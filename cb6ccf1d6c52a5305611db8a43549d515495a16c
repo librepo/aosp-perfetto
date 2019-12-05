@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01f67e89_c993f9eb",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-05T10:46:06Z",
+      "side": 1,
+      "message": "This seems to work on g++/clang++, though I would love this to point to documentation where the compilers says this works. Though it does allow std::string as long as it fits in the small string optimization.\n\nAlso the string can change values under us for example: https://godbolt.org/z/U2KFam\n\non my desktop produced:\n\n0x400000 to 0x404220\nval: 0x402004 const_str: 0x4041f0 str: 0x404210\n val is static\n const_str.c_str() is static\nglobal str.c_str() is static\nsmall str: 0x404210\nsmall str.c_str() is static\n\nNot that str: is 0x404210 and at that moment is \"str\"\n\nand small str is the same pointer  0x404210 and points to \"qwere\"\n\nSeems like this might allow for some funky stuff.",
+      "parentUuid": "2acb4600_056cc42d",
+      "revId": "cb6ccf1d6c52a5305611db8a43549d515495a16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6c67791_d6b68133",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 3
