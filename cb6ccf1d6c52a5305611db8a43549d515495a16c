@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6c67791_d6b68133",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T09:57:56Z",
+      "side": 1,
+      "message": "\u003e\u003d? (otherwise maybe deserves a comment why there can\u0027t be a string at the very beginning of the executable)",
+      "range": {
+        "startLine": 116,
+        "startChar": 30,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "cb6ccf1d6c52a5305611db8a43549d515495a16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b63a029_50d224f4",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T09:57:56Z",
+      "side": 1,
+      "message": "nit: add a TODO for the other platforms?",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "cb6ccf1d6c52a5305611db8a43549d515495a16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
