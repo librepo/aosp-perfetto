@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4defc15f_fc8a0c25",
+        "filename": "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2019-12-05T07:43:56Z",
+      "side": 1,
+      "message": "the comment on the chromium code says make an interned histogram name. But here we have string field directly. Consider adding this field later when we decide between these options?",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "eb3a89efd80dfe58eeb5390e20ca9fc76abd4d7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
