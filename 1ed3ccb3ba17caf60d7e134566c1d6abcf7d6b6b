@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c596c2f3_a14b387c",
+        "filename": "src/trace_processor/importers/proto/graphics_event_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T18:00:25Z",
+      "side": 1,
+      "message": "we may want to add a \"int32_t field_id\" param to the Tokenize/ParsePacket signatures, so that we can switch() over the value here instead. happy if we do that in a follow-up too (maybe add a to-do in that case)",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa6d989_bfb7879c",
+        "filename": "src/trace_processor/importers/proto/graphics_event_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T18:00:25Z",
+      "side": 1,
+      "message": "override",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f4530a_2d5914bc",
+        "filename": "src/trace_processor/importers/proto/graphics_event_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T18:00:25Z",
+      "side": 1,
+      "message": "override",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864bd0dd_3d6a70d9",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T18:00:25Z",
+      "side": 1,
+      "message": "lets add a comment mentioning how you should go about creating \u0026 registering a new module, maybe mentioning to look at the graphics module for an example.",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a82979c_41e634b4",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-05T18:00:25Z",
+      "side": 1,
+      "message": "lets add back (modified) comments from ProtoImporterModule.\n\nfor Tokenize/ParsePacket we should also mention that they are only called for packets with fields for which the module was registered.\n\nfor ParseTraceConfig, we should mention that this is called on all modules for each config seen in the trace.",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
