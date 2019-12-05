@@ -20,6 +20,7 @@ import glob
 import importlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -128,11 +129,9 @@ def run_metrics_test(trace_processor_path, gen_trace_path, metric,
   tp = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
   (stdout, stderr) = tp.communicate()
 
-  actual = stdout.decode('utf-8')
-
   if json_output:
     expected_text = expected
-    actual_text = actual
+    actual_text = stdout
   else:
     # Expected will be in text proto format and we'll need to parse it to a real
     # proto.
@@ -142,7 +141,7 @@ def run_metrics_test(trace_processor_path, gen_trace_path, metric,
     # Actual will be the raw bytes of the proto and we'll need to parse it into
     # a message.
     actual_message = metrics_message_factory()
-    actual_message.ParseFromString(actual)
+    actual_message.ParseFromString(stdout)
 
     # Convert both back to text format.
     expected_text = text_format.MessageToString(expected_message)
@@ -168,9 +167,7 @@ def run_query_test(trace_processor_path, gen_trace_path, query_path,
 
   tp = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
   (stdout, stderr) = tp.communicate()
-
-  actual = stdout.decode('utf-8')
-  return TestResult('query', query_path, gen_trace_path, cmd, expected, actual,
+  return TestResult('query', query_path, gen_trace_path, cmd, expected, stdout,
                     stderr)
 
 
@@ -276,6 +273,17 @@ def main():
   parser.add_argument('--metrics-descriptor', type=str)
   parser.add_argument('--perf-file', type=str)
   parser.add_argument(
+      '--query-metric-filter',
+      default='.*',
+      type=str,
+      help=
+      'Filter the name of query files or metrics to diff test (regex syntax)')
+  parser.add_argument(
+      '--trace-filter',
+      default='.*',
+      type=str,
+      help='Filter the name of trace files to diff test (regex syntax)')
+  parser.add_argument(
       'trace_processor', type=str, help='location of trace processor binary')
   args = parser.parse_args()
 
@@ -313,6 +321,9 @@ def main():
   metrics_message_factory = create_metrics_message_factory(
       metrics_descriptor_path)
 
+  query_metric_pattern = re.compile(args.query_metric_filter)
+  trace_pattern = re.compile(args.trace_filter)
+
   tests = []
   for line in index_lines:
     stripped = line.strip()
@@ -322,6 +333,12 @@ def main():
       continue
 
     [trace_fname, query_fname_or_metric, expected_fname] = stripped.split(' ')
+    if not query_metric_pattern.match(os.path.basename(query_fname_or_metric)):
+      continue
+
+    if not trace_pattern.match(os.path.basename(trace_fname)):
+      continue
+
     tests.append(Test(trace_fname, query_fname_or_metric, expected_fname))
 
   sys.stderr.write('[==========] Running {} tests.\n'.format(len(tests)))
