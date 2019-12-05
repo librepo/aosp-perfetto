@@ -163,6 +163,30 @@
       "revId": "6bf13f3f6a8adbdc070cbe9d38edf185257d62af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13550526_bbdd8e9f",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-05T09:30:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f67fdc7c_2050e443",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "6bf13f3f6a8adbdc070cbe9d38edf185257d62af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
