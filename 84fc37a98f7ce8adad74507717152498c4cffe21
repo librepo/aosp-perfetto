@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c76af851_d2867b92",
+        "filename": "src/base/flat_set_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-05T17:39:55Z",
+      "side": 0,
+      "message": "Do we want to make the contract that they are ordered?",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "84fc37a98f7ce8adad74507717152498c4cffe21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
