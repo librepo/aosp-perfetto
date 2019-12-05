@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2acb4600_056cc42d",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-05T10:28:28Z",
+      "side": 1,
+      "message": "How does this magic work and where is it documented?",
+      "revId": "cb6ccf1d6c52a5305611db8a43549d515495a16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6c67791_d6b68133",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 3
