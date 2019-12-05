@@ -225,11 +225,6 @@ util::Status ProtoBuilder::AppendBytes(const std::string& field_name,
   if (field.is_repeated() && !is_inside_repeated)
     return AppendRepeated(field, ptr, size);
 
-  // If we're inside a repeated field and we get a 0 sized message, this must
-  // be a silent null which we ignore.
-  if (size == 0)
-    return util::OkStatus();
-
   switch (field.type()) {
     case FieldDescriptorProto::TYPE_MESSAGE:
       return AppendSingleMessage(field, ptr, size);
@@ -250,6 +245,12 @@ util::Status ProtoBuilder::AppendSingleMessage(const FieldDescriptor& field,
   if (decoder.is_repeated()) {
     return util::ErrStatus("Cannot handle nested repeated messages in field %s",
                            field.name().c_str());
+  }
+
+  // If input message is zero-sized, just add a zero sized field to the message.
+  if (size == 0) {
+    message_->AppendBytes(field.number(), ptr, size);
+    return util::OkStatus();
   }
 
   const auto& single_field = decoder.single();
@@ -296,6 +297,7 @@ util::Status ProtoBuilder::AppendRepeated(const FieldDescriptor& field,
 
   const auto& rep = decoder.repeated();
   protos::pbzero::RepeatedBuilderResult::Decoder repeated(rep.data, rep.size);
+
   for (auto it = repeated.value(); it; ++it) {
     protos::pbzero::RepeatedBuilderResult::Value::Decoder value(*it);
     util::Status status;
