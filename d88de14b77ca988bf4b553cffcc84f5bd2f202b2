@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74f2ab7d_be460ca8",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-06T15:26:01Z",
+      "side": 1,
+      "message": "I guess this this (and the one above) are because Is{Not,}Null is unary?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 37
+      },
+      "revId": "d88de14b77ca988bf4b553cffcc84f5bd2f202b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a8bdbf_99920188",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-06T15:26:01Z",
+      "side": 1,
+      "message": "Is this correct? Here it looks like these constraints never get applied?",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 14
+      },
+      "revId": "d88de14b77ca988bf4b553cffcc84f5bd2f202b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
