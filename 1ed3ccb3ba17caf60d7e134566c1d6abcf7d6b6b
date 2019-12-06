@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1fe4ae9c_423552c7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-06T11:34:16Z",
+      "side": 1,
+      "message": "Done.\n\nI changed the type to uint32_t to avoid casts every time we use it as a vector index.",
+      "parentUuid": "c596c2f3_a14b387c",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aa6d989_bfb7879c",
         "filename": "src/trace_processor/importers/proto/graphics_event_module.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a27f699_2bd4a180",
+        "filename": "src/trace_processor/importers/proto/graphics_event_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-06T11:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aa6d989_bfb7879c",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4da652c9_68e5dcc7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-06T11:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f4530a_2d5914bc",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "864bd0dd_3d6a70d9",
         "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "b10dd482_c5e94a9a",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-06T11:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "864bd0dd_3d6a70d9",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a82979c_41e634b4",
         "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08656beb_e0d08b1e",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-06T11:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a82979c_41e634b4",
+      "revId": "1ed3ccb3ba17caf60d7e134566c1d6abcf7d6b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
