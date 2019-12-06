@@ -28,12 +28,14 @@
 #include "perfetto/ext/base/temp_file.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
-#include "protos/perfetto/trace/test_event.pbzero.h"
-#include "protos/perfetto/trace/trace.pb.h"
-#include "protos/perfetto/trace/trace_packet.pb.h"
-#include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "src/perfetto_cmd/packet_writer.h"
 #include "test/gtest_and_gmock.h"
+
+#include "protos/perfetto/trace/test_event.gen.h"
+#include "protos/perfetto/trace/test_event.pbzero.h"
+#include "protos/perfetto/trace/trace.gen.h"
+#include "protos/perfetto/trace/trace_packet.gen.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
 namespace {
@@ -101,9 +103,9 @@ TEST(PacketWriter, FilePacketWriter) {
   EXPECT_TRUE(base::ReadFileStream(*f, &s));
   EXPECT_GT(s.size(), 0u);
 
-  protos::Trace trace;
+  protos::gen::Trace trace;
   EXPECT_TRUE(trace.ParseFromString(s));
-  EXPECT_EQ(trace.packet().Get(0).for_testing().str(), "abc");
+  EXPECT_EQ(trace.packet()[0].for_testing().str(), "abc");
 }
 
 TEST(PacketWriter, ZipPacketWriter) {
@@ -130,15 +132,15 @@ TEST(PacketWriter, ZipPacketWriter) {
   EXPECT_TRUE(base::ReadFileStream(*f, &s));
   EXPECT_GT(s.size(), 0u);
 
-  protos::Trace trace;
+  protos::gen::Trace trace;
   EXPECT_TRUE(trace.ParseFromString(s));
 
-  const std::string& data = trace.packet().Get(0).compressed_packets();
+  const std::string& data = trace.packet()[0].compressed_packets();
   EXPECT_GT(data.size(), 0u);
 
-  protos::Trace subtrace;
+  protos::gen::Trace subtrace;
   EXPECT_TRUE(subtrace.ParseFromString(Decompress(data)));
-  EXPECT_EQ(subtrace.packet().Get(0).for_testing().str(), "abc");
+  EXPECT_EQ(subtrace.packet()[0].for_testing().str(), "abc");
 }
 
 TEST(PacketWriter, ZipPacketWriter_Empty) {
@@ -206,7 +208,7 @@ TEST(PacketWriter, ZipPacketWriter_ShouldCompress) {
   EXPECT_TRUE(base::ReadFileStream(*f, &s));
   EXPECT_GT(s.size(), 0u);
 
-  protos::Trace trace;
+  protos::gen::Trace trace;
   EXPECT_TRUE(trace.ParseFromString(s));
 
   size_t packet_count = 0;
@@ -214,7 +216,7 @@ TEST(PacketWriter, ZipPacketWriter_ShouldCompress) {
     const std::string& data = packet.compressed_packets();
     EXPECT_GT(data.size(), 0u);
     EXPECT_LT(data.size(), 500 * 1024u);
-    protos::Trace subtrace;
+    protos::gen::Trace subtrace;
     EXPECT_TRUE(subtrace.ParseFromString(Decompress(data)));
     for (const auto& subpacket : subtrace.packet()) {
       packet_count++;
@@ -264,7 +266,7 @@ TEST(PacketWriter, ZipPacketWriter_ShouldSplitPackets) {
   EXPECT_TRUE(base::ReadFileStream(*f, &s));
   EXPECT_GT(s.size(), 0u);
 
-  protos::Trace trace;
+  protos::gen::Trace trace;
   EXPECT_TRUE(trace.ParseFromString(s));
 
   size_t packet_count = 0;
@@ -272,7 +274,7 @@ TEST(PacketWriter, ZipPacketWriter_ShouldSplitPackets) {
     const std::string& data = packet.compressed_packets();
     EXPECT_GT(data.size(), 0u);
     EXPECT_LT(data.size(), 500 * 1024u);
-    protos::Trace subtrace;
+    protos::gen::Trace subtrace;
     EXPECT_TRUE(subtrace.ParseFromString(Decompress(data)));
     for (const auto& subpacket : subtrace.packet()) {
       EXPECT_EQ(subpacket.for_testing().seq_value(), packet_count++);
