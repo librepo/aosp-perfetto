@@ -101,6 +101,11 @@ class TrackEventInternal {
     WriteDebugAnnotation(annotation, value);
   }
 
+  // Checks that the given string is (possibly) a static as opposed to a heap
+  // allocated string. On Linux we do this by checking if the address points
+  // into the executable.
+  static bool IsStaticString(const char*);
+
  private:
   static protos::pbzero::DebugAnnotation* AddDebugAnnotation(
       perfetto::EventContext*,

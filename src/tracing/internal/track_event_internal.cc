@@ -31,6 +31,10 @@
 #include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+#include <link.h>
+#endif
+
 namespace perfetto {
 namespace internal {
 
@@ -185,6 +189,8 @@ EventContext TrackEventInternal::WriteEvent(
     perfetto::protos::pbzero::TrackEvent::Type type) {
   PERFETTO_DCHECK(category);
   PERFETTO_DCHECK(g_main_thread);
+  PERFETTO_DCHECK(IsStaticString(category));
+  PERFETTO_DCHECK(IsStaticString(name));
   auto timestamp = GetTimeNs();
 
   if (incr_state->was_cleared) {
@@ -217,6 +223,31 @@ protos::pbzero::DebugAnnotation* TrackEventInternal::AddDebugAnnotation(
   annotation->set_name_iid(InternedDebugAnnotationName::Get(event_ctx, name));
   return annotation;
 }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+namespace {
+int IsAddressInSharedObject(dl_phdr_info* info, size_t /* size */, void* data) {
+  auto address = reinterpret_cast<uintptr_t>(data);
+  for (size_t i = 0; i < info->dlpi_phnum; i++) {
+    auto start = info->dlpi_addr + info->dlpi_phdr[i].p_vaddr;
+    auto end = start + info->dlpi_phdr[i].p_memsz;
+    if (address >= start && address < end)
+      return true;
+  }
+  return false;
+}
+}  // namespace
+
+bool TrackEventInternal::IsStaticString(const char* string) {
+  return !string ||
+         dl_iterate_phdr(&IsAddressInSharedObject, const_cast<char*>(string));
+}
+#else   // PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+bool TrackEventInternal::IsStaticString(const char*) {
+  // TODO(skyostil): Implement on other platforms.
+  return true;
+}
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
 
 }  // namespace internal
 }  // namespace perfetto
