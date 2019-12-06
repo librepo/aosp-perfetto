@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf7dceed_eec65084",
+        "filename": "test/ci/bazel_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-06T04:14:36Z",
+      "side": 1,
+      "message": "Thanks for adding this test!",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "93f45b2f577477956e1e8202712c1575d1f3777c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
