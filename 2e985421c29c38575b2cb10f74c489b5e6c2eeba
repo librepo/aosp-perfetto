@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f88faf7a_39250915",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-06T15:42:51Z",
+      "side": 1,
+      "message": "So is the idea now that if you don\u0027t have a unique session name you can\u0027t override? Maybe we should have a log message about this (I can see that we easily forget this one day)?",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "2e985421c29c38575b2cb10f74c489b5e6c2eeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
