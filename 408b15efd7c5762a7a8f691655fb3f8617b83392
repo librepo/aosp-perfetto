@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "95fac287_160105e7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-06T13:19:54Z",
+      "side": 1,
+      "message": "nit: \u003d default?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "408b15efd7c5762a7a8f691655fb3f8617b83392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54fc07fd_2aced87d",
         "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
         "patchSetId": 4
