@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54fc07fd_2aced87d",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-06T11:45:37Z",
+      "side": 1,
+      "message": "nit: superclass",
+      "range": {
+        "startLine": 197,
+        "startChar": 24,
+        "endLine": 197,
+        "endChar": 32
+      },
+      "revId": "408b15efd7c5762a7a8f691655fb3f8617b83392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24dca5c6_14e52498",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-06T11:45:37Z",
+      "side": 1,
+      "message": "nit: no need for /* .. */ in the declaration of a method (same in the lines below) - because the definition is in the .cc, you\u0027ll only need it the comments there",
+      "range": {
+        "startLine": 220,
+        "startChar": 21,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "408b15efd7c5762a7a8f691655fb3f8617b83392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
