@@ -23,6 +23,8 @@
 #include <unistd.h>  // For isatty()
 #endif
 
+#include <memory>
+
 #include "perfetto/base/time.h"
 
 namespace perfetto {
@@ -43,11 +45,23 @@ void LogMessage(LogLev level,
                 int line,
                 const char* fmt,
                 ...) {
-  va_list args;
-  va_start(args, fmt);
-  char log_msg[1024];
-  vsnprintf(log_msg, sizeof(log_msg), fmt, args);
-  va_end(args);
+  char stack_buf[1024];
+  std::unique_ptr<char[]> large_buf;
+  char* log_msg;
+
+  size_t max_len = sizeof(stack_buf);
+  log_msg = &stack_buf[0];
+  for (;;) {
+    va_list args;
+    va_start(args, fmt);
+    int res = vsnprintf(log_msg, max_len, fmt, args);
+    va_end(args);
+    if (res < static_cast<int>(max_len))
+      break;
+    max_len *= 4;
+    large_buf.reset(new char[max_len]);
+    log_msg = &large_buf[0];
+  }
 
   const char* color = kDefault;
   switch (level) {
