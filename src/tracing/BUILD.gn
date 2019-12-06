@@ -141,7 +141,7 @@ source_set("test_support") {
   testonly = true
   public_deps = [
     "../../include/perfetto/ext/tracing/core",
-    "../../protos/perfetto/trace:lite",
+    "../../protos/perfetto/trace:cpp",
     "../../protos/perfetto/trace:zero",
     "../protozero",
   ]
