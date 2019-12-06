@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d035fae_4c6afc76",
+        "filename": "src/trace_processor/importers/proto/graphics_event_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-06T13:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95fac287_160105e7",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "408b15efd7c5762a7a8f691655fb3f8617b83392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54fc07fd_2aced87d",
         "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "eac758a2_e13cec5b",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-06T13:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54fc07fd_2aced87d",
+      "range": {
+        "startLine": 197,
+        "startChar": 24,
+        "endLine": 197,
+        "endChar": 32
+      },
+      "revId": "408b15efd7c5762a7a8f691655fb3f8617b83392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24dca5c6_14e52498",
         "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "408b15efd7c5762a7a8f691655fb3f8617b83392",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91bc7add_32d91a53",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-06T13:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24dca5c6_14e52498",
+      "range": {
+        "startLine": 220,
+        "startChar": 21,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "408b15efd7c5762a7a8f691655fb3f8617b83392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
