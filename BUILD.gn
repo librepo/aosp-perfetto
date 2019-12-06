@@ -234,6 +234,15 @@ if (build_with_chromium) {
       "src/tracing:sliced_protobuf_input_stream",
     ]
   }
+  component("libperfetto_track_event_protos") {
+    public_configs = [ "gn:public_config" ]
+    configs -= [ "//build/config/compiler:chromium_code" ]
+    configs += [ "//build/config/compiler:no_chromium_code" ]
+    public_deps = [
+      "protos/perfetto/trace/interned_data:zero",
+      "protos/perfetto/trace/track_event:zero",
+    ]
+  }
   if (enable_perfetto_trace_processor_sqlite) {
     component("libtrace_processor") {
       public_configs = [ "gn:public_config" ]
