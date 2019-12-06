@@ -89,9 +89,9 @@ perfetto_unittest_source_set("unittests") {
     ":tracing",
     "../../gn:default_deps",
     "../../gn:gtest_and_gmock",
-    "../../protos/perfetto/config:lite",
-    "../../protos/perfetto/trace:lite",
+    "../../protos/perfetto/trace:cpp",
     "../../protos/perfetto/trace:zero",
+    "../../protos/perfetto/trace/ftrace:cpp",
     "../base",
     "../base:test_support",
   ]
@@ -141,7 +141,7 @@ source_set("test_support") {
   testonly = true
   public_deps = [
     "../../include/perfetto/ext/tracing/core",
-    "../../protos/perfetto/trace:lite",
+    "../../protos/perfetto/trace:cpp",
     "../../protos/perfetto/trace:zero",
     "../protozero",
   ]
@@ -292,9 +292,12 @@ if (enable_perfetto_integration_tests) {
       "../../gn:default_deps",
       "../../gn:gtest_and_gmock",
       "../../include/perfetto/tracing/core",
-      "../../protos/perfetto/trace:lite",
+      "../../protos/perfetto/trace:cpp",
       "../../protos/perfetto/trace:zero",
+      "../../protos/perfetto/trace/interned_data:cpp",
       "../../protos/perfetto/trace/interned_data:zero",
+      "../../protos/perfetto/trace/profiling:cpp",
+      "../../protos/perfetto/trace/track_event:cpp",
       "../base",
       "test:api_test_support",
     ]

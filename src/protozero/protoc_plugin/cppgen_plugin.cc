@@ -217,6 +217,9 @@ bool CppObjGenerator::Generate(const google::protobuf::FileDescriptor* file,
       local_enums.push_back(enum_desc);
   };
 
+  for (int i = 0; i < file->enum_type_count(); i++)
+    add_enum(file->enum_type(i));
+
   std::stack<const Descriptor*> recursion_stack;
   for (int i = 0; i < file->message_type_count(); i++)
     recursion_stack.push(file->message_type(i));

@@ -24,8 +24,11 @@
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/common/sys_stats_counters.pbzero.h"
+#include "protos/perfetto/config/data_source_config.gen.h"
 #include "protos/perfetto/config/data_source_config.pbzero.h"
+#include "protos/perfetto/config/sys_stats/sys_stats_config.gen.h"
 #include "protos/perfetto/config/sys_stats/sys_stats_config.pbzero.h"
+#include "protos/perfetto/trace/sys_stats/sys_stats.gen.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 using ::testing::_;
@@ -247,7 +250,7 @@ TEST_F(SysStatsDataSourceTest, Meminfo) {
 
   WaitTick(data_source.get());
 
-  protos::TracePacket packet = writer_raw_->GetOnlyTracePacket();
+  protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
   ASSERT_TRUE(packet.has_sys_stats());
   const auto& sys_stats = packet.sys_stats();
   EXPECT_EQ(sys_stats.vmstat_size(), 0);
@@ -275,7 +278,7 @@ TEST_F(SysStatsDataSourceTest, MeminfoAll) {
 
   WaitTick(data_source.get());
 
-  protos::TracePacket packet = writer_raw_->GetOnlyTracePacket();
+  protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
   ASSERT_TRUE(packet.has_sys_stats());
   const auto& sys_stats = packet.sys_stats();
   EXPECT_EQ(sys_stats.vmstat_size(), 0);
@@ -296,7 +299,7 @@ TEST_F(SysStatsDataSourceTest, Vmstat) {
 
   WaitTick(data_source.get());
 
-  protos::TracePacket packet = writer_raw_->GetOnlyTracePacket();
+  protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
   ASSERT_TRUE(packet.has_sys_stats());
   const auto& sys_stats = packet.sys_stats();
   EXPECT_EQ(sys_stats.meminfo_size(), 0);
@@ -321,7 +324,7 @@ TEST_F(SysStatsDataSourceTest, VmstatAll) {
 
   WaitTick(data_source.get());
 
-  protos::TracePacket packet = writer_raw_->GetOnlyTracePacket();
+  protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
   ASSERT_TRUE(packet.has_sys_stats());
   const auto& sys_stats = packet.sys_stats();
   EXPECT_EQ(sys_stats.meminfo_size(), 0);
@@ -338,50 +341,49 @@ TEST_F(SysStatsDataSourceTest, StatAll) {
 
   WaitTick(data_source.get());
 
-  protos::TracePacket packet = writer_raw_->GetOnlyTracePacket();
+  protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
   ASSERT_TRUE(packet.has_sys_stats());
   const auto& sys_stats = packet.sys_stats();
   EXPECT_EQ(sys_stats.meminfo_size(), 0);
   EXPECT_EQ(sys_stats.vmstat_size(), 0);
 
   ASSERT_EQ(sys_stats.cpu_stat_size(), 8);
-  EXPECT_EQ(sys_stats.cpu_stat(0).user_ns(), 762178 * 10000000ull);
-  EXPECT_EQ(sys_stats.cpu_stat(0).system_mode_ns(), 902284 * 10000000ull);
-  EXPECT_EQ(sys_stats.cpu_stat(0).softirq_ns(), 68262 * 10000000ull);
-  EXPECT_EQ(sys_stats.cpu_stat(7).user_ns(), 180484 * 10000000ull);
-  EXPECT_EQ(sys_stats.cpu_stat(7).system_mode_ns(), 139874 * 10000000ull);
-  EXPECT_EQ(sys_stats.cpu_stat(7).softirq_ns(), 13407 * 10000000ull);
+  EXPECT_EQ(sys_stats.cpu_stat()[0].user_ns(), 762178 * 10000000ull);
+  EXPECT_EQ(sys_stats.cpu_stat()[0].system_mode_ns(), 902284 * 10000000ull);
+  EXPECT_EQ(sys_stats.cpu_stat()[0].softirq_ns(), 68262 * 10000000ull);
+  EXPECT_EQ(sys_stats.cpu_stat()[7].user_ns(), 180484 * 10000000ull);
+  EXPECT_EQ(sys_stats.cpu_stat()[7].system_mode_ns(), 139874 * 10000000ull);
+  EXPECT_EQ(sys_stats.cpu_stat()[7].softirq_ns(), 13407 * 10000000ull);
 
   EXPECT_EQ(sys_stats.num_forks(), 243320u);
 
   EXPECT_EQ(sys_stats.num_irq_total(), 238128517u);
   ASSERT_EQ(sys_stats.num_irq_size(), 102);
-  EXPECT_EQ(sys_stats.num_irq(0).count(), 63500984u);
-  EXPECT_EQ(sys_stats.num_irq(0).irq(), 3);
-  EXPECT_EQ(sys_stats.num_irq(1).count(), 6253792u);
-  EXPECT_EQ(sys_stats.num_irq(1).irq(), 5);
-  EXPECT_EQ(sys_stats.num_irq(101).count(), 680u);
+  EXPECT_EQ(sys_stats.num_irq()[0].count(), 63500984u);
+  EXPECT_EQ(sys_stats.num_irq()[0].irq(), 3);
+  EXPECT_EQ(sys_stats.num_irq()[1].count(), 6253792u);
+  EXPECT_EQ(sys_stats.num_irq()[1].irq(), 5);
+  EXPECT_EQ(sys_stats.num_irq()[101].count(), 680u);
 
   EXPECT_EQ(sys_stats.num_softirq_total(), 84611084u);
   ASSERT_EQ(sys_stats.num_softirq_size(), 10);
-  EXPECT_EQ(sys_stats.num_softirq(0).count(), 10220177u);
-  EXPECT_EQ(sys_stats.num_softirq(9).count(), 16443195u);
+  EXPECT_EQ(sys_stats.num_softirq()[0].count(), 10220177u);
+  EXPECT_EQ(sys_stats.num_softirq()[9].count(), 16443195u);
 
   EXPECT_EQ(sys_stats.num_softirq_total(), 84611084u);
 }
 
 TEST_F(SysStatsDataSourceTest, StatForksOnly) {
-  using C = protos::SysStatsConfig;
-  protos::DataSourceConfig config;
-  config.mutable_sys_stats_config()->set_stat_period_ms(10);
-  config.mutable_sys_stats_config()->add_stat_counters(C::STAT_FORK_COUNT);
+  protos::gen::SysStatsConfig cfg;
+  cfg.set_stat_period_ms(10);
+  cfg.add_stat_counters(protos::gen::SysStatsConfig::STAT_FORK_COUNT);
   DataSourceConfig config_obj;
-  config_obj.FromProto(config);
+  config_obj.set_sys_stats_config_raw(cfg.SerializeAsString());
   auto data_source = GetSysStatsDataSource(config_obj);
 
   WaitTick(data_source.get());
 
-  protos::TracePacket packet = writer_raw_->GetOnlyTracePacket();
+  protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
   ASSERT_TRUE(packet.has_sys_stats());
   const auto& sys_stats = packet.sys_stats();
   EXPECT_EQ(sys_stats.meminfo_size(), 0);
