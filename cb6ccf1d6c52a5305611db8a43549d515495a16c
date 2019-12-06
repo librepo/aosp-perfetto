@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "17415c33_fa6334d5",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-06T04:06:27Z",
+      "side": 1,
+      "message": "Interesting point about the small string optimization! There\u0027s no way this is going to be foolproof, since strings which we think are static can still point to modifiable memory, but I don\u0027t really expect anyone to do that with trace event names.",
+      "parentUuid": "01f67e89_c993f9eb",
+      "revId": "cb6ccf1d6c52a5305611db8a43549d515495a16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6c67791_d6b68133",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 3
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "8da33f68_c6c84ca3",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-06T04:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6c67791_d6b68133",
+      "range": {
+        "startLine": 116,
+        "startChar": 30,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "cb6ccf1d6c52a5305611db8a43549d515495a16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b63a029_50d224f4",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 3
@@ -80,6 +122,30 @@
       "revId": "cb6ccf1d6c52a5305611db8a43549d515495a16c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf142966_065ca8d3",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-06T04:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b63a029_50d224f4",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "cb6ccf1d6c52a5305611db8a43549d515495a16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
