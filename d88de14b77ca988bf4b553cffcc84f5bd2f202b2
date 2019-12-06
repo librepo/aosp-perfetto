@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f8b78c4_abefd995",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-06T15:48:23Z",
+      "side": 1,
+      "message": "Yup exactly.",
+      "parentUuid": "74f2ab7d_be460ca8",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 37
+      },
+      "revId": "d88de14b77ca988bf4b553cffcc84f5bd2f202b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1a8bdbf_99920188",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d88de14b77ca988bf4b553cffcc84f5bd2f202b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091f538e_f96b2eb3",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-06T15:48:23Z",
+      "side": 1,
+      "message": "Ah nice catch. Fixed.",
+      "parentUuid": "d1a8bdbf_99920188",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 14
+      },
+      "revId": "d88de14b77ca988bf4b553cffcc84f5bd2f202b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
