@@ -22,6 +22,30 @@
       "revId": "4be82e1f1049f338c1742796c8346778865d6928",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00bfd14d_186da37a",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-06T15:44:39Z",
+      "side": 1,
+      "message": "So there\u0027s actually no way to unify these because each test is a combination of a trace and a query/metric. They are completely independent and there\u0027s no real way to have one filter deal with both.",
+      "parentUuid": "b90d753a_c672a5c8",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 72
+      },
+      "revId": "4be82e1f1049f338c1742796c8346778865d6928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
