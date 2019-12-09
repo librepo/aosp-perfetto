@@ -22,6 +22,30 @@
       "revId": "4a0ed78af4a921d99acd2305fd4c946543d51a9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1edf8771_12008ff2",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-09T10:42:16Z",
+      "side": 1,
+      "message": "Reparenting definitely needs to be in its own CL so I can measure perf regressions.",
+      "parentUuid": "be1121ac_73b4a845",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "4a0ed78af4a921d99acd2305fd4c946543d51a9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
