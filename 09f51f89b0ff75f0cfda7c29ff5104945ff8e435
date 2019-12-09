@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7846bfef_feec30fb",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-09T10:29:42Z",
+      "side": 1,
+      "message": "This seems like a change in behaviour. Isn\u0027t creating a thread here wrong (we can probably still get it if exists)?",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 65
+      },
+      "revId": "09f51f89b0ff75f0cfda7c29ff5104945ff8e435",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
