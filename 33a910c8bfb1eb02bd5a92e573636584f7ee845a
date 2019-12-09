@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9606433f_13308c95",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-09T14:37:55Z",
+      "side": 1,
+      "message": "no need to override these here since they don\u0027t do anything, right?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62f4ddc_2e139b43",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-09T14:37:55Z",
+      "side": 1,
+      "message": "Could we just make this a non-virtual method, which we define in two different .cc files, once with an empty body (fake for chrome) and once with the real impl? That way we\u0027d avoid the virtual dispatch on this call (which is probably the most performance sensitive of them all).\n\nWe could do the same for the impl of FtraceModule::TokenizePacket - then we wouldn\u0027t need FtraceModuleImpl at all.\n\nAnyway, I\u0027m happy to try this approach with virtual inheritance first and reconsider if performance drops too far 😊",
+      "range": {
+        "startLine": 45,
+        "startChar": 23,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea939639_11ff82c5",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-09T14:37:55Z",
+      "side": 1,
+      "message": "Ups, let\u0027s get rid of this. Must have been left over by me 😄",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e1c452_08c52324",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-09T14:37:55Z",
+      "side": 1,
+      "message": "We can probably make this a void method now and move the ELOG below into ParseFtracePacket (and remove the \"Propagate status\" TODO).",
+      "range": {
+        "startLine": 251,
+        "startChar": 15,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
