@@ -22,6 +22,30 @@
       "revId": "09f51f89b0ff75f0cfda7c29ff5104945ff8e435",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82019d32_bcc8ccf4",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-09T10:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7846bfef_feec30fb",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 65
+      },
+      "revId": "09f51f89b0ff75f0cfda7c29ff5104945ff8e435",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
