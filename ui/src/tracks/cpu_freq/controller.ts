@@ -101,19 +101,17 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     }
 
     this.query(`update ${this.tableName('window')} set
-    window_start = ${startNs},
-    window_dur = ${Math.max(1, endNs - startNs)},
-    quantum = 0`);
-
-    const result = await this.engine.queryOneRow(`select count(*)
-      from ${this.tableName('activity')}`);
-    const isQuantized = result[0] > LIMIT;
+      window_start = ${startNs},
+      window_dur = ${Math.max(1, endNs - startNs)},
+      quantum = 0`);
 
     // Cast as double to avoid problem where values are sometimes
     // doubles, sometimes longs.
-    let query = `select ts, dur, cast(idle as DOUBLE), freq
+    const query = `select ts, dur, cast(idle as DOUBLE), freq
       from ${this.tableName('activity')} limit ${LIMIT}`;
+    let freqResult = await this.query(query);
 
+    const isQuantized = +freqResult.numRecords === LIMIT;
     if (isQuantized) {
       // |resolution| is in s/px we want # ns for 10px window:
       const bucketSizeNs = Math.round(resolution * 10 * 1e9);
@@ -121,11 +119,11 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
       const windowDurNs = Math.max(1, endNs - windowStartNs);
 
       this.query(`update ${this.tableName('window')} set
-      window_start = ${startNs},
-      window_dur = ${windowDurNs},
-      quantum = ${isQuantized ? bucketSizeNs : 0}`);
+        window_start = ${startNs},
+        window_dur = ${windowDurNs},
+        quantum = ${bucketSizeNs}`);
 
-      query = `select
+      const quantizedQuery = `select
         min(ts) as ts,
         sum(dur) as dur,
         case
@@ -143,9 +141,8 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
           idle
           from ${this.tableName('activity')})
         group by quantum_ts limit ${LIMIT}`;
+      freqResult = await this.query(quantizedQuery);
     }
-
-    const freqResult = await this.query(query);
 
     const numRows = +freqResult.numRecords;
     const data: Data = {
