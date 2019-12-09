@@ -101,13 +101,22 @@ void SystraceParser::ParseSystracePoint(
   switch (point.phase) {
     case 'B': {
       StringId name_id = context_->storage->InternString(point.name);
-      context_->slice_tracker->BeginAndroid(ts, pid, point.tgid, 0 /*cat_id*/,
-                                            name_id);
+      UniqueTid utid = context_->process_tracker->UpdateThread(pid, point.tgid);
+      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      context_->slice_tracker->Begin(ts, track_id, utid, RefType::kRefUtid,
+                                     0 /* cat */, name_id);
       break;
     }
 
     case 'E': {
-      context_->slice_tracker->EndAndroid(ts, pid, point.tgid);
+      // |point.tgid| can be 0 in older android versions where the end event
+      // would not contain the value.
+      UniqueTid utid =
+          point.tgid == 0
+              ? context_->process_tracker->GetOrCreateThread(pid)
+              : context_->process_tracker->UpdateThread(pid, point.tgid);
+      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      context_->slice_tracker->End(ts, track_id);
       break;
     }
 
