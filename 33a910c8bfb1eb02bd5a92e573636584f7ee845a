@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ac698af_e9aba404",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-09T16:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9606433f_13308c95",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c62f4ddc_2e139b43",
         "filename": "src/trace_processor/importers/ftrace/ftrace_module.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52026841_0e14d7e8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-09T16:34:48Z",
+      "side": 1,
+      "message": "I tested this on the 1GB trace Lalit gave me, and didn\u0027t notice any performance drops. So we can keep it like this for the time being.",
+      "parentUuid": "c62f4ddc_2e139b43",
+      "range": {
+        "startLine": 45,
+        "startChar": 23,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d26cce28_0fb144f3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-09T16:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea939639_11ff82c5",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7e1c452_08c52324",
         "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fb1341_11865e16",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-09T16:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e1c452_08c52324",
+      "range": {
+        "startLine": 251,
+        "startChar": 15,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "33a910c8bfb1eb02bd5a92e573636584f7ee845a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
