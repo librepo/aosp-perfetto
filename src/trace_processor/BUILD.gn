@@ -88,8 +88,6 @@ source_set("storage") {
     "importers/proto/args_table_utils.cc",
     "importers/proto/args_table_utils.h",
     "importers/proto/chrome_compositor_scheduler_state.descriptor.h",
-    "importers/proto/graphics_event_module.h",
-    "importers/proto/graphics_event_parser.h",
     "importers/proto/heap_graph_module.h",
     "importers/proto/heap_graph_tracker.h",
     "importers/proto/heap_graph_walker.h",
@@ -136,7 +134,6 @@ source_set("storage") {
     "track_tracker.h",
     "variadic.h",
     "virtual_destructors.cc",
-    "vulkan_memory_tracker.h",
   ]
 
   deps = [
@@ -150,7 +147,6 @@ source_set("storage") {
     "../../protos/perfetto/trace/android:zero",
     "../../protos/perfetto/trace/chrome:zero",
     "../../protos/perfetto/trace/ftrace:zero",
-    "../../protos/perfetto/trace/gpu:zero",
     "../../protos/perfetto/trace/interned_data:zero",
     "../../protos/perfetto/trace/perfetto:zero",
     "../../protos/perfetto/trace/power:zero",
@@ -209,13 +205,6 @@ source_set("storage") {
       "importers/proto/heap_graph_module.cc",
       "importers/proto/heap_graph_tracker.cc",
       "importers/proto/heap_graph_walker.cc",
-    ]
-  }
-  if (enable_perfetto_trace_processor_graphics) {
-    sources += [
-      "importers/proto/graphics_event_module.cc",
-      "importers/proto/graphics_event_parser.cc",
-      "vulkan_memory_tracker.cc",
     ]
   }
   if (enable_perfetto_trace_processor_fuchsia) {
@@ -312,13 +301,29 @@ if (enable_perfetto_trace_processor_sqlite) {
       "window_operator_table.h",
     ]
 
+    # Modules
+    sources += [
+      "importers/proto/graphics_event_module.cc",
+      "importers/proto/graphics_event_module.h",
+      "importers/proto/graphics_event_parser.cc",
+      "importers/proto/graphics_event_parser.h",
+      "vulkan_memory_tracker.cc",
+      "vulkan_memory_tracker.h",
+    ]
+
     deps = [
       ":common",
       ":storage",
       "../../gn:default_deps",
       "../../gn:sqlite",
+      "../../protos/perfetto/common:zero",
+      "../../protos/perfetto/trace:zero",
+      "../../protos/perfetto/trace/android:zero",
       "../../protos/perfetto/trace/ftrace:zero",
+      "../../protos/perfetto/trace/gpu:zero",
+      "../../protos/perfetto/trace/interned_data:zero",
       "../base",
+      "../protozero",
       "db:lib",
       "sqlite",
       "tables",
@@ -337,7 +342,10 @@ if (enable_perfetto_trace_processor_sqlite) {
       ]
     }
     if (enable_perfetto_trace_processor_json) {
-      deps += [ ":export_json" ]
+      deps += [
+        ":export_json",
+        "../../gn:jsoncpp",
+      ]
     }
   }
 }
