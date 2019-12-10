@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c41da01f_2293d375",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-10T10:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59db6e05_60e08f64",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "39ac8a661bd195bf772498592447429c354d0e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e978cae_0c409db9",
         "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "39ac8a661bd195bf772498592447429c354d0e1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a185e383_672cd793",
+        "filename": "src/trace_processor/importers/proto/proto_importer_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-10T10:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e978cae_0c409db9",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "39ac8a661bd195bf772498592447429c354d0e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
