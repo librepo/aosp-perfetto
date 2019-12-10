@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee07a31_e12035b1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T11:09:50Z",
+      "side": 1,
+      "message": "Here I would iterate over the all elements of the vector and, for each element:\n\nif (now - entry.ts \u003e kMinSec....)\n  delete it\nelse if (entry.name \u003d\u003d name)\n  cur_ts \u003d entry.ts\n\nOtherwise this map is doomed to grow over time if we use more and more unique ids and don\u0027t reboot the device.",
+      "range": {
+        "startLine": 441,
+        "startChar": 37,
+        "endLine": 441,
+        "endChar": 38
+      },
+      "revId": "f55413eda1e65a32fdd63ea0207d373bf60379d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad736721_56b0b83b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T11:09:50Z",
+      "side": 1,
+      "message": "I\u0027d add a comment: // Can be empty.",
+      "revId": "f55413eda1e65a32fdd63ea0207d373bf60379d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16981051_ca6354ce",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T11:09:50Z",
+      "side": 1,
+      "message": "what\u0027s the rationale of this? This shouldn\u0027t happen unless the clock moves backwards, right?",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 40
+      },
+      "revId": "f55413eda1e65a32fdd63ea0207d373bf60379d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
