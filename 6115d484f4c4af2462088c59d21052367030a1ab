@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcf9ec39_69ae51ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T10:55:50Z",
+      "side": 1,
+      "message": "wrap at 72 cols",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8663e81a_b64e1c0d",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T10:55:50Z",
+      "side": 1,
+      "message": "How about putting \"http\" in the name? serveit is a bit generic / mysterious.\nDunno httpserve, httpd, httpd_for_ui, ui_dev_server ... whatever :D",
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40e3c696_a7fd3980",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T10:55:50Z",
+      "side": 1,
+      "message": "copyright header plz",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f70eb5b_31244b05",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T10:55:50Z",
+      "side": 1,
+      "message": "can you run yapf -i tools/serveit ?\nUnfortunately git cl format doesn\u0027t run it on files unless they have python extension",
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ba481f_2dbc0227",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T10:55:50Z",
+      "side": 1,
+      "message": "doesn\u0027t ninja figure this out automatically?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed10b1c_08185ccb",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T10:55:50Z",
+      "side": 1,
+      "message": "HTTP server for UI development",
+      "range": {
+        "startLine": 115,
+        "startChar": 48,
+        "endLine": 115,
+        "endChar": 70
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4391e8e2_6648e806",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T10:55:50Z",
+      "side": 1,
+      "message": "can we keep 3000 like the old one? It\u0027s everywhere in my history now :)",
+      "range": {
+        "startLine": 116,
+        "startChar": 92,
+        "endLine": 116,
+        "endChar": 96
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cbed794_2673fa58",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T10:55:50Z",
+      "side": 1,
+      "message": "is this really needed?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 81
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
