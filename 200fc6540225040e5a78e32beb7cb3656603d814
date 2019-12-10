@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c807e5a_f3aac972",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T16:35:06Z",
+      "side": 1,
+      "message": "So null !\u003d null?",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 9
+      },
+      "revId": "200fc6540225040e5a78e32beb7cb3656603d814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
