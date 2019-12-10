@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cb0c68a_81fd4f85",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-10T16:51:10Z",
+      "side": 1,
+      "message": "Note that I had to make this public, otherwise, targets that depend on storage_full can\u0027t see the necessary headers from storage_minimal.",
+      "revId": "a826dadb855e249fb2a1a6f40d458a69af35e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
