@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f55396a_3b219fe5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T12:07:17Z",
+      "side": 1,
+      "message": "shoudln\u0027t this loop happen before the if above?\nOtherwise you can still grow the map if y ou fali the guardrail",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 77
+      },
+      "revId": "1ce2c177b8c690a1d00c49b20949fab18be6cac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37650cc1_9dae8d9b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T12:07:17Z",
+      "side": 1,
+      "message": "I think this would caause a UAF, this should be\nit \u003d sessions.erase(it)\n\nsee https://en.cppreference.com/w/cpp/container/map/erase",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 463,
+        "endChar": 29
+      },
+      "revId": "1ce2c177b8c690a1d00c49b20949fab18be6cac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
