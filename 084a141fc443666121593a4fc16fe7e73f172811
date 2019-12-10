@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "399cba1b_8d118e1f",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T17:20:31Z",
+      "side": 1,
+      "message": "This isn\u0027t in TraceProcessor right? This is a utility function. The reason to do it this way is to avoid having to parse the FileDescriptor repeatedly *shurg* if it isn\u0027t costly we can do it every time we convert any proto (which admittedly should only be once or twice so perhaps not much benefit and we should just create a new one).",
+      "parentUuid": "5dbc7a12_56c928e2",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d98727a_c3ec7982",
         "filename": "src/trace_processor/protozero_to_text.cc",
         "patchSetId": 2
@@ -82,6 +106,30 @@
       "writtenOn": "2019-12-10T16:34:34Z",
       "side": 1,
       "message": "Can\u0027t all of these be collapsed into a single field.as_int64()?",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 79,
+        "endChar": 13
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ed90c8_815e4c25",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T17:20:31Z",
+      "side": 1,
+      "message": "No 😞\n\nAt least in my other CL I originally had these all collapsed but the protos didn\u0027t parse correctly until I broke them out like this (didn\u0027t investigate fully why but it made some amount of sense to me).",
+      "parentUuid": "3d98727a_c3ec7982",
       "range": {
         "startLine": 55,
         "startChar": 22,
@@ -128,6 +176,30 @@
       "writtenOn": "2019-12-10T16:34:34Z",
       "side": 1,
       "message": "Honestly not a fan of this. Seems quite hacky. Can\u0027t we just make separator \u003d \"  \" and then append it directly?",
+      "range": {
+        "startLine": 130,
+        "startChar": 70,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48476237_87cfe0eb",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T17:20:31Z",
+      "side": 1,
+      "message": "Not if we want to support the full readable text format.\n\nThis is the difference between DebugString() and ShortDebugString() in full protos.\n\nI can also make this a bool and just not call IncreaseIndex based on |include_new_lines|.",
+      "parentUuid": "b7d5056c_ef2ead1e",
       "range": {
         "startLine": 130,
         "startChar": 70,
