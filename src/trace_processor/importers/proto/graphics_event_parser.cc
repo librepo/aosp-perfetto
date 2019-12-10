@@ -36,6 +36,7 @@ namespace trace_processor {
 
 GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
     : context_(context),
+      vulkan_memory_tracker_(context),
       gpu_render_stage_scope_id_(
           context->storage->InternString("gpu_render_stage")),
       graphics_event_scope_id_(
@@ -332,9 +333,8 @@ void GraphicsEventParser::UpdateVulkanMemoryAllocationCounters(
         case VulkanMemoryEvent::OP_ANNOTATIONS:
           return;
       }
-      track_id =
-          context_->vulkan_memory_tracker->FindAllocationScopeCounterString(
-              allocation_scope);
+      track_id = vulkan_memory_tracker_.FindAllocationScopeCounterString(
+          allocation_scope);
       track =
           context_->track_tracker->InternProcessCounterTrack(track_id, upid);
       context_->event_tracker->PushCounter(
@@ -359,7 +359,7 @@ void GraphicsEventParser::UpdateVulkanMemoryAllocationCounters(
         case VulkanMemoryEvent::OP_ANNOTATIONS:
           return;
       }
-      track_id = context_->vulkan_memory_tracker->FindMemoryTypeCounterString(
+      track_id = vulkan_memory_tracker_.FindMemoryTypeCounterString(
           memory_type,
           VulkanMemoryTracker::DeviceCounterType::kAllocationCounter);
       track =
@@ -387,7 +387,7 @@ void GraphicsEventParser::UpdateVulkanMemoryAllocationCounters(
         case VulkanMemoryEvent::OP_ANNOTATIONS:
           return;
       }
-      track_id = context_->vulkan_memory_tracker->FindMemoryTypeCounterString(
+      track_id = vulkan_memory_tracker_.FindMemoryTypeCounterString(
           memory_type, VulkanMemoryTracker::DeviceCounterType::kBindCounter);
       track =
           context_->track_tracker->InternProcessCounterTrack(track_id, upid);
@@ -408,11 +408,10 @@ void GraphicsEventParser::ParseVulkanMemoryEvent(
   using protos::pbzero::InternedData;
   VulkanMemoryEvent::Decoder vulkan_memory_event(blob.data, blob.size);
   tables::VulkanMemoryAllocationsTable::Row vulkan_memory_event_row;
-  vulkan_memory_event_row.source =
-      context_->vulkan_memory_tracker->FindSourceString(
-          static_cast<VulkanMemoryEvent::Source>(vulkan_memory_event.source()));
+  vulkan_memory_event_row.source = vulkan_memory_tracker_.FindSourceString(
+      static_cast<VulkanMemoryEvent::Source>(vulkan_memory_event.source()));
   vulkan_memory_event_row.operation =
-      context_->vulkan_memory_tracker->FindOperationString(
+      vulkan_memory_tracker_.FindOperationString(
           static_cast<VulkanMemoryEvent::Operation>(
               vulkan_memory_event.operation()));
   vulkan_memory_event_row.timestamp = vulkan_memory_event.timestamp();
@@ -430,8 +429,8 @@ void GraphicsEventParser::ParseVulkanMemoryEvent(
     vulkan_memory_event_row.memory_type = vulkan_memory_event.memory_type();
   if (vulkan_memory_event.has_caller_iid()) {
     vulkan_memory_event_row.function_name =
-        context_->vulkan_memory_tracker
-            ->GetInternedString<InternedData::kFunctionNamesFieldNumber>(
+        vulkan_memory_tracker_
+            .GetInternedString<InternedData::kFunctionNamesFieldNumber>(
                 sequence_state, sequence_state_generation,
                 static_cast<uint64_t>(vulkan_memory_event.caller_iid()));
   }
@@ -446,7 +445,7 @@ void GraphicsEventParser::ParseVulkanMemoryEvent(
         static_cast<int64_t>(vulkan_memory_event.memory_size());
   if (vulkan_memory_event.has_allocation_scope())
     vulkan_memory_event_row.scope =
-        context_->vulkan_memory_tracker->FindAllocationScopeString(
+        vulkan_memory_tracker_.FindAllocationScopeString(
             static_cast<VulkanMemoryEvent::AllocationScope>(
                 vulkan_memory_event.allocation_scope()));
 
@@ -465,8 +464,8 @@ void GraphicsEventParser::ParseVulkanMemoryEvent(
       protos::pbzero::VulkanMemoryEventAnnotation::Decoder annotation(*it);
 
       auto key_id =
-          context_->vulkan_memory_tracker
-              ->GetInternedString<InternedData::kVulkanMemoryKeysFieldNumber>(
+          vulkan_memory_tracker_
+              .GetInternedString<InternedData::kVulkanMemoryKeysFieldNumber>(
                   sequence_state, sequence_state_generation,
                   static_cast<uint64_t>(annotation.key_iid()));
 
@@ -480,8 +479,8 @@ void GraphicsEventParser::ParseVulkanMemoryEvent(
             Variadic::Real(annotation.double_value()));
       } else if (annotation.has_string_iid()) {
         auto string_id =
-            context_->vulkan_memory_tracker
-                ->GetInternedString<InternedData::kVulkanMemoryKeysFieldNumber>(
+            vulkan_memory_tracker_
+                .GetInternedString<InternedData::kVulkanMemoryKeysFieldNumber>(
                     sequence_state, sequence_state_generation,
                     static_cast<uint64_t>(annotation.string_iid()));
 
