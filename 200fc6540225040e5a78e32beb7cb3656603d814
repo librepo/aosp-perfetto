@@ -22,6 +22,30 @@
       "revId": "200fc6540225040e5a78e32beb7cb3656603d814",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1383f4af_8455856a",
+        "filename": "src/trace_processor/db/column.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T16:38:16Z",
+      "side": 1,
+      "message": "x op null is always false for any operator except IS/IS not (where you actually compare x against null) - this is the behaviour of SQLite (and most SQL engines), so we are consistent with that.",
+      "parentUuid": "1c807e5a_f3aac972",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 9
+      },
+      "revId": "200fc6540225040e5a78e32beb7cb3656603d814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
