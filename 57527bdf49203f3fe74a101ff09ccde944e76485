@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8faf39df_18ca7d17",
+        "filename": "tools/dev_server",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T13:43:58Z",
+      "side": 1,
+      "message": "this needs to be the first line\nIt\u0027s fine if the copyright header starts at line 2.\nwe do this everywhere else",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "57527bdf49203f3fe74a101ff09ccde944e76485",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
