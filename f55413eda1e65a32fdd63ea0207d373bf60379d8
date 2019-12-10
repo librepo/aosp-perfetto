@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "80ea3068_112aa067",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T11:59:11Z",
+      "side": 1,
+      "message": "Good point, did this but at the end since it seemed a little clearer to me",
+      "parentUuid": "dee07a31_e12035b1",
+      "range": {
+        "startLine": 441,
+        "startChar": 37,
+        "endLine": 441,
+        "endChar": 38
+      },
+      "revId": "f55413eda1e65a32fdd63ea0207d373bf60379d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad736721_56b0b83b",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "f55413eda1e65a32fdd63ea0207d373bf60379d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d052be_252ed5c5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T11:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad736721_56b0b83b",
+      "revId": "f55413eda1e65a32fdd63ea0207d373bf60379d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "f55413eda1e65a32fdd63ea0207d373bf60379d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9e41462_88cb4191",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T11:59:11Z",
+      "side": 1,
+      "message": "Yeah, maybe to defensive, I removed it.",
+      "parentUuid": "16981051_ca6354ce",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 40
+      },
+      "revId": "f55413eda1e65a32fdd63ea0207d373bf60379d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
