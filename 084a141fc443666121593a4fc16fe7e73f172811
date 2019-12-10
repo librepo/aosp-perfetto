@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a189d060_c6e4c443",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T16:34:34Z",
+      "side": 1,
+      "message": "Should this be testonly to prevent accidental inclusion in prod targets?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "027f3aa4_81ca7d70",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T16:34:34Z",
+      "side": 1,
+      "message": "This is definitely doing the wrong thing. You\u0027re going to repeatedly call SizeOfStr and reserve as you recurse",
+      "range": {
+        "startLine": 31,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dbc7a12_56c928e2",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T16:34:34Z",
+      "side": 1,
+      "message": "Uhhh this seems very weird. We don\u0027t want statics anywhere in trace processor and having a bare pointer feels even more wrong.",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d98727a_c3ec7982",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T16:34:34Z",
+      "side": 1,
+      "message": "Can\u0027t all of these be collapsed into a single field.as_int64()?",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 79,
+        "endChar": 13
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2588c03_50bb37ea",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T16:34:34Z",
+      "side": 1,
+      "message": "I honestly think we should be consistent and always fail if we come across a field we don\u0027t know. Doing this creates inconsistency between messages (which we just drop) and these which we print out as ints.",
+      "range": {
+        "startLine": 101,
+        "startChar": 59,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d5056c_ef2ead1e",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T16:34:34Z",
+      "side": 1,
+      "message": "Honestly not a fan of this. Seems quite hacky. Can\u0027t we just make separator \u003d \"  \" and then append it directly?",
+      "range": {
+        "startLine": 130,
+        "startChar": 70,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
