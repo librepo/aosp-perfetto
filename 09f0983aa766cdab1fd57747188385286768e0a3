@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "499c8e41_b33e3c49",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T16:14:05Z",
+      "side": 1,
+      "message": "This should be a stat - ELOGs are silently dropped in pipelines.",
+      "range": {
+        "startLine": 365,
+        "startChar": 27,
+        "endLine": 367,
+        "endChar": 15
+      },
+      "revId": "09f0983aa766cdab1fd57747188385286768e0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
