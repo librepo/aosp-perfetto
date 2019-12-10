@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "586637d1_6e995243",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T18:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a4b0c4_4eae910e",
+      "revId": "6bcdd07b4d1c82a52eef1c1b8b04553b9928c3d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92cc3d24_3e73d480",
         "filename": "src/trace_processor/protozero_to_text.h",
         "patchSetId": 3
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "I figured we would make ForTesting methods inside of Chromium that would make it so people don\u0027t need to write the \".perfetto.protos.TrackEvent\" everywhere.\n\nthe \"Debug\" and \"ShortDebug\" part just comes from the naming conventions of full protobuf *shurg*.",
       "parentUuid": "92cc3d24_3e73d480",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "6bcdd07b4d1c82a52eef1c1b8b04553b9928c3d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250afecf_1121042e",
+        "filename": "src/trace_processor/protozero_to_text.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T18:51:49Z",
+      "side": 1,
+      "message": "Happy to rename if lalit wants to use ForTesting here as well, but I think they might plan to use this not in areas for testing to remove dependencies on libprotobuf. So figured we should add helpers in Chromium and leave these without it. Unless we want to really protect against people reaching directly into the Perfetto third_party library?",
+      "parentUuid": "5a359828_fb34ad5d",
       "range": {
         "startLine": 32,
         "startChar": 12,

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d4b7da2_50fc2c11",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T18:51:49Z",
+      "side": 1,
+      "message": "Can\u0027t be test only, will be used in debug builds (I.E. Chromium DCHECKs).",
+      "parentUuid": "a189d060_c6e4c443",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "027f3aa4_81ca7d70",
         "filename": "src/trace_processor/protozero_to_text.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "084a141fc443666121593a4fc16fe7e73f172811",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799a19af_48c463b5",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T18:51:49Z",
+      "side": 1,
+      "message": "Yup added a indirection to StrAppendInternal which doesn\u0027t call reserve.",
+      "parentUuid": "027f3aa4_81ca7d70",
+      "range": {
+        "startLine": 31,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +140,30 @@
       "revId": "084a141fc443666121593a4fc16fe7e73f172811",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75686c94_28105c01",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T18:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399cba1b_8d118e1f",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "a5940094_30bf63ce",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T18:51:49Z",
+      "side": 1,
+      "message": "Fair enough this was taken from the args_table_utils so it already dealt with fallback so was nice and easy. But valid point.",
+      "parentUuid": "a2588c03_50bb37ea",
+      "range": {
+        "startLine": 101,
+        "startChar": 59,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7d5056c_ef2ead1e",
         "filename": "src/trace_processor/protozero_to_text.cc",
         "patchSetId": 2
@@ -209,6 +305,30 @@
       "revId": "084a141fc443666121593a4fc16fe7e73f172811",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7909a58_7371331b",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T18:51:49Z",
+      "side": 1,
+      "message": "Honestly its a lot uglier using the bool, because then it becomes a bunch of \nif (include_new_lines) {\n  StrAppend\n} else {\n  StrAppend\n}\n\nBut take a look and let me know which you prefer.",
+      "parentUuid": "48476237_87cfe0eb",
+      "range": {
+        "startLine": 130,
+        "startChar": 70,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "084a141fc443666121593a4fc16fe7e73f172811",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
