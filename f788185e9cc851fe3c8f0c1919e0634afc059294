@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b37dcc00_4c8f80fd",
+        "filename": "infra/perfetto-site.appspot.com/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T16:16:17Z",
+      "side": 1,
+      "message": "Just checking: this one is on purpose?",
+      "revId": "f788185e9cc851fe3c8f0c1919e0634afc059294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
