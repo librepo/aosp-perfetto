@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "285ee6e0_24b4ba73",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T17:21:58Z",
+      "side": 1,
+      "message": "is the pool thread safe?",
+      "revId": "6bcdd07b4d1c82a52eef1c1b8b04553b9928c3d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92cc3d24_3e73d480",
+        "filename": "src/trace_processor/protozero_to_text.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T17:21:58Z",
+      "side": 1,
+      "message": "FYI in chromium we use ..ForTesting suffix for this sort of debug/test only methods. apparently the binary size bot may even complain if it sees a ..ForTesting symbol in an official build. might be useful 😊",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "6bcdd07b4d1c82a52eef1c1b8b04553b9928c3d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
