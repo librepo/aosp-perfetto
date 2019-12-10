@@ -59,6 +59,7 @@ class GraphicsEventParser {
 
  private:
   TraceProcessorContext* const context_;
+  VulkanMemoryTracker vulkan_memory_tracker_;
   // For GpuCounterEvent
   std::unordered_map<uint32_t, TrackId> gpu_counter_track_ids_;
   // For GpuRenderStageEvent
