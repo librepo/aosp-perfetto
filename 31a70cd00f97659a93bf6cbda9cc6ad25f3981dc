@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7b9df6c_1a6cd070",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T18:11:49Z",
+      "side": 1,
+      "message": "could this the special case",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 19
+      },
+      "revId": "31a70cd00f97659a93bf6cbda9cc6ad25f3981dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9be8c75_d2f38364",
+        "filename": "ui/src/controller/aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T18:11:49Z",
+      "side": 1,
+      "message": "if you do:\n\nconst data: AggregateCpuData\n\nI think you can avoid the case below",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "31a70cd00f97659a93bf6cbda9cc6ad25f3981dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48825972_00b7b49e",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T18:11:49Z",
+      "side": 1,
+      "message": "Is it possible to combine this with view()? Or is it used by someone else",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "31a70cd00f97659a93bf6cbda9cc6ad25f3981dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a77a25e_7c79fce7",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T18:11:49Z",
+      "side": 1,
+      "message": "Discussed offline, we think we can make these non-optional",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 28
+      },
+      "revId": "31a70cd00f97659a93bf6cbda9cc6ad25f3981dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
