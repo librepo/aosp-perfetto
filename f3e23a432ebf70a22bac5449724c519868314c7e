@@ -16,6 +16,24 @@
       "revId": "f3e23a432ebf70a22bac5449724c519868314c7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64e61cd_691009b1",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T17:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d91c91_cd708d8a",
+      "revId": "f3e23a432ebf70a22bac5449724c519868314c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
