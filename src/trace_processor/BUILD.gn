@@ -485,7 +485,6 @@ source_set("integrationtests") {
       ":storage",
       "../../gn:default_deps",
       "../../gn:gtest_and_gmock",
-      "../../protos/perfetto/trace:lite",
       "../base",
       "../base:test_support",
       "sqlite",
