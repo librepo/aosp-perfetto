@@ -248,7 +248,7 @@ void FuchsiaTraceParser::ParseTracePacket(int64_t, TimestampedTracePiece ttp) {
           UniqueTid utid =
               procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
                                   static_cast<uint32_t>(tinfo.pid));
-          RowId row = context_->event_tracker->PushInstant(ts, name, 0, utid,
+          RowId row = context_->event_tracker->PushInstant(ts, name, utid,
                                                            RefType::kRefUtid);
           for (const Arg& arg : args) {
             context_->args_tracker->AddArg(
@@ -375,8 +375,8 @@ void FuchsiaTraceParser::ParseTracePacket(int64_t, TimestampedTracePiece ttp) {
           }
           TrackId track_id = context_->track_tracker->InternFuchsiaAsyncTrack(
               name, correlation_id);
-          RowId row = context_->event_tracker->PushInstant(
-              ts, name, 0, track_id, RefType::kRefTrack);
+          RowId row = context_->event_tracker->PushInstant(ts, name, track_id,
+                                                           RefType::kRefTrack);
           for (const Arg& arg : args) {
             context_->args_tracker->AddArg(
                 row, arg.name, arg.name,

@@ -139,14 +139,6 @@ class MockEventTracker : public EventTracker {
 
   MOCK_METHOD3(PushCounter,
                RowId(int64_t timestamp, double value, uint32_t track_id));
-
-  MOCK_METHOD6(PushInstant,
-               RowId(int64_t timestamp,
-                     StringId name_id,
-                     double value,
-                     int64_t ref,
-                     RefType ref_type,
-                     bool resolve_utid_to_upid));
 };
 
 class MockProcessTracker : public ProcessTracker {
