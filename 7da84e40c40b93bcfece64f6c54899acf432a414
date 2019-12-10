@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fd85f65_9ecf6bb9",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T11:13:04Z",
+      "side": 1,
+      "message": "This can be removed now, I think?",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 70
+      },
+      "revId": "7da84e40c40b93bcfece64f6c54899acf432a414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
