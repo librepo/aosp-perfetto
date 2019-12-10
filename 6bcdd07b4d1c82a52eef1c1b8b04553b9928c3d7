@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "eefce34e_b668c8d2",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-10T17:30:45Z",
+      "side": 1,
+      "message": "Honestly I would prefer the full descriptor pool being parsed every time any of the methods below are parsed instead of having a static descriptor pool. \n\nI can easily imagine a case in the future where we use this in trace processor proper and this will inevitably cause problems.",
+      "parentUuid": "a5c6add6_d8bd7bda",
+      "revId": "6bcdd07b4d1c82a52eef1c1b8b04553b9928c3d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92cc3d24_3e73d480",
         "filename": "src/trace_processor/protozero_to_text.h",
         "patchSetId": 3
