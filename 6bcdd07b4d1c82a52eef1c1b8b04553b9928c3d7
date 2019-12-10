@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5c6add6_d8bd7bda",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T17:27:14Z",
+      "side": 1,
+      "message": "As long as no one calls non-const methods (of which there is only one). AddFromFileDescriptorSet. I think we could make the return type a const DescriptorPool* to avoid that.",
+      "parentUuid": "285ee6e0_24b4ba73",
+      "revId": "6bcdd07b4d1c82a52eef1c1b8b04553b9928c3d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92cc3d24_3e73d480",
         "filename": "src/trace_processor/protozero_to_text.h",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2019-12-10T17:21:58Z",
       "side": 1,
       "message": "FYI in chromium we use ..ForTesting suffix for this sort of debug/test only methods. apparently the binary size bot may even complain if it sees a ..ForTesting symbol in an official build. might be useful 😊",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "6bcdd07b4d1c82a52eef1c1b8b04553b9928c3d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a359828_fb34ad5d",
+        "filename": "src/trace_processor/protozero_to_text.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-10T17:27:14Z",
+      "side": 1,
+      "message": "I figured we would make ForTesting methods inside of Chromium that would make it so people don\u0027t need to write the \".perfetto.protos.TrackEvent\" everywhere.\n\nthe \"Debug\" and \"ShortDebug\" part just comes from the naming conventions of full protobuf *shurg*.",
+      "parentUuid": "92cc3d24_3e73d480",
       "range": {
         "startLine": 32,
         "startChar": 12,
