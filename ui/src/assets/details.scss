@@ -196,6 +196,17 @@
   }
 }
 
+.aggregation {
+  table {
+    max-width: 100%;
+    width: 100%;
+    padding: 0 10px;
+    th {
+      font-weight: 500;
+    }
+  }
+}
+
 .notes-editor-panel {
   padding: 10px;
   display: flex;

@@ -75,6 +75,16 @@ export interface ThreadDesc {
 }
 type ThreadMap = Map<number, ThreadDesc>;
 
+export interface AggregateCpuData {
+  strings?: string[];
+  procNameId?: Uint16Array;
+  pid?: Uint32Array;
+  threadNameId?: Uint16Array;
+  tid?: Uint32Array;
+  totalDur?: Float64Array;
+  occurrences?: Uint16Array;
+}
+
 /**
  * Global accessors for state/dispatch in the frontend.
  */
@@ -93,6 +103,7 @@ class Globals {
   private _sliceDetails?: SliceDetails = undefined;
   private _counterDetails?: CounterDetails = undefined;
   private _heapProfileDetails?: HeapProfileDetails = undefined;
+  private _aggregateCpuData?: AggregateCpuData = undefined;
   private _numQueriesQueued = 0;
   private _bufferUsage?: number = undefined;
   private _recordingLog?: string = undefined;
@@ -125,6 +136,7 @@ class Globals {
     this._sliceDetails = {};
     this._counterDetails = {};
     this._heapProfileDetails = {};
+    this._aggregateCpuData = {};
   }
 
   get state(): State {
@@ -178,6 +190,14 @@ class Globals {
 
   set counterDetails(click: CounterDetails) {
     this._counterDetails = assertExists(click);
+  }
+
+  get aggregateCpuData(): AggregateCpuData {
+    return assertExists(this._aggregateCpuData);
+  }
+
+  set aggregateCpuData(value: AggregateCpuData) {
+    this._aggregateCpuData = value;
   }
 
   get heapProfileDetails() {
@@ -251,6 +271,7 @@ class Globals {
     this._overviewStore = undefined;
     this._threadMap = undefined;
     this._sliceDetails = undefined;
+    this._aggregateCpuData = undefined;
     this._numQueriesQueued = 0;
     this._currentSearchResults = {
       sliceIds: new Float64Array(0),
