@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "3ace27a4_180b37eb",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T13:10:31Z",
+      "side": 1,
+      "message": "Renamed to tools/dev_server which is called by ui/run-dev-server",
+      "parentUuid": "8663e81a_b64e1c0d",
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40e3c696_a7fd3980",
         "filename": "tools/serveit",
         "patchSetId": 3
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "9f5c5cab_386324f6",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T13:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40e3c696_a7fd3980",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f70eb5b_31244b05",
         "filename": "tools/serveit",
         "patchSetId": 3
@@ -82,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "fdc4b10b_ef62c940",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T13:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f70eb5b_31244b05",
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5ba481f_2dbc0227",
         "filename": "tools/serveit",
         "patchSetId": 3
@@ -93,6 +153,30 @@
       "writtenOn": "2019-12-10T10:55:50Z",
       "side": 1,
       "message": "doesn\u0027t ninja figure this out automatically?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711e32a7_e43e04a7",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T13:10:31Z",
+      "side": 1,
+      "message": "Yes, this way allows you to run commands that don\u0027t do mtime tracking themselves which is actually super useful, for example this is how I work on the graphviz files with the task dependencies:\n\nserveit -p9002 \u0027dot -Tpng tasks.dot -o tasks.png\u0027",
+      "parentUuid": "c5ba481f_2dbc0227",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -128,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "434e2cb5_0a1db7e1",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T13:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed10b1c_08185ccb",
+      "range": {
+        "startLine": 115,
+        "startChar": 48,
+        "endLine": 115,
+        "endChar": 70
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4391e8e2_6648e806",
         "filename": "tools/serveit",
         "patchSetId": 3
@@ -151,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "1ff76bfa_3db3906b",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T13:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4391e8e2_6648e806",
+      "range": {
+        "startLine": 116,
+        "startChar": 92,
+        "endLine": 116,
+        "endChar": 96
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cbed794_2673fa58",
         "filename": "tools/serveit",
         "patchSetId": 3
@@ -171,6 +303,30 @@
       "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f393f6b5_00e192a7",
+        "filename": "tools/serveit",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-10T13:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cbed794_2673fa58",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 81
+      },
+      "revId": "6115d484f4c4af2462088c59d21052367030a1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
