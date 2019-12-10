@@ -16,6 +16,47 @@
       "revId": "a826dadb855e249fb2a1a6f40d458a69af35e48b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1fb25ad_6299ec2b",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T17:15:11Z",
+      "side": 1,
+      "message": "sgtm 😊",
+      "parentUuid": "0cb0c68a_81fd4f85",
+      "revId": "a826dadb855e249fb2a1a6f40d458a69af35e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7f30a4d_db86e68e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T17:15:11Z",
+      "side": 1,
+      "message": "do we need this for any tests too? (since the _full target is included in deps of integration tests \u0026 fuzzer tests)\n\nshould we move the impl of this into storage_full, so we can use it from all those as well?",
+      "range": {
+        "startLine": 353,
+        "startChar": 5,
+        "endLine": 353,
+        "endChar": 30
+      },
+      "revId": "a826dadb855e249fb2a1a6f40d458a69af35e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
