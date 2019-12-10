@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c07efa2c_e257ec41",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T13:01:12Z",
+      "side": 0,
+      "message": "I guess the alternative would have been to make this an empty string? Anyway, lgtm!",
+      "range": {
+        "startLine": 56,
+        "startChar": 49,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "1308e3f565d3a66514031968f76ba3eff6db4d7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
