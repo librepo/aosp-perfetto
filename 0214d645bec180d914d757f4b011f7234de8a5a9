@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2065089_8e872896",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T16:37:12Z",
+      "side": 1,
+      "message": "at this point I believe here you can do just:\n\nif (previous_s)\nbecause by-design, the only entries left in the map will be the ones \u003c expiration",
+      "range": {
+        "startLine": 457,
+        "startChar": 4,
+        "endLine": 460,
+        "endChar": 23
+      },
+      "revId": "0214d645bec180d914d757f4b011f7234de8a5a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee96fe7_479b305b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-10T16:37:12Z",
+      "side": 1,
+      "message": "note that  you could take a pointerr to previous_s (make it a int64_t\n*) and re-assign it without re-binary-searching.\nIt emits a bit less code.\nSee\n\nhttps://godbolt.org/z/u8jdPK\nvs\nhttps://godbolt.org/z/y7cAsa",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 45
+      },
+      "revId": "0214d645bec180d914d757f4b011f7234de8a5a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
