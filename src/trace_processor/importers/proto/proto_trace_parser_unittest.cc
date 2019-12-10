@@ -258,9 +258,6 @@ class ProtoTraceParserTest : public ::testing::Test {
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
     context_.systrace_parser.reset(new SystraceParser(&context_));
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
-#if PERFETTO_BUILDFLAG(PERFETTO_TP_GRAPHICS)
-    context_.vulkan_memory_tracker.reset(new VulkanMemoryTracker(&context_));
-#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_GRAPHICS)
     context_.modules.emplace_back(new FtraceModuleImpl(&context_));
     context_.ftrace_module =
         static_cast<FtraceModule*>(context_.modules.back().get());
@@ -269,9 +266,7 @@ class ProtoTraceParserTest : public ::testing::Test {
     context_.modules.emplace_back(new AndroidProbesModule(&context_));
     context_.modules.emplace_back(new SystemProbesModule(&context_));
     context_.modules.emplace_back(new TrackEventModule(&context_));
-#if PERFETTO_BUILDFLAG(PERFETTO_TP_GRAPHICS)
     context_.modules.emplace_back(new GraphicsEventModule(&context_));
-#endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_GRAPHICS)
   }
 
   void ResetTraceBuffers() {

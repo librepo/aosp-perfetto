@@ -27,6 +27,7 @@
 #include "src/trace_processor/args_table.h"
 #include "src/trace_processor/cpu_profile_stack_sample_table.h"
 #include "src/trace_processor/heap_profile_allocation_table.h"
+#include "src/trace_processor/importers/proto/graphics_event_module.h"
 #include "src/trace_processor/instants_table.h"
 #include "src/trace_processor/metadata_table.h"
 #include "src/trace_processor/process_table.h"
@@ -349,10 +350,15 @@ void SetupMetrics(TraceProcessor* tp,
 }
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_METRICS)
 
+void RegisterModules(TraceProcessorContext* context) {
+  context->modules.emplace_back(new GraphicsEventModule(context));
+}
+
 }  // namespace
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     : TraceProcessorStorageImpl(cfg) {
+  RegisterModules(&this->context_);
   sqlite3* db = nullptr;
   PERFETTO_CHECK(sqlite3_initialize() == SQLITE_OK);
   PERFETTO_CHECK(sqlite3_open(":memory:", &db) == SQLITE_OK);
