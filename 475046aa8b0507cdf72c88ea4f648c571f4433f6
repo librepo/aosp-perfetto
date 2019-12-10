@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "309cfe76_9de311ce",
+        "filename": "infra/git_mirror_bot/mirror_aosp_to_ghub_repo.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1272943
+      },
+      "writtenOn": "2019-12-10T14:08:16Z",
+      "side": 1,
+      "message": "\\. I think strictly otherwise this matches anything.",
+      "range": {
+        "startLine": 96,
+        "startChar": 62,
+        "endLine": 96,
+        "endChar": 63
+      },
+      "revId": "475046aa8b0507cdf72c88ea4f648c571f4433f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
