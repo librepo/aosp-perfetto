@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baace21a_0f695de9",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T15:21:56Z",
+      "side": 1,
+      "message": "if you want to split these out (rather than add them to the sources list above), I\u0027d make them a separate source_set target, e.g.:\n\nsource_set(\"trace_storage_minimal\") {\n  # former trace_storage sources/deps\n}\n\nsource_set(\"trace_storage_full\") {\n  # the optional modules\n  sources \u003d [ \"..graphics_event_module..\", .. ]\n\n  deps \u003d [ \":trace_storage_minimal\", .. ]\n}\n\nsource_set(\"trace_processor_lib\") {\n  # everything above \"storage\"\n  sources \u003d [ .. ]\n\n  deps \u003d [ \":trace_storage_full\" , .. ]\n}\n\nSplitting it out like this isn\u0027t really beneficial right now, but might be further down the road. We could even extract a source_set(\"graphics_event_module\") just for the graphics code (inside importers/proto/BUILD.gn).",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 13
+      },
+      "revId": "cf0f36bb981d39a41ca0980a4481a99d87c9a7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a91f10_31aacd11",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T15:21:56Z",
+      "side": 1,
+      "message": "nit: now that the GraphicsEventModule depends on this directly (rather than through the context), let\u0027s move the .h/cc into importers/proto/.",
+      "range": {
+        "startLine": 311,
+        "startChar": 7,
+        "endLine": 311,
+        "endChar": 28
+      },
+      "revId": "cf0f36bb981d39a41ca0980a4481a99d87c9a7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14586c71_e77a3d0c",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-10T15:21:56Z",
+      "side": 1,
+      "message": "nit: RegisterAdditionalModules (or similar)",
+      "range": {
+        "startLine": 353,
+        "startChar": 5,
+        "endLine": 353,
+        "endChar": 20
+      },
+      "revId": "cf0f36bb981d39a41ca0980a4481a99d87c9a7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
