@@ -132,6 +132,11 @@ class StringWriter {
   size_t size() const { return size_; }
   void reset() { pos_ = 0; }
 
+ protected:
+  char* buffer_ = nullptr;
+  size_t size_ = 0;
+  size_t pos_ = 0;
+
  private:
   template <char padchar, uint64_t padding>
   void AppendPaddedInt(uint64_t absolute_value, bool negate) {
@@ -162,10 +167,6 @@ class StringWriter {
       buffer_[pos_++] = '-';
     AppendString(&data[idx + 1], kSizeNeeded - idx - 1);
   }
-
-  char* buffer_ = nullptr;
-  size_t size_ = 0;
-  size_t pos_ = 0;
 };
 
 }  // namespace base
