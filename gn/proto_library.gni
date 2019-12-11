@@ -231,6 +231,7 @@ template("perfetto_proto_library") {
       }
     } else if (gen_type == "lite") {
       proto_library(target_name_) {
+        testonly = true
         proto_in_dir = proto_path
         proto_out_dir = proto_path
         generate_python = false

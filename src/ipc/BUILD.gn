@@ -78,6 +78,7 @@ perfetto_unittest_source_set("unittests") {
 }
 
 perfetto_proto_library("test_messages_@TYPE@") {
+  testonly = true
   proto_generators = [
     "ipc",
     "zero",

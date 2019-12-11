@@ -52,6 +52,7 @@ group("zero") {
 
 # The full set of libprotobuf-generated sources.
 group("lite") {
+  testonly = true
   public_deps = [
     ":minimal_lite",
     ":non_minimal_lite",
@@ -121,8 +122,10 @@ if (perfetto_build_standalone) {
 # This target exports perfetto trace protos allowing both host and device
 # targets to implement custom parsers based on our protos.
 static_library("perfetto_trace_protos") {
+  testonly = true
   complete_static_lib = true
-  deps = [
-    ":lite",
+  public_deps = [
+    ":minimal_lite",
+    ":non_minimal_lite",
   ]
 }
