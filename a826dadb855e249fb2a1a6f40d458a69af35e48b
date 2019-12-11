@@ -57,6 +57,30 @@
       "revId": "a826dadb855e249fb2a1a6f40d458a69af35e48b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6142b7d9_de5a4dc1",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-11T10:59:38Z",
+      "side": 1,
+      "message": "Yeah, thanks for the reminder!\n\nBTW, when we finish this migration, all tests will depend on storage_full only. No tests will be run with storage_minimal, which is not nice. Should we have two test targets to test both storage_full and storage_minimal? Or any other ideas how can we unit-test working without additional modules?",
+      "parentUuid": "a7f30a4d_db86e68e",
+      "range": {
+        "startLine": 353,
+        "startChar": 5,
+        "endLine": 353,
+        "endChar": 30
+      },
+      "revId": "a826dadb855e249fb2a1a6f40d458a69af35e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
