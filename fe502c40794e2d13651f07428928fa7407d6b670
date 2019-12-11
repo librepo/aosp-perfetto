@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03e1260b_be292f04",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-11T11:42:23Z",
+      "side": 1,
+      "message": "Did you mention that you wanted to change these to size_t?",
+      "range": {
+        "startLine": 599,
+        "startChar": 11,
+        "endLine": 599,
+        "endChar": 14
+      },
+      "revId": "fe502c40794e2d13651f07428928fa7407d6b670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce56d3a7_7a20a5f2",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-11T11:42:23Z",
+      "side": 1,
+      "message": "If the *_size() methods return size_t then you won\u0027t need the cast here and below.",
+      "range": {
+        "startLine": 396,
+        "startChar": 9,
+        "endLine": 396,
+        "endChar": 12
+      },
+      "revId": "fe502c40794e2d13651f07428928fa7407d6b670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
