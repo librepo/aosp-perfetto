@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4002e408_bc64d479",
+        "filename": "src/protozero/protoc_plugin/cppgen_plugin.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-11T18:32:26Z",
+      "side": 1,
+      "message": "I\u0027ll fix this one in another CL, too many other things to change right now.",
+      "parentUuid": "03e1260b_be292f04",
+      "range": {
+        "startLine": 599,
+        "startChar": 11,
+        "endLine": 599,
+        "endChar": 14
+      },
+      "revId": "fe502c40794e2d13651f07428928fa7407d6b670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce56d3a7_7a20a5f2",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 9
