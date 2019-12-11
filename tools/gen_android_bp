@@ -84,10 +84,14 @@ target_initrc = {
     '//src/profiling/memory:heapprofd': {'heapprofd.rc'},
 }
 
-target_host_supported = [
+target_host_supported = {
     '//protos/perfetto/trace:perfetto_trace_protos',
     '//:libperfetto',
-]
+}
+
+vendor_available_supported = {
+    '//:libperfetto_client_experimental',
+}
 
 # All module names are prefixed with this string to avoid collisions.
 module_prefix = 'perfetto_'
@@ -182,9 +186,6 @@ def enable_protobuf_lite(module):
 
 
 def enable_protoc_lib(module):
-  if module.type == 'cc_binary_host':
-    module.static_libs.add('libprotoc')
-  else:
     module.shared_libs.add('libprotoc')
 
 
@@ -325,6 +326,7 @@ class Module(object):
     self.tools = set()
     self.cmd = None
     self.host_supported = False
+    self.vendor_available = False
     self.init_rc = set()
     self.out = set()
     self.export_include_dirs = set()
@@ -360,6 +362,7 @@ class Module(object):
     self._output_field(output, 'tools')
     self._output_field(output, 'cmd', sort=False)
     self._output_field(output, 'host_supported')
+    self._output_field(output, 'vendor_available')
     self._output_field(output, 'init_rc')
     self._output_field(output, 'out')
     self._output_field(output, 'export_include_dirs')
@@ -617,6 +620,7 @@ def create_modules_from_target(blueprint, gn, gn_target_name):
 
   blueprint.add_module(module)
   module.host_supported = target.name in target_host_supported
+  module.vendor_available = target.name in vendor_available_supported
   module.init_rc = target_initrc.get(target.name, [])
   module.srcs.update(
       gn_utils.label_to_path(src)

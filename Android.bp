@@ -229,7 +229,7 @@ cc_binary_host {
     ":perfetto_src_base_base",
     "src/ipc/protoc_plugin/ipc_plugin.cc",
   ],
-  static_libs: [
+  shared_libs: [
     "libprotoc",
   ],
   defaults: [
@@ -475,6 +475,7 @@ cc_library_static {
     ":perfetto_src_tracing_platform_posix",
     ":perfetto_src_tracing_tracing",
   ],
+  vendor_available: true,
   export_include_dirs: [
     "include",
     "include/perfetto/base/build_configs/android_tree",
@@ -4483,7 +4484,7 @@ cc_binary_host {
     ":perfetto_src_base_base",
     "src/protozero/protoc_plugin/cppgen_plugin.cc",
   ],
-  static_libs: [
+  shared_libs: [
     "libprotoc",
   ],
   defaults: [
@@ -5772,7 +5773,7 @@ cc_binary_host {
     ":perfetto_src_base_base",
     "src/protozero/protoc_plugin/protozero_plugin.cc",
   ],
-  static_libs: [
+  shared_libs: [
     "libprotoc",
   ],
   defaults: [
@@ -5835,8 +5836,10 @@ cc_binary_host {
     "src/trace_processor/proto_to_json.cc",
     "src/trace_processor/trace_processor_shell.cc",
   ],
-  static_libs: [
+  shared_libs: [
     "libprotoc",
+  ],
+  static_libs: [
     "libsqlite",
     "libz",
   ],
