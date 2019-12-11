@@ -475,6 +475,7 @@ cc_library_static {
     ":perfetto_src_tracing_platform_posix",
     ":perfetto_src_tracing_tracing",
   ],
+  vendor_available: true,
   export_include_dirs: [
     "include",
     "include/perfetto/base/build_configs/android_tree",
