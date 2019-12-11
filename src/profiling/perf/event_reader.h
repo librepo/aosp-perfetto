@@ -86,7 +86,6 @@ class EventReader {
   EventReader(EventReader&&) noexcept;
   EventReader& operator=(EventReader&&) noexcept;
 
-  // TODO(rsavitski): temporary.
   void ParseNextSampleBatch();
 
  private:

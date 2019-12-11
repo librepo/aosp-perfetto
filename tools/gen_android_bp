@@ -163,6 +163,9 @@ additional_args = {
         ('required', {'libperfetto_android_internal', 'trigger_perfetto'}),
     ],
     'libperfetto_android_internal': [('static_libs', {'libhealthhalutils'}),],
+    'traced_perf': [
+        ('include_dirs', {'bionic/libc/kernel'}),
+    ],
     'trace_processor_shell': [
       ('dist', {'targets': ['sdk_repo']}),
       ('stl', 'libc++_static'),
