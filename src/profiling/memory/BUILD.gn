@@ -145,7 +145,7 @@ source_set("daemon") {
     ":scoped_spinlock",
     ":wire_protocol",
     "../../../gn:default_deps",
-    "../../../protos/perfetto/config/profiling:lite",
+    "../../../protos/perfetto/config/profiling:cpp",
     "../../base",
     "../../base:unix_socket",
     "../../tracing",
