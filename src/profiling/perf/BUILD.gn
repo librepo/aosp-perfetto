@@ -43,6 +43,7 @@ source_set("traced_perf_main") {
 
 source_set("producer") {
   deps = [
+    ":unwind_support",
     "../../../gn:default_deps",
     "../../../protos/perfetto/config:cpp",
     "../../../protos/perfetto/config/profiling:zero",
@@ -63,6 +64,16 @@ source_set("producer") {
   ]
 }
 
+source_set("unwind_support") {
+  deps = [
+    "../../../gn:default_deps",
+    "../../../gn:libunwindstack",
+  ]
+  sources = [
+    "unwind_support.cc",
+    "unwind_support.h",
+  ]
+}
 source_set("producer_unittests") {
   testonly = true
   deps = [
