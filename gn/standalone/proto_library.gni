@@ -13,6 +13,8 @@
 # limitations under the License.
 
 template("proto_library") {
+  forward_variables_from(invoker, [ "testonly" ])
+
   assert(defined(invoker.sources))
   proto_sources = invoker.sources
 
@@ -206,7 +208,6 @@ template("proto_library") {
                                "defines",
                                "include_dirs",
                                "public_configs",
-                               "testonly",
                                "visibility",
                              ])
 
