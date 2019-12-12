@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/destructible.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
 
 namespace perfetto {
@@ -37,7 +38,6 @@ class HeapProfileTracker;
 class ProcessTracker;
 class SchedEventTracker;
 class SliceTracker;
-class SyscallTracker;
 class SystraceParser;
 class TraceParser;
 class TraceSorter;
@@ -56,7 +56,7 @@ class TraceProcessorContext {
   std::unique_ptr<ArgsTracker> args_tracker;
   std::unique_ptr<SliceTracker> slice_tracker;
   std::unique_ptr<ProcessTracker> process_tracker;
-  std::unique_ptr<SyscallTracker> syscall_tracker;
+  std::unique_ptr<Destructible> syscall_tracker;
   std::unique_ptr<EventTracker> event_tracker;
   std::unique_ptr<SchedEventTracker> sched_tracker;
   std::unique_ptr<ClockTracker> clock_tracker;
