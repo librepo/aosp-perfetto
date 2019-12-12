@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36112060_cebb1652",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "Is this logworthy or expected? If unexpected, be explicit about that in the message.",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 16
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a388c63_49013f7c",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "TODO does not have a clear action.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f37450_fe95091f",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "I would not even put a TODO about this. Let\u0027s not support this. The most I would \"support\" this is print an error.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "962e4108_833dbca6",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "Does the kernel reject if you just always use numeric_limits\u003cuint64_t\u003e::max() to get all bits set?",
+      "range": {
+        "startLine": 63,
+        "startChar": 9,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22922cec_c9336d3e",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11e1290_c9423363",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "nit: caps?",
+      "range": {
+        "startLine": 98,
+        "startChar": 40,
+        "endLine": 98,
+        "endChar": 41
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc270041_d90aa40e",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "As far as I understand, raw_regs is in unwindstack::$ARCH_user_regs format anyway?",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 55
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91cf821f_ff1ce676",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "What about pstate?",
+      "range": {
+        "startLine": 117,
+        "startChar": 58,
+        "endLine": 118,
+        "endChar": 58
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91837b33_0911bddf",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "Isn\u0027t this just am memcpy(arm_user_regs, raw_regs)?\n\nWy do we even need the copy? For the memset 0 or the padding? Shouldn\u0027t that be zero initialized because of line 166",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 5
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ffbacd_d3f46c96",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "Not sure this is worth a function. It doesn\u0027t really add anything to PerfUserRegMask(requested_arch) below. If anything, it is less explicit.",
+      "range": {
+        "startLine": 148,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef89da5_f77e3acd",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "Why do we even have this and don\u0027t use use data?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2628393a_c1c25dfa",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "will this ever be false?\n\nwouldn\u0027t this be easier to understand with regs_mask \u0026 (1 \u003c\u003c i) without the shift below? Also the same number of shifts.",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a20c8b_4914c5f6",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "Won\u0027t this leave all the other registers all wrong? Why don\u0027t we get the register architecture from the PERF_SAMPLE_REGS_ABI_32? I.e. if PERF_SAMPLE_REGS_ABI_32, read as 32, else as 64.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 70
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be16e6f8_921cdec8",
+        "filename": "src/profiling/perf/unwind_support.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "Order?\n\n\u003cstdint.h\u003e\n\n\u003cmemory\u003e\n\n\u003cunwindstack/Regs.h\u003e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ea755b3_f59497df",
+        "filename": "src/profiling/perf/unwind_support.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-12T13:06:21Z",
+      "side": 1,
+      "message": "Parse -\u003e Read because it advances?",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
