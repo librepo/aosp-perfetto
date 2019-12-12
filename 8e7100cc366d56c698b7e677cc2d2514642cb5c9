@@ -141,6 +141,30 @@
       "revId": "8e7100cc366d56c698b7e677cc2d2514642cb5c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fe670e7_b930c723",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-12T16:57:55Z",
+      "side": 1,
+      "message": "I\u0027d say we can extend this later to support other descriptors than just track event. In which case, passing in the pool (with loaded descriptors) might be useful.",
+      "parentUuid": "e74a3120_65c73fc8",
+      "range": {
+        "startLine": 191,
+        "startChar": 22,
+        "endLine": 193,
+        "endChar": 76
+      },
+      "revId": "8e7100cc366d56c698b7e677cc2d2514642cb5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
