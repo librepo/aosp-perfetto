@@ -31,6 +31,7 @@ import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 
 import {maybeShowErrorDialog} from './error_dialog';
 import {
+  AggregateCpuData,
   CounterDetails,
   globals,
   HeapProfileDetails,
@@ -171,6 +172,11 @@ class FrontendApi {
 
   publishRecordingLog(args: {logs: string}) {
     globals.setRecordingLog(args.logs);
+    this.redraw();
+  }
+
+  publishAggregateCpuData(args: AggregateCpuData) {
+    globals.aggregateCpuData = args;
     this.redraw();
   }
 
