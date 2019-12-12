@@ -153,6 +153,11 @@ class Column {
   // Updates the given RowMap by only keeping rows where this column meets the
   // given filter constraint.
   void FilterInto(FilterOp op, SqlValue value, RowMap* rm) const {
+    if (rm->size() == 0) {
+      // If the output RowMap is empty, we don't need to do anything.
+      return;
+    }
+
     if (IsId() && op == FilterOp::kEq) {
       // If this is an equality constraint on an id column, try and find the
       // single row with the id (if it exists).
@@ -162,6 +167,15 @@ class Column {
       } else {
         rm->Intersect(RowMap());
       }
+      return;
+    }
+
+    if (rm->size() == 1 && op != FilterOp::kLike) {
+      // If there's one element in the RowMap, we just need to look up the one
+      // entry and check if it meets the criteria.
+      bool meets_constraint = FilterValue(Get(rm->Get(0)), op, value);
+      if (!meets_constraint)
+        rm->Intersect(RowMap());
       return;
     }
 
@@ -376,6 +390,32 @@ class Column {
       }
       case ColumnType::kId:
         return SqlValue::Long(idx);
+    }
+    PERFETTO_FATAL("For GCC");
+  }
+
+  // Optimized filter method on two SqlValues.
+  // Returns whether the constraint was satsified.
+  bool FilterValue(SqlValue a, FilterOp op, SqlValue b) const {
+    switch (op) {
+      case FilterOp::kEq:
+        return compare::SqlValue(a, b) == 0;
+      case FilterOp::kLe:
+        return compare::SqlValue(a, b) <= 0;
+      case FilterOp::kLt:
+        return compare::SqlValue(a, b) < 0;
+      case FilterOp::kGe:
+        return compare::SqlValue(a, b) >= 0;
+      case FilterOp::kGt:
+        return compare::SqlValue(a, b) > 0;
+      case FilterOp::kNe:
+        return compare::SqlValue(a, b) != 0;
+      case FilterOp::kIsNull:
+        return a.is_null();
+      case FilterOp::kIsNotNull:
+        return !a.is_null();
+      case FilterOp::kLike:
+        PERFETTO_FATAL("Should have been handled above");
     }
     PERFETTO_FATAL("For GCC");
   }
