@@ -165,6 +165,30 @@
       "revId": "8e7100cc366d56c698b7e677cc2d2514642cb5c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e703835e_dccde3d8",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-12T17:10:15Z",
+      "side": 1,
+      "message": "A bit, but that change is simple when required so easy to leave for now, and this is currently only debug + test code so fine to use the overhead of a large proto descriptor.",
+      "parentUuid": "9fe670e7_b930c723",
+      "range": {
+        "startLine": 191,
+        "startChar": 22,
+        "endLine": 193,
+        "endChar": 76
+      },
+      "revId": "8e7100cc366d56c698b7e677cc2d2514642cb5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
