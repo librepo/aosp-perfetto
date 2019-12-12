@@ -4840,6 +4840,14 @@ filegroup {
   ],
 }
 
+// GN: //src/trace_processor:storage_minimal_smoke_tests
+filegroup {
+  name: "perfetto_src_trace_processor_storage_minimal_smoke_tests",
+  srcs: [
+    "src/trace_processor/storage_minimal_smoke_test.cc",
+  ],
+}
+
 // GN: //src/trace_processor/tables:tables
 filegroup {
   name: "perfetto_src_trace_processor_tables_tables",
@@ -5623,6 +5631,7 @@ cc_test {
     ":perfetto_src_trace_processor_sqlite_unittests",
     ":perfetto_src_trace_processor_storage_full",
     ":perfetto_src_trace_processor_storage_minimal",
+    ":perfetto_src_trace_processor_storage_minimal_smoke_tests",
     ":perfetto_src_trace_processor_tables_tables",
     ":perfetto_src_trace_processor_tables_unittests",
     ":perfetto_src_trace_processor_unittests",
