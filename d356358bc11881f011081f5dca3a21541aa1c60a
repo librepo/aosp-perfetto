@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54f72622_ebfd6501",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-12T11:32:59Z",
+      "side": 1,
+      "message": "nit: perhaps rename this in a subsequent CL",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 18
+      },
+      "revId": "d356358bc11881f011081f5dca3a21541aa1c60a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
