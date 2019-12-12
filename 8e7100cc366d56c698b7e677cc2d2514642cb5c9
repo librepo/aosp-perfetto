@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47e62aea_e3399735",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-12T16:52:50Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "9b69404b_dbb2b549",
+      "range": {
+        "startLine": 159,
+        "startChar": 61,
+        "endLine": 167,
+        "endChar": 7
+      },
+      "revId": "8e7100cc366d56c698b7e677cc2d2514642cb5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce63ba6b_61bfd142",
         "filename": "src/trace_processor/protozero_to_text.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "8e7100cc366d56c698b7e677cc2d2514642cb5c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13267a3d_40b19c95",
+        "filename": "src/trace_processor/protozero_to_text.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-12T16:52:50Z",
+      "side": 1,
+      "message": "Your call I think. I\u0027ll wait until tomorrow to submit for you to pick.\n\nI think the pros of this method, it hides the need for someone to even know about the pool while the con is obviously no reuse of the pool.\n\nThe pro of passing is reuse, but now every caller needs to know how to load the pool and the API contract greatly expands (|type| MUST be inside |pool| or the user will crash the program).",
+      "parentUuid": "ce63ba6b_61bfd142",
+      "range": {
+        "startLine": 191,
+        "startChar": 22,
+        "endLine": 193,
+        "endChar": 76
+      },
+      "revId": "8e7100cc366d56c698b7e677cc2d2514642cb5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
