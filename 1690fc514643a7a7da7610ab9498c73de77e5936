@@ -22,6 +22,30 @@
       "revId": "1690fc514643a7a7da7610ab9498c73de77e5936",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60f6bee_fd8590ee",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-13T15:59:02Z",
+      "side": 1,
+      "message": "We don\u0027t finalize the sequence, we finalize each (ts, upid) of the sequence (once continued \u003d false).\n\nThere is usually one (ts, upid) per sequence per sequence, but I don\u0027t want to encode that in the trace processor, as this is somehow an implementation detail of how we dump the graphs currently.",
+      "parentUuid": "4b87af64_6abd8d7a",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "1690fc514643a7a7da7610ab9498c73de77e5936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
