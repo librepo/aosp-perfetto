@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/trace_processor_context.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
@@ -346,9 +347,12 @@ class ArgsBuilder {
       } else {  // A list item
         target = &(*target)[key_part.substr(0, bracketpos)];
         while (bracketpos != key_part.npos) {
-          std::string index = key_part.substr(
-              bracketpos + 1, key_part.find(']', bracketpos) - bracketpos - 1);
-          target = &(*target)[stoi(index)];
+          uint32_t index = base::StringToUInt32(
+                               key_part.substr(bracketpos + 1,
+                                               key_part.find(']', bracketpos) -
+                                                   bracketpos - 1))
+                               .value();
+          target = &(*target)[index];
           bracketpos = key_part.find('[', bracketpos + 1);
         }
       }
