@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dd2217d_8fcb275e",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-13T00:24:32Z",
+      "side": 1,
+      "message": "We should pull this out and comment why the type is a Destructible rather than SyscallTracker.",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "ed6031ce902e2e5e006358315bd7e5ba7d87ac56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
