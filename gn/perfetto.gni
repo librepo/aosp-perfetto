@@ -195,6 +195,9 @@ declare_args() {
   # none ("off"). We disable it by default for embedders to avoid spamming their
   # console.
   perfetto_force_dlog = perfetto_force_dlog_default
+
+  # Whether info-level logging is enabled.
+  perfetto_info_log_enabled = !build_with_chromium
 }
 
 declare_args() {
