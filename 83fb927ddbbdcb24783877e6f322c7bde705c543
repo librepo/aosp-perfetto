@@ -46,6 +46,30 @@
       "revId": "83fb927ddbbdcb24783877e6f322c7bde705c543",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9edfde8_acc41424",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-13T19:14:21Z",
+      "side": 1,
+      "message": "I agree with the decision but I think the build flag name is misleading.\nWhen perfetto_info_log is 0, one might not expect PERFETTO_ILOG() to work.\nI think the ambiguity is in the fact that I in ILOG stands for Important not Info, but most people will think it\u0027s info.\n\nMaybe the most consistent thing to do (w.r.t. chromium codebase) is to invert this flag and call it PERFETTO_ENABLE_VERBOSE_LOGS",
+      "parentUuid": "3985884b_b3412b86",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "83fb927ddbbdcb24783877e6f322c7bde705c543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
