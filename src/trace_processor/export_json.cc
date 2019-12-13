@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/metadata.h"
 #include "src/trace_processor/trace_processor_context.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
@@ -340,16 +341,19 @@ class ArgsBuilder {
     Json::Value* target = &args_sets_[set_id];
     for (base::StringSplitter parts(key, '.'); parts.Next();) {
       std::string key_part = parts.cur_token();
-      size_t bracketpos = key_part.find('[');
-      if (bracketpos == key_part.npos) {  // A single item
+      size_t left = key_part.find('[');
+      if (left == key_part.npos) {  // A single item
         target = &(*target)[key_part];
       } else {  // A list item
-        target = &(*target)[key_part.substr(0, bracketpos)];
-        while (bracketpos != key_part.npos) {
-          std::string index = key_part.substr(
-              bracketpos + 1, key_part.find(']', bracketpos) - bracketpos - 1);
-          target = &(*target)[stoi(index)];
-          bracketpos = key_part.find('[', bracketpos + 1);
+        target = &(*target)[key_part.substr(0, left)];
+        while (left != key_part.npos) {
+          std::string s =
+              key_part.substr(left + 1, key_part.find(']', left) - left - 1);
+          // We constructed this string from an int earlier in trace_processor
+          // so it shouldn't be possible for this to fail:
+          uint32_t index = base::StringToUInt32(s).value();
+          target = &(*target)[index];
+          left = key_part.find('[', left + 1);
         }
       }
     }
