@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b87af64_6abd8d7a",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-13T15:56:32Z",
+      "side": 1,
+      "message": "What is the relationship between a sequence and a (ts, upid) snapshot? Are there any invariants? As far as I can tell, the last (ts, upid) wins when we finalize",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "1690fc514643a7a7da7610ab9498c73de77e5936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
