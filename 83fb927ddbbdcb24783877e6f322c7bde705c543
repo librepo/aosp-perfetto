@@ -22,6 +22,30 @@
       "revId": "83fb927ddbbdcb24783877e6f322c7bde705c543",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3985884b_b3412b86",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-13T17:46:30Z",
+      "side": 1,
+      "message": "why, ILOG us kLogImportant?",
+      "parentUuid": "3f2d1853_ae246b6f",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "83fb927ddbbdcb24783877e6f322c7bde705c543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
