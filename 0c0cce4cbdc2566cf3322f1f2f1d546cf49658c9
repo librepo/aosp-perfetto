@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0959d5e9_9f31309d",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-13T00:20:21Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s actually valid to hold onto a protozero::ConstChars here - I think you need to convert this to a std::string or intern it and store a StringId. Not sure why I didn\u0027t catch this before.\n\nThe reason is because you are holding onto a pointer which may be freed before it\u0027s used.",
+      "range": {
+        "startLine": 116,
+        "startChar": 50,
+        "endLine": 116,
+        "endChar": 73
+      },
+      "revId": "0c0cce4cbdc2566cf3322f1f2f1d546cf49658c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6daa2a3_10a4aa90",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-13T00:20:21Z",
+      "side": 1,
+      "message": "Would make this a using declaration with a new type.",
+      "range": {
+        "startLine": 116,
+        "startChar": 21,
+        "endLine": 116,
+        "endChar": 74
+      },
+      "revId": "0c0cce4cbdc2566cf3322f1f2f1d546cf49658c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
