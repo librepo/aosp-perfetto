@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ed4f84f_5853ca97",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-13T01:00:31Z",
+      "side": 1,
+      "message": "I meant this particular subtype - I\u0027d keep the outer std::unordered_map on the actual field.",
+      "range": {
+        "startLine": 116,
+        "startChar": 34,
+        "endLine": 116,
+        "endChar": 75
+      },
+      "revId": "287aeb88de2ae1f91cc4f79d8e9ebc35de8b8bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
