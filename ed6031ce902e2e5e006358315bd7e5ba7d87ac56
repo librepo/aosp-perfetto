@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a2126cde_dcdf0f15",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-13T10:54:08Z",
+      "side": 1,
+      "message": "can we put it inside an if (enable_perfetto_trace_processor_android_probes) here then, and list it in the \"deps\" of both minimal and full? We shouldn\u0027t include this in chromium.",
+      "parentUuid": "23c81450_5fc5db86",
+      "revId": "ed6031ce902e2e5e006358315bd7e5ba7d87ac56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dd2217d_8fcb275e",
         "filename": "src/trace_processor/trace_processor_context.h",
         "patchSetId": 4
