@@ -260,6 +260,7 @@ source_set("storage_full") {
     ":storage_minimal",
   ]
   deps = [
+    "../../include/perfetto/ext/base:base",
     "../../protos/perfetto/common:zero",
     "../../protos/perfetto/trace:zero",
     "../../protos/perfetto/trace/android:zero",
