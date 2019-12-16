@@ -70,6 +70,30 @@
       "revId": "8f3a848ef98caa9effdf1aed8ae4f4ee6d04da35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a839a7c6_74830d7d",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2019-12-16T21:07:37Z",
+      "side": 1,
+      "message": "I took a closer look at the old JSON output, and turns out it wrote \"NaN\", \"Infinity\", etc. instead the unquoted values ¯\\_(ツ)_/¯ Reworked this to do the same -- negating the need for stringstream.",
+      "parentUuid": "268e9b93_ef349b19",
+      "range": {
+        "startLine": 118,
+        "startChar": 49,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "8f3a848ef98caa9effdf1aed8ae4f4ee6d04da35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
