@@ -1,0 +1,8 @@
+Autosubmit+1: Mikhail Khokhlov <khokhlov@google.com>
+Code-Review+2: Eric Seckler <eseckler@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 16 Dec 2019 15:41:57 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1187917
+Project: platform/external/perfetto
+Branch: refs/heads/master
