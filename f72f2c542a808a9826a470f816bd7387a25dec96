@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "0157edd0_9a4e0409",
+        "filename": "src/trace_processor/storage_minimal_smoke_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-16T15:42:09Z",
+      "side": 1,
+      "message": "I wonder if we should use a trace that actually has some slice events... You could use one of the textproto traces, e.g. [1], though you\u0027d have to convert it to a binary proto first I suppose 😊\n\n[1] https://cs.chromium.org/chromium/src/third_party/perfetto/test/trace_processor/track_event_typed_args.textproto",
+      "range": {
+        "startLine": 53,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "646e2e94_b3e28bf3",
         "filename": "test/ci/linux_tests.sh",
         "patchSetId": 2
@@ -36,6 +59,30 @@
       "writtenOn": "2019-12-16T15:19:25Z",
       "side": 1,
       "message": "There should be some indication that this is a trace processor target - it\u0027s not clear at all from just looking at it for anyone not familiar with the breakdown of trace processor.",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb769e4_791330a4",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-16T15:42:09Z",
+      "side": 1,
+      "message": "would prefixing its name with \"trace_processor_\" solve this?",
+      "parentUuid": "646e2e94_b3e28bf3",
       "range": {
         "startLine": 26,
         "startChar": 12,
