@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ac1cf7d_e9a79302",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T18:57:38Z",
+      "side": 1,
+      "message": "Last time we had big problems with binary size when we added code using stringstream. I think we might have the same problem again now.",
+      "range": {
+        "startLine": 118,
+        "startChar": 49,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "8f3a848ef98caa9effdf1aed8ae4f4ee6d04da35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
