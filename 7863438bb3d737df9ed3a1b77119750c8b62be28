@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d2dd55a_377c0f95",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T16:46:54Z",
+      "side": 1,
+      "message": "Uhhhhhh this is pretty esoteric C++ even for me. What is this template doing here?",
+      "range": {
+        "startLine": 102,
+        "startChar": 28,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5cba636_d9d8c34f",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T16:46:54Z",
+      "side": 1,
+      "message": "nit: can we have some tempoararies here to make this code more readable.",
+      "range": {
+        "startLine": 105,
+        "startChar": 59,
+        "endLine": 110,
+        "endChar": 25
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "771f34f9_85aab6f1",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T16:46:54Z",
+      "side": 1,
+      "message": "This variable is super opaque to me just reading this code. I\u0027m not seeing how a unique_ptr of std::function which doesn\u0027t return anything can possibly be a decoder?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ff85d76_4a8eefed",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T16:46:54Z",
+      "side": 1,
+      "message": "Can we add a using declaration for this to make this more readable?",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 59
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba09340_9d6f4ee3",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T16:46:54Z",
+      "side": 1,
+      "message": "Can we have some comments for these variables. Would be good to see how this fits in the bigger picture - it\u0027s not clear just looking at this whey you have decoders etc here.",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 21
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
