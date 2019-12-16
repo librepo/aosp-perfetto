@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "21102682_355d337f",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-16T18:09:35Z",
+      "side": 1,
+      "message": "making it so that the at\u003cFieldId\u003e() method is called 😊\n\nYou have to qualify this with \"template\", otherwise: \"missing \u0027template\u0027 keyword prior to dependent template name \u0027at\u0027\"",
+      "parentUuid": "7d2dd55a_377c0f95",
+      "range": {
+        "startLine": 102,
+        "startChar": 28,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5cba636_d9d8c34f",
         "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "751591a5_9a95d499",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-16T18:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5cba636_d9d8c34f",
+      "range": {
+        "startLine": 105,
+        "startChar": 59,
+        "endLine": 110,
+        "endChar": 25
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7628b16f_0b72e63e",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-16T18:09:35Z",
+      "side": 1,
+      "message": "This is a unique_ptr to a void* pointer, with a destructor function that takes a void* pointer and destroys it. Added a comment.",
+      "parentUuid": "771f34f9_85aab6f1",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ff85d76_4a8eefed",
         "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d990b5a3_e5a1a23d",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-16T18:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ff85d76_4a8eefed",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 59
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba09340_9d6f4ee3",
         "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5d350e_0c4565e0",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-16T18:09:35Z",
+      "side": 1,
+      "message": "Added some comments.",
+      "parentUuid": "9ba09340_9d6f4ee3",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 21
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
