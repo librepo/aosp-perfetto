@@ -96,21 +96,29 @@ export class NotesPanel extends Panel {
         x - MOUSE_OFFSET <= this.hoveredX &&
         this.hoveredX < x - MOUSE_OFFSET + FLAG_WIDTH;
       const selection = globals.state.currentSelection;
-      const isSelected = selection !== null && selection.kind === 'NOTE' &&
-                         selection.id === note.id;
+      let isSelected = false;
+      if (note.noteType === 'AREA') {
+        const selectedArea = globals.frontendLocalState.selectedArea.area;
+        isSelected = selectedArea !== undefined &&
+            note.area.startSec === selectedArea.startSec &&
+            note.area.endSec === selectedArea.endSec &&
+            note.area.tracks === selectedArea.tracks;
+      } else {
+        isSelected = selection !== null && selection.kind === 'NOTE' &&
+            selection.id === note.id;
+      }
       const left = Math.floor(x + TRACK_SHELL_WIDTH);
 
       // Draw flag.
       if (!aNoteIsHovered && currentIsHovered) {
         aNoteIsHovered = true;
-        this.drawFlag(ctx, left, size.height, note.color, isSelected,
-          note.isMovie);
+        this.drawFlag(
+            ctx, left, size.height, note.color, note.noteType, isSelected);
       } else if (isSelected) {
-        this.drawFlag(ctx, left, size.height, note.color, /* fill */ true,
-          note.isMovie);
+        this.drawFlag(
+            ctx, left, size.height, note.color, note.noteType, /* fill */ true);
       } else {
-        this.drawFlag(ctx, left, size.height, note.color, false,
-          note.isMovie);
+        this.drawFlag(ctx, left, size.height, note.color, note.noteType, false);
       }
 
       if (note.text) {
@@ -125,6 +133,31 @@ export class NotesPanel extends Panel {
       }
     }
 
+    // const locked = globals.frontendLocalState.lockedArea.area;
+    // if (locked && timeScale.timeInBounds(locked.startSec)) {
+    //   const x = timeScale.timeToPx(locked.startSec);
+    //   const currentIsHovered =
+    //     this.hoveredX &&
+    //     x - MOUSE_OFFSET <= this.hoveredX &&
+    //     this.hoveredX < x - MOUSE_OFFSET + FLAG_WIDTH;
+    //     const selectedArea = globals.frontendLocalState.selectedArea.area;
+    //   const isSelected = selectedArea && locked.startSec ===
+    //   selectedArea.startSec && locked.endSec === selectedArea.endSec; const
+    //   left = Math.floor(x + TRACK_SHELL_WIDTH); if (!aNoteIsHovered &&
+    //   currentIsHovered) {
+    //     aNoteIsHovered = true;
+    //     this.drawFlag(ctx, left, size.height, '#000', isSelected,
+    //       false, "AREA");
+    //   } else if (isSelected) {
+    //     this.drawFlag(ctx, left, size.height, '#000', /* fill */ true,
+    //       false,  "AREA");
+    //   } else {
+    //     this.drawFlag(ctx, left, size.height, '#000', false,
+    //       false,  "AREA");
+    // }
+
+    // }
+
     // A real note is hovered so we don't need to see the preview line.
     if (aNoteIsHovered) globals.frontendLocalState.setShowNotePreview(false);
 
@@ -136,14 +169,15 @@ export class NotesPanel extends Panel {
         globals.frontendLocalState.setShowNotePreview(true);
         const x = timeScale.timeToPx(timestamp);
         const left = Math.floor(x + TRACK_SHELL_WIDTH);
-        this.drawFlag(ctx, left, size.height, '#aaa', /* fill */ true);
+        this.drawFlag(
+            ctx, left, size.height, '#aaa', 'DEFAULT', /* fill */ true);
       }
     }
   }
 
   private drawFlag(
       ctx: CanvasRenderingContext2D, x: number, height: number, color: string,
-      fill?: boolean, isMovie = globals.state.flagPauseEnabled) {
+      noteType: 'DEFAULT'|'AREA'|'MOVIE', fill?: boolean) {
     const prevFont = ctx.font;
     const prevBaseline = ctx.textBaseline;
     ctx.textBaseline = 'alphabetic';
@@ -151,13 +185,20 @@ export class NotesPanel extends Panel {
       ctx.font = '24px Material Icons';
       ctx.fillStyle = color;
       // Adjust height for icon font.
-      ctx.fillText(isMovie ? MOVIE : FLAG, x - MOUSE_OFFSET, height + 2);
+      ctx.fillText(
+          noteType === 'MOVIE' ? MOVIE : FLAG, x - MOUSE_OFFSET, height + 2);
     } else {
       ctx.strokeStyle = color;
       ctx.font = '24px Material Icons';
       // Adjust height for icon font.
-      ctx.strokeText(isMovie ? MOVIE : FLAG, x - MOUSE_OFFSET, height + 2.5);
+      ctx.strokeText(
+          noteType === 'MOVIE' ? MOVIE : FLAG, x - MOUSE_OFFSET, height + 2.5);
     }
+    // if (noteType === "AREA") {
+    //   ctx.strokeStyle = color;
+    //   ctx.fillStyle = color;
+    //   // ctx.fillRect(x + 10, height/2, 20, 1);
+    // }
     ctx.font = prevFont;
     ctx.textBaseline = prevBaseline;
   }
@@ -170,8 +211,10 @@ export class NotesPanel extends Panel {
     for (const note of Object.values(globals.state.notes)) {
       const noteX = timeScale.timeToPx(note.timestamp);
       if (noteX <= x && x < noteX + width) {
-        if (note.isMovie) {
+        if (note.noteType === 'MOVIE') {
           globals.frontendLocalState.setVidTimestamp(note.timestamp);
+        } else if (note.noteType === 'AREA') {
+          globals.frontendLocalState.selectLockedArea(note.area);
         }
         globals.makeSelection(Actions.selectNote({id: note.id}));
         return;
