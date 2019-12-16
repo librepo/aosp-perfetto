@@ -46,6 +46,30 @@
       "revId": "8f3a848ef98caa9effdf1aed8ae4f4ee6d04da35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268e9b93_ef349b19",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T19:15:57Z",
+      "side": 1,
+      "message": "I\u0027m not 100% - Primiano was the one who found this out so I\u0027ll let him comment.",
+      "parentUuid": "1c7dc28a_0e2c8e9f",
+      "range": {
+        "startLine": 118,
+        "startChar": 49,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "8f3a848ef98caa9effdf1aed8ae4f4ee6d04da35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
