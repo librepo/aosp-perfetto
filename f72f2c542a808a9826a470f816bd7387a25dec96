@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c409305_b5ddf83d",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T15:19:25Z",
+      "side": 1,
+      "message": "I think this should be a source set and we should put the executable in the top level build file for consistency with all the other targets.",
+      "range": {
+        "startLine": 533,
+        "startChar": 14,
+        "endLine": 533,
+        "endChar": 40
+      },
+      "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646e2e94_b3e28bf3",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T15:19:25Z",
+      "side": 1,
+      "message": "There should be some indication that this is a trace processor target - it\u0027s not clear at all from just looking at it for anyone not familiar with the breakdown of trace processor.",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
