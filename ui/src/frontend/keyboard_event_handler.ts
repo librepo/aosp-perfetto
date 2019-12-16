@@ -27,7 +27,19 @@ import {executeSearch} from './search_handler';
 export function handleKey(e: KeyboardEvent, down: boolean) {
   const key = e.key.toLowerCase();
   if (down && 'm' === key) {
-    selectSliceSpan();
+    const selectedArea = globals.frontendLocalState.selectedArea.area;
+    if (!selectedArea && globals.state.currentSelection !== null) {
+      selectSliceSpan();
+      globals.frontendLocalState.lockArea();
+      return;
+    }
+    // if ((selectedArea && lockedArea &&
+    //   selectedArea.endSec === lockedArea.endSec &&
+    //   selectedArea.startSec === selectedArea.startSec) || (lockedArea &&
+    //   !selectedArea)) { globals.frontendLocalState.unlockArea();
+    if (selectedArea) {
+      globals.frontendLocalState.lockArea();
+    }
   }
   if (down && 'f' === key) {
     findCurrentSelection();

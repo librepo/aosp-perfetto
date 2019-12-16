@@ -15,6 +15,7 @@
 import {Actions} from '../common/actions';
 import {HttpRpcState} from '../common/http_rpc_engine';
 import {
+  Area,
   FrontendLocalState as FrontendState,
   OmniboxState,
   Timestamped,
@@ -23,6 +24,7 @@ import {
 } from '../common/state';
 import {TimeSpan} from '../common/time';
 
+import {randomColor} from './colorizer';
 import {Tab} from './details_panel';
 import {globals} from './globals';
 import {TimeScale} from './time_scale';
@@ -220,7 +222,6 @@ export class FrontendLocalState {
     globals.dispatch(Actions.selectArea(this._selectedArea));
   }, 20);
 
-
   selectArea(
       startSec: number, endSec: number,
       tracks = this._selectedArea.area ? this._selectedArea.area.tracks : []) {
@@ -228,6 +229,43 @@ export class FrontendLocalState {
       area: {startSec, endSec, tracks},
       lastUpdate: Date.now() / 1000
     };
+    this.selectAreaDebounced();
+    globals.frontendLocalState.currentTab = 'cpu_slices';
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  lockArea() {
+    if (this._selectedArea.area) {
+      const color = randomColor();
+      globals.dispatch(Actions.addAreaNote({
+        timestamp: this._selectedArea.area.startSec,
+        area: this._selectedArea.area,
+        color
+      }));
+      this._selectedArea.area = undefined;
+      this._selectedArea.lastUpdate = Date.now() / 1000;
+      this.selectAreaDebounced();
+      globals.frontendLocalState.currentTab = 'cpu_slices';
+      globals.rafScheduler.scheduleFullRedraw();
+    }
+  }
+
+  unlockArea() {
+    // If there is no selected area, the now unlocked area becomes
+    // // the selected area.
+    // if (!this._selectedArea.area) {
+    //   this._selectedArea.area = this._lockedArea.area;
+    //   this._selectedArea.lastUpdate = Date.now()/1000;
+    // }
+    // this.selectAreaDebounced();
+    // globals.frontendLocalState.currentTab = 'cpu_slices';
+    // globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  selectLockedArea(area: Area) {
+    // Remove current selected area and set it to locked area.
+    this._selectedArea.area = area;
+    this._selectedArea.lastUpdate = Date.now() / 1000;
     this.selectAreaDebounced();
     globals.frontendLocalState.currentTab = 'cpu_slices';
     globals.rafScheduler.scheduleFullRedraw();
