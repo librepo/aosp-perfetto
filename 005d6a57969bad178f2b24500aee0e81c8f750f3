@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6177ce7_3b7386dc",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "Clarified (in the header) that this entire function is going to change, and is a temporary one-shot parser.",
+      "parentUuid": "36112060_cebb1652",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 16
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a388c63_49013f7c",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d942d38b_56e2b260",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a388c63_49013f7c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16f37450_fe95091f",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-12T13:06:21Z",
       "side": 1,
       "message": "I would not even put a TODO about this. Let\u0027s not support this. The most I would \"support\" this is print an error.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d431925_b6015089",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "My thoughts here were indeed to exit early (instead of segfaulting somewhere in the middle of arch-specific parsing code), no fancier than that.\n\nI\u0027d prefer to keep the TODO (even though it\u0027s a \"P3\"), as otherwise we\u0027ll forget.",
+      "parentUuid": "16f37450_fe95091f",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2c6065da_da26243d",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "Yes, we need to be accurate with the bitmask of the perf_event_open will EINVAL. Note also that on x86 this mask isn\u0027t dense (kernel won\u0027t allow you to ask for these registers):\nhttps://cs.android.com/android/_/android/platform/system/extras/+/018adfb8180b9640852e077ebd3aa85d66fb6ede:simpleperf/perf_regs.cpp;l\u003d84-89;drc\u003dda07844be70cd8be2a6b465b503216cff6d05c29",
+      "parentUuid": "962e4108_833dbca6",
+      "range": {
+        "startLine": 63,
+        "startChar": 9,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22922cec_c9336d3e",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18cfbd6a_6143cf35",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22922cec_c9336d3e",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "b080ba18_e9566e9e",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "Done (though I treat \"libunwindstack\" as a single word).",
+      "parentUuid": "f11e1290_c9423363",
+      "range": {
+        "startLine": 98,
+        "startChar": 40,
+        "endLine": 98,
+        "endChar": 41
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91cf821f_ff1ce676",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "cc6fadbf_ddd400cf",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "The loop is for the uint64_t -\u003e uint32_t conversion. The kernel always gives uint64_t\u0027s, which we unpack into RawRegisterData, while libunwindstack expects a \"uint32_t regs[18]\"  format.",
+      "parentUuid": "91837b33_0911bddf",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 5
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08ffbacd_d3f46c96",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -220,6 +388,30 @@
       "writtenOn": "2019-12-12T13:06:21Z",
       "side": 1,
       "message": "Not sure this is worth a function. It doesn\u0027t really add anything to PerfUserRegMask(requested_arch) below. If anything, it is less explicit.",
+      "range": {
+        "startLine": 148,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96d1b4b_61091dd9",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "I agree that it looks clumsy, my reasoning was to avoid having the caller of the mask-getter (i.e. event_reader) depend on libunwindstack headers for ::CurrentArch.\n\nWDYT?",
+      "parentUuid": "08ffbacd_d3f46c96",
       "range": {
         "startLine": 148,
         "startChar": 9,
@@ -255,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "108997d1_abad1bf5",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "It\u0027s an in-out argument. I think it\u0027s more straightforward to assign it once, instead of mutating it continuously (though if there were early returns, the preference might change).\n\nFeel free to insist, I have no strong opinion here.",
+      "parentUuid": "1ef89da5_f77e3acd",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2628393a_c1c25dfa",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -278,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "324978ad_6d3560f2",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "Yes, this won\u0027t be a dense bitmask on x86 - see the thread above.\nChanged to your suggestion with regards to the mask ANDing, both versions are equally as readable to me, so no preference.",
+      "parentUuid": "2628393a_c1c25dfa",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63a20c8b_4914c5f6",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -289,6 +529,30 @@
       "writtenOn": "2019-12-12T13:06:21Z",
       "side": 1,
       "message": "Won\u0027t this leave all the other registers all wrong? Why don\u0027t we get the register architecture from the PERF_SAMPLE_REGS_ABI_32? I.e. if PERF_SAMPLE_REGS_ABI_32, read as 32, else as 64.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 70
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e52e8707_74bd8759",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "I need to test the exact layout that the kernel returns further (hence the TODO). \n\nBased on simpleperf code, I believe you still need to consume the perf_event data as if it were 64-bit.\n\nI didn\u0027t fully follow your latter comment, but do note that we parse ABI_32 as if they were 32 bit as a result of ArchForAbi() \u0026\u0026 ToLibunwindstackRegs().",
+      "parentUuid": "63a20c8b_4914c5f6",
       "range": {
         "startLine": 182,
         "startChar": 0,
@@ -324,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "75e3d21a_9bd7600a",
+        "filename": "src/profiling/perf/unwind_support.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "This is the ordering chosen by the auto-formatter. As far as I can tell (for both chromium and google style), the \".h\" headers are given higher priority than cpp headers in the same include block:\nhttps://code.woboq.org/llvm/clang/lib/Format/Format.cpp.html#744",
+      "parentUuid": "be16e6f8_921cdec8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ea755b3_f59497df",
         "filename": "src/profiling/perf/unwind_support.h",
         "patchSetId": 5
@@ -344,6 +632,30 @@
       "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa366ca5_0ed0e915",
+        "filename": "src/profiling/perf/unwind_support.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-16T13:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea755b3_f59497df",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
