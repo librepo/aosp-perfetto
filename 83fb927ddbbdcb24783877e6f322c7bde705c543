@@ -94,6 +94,30 @@
       "revId": "83fb927ddbbdcb24783877e6f322c7bde705c543",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ae1688_8afadcc6",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-16T16:06:25Z",
+      "side": 1,
+      "message": "No, the lack of WLOG is intentional. If you have a WARNING level, than anything becomes a warning.\nI\u0027d go more for LOG-\u003eVLOG, ILOG-\u003eLOG if we had to make a change (but this is also a larger change than this).\nI\u0027d honestlyl just call this PERFETTO_VERBOSE_LOGS or similar and just keep things as they are (unless you really fancy a big mass-rename). at least the build flag will be clear.",
+      "parentUuid": "8db83893_9a375e8c",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "83fb927ddbbdcb24783877e6f322c7bde705c543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
