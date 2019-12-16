@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db578276_ea99f06e",
+        "filename": "src/trace_processor/destructible.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-16T14:01:53Z",
+      "side": 1,
+      "message": "Can we have a small comment here about why this class exists?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "8c53e7f66cf0e1a07599c9f0af4c966683fd3207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
