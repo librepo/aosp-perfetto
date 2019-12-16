@@ -94,6 +94,7 @@ class TraceFormatWriter {
                     MetadataFilterPredicate metadata_filter,
                     LabelFilterPredicate label_filter)
       : output_(output),
+        json_writer_(NewJsonWriter()),
         argument_filter_(argument_filter),
         metadata_filter_(metadata_filter),
         label_filter_(label_filter),
@@ -110,14 +111,12 @@ class TraceFormatWriter {
     if (!first_event_)
       output_->AppendString(",\n");
 
-    Json::FastWriter writer;
-    writer.omitEndingLineFeed();
-
     ArgumentNameFilterPredicate argument_name_filter;
     bool strip_args =
         argument_filter_ &&
         !argument_filter_(event["cat"].asCString(), event["name"].asCString(),
                           &argument_name_filter);
+    std::stringstream json_stream;
     if ((strip_args || argument_name_filter) && event.isMember("args")) {
       Json::Value event_copy = event;
       if (strip_args) {
@@ -129,10 +128,11 @@ class TraceFormatWriter {
             args[member] = kStrippedArgument;
         }
       }
-      output_->AppendString(writer.write(event_copy));
+      json_writer_->write(event_copy, &json_stream);
     } else {
-      output_->AppendString(writer.write(event));
+      json_writer_->write(event, &json_stream);
     }
+    output_->AppendString(json_stream.str());
     first_event_ = false;
   }
 
@@ -146,8 +146,6 @@ class TraceFormatWriter {
     if (!first_event_)
       output_->AppendString(",\n");
 
-    Json::FastWriter writer;
-    writer.omitEndingLineFeed();
     Json::Value value;
     value["ph"] = "M";
     value["cat"] = "__metadata";
@@ -160,7 +158,9 @@ class TraceFormatWriter {
     args["name"] = metadata_value;
     value["args"] = args;
 
-    output_->AppendString(writer.write(value));
+    std::stringstream json_stream;
+    json_writer_->write(value, &json_stream);
+    output_->AppendString(json_stream.str());
     first_event_ = false;
   }
 
@@ -220,6 +220,15 @@ class TraceFormatWriter {
   }
 
  private:
+  static std::unique_ptr<Json::StreamWriter> NewJsonWriter() {
+    Json::StreamWriterBuilder builder;
+    // Disable newlines.
+    builder.settings_["indentation"] = "";
+    // Enable NaN/Infinity.
+    builder.settings_["useSpecialFloats"] = true;
+    return std::unique_ptr<Json::StreamWriter>(builder.newStreamWriter());
+  }
+
   void WriteHeader() {
     if (!label_filter_)
       output_->AppendString("{\"traceEvents\":[\n");
@@ -234,8 +243,6 @@ class TraceFormatWriter {
       }
     }
 
-    Json::FastWriter writer;
-    writer.omitEndingLineFeed();
     if ((!label_filter_ || label_filter_("traceEvents")) &&
         !user_trace_data_.empty()) {
       user_trace_data_ += "]";
@@ -256,17 +263,22 @@ class TraceFormatWriter {
     if ((!label_filter_ || label_filter_("systemTraceEvents")) &&
         !system_trace_data_.empty()) {
       output_->AppendString(",\"systemTraceEvents\":\n");
-      output_->AppendString(writer.write(Json::Value(system_trace_data_)));
+      std::stringstream json_stream;
+      json_writer_->write(Json::Value(system_trace_data_), &json_stream);
+      output_->AppendString(json_stream.str());
     }
     if ((!label_filter_ || label_filter_("metadata")) && !metadata_.empty()) {
       output_->AppendString(",\"metadata\":\n");
-      output_->AppendString(writer.write(metadata_));
+      std::stringstream json_stream;
+      json_writer_->write(metadata_, &json_stream);
+      output_->AppendString(json_stream.str());
     }
     if (!label_filter_)
       output_->AppendString("}");
   }
 
   OutputWriter* output_;
+  std::unique_ptr<Json::StreamWriter> json_writer_;
   ArgumentFilterPredicate argument_filter_;
   MetadataFilterPredicate metadata_filter_;
   LabelFilterPredicate label_filter_;
