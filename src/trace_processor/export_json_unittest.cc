@@ -113,7 +113,8 @@ TEST_F(ExportJsonTest, StorageWithOneSlice) {
   const char* kCategory = "cat";
   const char* kName = "name";
 
-  UniqueTid utid = context_.storage->AddEmptyThread(kThreadID);
+  UniqueTid utid =
+      context_.storage->mutable_thread_table()->Insert({kThreadID});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -160,7 +161,8 @@ TEST_F(ExportJsonTest, StorageWithOneUnfinishedSlice) {
   const char* kCategory = "cat";
   const char* kName = "name";
 
-  UniqueTid utid = context_.storage->AddEmptyThread(kThreadID);
+  UniqueTid utid =
+      context_.storage->mutable_thread_table()->Insert({kThreadID});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -200,9 +202,9 @@ TEST_F(ExportJsonTest, StorageWithThreadName) {
   const int64_t kThreadID = 100;
   const char* kName = "thread";
 
-  UniqueTid utid = context_.storage->AddEmptyThread(kThreadID);
-  StringId name_id = context_.storage->InternString(base::StringView(kName));
-  context_.storage->GetMutableThread(utid)->name_id = name_id;
+  tables::ThreadTable::Row row(kThreadID);
+  row.name = context_.storage->InternString(base::StringView(kName));
+  context_.storage->mutable_thread_table()->Insert(row);
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -394,7 +396,7 @@ TEST_F(ExportJsonTest, StorageWithArgs) {
   const char* kName = "name";
   const char* kSrc = "source_file.cc";
 
-  UniqueTid utid = context_.storage->AddEmptyThread(0);
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert({});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -439,7 +441,7 @@ TEST_F(ExportJsonTest, StorageWithSliceAndFlowEventArgs) {
 
   TraceStorage* storage = context_.storage.get();
 
-  UniqueTid utid = storage->AddEmptyThread(0);
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert({});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -488,7 +490,7 @@ TEST_F(ExportJsonTest, StorageWithListArgs) {
   const char* kName = "name";
   double kValues[] = {1.234, 2.345};
 
-  UniqueTid utid = context_.storage->AddEmptyThread(0);
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert({});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -538,7 +540,7 @@ TEST_F(ExportJsonTest, StorageWithMultiplePointerArgs) {
   uint64_t kValue0 = 1;
   uint64_t kValue1 = std::numeric_limits<uint64_t>::max();
 
-  UniqueTid utid = context_.storage->AddEmptyThread(0);
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert({});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -584,7 +586,7 @@ TEST_F(ExportJsonTest, StorageWithObjectListArgs) {
   const char* kName = "name";
   int kValues[] = {123, 234};
 
-  UniqueTid utid = context_.storage->AddEmptyThread(0);
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert({});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -633,7 +635,7 @@ TEST_F(ExportJsonTest, StorageWithNestedListArgs) {
   const char* kName = "name";
   int kValues[] = {123, 234};
 
-  UniqueTid utid = context_.storage->AddEmptyThread(0);
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert({});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -682,7 +684,7 @@ TEST_F(ExportJsonTest, StorageWithLegacyJsonArgs) {
   const char* kCategory = "cat";
   const char* kName = "name";
 
-  UniqueTid utid = context_.storage->AddEmptyThread(0);
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert({});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -752,7 +754,8 @@ TEST_F(ExportJsonTest, InstantEventOnThread) {
   const char* kCategory = "cat";
   const char* kName = "name";
 
-  UniqueTid utid = context_.storage->AddEmptyThread(kThreadID);
+  UniqueTid utid =
+      context_.storage->mutable_thread_table()->Insert({kThreadID});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -788,7 +791,8 @@ TEST_F(ExportJsonTest, AsyncEvent) {
   const char* kArgName = "arg_name";
   const int kArgValue = 123;
 
-  UniquePid upid = context_.storage->AddEmptyProcess(kProcessID);
+  UniquePid upid =
+      context_.storage->mutable_process_table()->Insert({kProcessID});
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
 
@@ -851,7 +855,8 @@ TEST_F(ExportJsonTest, AsyncEventWithThreadTimestamp) {
   const char* kCategory = "cat";
   const char* kName = "name";
 
-  UniquePid upid = context_.storage->AddEmptyProcess(kProcessID);
+  UniquePid upid =
+      context_.storage->mutable_process_table()->Insert({kProcessID});
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
 
@@ -906,7 +911,8 @@ TEST_F(ExportJsonTest, UnfinishedAsyncEvent) {
   const char* kCategory = "cat";
   const char* kName = "name";
 
-  UniquePid upid = context_.storage->AddEmptyProcess(kProcessID);
+  UniquePid upid =
+      context_.storage->mutable_process_table()->Insert({kProcessID});
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
 
@@ -949,7 +955,8 @@ TEST_F(ExportJsonTest, AsyncInstantEvent) {
   const char* kArgName = "arg_name";
   const int kArgValue = 123;
 
-  UniquePid upid = context_.storage->AddEmptyProcess(kProcessID);
+  UniquePid upid =
+      context_.storage->mutable_process_table()->Insert({kProcessID});
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
 
@@ -1010,9 +1017,9 @@ TEST_F(ExportJsonTest, RawEvent) {
 
   TraceStorage* storage = context_.storage.get();
 
-  UniquePid upid = storage->AddEmptyProcess(kProcessID);
-  UniqueTid utid = storage->AddEmptyThread(kThreadID);
-  storage->GetMutableThread(utid)->upid = upid;
+  tables::ThreadTable::Row row(kThreadID);
+  row.upid = context_.storage->mutable_process_table()->Insert({kProcessID});
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert(row);
 
   RowId row_id = storage->mutable_raw_events()->AddRawEvent(
       kTimestamp, storage->InternString("track_event.legacy_event"), /*cpu=*/0,
@@ -1132,9 +1139,9 @@ TEST_F(ExportJsonTest, CpuProfileEvent) {
 
   TraceStorage* storage = context_.storage.get();
 
-  UniquePid upid = storage->AddEmptyProcess(kProcessID);
-  UniqueTid utid = storage->AddEmptyThread(kThreadID);
-  storage->GetMutableThread(utid)->upid = upid;
+  tables::ThreadTable::Row row(kThreadID);
+  row.upid = context_.storage->mutable_process_table()->Insert({kProcessID});
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert(row);
 
   uint32_t module_row_id_1 = storage->mutable_stack_profile_mappings()->Insert(
       {storage->InternString("foo_module_id"), 0, 0, 0, 0, 0,
@@ -1200,7 +1207,7 @@ TEST_F(ExportJsonTest, CpuProfileEvent) {
 }
 
 TEST_F(ExportJsonTest, ArgumentFilter) {
-  UniqueTid utid = context_.storage->AddEmptyThread(0);
+  UniqueTid utid = context_.storage->mutable_thread_table()->Insert({0});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
@@ -1312,7 +1319,8 @@ TEST_F(ExportJsonTest, LabelFilter) {
   const char* kCategory = "cat";
   const char* kName = "name";
 
-  UniqueTid utid = context_.storage->AddEmptyThread(kThreadID);
+  UniqueTid utid =
+      context_.storage->mutable_thread_table()->Insert({kThreadID});
   TrackId track =
       context_.track_tracker->GetOrCreateDescriptorTrackForThread(utid);
   context_.args_tracker->Flush();  // Flush track args.
