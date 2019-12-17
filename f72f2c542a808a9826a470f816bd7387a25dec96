@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d85e208_4a7e204e",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-17T12:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c409305_b5ddf83d",
+      "range": {
+        "startLine": 533,
+        "startChar": 14,
+        "endLine": 533,
+        "endChar": 40
+      },
+      "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0157edd0_9a4e0409",
         "filename": "src/trace_processor/storage_minimal_smoke_test.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b80941b3_93b310c3",
+        "filename": "src/trace_processor/storage_minimal_smoke_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-17T12:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0157edd0_9a4e0409",
+      "range": {
+        "startLine": 53,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +140,30 @@
       "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d095bc9_c8274794",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-17T12:09:28Z",
+      "side": 1,
+      "message": "Renamed to trace_processor_minimal_smoke_test.",
+      "parentUuid": "6eb769e4_791330a4",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "f72f2c542a808a9826a470f816bd7387a25dec96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
