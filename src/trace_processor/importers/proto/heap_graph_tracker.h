@@ -23,6 +23,7 @@
 #include "perfetto/ext/base/optional.h"
 
 #include "protos/perfetto/trace/profiling/heap_graph.pbzero.h"
+#include "src/trace_processor/destructible.h"
 #include "src/trace_processor/importers/proto/heap_graph_walker.h"
 #include "src/trace_processor/trace_processor_context.h"
 #include "src/trace_processor/trace_storage.h"
@@ -32,7 +33,7 @@ namespace trace_processor {
 
 class TraceProcessorContext;
 
-class HeapGraphTracker : public HeapGraphWalker::Delegate {
+class HeapGraphTracker : public HeapGraphWalker::Delegate, public Destructible {
  public:
   struct SourceObject {
     // All ids in this are in the trace iid space, not in the trace processor
@@ -52,7 +53,12 @@ class HeapGraphTracker : public HeapGraphWalker::Delegate {
     std::vector<uint64_t> object_ids;
   };
 
-  explicit HeapGraphTracker(TraceProcessorContext* context);
+  static HeapGraphTracker* GetOrCreate(TraceProcessorContext* context) {
+    if (!context->heap_graph_tracker) {
+      context->heap_graph_tracker.reset(new HeapGraphTracker(context));
+    }
+    return static_cast<HeapGraphTracker*>(context->heap_graph_tracker.get());
+  }
 
   void AddRoot(uint32_t seq_id, UniquePid upid, int64_t ts, SourceRoot root);
   void AddObject(uint32_t seq_id, UniquePid upid, int64_t ts, SourceObject obj);
@@ -87,6 +93,7 @@ class HeapGraphTracker : public HeapGraphWalker::Delegate {
   }
 
  private:
+  explicit HeapGraphTracker(TraceProcessorContext* context);
   struct SequenceState {
     SequenceState(HeapGraphTracker* tracker) : walker(tracker) {}
 
