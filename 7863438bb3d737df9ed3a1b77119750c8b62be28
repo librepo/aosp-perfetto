@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4e0b5a6f_3c05d475",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-17T13:13:32Z",
+      "side": 1,
+      "message": "Can we add a comment about this - I think this is non obvious without some comment.",
+      "parentUuid": "21102682_355d337f",
+      "range": {
+        "startLine": 102,
+        "startChar": 28,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "7863438bb3d737df9ed3a1b77119750c8b62be28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5cba636_d9d8c34f",
         "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
         "patchSetId": 1
