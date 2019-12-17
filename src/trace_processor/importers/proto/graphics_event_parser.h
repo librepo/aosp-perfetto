@@ -19,6 +19,7 @@
 
 #include <vector>
 
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/importers/proto/vulkan_memory_tracker.h"
@@ -70,7 +71,14 @@ class GraphicsEventParser {
 
  private:
   const StringId GetFullStageName(
-      const protos::pbzero::GpuRenderStageEvent_Decoder& event);
+      const protos::pbzero::GpuRenderStageEvent_Decoder& event) const;
+  base::Optional<std::string> FindDebugName(int32_t vk_object_type,
+                                            uint64_t vk_handle) const;
+  void AddVulkanHandleArg(ArgsTracker* args_tracker,
+                          RowId rowId,
+                          StringId key,
+                          int32_t vk_object_type,
+                          uint64_t vk_handle);
 
   TraceProcessorContext* const context_;
   VulkanMemoryTracker vulkan_memory_tracker_;
@@ -79,6 +87,9 @@ class GraphicsEventParser {
   // For GpuRenderStageEvent
   const StringId description_id_;
   const StringId gpu_render_stage_scope_id_;
+  const StringId command_buffer_handle_id_;
+  const StringId render_target_handle_id_;
+  const StringId render_pass_handle_id_;
   std::vector<TrackId> gpu_hw_queue_ids_;
   // Map of stage ID -> pair(stage name, stage description)
   std::vector<std::pair<StringId, StringId>> gpu_render_stage_ids_;
