@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa009f42_63c75ee2",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-17T16:57:34Z",
+      "side": 1,
+      "message": "If I understand correctly this is DFS? I feel like BFS would avoid some worst case situations since DFS will tend to discover the worst possible paths to many nodes (so you\u0027ll have to explore those paths a second time) whereas BFS will tend to discover the shortest path first time.",
+      "revId": "39adace0003e69cb6773f8406eaace9e513b66b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e8e7bf_8305f8d4",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-17T16:57:34Z",
+      "side": 1,
+      "message": "Is this recursion going to by okay in the presence of those linked lists?",
+      "range": {
+        "startLine": 342,
+        "startChar": 6,
+        "endLine": 342,
+        "endChar": 22
+      },
+      "revId": "39adace0003e69cb6773f8406eaace9e513b66b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b7a1668_c25a89f4",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-17T16:57:34Z",
+      "side": 1,
+      "message": "I think this is fine but it is a little hard to reason about, if this was before the recursive call it might be simpler",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 49
+      },
+      "revId": "39adace0003e69cb6773f8406eaace9e513b66b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13943d43_f1ef3125",
+        "filename": "src/trace_processor/importers/proto/heap_graph_walker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-17T16:57:34Z",
+      "side": 1,
+      "message": "nit: these first otherwise you\u0027ll leave 4 bytes to align the pointers",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "39adace0003e69cb6773f8406eaace9e513b66b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
