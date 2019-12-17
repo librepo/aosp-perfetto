@@ -82,6 +82,16 @@ if (enable_perfetto_integration_tests) {
   ]
 }
 
+if (enable_perfetto_trace_processor_json) {
+  executable("trace_processor_minimal_smoke_test") {
+    testonly = true
+    deps = [
+      "src/trace_processor:storage_minimal_smoke_test",
+    ]
+  }
+  all_targets += [ ":trace_processor_minimal_smoke_test" ]
+}
+
 if (enable_perfetto_benchmarks) {
   import("gn/perfetto_benchmarks.gni")
   executable("perfetto_benchmarks") {
