@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "61a51a62_938e2981",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-17T16:10:42Z",
+      "side": 1,
+      "message": "Can we just move the HeapGraphTracker out of the context to become a member variable of HeapGraphModule? Seems to be used only in this .cc file, so should probably be possible?\n\nI guess it depends on whether it\u0027ll be needed by other modules in the future. Lalit, wdyt?",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 208,
+        "endChar": 35
+      },
+      "revId": "c09e703888f463dac77691f9ca5b3c1a218c8295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccb754a3_e71ec950",
         "filename": "src/trace_processor/syscall_tracker.h",
         "patchSetId": 1
@@ -13,6 +36,47 @@
       "writtenOn": "2019-12-17T15:06:30Z",
       "side": 1,
       "message": "I made the constructor private to ensure that the tracker is only created through GetOrCreate().",
+      "revId": "c09e703888f463dac77691f9ca5b3c1a218c8295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d7f5e9_0c03b98c",
+        "filename": "src/trace_processor/syscall_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-17T16:10:42Z",
+      "side": 1,
+      "message": "sgtm! 😊",
+      "parentUuid": "ccb754a3_e71ec950",
+      "revId": "c09e703888f463dac77691f9ca5b3c1a218c8295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5126099_fb820e49",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-17T16:10:42Z",
+      "side": 1,
+      "message": "nit: git cl format should align these two comments (I think)",
+      "range": {
+        "startLine": 73,
+        "startChar": 47,
+        "endLine": 75,
+        "endChar": 73
+      },
       "revId": "c09e703888f463dac77691f9ca5b3c1a218c8295",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
