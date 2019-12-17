@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "251e8c3e_9a3ea007",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-17T12:24:30Z",
+      "side": 1,
+      "message": "nit: .._tests (same for source_set target)",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 48
+      },
+      "revId": "102336c3f75614ce74c1509fbfc3f29224bc644a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
