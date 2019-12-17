@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "5da8a752_0161c7f7",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-17T17:19:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d431925_b6015089",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "962e4108_833dbca6",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -307,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "65996aa9_10a82a36",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-17T17:19:40Z",
+      "side": 1,
+      "message": "Ok, so for ARM32 it does the type conversion.\n\nFor ARM64, is PERF_REG_ARM64_X0 !\u003d unwindstack::ARM64_REG_R0?",
+      "parentUuid": "fc270041_d90aa40e",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 55
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91cf821f_ff1ce676",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -424,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "c86a7b45_22bfe2c8",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-17T17:19:40Z",
+      "side": 1,
+      "message": "OK, sounds fine. Note that libunwindstack headers do leak into event_reader anyway, but either works for me.",
+      "parentUuid": "c96d1b4b_61091dd9",
+      "range": {
+        "startLine": 148,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ef89da5_f77e3acd",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -468,6 +540,30 @@
       "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19753534_b5252d6f",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-17T17:19:40Z",
+      "side": 1,
+      "message": "Me neither, whatever you prefer.",
+      "parentUuid": "108997d1_abad1bf5",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -553,6 +649,30 @@
       "side": 1,
       "message": "I need to test the exact layout that the kernel returns further (hence the TODO). \n\nBased on simpleperf code, I believe you still need to consume the perf_event data as if it were 64-bit.\n\nI didn\u0027t fully follow your latter comment, but do note that we parse ABI_32 as if they were 32 bit as a result of ArchForAbi() \u0026\u0026 ToLibunwindstackRegs().",
       "parentUuid": "63a20c8b_4914c5f6",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 70
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ebad82c_a553edbf",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-17T17:19:40Z",
+      "side": 1,
+      "message": "Please write the prelimary understanding you have (from our Chat) in a comment here, even if it is wrong. Without that context, this is impossible to follow. Feel free to qualify that this might be wrong.",
+      "parentUuid": "e52e8707_74bd8759",
       "range": {
         "startLine": 182,
         "startChar": 0,
