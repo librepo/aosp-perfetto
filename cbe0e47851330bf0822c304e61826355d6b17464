@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90277a94_7510546d",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-18T13:26:27Z",
+      "side": 1,
+      "message": "nit: remove \"SystraceParser::GetOrCreate(context_)-\u003e\" since this calls a method on the same instance (I think?)",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 41
+      },
+      "revId": "cbe0e47851330bf0822c304e61826355d6b17464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408a82e8_320a046b",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-18T13:26:27Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "cbe0e47851330bf0822c304e61826355d6b17464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85492527_34f58e91",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-18T13:26:27Z",
+      "side": 1,
+      "message": "nit: override instead (or don\u0027t even declare it)",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 9
+      },
+      "revId": "cbe0e47851330bf0822c304e61826355d6b17464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
