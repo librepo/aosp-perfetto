@@ -321,8 +321,6 @@ if (enable_perfetto_trace_processor_sqlite) {
       "span_join_operator_table.h",
       "sql_stats_table.cc",
       "sql_stats_table.h",
-      "stack_profile_frame_table.cc",
-      "stack_profile_frame_table.h",
       "stats_table.cc",
       "stats_table.h",
       "storage_columns.cc",
