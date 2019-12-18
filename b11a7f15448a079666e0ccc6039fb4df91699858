@@ -22,6 +22,30 @@
       "revId": "b11a7f15448a079666e0ccc6039fb4df91699858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf6e9ecb_de488c3a",
+        "filename": "src/trace_processor/importers/ftrace/sched_event_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-18T15:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d6b761_b19f1aa0",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "b11a7f15448a079666e0ccc6039fb4df91699858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
