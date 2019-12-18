@@ -96,9 +96,13 @@ MATCHER_P(DoubleEq, exp, "Double matcher that satisfies -Wfloat-equal") {
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 class MockSchedEventTracker : public SchedEventTracker {
  public:
-  MockSchedEventTracker(TraceProcessorContext* context)
-      : SchedEventTracker(context) {}
   virtual ~MockSchedEventTracker() = default;
+  static MockSchedEventTracker* GetOrCreate(TraceProcessorContext* context) {
+    if (!context->sched_tracker) {
+      context->sched_tracker.reset(new MockSchedEventTracker(context));
+    }
+    return static_cast<MockSchedEventTracker*>(context->sched_tracker.get());
+  }
 
   MOCK_METHOD9(PushSchedSwitch,
                void(uint32_t cpu,
@@ -110,6 +114,10 @@ class MockSchedEventTracker : public SchedEventTracker {
                     uint32_t next_pid,
                     base::StringView next_comm,
                     int32_t next_prio));
+
+ private:
+  MockSchedEventTracker(TraceProcessorContext* context)
+      : SchedEventTracker(context) {}
 };
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
 
@@ -232,8 +240,7 @@ class ProtoTraceParserTest : public ::testing::Test {
     event_ = new MockEventTracker(&context_);
     context_.event_tracker.reset(event_);
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
-    sched_ = new MockSchedEventTracker(&context_);
-    context_.sched_tracker.reset(sched_);
+    sched_ = MockSchedEventTracker::GetOrCreate(&context_);
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_FTRACE)
     process_ = new MockProcessTracker(&context_);
     context_.process_tracker.reset(process_);
