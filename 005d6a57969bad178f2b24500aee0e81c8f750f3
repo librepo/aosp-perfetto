@@ -379,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "f5546755_7d97b121",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-18T14:55:09Z",
+      "side": 1,
+      "message": "update: having looked at the x86-64 headers, there\u0027s no way we can go directly from kernel-indexed layout to any of the libunwindstack formats. We\u0027ll have to keep an explicit reassignment/conversion step.",
+      "parentUuid": "f87e25e6_abdaa3ba",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 55
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91cf821f_ff1ce676",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
