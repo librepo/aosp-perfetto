@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "5dbc3c67_1751606a",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-12-18T06:05:02Z",
+      "side": 1,
+      "message": "This line was the trick to reading custom options work. I needed to get an empty message from the DynamicFactory (which has now processed the custom options that extend google.protobuf.FieldOptions at runtime) and then reparse the field into that proto. Otherwise the options show up UnknownField Field because field_desc-\u003eoptions() return a proto that does not know about the new extensions. \n\nI got the reparsing inspiration from protobuf source code (although it\u0027s not about dynamic factory there): https://source.chromium.org/chromium/chromium/src/+/master:third_party/protobuf/src/google/protobuf/descriptor.cc;l\u003d4136",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d91b39ab_89d55440",
         "filename": "src/trace_processor/proto_to_json.cc",
         "patchSetId": 3
