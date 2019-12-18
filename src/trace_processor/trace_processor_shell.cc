@@ -36,6 +36,7 @@
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/trace_processor/read_trace.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/trace_processor/metrics/custom_options.descriptor.h"
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/proto_to_json.h"
 
@@ -310,16 +311,27 @@ util::Status ExtendMetricsProto(const std::string& extend_metrics_proto,
   ErrorPrinter printer;
   google::protobuf::io::Tokenizer tokenizer(&stream, &printer);
 
-  auto* proto = desc_set.add_file();
+  auto* file_desc = desc_set.add_file();
   google::protobuf::compiler::Parser parser;
-  parser.Parse(&tokenizer, proto);
+  parser.Parse(&tokenizer, file_desc);
 
   auto basename_idx = extend_metrics_proto.rfind('/');
   auto basename = basename_idx == std::string::npos
                       ? extend_metrics_proto
                       : extend_metrics_proto.substr(basename_idx + 1);
-  proto->set_name(basename);
-  pool->BuildFile(*proto);
+  file_desc->set_name(basename);
+  pool->BuildFile(*file_desc);
+
+  // TODO: I don't think we need these.
+  // // Get rid of extend google.protobuf.FieldOptions
+  // for (const auto& extension : file_desc->extension()) {
+  //   if (extension.extendee)
+  //     // Trace processor impl cannot process descriptors. Remove them.
+  //     // Use
+  //     //
+  //     https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.repeated_field#RepeatedPtrField.DeleteSubrange.details
+  //     There
+  // }
 
   std::vector<uint8_t> metric_proto;
   metric_proto.resize(static_cast<size_t>(desc_set.ByteSize()));
@@ -368,7 +380,14 @@ int RunMetrics(const std::vector<std::string>& metric_names,
       break;
     }
     case OutputFormat::kJson: {
-      auto out = proto_to_json::MessageToJson(*metrics) + "\n";
+      // We need to instantiate field options from dynamic message factory
+      // because otherwise it does not register out custom extensions to it.
+      const google::protobuf::Message* field_options_prototype =
+          factory.GetPrototype(
+              pool.FindMessageTypeByName("google.protobuf.FieldOptions"));
+      auto out = proto_to_json::MessageToJsonWithAnnotations(
+                     *metrics, field_options_prototype, 0) +
+                 "\n";
       fwrite(out.c_str(), sizeof(char), out.size(), stdout);
       break;
     }
@@ -940,11 +959,20 @@ int TraceProcessorMain(int argc, char** argv) {
   auto t_run_start = base::GetWallTimeNs();
 
   // Descriptor pool used for printing output as textproto.
-  google::protobuf::DescriptorPool pool;
+  google::protobuf::DescriptorPool pool(
+      google::protobuf::DescriptorPool::generated_pool());
   google::protobuf::FileDescriptorSet root_desc_set;
   root_desc_set.ParseFromArray(kMetricsDescriptor.data(),
                                kMetricsDescriptor.size());
   for (const auto& desc : root_desc_set.file()) {
+    pool.BuildFile(desc);
+  }
+
+  // TODO: Turn this into a function and merge with above.
+  google::protobuf::FileDescriptorSet custom_options_desc_set;
+  custom_options_desc_set.ParseFromArray(kCustomOptionsDescriptor.data(),
+                                         kCustomOptionsDescriptor.size());
+  for (const auto& desc : custom_options_desc_set.file()) {
     pool.BuildFile(desc);
   }
 
