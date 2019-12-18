@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a44501d_ffd97ce7",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-18T13:29:21Z",
+      "side": 1,
+      "message": "Doesn\u0027t this go wrong if this is npos? Do we know this is never malformed? If so, please explicitly mention this.",
+      "range": {
+        "startLine": 351,
+        "startChar": 40,
+        "endLine": 351,
+        "endChar": 64
+      },
+      "revId": "9b9ef322f36f90b1a207e3e29ef1554c41654ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9feb305d_409f5c45",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-18T13:29:21Z",
+      "side": 1,
+      "message": "Don\u0027t jinx it.",
+      "range": {
+        "startLine": 353,
+        "startChar": 19,
+        "endLine": 353,
+        "endChar": 41
+      },
+      "revId": "9b9ef322f36f90b1a207e3e29ef1554c41654ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
