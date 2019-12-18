@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d748af65_7a70813b",
+        "filename": "src/profiling/symbolizer/symbolize_database.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-18T18:01:39Z",
+      "side": 1,
+      "message": "Considering that all users always memcpy this, maybe it\u0027s worth just making this unique_ptr + size?",
+      "range": {
+        "startLine": 36,
+        "startChar": 42,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "6cc8b1d8361ca6ea71289442560739370c098494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
