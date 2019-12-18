@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e46b4cd_a05f04c3",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-18T15:02:49Z",
+      "side": 1,
+      "message": "nit: user register format?",
+      "range": {
+        "startLine": 99,
+        "startChar": 68,
+        "endLine": 99,
+        "endChar": 80
+      },
+      "revId": "703bcab9106cd475d024e3c89825d43129db8e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8f16ed_e39cbf55",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-18T15:02:49Z",
+      "side": 1,
+      "message": "As discussed, I think I would rather an explicit reassignment here as well, as it makes fewer assumptions about the two layouts. Feel free to not do this right now.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 58
+      },
+      "revId": "703bcab9106cd475d024e3c89825d43129db8e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
