@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e533740_94e733ce",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-12-18T15:21:26Z",
+      "side": 1,
+      "message": "Instead of breaking normal form 1, IMO the debug marker and the handle should be separate columns. Let the clients/UI do the formatting.",
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1648ff2_10182313",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-12-18T15:21:26Z",
+      "side": 1,
+      "message": "We want to use these handles to resolve mappings. GAPID will have to tease these things apart again. Let\u0027s make them separate columns instead.",
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a1edbf8_2ac8dc57",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1078923
+      },
+      "writtenOn": "2019-12-18T15:21:26Z",
+      "side": 1,
+      "message": "Why not put these fields into the slice table?",
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
