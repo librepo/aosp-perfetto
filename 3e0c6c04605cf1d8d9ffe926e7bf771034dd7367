@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "622b7f3b_2dc9fa29",
+        "filename": "src/trace_processor/importers/ftrace/sched_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-18T13:23:12Z",
+      "side": 1,
+      "message": "nit: ~SchedEventTracker() override;",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "3e0c6c04605cf1d8d9ffe926e7bf771034dd7367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926653ee_3993c2b4",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-18T13:23:12Z",
+      "side": 1,
+      "message": "override please (or remove?)",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "3e0c6c04605cf1d8d9ffe926e7bf771034dd7367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04296dba_0322270d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-18T13:23:12Z",
+      "side": 1,
+      "message": "Do we need this really? Since it\u0027s only created once in the test, just keeping the constructor as it was before should work here too I think",
+      "range": {
+        "startLine": 100,
+        "startChar": 32,
+        "endLine": 100,
+        "endChar": 43
+      },
+      "revId": "3e0c6c04605cf1d8d9ffe926e7bf771034dd7367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8844619c_00b64df1",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-18T13:23:12Z",
+      "side": 1,
+      "message": "nit: either remove this period or add one below",
+      "range": {
+        "startLine": 72,
+        "startChar": 67,
+        "endLine": 72,
+        "endChar": 68
+      },
+      "revId": "3e0c6c04605cf1d8d9ffe926e7bf771034dd7367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
