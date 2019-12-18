@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2bf78b72_fbf52fd3",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2019-12-18T12:07:58Z",
+      "side": 1,
+      "message": "nit: Prior to this we\u0027ve used CamelCase fro this https://cs.corp.google.com/android/external/perfetto/include/perfetto/ext/base/utils.h?type\u003dcs\u0026q\u003dFreeDe+f:perfetto+p:android\u0026g\u003d0\u0026l\u003d68",
+      "revId": "666d4e6b9c08cddc1fec643d637a1ee3599ff8f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "697c036d_5d925243",
         "filename": "src/trace_processor/trace_processor_shell.cc",
         "patchSetId": 1
