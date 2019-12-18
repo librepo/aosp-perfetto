@@ -1079,11 +1079,12 @@ class TraceStorage {
   tables::HeapProfileAllocationTable* mutable_heap_profile_allocation_table() {
     return &heap_profile_allocation_table_;
   }
-  const CpuProfileStackSamples& cpu_profile_stack_samples() const {
-    return cpu_profile_stack_samples_;
+  const tables::CpuProfileStackSampleTable& cpu_profile_stack_sample_table()
+      const {
+    return cpu_profile_stack_sample_table_;
   }
-  CpuProfileStackSamples* mutable_cpu_profile_stack_samples() {
-    return &cpu_profile_stack_samples_;
+  tables::CpuProfileStackSampleTable* mutable_cpu_profile_stack_sample_table() {
+    return &cpu_profile_stack_sample_table_;
   }
 
   const tables::SymbolTable& symbol_table() const { return symbol_table_; }
@@ -1236,7 +1237,8 @@ class TraceStorage {
                                                                   nullptr};
   tables::HeapProfileAllocationTable heap_profile_allocation_table_{
       &string_pool_, nullptr};
-  CpuProfileStackSamples cpu_profile_stack_samples_;
+  tables::CpuProfileStackSampleTable cpu_profile_stack_sample_table_{
+      &string_pool_, nullptr};
 
   // Symbol tables (mappings from frames to symbol names)
   tables::SymbolTable symbol_table_{&string_pool_, nullptr};
