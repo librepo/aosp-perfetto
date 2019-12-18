@@ -22,6 +22,30 @@
       "revId": "7cd5ef6468e8a4cec8aadcf99d44d92b030a502c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d44c783_3844f6dd",
+        "filename": "src/profiling/symbolizer/symbolize_database.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2019-12-18T13:48:41Z",
+      "side": 1,
+      "message": "Can we change this in a follow up? This is just moved code.",
+      "parentUuid": "981d8ee0_0e767446",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "7cd5ef6468e8a4cec8aadcf99d44d92b030a502c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
