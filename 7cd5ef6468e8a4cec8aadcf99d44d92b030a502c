@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981d8ee0_0e767446",
+        "filename": "src/profiling/symbolizer/symbolize_database.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-18T13:28:15Z",
+      "side": 1,
+      "message": "This should probably be a uint8* and size_t to make it a bit more explicit that this is a proto.\n\nAlternatively, we could just pass a vector directly which would save a copy from the user of this data.",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "7cd5ef6468e8a4cec8aadcf99d44d92b030a502c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
