@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "f87e25e6_abdaa3ba",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-18T14:40:09Z",
+      "side": 1,
+      "message": "(sorry, missed this thread originally, and my reply is very rambly as I don\u0027t have a strong position on the current approach, but also don\u0027t see easy simplifications)\n\nraw_regs is in the format that we define ourselves here (array indexed by the kernel UAPI enums). I don\u0027t think either of unwindstack\u0027s representations are exactly the kernel uapi layout. At least for both MachineArm64.h \u0026 UserArm64.h, they define the pstate register, while the kernel header doesn\u0027t (so the register count is different, even though one is a prefix of the other).\n\nSo I\u0027m mildly of the opinion that the explicit conversion step from an \"untyped\" kernel-indexed layout to one of the libunwindstack\u0027s representations is clearer, if the alternative is trying to parse directly from the perf sample into a libunwindstack register format (also I think that\u0027d require a discriminated union).\n\nWRT using libunwindstack\u0027s MachineArm64.h vs UserArm64.h style intermediate representation. I went with the user struct since it\u0027s fully defined in that header (machine header has only enums, and the specifics of the raw layout are more hidden in libunwindstack\u0027s sources).",
+      "parentUuid": "65996aa9_10a82a36",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 55
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91cf821f_ff1ce676",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 5
@@ -508,6 +532,30 @@
       "side": 1,
       "message": "OK, sounds fine. Note that libunwindstack headers do leak into event_reader anyway, but either works for me.",
       "parentUuid": "c96d1b4b_61091dd9",
+      "range": {
+        "startLine": 148,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acb7a89e_3bf026c6",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-18T14:40:09Z",
+      "side": 1,
+      "message": "Noted, I\u0027m treating this as a minor point as I expect quite a few changes here as we flesh out the rest of the unwinding.",
+      "parentUuid": "c86a7b45_22bfe2c8",
       "range": {
         "startLine": 148,
         "startChar": 9,
@@ -697,6 +745,30 @@
       "side": 1,
       "message": "Please write the prelimary understanding you have (from our Chat) in a comment here, even if it is wrong. Without that context, this is impossible to follow. Feel free to qualify that this might be wrong.",
       "parentUuid": "e52e8707_74bd8759",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 70
+      },
+      "revId": "005d6a57969bad178f2b24500aee0e81c8f750f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad3d2e6_a7ff1672",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2019-12-18T14:40:09Z",
+      "side": 1,
+      "message": "Done. Now referencing the doc from yesterday\u0027s chat. PTAL.\n\nStill handwaving the fact that the kernel doesn\u0027t adjust any of the registers, and don\u0027t have an unambiguous reference for the PC mapping though.",
+      "parentUuid": "3ebad82c_a553edbf",
       "range": {
         "startLine": 182,
         "startChar": 0,
