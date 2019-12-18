@@ -316,7 +316,6 @@ if (enable_perfetto_trace_processor_sqlite) {
       "read_trace.cc",
       "row_iterators.cc",
       "row_iterators.h",
-      "sched_slice_table.h",
       "span_join_operator_table.cc",
       "span_join_operator_table.h",
       "sql_stats_table.cc",
@@ -353,9 +352,6 @@ if (enable_perfetto_trace_processor_sqlite) {
     public_deps = [
       "../../include/perfetto/trace_processor",
     ]
-    if (enable_perfetto_trace_processor_ftrace) {
-      sources += [ "sched_slice_table.cc" ]
-    }
     if (enable_perfetto_trace_processor_metrics) {
       deps += [
         "../../protos/perfetto/metrics:zero",
@@ -470,10 +466,7 @@ perfetto_unittest_source_set("unittests") {
     }
   }
   if (enable_perfetto_trace_processor_ftrace) {
-    sources += [
-      "ftrace_utils_unittest.cc",
-      "sched_slice_table_unittest.cc",
-    ]
+    sources += [ "ftrace_utils_unittest.cc" ]
   }
   if (enable_perfetto_trace_processor_fuchsia) {
     sources += [ "importers/fuchsia/fuchsia_trace_utils_unittest.cc" ]
