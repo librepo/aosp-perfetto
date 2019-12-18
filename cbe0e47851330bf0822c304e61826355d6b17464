@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f674c71_61e4cc26",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-18T13:53:50Z",
+      "side": 1,
+      "message": "I agree, there should be only one instance of SystraceParser, so there\u0027s no reason to look for it in the context here.",
+      "parentUuid": "90277a94_7510546d",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 41
+      },
+      "revId": "cbe0e47851330bf0822c304e61826355d6b17464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "408a82e8_320a046b",
         "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fe0c5a79_a90ace67",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-18T13:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "408a82e8_320a046b",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "cbe0e47851330bf0822c304e61826355d6b17464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85492527_34f58e91",
         "filename": "src/trace_processor/importers/systrace/systrace_parser.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "cbe0e47851330bf0822c304e61826355d6b17464",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9886a104_ff94cc63",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2019-12-18T13:53:50Z",
+      "side": 1,
+      "message": "If I don\u0027t declare it, the compiler complains that there are no out-of-line virtual methods.",
+      "parentUuid": "85492527_34f58e91",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 9
+      },
+      "revId": "cbe0e47851330bf0822c304e61826355d6b17464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
