@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca026ddb_fdb3fcb6",
+        "filename": "src/trace_processor/importers/proto/track_event.descriptor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-12-18T05:58:11Z",
+      "side": 1,
+      "message": "Not sure why these descriptor hashes changed. Do I have an old version of protoc?",
+      "revId": "a9d7bb30d0412408075b4d42108e128c4426a43d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

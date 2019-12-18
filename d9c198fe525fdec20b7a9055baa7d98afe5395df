@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5394ce4b_69053164",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-12-18T05:58:11Z",
+      "side": 1,
+      "message": "If this is too big/hard-to-understand lmk, I can try to break it up into smaller pieces.",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91b39ab_89d55440",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-12-18T05:58:11Z",
+      "side": 1,
+      "message": "clang-format did this.",
+      "range": {
+        "startLine": 252,
+        "startChar": 58,
+        "endLine": 252,
+        "endChar": 62
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb3e159c_de7ea249",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-12-18T05:58:11Z",
+      "side": 1,
+      "message": "Should I guard adding annotations to json behind a flag? It can add bloat to json otherwise for people who don\u0027t need them.",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925e1d77_5250c5a0",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-12-18T05:58:11Z",
+      "side": 1,
+      "message": "If I do this then I don\u0027t have to copy over google/protobuf/descriptor.proto to perfetto/protos. That descriptor.proto is only used by tools/gen_binary_descriptor. Let me know if copying over the proto would be a better option.",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

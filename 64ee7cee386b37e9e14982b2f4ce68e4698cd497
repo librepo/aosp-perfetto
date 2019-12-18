@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b90bac68_cbca9cff",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2019-12-18T05:58:11Z",
+      "side": 0,
+      "message": "All the lite runtimes had to be removed because google.protobuf.descriptor.proto is now involved in the descriptor pool, which is a non-lite-runtime proto.",
+      "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
