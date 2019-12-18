@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "697c036d_5d925243",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1272943
+      },
+      "writtenOn": "2019-12-18T11:47:40Z",
+      "side": 1,
+      "message": "Does this mean in one path of the IFDEF this type is std::unique_ptr\u003cchar, line_deleter\u003e and in the other it is std::unique_ptr\u003cchar\u003e?",
+      "range": {
+        "startLine": 451,
+        "startChar": 4,
+        "endLine": 451,
+        "endChar": 8
+      },
+      "revId": "666d4e6b9c08cddc1fec643d637a1ee3599ff8f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
