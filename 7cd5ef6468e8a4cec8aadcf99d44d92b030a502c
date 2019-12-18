@@ -46,6 +46,30 @@
       "revId": "7cd5ef6468e8a4cec8aadcf99d44d92b030a502c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3cd150_e6b3c8e8",
+        "filename": "src/profiling/symbolizer/symbolize_database.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-18T13:49:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d44c783_3844f6dd",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "7cd5ef6468e8a4cec8aadcf99d44d92b030a502c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
