@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43265c99_4b5050c3",
+        "filename": "protos/perfetto/metrics/android/cpu_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-18T21:12:55Z",
+      "side": 1,
+      "message": "nit: for this breakdown",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "f212f62fa9627231dc2a894776e67136cd438e51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2668cbe_ae1f3647",
+        "filename": "test/metrics/android_startup_cpu.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-18T21:12:55Z",
+      "side": 1,
+      "message": "nit: maybe add the fingerprint to the test?",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "f212f62fa9627231dc2a894776e67136cd438e51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
