@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ef4d04da_6ef1fb37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-12-19T10:37:58Z",
+      "side": 1,
+      "message": "Could you please add more details in the description about what are added in this patch?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642bb153_93bc7dc7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-12-19T10:37:58Z",
+      "side": 1,
+      "message": "Could you please include these fields into the slice table? In device validation we will need to enforce these fields.",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 77
+      },
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e533740_94e733ce",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 2
@@ -47,6 +93,24 @@
       "writtenOn": "2019-12-18T15:21:26Z",
       "side": 1,
       "message": "Why not put these fields into the slice table?",
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ee29c6_c30dd37b",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2019-12-19T10:37:58Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5a1edbf8_2ac8dc57",
       "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
