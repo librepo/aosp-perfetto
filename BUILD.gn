@@ -264,3 +264,10 @@ if (build_with_chromium) {
     }
   }
 }
+
+executable("kallsyms") {
+  deps = [
+    "gn:default_deps",
+    "src/traced/probes/kallsyms",
+  ]
+}
