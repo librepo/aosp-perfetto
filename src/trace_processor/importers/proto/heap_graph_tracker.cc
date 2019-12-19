@@ -206,11 +206,11 @@ void HeapGraphTracker::WriteFlamegraph(
     int32_t parent_id,
     uint32_t depth,
     uint32_t mapping_id) {
-  TraceStorage::StackProfileFrames::Row row{};
-  row.name_id = StringId(static_cast<uint32_t>(path.class_name));
-  row.mapping_row = mapping_id;
+  tables::StackProfileFrameTable::Row row{};
+  row.name = StringId(static_cast<uint32_t>(path.class_name));
+  row.mapping = mapping_id;
   int32_t frame_id = static_cast<int32_t>(
-      context_->storage->mutable_stack_profile_frames()->Insert(row));
+      context_->storage->mutable_stack_profile_frame_table()->Insert(row));
 
   parent_id = static_cast<int32_t>(
       context_->storage->mutable_stack_profile_callsite_table()->Insert(
