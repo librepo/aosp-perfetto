@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5422a742_0e5e590e",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-19T11:27:43Z",
+      "side": 1,
+      "message": "Let\u0027s also move FtraceModuleImpl out of ftrace_module.h into a new header ftrace_module_impl.h - Then we can remove a bunch of ftrace related headers from storage_minimal (everything other than ftrace_module.h from importers/ftrace/ should go into storage_full).",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "2c8c67a04e148eb82da27e2b13065950280c548d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15d9756_5486c202",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-19T11:27:43Z",
+      "side": 1,
+      "message": "while this may build right now, it\u0027ll probably complain on chromium UBSAN again, because this method is possibly called from ProtoTraceParser even though the virtual table for this class won\u0027t be emitted in minimal builds.\n\nI think what we had here before made more sense, i.e. having a base class that defines the virtual method with an empty impl.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "2c8c67a04e148eb82da27e2b13065950280c548d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
