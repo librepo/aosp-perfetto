@@ -31,13 +31,7 @@ namespace trace_processor {
 
 class FtraceModule : public ProtoImporterModule {
  public:
-  virtual void ParseFtracePacket(uint32_t cpu,
-                                 const TimestampedTracePiece& ttp);
-};
-
-class FtraceModuleImpl : public FtraceModule {
- public:
-  FtraceModuleImpl(TraceProcessorContext* context);
+  FtraceModule(TraceProcessorContext* context);
 
   ModuleResult TokenizePacket(
       const protos::pbzero::TracePacket::Decoder& decoder,
@@ -50,8 +44,8 @@ class FtraceModuleImpl : public FtraceModule {
                    const TimestampedTracePiece&,
                    uint32_t field_id) override;
 
-  void ParseFtracePacket(uint32_t cpu,
-                         const TimestampedTracePiece& ttp) override;
+  virtual void ParseFtracePacket(uint32_t cpu,
+                                 const TimestampedTracePiece& ttp);
 
  private:
   FtraceTokenizer tokenizer_;
