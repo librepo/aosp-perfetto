@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "848c70c8_714c494b",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-19T12:48:32Z",
+      "side": 1,
+      "message": "can this one move into storage_full too?",
+      "range": {
+        "startLine": 115,
+        "startChar": 24,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "a607d9a1677a3c20a5ea496846645e20068d26f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
