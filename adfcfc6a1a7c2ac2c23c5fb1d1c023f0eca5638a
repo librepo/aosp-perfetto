@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b257b3a9_66c13a70",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-19T13:00:09Z",
+      "side": 1,
+      "message": "nit: add a comment explaining what\u0027s happening here.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "adfcfc6a1a7c2ac2c23c5fb1d1c023f0eca5638a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
