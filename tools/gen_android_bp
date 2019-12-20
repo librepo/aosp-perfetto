@@ -459,7 +459,7 @@ def label_to_module_name(label):
 
 def is_supported_source_file(name):
   """Returns True if |name| can appear in a 'srcs' list."""
-  return os.path.splitext(name)[1] in ['.c', '.cc', '.proto']
+  return os.path.splitext(name)[1] in ['.c', '.cc']
 
 
 def create_proto_modules(blueprint, gn, target):
@@ -481,6 +481,16 @@ def create_proto_modules(blueprint, gn, target):
   cpp_out_dir = '$(genDir)/%s/' % tree_path
   cmd = ['mkdir -p %s &&' % cpp_out_dir, '$(location aprotoc)']
 
+  def get_sources_label(target_name):
+    return re.sub('_(lite|zero|cpp|ipc)$', '',
+                  label_to_module_name(target_name)) + '_protos'
+
+  filegroup_module_name = get_sources_label(target.name)
+  filegroup_module = Module('filegroup', filegroup_module_name, target.name)
+  filegroup_module.srcs.update(
+      gn_utils.label_to_path(src) for src in target.sources)
+  blueprint.add_module(filegroup_module)
+
   # We create two genrules for each proto target: one for the headers and
   # another for the sources. This is because the module that depends on the
   # generated files needs to declare two different types of dependencies --
@@ -489,14 +499,13 @@ def create_proto_modules(blueprint, gn, target):
   source_module_name = label_to_module_name(target.name) + '_gen'
   source_module = Module('genrule', source_module_name, target.name)
   blueprint.add_module(source_module)
-  source_module.srcs.update(
-      gn_utils.label_to_path(src) for src in target.sources)
+  source_module.srcs.add(':' + filegroup_module_name)
   tools = {'aprotoc'}
 
   header_module = Module('genrule', source_module_name + '_headers',
                          target.name)
   blueprint.add_module(header_module)
-  header_module.srcs = set(source_module.srcs)
+  header_module.srcs.add(':' + filegroup_module_name)
 
   # TODO(primiano): at some point we should remove this. This was introduced
   # by aosp/1108421 when adding "protos/" to .proto include paths, in order to
@@ -546,10 +555,10 @@ def create_proto_modules(blueprint, gn, target):
   for sfx in suffixes:
     source_module.out.update('%s/%s' %
                              (tree_path, src.replace('.proto', '.%s.cc' % sfx))
-                             for src in source_module.srcs)
+                             for src in filegroup_module.srcs)
     header_module.out.update('%s/%s' %
                              (tree_path, src.replace('.proto', '.%s.h' % sfx))
-                             for src in header_module.srcs)
+                             for src in filegroup_module.srcs)
   return source_module
 
 

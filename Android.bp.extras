@@ -29,6 +29,17 @@ java_library_host {
   ],
 }
 
+java_library_host {
+  name: "perfetto_metrics-full",
+  proto: {
+      type: "full",
+  },
+  srcs: [
+    ":perfetto_protos_perfetto_metrics_protos",
+    ":perfetto_protos_perfetto_metrics_android_protos",
+  ],
+}
+
 // This sample target shows how to use the perfetto client API from within the
 // Android tree.
 cc_binary {

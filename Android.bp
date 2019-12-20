@@ -1208,16 +1208,7 @@ cc_test {
 genrule {
   name: "perfetto_protos_perfetto_common_cpp_gen",
   srcs: [
-    "protos/perfetto/common/android_log_constants.proto",
-    "protos/perfetto/common/commit_data_request.proto",
-    "protos/perfetto/common/data_source_descriptor.proto",
-    "protos/perfetto/common/descriptor.proto",
-    "protos/perfetto/common/gpu_counter_descriptor.proto",
-    "protos/perfetto/common/observable_events.proto",
-    "protos/perfetto/common/sys_stats_counters.proto",
-    "protos/perfetto/common/trace_stats.proto",
-    "protos/perfetto/common/tracing_service_state.proto",
-    "protos/perfetto/common/track_event_descriptor.proto",
+    ":perfetto_protos_perfetto_common_protos",
   ],
   tools: [
     "aprotoc",
@@ -1242,16 +1233,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_common_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/common/android_log_constants.proto",
-    "protos/perfetto/common/commit_data_request.proto",
-    "protos/perfetto/common/data_source_descriptor.proto",
-    "protos/perfetto/common/descriptor.proto",
-    "protos/perfetto/common/gpu_counter_descriptor.proto",
-    "protos/perfetto/common/observable_events.proto",
-    "protos/perfetto/common/sys_stats_counters.proto",
-    "protos/perfetto/common/trace_stats.proto",
-    "protos/perfetto/common/tracing_service_state.proto",
-    "protos/perfetto/common/track_event_descriptor.proto",
+    ":perfetto_protos_perfetto_common_protos",
   ],
   tools: [
     "aprotoc",
@@ -1280,16 +1262,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_common_lite_gen",
   srcs: [
-    "protos/perfetto/common/android_log_constants.proto",
-    "protos/perfetto/common/commit_data_request.proto",
-    "protos/perfetto/common/data_source_descriptor.proto",
-    "protos/perfetto/common/descriptor.proto",
-    "protos/perfetto/common/gpu_counter_descriptor.proto",
-    "protos/perfetto/common/observable_events.proto",
-    "protos/perfetto/common/sys_stats_counters.proto",
-    "protos/perfetto/common/trace_stats.proto",
-    "protos/perfetto/common/tracing_service_state.proto",
-    "protos/perfetto/common/track_event_descriptor.proto",
+    ":perfetto_protos_perfetto_common_protos",
   ],
   tools: [
     "aprotoc",
@@ -1313,16 +1286,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_common_lite_gen_headers",
   srcs: [
-    "protos/perfetto/common/android_log_constants.proto",
-    "protos/perfetto/common/commit_data_request.proto",
-    "protos/perfetto/common/data_source_descriptor.proto",
-    "protos/perfetto/common/descriptor.proto",
-    "protos/perfetto/common/gpu_counter_descriptor.proto",
-    "protos/perfetto/common/observable_events.proto",
-    "protos/perfetto/common/sys_stats_counters.proto",
-    "protos/perfetto/common/trace_stats.proto",
-    "protos/perfetto/common/tracing_service_state.proto",
-    "protos/perfetto/common/track_event_descriptor.proto",
+    ":perfetto_protos_perfetto_common_protos",
   ],
   tools: [
     "aprotoc",
@@ -1347,8 +1311,8 @@ genrule {
 }
 
 // GN: //protos/perfetto/common:zero
-genrule {
-  name: "perfetto_protos_perfetto_common_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_common_protos",
   srcs: [
     "protos/perfetto/common/android_log_constants.proto",
     "protos/perfetto/common/commit_data_request.proto",
@@ -1360,6 +1324,14 @@ genrule {
     "protos/perfetto/common/trace_stats.proto",
     "protos/perfetto/common/tracing_service_state.proto",
     "protos/perfetto/common/track_event_descriptor.proto",
+  ],
+}
+
+// GN: //protos/perfetto/common:zero
+genrule {
+  name: "perfetto_protos_perfetto_common_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_common_protos",
   ],
   tools: [
     "aprotoc",
@@ -1384,16 +1356,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_common_zero_gen_headers",
   srcs: [
-    "protos/perfetto/common/android_log_constants.proto",
-    "protos/perfetto/common/commit_data_request.proto",
-    "protos/perfetto/common/data_source_descriptor.proto",
-    "protos/perfetto/common/descriptor.proto",
-    "protos/perfetto/common/gpu_counter_descriptor.proto",
-    "protos/perfetto/common/observable_events.proto",
-    "protos/perfetto/common/sys_stats_counters.proto",
-    "protos/perfetto/common/trace_stats.proto",
-    "protos/perfetto/common/tracing_service_state.proto",
-    "protos/perfetto/common/track_event_descriptor.proto",
+    ":perfetto_protos_perfetto_common_protos",
   ],
   tools: [
     "aprotoc",
@@ -1422,8 +1385,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_android_cpp_gen",
   srcs: [
-    "protos/perfetto/config/android/android_log_config.proto",
-    "protos/perfetto/config/android/packages_list_config.proto",
+    ":perfetto_protos_perfetto_config_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -1440,8 +1402,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_android_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/android/android_log_config.proto",
-    "protos/perfetto/config/android/packages_list_config.proto",
+    ":perfetto_protos_perfetto_config_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -1462,8 +1423,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_android_lite_gen",
   srcs: [
-    "protos/perfetto/config/android/android_log_config.proto",
-    "protos/perfetto/config/android/packages_list_config.proto",
+    ":perfetto_protos_perfetto_config_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -1479,8 +1439,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_android_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/android/android_log_config.proto",
-    "protos/perfetto/config/android/packages_list_config.proto",
+    ":perfetto_protos_perfetto_config_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -1497,11 +1456,19 @@ genrule {
 }
 
 // GN: //protos/perfetto/config/android:zero
-genrule {
-  name: "perfetto_protos_perfetto_config_android_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_config_android_protos",
   srcs: [
     "protos/perfetto/config/android/android_log_config.proto",
     "protos/perfetto/config/android/packages_list_config.proto",
+  ],
+}
+
+// GN: //protos/perfetto/config/android:zero
+genrule {
+  name: "perfetto_protos_perfetto_config_android_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_config_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -1518,8 +1485,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_android_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/android/android_log_config.proto",
-    "protos/perfetto/config/android/packages_list_config.proto",
+    ":perfetto_protos_perfetto_config_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -1540,10 +1506,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_cpp_gen",
   srcs: [
-    "protos/perfetto/config/chrome/chrome_config.proto",
-    "protos/perfetto/config/data_source_config.proto",
-    "protos/perfetto/config/test_config.proto",
-    "protos/perfetto/config/trace_config.proto",
+    ":perfetto_protos_perfetto_config_protos",
   ],
   tools: [
     "aprotoc",
@@ -1562,10 +1525,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/chrome/chrome_config.proto",
-    "protos/perfetto/config/data_source_config.proto",
-    "protos/perfetto/config/test_config.proto",
-    "protos/perfetto/config/trace_config.proto",
+    ":perfetto_protos_perfetto_config_protos",
   ],
   tools: [
     "aprotoc",
@@ -1588,7 +1548,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_ftrace_cpp_gen",
   srcs: [
-    "protos/perfetto/config/ftrace/ftrace_config.proto",
+    ":perfetto_protos_perfetto_config_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -1604,7 +1564,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_ftrace_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/ftrace/ftrace_config.proto",
+    ":perfetto_protos_perfetto_config_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -1624,7 +1584,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_ftrace_lite_gen",
   srcs: [
-    "protos/perfetto/config/ftrace/ftrace_config.proto",
+    ":perfetto_protos_perfetto_config_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -1639,7 +1599,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_ftrace_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/ftrace/ftrace_config.proto",
+    ":perfetto_protos_perfetto_config_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -1655,10 +1615,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/config/ftrace:zero
+filegroup {
+  name: "perfetto_protos_perfetto_config_ftrace_protos",
+  srcs: [
+    "protos/perfetto/config/ftrace/ftrace_config.proto",
+  ],
+}
+
+// GN: //protos/perfetto/config/ftrace:zero
 genrule {
   name: "perfetto_protos_perfetto_config_ftrace_zero_gen",
   srcs: [
-    "protos/perfetto/config/ftrace/ftrace_config.proto",
+    ":perfetto_protos_perfetto_config_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -1674,7 +1642,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_ftrace_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/ftrace/ftrace_config.proto",
+    ":perfetto_protos_perfetto_config_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -1694,8 +1662,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_gpu_cpp_gen",
   srcs: [
-    "protos/perfetto/config/gpu/gpu_counter_config.proto",
-    "protos/perfetto/config/gpu/vulkan_memory_config.proto",
+    ":perfetto_protos_perfetto_config_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -1712,8 +1679,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_gpu_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/gpu/gpu_counter_config.proto",
-    "protos/perfetto/config/gpu/vulkan_memory_config.proto",
+    ":perfetto_protos_perfetto_config_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -1734,8 +1700,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_gpu_lite_gen",
   srcs: [
-    "protos/perfetto/config/gpu/gpu_counter_config.proto",
-    "protos/perfetto/config/gpu/vulkan_memory_config.proto",
+    ":perfetto_protos_perfetto_config_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -1751,8 +1716,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_gpu_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/gpu/gpu_counter_config.proto",
-    "protos/perfetto/config/gpu/vulkan_memory_config.proto",
+    ":perfetto_protos_perfetto_config_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -1769,11 +1733,19 @@ genrule {
 }
 
 // GN: //protos/perfetto/config/gpu:zero
-genrule {
-  name: "perfetto_protos_perfetto_config_gpu_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_config_gpu_protos",
   srcs: [
     "protos/perfetto/config/gpu/gpu_counter_config.proto",
     "protos/perfetto/config/gpu/vulkan_memory_config.proto",
+  ],
+}
+
+// GN: //protos/perfetto/config/gpu:zero
+genrule {
+  name: "perfetto_protos_perfetto_config_gpu_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_config_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -1790,8 +1762,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_gpu_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/gpu/gpu_counter_config.proto",
-    "protos/perfetto/config/gpu/vulkan_memory_config.proto",
+    ":perfetto_protos_perfetto_config_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -1812,7 +1783,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_inode_file_cpp_gen",
   srcs: [
-    "protos/perfetto/config/inode_file/inode_file_config.proto",
+    ":perfetto_protos_perfetto_config_inode_file_protos",
   ],
   tools: [
     "aprotoc",
@@ -1828,7 +1799,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_inode_file_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/inode_file/inode_file_config.proto",
+    ":perfetto_protos_perfetto_config_inode_file_protos",
   ],
   tools: [
     "aprotoc",
@@ -1848,7 +1819,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_inode_file_lite_gen",
   srcs: [
-    "protos/perfetto/config/inode_file/inode_file_config.proto",
+    ":perfetto_protos_perfetto_config_inode_file_protos",
   ],
   tools: [
     "aprotoc",
@@ -1863,7 +1834,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_inode_file_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/inode_file/inode_file_config.proto",
+    ":perfetto_protos_perfetto_config_inode_file_protos",
   ],
   tools: [
     "aprotoc",
@@ -1879,10 +1850,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/config/inode_file:zero
+filegroup {
+  name: "perfetto_protos_perfetto_config_inode_file_protos",
+  srcs: [
+    "protos/perfetto/config/inode_file/inode_file_config.proto",
+  ],
+}
+
+// GN: //protos/perfetto/config/inode_file:zero
 genrule {
   name: "perfetto_protos_perfetto_config_inode_file_zero_gen",
   srcs: [
-    "protos/perfetto/config/inode_file/inode_file_config.proto",
+    ":perfetto_protos_perfetto_config_inode_file_protos",
   ],
   tools: [
     "aprotoc",
@@ -1898,7 +1877,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_inode_file_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/inode_file/inode_file_config.proto",
+    ":perfetto_protos_perfetto_config_inode_file_protos",
   ],
   tools: [
     "aprotoc",
@@ -1918,10 +1897,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_lite_gen",
   srcs: [
-    "protos/perfetto/config/chrome/chrome_config.proto",
-    "protos/perfetto/config/data_source_config.proto",
-    "protos/perfetto/config/test_config.proto",
-    "protos/perfetto/config/trace_config.proto",
+    ":perfetto_protos_perfetto_config_protos",
   ],
   tools: [
     "aprotoc",
@@ -1939,10 +1915,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/chrome/chrome_config.proto",
-    "protos/perfetto/config/data_source_config.proto",
-    "protos/perfetto/config/test_config.proto",
-    "protos/perfetto/config/trace_config.proto",
+    ":perfetto_protos_perfetto_config_protos",
   ],
   tools: [
     "aprotoc",
@@ -1964,7 +1937,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_power_cpp_gen",
   srcs: [
-    "protos/perfetto/config/power/android_power_config.proto",
+    ":perfetto_protos_perfetto_config_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -1980,7 +1953,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_power_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/power/android_power_config.proto",
+    ":perfetto_protos_perfetto_config_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -2000,7 +1973,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_power_lite_gen",
   srcs: [
-    "protos/perfetto/config/power/android_power_config.proto",
+    ":perfetto_protos_perfetto_config_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -2015,7 +1988,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_power_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/power/android_power_config.proto",
+    ":perfetto_protos_perfetto_config_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -2031,10 +2004,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/config/power:zero
+filegroup {
+  name: "perfetto_protos_perfetto_config_power_protos",
+  srcs: [
+    "protos/perfetto/config/power/android_power_config.proto",
+  ],
+}
+
+// GN: //protos/perfetto/config/power:zero
 genrule {
   name: "perfetto_protos_perfetto_config_power_zero_gen",
   srcs: [
-    "protos/perfetto/config/power/android_power_config.proto",
+    ":perfetto_protos_perfetto_config_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -2050,7 +2031,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_power_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/power/android_power_config.proto",
+    ":perfetto_protos_perfetto_config_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -2070,7 +2051,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_process_stats_cpp_gen",
   srcs: [
-    "protos/perfetto/config/process_stats/process_stats_config.proto",
+    ":perfetto_protos_perfetto_config_process_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2086,7 +2067,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_process_stats_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/process_stats/process_stats_config.proto",
+    ":perfetto_protos_perfetto_config_process_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2106,7 +2087,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_process_stats_lite_gen",
   srcs: [
-    "protos/perfetto/config/process_stats/process_stats_config.proto",
+    ":perfetto_protos_perfetto_config_process_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2121,7 +2102,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_process_stats_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/process_stats/process_stats_config.proto",
+    ":perfetto_protos_perfetto_config_process_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2137,10 +2118,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/config/process_stats:zero
+filegroup {
+  name: "perfetto_protos_perfetto_config_process_stats_protos",
+  srcs: [
+    "protos/perfetto/config/process_stats/process_stats_config.proto",
+  ],
+}
+
+// GN: //protos/perfetto/config/process_stats:zero
 genrule {
   name: "perfetto_protos_perfetto_config_process_stats_zero_gen",
   srcs: [
-    "protos/perfetto/config/process_stats/process_stats_config.proto",
+    ":perfetto_protos_perfetto_config_process_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2156,7 +2145,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_process_stats_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/process_stats/process_stats_config.proto",
+    ":perfetto_protos_perfetto_config_process_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2176,9 +2165,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_profiling_cpp_gen",
   srcs: [
-    "protos/perfetto/config/profiling/heapprofd_config.proto",
-    "protos/perfetto/config/profiling/java_hprof_config.proto",
-    "protos/perfetto/config/profiling/perf_event_config.proto",
+    ":perfetto_protos_perfetto_config_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -2196,9 +2183,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_profiling_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/profiling/heapprofd_config.proto",
-    "protos/perfetto/config/profiling/java_hprof_config.proto",
-    "protos/perfetto/config/profiling/perf_event_config.proto",
+    ":perfetto_protos_perfetto_config_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -2220,9 +2205,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_profiling_lite_gen",
   srcs: [
-    "protos/perfetto/config/profiling/heapprofd_config.proto",
-    "protos/perfetto/config/profiling/java_hprof_config.proto",
-    "protos/perfetto/config/profiling/perf_event_config.proto",
+    ":perfetto_protos_perfetto_config_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -2239,9 +2222,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_profiling_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/profiling/heapprofd_config.proto",
-    "protos/perfetto/config/profiling/java_hprof_config.proto",
-    "protos/perfetto/config/profiling/perf_event_config.proto",
+    ":perfetto_protos_perfetto_config_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -2259,12 +2240,20 @@ genrule {
 }
 
 // GN: //protos/perfetto/config/profiling:zero
-genrule {
-  name: "perfetto_protos_perfetto_config_profiling_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_config_profiling_protos",
   srcs: [
     "protos/perfetto/config/profiling/heapprofd_config.proto",
     "protos/perfetto/config/profiling/java_hprof_config.proto",
     "protos/perfetto/config/profiling/perf_event_config.proto",
+  ],
+}
+
+// GN: //protos/perfetto/config/profiling:zero
+genrule {
+  name: "perfetto_protos_perfetto_config_profiling_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_config_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -2282,9 +2271,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_profiling_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/profiling/heapprofd_config.proto",
-    "protos/perfetto/config/profiling/java_hprof_config.proto",
-    "protos/perfetto/config/profiling/perf_event_config.proto",
+    ":perfetto_protos_perfetto_config_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -2302,11 +2289,22 @@ genrule {
   ],
 }
 
+// GN: //protos/perfetto/config:zero
+filegroup {
+  name: "perfetto_protos_perfetto_config_protos",
+  srcs: [
+    "protos/perfetto/config/chrome/chrome_config.proto",
+    "protos/perfetto/config/data_source_config.proto",
+    "protos/perfetto/config/test_config.proto",
+    "protos/perfetto/config/trace_config.proto",
+  ],
+}
+
 // GN: //protos/perfetto/config/sys_stats:cpp
 genrule {
   name: "perfetto_protos_perfetto_config_sys_stats_cpp_gen",
   srcs: [
-    "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+    ":perfetto_protos_perfetto_config_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2322,7 +2320,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_sys_stats_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+    ":perfetto_protos_perfetto_config_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2342,7 +2340,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_sys_stats_lite_gen",
   srcs: [
-    "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+    ":perfetto_protos_perfetto_config_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2357,7 +2355,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_sys_stats_lite_gen_headers",
   srcs: [
-    "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+    ":perfetto_protos_perfetto_config_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2373,10 +2371,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/config/sys_stats:zero
+filegroup {
+  name: "perfetto_protos_perfetto_config_sys_stats_protos",
+  srcs: [
+    "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+  ],
+}
+
+// GN: //protos/perfetto/config/sys_stats:zero
 genrule {
   name: "perfetto_protos_perfetto_config_sys_stats_zero_gen",
   srcs: [
-    "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+    ":perfetto_protos_perfetto_config_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2392,7 +2398,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_sys_stats_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+    ":perfetto_protos_perfetto_config_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -2412,10 +2418,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_zero_gen",
   srcs: [
-    "protos/perfetto/config/chrome/chrome_config.proto",
-    "protos/perfetto/config/data_source_config.proto",
-    "protos/perfetto/config/test_config.proto",
-    "protos/perfetto/config/trace_config.proto",
+    ":perfetto_protos_perfetto_config_protos",
   ],
   tools: [
     "aprotoc",
@@ -2434,10 +2437,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_config_zero_gen_headers",
   srcs: [
-    "protos/perfetto/config/chrome/chrome_config.proto",
-    "protos/perfetto/config/data_source_config.proto",
-    "protos/perfetto/config/test_config.proto",
-    "protos/perfetto/config/trace_config.proto",
+    ":perfetto_protos_perfetto_config_protos",
   ],
   tools: [
     "aprotoc",
@@ -2460,8 +2460,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_ipc_cpp_gen",
   srcs: [
-    "protos/perfetto/ipc/consumer_port.proto",
-    "protos/perfetto/ipc/producer_port.proto",
+    ":perfetto_protos_perfetto_ipc_protos",
   ],
   tools: [
     "aprotoc",
@@ -2478,8 +2477,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_ipc_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/ipc/consumer_port.proto",
-    "protos/perfetto/ipc/producer_port.proto",
+    ":perfetto_protos_perfetto_ipc_protos",
   ],
   tools: [
     "aprotoc",
@@ -2500,8 +2498,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_ipc_ipc_gen",
   srcs: [
-    "protos/perfetto/ipc/consumer_port.proto",
-    "protos/perfetto/ipc/producer_port.proto",
+    ":perfetto_protos_perfetto_ipc_protos",
   ],
   tools: [
     "aprotoc",
@@ -2518,8 +2515,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_ipc_ipc_gen_headers",
   srcs: [
-    "protos/perfetto/ipc/consumer_port.proto",
-    "protos/perfetto/ipc/producer_port.proto",
+    ":perfetto_protos_perfetto_ipc_protos",
   ],
   tools: [
     "aprotoc",
@@ -2536,11 +2532,20 @@ genrule {
   ],
 }
 
+// GN: //protos/perfetto/ipc:cpp
+filegroup {
+  name: "perfetto_protos_perfetto_ipc_protos",
+  srcs: [
+    "protos/perfetto/ipc/consumer_port.proto",
+    "protos/perfetto/ipc/producer_port.proto",
+  ],
+}
+
 // GN: //protos/perfetto/ipc:wire_protocol_cpp
 genrule {
   name: "perfetto_protos_perfetto_ipc_wire_protocol_cpp_gen",
   srcs: [
-    "protos/perfetto/ipc/wire_protocol.proto",
+    ":perfetto_protos_perfetto_ipc_wire_protocol_protos",
   ],
   tools: [
     "aprotoc",
@@ -2556,7 +2561,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_ipc_wire_protocol_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/ipc/wire_protocol.proto",
+    ":perfetto_protos_perfetto_ipc_wire_protocol_protos",
   ],
   tools: [
     "aprotoc",
@@ -2572,9 +2577,17 @@ genrule {
   ],
 }
 
+// GN: //protos/perfetto/ipc:wire_protocol_cpp
+filegroup {
+  name: "perfetto_protos_perfetto_ipc_wire_protocol_protos",
+  srcs: [
+    "protos/perfetto/ipc/wire_protocol.proto",
+  ],
+}
+
 // GN: //protos/perfetto/metrics/android:zero
-genrule {
-  name: "perfetto_protos_perfetto_metrics_android_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_metrics_android_protos",
   srcs: [
     "protos/perfetto/metrics/android/batt_metric.proto",
     "protos/perfetto/metrics/android/cpu_metric.proto",
@@ -2590,6 +2603,14 @@ genrule {
     "protos/perfetto/metrics/android/process_metadata.proto",
     "protos/perfetto/metrics/android/startup_metric.proto",
     "protos/perfetto/metrics/android/unsymbolized_frames.proto",
+  ],
+}
+
+// GN: //protos/perfetto/metrics/android:zero
+genrule {
+  name: "perfetto_protos_perfetto_metrics_android_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_metrics_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -2618,20 +2639,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_metrics_android_zero_gen_headers",
   srcs: [
-    "protos/perfetto/metrics/android/batt_metric.proto",
-    "protos/perfetto/metrics/android/cpu_metric.proto",
-    "protos/perfetto/metrics/android/heap_profile_callsites.proto",
-    "protos/perfetto/metrics/android/ion_metric.proto",
-    "protos/perfetto/metrics/android/java_heap_stats.proto",
-    "protos/perfetto/metrics/android/lmk_metric.proto",
-    "protos/perfetto/metrics/android/lmk_reason_metric.proto",
-    "protos/perfetto/metrics/android/mem_metric.proto",
-    "protos/perfetto/metrics/android/mem_unagg_metric.proto",
-    "protos/perfetto/metrics/android/package_list.proto",
-    "protos/perfetto/metrics/android/powrails_metric.proto",
-    "protos/perfetto/metrics/android/process_metadata.proto",
-    "protos/perfetto/metrics/android/startup_metric.proto",
-    "protos/perfetto/metrics/android/unsymbolized_frames.proto",
+    ":perfetto_protos_perfetto_metrics_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -2661,10 +2669,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/metrics:zero
+filegroup {
+  name: "perfetto_protos_perfetto_metrics_protos",
+  srcs: [
+    "protos/perfetto/metrics/metrics.proto",
+  ],
+}
+
+// GN: //protos/perfetto/metrics:zero
 genrule {
   name: "perfetto_protos_perfetto_metrics_zero_gen",
   srcs: [
-    "protos/perfetto/metrics/metrics.proto",
+    ":perfetto_protos_perfetto_metrics_protos",
   ],
   tools: [
     "aprotoc",
@@ -2680,7 +2696,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_metrics_zero_gen_headers",
   srcs: [
-    "protos/perfetto/metrics/metrics.proto",
+    ":perfetto_protos_perfetto_metrics_protos",
   ],
   tools: [
     "aprotoc",
@@ -2700,9 +2716,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_android_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/android/android_log.proto",
-    "protos/perfetto/trace/android/graphics_frame_event.proto",
-    "protos/perfetto/trace/android/packages_list.proto",
+    ":perfetto_protos_perfetto_trace_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -2720,9 +2734,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_android_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/android/android_log.proto",
-    "protos/perfetto/trace/android/graphics_frame_event.proto",
-    "protos/perfetto/trace/android/packages_list.proto",
+    ":perfetto_protos_perfetto_trace_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -2744,9 +2756,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_android_lite_gen",
   srcs: [
-    "protos/perfetto/trace/android/android_log.proto",
-    "protos/perfetto/trace/android/graphics_frame_event.proto",
-    "protos/perfetto/trace/android/packages_list.proto",
+    ":perfetto_protos_perfetto_trace_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -2763,9 +2773,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_android_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/android/android_log.proto",
-    "protos/perfetto/trace/android/graphics_frame_event.proto",
-    "protos/perfetto/trace/android/packages_list.proto",
+    ":perfetto_protos_perfetto_trace_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -2783,12 +2791,20 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/android:zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_android_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_android_protos",
   srcs: [
     "protos/perfetto/trace/android/android_log.proto",
     "protos/perfetto/trace/android/graphics_frame_event.proto",
     "protos/perfetto/trace/android/packages_list.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/android:zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_android_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -2806,9 +2822,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_android_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/android/android_log.proto",
-    "protos/perfetto/trace/android/graphics_frame_event.proto",
-    "protos/perfetto/trace/android/packages_list.proto",
+    ":perfetto_protos_perfetto_trace_android_protos",
   ],
   tools: [
     "aprotoc",
@@ -2830,9 +2844,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_chrome_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+    ":perfetto_protos_perfetto_trace_chrome_protos",
   ],
   tools: [
     "aprotoc",
@@ -2850,9 +2862,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_chrome_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+    ":perfetto_protos_perfetto_trace_chrome_protos",
   ],
   tools: [
     "aprotoc",
@@ -2874,9 +2884,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_chrome_lite_gen",
   srcs: [
-    "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+    ":perfetto_protos_perfetto_trace_chrome_protos",
   ],
   tools: [
     "aprotoc",
@@ -2893,9 +2901,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_chrome_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+    ":perfetto_protos_perfetto_trace_chrome_protos",
   ],
   tools: [
     "aprotoc",
@@ -2913,12 +2919,20 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/chrome:zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_chrome_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_chrome_protos",
   srcs: [
     "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
     "protos/perfetto/trace/chrome/chrome_metadata.proto",
     "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/chrome:zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_chrome_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_chrome_protos",
   ],
   tools: [
     "aprotoc",
@@ -2936,9 +2950,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_chrome_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_metadata.proto",
-    "protos/perfetto/trace/chrome/chrome_trace_event.proto",
+    ":perfetto_protos_perfetto_trace_chrome_protos",
   ],
   tools: [
     "aprotoc",
@@ -2960,7 +2972,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_filesystem_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/filesystem/inode_file_map.proto",
+    ":perfetto_protos_perfetto_trace_filesystem_protos",
   ],
   tools: [
     "aprotoc",
@@ -2976,7 +2988,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_filesystem_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/filesystem/inode_file_map.proto",
+    ":perfetto_protos_perfetto_trace_filesystem_protos",
   ],
   tools: [
     "aprotoc",
@@ -2996,7 +3008,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_filesystem_lite_gen",
   srcs: [
-    "protos/perfetto/trace/filesystem/inode_file_map.proto",
+    ":perfetto_protos_perfetto_trace_filesystem_protos",
   ],
   tools: [
     "aprotoc",
@@ -3011,7 +3023,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_filesystem_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/filesystem/inode_file_map.proto",
+    ":perfetto_protos_perfetto_trace_filesystem_protos",
   ],
   tools: [
     "aprotoc",
@@ -3027,10 +3039,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/filesystem:zero
+filegroup {
+  name: "perfetto_protos_perfetto_trace_filesystem_protos",
+  srcs: [
+    "protos/perfetto/trace/filesystem/inode_file_map.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/filesystem:zero
 genrule {
   name: "perfetto_protos_perfetto_trace_filesystem_zero_gen",
   srcs: [
-    "protos/perfetto/trace/filesystem/inode_file_map.proto",
+    ":perfetto_protos_perfetto_trace_filesystem_protos",
   ],
   tools: [
     "aprotoc",
@@ -3046,7 +3066,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_filesystem_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/filesystem/inode_file_map.proto",
+    ":perfetto_protos_perfetto_trace_filesystem_protos",
   ],
   tools: [
     "aprotoc",
@@ -3066,40 +3086,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ftrace_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/ftrace/binder.proto",
-    "protos/perfetto/trace/ftrace/block.proto",
-    "protos/perfetto/trace/ftrace/cgroup.proto",
-    "protos/perfetto/trace/ftrace/clk.proto",
-    "protos/perfetto/trace/ftrace/compaction.proto",
-    "protos/perfetto/trace/ftrace/ext4.proto",
-    "protos/perfetto/trace/ftrace/f2fs.proto",
-    "protos/perfetto/trace/ftrace/fence.proto",
-    "protos/perfetto/trace/ftrace/filemap.proto",
-    "protos/perfetto/trace/ftrace/ftrace.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
-    "protos/perfetto/trace/ftrace/ftrace_stats.proto",
-    "protos/perfetto/trace/ftrace/generic.proto",
-    "protos/perfetto/trace/ftrace/i2c.proto",
-    "protos/perfetto/trace/ftrace/ipi.proto",
-    "protos/perfetto/trace/ftrace/irq.proto",
-    "protos/perfetto/trace/ftrace/kmem.proto",
-    "protos/perfetto/trace/ftrace/lowmemorykiller.proto",
-    "protos/perfetto/trace/ftrace/mdss.proto",
-    "protos/perfetto/trace/ftrace/mm_event.proto",
-    "protos/perfetto/trace/ftrace/oom.proto",
-    "protos/perfetto/trace/ftrace/power.proto",
-    "protos/perfetto/trace/ftrace/raw_syscalls.proto",
-    "protos/perfetto/trace/ftrace/regulator.proto",
-    "protos/perfetto/trace/ftrace/sched.proto",
-    "protos/perfetto/trace/ftrace/sde.proto",
-    "protos/perfetto/trace/ftrace/signal.proto",
-    "protos/perfetto/trace/ftrace/sync.proto",
-    "protos/perfetto/trace/ftrace/systrace.proto",
-    "protos/perfetto/trace/ftrace/task.proto",
-    "protos/perfetto/trace/ftrace/test_bundle_wrapper.proto",
-    "protos/perfetto/trace/ftrace/vmscan.proto",
-    "protos/perfetto/trace/ftrace/workqueue.proto",
+    ":perfetto_protos_perfetto_trace_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -3148,40 +3135,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ftrace_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/ftrace/binder.proto",
-    "protos/perfetto/trace/ftrace/block.proto",
-    "protos/perfetto/trace/ftrace/cgroup.proto",
-    "protos/perfetto/trace/ftrace/clk.proto",
-    "protos/perfetto/trace/ftrace/compaction.proto",
-    "protos/perfetto/trace/ftrace/ext4.proto",
-    "protos/perfetto/trace/ftrace/f2fs.proto",
-    "protos/perfetto/trace/ftrace/fence.proto",
-    "protos/perfetto/trace/ftrace/filemap.proto",
-    "protos/perfetto/trace/ftrace/ftrace.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
-    "protos/perfetto/trace/ftrace/ftrace_stats.proto",
-    "protos/perfetto/trace/ftrace/generic.proto",
-    "protos/perfetto/trace/ftrace/i2c.proto",
-    "protos/perfetto/trace/ftrace/ipi.proto",
-    "protos/perfetto/trace/ftrace/irq.proto",
-    "protos/perfetto/trace/ftrace/kmem.proto",
-    "protos/perfetto/trace/ftrace/lowmemorykiller.proto",
-    "protos/perfetto/trace/ftrace/mdss.proto",
-    "protos/perfetto/trace/ftrace/mm_event.proto",
-    "protos/perfetto/trace/ftrace/oom.proto",
-    "protos/perfetto/trace/ftrace/power.proto",
-    "protos/perfetto/trace/ftrace/raw_syscalls.proto",
-    "protos/perfetto/trace/ftrace/regulator.proto",
-    "protos/perfetto/trace/ftrace/sched.proto",
-    "protos/perfetto/trace/ftrace/sde.proto",
-    "protos/perfetto/trace/ftrace/signal.proto",
-    "protos/perfetto/trace/ftrace/sync.proto",
-    "protos/perfetto/trace/ftrace/systrace.proto",
-    "protos/perfetto/trace/ftrace/task.proto",
-    "protos/perfetto/trace/ftrace/test_bundle_wrapper.proto",
-    "protos/perfetto/trace/ftrace/vmscan.proto",
-    "protos/perfetto/trace/ftrace/workqueue.proto",
+    ":perfetto_protos_perfetto_trace_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -3234,40 +3188,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ftrace_lite_gen",
   srcs: [
-    "protos/perfetto/trace/ftrace/binder.proto",
-    "protos/perfetto/trace/ftrace/block.proto",
-    "protos/perfetto/trace/ftrace/cgroup.proto",
-    "protos/perfetto/trace/ftrace/clk.proto",
-    "protos/perfetto/trace/ftrace/compaction.proto",
-    "protos/perfetto/trace/ftrace/ext4.proto",
-    "protos/perfetto/trace/ftrace/f2fs.proto",
-    "protos/perfetto/trace/ftrace/fence.proto",
-    "protos/perfetto/trace/ftrace/filemap.proto",
-    "protos/perfetto/trace/ftrace/ftrace.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
-    "protos/perfetto/trace/ftrace/ftrace_stats.proto",
-    "protos/perfetto/trace/ftrace/generic.proto",
-    "protos/perfetto/trace/ftrace/i2c.proto",
-    "protos/perfetto/trace/ftrace/ipi.proto",
-    "protos/perfetto/trace/ftrace/irq.proto",
-    "protos/perfetto/trace/ftrace/kmem.proto",
-    "protos/perfetto/trace/ftrace/lowmemorykiller.proto",
-    "protos/perfetto/trace/ftrace/mdss.proto",
-    "protos/perfetto/trace/ftrace/mm_event.proto",
-    "protos/perfetto/trace/ftrace/oom.proto",
-    "protos/perfetto/trace/ftrace/power.proto",
-    "protos/perfetto/trace/ftrace/raw_syscalls.proto",
-    "protos/perfetto/trace/ftrace/regulator.proto",
-    "protos/perfetto/trace/ftrace/sched.proto",
-    "protos/perfetto/trace/ftrace/sde.proto",
-    "protos/perfetto/trace/ftrace/signal.proto",
-    "protos/perfetto/trace/ftrace/sync.proto",
-    "protos/perfetto/trace/ftrace/systrace.proto",
-    "protos/perfetto/trace/ftrace/task.proto",
-    "protos/perfetto/trace/ftrace/test_bundle_wrapper.proto",
-    "protos/perfetto/trace/ftrace/vmscan.proto",
-    "protos/perfetto/trace/ftrace/workqueue.proto",
+    ":perfetto_protos_perfetto_trace_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -3315,40 +3236,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ftrace_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/ftrace/binder.proto",
-    "protos/perfetto/trace/ftrace/block.proto",
-    "protos/perfetto/trace/ftrace/cgroup.proto",
-    "protos/perfetto/trace/ftrace/clk.proto",
-    "protos/perfetto/trace/ftrace/compaction.proto",
-    "protos/perfetto/trace/ftrace/ext4.proto",
-    "protos/perfetto/trace/ftrace/f2fs.proto",
-    "protos/perfetto/trace/ftrace/fence.proto",
-    "protos/perfetto/trace/ftrace/filemap.proto",
-    "protos/perfetto/trace/ftrace/ftrace.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
-    "protos/perfetto/trace/ftrace/ftrace_stats.proto",
-    "protos/perfetto/trace/ftrace/generic.proto",
-    "protos/perfetto/trace/ftrace/i2c.proto",
-    "protos/perfetto/trace/ftrace/ipi.proto",
-    "protos/perfetto/trace/ftrace/irq.proto",
-    "protos/perfetto/trace/ftrace/kmem.proto",
-    "protos/perfetto/trace/ftrace/lowmemorykiller.proto",
-    "protos/perfetto/trace/ftrace/mdss.proto",
-    "protos/perfetto/trace/ftrace/mm_event.proto",
-    "protos/perfetto/trace/ftrace/oom.proto",
-    "protos/perfetto/trace/ftrace/power.proto",
-    "protos/perfetto/trace/ftrace/raw_syscalls.proto",
-    "protos/perfetto/trace/ftrace/regulator.proto",
-    "protos/perfetto/trace/ftrace/sched.proto",
-    "protos/perfetto/trace/ftrace/sde.proto",
-    "protos/perfetto/trace/ftrace/signal.proto",
-    "protos/perfetto/trace/ftrace/sync.proto",
-    "protos/perfetto/trace/ftrace/systrace.proto",
-    "protos/perfetto/trace/ftrace/task.proto",
-    "protos/perfetto/trace/ftrace/test_bundle_wrapper.proto",
-    "protos/perfetto/trace/ftrace/vmscan.proto",
-    "protos/perfetto/trace/ftrace/workqueue.proto",
+    ":perfetto_protos_perfetto_trace_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -3397,8 +3285,8 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/ftrace:zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_ftrace_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_ftrace_protos",
   srcs: [
     "protos/perfetto/trace/ftrace/binder.proto",
     "protos/perfetto/trace/ftrace/block.proto",
@@ -3434,6 +3322,14 @@ genrule {
     "protos/perfetto/trace/ftrace/test_bundle_wrapper.proto",
     "protos/perfetto/trace/ftrace/vmscan.proto",
     "protos/perfetto/trace/ftrace/workqueue.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/ftrace:zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_ftrace_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -3482,40 +3378,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ftrace_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/ftrace/binder.proto",
-    "protos/perfetto/trace/ftrace/block.proto",
-    "protos/perfetto/trace/ftrace/cgroup.proto",
-    "protos/perfetto/trace/ftrace/clk.proto",
-    "protos/perfetto/trace/ftrace/compaction.proto",
-    "protos/perfetto/trace/ftrace/ext4.proto",
-    "protos/perfetto/trace/ftrace/f2fs.proto",
-    "protos/perfetto/trace/ftrace/fence.proto",
-    "protos/perfetto/trace/ftrace/filemap.proto",
-    "protos/perfetto/trace/ftrace/ftrace.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event.proto",
-    "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
-    "protos/perfetto/trace/ftrace/ftrace_stats.proto",
-    "protos/perfetto/trace/ftrace/generic.proto",
-    "protos/perfetto/trace/ftrace/i2c.proto",
-    "protos/perfetto/trace/ftrace/ipi.proto",
-    "protos/perfetto/trace/ftrace/irq.proto",
-    "protos/perfetto/trace/ftrace/kmem.proto",
-    "protos/perfetto/trace/ftrace/lowmemorykiller.proto",
-    "protos/perfetto/trace/ftrace/mdss.proto",
-    "protos/perfetto/trace/ftrace/mm_event.proto",
-    "protos/perfetto/trace/ftrace/oom.proto",
-    "protos/perfetto/trace/ftrace/power.proto",
-    "protos/perfetto/trace/ftrace/raw_syscalls.proto",
-    "protos/perfetto/trace/ftrace/regulator.proto",
-    "protos/perfetto/trace/ftrace/sched.proto",
-    "protos/perfetto/trace/ftrace/sde.proto",
-    "protos/perfetto/trace/ftrace/signal.proto",
-    "protos/perfetto/trace/ftrace/sync.proto",
-    "protos/perfetto/trace/ftrace/systrace.proto",
-    "protos/perfetto/trace/ftrace/task.proto",
-    "protos/perfetto/trace/ftrace/test_bundle_wrapper.proto",
-    "protos/perfetto/trace/ftrace/vmscan.proto",
-    "protos/perfetto/trace/ftrace/workqueue.proto",
+    ":perfetto_protos_perfetto_trace_ftrace_protos",
   ],
   tools: [
     "aprotoc",
@@ -3568,11 +3431,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_gpu_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/gpu/gpu_counter_event.proto",
-    "protos/perfetto/trace/gpu/gpu_log.proto",
-    "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_api_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+    ":perfetto_protos_perfetto_trace_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -3592,11 +3451,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_gpu_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/gpu/gpu_counter_event.proto",
-    "protos/perfetto/trace/gpu/gpu_log.proto",
-    "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_api_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+    ":perfetto_protos_perfetto_trace_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -3620,11 +3475,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_gpu_lite_gen",
   srcs: [
-    "protos/perfetto/trace/gpu/gpu_counter_event.proto",
-    "protos/perfetto/trace/gpu/gpu_log.proto",
-    "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_api_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+    ":perfetto_protos_perfetto_trace_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -3643,11 +3494,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_gpu_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/gpu/gpu_counter_event.proto",
-    "protos/perfetto/trace/gpu/gpu_log.proto",
-    "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_api_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+    ":perfetto_protos_perfetto_trace_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -3667,14 +3514,22 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/gpu:zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_gpu_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_gpu_protos",
   srcs: [
     "protos/perfetto/trace/gpu/gpu_counter_event.proto",
     "protos/perfetto/trace/gpu/gpu_log.proto",
     "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
     "protos/perfetto/trace/gpu/vulkan_api_event.proto",
     "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/gpu:zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_gpu_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -3694,11 +3549,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_gpu_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/gpu/gpu_counter_event.proto",
-    "protos/perfetto/trace/gpu/gpu_log.proto",
-    "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_api_event.proto",
-    "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
+    ":perfetto_protos_perfetto_trace_gpu_protos",
   ],
   tools: [
     "aprotoc",
@@ -3722,7 +3573,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_interned_data_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/interned_data/interned_data.proto",
+    ":perfetto_protos_perfetto_trace_interned_data_protos",
   ],
   tools: [
     "aprotoc",
@@ -3738,7 +3589,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_interned_data_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/interned_data/interned_data.proto",
+    ":perfetto_protos_perfetto_trace_interned_data_protos",
   ],
   tools: [
     "aprotoc",
@@ -3758,7 +3609,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_interned_data_lite_gen",
   srcs: [
-    "protos/perfetto/trace/interned_data/interned_data.proto",
+    ":perfetto_protos_perfetto_trace_interned_data_protos",
   ],
   tools: [
     "aprotoc",
@@ -3773,7 +3624,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_interned_data_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/interned_data/interned_data.proto",
+    ":perfetto_protos_perfetto_trace_interned_data_protos",
   ],
   tools: [
     "aprotoc",
@@ -3789,10 +3640,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/interned_data:zero
+filegroup {
+  name: "perfetto_protos_perfetto_trace_interned_data_protos",
+  srcs: [
+    "protos/perfetto/trace/interned_data/interned_data.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/interned_data:zero
 genrule {
   name: "perfetto_protos_perfetto_trace_interned_data_zero_gen",
   srcs: [
-    "protos/perfetto/trace/interned_data/interned_data.proto",
+    ":perfetto_protos_perfetto_trace_interned_data_protos",
   ],
   tools: [
     "aprotoc",
@@ -3808,7 +3667,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_interned_data_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/interned_data/interned_data.proto",
+    ":perfetto_protos_perfetto_trace_interned_data_protos",
   ],
   tools: [
     "aprotoc",
@@ -3828,9 +3687,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_minimal_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/clock_snapshot.proto",
-    "protos/perfetto/trace/system_info.proto",
-    "protos/perfetto/trace/trigger.proto",
+    ":perfetto_protos_perfetto_trace_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -3848,9 +3705,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_minimal_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/clock_snapshot.proto",
-    "protos/perfetto/trace/system_info.proto",
-    "protos/perfetto/trace/trigger.proto",
+    ":perfetto_protos_perfetto_trace_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -3872,9 +3727,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_minimal_lite_gen",
   srcs: [
-    "protos/perfetto/trace/clock_snapshot.proto",
-    "protos/perfetto/trace/system_info.proto",
-    "protos/perfetto/trace/trigger.proto",
+    ":perfetto_protos_perfetto_trace_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -3891,9 +3744,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_minimal_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/clock_snapshot.proto",
-    "protos/perfetto/trace/system_info.proto",
-    "protos/perfetto/trace/trigger.proto",
+    ":perfetto_protos_perfetto_trace_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -3911,12 +3762,20 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace:minimal_zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_minimal_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_minimal_protos",
   srcs: [
     "protos/perfetto/trace/clock_snapshot.proto",
     "protos/perfetto/trace/system_info.proto",
     "protos/perfetto/trace/trigger.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace:minimal_zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_minimal_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -3934,9 +3793,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_minimal_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/clock_snapshot.proto",
-    "protos/perfetto/trace/system_info.proto",
-    "protos/perfetto/trace/trigger.proto",
+    ":perfetto_protos_perfetto_trace_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -3958,10 +3815,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_non_minimal_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/test_event.proto",
-    "protos/perfetto/trace/trace.proto",
-    "protos/perfetto/trace/trace_packet.proto",
-    "protos/perfetto/trace/trace_packet_defaults.proto",
+    ":perfetto_protos_perfetto_trace_non_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -3980,10 +3834,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_non_minimal_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/test_event.proto",
-    "protos/perfetto/trace/trace.proto",
-    "protos/perfetto/trace/trace_packet.proto",
-    "protos/perfetto/trace/trace_packet_defaults.proto",
+    ":perfetto_protos_perfetto_trace_non_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -4006,10 +3857,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_non_minimal_lite_gen",
   srcs: [
-    "protos/perfetto/trace/test_event.proto",
-    "protos/perfetto/trace/trace.proto",
-    "protos/perfetto/trace/trace_packet.proto",
-    "protos/perfetto/trace/trace_packet_defaults.proto",
+    ":perfetto_protos_perfetto_trace_non_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -4027,10 +3875,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_non_minimal_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/test_event.proto",
-    "protos/perfetto/trace/trace.proto",
-    "protos/perfetto/trace/trace_packet.proto",
-    "protos/perfetto/trace/trace_packet_defaults.proto",
+    ":perfetto_protos_perfetto_trace_non_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -4049,13 +3894,21 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace:non_minimal_zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_non_minimal_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_non_minimal_protos",
   srcs: [
     "protos/perfetto/trace/test_event.proto",
     "protos/perfetto/trace/trace.proto",
     "protos/perfetto/trace/trace_packet.proto",
     "protos/perfetto/trace/trace_packet_defaults.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace:non_minimal_zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_non_minimal_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_non_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -4074,10 +3927,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_non_minimal_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/test_event.proto",
-    "protos/perfetto/trace/trace.proto",
-    "protos/perfetto/trace/trace_packet.proto",
-    "protos/perfetto/trace/trace_packet_defaults.proto",
+    ":perfetto_protos_perfetto_trace_non_minimal_protos",
   ],
   tools: [
     "aprotoc",
@@ -4100,7 +3950,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_perfetto_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
+    ":perfetto_protos_perfetto_trace_perfetto_protos",
   ],
   tools: [
     "aprotoc",
@@ -4116,7 +3966,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_perfetto_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
+    ":perfetto_protos_perfetto_trace_perfetto_protos",
   ],
   tools: [
     "aprotoc",
@@ -4136,7 +3986,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_perfetto_lite_gen",
   srcs: [
-    "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
+    ":perfetto_protos_perfetto_trace_perfetto_protos",
   ],
   tools: [
     "aprotoc",
@@ -4151,7 +4001,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_perfetto_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
+    ":perfetto_protos_perfetto_trace_perfetto_protos",
   ],
   tools: [
     "aprotoc",
@@ -4167,10 +4017,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/perfetto:zero
+filegroup {
+  name: "perfetto_protos_perfetto_trace_perfetto_protos",
+  srcs: [
+    "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/perfetto:zero
 genrule {
   name: "perfetto_protos_perfetto_trace_perfetto_zero_gen",
   srcs: [
-    "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
+    ":perfetto_protos_perfetto_trace_perfetto_protos",
   ],
   tools: [
     "aprotoc",
@@ -4186,7 +4044,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_perfetto_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
+    ":perfetto_protos_perfetto_trace_perfetto_protos",
   ],
   tools: [
     "aprotoc",
@@ -4206,8 +4064,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_power_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/power/battery_counters.proto",
-    "protos/perfetto/trace/power/power_rails.proto",
+    ":perfetto_protos_perfetto_trace_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -4224,8 +4081,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_power_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/power/battery_counters.proto",
-    "protos/perfetto/trace/power/power_rails.proto",
+    ":perfetto_protos_perfetto_trace_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -4246,8 +4102,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_power_lite_gen",
   srcs: [
-    "protos/perfetto/trace/power/battery_counters.proto",
-    "protos/perfetto/trace/power/power_rails.proto",
+    ":perfetto_protos_perfetto_trace_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -4263,8 +4118,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_power_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/power/battery_counters.proto",
-    "protos/perfetto/trace/power/power_rails.proto",
+    ":perfetto_protos_perfetto_trace_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -4281,11 +4135,19 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/power:zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_power_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_power_protos",
   srcs: [
     "protos/perfetto/trace/power/battery_counters.proto",
     "protos/perfetto/trace/power/power_rails.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/power:zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_power_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -4302,8 +4164,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_power_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/power/battery_counters.proto",
-    "protos/perfetto/trace/power/power_rails.proto",
+    ":perfetto_protos_perfetto_trace_power_protos",
   ],
   tools: [
     "aprotoc",
@@ -4321,10 +4182,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace_processor:metrics_impl_zero
+filegroup {
+  name: "perfetto_protos_perfetto_trace_processor_metrics_impl_protos",
+  srcs: [
+    "protos/perfetto/trace_processor/metrics_impl.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace_processor:metrics_impl_zero
 genrule {
   name: "perfetto_protos_perfetto_trace_processor_metrics_impl_zero_gen",
   srcs: [
-    "protos/perfetto/trace_processor/metrics_impl.proto",
+    ":perfetto_protos_perfetto_trace_processor_metrics_impl_protos",
   ],
   tools: [
     "aprotoc",
@@ -4340,7 +4209,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_processor_metrics_impl_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace_processor/metrics_impl.proto",
+    ":perfetto_protos_perfetto_trace_processor_metrics_impl_protos",
   ],
   tools: [
     "aprotoc",
@@ -4360,9 +4229,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_profiling_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/profiling/heap_graph.proto",
-    "protos/perfetto/trace/profiling/profile_common.proto",
-    "protos/perfetto/trace/profiling/profile_packet.proto",
+    ":perfetto_protos_perfetto_trace_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -4380,9 +4247,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_profiling_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/profiling/heap_graph.proto",
-    "protos/perfetto/trace/profiling/profile_common.proto",
-    "protos/perfetto/trace/profiling/profile_packet.proto",
+    ":perfetto_protos_perfetto_trace_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -4404,9 +4269,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_profiling_lite_gen",
   srcs: [
-    "protos/perfetto/trace/profiling/heap_graph.proto",
-    "protos/perfetto/trace/profiling/profile_common.proto",
-    "protos/perfetto/trace/profiling/profile_packet.proto",
+    ":perfetto_protos_perfetto_trace_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -4423,9 +4286,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_profiling_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/profiling/heap_graph.proto",
-    "protos/perfetto/trace/profiling/profile_common.proto",
-    "protos/perfetto/trace/profiling/profile_packet.proto",
+    ":perfetto_protos_perfetto_trace_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -4443,12 +4304,20 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/profiling:zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_profiling_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_profiling_protos",
   srcs: [
     "protos/perfetto/trace/profiling/heap_graph.proto",
     "protos/perfetto/trace/profiling/profile_common.proto",
     "protos/perfetto/trace/profiling/profile_packet.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/profiling:zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_profiling_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -4466,9 +4335,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_profiling_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/profiling/heap_graph.proto",
-    "protos/perfetto/trace/profiling/profile_common.proto",
-    "protos/perfetto/trace/profiling/profile_packet.proto",
+    ":perfetto_protos_perfetto_trace_profiling_protos",
   ],
   tools: [
     "aprotoc",
@@ -4490,8 +4357,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ps_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/ps/process_stats.proto",
-    "protos/perfetto/trace/ps/process_tree.proto",
+    ":perfetto_protos_perfetto_trace_ps_protos",
   ],
   tools: [
     "aprotoc",
@@ -4508,8 +4374,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ps_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/ps/process_stats.proto",
-    "protos/perfetto/trace/ps/process_tree.proto",
+    ":perfetto_protos_perfetto_trace_ps_protos",
   ],
   tools: [
     "aprotoc",
@@ -4530,8 +4395,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ps_lite_gen",
   srcs: [
-    "protos/perfetto/trace/ps/process_stats.proto",
-    "protos/perfetto/trace/ps/process_tree.proto",
+    ":perfetto_protos_perfetto_trace_ps_protos",
   ],
   tools: [
     "aprotoc",
@@ -4547,8 +4411,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ps_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/ps/process_stats.proto",
-    "protos/perfetto/trace/ps/process_tree.proto",
+    ":perfetto_protos_perfetto_trace_ps_protos",
   ],
   tools: [
     "aprotoc",
@@ -4565,11 +4428,19 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/ps:zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_ps_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_ps_protos",
   srcs: [
     "protos/perfetto/trace/ps/process_stats.proto",
     "protos/perfetto/trace/ps/process_tree.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/ps:zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_ps_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_ps_protos",
   ],
   tools: [
     "aprotoc",
@@ -4586,8 +4457,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_ps_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/ps/process_stats.proto",
-    "protos/perfetto/trace/ps/process_tree.proto",
+    ":perfetto_protos_perfetto_trace_ps_protos",
   ],
   tools: [
     "aprotoc",
@@ -4608,7 +4478,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_sys_stats_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/sys_stats/sys_stats.proto",
+    ":perfetto_protos_perfetto_trace_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -4624,7 +4494,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_sys_stats_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/sys_stats/sys_stats.proto",
+    ":perfetto_protos_perfetto_trace_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -4644,7 +4514,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_sys_stats_lite_gen",
   srcs: [
-    "protos/perfetto/trace/sys_stats/sys_stats.proto",
+    ":perfetto_protos_perfetto_trace_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -4659,7 +4529,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_sys_stats_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/sys_stats/sys_stats.proto",
+    ":perfetto_protos_perfetto_trace_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -4675,10 +4545,18 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/sys_stats:zero
+filegroup {
+  name: "perfetto_protos_perfetto_trace_sys_stats_protos",
+  srcs: [
+    "protos/perfetto/trace/sys_stats/sys_stats.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/sys_stats:zero
 genrule {
   name: "perfetto_protos_perfetto_trace_sys_stats_zero_gen",
   srcs: [
-    "protos/perfetto/trace/sys_stats/sys_stats.proto",
+    ":perfetto_protos_perfetto_trace_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -4694,7 +4572,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_sys_stats_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/sys_stats/sys_stats.proto",
+    ":perfetto_protos_perfetto_trace_sys_stats_protos",
   ],
   tools: [
     "aprotoc",
@@ -4714,19 +4592,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_track_event_cpp_gen",
   srcs: [
-    "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
-    "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
-    "protos/perfetto/trace/track_event/chrome_keyed_service.proto",
-    "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
-    "protos/perfetto/trace/track_event/chrome_user_event.proto",
-    "protos/perfetto/trace/track_event/debug_annotation.proto",
-    "protos/perfetto/trace/track_event/log_message.proto",
-    "protos/perfetto/trace/track_event/process_descriptor.proto",
-    "protos/perfetto/trace/track_event/source_location.proto",
-    "protos/perfetto/trace/track_event/task_execution.proto",
-    "protos/perfetto/trace/track_event/thread_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_event.proto",
+    ":perfetto_protos_perfetto_trace_track_event_protos",
   ],
   tools: [
     "aprotoc",
@@ -4754,19 +4620,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_track_event_cpp_gen_headers",
   srcs: [
-    "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
-    "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
-    "protos/perfetto/trace/track_event/chrome_keyed_service.proto",
-    "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
-    "protos/perfetto/trace/track_event/chrome_user_event.proto",
-    "protos/perfetto/trace/track_event/debug_annotation.proto",
-    "protos/perfetto/trace/track_event/log_message.proto",
-    "protos/perfetto/trace/track_event/process_descriptor.proto",
-    "protos/perfetto/trace/track_event/source_location.proto",
-    "protos/perfetto/trace/track_event/task_execution.proto",
-    "protos/perfetto/trace/track_event/thread_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_event.proto",
+    ":perfetto_protos_perfetto_trace_track_event_protos",
   ],
   tools: [
     "aprotoc",
@@ -4798,19 +4652,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_track_event_lite_gen",
   srcs: [
-    "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
-    "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
-    "protos/perfetto/trace/track_event/chrome_keyed_service.proto",
-    "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
-    "protos/perfetto/trace/track_event/chrome_user_event.proto",
-    "protos/perfetto/trace/track_event/debug_annotation.proto",
-    "protos/perfetto/trace/track_event/log_message.proto",
-    "protos/perfetto/trace/track_event/process_descriptor.proto",
-    "protos/perfetto/trace/track_event/source_location.proto",
-    "protos/perfetto/trace/track_event/task_execution.proto",
-    "protos/perfetto/trace/track_event/thread_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_event.proto",
+    ":perfetto_protos_perfetto_trace_track_event_protos",
   ],
   tools: [
     "aprotoc",
@@ -4837,19 +4679,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_track_event_lite_gen_headers",
   srcs: [
-    "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
-    "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
-    "protos/perfetto/trace/track_event/chrome_keyed_service.proto",
-    "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
-    "protos/perfetto/trace/track_event/chrome_user_event.proto",
-    "protos/perfetto/trace/track_event/debug_annotation.proto",
-    "protos/perfetto/trace/track_event/log_message.proto",
-    "protos/perfetto/trace/track_event/process_descriptor.proto",
-    "protos/perfetto/trace/track_event/source_location.proto",
-    "protos/perfetto/trace/track_event/task_execution.proto",
-    "protos/perfetto/trace/track_event/thread_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_event.proto",
+    ":perfetto_protos_perfetto_trace_track_event_protos",
   ],
   tools: [
     "aprotoc",
@@ -4877,8 +4707,8 @@ genrule {
 }
 
 // GN: //protos/perfetto/trace/track_event:zero
-genrule {
-  name: "perfetto_protos_perfetto_trace_track_event_zero_gen",
+filegroup {
+  name: "perfetto_protos_perfetto_trace_track_event_protos",
   srcs: [
     "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
     "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
@@ -4893,6 +4723,14 @@ genrule {
     "protos/perfetto/trace/track_event/thread_descriptor.proto",
     "protos/perfetto/trace/track_event/track_descriptor.proto",
     "protos/perfetto/trace/track_event/track_event.proto",
+  ],
+}
+
+// GN: //protos/perfetto/trace/track_event:zero
+genrule {
+  name: "perfetto_protos_perfetto_trace_track_event_zero_gen",
+  srcs: [
+    ":perfetto_protos_perfetto_trace_track_event_protos",
   ],
   tools: [
     "aprotoc",
@@ -4920,19 +4758,7 @@ genrule {
 genrule {
   name: "perfetto_protos_perfetto_trace_track_event_zero_gen_headers",
   srcs: [
-    "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
-    "protos/perfetto/trace/track_event/chrome_histogram_sample.proto",
-    "protos/perfetto/trace/track_event/chrome_keyed_service.proto",
-    "protos/perfetto/trace/track_event/chrome_legacy_ipc.proto",
-    "protos/perfetto/trace/track_event/chrome_user_event.proto",
-    "protos/perfetto/trace/track_event/debug_annotation.proto",
-    "protos/perfetto/trace/track_event/log_message.proto",
-    "protos/perfetto/trace/track_event/process_descriptor.proto",
-    "protos/perfetto/trace/track_event/source_location.proto",
-    "protos/perfetto/trace/track_event/task_execution.proto",
-    "protos/perfetto/trace/track_event/thread_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_descriptor.proto",
-    "protos/perfetto/trace/track_event/track_event.proto",
+    ":perfetto_protos_perfetto_trace_track_event_protos",
   ],
   tools: [
     "aprotoc",
@@ -4961,10 +4787,18 @@ genrule {
 }
 
 // GN: //protos/third_party/pprof:zero
+filegroup {
+  name: "perfetto_protos_third_party_pprof_protos",
+  srcs: [
+    "protos/third_party/pprof/profile.proto",
+  ],
+}
+
+// GN: //protos/third_party/pprof:zero
 genrule {
   name: "perfetto_protos_third_party_pprof_zero_gen",
   srcs: [
-    "protos/third_party/pprof/profile.proto",
+    ":perfetto_protos_third_party_pprof_protos",
   ],
   tools: [
     "aprotoc",
@@ -4980,7 +4814,7 @@ genrule {
 genrule {
   name: "perfetto_protos_third_party_pprof_zero_gen_headers",
   srcs: [
-    "protos/third_party/pprof/profile.proto",
+    ":perfetto_protos_third_party_pprof_protos",
   ],
   tools: [
     "aprotoc",
@@ -5110,9 +4944,7 @@ filegroup {
 genrule {
   name: "perfetto_src_ipc_test_messages_cpp_gen",
   srcs: [
-    "src/ipc/test/client_unittest_messages.proto",
-    "src/ipc/test/deferred_unittest_messages.proto",
-    "src/ipc/test/greeter_service.proto",
+    ":perfetto_src_ipc_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5130,9 +4962,7 @@ genrule {
 genrule {
   name: "perfetto_src_ipc_test_messages_cpp_gen_headers",
   srcs: [
-    "src/ipc/test/client_unittest_messages.proto",
-    "src/ipc/test/deferred_unittest_messages.proto",
-    "src/ipc/test/greeter_service.proto",
+    ":perfetto_src_ipc_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5154,9 +4984,7 @@ genrule {
 genrule {
   name: "perfetto_src_ipc_test_messages_ipc_gen",
   srcs: [
-    "src/ipc/test/client_unittest_messages.proto",
-    "src/ipc/test/deferred_unittest_messages.proto",
-    "src/ipc/test/greeter_service.proto",
+    ":perfetto_src_ipc_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5174,9 +5002,7 @@ genrule {
 genrule {
   name: "perfetto_src_ipc_test_messages_ipc_gen_headers",
   srcs: [
-    "src/ipc/test/client_unittest_messages.proto",
-    "src/ipc/test/deferred_unittest_messages.proto",
-    "src/ipc/test/greeter_service.proto",
+    ":perfetto_src_ipc_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5191,6 +5017,16 @@ genrule {
   export_include_dirs: [
     ".",
     "protos",
+  ],
+}
+
+// GN: //src/ipc:test_messages_cpp
+filegroup {
+  name: "perfetto_src_ipc_test_messages_protos",
+  srcs: [
+    "src/ipc/test/client_unittest_messages.proto",
+    "src/ipc/test/deferred_unittest_messages.proto",
+    "src/ipc/test/greeter_service.proto",
   ],
 }
 
@@ -5228,7 +5064,7 @@ filegroup {
 genrule {
   name: "perfetto_src_perfetto_cmd_protos_gen",
   srcs: [
-    "src/perfetto_cmd/perfetto_cmd_state.proto",
+    ":perfetto_src_perfetto_cmd_protos_protos",
   ],
   tools: [
     "aprotoc",
@@ -5244,7 +5080,7 @@ genrule {
 genrule {
   name: "perfetto_src_perfetto_cmd_protos_gen_headers",
   srcs: [
-    "src/perfetto_cmd/perfetto_cmd_state.proto",
+    ":perfetto_src_perfetto_cmd_protos_protos",
   ],
   tools: [
     "aprotoc",
@@ -5257,6 +5093,14 @@ genrule {
   export_include_dirs: [
     ".",
     "protos",
+  ],
+}
+
+// GN: //src/perfetto_cmd:protos
+filegroup {
+  name: "perfetto_src_perfetto_cmd_protos_protos",
+  srcs: [
+    "src/perfetto_cmd/perfetto_cmd_state.proto",
   ],
 }
 
@@ -5491,10 +5335,7 @@ filegroup {
 genrule {
   name: "perfetto_src_protozero_testing_messages_cpp_gen",
   srcs: [
-    "src/protozero/test/example_proto/library.proto",
-    "src/protozero/test/example_proto/library_internals/galaxies.proto",
-    "src/protozero/test/example_proto/test_messages.proto",
-    "src/protozero/test/example_proto/upper_import.proto",
+    ":perfetto_src_protozero_testing_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5513,10 +5354,7 @@ genrule {
 genrule {
   name: "perfetto_src_protozero_testing_messages_cpp_gen_headers",
   srcs: [
-    "src/protozero/test/example_proto/library.proto",
-    "src/protozero/test/example_proto/library_internals/galaxies.proto",
-    "src/protozero/test/example_proto/test_messages.proto",
-    "src/protozero/test/example_proto/upper_import.proto",
+    ":perfetto_src_protozero_testing_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5539,10 +5377,7 @@ genrule {
 genrule {
   name: "perfetto_src_protozero_testing_messages_lite_gen",
   srcs: [
-    "src/protozero/test/example_proto/library.proto",
-    "src/protozero/test/example_proto/library_internals/galaxies.proto",
-    "src/protozero/test/example_proto/test_messages.proto",
-    "src/protozero/test/example_proto/upper_import.proto",
+    ":perfetto_src_protozero_testing_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5560,10 +5395,7 @@ genrule {
 genrule {
   name: "perfetto_src_protozero_testing_messages_lite_gen_headers",
   srcs: [
-    "src/protozero/test/example_proto/library.proto",
-    "src/protozero/test/example_proto/library_internals/galaxies.proto",
-    "src/protozero/test/example_proto/test_messages.proto",
-    "src/protozero/test/example_proto/upper_import.proto",
+    ":perfetto_src_protozero_testing_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5581,14 +5413,22 @@ genrule {
   ],
 }
 
-// GN: //src/protozero:testing_messages_zero
-genrule {
-  name: "perfetto_src_protozero_testing_messages_zero_gen",
+// GN: //src/protozero:testing_messages_cpp
+filegroup {
+  name: "perfetto_src_protozero_testing_messages_protos",
   srcs: [
     "src/protozero/test/example_proto/library.proto",
     "src/protozero/test/example_proto/library_internals/galaxies.proto",
     "src/protozero/test/example_proto/test_messages.proto",
     "src/protozero/test/example_proto/upper_import.proto",
+  ],
+}
+
+// GN: //src/protozero:testing_messages_zero
+genrule {
+  name: "perfetto_src_protozero_testing_messages_zero_gen",
+  srcs: [
+    ":perfetto_src_protozero_testing_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5607,10 +5447,7 @@ genrule {
 genrule {
   name: "perfetto_src_protozero_testing_messages_zero_gen_headers",
   srcs: [
-    "src/protozero/test/example_proto/library.proto",
-    "src/protozero/test/example_proto/library_internals/galaxies.proto",
-    "src/protozero/test/example_proto/test_messages.proto",
-    "src/protozero/test/example_proto/upper_import.proto",
+    ":perfetto_src_protozero_testing_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5965,7 +5802,7 @@ filegroup {
 genrule {
   name: "perfetto_src_traced_probes_ftrace_test_messages_cpp_gen",
   srcs: [
-    "src/traced/probes/ftrace/test/test_messages.proto",
+    ":perfetto_src_traced_probes_ftrace_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -5981,7 +5818,7 @@ genrule {
 genrule {
   name: "perfetto_src_traced_probes_ftrace_test_messages_cpp_gen_headers",
   srcs: [
-    "src/traced/probes/ftrace/test/test_messages.proto",
+    ":perfetto_src_traced_probes_ftrace_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -6001,7 +5838,7 @@ genrule {
 genrule {
   name: "perfetto_src_traced_probes_ftrace_test_messages_lite_gen",
   srcs: [
-    "src/traced/probes/ftrace/test/test_messages.proto",
+    ":perfetto_src_traced_probes_ftrace_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -6016,7 +5853,7 @@ genrule {
 genrule {
   name: "perfetto_src_traced_probes_ftrace_test_messages_lite_gen_headers",
   srcs: [
-    "src/traced/probes/ftrace/test/test_messages.proto",
+    ":perfetto_src_traced_probes_ftrace_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -6032,10 +5869,18 @@ genrule {
 }
 
 // GN: //src/traced/probes/ftrace:test_messages_zero
+filegroup {
+  name: "perfetto_src_traced_probes_ftrace_test_messages_protos",
+  srcs: [
+    "src/traced/probes/ftrace/test/test_messages.proto",
+  ],
+}
+
+// GN: //src/traced/probes/ftrace:test_messages_zero
 genrule {
   name: "perfetto_src_traced_probes_ftrace_test_messages_zero_gen",
   srcs: [
-    "src/traced/probes/ftrace/test/test_messages.proto",
+    ":perfetto_src_traced_probes_ftrace_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -6051,7 +5896,7 @@ genrule {
 genrule {
   name: "perfetto_src_traced_probes_ftrace_test_messages_zero_gen_headers",
   srcs: [
-    "src/traced/probes/ftrace/test/test_messages.proto",
+    ":perfetto_src_traced_probes_ftrace_test_messages_protos",
   ],
   tools: [
     "aprotoc",
@@ -7296,6 +7141,17 @@ java_library_host {
   },
   srcs: [
     "protos/perfetto/config/perfetto_config.proto",
+  ],
+}
+
+java_library_host {
+  name: "perfetto_metrics-full",
+  proto: {
+      type: "full",
+  },
+  srcs: [
+    ":perfetto_protos_perfetto_metrics_protos",
+    ":perfetto_protos_perfetto_metrics_android_protos",
   ],
 }
 
