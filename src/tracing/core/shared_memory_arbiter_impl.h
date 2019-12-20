@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <functional>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <vector>
@@ -50,7 +51,8 @@ class TaskRunner;
 class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
  public:
   // See SharedMemoryArbiter::CreateInstance(). |start|, |size| define the
-  // boundaries of the shared memory buffer.
+  // boundaries of the shared memory buffer. ProducerEndpoint and TaskRunner may
+  // be |nullptr| if created unbound, see SharedMemoryArbiter::CreateUnbound().
   SharedMemoryArbiterImpl(void* start,
                           size_t size,
                           size_t page_size,
@@ -98,10 +100,15 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   std::unique_ptr<TraceWriter> CreateTraceWriter(
       BufferID target_buffer,
       BufferExhaustedPolicy = BufferExhaustedPolicy::kDefault) override;
+  std::unique_ptr<TraceWriter> CreateStartupTraceWriter(
+      uint32_t startup_session_id) override;
+  void BindToProducerEndpoint(TracingService::ProducerEndpoint*,
+                              base::TaskRunner*) override;
+  void BindStartupTargetBuffer(uint32_t startup_session_id,
+                               BufferID startup_target_buffer) override;
   void BindStartupTraceWriterRegistry(
       std::unique_ptr<StartupTraceWriterRegistry>,
       BufferID target_buffer) override;
-
   void NotifyFlushComplete(FlushRequestID) override;
 
   base::TaskRunner* task_runner() const { return task_runner_; }
@@ -116,6 +123,13 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   friend class TraceWriterImpl;
   friend class StartupTraceWriterTest;
 
+  // Placeholder for the target buffer ID of startup trace writers. The
+  // placeholder value is stored into |pending_writer_registrations_| and
+  // |commit_data_req_| while unbound, and later replaced with the
+  // |startup_target_buffer| supplied in BindStartupTargetBuffer() before the
+  // registrations / commit are sent to the service.
+  static constexpr BufferID kStartupBufferPlaceholderId = 0;
+
   static SharedMemoryABI::PageLayout default_page_layout;
 
   SharedMemoryArbiterImpl(const SharedMemoryArbiterImpl&) = delete;
@@ -126,23 +140,74 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
                                BufferID target_buffer,
                                PatchList* patch_list);
 
+  std::unique_ptr<TraceWriter> InternalCreateTraceWriter(
+      BufferID target_buffer,
+      BufferExhaustedPolicy,
+      uint32_t startup_session_id);
+
   // Called by the TraceWriter destructor.
   void ReleaseWriterID(WriterID);
 
-  base::TaskRunner* const task_runner_;
-  TracingService::ProducerEndpoint* const producer_endpoint_;
+  // Attempts to replace occurrences of kStartupBufferPlaceholderId in
+  // |commit_data_req_| with their respective writer's bound buffer ID. Returns
+  // true iff all occurrences were replaced.
+  bool ReplaceCommitPlaceholderBufferIdsLocked();
+
+  void UpdateFullyBoundLocked();
+
+  const bool initially_bound_;
+  // Only accessed on |task_runner_| after the producer endpoint was bound.
+  TracingService::ProducerEndpoint* producer_endpoint_;
 
   // --- Begin lock-protected members ---
+
   std::mutex lock_;
+
+  base::TaskRunner* task_runner_;
   SharedMemoryABI shmem_abi_;
   size_t page_idx_ = 0;
   std::unique_ptr<CommitDataRequest> commit_data_req_;
   size_t bytes_pending_commit_ = 0;  // SUM(chunk.size() : commit_data_req_).
   IdAllocator<WriterID> active_writer_ids_;
+
   // Registries whose Bind() is in progress. We destroy each registry when their
   // Bind() is complete or when the arbiter is destroyed itself.
   std::vector<std::unique_ptr<StartupTraceWriterRegistry>>
       startup_trace_writer_registries_;
+
+  // Whether the arbiter itself and the target buffers for all active startup
+  // sessions are bound.
+  bool fully_bound_;
+
+  struct PendingWriterRegistration {
+    WriterID writer_id;
+    BufferID target_buffer;
+    // Set only if |target_buffer| is kStartupBufferPlaceholderId.
+    uint32_t startup_session_id;
+    bool unregistered = false;
+  };
+
+  // IDs of writers and their assigned target buffers that should be registered
+  // with the service after the arbiter and/or their startup target buffer is
+  // bound.
+  std::map<WriterID, PendingWriterRegistration> pending_writers_;
+
+  // Callback for flush requests issued while the arbiter or a startup session
+  // target buffer was unbound.
+  std::vector<std::function<void()>> pending_flush_callbacks_;
+
+  // Bound writers registered with the service and their target buffers.
+  std::map<WriterID /*writer_id*/, BufferID> registered_writers_;
+
+  // The target buffers for writers created via CreateStartupTraceWriter(). Any
+  // active but unbound startup_session_id will be associated with
+  // kStartupBufferPlaceholderId.
+  //
+  // TODO(eseckler): Clean up entries from this map. This would probably require
+  // a method in SharedMemoryArbiter that allows a producer to invalidate a
+  // startup_session_id.
+  std::map<uint32_t /*startup_session_id*/, BufferID> startup_target_buffers_;
+
   // --- End lock-protected members ---
 
   // Keep at the end.

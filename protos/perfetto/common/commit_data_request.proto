@@ -33,6 +33,9 @@ message CommitDataRequest {
     // The target buffer it should be moved onto. The service will check that
     // the producer is allowed to write into that buffer before the move.
     optional uint32 target_buffer = 3;
+
+    // Introduced in Android R. ID of the writer that wrote the chunk.
+    optional uint32 writer_id = 4;
   }
   repeated ChunksToMove chunks_to_move = 1;
 
