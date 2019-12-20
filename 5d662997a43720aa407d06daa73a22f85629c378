@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfdf4bd4_c7a2f4bb",
+        "filename": "src/trace_processor/importers/proto/android_probes_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-20T15:45:52Z",
+      "side": 1,
+      "message": "I think a packet can have no enegy data but only rail descripitors. This should probably be moved after the end of the next if {} block. Or pprobably just deleted (given that you have a for loop below)",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "5d662997a43720aa407d06daa73a22f85629c378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
