@@ -125,10 +125,16 @@ message InitializeConnectionRequest {
   // error reporting, to print a log message when a producer connects to a
   // service that has mismatching build flags.
   optional ProducerBuildFlags build_flags = 5;
+
+  // ---------------------------------------------------
+  // All fields below have been introduced in Android R.
+  // ---------------------------------------------------
+
+  // TODO(eseckler): Add support for passing the SMB / size.
 }
 
 message InitializeConnectionResponse {
-  // This message provides the shared memory buffer FD (not a proto field).
+  // The shared memory buffer FD is provided via the SetupTracing async command.
 }
 
 // Arguments for rpc RegisterDataSource().
@@ -228,7 +234,7 @@ message GetAsyncCommandResponse {
   message StopDataSource { optional uint64 instance_id = 1; }
 
   // This message also transports the file descriptor for the shared memory
-  // buffer.
+  // buffer (not a proto field).
   message SetupTracing { optional uint32 shared_buffer_page_size_kb = 1; }
 
   message Flush {

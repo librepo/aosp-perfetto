@@ -106,6 +106,8 @@ class PERFETTO_EXPORT ProducerEndpoint {
       BufferExhaustedPolicy buffer_exhausted_policy =
           BufferExhaustedPolicy::kDefault) = 0;
 
+  // TODO(eseckler): Also expose CreateStartupTraceWriter() ?
+
   // If TracingService::ConnectProducer is called with |in_process=true|,
   // this returns the producer's SharedMemoryArbiter which can be used
   // to create TraceWriters which is able to directly commit chunks
@@ -249,6 +251,7 @@ class PERFETTO_EXPORT TracingService {
 
   // Connects a Producer instance and obtains a ProducerEndpoint, which is
   // essentially a 1:1 channel between one Producer and the Service.
+  //
   // The caller has to guarantee that the passed Producer will be alive as long
   // as the returned ProducerEndpoint is alive.
   // Both the passed Prodcer and the returned ProducerEndpint must live on the
@@ -259,6 +262,7 @@ class PERFETTO_EXPORT TracingService {
   //    which can be called on any thread.
   // To disconnect just destroy the returned ProducerEndpoint object. It is safe
   // to destroy the Producer once the Producer::OnDisconnect() has been invoked.
+  //
   // |uid| is the trusted user id of the producer process, used by the consumers
   // for validating the origin of trace data.
   // |shared_memory_size_hint_bytes| and |shared_memory_page_size_hint_bytes|
@@ -267,6 +271,21 @@ class PERFETTO_EXPORT TracingService {
   // large or other sizes were configured in a tracing session's config).
   // |in_process| enables the ProducerEndpoint to manage its own shared memory
   // and enables use of |ProducerEndpoint::CreateTraceWriter|.
+  //
+  // The producer can optionally provide a non-null |shm|, which the service
+  // will adopt for the connection to the producer, provided it is correctly
+  // sized. In this case, |shared_memory_page_size_hint_bytes| indicates the
+  // page size used in this SMB. The producer can use this mechanism to record
+  // tracing data to an SMB even before the tracing session is started by the
+  // service. This is used in Chrome to implement startup tracing. If the buffer
+  // is incorrectly sized, the service will discard the SMB and allocate a new
+  // one, provided to the producer via ProducerEndpoint::shared_memory() after
+  // OnTracingSetup(). To verify that the service accepted the SMB, the producer
+  // may check the return value of ProducerEndpoint::shared_memory(). If the
+  // service accepted the SMB, the producer can then commit any data that is
+  // already in the SMB after the tracing session was started by the service via
+  // Producer::StartDataSource().
+  //
   // Can return null in the unlikely event that service has too many producers
   // connected.
   virtual std::unique_ptr<ProducerEndpoint> ConnectProducer(
@@ -277,7 +296,8 @@ class PERFETTO_EXPORT TracingService {
       bool in_process = false,
       ProducerSMBScrapingMode smb_scraping_mode =
           ProducerSMBScrapingMode::kDefault,
-      size_t shared_memory_page_size_hint_bytes = 0) = 0;
+      size_t shared_memory_page_size_hint_bytes = 0,
+      std::unique_ptr<SharedMemory> shm = nullptr) = 0;
 
   // Connects a Consumer instance and obtains a ConsumerEndpoint, which is
   // essentially a 1:1 channel between one Consumer and the Service.
