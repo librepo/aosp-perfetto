@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48bdac5e_bc06e95d",
+        "filename": "src/trace_processor/importers/ftrace/rss_stat_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2019-12-20T20:01:04Z",
+      "side": 1,
+      "message": "My understanding is the mmid is per upid (essentially it\u0027s a hash of the mm_struct?). To put it another way, I expected two different threads for the same tgid to have the same mm id",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "78a64f88f5167bd7fa261b0d1696e7f2ca6c504b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
