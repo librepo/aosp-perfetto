@@ -146,6 +146,19 @@ void SerializeAndAppendPacket(std::vector<TracePacket>* packets,
   packets->back().AddSlice(std::move(slice));
 }
 
+std::tuple<size_t /*shm_size*/, size_t /*page_size*/> EnsureValidShmSizes(
+    size_t shm_size,
+    size_t page_size) {
+  page_size = std::min<size_t>(page_size, SharedMemoryABI::kMaxPageSize);
+  shm_size = std::min<size_t>(shm_size, TracingServiceImpl::kMaxShmSize);
+  if (page_size < base::kPageSize || page_size % base::kPageSize != 0 ||
+      shm_size < page_size || shm_size % page_size != 0) {
+    return std::make_tuple(TracingServiceImpl::kDefaultShmSize,
+                           TracingServiceImpl::kDefaultShmPageSize);
+  }
+  return std::make_tuple(shm_size, page_size);
+}
+
 }  // namespace
 
 // These constants instead are defined in the header because are used by tests.
@@ -186,7 +199,8 @@ TracingServiceImpl::ConnectProducer(Producer* producer,
                                     size_t shared_memory_size_hint_bytes,
                                     bool in_process,
                                     ProducerSMBScrapingMode smb_scraping_mode,
-                                    size_t shared_memory_page_size_hint_bytes) {
+                                    size_t shared_memory_page_size_hint_bytes,
+                                    std::unique_ptr<SharedMemory> shm) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   if (lockdown_mode_ && uid != geteuid()) {
@@ -221,7 +235,24 @@ TracingServiceImpl::ConnectProducer(Producer* producer,
   PERFETTO_DCHECK(it_and_inserted.second);
   endpoint->shmem_size_hint_bytes_ = shared_memory_size_hint_bytes;
   endpoint->shmem_page_size_hint_bytes_ = shared_memory_page_size_hint_bytes;
+
   task_runner_->PostTask(std::bind(&Producer::OnConnect, endpoint->producer_));
+
+  if (shm) {
+    // The producer supplied an SMB. Verify that it is correctly sized before we
+    // attempt to use it. The transport layer has to verify the integrity of the
+    // SMB (e.g. ensure that the producer can't resize if after the fact).
+    size_t shm_size, page_size;
+    std::tie(shm_size, page_size) =
+        EnsureValidShmSizes(shm->size(), endpoint->shmem_page_size_hint_bytes_);
+    if (shm_size == shm->size() &&
+        page_size == endpoint->shmem_page_size_hint_bytes_) {
+      PERFETTO_DLOG(
+          "Adopting producer-provided SMB of %zu KB for producer \"%s\"",
+          shm_size / 1024, endpoint->name_.c_str());
+      endpoint->SetupSharedMemory(std::move(shm), page_size);
+    }
+  }
 
   return std::unique_ptr<ProducerEndpoint>(std::move(endpoint));
 }
@@ -1947,15 +1978,11 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
     // 1. Give priority to what is defined in the trace config.
     // 2. If unset give priority to the hint passed by the producer.
     // 3. Keep within bounds and ensure it's a multiple of 4k.
-    size_t page_size = std::min<size_t>(producer_config.page_size_kb() * 1024,
-                                        SharedMemoryABI::kMaxPageSize);
-    if (page_size == 0) {
-      page_size = std::min<size_t>(producer->shmem_page_size_hint_bytes_,
-                                   SharedMemoryABI::kMaxPageSize);
-    }
-    if (page_size < base::kPageSize || page_size % base::kPageSize != 0)
+    size_t page_size = producer_config.page_size_kb() * 1024;
+    if (page_size == 0)
+      page_size = producer->shmem_page_size_hint_bytes_;
+    if (page_size == 0)
       page_size = kDefaultShmPageSize;
-    producer->shared_buffer_page_size_kb_ = page_size / 1024;
 
     // Determine the SMB size. Must be an integer multiple of the SMB page size.
     // The decision tree is as follows:
@@ -1965,9 +1992,10 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
     size_t shm_size = producer_config.shm_size_kb() * 1024;
     if (shm_size == 0)
       shm_size = producer->shmem_size_hint_bytes_;
-    shm_size = std::min<size_t>(shm_size, kMaxShmSize);
-    if (shm_size < page_size || shm_size % page_size)
+    if (shm_size == 0)
       shm_size = kDefaultShmSize;
+
+    std::tie(shm_size, page_size) = EnsureValidShmSizes(shm_size, page_size);
 
     // TODO(primiano): right now Create() will suicide in case of OOM if the
     // mmap fails. We should instead gracefully fail the request and tell the
@@ -1975,9 +2003,7 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
     PERFETTO_DLOG("Creating SMB of %zu KB for producer \"%s\"", shm_size / 1024,
                   producer->name_.c_str());
     auto shared_memory = shm_factory_->CreateSharedMemory(shm_size);
-    producer->SetSharedMemory(std::move(shared_memory));
-    producer->OnTracingSetup();
-    UpdateMemoryGuardrail();
+    producer->SetupSharedMemory(std::move(shared_memory), page_size);
   }
   producer->SetupDataSource(inst_id, ds_config);
   return ds_instance;
@@ -2760,9 +2786,12 @@ void TracingServiceImpl::ProducerEndpointImpl::CommitData(
     callback();
 }
 
-void TracingServiceImpl::ProducerEndpointImpl::SetSharedMemory(
-    std::unique_ptr<SharedMemory> shared_memory) {
+void TracingServiceImpl::ProducerEndpointImpl::SetupSharedMemory(
+    std::unique_ptr<SharedMemory> shared_memory,
+    size_t page_size_bytes) {
   PERFETTO_DCHECK(!shared_memory_ && !shmem_abi_.is_valid());
+  shared_buffer_page_size_kb_ = page_size_bytes / 1024;
+
   shared_memory_ = std::move(shared_memory);
   shmem_abi_.Initialize(reinterpret_cast<uint8_t*>(shared_memory_->start()),
                         shared_memory_->size(),
@@ -2772,6 +2801,9 @@ void TracingServiceImpl::ProducerEndpointImpl::SetSharedMemory(
         shared_memory_->start(), shared_memory_->size(),
         shared_buffer_page_size_kb_ * 1024, this, task_runner_));
   }
+
+  OnTracingSetup();
+  service_->UpdateMemoryGuardrail();
 }
 
 SharedMemory* TracingServiceImpl::ProducerEndpointImpl::shared_memory() const {
