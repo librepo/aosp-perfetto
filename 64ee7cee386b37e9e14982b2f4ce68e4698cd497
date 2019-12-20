@@ -16,6 +16,29 @@
       "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec92f9b_64707171",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 0,
+      "message": "+Primiano: is this safe to remove now?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "34be5478_6f7d36d6",
+        "filename": "protos/perfetto/metrics/custom_options.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "Make this comment reference that we use these as annotations for JSON export only?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5394ce4b_69053164",
         "filename": "src/trace_processor/proto_to_json.cc",
         "patchSetId": 3
@@ -19,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "5fcf1509_6b39c70f",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "I think this would definitely be worth splitting up to make it a bit easier to understand - probably best to just add some anonymous namespace helper functions",
+      "parentUuid": "5394ce4b_69053164",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dbc3c67_1751606a",
         "filename": "src/trace_processor/proto_to_json.cc",
         "patchSetId": 3
@@ -30,6 +71,139 @@
       "writtenOn": "2019-12-18T06:05:02Z",
       "side": 1,
       "message": "This line was the trick to reading custom options work. I needed to get an empty message from the DynamicFactory (which has now processed the custom options that extend google.protobuf.FieldOptions at runtime) and then reparse the field into that proto. Otherwise the options show up UnknownField Field because field_desc-\u003eoptions() return a proto that does not know about the new extensions. \n\nI got the reparsing inspiration from protobuf source code (although it\u0027s not about dynamic factory there): https://source.chromium.org/chromium/chromium/src/+/master:third_party/protobuf/src/google/protobuf/descriptor.cc;l\u003d4136",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d79334_70719b7f",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "Ahhh this makes sense. Yeah that explains what we were seeing before.",
+      "parentUuid": "5dbc3c67_1751606a",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c28104_9afabdca",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "Should the else branch be a DCHECK or something?",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 5
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44898bac_2e5c75bd",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "nit: auto for readability?",
+      "range": {
+        "startLine": 219,
+        "startChar": 13,
+        "endLine": 219,
+        "endChar": 46
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a86b952_658e3c06",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "I this code would benefit using base::JoinToString instead of trying to join manually.",
+      "range": {
+        "startLine": 216,
+        "startChar": 3,
+        "endLine": 240,
+        "endChar": 3
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3882874_cb197965",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "Not sure this comment makes sense?",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 243,
+        "endChar": 26
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed11379d_21d819b2",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "Maybe split this up into multiple lines with a similar format to actual output to help readability?",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 47
+      },
       "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -76,6 +250,24 @@
     },
     {
       "key": {
+        "uuid": "b366b57d_81ed74ad",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "+Eric - will isolating this to the full target be sufficient or do we need to do something more here?",
+      "parentUuid": "cb3e159c_de7ea249",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "925e1d77_5250c5a0",
         "filename": "tools/gen_binary_descriptors",
         "patchSetId": 3
@@ -87,6 +279,24 @@
       "writtenOn": "2019-12-18T05:58:11Z",
       "side": 1,
       "message": "If I do this then I don\u0027t have to copy over google/protobuf/descriptor.proto to perfetto/protos. That descriptor.proto is only used by tools/gen_binary_descriptor. Let me know if copying over the proto would be a better option.",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e3e9cc_3b758283",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-20T16:07:04Z",
+      "side": 1,
+      "message": "We should probably just copy it over TBH. It\u0027s always felt a bit weird our descriptor.proto doesn\u0027t match libprotobuf\u0027s",
+      "parentUuid": "925e1d77_5250c5a0",
       "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
