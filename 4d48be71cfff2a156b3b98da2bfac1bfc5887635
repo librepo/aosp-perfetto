@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7c4dd95_b8910022",
+        "filename": "protos/perfetto/metrics/perfetto_metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2019-12-20T15:19:29Z",
+      "side": 1,
+      "message": "maybe call this \"all_metrics\" or \"merged_metrics\" or similar.\npeople rightly pointed out our other merged protos are confusing.",
+      "revId": "4d48be71cfff2a156b3b98da2bfac1bfc5887635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
