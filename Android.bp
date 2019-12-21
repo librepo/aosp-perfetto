@@ -6091,6 +6091,22 @@ filegroup {
   ],
 }
 
+// GN: //src/traced/probes/kallsyms:kallsyms
+filegroup {
+  name: "perfetto_src_traced_probes_kallsyms_kallsyms",
+  srcs: [
+    "src/traced/probes/kallsyms/kallsyms.cc",
+  ],
+}
+
+// GN: //src/traced/probes/kallsyms:unittests
+filegroup {
+  name: "perfetto_src_traced_probes_kallsyms_unittests",
+  srcs: [
+    "src/traced/probes/kallsyms/kallsyms_unittest.cc",
+  ],
+}
+
 // GN: //src/traced/probes/metatrace:metatrace
 filegroup {
   name: "perfetto_src_traced_probes_metatrace_metatrace",
@@ -6632,6 +6648,8 @@ cc_test {
     ":perfetto_src_traced_probes_ftrace_test_messages_zero_gen",
     ":perfetto_src_traced_probes_ftrace_test_support",
     ":perfetto_src_traced_probes_ftrace_unittests",
+    ":perfetto_src_traced_probes_kallsyms_kallsyms",
+    ":perfetto_src_traced_probes_kallsyms_unittests",
     ":perfetto_src_traced_probes_metatrace_metatrace",
     ":perfetto_src_traced_probes_packages_list_packages_list",
     ":perfetto_src_traced_probes_packages_list_unittests",
