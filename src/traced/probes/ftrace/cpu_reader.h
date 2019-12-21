@@ -119,6 +119,15 @@ class CpuReader {
     metadata->AddDevice(dev_id);
   }
 
+  template <typename T>
+  static void ReadSymbolAddr(const uint8_t* start,
+                             uint32_t field_id,
+                             protozero::Message* out,
+                             FtraceMetadata* metadata) {
+    T t = ReadIntoVarInt<T>(start, field_id, out);
+    metadata->AddSymbolAddr(t);
+  }
+
   static void ReadPid(const uint8_t* start,
                       uint32_t field_id,
                       protozero::Message* out,

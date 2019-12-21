@@ -229,7 +229,7 @@ size_t Kallsyms::Parse(const std::string& kallsyms_path) {
   std::multimap<SymAddr, TokenMapPtr> symbols;
 
   ForEachSym(kallsyms_path, [&](SymAddr addr, char type, const char* name) {
-    if (addr == 0 || (type != 't' && type != 'T') || strstr(name, ".cfi") ||
+    if (addr == 0 || (type != 't' && type != 'T') /*|| strstr(name, ".cfi")*/ ||
         name[0] == '$') {
       return;
     }

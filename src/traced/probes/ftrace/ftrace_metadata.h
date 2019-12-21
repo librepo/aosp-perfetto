@@ -42,6 +42,8 @@ struct FtraceMetadata {
 
     // We expect to see only a small number of task rename events.
     rename_pids.reserve(32);
+
+    kernel_addrs.reserve(256);
   }
 
   void AddDevice(BlockDeviceID device_id) {
@@ -85,11 +87,14 @@ struct FtraceMetadata {
     AddPid(pid);
   }
 
+  void AddSymbolAddr(uint64_t addr) { kernel_addrs.insert(addr); }
+
   void Clear() {
     inode_and_device.clear();
     rename_pids.clear();
     pids.clear();
     pids_cache.reset();
+    kernel_addrs.clear();
     FinishEvent();
   }
 
@@ -110,6 +115,7 @@ struct FtraceMetadata {
   base::FlatSet<InodeBlockPair> inode_and_device;
   base::FlatSet<int32_t> rename_pids;
   base::FlatSet<int32_t> pids;
+  base::FlatSet<uint64_t> kernel_addrs;
 
   // This bitmap is a cache for |pids|. It speculates on the fact that on most
   // Android kernels, PID_MAX=32768. It saves ~1-2% cpu time on high load

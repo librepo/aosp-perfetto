@@ -36,6 +36,7 @@
 #include "src/traced/probes/android_log/android_log_data_source.h"
 #include "src/traced/probes/filesystem/inode_file_data_source.h"
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
+#include "src/traced/probes/kallsyms/kallsyms_data_source.h"
 #include "src/traced/probes/metatrace/metatrace_data_source.h"
 #include "src/traced/probes/packages_list/packages_list_data_source.h"
 #include "src/traced/probes/power/android_power_data_source.h"
@@ -65,6 +66,7 @@ constexpr char kSysStatsSourceName[] = "linux.sys_stats";
 constexpr char kAndroidPowerSourceName[] = "android.power";
 constexpr char kAndroidLogSourceName[] = "android.log";
 constexpr char kPackagesListSourceName[] = "android.packages_list";
+constexpr char kKallsymsSourceName[] = "linux.kallsyms";
 
 }  // namespace.
 
@@ -134,6 +136,12 @@ void ProbesProducer::OnConnect() {
 
   {
     DataSourceDescriptor desc;
+    desc.set_name(kKallsymsSourceName);
+    endpoint_->RegisterDataSource(desc);
+  }
+
+  {
+    DataSourceDescriptor desc;
     desc.set_name(MetatraceDataSource::kDataSourceName);
     desc.set_will_notify_on_stop(true);
     endpoint_->RegisterDataSource(desc);
@@ -192,6 +200,8 @@ void ProbesProducer::SetupDataSource(DataSourceInstanceID instance_id,
     data_source = CreateAndroidLogDataSource(session_id, config);
   } else if (config.name() == kPackagesListSourceName) {
     data_source = CreatePackagesListDataSource(session_id, config);
+  } else if (config.name() == kKallsymsSourceName) {
+    data_source = CreateKallsymsDataSource(session_id, config);
   } else if (config.name() == MetatraceDataSource::kDataSourceName) {
     data_source = CreateMetatraceDataSource(session_id, config);
   }
@@ -321,6 +331,14 @@ std::unique_ptr<ProbesDataSource> ProbesProducer::CreateSysStatsDataSource(
   return std::unique_ptr<SysStatsDataSource>(
       new SysStatsDataSource(task_runner_, session_id,
                              endpoint_->CreateTraceWriter(buffer_id), config));
+}
+
+std::unique_ptr<ProbesDataSource> ProbesProducer::CreateKallsymsDataSource(
+    TracingSessionID session_id,
+    const DataSourceConfig& config) {
+  auto buffer_id = static_cast<BufferID>(config.target_buffer());
+  return std::unique_ptr<ProbesDataSource>(new KallsymsDataSource(
+      session_id, endpoint_->CreateTraceWriter(buffer_id), config));
 }
 
 std::unique_ptr<ProbesDataSource> ProbesProducer::CreateMetatraceDataSource(
@@ -455,6 +473,7 @@ void ProbesProducer::OnFtraceDataWrittenIntoDataSourceBuffers() {
   FtraceMetadata* metadata = nullptr;
   InodeFileDataSource* inode_data_source = nullptr;
   ProcessStatsDataSource* ps_data_source = nullptr;
+  KallsymsDataSource* kallsyms_data_source = nullptr;
 
   // unordered_multimap guarantees that entries with the same key are contiguous
   // in the iteration.
@@ -465,6 +484,7 @@ void ProbesProducer::OnFtraceDataWrittenIntoDataSourceBuffers() {
       bool has_inodes = metadata && !metadata->inode_and_device.empty();
       bool has_pids = metadata && !metadata->pids.empty();
       bool has_rename_pids = metadata && !metadata->rename_pids.empty();
+      bool has_kernel_addrs = metadata && !metadata->kernel_addrs.empty();
       if (has_inodes && inode_data_source)
         inode_data_source->OnInodes(metadata->inode_and_device);
       // Ordering the rename pids before the seen pids is important so that any
@@ -473,6 +493,8 @@ void ProbesProducer::OnFtraceDataWrittenIntoDataSourceBuffers() {
         ps_data_source->OnRenamePids(metadata->rename_pids);
       if (has_pids && ps_data_source)
         ps_data_source->OnPids(metadata->pids);
+      if (has_kernel_addrs && kallsyms_data_source)
+        kallsyms_data_source->OnKernelAddrs(metadata->kernel_addrs);
       if (metadata)
         metadata->Clear();
       metadata = nullptr;
@@ -503,6 +525,9 @@ void ProbesProducer::OnFtraceDataWrittenIntoDataSourceBuffers() {
           ps_data_source = ps;
         break;
       }
+      case KallsymsDataSource::kTypeId:
+        kallsyms_data_source = static_cast<KallsymsDataSource*>(ds);
+        break;
       case SysStatsDataSource::kTypeId:
       case AndroidLogDataSource::kTypeId:
       case PackagesListDataSource::kTypeId:

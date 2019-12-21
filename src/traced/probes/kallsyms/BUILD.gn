@@ -22,6 +22,8 @@ source_set("kallsyms") {
   sources = [
     "kallsyms.cc",
     "kallsyms.h",
+    "kallsyms_data_source.cc",
+    "kallsyms_data_source.h",
   ]
 }
 
