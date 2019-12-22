@@ -168,6 +168,7 @@ perfetto_cc_library(
         ":src_traced_probes_filesystem_filesystem",
         ":src_traced_probes_ftrace_format_parser",
         ":src_traced_probes_ftrace_ftrace",
+        ":src_traced_probes_kallsyms_kallsyms",
         ":src_traced_probes_metatrace_metatrace",
         ":src_traced_probes_packages_list_packages_list",
         ":src_traced_probes_power_power",
@@ -1028,6 +1029,17 @@ filegroup(
         "src/traced/probes/ftrace/ftrace_stats.h",
         "src/traced/probes/ftrace/proto_translation_table.cc",
         "src/traced/probes/ftrace/proto_translation_table.h",
+    ],
+)
+
+# GN target: //src/traced/probes/kallsyms:kallsyms
+filegroup(
+    name = "src_traced_probes_kallsyms_kallsyms",
+    srcs = [
+        "src/traced/probes/kallsyms/kallsyms.cc",
+        "src/traced/probes/kallsyms/kallsyms.h",
+        "src/traced/probes/kallsyms/kallsyms_data_source.cc",
+        "src/traced/probes/kallsyms/kallsyms_data_source.h",
     ],
 )
 

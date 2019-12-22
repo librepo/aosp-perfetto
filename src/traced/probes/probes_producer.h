@@ -30,6 +30,7 @@
 #include "src/traced/probes/filesystem/inode_file_data_source.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 #include "src/traced/probes/ftrace/ftrace_metadata.h"
+#include "src/traced/probes/kallsyms/kallsyms_data_source.h"
 
 #include "protos/perfetto/trace/filesystem/inode_file_map.pbzero.h"
 
@@ -85,6 +86,9 @@ class ProbesProducer : public Producer, public FtraceController::Observer {
       TracingSessionID session_id,
       const DataSourceConfig& config);
   std::unique_ptr<ProbesDataSource> CreateMetatraceDataSource(
+      TracingSessionID session_id,
+      const DataSourceConfig& config);
+  std::unique_ptr<ProbesDataSource> CreateKallsymsDataSource(
       TracingSessionID session_id,
       const DataSourceConfig& config);
 

@@ -16,6 +16,18 @@ import("../../../../gn/test.gni")
 
 source_set("kallsyms") {
   deps = [
+    ":lib",
+    "../../../../gn:default_deps",
+    "../../../base",
+  ]
+  sources = [
+    "kallsyms_data_source.cc",
+    "kallsyms_data_source.h",
+  ]
+}
+
+source_set("lib") {
+  deps = [
     "../../../../gn:default_deps",
     "../../../base",
   ]
@@ -28,7 +40,7 @@ source_set("kallsyms") {
 perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
-    ":kallsyms",
+    ":lib",
     "../../../../gn:default_deps",
     "../../../../gn:gtest_and_gmock",
   ]
@@ -41,7 +53,7 @@ if (enable_perfetto_benchmarks) {
   source_set("benchmarks") {
     testonly = true
     deps = [
-      ":kallsyms",
+      ":lib",
       "../../../../gn:benchmark",
       "../../../../gn:default_deps",
     ]

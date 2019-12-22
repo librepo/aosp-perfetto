@@ -22,6 +22,6 @@
 
 int main(int, char** argv) {
   perfetto::Kallsyms k;
-  k.Parse("/tmp/ksyms");
+  k.Parse("/tmp/ks");
   PERFETTO_LOG("%s", k.Lookup(strtoull(argv[1], nullptr, 16)).c_str());
 }
