@@ -78,8 +78,8 @@ class ArgsTableUtilsTest : public ::testing::Test {
 
 TEST_F(ArgsTableUtilsTest, EnsureChromeCompositorStateDescriptorParses) {
   ProtoToArgsTable helper(sequence_state_.get(),
-                          sequence_state_->current_generation(), &context_,
-                          nullptr, "", 0);
+                          sequence_state_->current_generation(), &context_, "",
+                          0);
   auto status = helper.AddProtoFileDescriptor(
       kChromeCompositorSchedulerStateDescriptor.data(),
       kChromeCompositorSchedulerStateDescriptor.size());
@@ -90,8 +90,8 @@ TEST_F(ArgsTableUtilsTest, EnsureChromeCompositorStateDescriptorParses) {
 
 TEST_F(ArgsTableUtilsTest, EnsureTestMessageProtoParses) {
   ProtoToArgsTable helper(sequence_state_.get(),
-                          sequence_state_->current_generation(), &context_,
-                          nullptr, "", 0);
+                          sequence_state_->current_generation(), &context_, "",
+                          0);
   auto status = helper.AddProtoFileDescriptor(kTestMessagesDescriptor.data(),
                                               kTestMessagesDescriptor.size());
   EXPECT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
@@ -128,17 +128,17 @@ TEST_F(ArgsTableUtilsTest, BasicSingleLayerProto) {
 
   storage_->mutable_track_table()->Insert({});
   ProtoToArgsTable helper(sequence_state_.get(),
-                          sequence_state_->current_generation(), &context_,
-                          nullptr, "", 0);
+                          sequence_state_->current_generation(), &context_, "",
+                          0);
   auto status = helper.AddProtoFileDescriptor(kTestMessagesDescriptor.data(),
                                               kTestMessagesDescriptor.size());
   ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
                            << status.message();
 
+  auto callback = context_.args_tracker->BoundCallbackToRow(TableId::kTrack, 0);
   status = helper.InternProtoIntoArgsTable(
       protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.EveryField",
-      TraceStorage::CreateRowId(TableId::kTrack, 0));
+      ".protozero.test.protos.EveryField", callback);
 
   EXPECT_TRUE(status.ok()) << "InternProtoIntoArgsTable failed with error: "
                            << status.message();
@@ -201,17 +201,17 @@ TEST_F(ArgsTableUtilsTest, NestedProto) {
 
   storage_->mutable_track_table()->Insert({});
   ProtoToArgsTable helper(sequence_state_.get(),
-                          sequence_state_->current_generation(), &context_,
-                          nullptr, "", 0);
+                          sequence_state_->current_generation(), &context_, "",
+                          0);
   auto status = helper.AddProtoFileDescriptor(kTestMessagesDescriptor.data(),
                                               kTestMessagesDescriptor.size());
   ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
                            << status.message();
 
+  auto callback = context_.args_tracker->BoundCallbackToRow(TableId::kTrack, 0);
   status = helper.InternProtoIntoArgsTable(
       protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.NestedA",
-      TraceStorage::CreateRowId(TableId::kTrack, 0));
+      ".protozero.test.protos.NestedA", callback);
   EXPECT_TRUE(status.ok()) << "InternProtoIntoArgsTable failed with error: "
                            << status.message();
   context_.args_tracker->Flush();
@@ -230,17 +230,17 @@ TEST_F(ArgsTableUtilsTest, CamelCaseFieldsProto) {
 
   storage_->mutable_track_table()->Insert({});
   ProtoToArgsTable helper(sequence_state_.get(),
-                          sequence_state_->current_generation(), &context_,
-                          nullptr, "", 0);
+                          sequence_state_->current_generation(), &context_, "",
+                          0);
   auto status = helper.AddProtoFileDescriptor(kTestMessagesDescriptor.data(),
                                               kTestMessagesDescriptor.size());
   ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
                            << status.message();
 
+  auto callback = context_.args_tracker->BoundCallbackToRow(TableId::kTrack, 0);
   status = helper.InternProtoIntoArgsTable(
       protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.CamelCaseFields",
-      TraceStorage::CreateRowId(TableId::kTrack, 0));
+      ".protozero.test.protos.CamelCaseFields", callback);
   EXPECT_TRUE(status.ok()) << "InternProtoIntoArgsTable failed with error: "
                            << status.message();
   context_.args_tracker->Flush();
@@ -259,8 +259,8 @@ TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideHandled) {
 
   storage_->mutable_track_table()->Insert({});
   ProtoToArgsTable helper(sequence_state_.get(),
-                          sequence_state_->current_generation(), &context_,
-                          nullptr, "", 0);
+                          sequence_state_->current_generation(), &context_, "",
+                          0);
   auto status = helper.AddProtoFileDescriptor(kTestMessagesDescriptor.data(),
                                               kTestMessagesDescriptor.size());
   ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
@@ -271,21 +271,21 @@ TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideHandled) {
       [](const ProtoToArgsTable::ParsingOverrideState& state,
          const protozero::Field& field) {
         EXPECT_EQ(field.type(), protozero::proto_utils::ProtoWireType::kVarInt);
-        EXPECT_TRUE(state.args_tracker);
         EXPECT_TRUE(state.context);
         EXPECT_TRUE(state.sequence_state);
+        EXPECT_TRUE(state.args_callback);
         auto id = state.context->storage->InternString(
             "super_nested.value_b.replaced");
         int32_t val = field.as_int32();
-        state.args_tracker->AddArg(state.row_id, id, id,
-                                   Variadic::Integer(val + 1));
+        state.args_callback(id, id, Variadic::Integer(val + 1));
         // We've handled this field by adding the desired args.
         return true;
       });
+
+  auto callback = context_.args_tracker->BoundCallbackToRow(TableId::kTrack, 0);
   status = helper.InternProtoIntoArgsTable(
       protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.NestedA",
-      TraceStorage::CreateRowId(TableId::kTrack, 0));
+      ".protozero.test.protos.NestedA", callback);
   EXPECT_TRUE(status.ok()) << "InternProtoIntoArgsTable failed with error: "
                            << status.message();
   context_.args_tracker->Flush();
@@ -302,8 +302,8 @@ TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideSkipped) {
 
   storage_->mutable_track_table()->Insert({});
   ProtoToArgsTable helper(sequence_state_.get(),
-                          sequence_state_->current_generation(), &context_,
-                          nullptr, "", 0);
+                          sequence_state_->current_generation(), &context_, "",
+                          0);
   auto status = helper.AddProtoFileDescriptor(kTestMessagesDescriptor.data(),
                                               kTestMessagesDescriptor.size());
   ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
@@ -317,16 +317,17 @@ TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideSkipped) {
         ++val;
         EXPECT_EQ(1, val);
         EXPECT_EQ(field.type(), protozero::proto_utils::ProtoWireType::kVarInt);
-        EXPECT_TRUE(state.args_tracker);
         EXPECT_TRUE(state.sequence_state);
         EXPECT_TRUE(state.context);
+        EXPECT_TRUE(state.args_callback);
         // By returning false we expect this field to be handled like regular.
         return false;
       });
+
+  auto callback = context_.args_tracker->BoundCallbackToRow(TableId::kTrack, 0);
   status = helper.InternProtoIntoArgsTable(
       protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.NestedA",
-      TraceStorage::CreateRowId(TableId::kTrack, 0));
+      ".protozero.test.protos.NestedA", callback);
   EXPECT_TRUE(status.ok()) << "InternProtoIntoArgsTable failed with error: "
                            << status.message();
   context_.args_tracker->Flush();
@@ -358,8 +359,8 @@ TEST_F(ArgsTableUtilsTest, LookingUpInternedStateParsingOverride) {
       std::move(blob));
 
   ProtoToArgsTable helper(sequence_state_.get(),
-                          sequence_state_->current_generation(), &context_,
-                          nullptr, "", 0);
+                          sequence_state_->current_generation(), &context_, "",
+                          0);
   // Now we override the behaviour of |value_c| so we can expand the iid into
   // multiple args rows.
   helper.AddParsingOverride(
@@ -379,10 +380,10 @@ TEST_F(ArgsTableUtilsTest, LookingUpInternedStateParsingOverride) {
         auto file_name_id = storage->InternString("file_name");
         auto line_number_id = storage->InternString("line_number");
         auto file_id = storage->InternString(decoder->file_name());
-        state.args_tracker->AddArg(state.row_id, file_name_id, file_name_id,
-                                   Variadic::String(file_id));
-        state.args_tracker->AddArg(state.row_id, line_number_id, line_number_id,
-                                   Variadic::Integer(2));
+        state.args_callback(file_name_id, file_name_id,
+                            Variadic::String(file_id));
+        state.args_callback(line_number_id, line_number_id,
+                            Variadic::Integer(2));
         return true;
       });
 
@@ -392,10 +393,10 @@ TEST_F(ArgsTableUtilsTest, LookingUpInternedStateParsingOverride) {
   ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
                            << status.message();
 
+  auto callback = context_.args_tracker->BoundCallbackToRow(TableId::kTrack, 0);
   status = helper.InternProtoIntoArgsTable(
       protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
-      ".protozero.test.protos.NestedA",
-      TraceStorage::CreateRowId(TableId::kTrack, 0));
+      ".protozero.test.protos.NestedA", callback);
   EXPECT_TRUE(status.ok()) << "InternProtoIntoArgsTable failed with error: "
                            << status.message();
   auto file_name_id = storage_->string_pool().GetId("test_file_name");
