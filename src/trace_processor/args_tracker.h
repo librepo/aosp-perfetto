@@ -28,12 +28,24 @@ namespace trace_processor {
 // allows args to pushed as a group into storage.
 class ArgsTracker {
  public:
+  using BoundCallback = std::function<void(StringId, StringId, Variadic)>;
+
   explicit ArgsTracker(TraceProcessorContext*);
   virtual ~ArgsTracker();
 
+  BoundCallback BoundCallbackToRow(TableId table, uint32_t row) {
+    return [this, table, row](StringId flat_key, StringId key, Variadic v) {
+      return AddArg(table, row, flat_key, key, v);
+    };
+  }
+
   // Adds a arg for this row id with the given key and value.
   // Virtual for testing.
-  virtual void AddArg(RowId row_id, StringId flat_key, StringId key, Variadic);
+  virtual void AddArg(TableId table,
+                      uint32_t row,
+                      StringId flat_key,
+                      StringId key,
+                      Variadic);
 
   // Commits the added args to storage.
   // Virtual for testing.
