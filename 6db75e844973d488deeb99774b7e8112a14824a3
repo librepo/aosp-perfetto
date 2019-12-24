@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b544d088_4948c1d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-24T14:24:26Z",
+      "side": 1,
+      "message": "nit: get of -\u003e get rid of",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de02611a_b83c1772",
+        "filename": "src/trace_processor/args_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-24T14:24:26Z",
+      "side": 1,
+      "message": "Not a problem, but for my understanding. we sort by table first so that when we scan the args table for joining we can read all the rows close together?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df377a62_fa8e8b3a",
+        "filename": "src/trace_processor/importers/ftrace/sched_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-24T14:24:26Z",
+      "side": 1,
+      "message": "Is this not a bound Args tracker? Would it read better if the lambda used one?",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 76
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea20f1f_e32f681c",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-24T14:24:26Z",
+      "side": 1,
+      "message": "Consider a BoundInserter? since we have two rows.",
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e7d8b86_167f69a6",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-24T14:24:26Z",
+      "side": 1,
+      "message": "Consider a bound inserter? since we have 4 rows.",
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4d42d8_8e096f2d",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-24T14:24:26Z",
+      "side": 1,
+      "message": "here we have 2 as well.",
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b290ea53_3ba7aa99",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2019-12-24T14:24:26Z",
+      "side": 1,
+      "message": "here we have 2 as well.",
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
