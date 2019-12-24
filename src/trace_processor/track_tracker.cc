@@ -22,7 +22,7 @@ namespace perfetto {
 namespace trace_processor {
 
 // static
-constexpr TrackId TrackTracker::kDefaultDescriptorTrackUuid;
+constexpr uint32_t TrackTracker::kDefaultDescriptorTrackUuid;
 
 TrackTracker::TrackTracker(TraceProcessorContext* context)
     : source_key_(context->storage->InternString("source")),
@@ -60,9 +60,10 @@ TrackId TrackTracker::InternFuchsiaAsyncTrack(StringId name,
   auto id = context_->storage->mutable_track_table()->Insert(row);
   fuchsia_async_tracks_[correlation_id] = id;
 
-  context_->args_tracker->AddArg(TableId::kTrack, id, source_key_, source_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, id.id, source_key_,
+                                 source_key_,
                                  Variadic::String(fuchsia_source_));
-  context_->args_tracker->AddArg(TableId::kTrack, id, source_id_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, id.id, source_id_key_,
                                  source_id_key_,
                                  Variadic::Integer(correlation_id));
   return id;
@@ -103,15 +104,15 @@ TrackId TrackTracker::InternLegacyChromeAsyncTrack(
   TrackId id = context_->storage->mutable_process_track_table()->Insert(track);
   chrome_tracks_[tuple] = id;
 
-  context_->args_tracker->AddArg(TableId::kTrack, id, source_key_, source_key_,
-                                 Variadic::String(chrome_source_));
-  context_->args_tracker->AddArg(TableId::kTrack, id, source_id_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, id.id, source_key_,
+                                 source_key_, Variadic::String(chrome_source_));
+  context_->args_tracker->AddArg(TableId::kTrack, id.id, source_id_key_,
                                  source_id_key_, Variadic::Integer(source_id));
   context_->args_tracker->AddArg(
-      TableId::kTrack, id, source_id_is_process_scoped_key_,
+      TableId::kTrack, id.id, source_id_is_process_scoped_key_,
       source_id_is_process_scoped_key_,
       Variadic::Boolean(source_id_is_process_scoped));
-  context_->args_tracker->AddArg(TableId::kTrack, id, source_scope_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, id.id, source_scope_key_,
                                  source_scope_key_,
                                  Variadic::String(source_scope));
   return id;
@@ -131,9 +132,10 @@ TrackId TrackTracker::InternAndroidAsyncTrack(StringId name,
   auto id = context_->storage->mutable_process_track_table()->Insert(row);
   android_async_tracks_[tuple] = id;
 
-  context_->args_tracker->AddArg(TableId::kTrack, id, source_key_, source_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, id.id, source_key_,
+                                 source_key_,
                                  Variadic::String(android_source_));
-  context_->args_tracker->AddArg(TableId::kTrack, id, source_id_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, id.id, source_id_key_,
                                  source_id_key_, Variadic::Integer(cookie));
   return id;
 }
@@ -148,8 +150,8 @@ TrackId TrackTracker::InternLegacyChromeProcessInstantTrack(UniquePid upid) {
   auto id = context_->storage->mutable_process_track_table()->Insert(row);
   chrome_process_instant_tracks_[upid] = id;
 
-  context_->args_tracker->AddArg(TableId::kTrack, id, source_key_, source_key_,
-                                 Variadic::String(chrome_source_));
+  context_->args_tracker->AddArg(TableId::kTrack, id.id, source_key_,
+                                 source_key_, Variadic::String(chrome_source_));
   return id;
 }
 
@@ -159,7 +161,7 @@ TrackId TrackTracker::GetOrCreateLegacyChromeGlobalInstantTrack() {
         context_->storage->mutable_track_table()->Insert({});
 
     context_->args_tracker->AddArg(
-        TableId::kTrack, *chrome_global_instant_track_id_, source_key_,
+        TableId::kTrack, chrome_global_instant_track_id_->id, source_key_,
         source_key_, Variadic::String(chrome_source_));
   }
   return *chrome_global_instant_track_id_;
@@ -174,8 +176,9 @@ TrackId TrackTracker::UpdateDescriptorTrack(uint64_t uuid,
     // Update existing track for |uuid|.
     TrackId track_id = it->second;
     if (name != kNullStringId) {
-      context_->storage->mutable_track_table()->mutable_name()->Set(track_id,
-                                                                    name);
+      auto* track = context_->storage->mutable_track_table();
+      auto row = *track->id().IndexOf(track_id);
+      track->mutable_name()->Set(row, name);
     }
 
 #if PERFETTO_DLOG_IS_ON()
@@ -241,8 +244,8 @@ TrackId TrackTracker::UpdateDescriptorTrack(uint64_t uuid,
       if (descriptor_it == descriptor_tracks_.end()) {
         descriptor_tracks_[uuid] = candidate_track_id;
         context_->args_tracker->AddArg(
-            TableId::kTrack, candidate_track_id, source_id_key_, source_id_key_,
-            Variadic::Integer(static_cast<int64_t>(uuid)));
+            TableId::kTrack, candidate_track_id.id, source_id_key_,
+            source_id_key_, Variadic::Integer(static_cast<int64_t>(uuid)));
 
         return candidate_track_id;
       }
@@ -269,10 +272,10 @@ TrackId TrackTracker::UpdateDescriptorTrack(uint64_t uuid,
 
   descriptor_tracks_[uuid] = track_id;
 
-  context_->args_tracker->AddArg(TableId::kTrack, track_id, source_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, track_id.id, source_key_,
                                  source_key_,
                                  Variadic::String(descriptor_source_));
-  context_->args_tracker->AddArg(TableId::kTrack, track_id, source_id_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, track_id.id, source_id_key_,
                                  source_id_key_,
                                  Variadic::Integer(static_cast<int64_t>(uuid)));
 
@@ -298,7 +301,7 @@ TrackId TrackTracker::GetOrCreateDescriptorTrackForThread(UniqueTid utid) {
       context_->storage->mutable_thread_track_table()->Insert(row);
   descriptor_tracks_by_utid_[utid] = track_id;
 
-  context_->args_tracker->AddArg(TableId::kTrack, track_id, source_key_,
+  context_->args_tracker->AddArg(TableId::kTrack, track_id.id, source_key_,
                                  source_key_,
                                  Variadic::String(descriptor_source_));
   return track_id;
