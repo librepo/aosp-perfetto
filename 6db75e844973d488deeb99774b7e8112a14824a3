@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9de95b4c_0a9810a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b544d088_4948c1d0",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de02611a_b83c1772",
         "filename": "src/trace_processor/args_tracker.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-24T14:24:26Z",
       "side": 1,
       "message": "Not a problem, but for my understanding. we sort by table first so that when we scan the args table for joining we can read all the rows close together?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86677b2f_ce59bd05",
+        "filename": "src/trace_processor/args_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "The table first doesn\u0027t matter -  we just want the combination of table and row to be contiguous for the code below.",
+      "parentUuid": "de02611a_b83c1772",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6ec69eb3_a954f150",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1581ea25_f66dc600",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df377a62_fa8e8b3a",
         "filename": "src/trace_processor/importers/ftrace/sched_event_tracker.cc",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b0be182c_58d86997",
+        "filename": "src/trace_processor/importers/ftrace/sched_event_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df377a62_fa8e8b3a",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 76
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cab22ad_4fc5edb8",
         "filename": "src/trace_processor/sched_slice_table.cc",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2019-12-30T09:49:51Z",
       "side": 1,
       "message": "should we rename this column to \"id\" to correspond to the other tables\u0027 naming schema?",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153dd8a3_15371eb0",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "Unfortunately because this is the SQL column name and it\u0027s exposed we cannot rename",
+      "parentUuid": "3cab22ad_4fc5edb8",
       "range": {
         "startLine": 40,
         "startChar": 32,
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "64947e8e_3d4e3b77",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea20f1f_e32f681c",
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e7d8b86_167f69a6",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 3
@@ -148,6 +286,24 @@
       "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ea4ab8_46e7a74b",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e7d8b86_167f69a6",
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "f826252d_1043c758",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec4d42d8_8e096f2d",
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b290ea53_3ba7aa99",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 3
@@ -182,6 +356,24 @@
       "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ffbb96_6e8c7aef",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T15:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b290ea53_3ba7aa99",
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
