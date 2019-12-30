@@ -22,6 +22,30 @@
       "revId": "78a64f88f5167bd7fa261b0d1696e7f2ca6c504b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cff8dc7_2136eade",
+        "filename": "src/trace_processor/importers/ftrace/rss_stat_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2019-12-30T12:59:13Z",
+      "side": 1,
+      "message": "The problem is though we don\u0027t know the process until we get an association. I do need to change some logic here however.",
+      "parentUuid": "48bdac5e_bc06e95d",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "78a64f88f5167bd7fa261b0d1696e7f2ca6c504b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
