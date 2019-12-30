@@ -43,6 +43,30 @@ class RootParentTable : public Table {
   uint32_t Insert(const Row&) { PERFETTO_FATAL("Should not be called"); }
 };
 
+// IdHelper is used to figure out the Id type for a table.
+//
+// We do this using templates with the following algorithm:
+// 1. If the parent class is anything but RootParentTable, the Id of the
+//    table is the same as the Id of the parent.
+// 2. If the parent class is RootParenTable (i.e. the table is a root
+//    table), then the Id is the one defined in the table itself.
+// The net result of this is that all tables in the heirarchy get the
+// same type of Id - the one defined in the root table of that hierarchy.
+//
+// Reasoning: We do this because using uint32_t is very overloaded and
+// having a wrapper type for ids is very helpful to avoid confusion with
+// row indices (especially because ids and row indices often appear in
+// similar places in the codebase - that is at insertion in parsers and
+// in trackers).
+template <typename ParentClass, typename Class>
+struct IdHelper {
+  using Id = typename ParentClass::Id;
+};
+template <typename Class>
+struct IdHelper<RootParentTable, Class> {
+  using Id = typename Class::DefinedId;
+};
+
 // The parent class for all macro generated tables.
 // This class is used to extract common code from the macro tables to reduce
 // code size.
@@ -219,6 +243,13 @@ class MacroTable : public Table {
                                    DEF)                                       \
   class class_name : public macros_internal::MacroTable {                     \
    public:                                                                    \
+    struct DefinedId {                                                        \
+      uint32_t value;                                                         \
+      bool operator==(const DefinedId& o) const { return o.value == value; }  \
+    };                                                                        \
+                                                                              \
+    using Id = macros_internal::IdHelper<parent_class_name, class_name>::Id;  \
+                                                                              \
     struct Row : parent_class_name::Row {                                     \
       /*                                                                      \
        * Expands to Row(col_type1 col1_c, base::Optional<col_type2> col2_c,   \
@@ -264,13 +295,13 @@ class MacroTable : public Table {
       PERFETTO_TP_TABLE_COLUMNS(DEF, PERFETTO_TP_TABLE_CONSTRUCTOR_COLUMN);   \
     }                                                                         \
                                                                               \
-    uint32_t Insert(const Row& row) {                                         \
-      uint32_t id;                                                            \
+    Id Insert(const Row& row) {                                               \
+      Id id;                                                                  \
       if (parent_ == nullptr) {                                               \
-        id = row_count();                                                     \
+        id = Id{row_count()};                                                 \
         type_.Append(string_pool_->InternString(row.type()));                 \
       } else {                                                                \
-        id = parent_->Insert(row);                                            \
+        id = Id{parent_->Insert(row)};                                        \
       }                                                                       \
       UpdateRowMapsAfterParentInsert();                                       \
                                                                               \
@@ -283,8 +314,8 @@ class MacroTable : public Table {
       return id;                                                              \
     }                                                                         \
                                                                               \
-    const IdColumn& id() const {                                              \
-      return static_cast<const IdColumn&>(                                    \
+    const IdColumn<Id>& id() const {                                          \
+      return static_cast<const IdColumn<Id>&>(                                \
           columns_[static_cast<uint32_t>(ColumnIndex::id)]);                  \
     }                                                                         \
                                                                               \
