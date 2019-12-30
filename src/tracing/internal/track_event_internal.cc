@@ -16,9 +16,9 @@
 
 #include "perfetto/tracing/internal/track_event_internal.h"
 
+#include "perfetto/base/proc_utils.h"
+#include "perfetto/base/thread_utils.h"
 #include "perfetto/base/time.h"
-#include "perfetto/ext/base/proc_utils.h"
-#include "perfetto/ext/base/thread_utils.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/track_event.h"
 #include "perfetto/tracing/track_event_category_registry.h"
@@ -28,8 +28,6 @@
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/trace_packet_defaults.pbzero.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
-#include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
-#include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 
 namespace perfetto {
 namespace internal {
@@ -105,36 +103,69 @@ uint64_t GetTimeNs() {
 
 protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket(
     TraceWriterBase* trace_writer,
-    uint64_t timestamp) {
+    uint64_t timestamp,
+    uint32_t seq_flags =
+        protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE) {
   auto packet = trace_writer->NewTracePacket();
   packet->set_timestamp(timestamp);
   // TODO(skyostil): Stop emitting this for every event once the trace processor
   // understands trace packet defaults.
   if (GetClockType() != protos::pbzero::ClockSnapshot::Clock::BOOTTIME)
     packet->set_timestamp_clock_id(GetClockType());
+  if (seq_flags)
+    packet->set_sequence_flags(seq_flags);
   return packet;
 }
 
-// static
-void WriteSequenceDescriptors(TraceWriterBase* trace_writer,
-                              uint64_t timestamp) {
-  if (perfetto::base::GetThreadId() == g_main_thread) {
-    auto packet = NewTracePacket(trace_writer, timestamp);
-    packet->set_incremental_state_cleared(true);
-    auto defaults = packet->set_trace_packet_defaults();
-    defaults->set_timestamp_clock_id(GetClockType());
-    auto pd = packet->set_process_descriptor();
-    pd->set_pid(static_cast<int32_t>(base::GetProcessId()));
-    // TODO(skyostil): Record command line.
+void WriteTrackDescriptors(TraceWriterBase* trace_writer,
+                           uint64_t timestamp,
+                           bool incr_state_cleared) {
+  // First mark the incremental state as being lost if necessary and describe
+  // the default track.
+  if (incr_state_cleared) {
+    NewTracePacket(trace_writer, timestamp,
+                   protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED);
+
+    if (perfetto::base::GetThreadId() == g_main_thread) {
+      TrackRegistry::Get()->UpdateTrack(
+          ProcessTrack::OnCurrentProcess(),
+          [&](protos::pbzero::ProcessDescriptor*) {
+            // TODO(skyostil): Record command line.
+          });
+    } else {
+      TrackRegistry::Get()->UpdateTrack(ThreadTrack::OnCurrentThread(),
+                                        [&](protos::pbzero::ThreadDescriptor*) {
+                                          // TODO(skyostil): Record thread name.
+                                        });
+    }
   }
-  {
+
+  // Write any newly updated track descriptors to the trace.
+  auto commit_mode = incr_state_cleared ? TrackRegistry::CommitMode::ALL
+                                        : TrackRegistry::CommitMode::CHANGED;
+  TrackRegistry::Get()->CommitTracks(
+      commit_mode,
+      [&](protozero::HeapBuffered<protos::pbzero::TrackDescriptor>* desc) {
+        auto packet = NewTracePacket(trace_writer, timestamp);
+        auto ranges = desc->GetRanges();
+        packet->AppendScatteredBytes(
+            perfetto::protos::pbzero::TracePacket::kTrackDescriptorFieldNumber,
+            &ranges[0], ranges.size());
+      });
+
+  // If we reset incremental state, set up defaults so that we don't need to
+  // repeat constant data for each packet.
+  if (incr_state_cleared) {
     auto packet = NewTracePacket(trace_writer, timestamp);
-    packet->set_incremental_state_cleared(true);
     auto defaults = packet->set_trace_packet_defaults();
     defaults->set_timestamp_clock_id(GetClockType());
-    auto td = packet->set_thread_descriptor();
-    td->set_pid(static_cast<int32_t>(base::GetProcessId()));
-    td->set_tid(static_cast<int32_t>(perfetto::base::GetThreadId()));
+    auto track_defaults = defaults->set_track_event_defaults();
+    if (perfetto::base::GetThreadId() == g_main_thread) {
+      track_defaults->set_track_uuid(ProcessTrack::OnCurrentProcess().uuid);
+    } else {
+      track_defaults->set_track_uuid(ThreadTrack::OnCurrentThread().uuid);
+    }
+    // TODO(skyostil): Record delta timestamps.
   }
 }
 
@@ -187,10 +218,8 @@ EventContext TrackEventInternal::WriteEvent(
   PERFETTO_DCHECK(g_main_thread);
   auto timestamp = GetTimeNs();
 
-  if (incr_state->was_cleared) {
-    incr_state->was_cleared = false;
-    WriteSequenceDescriptors(trace_writer, timestamp);
-  }
+  WriteTrackDescriptors(trace_writer, timestamp, incr_state->was_cleared);
+  incr_state->was_cleared = false;
   auto packet = NewTracePacket(trace_writer, timestamp);
 
   // We assume that |category| and |name| point to strings with static lifetime.
