@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "1581ea25_f66dc600",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-30T09:49:51Z",
+      "side": 1,
+      "message": "could we add a TableId::kInvalid (\u003d 0) and use that as initial value? Initing this to kSched (which doesn\u0027t support args) and then special-casing that in the switch is a little non-obvious 😊",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df377a62_fa8e8b3a",
         "filename": "src/trace_processor/importers/ftrace/sched_event_tracker.cc",
         "patchSetId": 3
@@ -64,6 +87,29 @@
         "startChar": 0,
         "endLine": 207,
         "endChar": 76
+      },
+      "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cab22ad_4fc5edb8",
+        "filename": "src/trace_processor/sched_slice_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-30T09:49:51Z",
+      "side": 1,
+      "message": "should we rename this column to \"id\" to correspond to the other tables\u0027 naming schema?",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 38
       },
       "revId": "6db75e844973d488deeb99774b7e8112a14824a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
