@@ -16,9 +16,9 @@
 
 #include "perfetto/tracing/internal/track_event_internal.h"
 
+#include "perfetto/base/proc_utils.h"
+#include "perfetto/base/thread_utils.h"
 #include "perfetto/base/time.h"
-#include "perfetto/ext/base/proc_utils.h"
-#include "perfetto/ext/base/thread_utils.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/track_event.h"
 #include "perfetto/tracing/track_event_category_registry.h"
@@ -30,15 +30,71 @@
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
 
 namespace perfetto {
 namespace internal {
 
 BaseTrackEventInternedDataIndex::~BaseTrackEventInternedDataIndex() = default;
 
+TrackRegistry::TrackRegistry() = default;
+TrackRegistry::~TrackRegistry() = default;
+
+// static
+void TrackRegistry::InitializeInstance() {
+  PERFETTO_DCHECK(!instance_);
+  instance_ = new TrackRegistry();
+}
+
+void TrackRegistry::UpdateTrack(
+    uint64_t uuid,
+    std::function<void(HeapTrackDescriptor*)> callback) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  auto it_and_inserted =
+      tracks_.insert(std::make_pair(uuid, new HeapTrackDescriptor()));
+  callback(it_and_inserted.first->second.get());
+  updated_uuids_.fetch_or(uuid, std::memory_order_relaxed);
+}
+
+// static
+TrackRegistry* TrackRegistry::instance_;
+
 namespace {
 
 std::atomic<perfetto::base::PlatformThreadID> g_main_thread;
+
+// Tracks overview:
+//
+// Trace events can be associated with different types of tracks:
+//
+// - Thread
+// - Async for thread
+// - Async for process
+// - Globally async
+//
+// Each track is idenfified by a UUID and can have the following attributes:
+//
+// - name
+// - parent
+// - type
+// - pid (incl. process descriptor)
+// - tid (incl. thread descriptor)
+// - possible future properties
+//
+// In other words, we have a uuid => track descriptor relationship, which needs
+// to persist even when tracing is disabled.
+//
+// At runtime, we need to check if the track descriptors for any of the tracks
+// have changed and emit them to the trace.
+//
+// How to store the track descriptors? As long as we use uuids consistently, it
+// doesn't matter which thread emits the descriptor. One option is to maintain
+// the map as a copy-on-write structure that is flushed into the trace at the
+// next trace event. However the map needs to remain valid between tracing
+// sessions, so it should stay allocated.
+//
+// The track descriptors can also be mutated by several threads concurrently,
+// and we don't want to pay the cost of a lock when flushing them to the trace.
 
 struct InternedEventCategory
     : public TrackEventInternedDataIndex<
@@ -177,6 +233,18 @@ void TrackEventInternal::DisableTracing(
 }
 
 // static
+void TrackEventInternal::SetProcessDescriptor(
+    std::function<void(::perfetto::protos::pbzero::ProcessDescriptor*)>) {
+  // TODO
+}
+
+// static
+void TrackEventInternal::SetThreadDescriptor(
+    std::function<void(::perfetto::protos::pbzero::ThreadDescriptor*)>) {
+  // TODO
+}
+
+// static
 EventContext TrackEventInternal::WriteEvent(
     TraceWriterBase* trace_writer,
     TrackEventIncrementalState* incr_state,
@@ -216,6 +284,39 @@ protos::pbzero::DebugAnnotation* TrackEventInternal::AddDebugAnnotation(
   auto annotation = event_ctx->event()->add_debug_annotations();
   annotation->set_name_iid(InternedDebugAnnotationName::Get(event_ctx, name));
   return annotation;
+}
+
+EventContext TrackEventInternal::WriteEvent(
+    TraceWriterBase* trace_writer,
+    TrackEventIncrementalState* incr_state,
+    TrackEventTrack track,
+    const char* category,
+    const char* name,
+    perfetto::protos::pbzero::TrackEvent::Type type) {
+  // If this track is seen for the first time (on this thread), emit a track
+  // descriptor for it.
+  bool track_found = false;
+  for (auto& entry : incr_state->track_history) {
+    if (entry == track.uuid) {
+      track_found = true;
+      break;
+    }
+  }
+  if (PERFETTO_UNLIKELY(!track_found)) {
+    std::copy(incr_state->track_history.begin(),
+              incr_state->track_history.end() - 1,
+              incr_state->track_history.begin() + 1);
+    incr_state->track_history[0] = track.uuid;
+
+    auto timestamp = GetTimeNs();
+    auto packet = NewTracePacket(trace_writer, timestamp);
+    auto td = packet->set_track_descriptor();
+    td->set_uuid(track.uuid);
+    if (track.name)
+      td->set_name(track.name);
+  }
+  auto ctx = WriteEvent(trace_writer, incr_state, category, name, type);
+  return ctx;
 }
 
 }  // namespace internal
