@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50e34c31_651f9e6a",
+        "filename": "src/trace_processor/export_json_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-30T16:14:03Z",
+      "side": 1,
+      "message": "nit: rename to module_id_1/2?",
+      "range": {
+        "startLine": 1141,
+        "startChar": 7,
+        "endLine": 1141,
+        "endChar": 22
+      },
+      "revId": "e0830d92e6c7e868a9ba50f564f6bc3410e2d5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5139288d_e83bc02f",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-30T16:14:03Z",
+      "side": 1,
+      "message": "nit: RootParentTable",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "e0830d92e6c7e868a9ba50f564f6bc3410e2d5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb3e169_7d7b7f45",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-30T16:14:03Z",
+      "side": 1,
+      "message": "nit: hierarchy",
+      "range": {
+        "startLine": 53,
+        "startChar": 52,
+        "endLine": 53,
+        "endChar": 61
+      },
+      "revId": "e0830d92e6c7e868a9ba50f564f6bc3410e2d5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70e1c1a_3ac3aead",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-30T16:14:03Z",
+      "side": 1,
+      "message": "can this be a private type? (might require IdHelper to become a friend class)",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 10
+      },
+      "revId": "e0830d92e6c7e868a9ba50f564f6bc3410e2d5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36768704_82933419",
+        "filename": "src/trace_processor/track_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-30T16:14:03Z",
+      "side": 1,
+      "message": "nit: uint64_t (it really should have been that before :O)",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 27
+      },
+      "revId": "e0830d92e6c7e868a9ba50f564f6bc3410e2d5ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
