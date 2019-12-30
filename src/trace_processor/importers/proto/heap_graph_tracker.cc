@@ -189,7 +189,7 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
 
   tables::StackProfileMappingTable::Row mapping_row{};
   mapping_row.name = context_->storage->InternString("JAVA");
-  uint32_t mapping_id =
+  auto mapping_id =
       context_->storage->mutable_stack_profile_mapping_table()->Insert(
           mapping_row);
 
@@ -205,16 +205,17 @@ void HeapGraphTracker::WriteFlamegraph(
     const HeapGraphWalker::PathFromRoot& path,
     int32_t parent_id,
     uint32_t depth,
-    uint32_t mapping_id) {
+    MappingId mapping_id) {
   TraceStorage::StackProfileFrames::Row row{};
   row.name_id = StringId(static_cast<uint32_t>(path.class_name));
-  row.mapping_row = mapping_id;
+  row.mapping_row = mapping_id.id;
   int32_t frame_id = static_cast<int32_t>(
       context_->storage->mutable_stack_profile_frames()->Insert(row));
 
   parent_id = static_cast<int32_t>(
-      context_->storage->mutable_stack_profile_callsite_table()->Insert(
-          {depth, parent_id, frame_id}));
+      context_->storage->mutable_stack_profile_callsite_table()
+          ->Insert({depth, parent_id, frame_id})
+          .id);
   depth++;
 
   tables::HeapProfileAllocationTable::Row alloc_row{
