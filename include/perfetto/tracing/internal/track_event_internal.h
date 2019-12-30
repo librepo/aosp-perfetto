@@ -17,25 +17,81 @@
 #ifndef INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
 #define INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
 
-#include <unordered_map>
-
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/debug_annotation.h"
 #include "perfetto/tracing/trace_writer_base.h"
+#include "perfetto/tracing/track_event_track.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+
+#include <atomic>
+#include <functional>
+#include <map>
+#include <thread>
 
 namespace perfetto {
 class EventContext;
 namespace protos {
 namespace pbzero {
 class DebugAnnotation;
+class ProcessDescriptor;
+class ThreadDescriptor;
 }  // namespace pbzero
 }  // namespace protos
 
 namespace internal {
 class TrackEventCategoryRegistry;
+
+// TODO: Move to separate header.
+class TrackRegistry {
+ public:
+  TrackRegistry();
+  ~TrackRegistry();
+
+  static void InitializeInstance();
+  static TrackRegistry* Get() { return instance_; }
+
+  void UpdateTrack(
+      Track track,
+      std::function<void(protos::pbzero::TrackDescriptor*)> callback);
+  void UpdateTrack(
+      ProcessTrack track,
+      std::function<void(protos::pbzero::ProcessDescriptor*)> callback);
+  void UpdateTrack(
+      ThreadTrack track,
+      std::function<void(protos::pbzero::ThreadDescriptor*)> callback);
+  void UpdateTrack(
+      AsyncTrack track,
+      std::function<void(protos::pbzero::TrackDescriptor*)> callback);
+
+  enum class CommitMode { ALL, CHANGED };
+  template <typename Callback>
+  void CommitTracks(CommitMode commit_mode, Callback callback) {
+    auto update_mask = updated_uuids_.fetch_and(0, std::memory_order_relaxed);
+    if (commit_mode == CommitMode::ALL)
+      update_mask = std::numeric_limits<uint64_t>::max();
+    if (!update_mask)
+      return;
+    std::lock_guard<std::mutex> lock(mutex_);
+    for (auto& it : tracks_) {
+      if ((it.first & update_mask) != it.first)
+        continue;
+      callback(it.second.get());
+    }
+  }
+
+ private:
+  using HeapTrackDescriptor =
+      protozero::HeapBuffered<protos::pbzero::TrackDescriptor>;
+
+  std::mutex mutex_;
+  std::map<uint64_t /* uuid */, std::unique_ptr<HeapTrackDescriptor>> tracks_;
+  std::atomic<uint64_t> updated_uuids_;
+
+  static TrackRegistry* instance_;
+};
 
 class BaseTrackEventInternedDataIndex {
  public:
@@ -70,6 +126,16 @@ struct TrackEventIncrementalState {
                 std::unique_ptr<BaseTrackEventInternedDataIndex>>;
   std::array<InternedDataIndex, kMaxInternedDataFields> interned_data_indices =
       {};
+
+#if 0
+  protozero::HeapBuffered<protos::pbzero::ProcessDescriptor> process_descriptor;
+  bool process_descriptor_updated = true;
+  protozero::HeapBuffered<protos::pbzero::ThreadDescriptor> thread_descriptor;
+  bool thread_descriptor_updated = true;
+#endif
+
+  static constexpr size_t kTrackHistorySize = 16;
+  std::array<uint64_t /* track uuid */, kTrackHistorySize> track_history = {};
 };
 
 // The backend portion of the track event trace point implemention. Outlined to
@@ -85,6 +151,13 @@ class TrackEventInternal {
                             uint32_t instance_index);
   static void DisableTracing(const TrackEventCategoryRegistry& registry,
                              uint32_t instance_index);
+
+  static void SetProcessDescriptor(
+      std::function<void(::perfetto::protos::pbzero::ProcessDescriptor*)>
+          callback);
+  static void SetThreadDescriptor(
+      std::function<void(::perfetto::protos::pbzero::ThreadDescriptor*)>
+          callback);
 
   static perfetto::EventContext WriteEvent(
       TraceWriterBase*,
