@@ -22,6 +22,7 @@
 #include "perfetto/tracing/data_source.h"
 #include "perfetto/tracing/event_context.h"
 #include "perfetto/tracing/internal/track_event_internal.h"
+#include "perfetto/tracing/track.h"
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
@@ -30,6 +31,31 @@
 
 namespace perfetto {
 namespace internal {
+namespace {
+
+// A template helper for determining whether a type can be used as a track event
+// lambda, i.e., it has the signature void(TrackEventContext).
+// TODO(skyostil): Replace this with std::is_convertible<std::function<...>>
+// once we have C++14.
+template <typename T>
+static constexpr bool IsValidTraceLambdaImpl(
+    typename std::enable_if<bool(
+        sizeof(std::declval<T>()(std::declval<EventContext>()), 0))>::type* =
+        nullptr) {
+  return true;
+}
+
+template <typename T>
+static constexpr bool IsValidTraceLambdaImpl(...) {
+  return false;
+}
+
+template <typename T>
+static constexpr bool IsValidTraceLambda() {
+  return IsValidTraceLambdaImpl<T>(nullptr);
+}
+
+}  // namespace
 
 struct TrackEventDataSourceTraits : public perfetto::DefaultDataSourceTraits {
   using IncrementalStateType = TrackEventIncrementalState;
@@ -97,13 +123,36 @@ class TrackEventDataSource
       uint32_t instances,
       const char* event_name,
       perfetto::protos::pbzero::TrackEvent::Type type,
-      ArgumentFunction arg_function = [](EventContext) {}) PERFETTO_NO_INLINE {
+      ArgumentFunction arg_function = [](EventContext) {},
+      typename std::enable_if<IsValidTraceLambda<ArgumentFunction>()>::type* =
+          nullptr) PERFETTO_NO_INLINE {
     Base::template TraceWithInstances<CategoryTracePointTraits<CategoryIndex>>(
         instances, [&](typename Base::TraceContext ctx) {
           // TODO(skyostil): Intern categories at compile time.
           arg_function(TrackEventInternal::WriteEvent(
               ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
               Registry->GetCategory(CategoryIndex)->name, event_name, type));
+        });
+  }
+
+  template <size_t CategoryIndex,
+            typename ArgumentFunction = void (*)(EventContext)>
+  static void TraceForCategory(
+      uint32_t instances,
+      const char* event_name,
+      perfetto::protos::pbzero::TrackEvent::Type type,
+      Track track,
+      ArgumentFunction arg_function = [](EventContext) {},
+      typename std::enable_if<IsValidTraceLambda<ArgumentFunction>()>::type* =
+          nullptr) PERFETTO_NO_INLINE {
+    Base::template TraceWithInstances<CategoryTracePointTraits<CategoryIndex>>(
+        instances, [&](typename Base::TraceContext ctx) {
+          // TODO(skyostil): Intern categories at compile time.
+          auto event_ctx = TrackEventInternal::WriteEvent(
+              ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
+              Registry->GetCategory(CategoryIndex)->name, event_name, type);
+          event_ctx.event()->set_track_uuid(track.uuid);
+          arg_function(std::move(event_ctx));
         });
   }
 
@@ -188,12 +237,58 @@ class TrackEventDataSource
         });
   }
 
+  // Initialize the track event library. Should be called before tracing is
+  // enabled.
   static bool Register() {
     // Registration is performed out-of-line so users don't need to depend on
     // DataSourceDescriptor C++ bindings.
     return TrackEventInternal::Initialize(
         [](const DataSourceDescriptor& dsd) { return Base::Register(dsd); });
   }
+
+  static void SetTrackDescriptor(
+      Track track,
+      std::function<void(protos::pbzero::TrackDescriptor*)> callback) {
+    TrackRegistry::Get()->UpdateTrack(
+        track, [&](TrackRegistry::HeapTrackDescriptor* desc) {
+          callback((*desc).get());
+          WriteTrackDescriptor(desc);
+        });
+  }
+
+  static void SetProcessDescriptor(
+      std::function<void(protos::pbzero::ProcessDescriptor*)> callback,
+      ProcessTrack track = ProcessTrack::OnCurrentProcess()) {
+    TrackRegistry::Get()->UpdateProcessTrack(
+        track, [&](TrackRegistry::HeapTrackDescriptor* desc,
+                   protos::pbzero::ProcessDescriptor* pd) {
+          callback(pd);
+          WriteTrackDescriptor(desc);
+        });
+  }
+
+  static void SetThreadDescriptor(
+      std::function<void(protos::pbzero::ThreadDescriptor*)> callback,
+      ThreadTrack track = ThreadTrack::OnCurrentThread()) {
+    TrackRegistry::Get()->UpdateThreadTrack(
+        track, [&](TrackRegistry::HeapTrackDescriptor* desc,
+                   protos::pbzero::ThreadDescriptor* td) {
+          callback(td);
+          WriteTrackDescriptor(desc);
+        });
+  }
+
+  static void SetAsyncTrackDescriptor(
+      AsyncTrack track,
+      std::function<void(protos::pbzero::TrackDescriptor*)> callback) {
+    TrackRegistry::Get()->UpdateAsyncTrack(
+        track, [&](TrackRegistry::HeapTrackDescriptor* desc) {
+          callback((*desc).get());
+          WriteTrackDescriptor(desc);
+        });
+  }
+
+  void EraseTrack(Track track) { TrackRegistry::Get()->EraseTrack(track); }
 
  private:
   // Each category has its own enabled/disabled state, stored in the category
@@ -204,6 +299,13 @@ class TrackEventDataSource
       return Registry->GetCategoryState(CategoryIndex);
     }
   };
+
+  static void WriteTrackDescriptor(TrackRegistry::HeapTrackDescriptor* desc) {
+    Base::template Trace([&](typename Base::TraceContext ctx) {
+      TrackEventInternal::WriteTrackDescriptor(
+          ctx.tls_inst_->trace_writer.get(), desc);
+    });
+  }
 };
 
 }  // namespace internal

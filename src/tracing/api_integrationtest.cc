@@ -21,6 +21,7 @@
 #include <functional>
 #include <list>
 #include <mutex>
+#include <thread>
 #include <vector>
 
 #include "perfetto/tracing.h"
@@ -55,9 +56,11 @@
 #include "protos/perfetto/trace/track_event/log_message.gen.h"
 #include "protos/perfetto/trace/track_event/log_message.pbzero.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.gen.h"
+#include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/source_location.gen.h"
 #include "protos/perfetto/trace/track_event/source_location.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.gen.h"
+#include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.gen.h"
 
 // Trace categories used in the tests.
@@ -826,6 +829,89 @@ TEST_F(PerfettoApiTest, TrackEventConcurrentSessions) {
   EXPECT_THAT(trace2, HasSubstr("Session2_First"));
   EXPECT_THAT(trace2, HasSubstr("Session2_Second"));
   EXPECT_THAT(trace2, Not(HasSubstr("Session2_Third")));
+}
+
+TEST_F(PerfettoApiTest, TrackEventProcessAndThreadDescriptors) {
+  // Thread and process descriptors can be set before tracing is enabled.
+  perfetto::TrackEvent::SetProcessDescriptor(
+      [](perfetto::protos::pbzero::ProcessDescriptor* desc) {
+        desc->add_cmdline("hello.exe");
+      });
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("bar");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  std::thread thread([&] {
+    perfetto::TrackEvent::SetThreadDescriptor(
+        [](perfetto::protos::pbzero::ThreadDescriptor* desc) {
+          desc->set_thread_name("TestThread");
+        });
+  });
+  thread.join();
+
+  // Update the process descriptor while tracing is enabled. It should be
+  // immediately reflected in the trace.
+  perfetto::TrackEvent::SetProcessDescriptor(
+      [](perfetto::protos::pbzero::ProcessDescriptor* desc) {
+        desc->add_cmdline("goodbye.exe");
+      });
+
+  tracing_session->get()->StopBlocking();
+
+  // After tracing ends, setting the descriptor has no immediate effect.
+  perfetto::TrackEvent::SetProcessDescriptor(
+      [](perfetto::protos::pbzero::ProcessDescriptor* desc) {
+        desc->add_cmdline("noop.exe");
+      });
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  ASSERT_GE(raw_trace.size(), 0u);
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+
+  printf("%s\n", trace.SerializeAsString().c_str());
+}
+
+TEST_F(PerfettoApiTest, TrackEventAsyncTrack) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("bar");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  uint64_t async_id = 123;
+  auto async_track = perfetto::AsyncTrack::OnCurrentProcess(async_id);
+  perfetto::TrackEvent::SetTrackDescriptor(
+      async_track, [](perfetto::protos::pbzero::TrackDescriptor* desc) {
+        desc->set_name("MyCustomTrack");
+      });
+
+  // Start an event on one thread and end it on another.
+  TRACE_EVENT_BEGIN("bar", "AsyncEvent", async_track,
+                    [](perfetto::EventContext) {});
+
+  std::thread thread([&] {
+    // TODO
+    // TRACE_EVENT_END("bar", "AsyncEvent", async_track);
+  });
+  thread.join();
+
+  tracing_session->get()->StopBlocking();
 }
 
 TEST_F(PerfettoApiTest, TrackEventTypedArgs) {
