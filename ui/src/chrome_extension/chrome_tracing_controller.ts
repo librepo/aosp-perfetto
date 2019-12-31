@@ -194,13 +194,16 @@ export class ChromeTracingController extends RpcConsumerPort {
 
   handleStartTracing(traceConfig: Protocol.Tracing.TraceConfig) {
     this.devtoolsSocket.findAndAttachTarget(async _ => {
+      // TODO(eseckler): Remove the cast below once the devtools-protocol
+      // package has been updated to support the new enableProcessFilter param.
       await this.api.Tracing.start({
         traceConfig,
         streamFormat: 'proto',
         transferMode: 'ReturnAsStream',
         streamCompression: 'gzip',
-        bufferUsageReportingInterval: 200
-      });
+        bufferUsageReportingInterval: 200,
+        enableProcessFilter: false
+      } as Protocol.Tracing.StartRequest);
     });
   }
 }
