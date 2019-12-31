@@ -62,6 +62,16 @@ message ClockSnapshot {
     // interpreted as 3000 ns = 3 us. All snapshots for the same clock within a
     // trace need to use the same unit.
     optional uint64 unit_multiplier_ns = 4;
+
+    enum CounterType {
+      COUNTER_UNSPECIFIED = 0;
+      COUNTER_THREAD_TIME = 1;
+      COUNTER_THREAD_INSTRUCTION_COUNT = 2;
+    }
+
+    // If this clock is used to encode a counter's values (see TrackEvent's
+    // |counter_values| field), this specifies the type of the counter.
+    optional CounterType counter_type = 5;
   }
   repeated Clock clocks = 1;
 }
