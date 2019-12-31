@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "873cd635_9ff71c72",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4453,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-31T18:48:07Z",
+      "side": 1,
+      "message": "Sgtm. We probably don\u0027t need to expose this to client lib embedders, except maybe some generic enable/disable flags for specific sets of counters.\n\nOne thing I wonder: Should we use the term \"counter\" here? We\u0027ll eventually also have to support \"counter type\" events, i.e. explicit events for updates of user-provided counters (old trace format\u0027s phase \"C\"). May be less confusing if we use a different term for \"counter type track events\" vs. \"values of system counters recorded with any type of track event\".\n\nI can only come up with \"system counter\" vs \"user counter\" ... wdyt?",
+      "parentUuid": "410128d5_c1ffc7f8",
+      "range": {
+        "startLine": 4453,
+        "startChar": 18,
+        "endLine": 4453,
+        "endChar": 32
+      },
+      "revId": "d4053f8b67ebf9a106bea2cb603e3d444e1c0853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f8552b8_2a5318a3",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-31T17:12:24Z",
       "side": 1,
       "message": "For simplicity should we disallow builtin clocks here? Or would that be too restrictive? I\u0027m basically trying to avoid a situation where the same packet can have the same clock represented in two spots (timestamp, clock snapshot or here) with potentially conflicting values. Maybe there\u0027s another way to achieve that?",
+      "range": {
+        "startLine": 4455,
+        "startChar": 5,
+        "endLine": 4455,
+        "endChar": 8
+      },
+      "revId": "d4053f8b67ebf9a106bea2cb603e3d444e1c0853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee8e5aa_7cdc863d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4455,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2019-12-31T18:48:07Z",
+      "side": 1,
+      "message": "I agree, this should be sequence-scoped clock IDs only. Updated the comment.",
+      "parentUuid": "0f8552b8_2a5318a3",
       "range": {
         "startLine": 4455,
         "startChar": 5,
