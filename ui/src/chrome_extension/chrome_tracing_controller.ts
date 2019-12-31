@@ -199,8 +199,9 @@ export class ChromeTracingController extends RpcConsumerPort {
         streamFormat: 'proto',
         transferMode: 'ReturnAsStream',
         streamCompression: 'gzip',
-        bufferUsageReportingInterval: 200
-      });
+        bufferUsageReportingInterval: 200,
+        enableProcessFilter: false
+      } as Protocol.Tracing.StartRequest);
     });
   }
 }
