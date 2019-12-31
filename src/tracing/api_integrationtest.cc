@@ -21,6 +21,7 @@
 #include <functional>
 #include <list>
 #include <mutex>
+#include <thread>
 #include <vector>
 
 #include "perfetto/tracing.h"
@@ -55,9 +56,12 @@
 #include "protos/perfetto/trace/track_event/log_message.gen.h"
 #include "protos/perfetto/trace/track_event/log_message.pbzero.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.gen.h"
+#include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/source_location.gen.h"
 #include "protos/perfetto/trace/track_event/source_location.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.gen.h"
+#include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/track_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/track_event.gen.h"
 
 // Trace categories used in the tests.
@@ -345,7 +349,8 @@ class PerfettoApiTest : public ::testing::Test {
     bool incremental_state_was_cleared = false;
     uint32_t sequence_id = 0;
     for (const auto& packet : parsed_trace.packet()) {
-      if (packet.incremental_state_cleared()) {
+      if (packet.sequence_flags() & perfetto::protos::pbzero::TracePacket::
+                                        SEQ_INCREMENTAL_STATE_CLEARED) {
         incremental_state_was_cleared = true;
         categories.clear();
         event_names.clear();
@@ -558,25 +563,21 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   bool begin_found = false;
   bool end_found = false;
   bool process_descriptor_found = false;
-  bool thread_descriptor_found = false;
   auto now = perfetto::test::GetTraceTimeNs();
   uint32_t sequence_id = 0;
   int32_t cur_pid = perfetto::test::GetCurrentProcessId();
   for (const auto& packet : trace.packet()) {
-    if (packet.has_process_descriptor()) {
-      EXPECT_FALSE(process_descriptor_found);
-      const auto& pd = packet.process_descriptor();
-      EXPECT_EQ(cur_pid, pd.pid());
-      process_descriptor_found = true;
+    if (packet.has_track_descriptor()) {
+      const auto& desc = packet.track_descriptor();
+      if (desc.has_process()) {
+        EXPECT_FALSE(process_descriptor_found);
+        const auto& pd = desc.process();
+        EXPECT_EQ(cur_pid, pd.pid());
+        process_descriptor_found = true;
+      }
     }
-    if (packet.has_thread_descriptor()) {
-      EXPECT_FALSE(thread_descriptor_found);
-      const auto& td = packet.thread_descriptor();
-      EXPECT_EQ(cur_pid, td.pid());
-      EXPECT_NE(0, td.tid());
-      thread_descriptor_found = true;
-    }
-    if (packet.incremental_state_cleared()) {
+    if (packet.sequence_flags() &
+        perfetto::protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED) {
       EXPECT_TRUE(packet.has_trace_packet_defaults());
       incremental_state_was_cleared = true;
       categories.clear();
@@ -585,6 +586,10 @@ TEST_F(PerfettoApiTest, TrackEvent) {
 
     if (!packet.has_track_event())
       continue;
+    EXPECT_TRUE(
+        packet.sequence_flags() &
+        (perfetto::protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED |
+         perfetto::protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE));
     const auto& track_event = packet.track_event();
 
     // Make sure we only see track events on one sequence.
@@ -636,7 +641,6 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   }
   EXPECT_TRUE(incremental_state_was_cleared);
   EXPECT_TRUE(process_descriptor_found);
-  EXPECT_TRUE(thread_descriptor_found);
   EXPECT_TRUE(begin_found);
   EXPECT_TRUE(end_found);
 }
@@ -826,6 +830,172 @@ TEST_F(PerfettoApiTest, TrackEventConcurrentSessions) {
   EXPECT_THAT(trace2, HasSubstr("Session2_First"));
   EXPECT_THAT(trace2, HasSubstr("Session2_Second"));
   EXPECT_THAT(trace2, Not(HasSubstr("Session2_Third")));
+}
+
+TEST_F(PerfettoApiTest, TrackEventProcessAndThreadDescriptors) {
+  // Thread and process descriptors can be set before tracing is enabled.
+  perfetto::TrackEvent::SetProcessDescriptor(
+      [](perfetto::protos::gen::TrackDescriptor* desc) {
+        desc->mutable_process()->add_cmdline("hello.exe");
+      });
+
+  // Erased tracks shouldn't show up anywhere.
+  perfetto::Track erased(1234u);
+  perfetto::TrackEvent::SetTrackDescriptor(
+      erased, [](perfetto::protos::gen::TrackDescriptor* desc) {
+        desc->set_name("ErasedTrack");
+      });
+  perfetto::TrackEvent::EraseTrack(erased);
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+  TRACE_EVENT_INSTANT("test", "MainThreadEvent");
+
+  std::thread thread([&] {
+    perfetto::TrackEvent::SetThreadDescriptor(
+        [](perfetto::protos::gen::TrackDescriptor* desc) {
+          desc->mutable_thread()->set_thread_name("TestThread");
+        });
+    TRACE_EVENT_INSTANT("test", "ThreadEvent");
+  });
+  thread.join();
+
+  // Update the process descriptor while tracing is enabled. It should be
+  // immediately reflected in the trace.
+  perfetto::TrackEvent::SetProcessDescriptor(
+      [](perfetto::protos::gen::TrackDescriptor* desc) {
+        desc->mutable_process()->clear_cmdline();
+        desc->mutable_process()->add_cmdline("goodbye.exe");
+      });
+  perfetto::TrackEvent::Flush();
+
+  tracing_session->get()->StopBlocking();
+
+  // After tracing ends, setting the descriptor has no immediate effect.
+  perfetto::TrackEvent::SetProcessDescriptor(
+      [](perfetto::protos::gen::TrackDescriptor* desc) {
+        desc->mutable_process()->clear_cmdline();
+        desc->mutable_process()->add_cmdline("noop.exe");
+      });
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+
+  std::vector<perfetto::protos::gen::TrackDescriptor> descs;
+  std::vector<perfetto::protos::gen::TrackDescriptor> thread_descs;
+  constexpr uint32_t kMainThreadSequence = 2;
+  for (const auto& packet : trace.packet()) {
+    if (packet.has_track_descriptor()) {
+      if (packet.trusted_packet_sequence_id() == kMainThreadSequence) {
+        descs.push_back(packet.track_descriptor());
+      } else {
+        thread_descs.push_back(packet.track_descriptor());
+      }
+    }
+  }
+
+  // The main thread records the initial process name as well as the one that's
+  // set during tracing.
+  EXPECT_EQ(2u, descs.size());
+  EXPECT_EQ("hello.exe", descs[0].process().cmdline()[0]);
+  EXPECT_NE(0, descs[0].process().pid());
+  EXPECT_EQ("goodbye.exe", descs[1].process().cmdline()[0]);
+  EXPECT_NE(0, descs[1].process().pid());
+
+  // The thread records both its own and the main thread's descriptors.
+  EXPECT_EQ(3u, thread_descs.size());
+  EXPECT_EQ("TestThread", thread_descs[0].thread().thread_name());
+  EXPECT_NE(0, thread_descs[0].thread().pid());
+  EXPECT_NE(0, thread_descs[0].thread().tid());
+
+  // The last two descriptors can be in either order depending on their uuids.
+  if (thread_descs[2].has_process())
+    std::swap(thread_descs[1], thread_descs[2]);
+  EXPECT_EQ("hello.exe", thread_descs[1].process().cmdline()[0]);
+  EXPECT_NE(0, thread_descs[1].process().pid());
+  EXPECT_EQ("TestThread", thread_descs[2].thread().thread_name());
+  EXPECT_NE(0, thread_descs[2].thread().pid());
+  EXPECT_NE(0, thread_descs[2].thread().tid());
+}
+
+TEST_F(PerfettoApiTest, TrackEventAsyncTrack) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("bar");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Declare an async track and give it a name.
+  uint64_t async_id = 123;
+  auto async_track = perfetto::AsyncTrack::OnCurrentProcess(async_id);
+  perfetto::TrackEvent::SetAsyncTrackDescriptor(
+      async_track, [](perfetto::protos::gen::TrackDescriptor* desc) {
+        desc->set_name("MyCustomTrack");
+      });
+
+  // Start events on one thread and end them on another.
+  TRACE_EVENT_BEGIN("bar", "AsyncEvent", async_track, "debug_arg", 123);
+  TRACE_EVENT_BEGIN("bar", "SubEvent", async_track,
+                    [](perfetto::EventContext) {});
+  std::thread thread([&] {
+    TRACE_EVENT_END("bar", async_track);
+    TRACE_EVENT_END("bar", async_track, "arg1", false, "arg2", true);
+  });
+  thread.join();
+
+  perfetto::TrackEvent::Flush();
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+
+  // Check that the track uuids match on the begin and end events.
+  constexpr uint32_t kMainThreadSequence = 2;
+  int event_count = 0;
+  bool found_descriptor = false;
+  for (const auto& packet : trace.packet()) {
+    if (packet.has_track_descriptor() &&
+        packet.track_descriptor().type() ==
+            perfetto::protos::gen::TrackDescriptor::TYPE_ASYNC) {
+      auto td = packet.track_descriptor();
+      EXPECT_EQ("MyCustomTrack", td.name());
+      EXPECT_EQ(async_track.uuid, td.uuid());
+      EXPECT_NE(0, td.process().pid());
+      found_descriptor = true;
+      continue;
+    }
+
+    if (!packet.has_track_event())
+      continue;
+    auto track_event = packet.track_event();
+    if (track_event.type() ==
+        perfetto::protos::gen::TrackEvent::TYPE_SLICE_BEGIN) {
+      EXPECT_EQ(kMainThreadSequence, packet.trusted_packet_sequence_id());
+      EXPECT_EQ(async_track.uuid, track_event.track_uuid());
+    } else {
+      EXPECT_NE(kMainThreadSequence, packet.trusted_packet_sequence_id());
+      EXPECT_EQ(async_track.uuid, track_event.track_uuid());
+    }
+    event_count++;
+  }
+  EXPECT_TRUE(found_descriptor);
+  EXPECT_EQ(4, event_count);
 }
 
 TEST_F(PerfettoApiTest, TrackEventTypedArgs) {
