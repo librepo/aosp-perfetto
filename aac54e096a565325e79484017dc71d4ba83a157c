@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76c07f20_92f47876",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-02T10:41:02Z",
+      "side": 1,
+      "message": "realistically, you\u0027d create the perfetto::AsyncTrack inline here right? passing around the AsyncTrack object isn\u0027t necessary.",
+      "range": {
+        "startLine": 20,
+        "startChar": 46,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3317bf66_35fdcdf8",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-02T10:41:02Z",
+      "side": 1,
+      "message": "maybe this deserves a comment as to how it works 😊\n\nIs the bool() a cast? should it be static_cast\u003cbool\u003e() instead in that case?",
+      "range": {
+        "startLine": 42,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9acb2a_989cc447",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-02T10:41:02Z",
+      "side": 1,
+      "message": "is there a reason why this call is inside the callback for UpdateTrack(), rather than at the callsite inside UpdateTrack()?",
+      "range": {
+        "startLine": 288,
+        "startChar": 40,
+        "endLine": 288,
+        "endChar": 28
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ddbafc_8bc18c76",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-02T10:41:02Z",
+      "side": 1,
+      "message": "should we also hash-in a \"producer ID\" of some sort, to avoid conflicts between tracks from different producers?",
+      "range": {
+        "startLine": 136,
+        "startChar": 26,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6fe67ea_8bbf3939",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-02T10:41:02Z",
+      "side": 1,
+      "message": "an alternative would be to store the UpdateTrack() callbacks here instead, and call the callbacks again every time we need to write. Then, we could use the pbzero version of TrackDescriptor here instead. Probably also fine as-is though.",
+      "range": {
+        "startLine": 174,
+        "startChar": 32,
+        "endLine": 174,
+        "endChar": 60
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4288e94_b031b96d",
+        "filename": "protos/perfetto/trace/track_event/track_descriptor.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-02T10:41:02Z",
+      "side": 1,
+      "message": "would we automatically merge different SYNC tracks for the same pid/tid in trace processor, even if they have different uuids? If so, let\u0027s mention this in a comment here.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736ff990_f42ff0d2",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-02T10:41:02Z",
+      "side": 1,
+      "message": "should the default really be the process track, or the thread track for the main thread?\n\nThe process track is really more for process-wide events like process-scoped instant events. Shouldn\u0027t the main thread still have a regular thread track in addition?\n\nWhen on the main thread, I think I\u0027d emit both the process track descriptor and the main thread\u0027s thread track descriptor (and use the latter as default track).",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16933e72_872d80cd",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-02T10:41:02Z",
+      "side": 1,
+      "message": "hmm.. this will emit many more track descriptors than necessary. It\u0027d be fine to emit each descriptor only on a single sequence (see [1]) - I guess we could do that on the main thread.\n\nAn alternative might be to let each thread write its own descriptors. Not quite sure what I\u0027d prefer. I think each thread probably should write its own descriptor, simply because the thread could be created in between incremental state resets.\n\nWe might even be able to avoid locking if we keep per-thread track registries, but not sure if we should do that for async tracks (this would mean we assume that an async track is always \"described\" by the same thread).\n\nAlso, will calling UpdateThreadTrack/UpdateProcessTrack above cause the thread/process track to be written twice? Once above, and then once again here?\n\nMaybe a simple pragmatic solution is to move the ForEachTrack() call into the g_main_thread if above. We\u0027d still write (most) thread track descriptors twice (once on the thread\u0027s sequence and once on the main thread), but at least not dozens of times (once per thread).\n\n[1] https://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/trace/track_event/track_descriptor.proto;l\u003d28?q\u003dtrackdescriptor\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 32
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
