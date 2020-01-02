@@ -48,6 +48,23 @@ message TrackDescriptor {
   // TODO(eseckler): Support track hierarchies.
   // uint64 parent_uuid = X;
 
+  enum Type {
+    // A track is considered synchronous by default.
+    TYPE_UNSPECIFIED = 0;
+
+    // Synchronous tracks represent the main sequence of events, typically for a
+    // specific process or thread. If the trace has multiple synchronous tracks
+    // for the same process or thread, the trace processor merges them into a
+    // single consistent timeline of eventse.
+    TYPE_SYNC = 1;
+
+    // Asynchronous tracks can still be associated with a process or thread, but
+    // since they represent an independent sequence of events, they won't be
+    // merged in with other tracks.
+    TYPE_ASYNC = 2;
+  };
+  optional Type type = 5;
+
   // Name of the track.
   optional string name = 2;
 
