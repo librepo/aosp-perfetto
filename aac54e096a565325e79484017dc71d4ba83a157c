@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84974531_83dd9450",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-02T19:13:29Z",
+      "side": 1,
+      "message": "You could do either, but the advantage of keeping the track around is that we don\u0027t need to do extra hashing to figure out the uuid. However it\u0027s probably more common to pass the id itself around, so let\u0027s show that instead.",
+      "parentUuid": "76c07f20_92f47876",
+      "range": {
+        "startLine": 20,
+        "startChar": 46,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3317bf66_35fdcdf8",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "941d0ef2_c7bf1b75",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-02T19:13:29Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s not the prettiest thing :) Added a blurb about how this works -- and yes, static_cast\u003c\u003e makes more sense here.",
+      "parentUuid": "3317bf66_35fdcdf8",
+      "range": {
+        "startLine": 42,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d6bb8f61_c3980d83",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-02T19:13:29Z",
+      "side": 1,
+      "message": "Yes, two reasons:\n\n1) TrackRegistry doesn\u0027t actually know how to call TrackEventDataSource::Trace, because there can be several instances of the latter (e.g., one for Chrome and V8).\n\n2) We don\u0027t always want to commit the track descriptor into the trace when it\u0027s updated -- most notably in ResetIncrementalState because right after updating we\u0027re dumping all the track descriptors to the trace anyway.",
+      "parentUuid": "2b9acb2a_989cc447",
+      "range": {
+        "startLine": 288,
+        "startChar": 40,
+        "endLine": 288,
+        "endChar": 28
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22ddbafc_8bc18c76",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 15
@@ -82,6 +154,30 @@
       "writtenOn": "2020-01-02T10:41:02Z",
       "side": 1,
       "message": "should we also hash-in a \"producer ID\" of some sort, to avoid conflicts between tracks from different producers?",
+      "range": {
+        "startLine": 136,
+        "startChar": 26,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c91e7449_91371f5c",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-02T19:13:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure we should. What if you want to hook up an async event from Chrome to V8 to vice versa? As long as you\u0027re using TrackEvent it feels the id namespace should be shared.",
+      "parentUuid": "22ddbafc_8bc18c76",
       "range": {
         "startLine": 136,
         "startChar": 26,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3c53f213_b2073cc9",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-02T19:13:29Z",
+      "side": 1,
+      "message": "I don\u0027t think that quite works since there can be more than one TrackEventDataSource but only one TrackRegistry. If we made this 1:1 then the user would explicitly need to say which registry namespace they mean, and that feels cumbersome to me.\n\nRe: pbzero, I actually started out with that but ran into roadblock: with pbzero it\u0027s impossible to update just a part of the descriptor since you need to write the whole time every time. This made it hard to have TrackEvent record the pid/tid while letting the application control things like the process metadata.",
+      "parentUuid": "a6fe67ea_8bbf3939",
+      "range": {
+        "startLine": 174,
+        "startChar": 32,
+        "endLine": 174,
+        "endChar": 60
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4288e94_b031b96d",
         "filename": "protos/perfetto/trace/track_event/track_descriptor.proto",
         "patchSetId": 15
@@ -137,6 +257,30 @@
       "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1358541_b46c97db",
+        "filename": "protos/perfetto/trace/track_event/track_descriptor.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-02T19:13:29Z",
+      "side": 1,
+      "message": "It feels like we should, right? That way Chrome and system events can coexist on the same timeline.\n\nAdded some comments.",
+      "parentUuid": "a4288e94_b031b96d",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "adc78601_3a81edbb",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-02T19:13:29Z",
+      "side": 1,
+      "message": "Yeah, I wasn\u0027t entirely sure where to draw the line here. The main thread is a bit special -- for example its name is always the same as the process name -- but maybe it\u0027s simpler for downstream processing if all thread-scoped events appear on a thread track. Let\u0027s go with that.",
+      "parentUuid": "736ff990_f42ff0d2",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16933e72_872d80cd",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 15
@@ -174,6 +342,30 @@
       "writtenOn": "2020-01-02T10:41:02Z",
       "side": 1,
       "message": "hmm.. this will emit many more track descriptors than necessary. It\u0027d be fine to emit each descriptor only on a single sequence (see [1]) - I guess we could do that on the main thread.\n\nAn alternative might be to let each thread write its own descriptors. Not quite sure what I\u0027d prefer. I think each thread probably should write its own descriptor, simply because the thread could be created in between incremental state resets.\n\nWe might even be able to avoid locking if we keep per-thread track registries, but not sure if we should do that for async tracks (this would mean we assume that an async track is always \"described\" by the same thread).\n\nAlso, will calling UpdateThreadTrack/UpdateProcessTrack above cause the thread/process track to be written twice? Once above, and then once again here?\n\nMaybe a simple pragmatic solution is to move the ForEachTrack() call into the g_main_thread if above. We\u0027d still write (most) thread track descriptors twice (once on the thread\u0027s sequence and once on the main thread), but at least not dozens of times (once per thread).\n\n[1] https://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/trace/track_event/track_descriptor.proto;l\u003d28?q\u003dtrackdescriptor\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 32
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbdcf0e1_76878295",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-02T19:13:29Z",
+      "side": 1,
+      "message": "True, there\u0027s definitely potential for a bad day (O(N^2)) here. Although if you look closely, the calls above don\u0027t actually write out anything into the trace -- they just update the registry state. Still, let\u0027s try to be a bit more efficient here.\n\nHow about this:\n\n1. The main thread always dumps all tracks. This ensures we have something reasonable when the buffer wraps around (assuming the main thread will eventually do some tracing after that happens, which should generally be true).\n\n2. Threads only dump their own thread descriptor. This makes sure we don\u0027t lose short-lived threads.\n\n3. Async tracks (and generic tracks) are dumped as the user describes their metadata. (A somewhat separate downside here is that if this is done naively the we incur some locking overhead even when we\u0027re not tracing.)\n\nI also thought about avoiding locking here, but I don\u0027t think we can do it unless we relax the requirement of maintaining track descriptors between tracing sessions (in which case we\u0027d need a more elaborate way to ask the user to describe tracks on demand) or switch to some kind of lock free dictionary (which seemed like overkill given how rarely track descriptors will change).\n\n---\n\nOn further reflection I wonder if the per-thread registry idea would work? As long as the uuids match, it doesn\u0027t matter which thread actually records the descriptor, and it\u0027s not an unreasonable assumption that the thread that describes a track will also emit some trace events. The main down side is that we\u0027re likely to lose the descriptor when the buffer wraps around, so maybe the current way is still better.",
+      "parentUuid": "16933e72_872d80cd",
       "range": {
         "startLine": 149,
         "startChar": 5,
