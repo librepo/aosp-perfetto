@@ -72,8 +72,7 @@ class ProtoToArgsTable {
   struct ParsingOverrideState {
     ArgsTracker* args_tracker;
     TraceProcessorContext* context;
-    PacketSequenceState* sequence_state;
-    size_t sequence_generation;
+    PacketSequenceStateGeneration* sequence_state;
     RowId row_id;
   };
   using ParsingOverride = bool (*)(const ParsingOverrideState& state,
@@ -100,16 +99,15 @@ class ProtoToArgsTable {
     std::string* str_;
   };
 
-  // |sequence_state| and |sequence_state_generation| provide access to
-  // interning data. |context| provides access to storage.
+  // |sequence_state| provides access to interning data.
+  // |context| provides access to storage.
   //
   // |args_tracker| is the access to the Args table, if nullptr then we will use
   // the tracker inside |context|.
   // |starting_prefix| will be prepended to all columns.
   // |prefix_size_hint| allows the class to upfront reserve the expected string
   // size needed.
-  ProtoToArgsTable(PacketSequenceState* sequence_state,
-                   size_t sequence_state_generation,
+  ProtoToArgsTable(PacketSequenceStateGeneration* sequence_state,
                    TraceProcessorContext* context,
                    ArgsTracker* args_tracker = nullptr,
                    std::string starting_prefix = "",
