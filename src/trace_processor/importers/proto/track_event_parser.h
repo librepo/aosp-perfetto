@@ -31,7 +31,7 @@ class TrackEvent_LegacyEvent_Decoder;
 
 namespace trace_processor {
 
-class PacketSequenceState;
+class PacketSequenceStateGeneration;
 class TraceProcessorContext;
 
 class TrackEventParser {
@@ -41,8 +41,7 @@ class TrackEventParser {
   void ParseTrackEvent(int64_t ts,
                        int64_t tts,
                        int64_t ticount,
-                       PacketSequenceState*,
-                       size_t sequence_state_generation,
+                       PacketSequenceStateGeneration*,
                        protozero::ConstBytes);
   void ParseLegacyEventAsRawEvent(
       int64_t ts,
@@ -54,8 +53,7 @@ class TrackEventParser {
       const protos::pbzero::TrackEvent_LegacyEvent_Decoder& legacy_event,
       SliceTracker::SetArgsCallback args_callback);
   void ParseDebugAnnotationArgs(protozero::ConstBytes debug_annotation,
-                                PacketSequenceState*,
-                                size_t sequence_state_generation,
+                                PacketSequenceStateGeneration*,
                                 ArgsTracker* args_tracker,
                                 RowId row);
   void ParseNestedValueArgs(protozero::ConstBytes nested_value,
@@ -64,20 +62,17 @@ class TrackEventParser {
                             ArgsTracker* args_tracker,
                             RowId row);
   void ParseTaskExecutionArgs(protozero::ConstBytes task_execution,
-                              PacketSequenceState*,
-                              size_t sequence_state_generation,
+                              PacketSequenceStateGeneration*,
                               ArgsTracker* args_tracker,
                               RowId row);
   void ParseLogMessage(protozero::ConstBytes,
-                       PacketSequenceState*,
-                       size_t sequence_state_generation,
+                       PacketSequenceStateGeneration*,
                        int64_t,
                        base::Optional<UniqueTid>,
                        ArgsTracker*,
                        RowId);
   void ParseCcScheduler(protozero::ConstBytes cc_scheduler,
-                        PacketSequenceState*,
-                        size_t sequence_state_generation,
+                        PacketSequenceStateGeneration*,
                         ArgsTracker*,
                         RowId row);
   void ParseChromeUserEvent(protozero::ConstBytes chrome_user_event,
