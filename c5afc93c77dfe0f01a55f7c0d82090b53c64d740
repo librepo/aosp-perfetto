@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0279aa75_84179b77",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-03T10:16:40Z",
+      "side": 1,
+      "message": "2 q here:\n1. Do we need to hash, given that\u0027s a int64 already?\n2. Will we depend on this hash being stable? If so we should probably not use std::hash but base\u0027s (whcih is a aixed FNV-1a iirc)",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6b85dd_369217b2",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-03T10:16:40Z",
+      "side": 1,
+      "message": "this description seems a bit misleading (or maybe I am misunderstanading it).\nAren\u0027t events for the main thread still a ThreadTrack (which happens to have tid\u003d\u003dpid ?).\nActually, thinking more, I am not sure what the ProcessTrack is really for.",
+      "range": {
+        "startLine": 70,
+        "startChar": 33,
+        "endLine": 70,
+        "endChar": 64
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7975e3_1fc3e460",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-03T10:16:40Z",
+      "side": 1,
+      "message": "micro-naming-bikeshed: s/On/For/ ? I initially thought it was a bool method (like IsOnCurrentThread)",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0051c059_56adeb2e",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-03T10:16:40Z",
+      "side": 1,
+      "message": "Hash((pid\u003c\u003c32) |  (tid \u0026 0xffffffff)) ? this feels a bit contra intuitive",
+      "range": {
+        "startLine": 103,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 46
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c4823bb_9b0a31cf",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-03T10:16:40Z",
+      "side": 1,
+      "message": "what\u0027s the difference between a thread-scoped async track and a ThreadTrack?\nI though it did made sense only or process-scoped, globally-scoped or somethingelse-scoped",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
