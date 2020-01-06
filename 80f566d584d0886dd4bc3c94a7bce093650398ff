@@ -22,6 +22,30 @@
       "revId": "80f566d584d0886dd4bc3c94a7bce093650398ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db9a2b8_ec7502cc",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-06T16:25:50Z",
+      "side": 1,
+      "message": "So for any root table (that is any table without a parent), id \u003d\u003d row. Currently, every table is a root table so we don\u0027t technically need to do this but instead can just use the ID.\n\nHowever, in the future, as we add hierarchies, id does not necessarily equal row as the id is the row in the root table not the child table. I\u0027m trying to write code which will be correct even when we start introducing hierarchies (i.e. put everything under event).",
+      "parentUuid": "9dc51b54_2f36ba47",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 46
+      },
+      "revId": "80f566d584d0886dd4bc3c94a7bce093650398ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
