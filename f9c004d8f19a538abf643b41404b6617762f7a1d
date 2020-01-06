@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1bd228c_71b876b7",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-06T16:10:31Z",
+      "side": 1,
+      "message": "can you just add this to the label class?",
+      "range": {
+        "startLine": 319,
+        "startChar": 20,
+        "endLine": 319,
+        "endChar": 30
+      },
+      "revId": "f9c004d8f19a538abf643b41404b6617762f7a1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
