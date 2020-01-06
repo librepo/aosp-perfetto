@@ -16,9 +16,9 @@
 
 #include "perfetto/tracing/internal/track_event_internal.h"
 
+#include "perfetto/base/proc_utils.h"
+#include "perfetto/base/thread_utils.h"
 #include "perfetto/base/time.h"
-#include "perfetto/ext/base/proc_utils.h"
-#include "perfetto/ext/base/thread_utils.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/track_event.h"
 #include "perfetto/tracing/track_event_category_registry.h"
@@ -28,8 +28,7 @@
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/trace_packet_defaults.pbzero.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
-#include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
-#include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
 
 namespace perfetto {
 namespace internal {
@@ -105,36 +104,54 @@ uint64_t GetTimeNs() {
 
 protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket(
     TraceWriterBase* trace_writer,
-    uint64_t timestamp) {
+    uint64_t timestamp,
+    uint32_t seq_flags =
+        protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE) {
   auto packet = trace_writer->NewTracePacket();
   packet->set_timestamp(timestamp);
   // TODO(skyostil): Stop emitting this for every event once the trace processor
   // understands trace packet defaults.
   if (GetClockType() != protos::pbzero::ClockSnapshot::Clock::BOOTTIME)
     packet->set_timestamp_clock_id(GetClockType());
+  packet->set_sequence_flags(seq_flags);
   return packet;
 }
 
-// static
-void WriteSequenceDescriptors(TraceWriterBase* trace_writer,
-                              uint64_t timestamp) {
-  if (perfetto::base::GetThreadId() == g_main_thread) {
-    auto packet = NewTracePacket(trace_writer, timestamp);
-    packet->set_incremental_state_cleared(true);
-    auto defaults = packet->set_trace_packet_defaults();
-    defaults->set_timestamp_clock_id(GetClockType());
-    auto pd = packet->set_process_descriptor();
-    pd->set_pid(static_cast<int32_t>(base::GetProcessId()));
-    // TODO(skyostil): Record command line.
-  }
+void ResetIncrementalState(TraceWriterBase* trace_writer, uint64_t timestamp) {
+  auto default_track = ThreadTrack::ForCurrentThread();
   {
-    auto packet = NewTracePacket(trace_writer, timestamp);
-    packet->set_incremental_state_cleared(true);
+    // Mark any incremental state before this point invalid. Also set up
+    // defaults so that we don't need to repeat constant data for each packet.
+    auto packet = NewTracePacket(
+        trace_writer, timestamp,
+        protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED);
     auto defaults = packet->set_trace_packet_defaults();
     defaults->set_timestamp_clock_id(GetClockType());
-    auto td = packet->set_thread_descriptor();
-    td->set_pid(static_cast<int32_t>(base::GetProcessId()));
-    td->set_tid(static_cast<int32_t>(perfetto::base::GetThreadId()));
+
+    // Establish the default track for this event sequence.
+    auto track_defaults = defaults->set_track_event_defaults();
+    track_defaults->set_track_uuid(default_track.uuid);
+  }
+  // Dump the known tracks to the trace. On the main thread we dump all tracks,
+  // but each thread only dumps their own default track to avoid describing the
+  // same tracks multiple times (while making sure we catch short-lived
+  // threads).
+
+  bool wrote_default_track = false;
+  TrackRegistry::Get()->ForEachTrack(
+      [&](uint64_t uuid, TrackRegistry::TrackDescriptor* desc) {
+        if (uuid == default_track.uuid) {
+          wrote_default_track = true;
+        } else if (perfetto::base::GetThreadId() != g_main_thread) {
+          return;
+        }
+        TrackEventInternal::WriteTrackDescriptor(
+            trace_writer, /* incr_data */ nullptr, Track(uuid), desc);
+      });
+  if (!wrote_default_track) {
+    TrackEventInternal::WriteTrackDescriptor(trace_writer,
+                                             /* incr_data */ nullptr,
+                                             default_track, /* desc */ nullptr);
   }
 }
 
@@ -143,8 +160,10 @@ void WriteSequenceDescriptors(TraceWriterBase* trace_writer,
 // static
 bool TrackEventInternal::Initialize(
     bool (*register_data_source)(const DataSourceDescriptor&)) {
-  if (!g_main_thread)
+  if (!g_main_thread) {
     g_main_thread = perfetto::base::GetThreadId();
+    TrackRegistry::Get()->UpdateTrack(ProcessTrack::ForCurrentProcess());
+  }
 
   perfetto::DataSourceDescriptor dsd;
   // TODO(skyostil): Advertise the known categories.
@@ -189,7 +208,7 @@ EventContext TrackEventInternal::WriteEvent(
 
   if (incr_state->was_cleared) {
     incr_state->was_cleared = false;
-    WriteSequenceDescriptors(trace_writer, timestamp);
+    ResetIncrementalState(trace_writer, timestamp);
   }
   auto packet = NewTracePacket(trace_writer, timestamp);
 
@@ -217,6 +236,59 @@ protos::pbzero::DebugAnnotation* TrackEventInternal::AddDebugAnnotation(
   annotation->set_name_iid(InternedDebugAnnotationName::Get(event_ctx, name));
   return annotation;
 }
+
+// static
+template <typename TrackType>
+void TrackEventInternal::WriteTrackDescriptor(
+    TraceWriterBase* trace_writer,
+    TrackEventIncrementalState* incr_state,
+    TrackType track,
+    TrackRegistry::TrackDescriptor* desc) {
+  if (incr_state) {
+    auto it_and_inserted = incr_state->seen_tracks.insert(track.uuid);
+    if (PERFETTO_LIKELY(!it_and_inserted.second))
+      return;
+  }
+  auto packet = NewTracePacket(trace_writer, GetTimeNs());
+  if (desc) {
+    auto ranges = desc->GetRanges();
+    packet->AppendScatteredBytes(
+        perfetto::protos::pbzero::TracePacket::kTrackDescriptorFieldNumber,
+        &ranges[0], ranges.size());
+  } else if (TrackRegistry::Get()->GetTrack(
+                 track, [&](TrackRegistry::TrackDescriptor* registry_desc) {
+                   auto ranges = registry_desc->GetRanges();
+                   packet->AppendScatteredBytes(
+                       perfetto::protos::pbzero::TracePacket::
+                           kTrackDescriptorFieldNumber,
+                       &ranges[0], ranges.size());
+                 })) {
+    return;
+  } else {
+    track.Serialize(packet->set_track_descriptor());
+  }
+}
+
+template void TrackEventInternal::WriteTrackDescriptor<>(
+    TraceWriterBase*,
+    TrackEventIncrementalState*,
+    Track,
+    TrackRegistry::TrackDescriptor*);
+template void TrackEventInternal::WriteTrackDescriptor<>(
+    TraceWriterBase*,
+    TrackEventIncrementalState*,
+    ProcessTrack,
+    TrackRegistry::TrackDescriptor*);
+template void TrackEventInternal::WriteTrackDescriptor<>(
+    TraceWriterBase*,
+    TrackEventIncrementalState*,
+    ThreadTrack,
+    TrackRegistry::TrackDescriptor*);
+template void TrackEventInternal::WriteTrackDescriptor<>(
+    TraceWriterBase*,
+    TrackEventIncrementalState*,
+    AsyncTrack,
+    TrackRegistry::TrackDescriptor*);
 
 }  // namespace internal
 }  // namespace perfetto

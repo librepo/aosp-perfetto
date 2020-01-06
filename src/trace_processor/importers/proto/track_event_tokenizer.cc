@@ -30,6 +30,8 @@
 
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "protos/perfetto/trace/track_event/chrome_process_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/chrome_thread_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
@@ -51,6 +53,7 @@ TrackEventTokenizer::TrackEventTokenizer(TraceProcessorContext* context)
                          context_->storage->InternString("PpapiBroker")}} {}
 
 void TrackEventTokenizer::TokenizeTrackDescriptorPacket(
+    PacketSequenceState* state,
     const protos::pbzero::TracePacket::Decoder& packet_decoder) {
   auto track_descriptor_field = packet_decoder.track_descriptor();
   protos::pbzero::TrackDescriptor::Decoder track_descriptor_decoder(
@@ -76,6 +79,31 @@ void TrackEventTokenizer::TokenizeTrackDescriptorPacket(
         static_cast<uint32_t>(process_descriptor_decoder.pid()));
   }
 
+  if (track_descriptor_decoder.has_chrome_process()) {
+    if (!state->pid_and_tid_valid()) {
+      context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
+      return;
+    }
+    auto chrome_process_descriptor_field =
+        track_descriptor_decoder.chrome_process();
+    protos::pbzero::ChromeProcessDescriptor::Decoder
+        chrome_process_descriptor_decoder(chrome_process_descriptor_field.data,
+                                          chrome_process_descriptor_field.size);
+
+    auto process_type = chrome_process_descriptor_decoder.process_type();
+    size_t name_index =
+        static_cast<size_t>(process_type) < process_name_ids_.size()
+            ? static_cast<size_t>(process_type)
+            : 0u;
+    StringId name = process_name_ids_[name_index];
+
+    // Don't override system-provided names.
+    context_->process_tracker->SetProcessNameIfUnset(
+        context_->process_tracker->GetOrCreateProcess(
+            static_cast<uint32_t>(state->pid())),
+        name);
+  }
+
   if (track_descriptor_decoder.has_thread()) {
     auto thread_descriptor_field = track_descriptor_decoder.thread();
     protos::pbzero::ThreadDescriptor::Decoder thread_descriptor_decoder(
@@ -86,6 +114,16 @@ void TrackEventTokenizer::TokenizeTrackDescriptorPacket(
         static_cast<uint32_t>(thread_descriptor_decoder.tid()),
         static_cast<uint32_t>(thread_descriptor_decoder.pid()));
     upid = *context_->storage->GetThread(*utid).upid;
+  }
+
+  if (track_descriptor_decoder.has_chrome_thread()) {
+    auto chrome_thread_descriptor_field =
+        track_descriptor_decoder.chrome_thread();
+    protos::pbzero::ChromeThreadDescriptor::Decoder
+        chrome_thread_descriptor_decoder(chrome_thread_descriptor_field.data,
+                                         chrome_thread_descriptor_field.size);
+
+    TokenizeChromeThreadDescriptor(state, chrome_thread_descriptor_decoder);
   }
 
   StringId name_id =
@@ -99,6 +137,7 @@ void TrackEventTokenizer::TokenizeProcessDescriptorPacket(
     const protos::pbzero::TracePacket::Decoder& packet_decoder) {
   protos::pbzero::ProcessDescriptor::Decoder process_descriptor_decoder(
       packet_decoder.process_descriptor());
+  // TODO(skyostil): Remove parsing for legacy chrome_process_type field.
   if (!process_descriptor_decoder.has_chrome_process_type())
     return;
 
@@ -155,6 +194,7 @@ void TrackEventTokenizer::TokenizeThreadDescriptor(
   if (thread_descriptor_decoder.has_thread_name()) {
     name = thread_descriptor_decoder.thread_name();
   } else if (thread_descriptor_decoder.has_chrome_thread_type()) {
+    // TODO(skyostil): Remove parsing for legacy chrome_thread_type field.
     using protos::pbzero::ThreadDescriptor;
     switch (thread_descriptor_decoder.chrome_thread_type()) {
       case ThreadDescriptor::CHROME_THREAD_MAIN:
@@ -210,6 +250,76 @@ void TrackEventTokenizer::TokenizeThreadDescriptor(
         procs->UpdateThread(
             static_cast<uint32_t>(thread_descriptor_decoder.tid()),
             static_cast<uint32_t>(thread_descriptor_decoder.pid())),
+        thread_name_id);
+  }
+}
+
+void TrackEventTokenizer::TokenizeChromeThreadDescriptor(
+    PacketSequenceState* state,
+    const protos::pbzero::ChromeThreadDescriptor::Decoder&
+        thread_descriptor_decoder) {
+  if (!thread_descriptor_decoder.has_thread_type())
+    return;
+
+  if (!state->pid_and_tid_valid()) {
+    context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
+    return;
+  }
+
+  base::StringView name;
+  using protos::pbzero::ThreadDescriptor;
+  switch (thread_descriptor_decoder.thread_type()) {
+    case ThreadDescriptor::CHROME_THREAD_MAIN:
+      name = "CrProcessMain";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_IO:
+      name = "ChromeIOThread";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_POOL_FG_WORKER:
+      name = "ThreadPoolForegroundWorker&";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_POOL_BG_WORKER:
+      name = "ThreadPoolBackgroundWorker&";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_POOL_FB_BLOCKING:
+      name = "ThreadPoolSingleThreadForegroundBlocking&";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_POOL_BG_BLOCKING:
+      name = "ThreadPoolSingleThreadBackgroundBlocking&";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_POOL_SERVICE:
+      name = "ThreadPoolService";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_COMPOSITOR_WORKER:
+      name = "CompositorTileWorker&";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_COMPOSITOR:
+      name = "Compositor";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_VIZ_COMPOSITOR:
+      name = "VizCompositorThread";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_SERVICE_WORKER:
+      name = "ServiceWorkerThread&";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_MEMORY_INFRA:
+      name = "MemoryInfra";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_SAMPLING_PROFILER:
+      name = "StackSamplingProfiler";
+      break;
+    case ThreadDescriptor::CHROME_THREAD_UNSPECIFIED:
+      name = "ChromeUnspecified";
+      break;
+  }
+
+  if (!name.empty()) {
+    auto thread_name_id = context_->storage->InternString(name);
+    ProcessTracker* procs = context_->process_tracker.get();
+    // Don't override system-provided names.
+    procs->SetThreadNameIfUnset(
+        procs->UpdateThread(static_cast<uint32_t>(state->tid()),
+                            static_cast<uint32_t>(state->pid())),
         thread_name_id);
   }
 }

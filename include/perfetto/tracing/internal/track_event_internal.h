@@ -17,14 +17,15 @@
 #ifndef INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
 #define INCLUDE_PERFETTO_TRACING_INTERNAL_TRACK_EVENT_INTERNAL_H_
 
-#include <unordered_map>
-
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/debug_annotation.h"
 #include "perfetto/tracing/trace_writer_base.h"
+#include "perfetto/tracing/track.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+
+#include <set>
 
 namespace perfetto {
 class EventContext;
@@ -70,6 +71,11 @@ struct TrackEventIncrementalState {
                 std::unique_ptr<BaseTrackEventInternedDataIndex>>;
   std::array<InternedDataIndex, kMaxInternedDataFields> interned_data_indices =
       {};
+
+  // Track uuids for which we have written descriptors into the trace. If a
+  // trace event uses a track which is not in this set, we'll write out a
+  // descriptor for it.
+  std::set<uint64_t> seen_tracks;
 };
 
 // The backend portion of the track event trace point implemention. Outlined to
@@ -101,11 +107,38 @@ class TrackEventInternal {
     WriteDebugAnnotation(annotation, value);
   }
 
+  template <typename TrackType>
+  static void WriteTrackDescriptor(TraceWriterBase*,
+                                   TrackEventIncrementalState*,
+                                   TrackType,
+                                   TrackRegistry::TrackDescriptor*);
+
  private:
   static protos::pbzero::DebugAnnotation* AddDebugAnnotation(
       perfetto::EventContext*,
       const char* name);
 };
+
+extern template void TrackEventInternal::WriteTrackDescriptor<>(
+    TraceWriterBase*,
+    TrackEventIncrementalState*,
+    Track,
+    TrackRegistry::TrackDescriptor*);
+extern template void TrackEventInternal::WriteTrackDescriptor<>(
+    TraceWriterBase*,
+    TrackEventIncrementalState*,
+    ProcessTrack,
+    TrackRegistry::TrackDescriptor*);
+extern template void TrackEventInternal::WriteTrackDescriptor<>(
+    TraceWriterBase*,
+    TrackEventIncrementalState*,
+    ThreadTrack,
+    TrackRegistry::TrackDescriptor*);
+extern template void TrackEventInternal::WriteTrackDescriptor<>(
+    TraceWriterBase*,
+    TrackEventIncrementalState*,
+    AsyncTrack,
+    TrackRegistry::TrackDescriptor*);
 
 }  // namespace internal
 }  // namespace perfetto
