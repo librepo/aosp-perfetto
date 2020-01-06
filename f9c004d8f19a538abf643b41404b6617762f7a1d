@@ -22,6 +22,30 @@
       "revId": "f9c004d8f19a538abf643b41404b6617762f7a1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85cbea0_3ff648fe",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-06T16:11:56Z",
+      "side": 1,
+      "message": "If I add it to the label class, it gets emitted for every target - I then have to add logic there to ignore it for non cc_library targets. Felt this was a bit cleaner than that approach.",
+      "parentUuid": "d1bd228c_71b876b7",
+      "range": {
+        "startLine": 319,
+        "startChar": 20,
+        "endLine": 319,
+        "endChar": 30
+      },
+      "revId": "f9c004d8f19a538abf643b41404b6617762f7a1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
