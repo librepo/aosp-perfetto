@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "695f7852_b597330a",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-01-06T18:03:21Z",
+      "side": 1,
+      "message": "These are string IDs.  The fields are already in the slice table.",
+      "parentUuid": "642bb153_93bc7dc7",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 77
+      },
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e533740_94e733ce",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 2
@@ -65,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5aabc66b_43e7efe4",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-01-06T18:03:21Z",
+      "side": 1,
+      "message": "They are in the slice table.  See slice_tables.h.",
+      "parentUuid": "1e533740_94e733ce",
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1648ff2_10182313",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 2
@@ -76,6 +118,24 @@
       "writtenOn": "2019-12-18T15:21:26Z",
       "side": 1,
       "message": "We want to use these handles to resolve mappings. GAPID will have to tease these things apart again. Let\u0027s make them separate columns instead.",
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5226d1ae_64f347b2",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-01-06T18:03:21Z",
+      "side": 1,
+      "message": "They are in the slice table.  See slice_tables.h.",
+      "parentUuid": "e1648ff2_10182313",
       "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -111,6 +171,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "5a1edbf8_2ac8dc57",
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae9d3f6_b86138cb",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-01-06T18:03:21Z",
+      "side": 1,
+      "message": "They are in the slice table.  See slice_tables.h.",
+      "parentUuid": "b0ee29c6_c30dd37b",
       "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
