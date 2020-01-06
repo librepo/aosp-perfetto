@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dc51b54_2f36ba47",
+        "filename": "src/trace_processor/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-06T16:23:05Z",
+      "side": 1,
+      "message": "Just for my own understanding. Why do we now have id ≠ row?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 46
+      },
+      "revId": "80f566d584d0886dd4bc3c94a7bce093650398ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
