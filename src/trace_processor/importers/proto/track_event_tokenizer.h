@@ -25,6 +25,7 @@ namespace perfetto {
 
 namespace protos {
 namespace pbzero {
+class ChromeThreadDescriptor_Decoder;
 class ThreadDescriptor_Decoder;
 class TracePacket_Decoder;
 }  // namespace pbzero
@@ -41,6 +42,7 @@ class TrackEventTokenizer {
   explicit TrackEventTokenizer(TraceProcessorContext* context);
 
   void TokenizeTrackDescriptorPacket(
+      PacketSequenceState* state,
       const protos::pbzero::TracePacket_Decoder&);
   void TokenizeProcessDescriptorPacket(
       const protos::pbzero::TracePacket_Decoder&);
@@ -49,6 +51,9 @@ class TrackEventTokenizer {
       const protos::pbzero::TracePacket_Decoder&);
   void TokenizeThreadDescriptor(
       const protos::pbzero::ThreadDescriptor_Decoder&);
+  void TokenizeChromeThreadDescriptor(
+      PacketSequenceState* state,
+      const protos::pbzero::ChromeThreadDescriptor_Decoder&);
   void TokenizeTrackEventPacket(PacketSequenceState* state,
                                 const protos::pbzero::TracePacket_Decoder&,
                                 TraceBlobView* packet,
