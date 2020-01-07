@@ -46,6 +46,29 @@
       "revId": "80f566d584d0886dd4bc3c94a7bce093650398ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98029146_858c6e1e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-07T10:54:00Z",
+      "side": 1,
+      "message": "optional nit: this could become a member variable in FtraceParser",
+      "range": {
+        "startLine": 644,
+        "startChar": 17,
+        "endLine": 644,
+        "endChar": 63
+      },
+      "revId": "80f566d584d0886dd4bc3c94a7bce093650398ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
