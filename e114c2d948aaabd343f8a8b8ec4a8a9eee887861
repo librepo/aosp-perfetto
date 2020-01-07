@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "110af47e_b9f7a729",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2020-01-07T18:26:18Z",
+      "side": 1,
+      "message": "the slice table has context_id, render_target, command_buffer, frame_id, submission_id, hw_queue_id\n\nlooks like render pass is not there?",
+      "parentUuid": "695f7852_b597330a",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 77
+      },
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e533740_94e733ce",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 2
