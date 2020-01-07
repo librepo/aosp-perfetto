@@ -258,6 +258,30 @@
       "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105efe52_1e6d927d",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T12:58:14Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize they served a purpose. I\u0027ve restored the ampersands for now and added a comment about them.",
+      "parentUuid": "cc8fac92_851bf30e",
+      "range": {
+        "startLine": 272,
+        "startChar": 9,
+        "endLine": 272,
+        "endChar": 25
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
