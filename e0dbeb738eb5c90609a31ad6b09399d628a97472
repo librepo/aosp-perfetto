@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f02c3368_86ab65a4",
+        "filename": "protos/perfetto/trace/track_event/chrome_thread_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T11:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da478fd9_f32efbfe",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e66faac_904c5b2c",
         "filename": "protos/perfetto/trace/track_event/track_descriptor.proto",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f060fbca_227e290a",
+        "filename": "protos/perfetto/trace/track_event/track_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T11:27:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1e66faac_904c5b2c",
+      "range": {
+        "startLine": 60,
+        "startChar": 64,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9c5c9439_60e2a1e9",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T11:27:27Z",
+      "side": 1,
+      "message": "Yeah, I was wondering what kind of sequencing we can really rely on here. I agree that requiring ChromeProcessDescriptor to go hand in hand with ProcessDescriptor is the simplest way. Done (also for ThreadDescriptor).",
+      "parentUuid": "1269f2a7_0aac84cc",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffbc57c6_e048b75b",
         "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d1fa7dd7_94926f01",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T11:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffbc57c6_e048b75b",
+      "range": {
+        "startLine": 270,
+        "startChar": 24,
+        "endLine": 270,
+        "endChar": 40
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56daa599_361af76e",
         "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51aa83d1_b38249a0",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T11:27:27Z",
+      "side": 1,
+      "message": "Whoops, good catch! (Also noticed some of the names have \"\u0026\" at the end -- fixed)",
+      "parentUuid": "56daa599_361af76e",
+      "range": {
+        "startLine": 272,
+        "startChar": 9,
+        "endLine": 272,
+        "endChar": 25
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
