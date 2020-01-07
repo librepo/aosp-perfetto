@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "2641ec25_173f5348",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T18:02:02Z",
+      "side": 1,
+      "message": "Settled on shared id namespace for the above reason.",
+      "parentUuid": "c91e7449_91371f5c",
+      "range": {
+        "startLine": 136,
+        "startChar": 26,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6fe67ea_8bbf3939",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 15
@@ -234,6 +258,30 @@
       "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fae91f5_1b6c0291",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T18:02:02Z",
+      "side": 1,
+      "message": "The registry contrains pbzero-serialized descriptors now, and the user can seamlessly override track metadata where needed.",
+      "parentUuid": "3c53f213_b2073cc9",
+      "range": {
+        "startLine": 174,
+        "startChar": 32,
+        "endLine": 174,
+        "endChar": 60
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -375,6 +423,30 @@
       "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9411402_b5d15aeb",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T18:02:02Z",
+      "side": 1,
+      "message": "Ended up making the main thread dump all known tracks, while other threads only dump their default track.",
+      "parentUuid": "dbdcf0e1_76878295",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 32
+      },
+      "revId": "aac54e096a565325e79484017dc71d4ba83a157c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

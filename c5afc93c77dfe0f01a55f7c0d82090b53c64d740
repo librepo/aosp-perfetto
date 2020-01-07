@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a91c9662_ef2da3c2",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T18:02:02Z",
+      "side": 1,
+      "message": "1. I think you\u0027re right, there\u0027s no need to hash as long as we can assume the user chooses unique ids.\n\n2. The hash doesn\u0027t need to be stable.",
+      "parentUuid": "0279aa75_84179b77",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be6b85dd_369217b2",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ed6339_eecf7fa3",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T18:02:02Z",
+      "side": 1,
+      "message": "We discussed this offline -- clarified the comment.",
+      "parentUuid": "be6b85dd_369217b2",
+      "range": {
+        "startLine": 70,
+        "startChar": 33,
+        "endLine": 70,
+        "endChar": 64
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b90248da_fedd8280",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T18:02:02Z",
+      "side": 1,
+      "message": "Agreed, For() reads better I think.",
+      "parentUuid": "9a7975e3_1fc3e460",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0051c059_56adeb2e",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 17
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "082d3f76_95b092fb",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T18:02:02Z",
+      "side": 1,
+      "message": "Agreed -- simplified with the removal of hashing.",
+      "parentUuid": "0051c059_56adeb2e",
+      "range": {
+        "startLine": 103,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 46
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c4823bb_9b0a31cf",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 17
@@ -114,6 +210,30 @@
       "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0aff816_f6cfe8ea",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-07T18:02:02Z",
+      "side": 1,
+      "message": "Discussed offline: a thread-scoped async track can contain events that are specific to a thread. For example, Chrome\u0027s compositor emits things like visibility and tree activation events, which logically belong to the compositor thread instead of the entire process.",
+      "parentUuid": "7c4823bb_9b0a31cf",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "c5afc93c77dfe0f01a55f7c0d82090b53c64d740",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
