@@ -16,6 +16,24 @@
       "revId": "2e84a06927b8b9a2a4dea7e088c03c11d3eed2af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b327cb0_ef49bb12",
+        "filename": "test/cts/producer/jni/fake_producer_jni.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-07T18:10:23Z",
+      "side": 1,
+      "message": "Fixed as discussed.",
+      "parentUuid": "fda508f2_91ef1b9f",
+      "revId": "2e84a06927b8b9a2a4dea7e088c03c11d3eed2af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
