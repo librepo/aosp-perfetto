@@ -234,6 +234,30 @@
       "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc8fac92_851bf30e",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-07T11:42:07Z",
+      "side": 1,
+      "message": "The ampersands stem from discussion here: https://chromium-review.googlesource.com/c/chromium/src/+/1637680/3/services/tracing/perfetto/track_event_json_exporter.cc#36\n\nMaybe we should keep them (or replace them with some other marker)? I don\u0027t feel very strongly about this. Also considering that e.g. \"CrProcessMain\" is not a \"true\" thread name, so should probably also have the marker in it, if we keep it.\n\n+ssid + oysteine FYI",
+      "parentUuid": "51aa83d1_b38249a0",
+      "range": {
+        "startLine": 272,
+        "startChar": 9,
+        "endLine": 272,
+        "endChar": 25
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
