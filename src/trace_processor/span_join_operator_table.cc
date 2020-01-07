@@ -650,11 +650,12 @@ util::Status SpanJoinOperatorTable::Query::Rewind() {
   ts_end_ = std::numeric_limits<int64_t>::max();
   missing_partition_start_ = std::numeric_limits<int64_t>::min();
 
-  if (defn_->IsPartitioned()) {
-    missing_partition_end_ =
-        cursor_eof_ ? std::numeric_limits<int64_t>::max() : CursorPartition();
+  if (cursor_eof_) {
+    missing_partition_end_ = std::numeric_limits<int64_t>::max();
   } else {
-    missing_partition_end_ = std::numeric_limits<int64_t>::min();
+    missing_partition_end_ = defn_->IsPartitioned()
+                                 ? CursorPartition()
+                                 : std::numeric_limits<int64_t>::min();
   }
 
   // Actually compute the first valid slice.
