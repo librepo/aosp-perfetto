@@ -197,38 +197,70 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
   uint32_t mapping_idx = *mapping_table->id().IndexOf(mapping_id);
 
   auto paths = sequence_state.walker.FindPathsFromRoot();
-  for (const auto& p : paths.children)
-    WriteFlamegraph(sequence_state, p.second, -1, 0, mapping_idx);
+  WriteFlamegraph(sequence_state, paths, mapping_idx);
 
   sequence_state_.erase(seq_id);
 }
 
 void HeapGraphTracker::WriteFlamegraph(
     const SequenceState& sequence_state,
-    const HeapGraphWalker::PathFromRoot& path,
-    int32_t parent_id,
-    uint32_t depth,
+    const HeapGraphWalker::PathFromRoot& init_path,
     uint32_t mapping_row) {
-  tables::StackProfileFrameTable::Row row{};
-  row.name = StringId(static_cast<uint32_t>(path.class_name));
-  row.mapping = mapping_row;
+  struct StackElem {
+    const HeapGraphWalker::PathFromRootNode* path;
+    int32_t parent_id;
+    uint32_t depth;
+    int32_t row_id;
+    decltype(HeapGraphWalker::PathFromRootNode::children)::const_iterator it;
+  };
+  std::vector<StackElem> stack;
 
-  auto id = context_->storage->mutable_stack_profile_frame_table()->Insert(row);
-  int32_t frame_id = static_cast<int32_t>(id.value);
+  for (auto p : init_path.nodes[0].children) {
+    stack.emplace_back(StackElem{&init_path.nodes[p.second], -1, 0, -1,
+                                 init_path.nodes[p.second].children.begin()});
+  }
 
-  auto* callsites = context_->storage->mutable_stack_profile_callsite_table();
-  auto callsite_id = callsites->Insert({depth, parent_id, frame_id});
-  parent_id = static_cast<int32_t>(callsite_id.value);
-  depth++;
+  while (!stack.empty()) {
+    const HeapGraphWalker::PathFromRootNode* path = stack.back().path;
+    const int32_t parent_id = stack.back().parent_id;
+    const uint32_t depth = stack.back().depth;
+    int32_t& row_id = stack.back().row_id;
+    auto& it = stack.back().it;
 
-  tables::HeapProfileAllocationTable::Row alloc_row{
-      sequence_state.current_ts, sequence_state.current_upid, parent_id,
-      static_cast<int64_t>(path.count), static_cast<int64_t>(path.size)};
-  // TODO(fmayer): Maybe add a separate table for heap graph flamegraphs.
-  context_->storage->mutable_heap_profile_allocation_table()->Insert(alloc_row);
-  for (const auto& p : path.children) {
-    const HeapGraphWalker::PathFromRoot& child = p.second;
-    WriteFlamegraph(sequence_state, child, parent_id, depth, mapping_row);
+    if (it == path->children.begin()) {
+      tables::StackProfileFrameTable::Row row{};
+      PERFETTO_CHECK(path->class_name > 0);
+      row.name = StringId(static_cast<uint32_t>(path->class_name));
+      row.mapping = mapping_row;
+
+      auto id =
+          context_->storage->mutable_stack_profile_frame_table()->Insert(row);
+      int32_t frame_id = static_cast<int32_t>(id.value);
+
+      auto* callsites =
+          context_->storage->mutable_stack_profile_callsite_table();
+      auto callsite_id = callsites->Insert({depth, parent_id, frame_id});
+      row_id = static_cast<int32_t>(callsite_id.value);
+
+      tables::HeapProfileAllocationTable::Row alloc_row{
+          sequence_state.current_ts, sequence_state.current_upid, row_id,
+          static_cast<int64_t>(path->count), static_cast<int64_t>(path->size)};
+      // TODO(fmayer): Maybe add a separate table for heap graph flamegraphs.
+      context_->storage->mutable_heap_profile_allocation_table()->Insert(
+          alloc_row);
+    }
+
+    if (it != path->children.end()) {
+      size_t child_id = it->second;
+      const auto& child = init_path.nodes[child_id];
+      int32_t parent_row = row_id;
+      if (++it == path->children.end())
+        stack.pop_back();
+      stack.emplace_back(
+          StackElem{&child, parent_row, depth + 1, -1, child.children.begin()});
+    } else {
+      stack.pop_back();
+    }
   }
 }
 
