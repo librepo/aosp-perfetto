@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f752c909_3604c790",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-07T17:35:52Z",
+      "side": 1,
+      "message": "nit: think this could be:\n  \n  return key.split(separator).map((part, index) \u003d\u003e {\n    return (index \u003d\u003d\u003d 0) ? part : part[0].toUpperCase() + part.slice(1);\n  }).join(\u0027\u0027);\n\nand avoid mutating result variable but this is fine also",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "c107b34a38c05cdbec03c767b85eac9aa5293df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
