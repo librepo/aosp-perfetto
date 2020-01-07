@@ -324,27 +324,62 @@ void HeapGraphWalker::FindSCC(Node* node) {
 }
 
 HeapGraphWalker::PathFromRoot HeapGraphWalker::FindPathsFromRoot() {
+  PathFromRoot path;
   for (Node* root : roots_)
-    FindPathFromRoot(root, &path_);
+    FindPathFromRoot(root, &path);
   for (Node& node : nodes_)
     node.find_paths_from_root_visited = false;
-  return std::move(path_);
+  return path;
 }
 
 // TODO(fmayer): Teach this to handle field names.
-void HeapGraphWalker::FindPathFromRoot(Node* n, PathFromRoot* parent) {
-  PathFromRoot& cur = parent->children[n->class_name];
-  cur.size += n->self_size;
-  cur.count++;
-  cur.parent = parent;
-  cur.class_name = n->class_name;
-  for (Node* child : n->children) {
-    if (child->distance_to_root == n->distance_to_root + 1 &&
-        !child->find_paths_from_root_visited) {
-      // Mark as visited in case there is another path with the same distance
-      // from a root.
-      child->find_paths_from_root_visited = true;
-      FindPathFromRoot(child, &cur);
+void HeapGraphWalker::FindPathFromRoot(Node* first_node, PathFromRoot* path) {
+  // We have long retention chains (e.g. from LinkedList). If we use the stack
+  // here, we risk running out of stack space. This is why we use a vector to
+  // simulate the stack.
+  struct StackElem {
+    Node* node;
+    size_t parent_id;
+    size_t i;
+  };
+
+  std::vector<StackElem> stack{{first_node, 0 /* path->root */, 0}};
+
+  while (!stack.empty()) {
+    Node* n = stack.back().node;
+    size_t parent_id = stack.back().parent_id;
+    size_t& i = stack.back().i;
+
+    auto it = path->nodes[parent_id].children.find(n->class_name);
+    if (it == path->nodes[parent_id].children.end()) {
+      size_t id = path->nodes.size();
+      path->nodes.emplace_back(PathFromRootNode{});
+      std::tie(it, std::ignore) =
+          path->nodes[parent_id].children.emplace(n->class_name, id);
+    }
+    size_t id = it->second;
+    PathFromRootNode* cur = &path->nodes[id];
+
+    if (i == 0) {
+      cur->size += n->self_size;
+      cur->count++;
+      cur->class_name = n->class_name;
+    }
+
+    if (n->children.size() > 0) {
+      Node* child = n->children[i];
+      if (++i == n->children.size())
+        stack.pop_back();
+
+      if (child->distance_to_root == n->distance_to_root + 1 &&
+          !child->find_paths_from_root_visited) {
+        // Mark as visited in case there is another path with the same distance
+        // from a root.
+        child->find_paths_from_root_visited = true;
+        stack.emplace_back(StackElem{child, id, 0});
+      }
+    } else {
+      stack.pop_back();
     }
   }
 }
