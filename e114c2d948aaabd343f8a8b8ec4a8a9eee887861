@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "089ae315_c77c35a2",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-01-07T20:08:27Z",
+      "side": 1,
+      "message": "Done\nDidn\u0027t add it before because no one asked for it yet.",
+      "parentUuid": "110af47e_b9f7a729",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 77
+      },
+      "revId": "e114c2d948aaabd343f8a8b8ec4a8a9eee887861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e533740_94e733ce",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 2
