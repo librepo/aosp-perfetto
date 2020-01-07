@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "842e5ecc_aced68b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-07T15:03:03Z",
+      "side": 1,
+      "message": "nit: chromium:1039352\n\nThat way, you\u0027ll get a comment in crbug.com from the chromium roll that includes this patch 😊",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "b37c92b6f23601754ed1c123030ef105c0cde931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
