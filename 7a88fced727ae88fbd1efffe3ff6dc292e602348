@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b9e410d_0d3819a6",
+        "filename": "src/trace_processor/span_join_operator_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-07T13:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31902bec_5da98bc1",
+      "range": {
+        "startLine": 653,
+        "startChar": 0,
+        "endLine": 659,
+        "endChar": 3
+      },
+      "revId": "7a88fced727ae88fbd1efffe3ff6dc292e602348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "426ff178_9d9e5d72",
         "filename": "test/trace_processor/span_join_unpartitioned_empty.sql",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7a88fced727ae88fbd1efffe3ff6dc292e602348",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1dda18_d7a0a09e",
+        "filename": "test/trace_processor/span_join_unpartitioned_empty.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-07T13:39:08Z",
+      "side": 1,
+      "message": "I barely get 2019 right before I have to remember this again :P",
+      "parentUuid": "426ff178_9d9e5d72",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "7a88fced727ae88fbd1efffe3ff6dc292e602348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
