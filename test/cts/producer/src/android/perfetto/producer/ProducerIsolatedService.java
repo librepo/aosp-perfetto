@@ -58,7 +58,11 @@ public class ProducerIsolatedService extends Service {
     }
 
     @Override
-    public void onDestroy() {}
+    public void onDestroy() {
+        killTaskRunner();
+    }
 
     private static native void setupProducer();
+
+    private static native void killTaskRunner();
 }
