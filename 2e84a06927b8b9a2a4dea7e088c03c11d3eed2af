@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fda508f2_91ef1b9f",
+        "filename": "test/cts/producer/jni/fake_producer_jni.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-07T17:44:22Z",
+      "side": 1,
+      "message": "This is race, since someone may attempt to quit the task_runner between lines 58 and 59 :( Sorry didn\u0027t think of that where we were talking. Not sure what the best strategy for avoiding this is, happy to talk it though tomorrow if needed.",
+      "revId": "2e84a06927b8b9a2a4dea7e088c03c11d3eed2af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
