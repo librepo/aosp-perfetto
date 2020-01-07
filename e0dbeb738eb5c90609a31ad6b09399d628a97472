@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da478fd9_f32efbfe",
+        "filename": "protos/perfetto/trace/track_event/chrome_thread_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-07T09:12:53Z",
+      "side": 1,
+      "message": "nit: Chrome",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e66faac_904c5b2c",
+        "filename": "protos/perfetto/trace/track_event/track_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-07T09:12:53Z",
+      "side": 1,
+      "message": "nit: instead: \"merge all tracks for the same process / thread into a single timeline view\"",
+      "range": {
+        "startLine": 60,
+        "startChar": 64,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1269f2a7_0aac84cc",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-07T09:12:53Z",
+      "side": 1,
+      "message": "Hm, we probably shouldn\u0027t rely on state\u0027s pid/tid. The fact that there\u0027s a pid/tid in the state is a relict from the non-track-based TrackEvents Chrome still emits. Also, tid may not be valid when we see a ChromeProcessDescriptor (since we may not have seen the thread track descriptor yet).\n\nAlternatively, I\u0027d propose that we only support a ChromeProcessDescriptor in TrackDescriptor if the same TrackDescriptor also has a ProcessDescriptor (i.e. fold this if into the one above), and use the pid specified in the ProcessDescriptor.\n\nSame for ThreadDescriptor below.",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffbc57c6_e048b75b",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-07T09:12:53Z",
+      "side": 1,
+      "message": "ChromeThreadDescriptor?",
+      "range": {
+        "startLine": 270,
+        "startChar": 24,
+        "endLine": 270,
+        "endChar": 40
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56daa599_361af76e",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-07T09:12:53Z",
+      "side": 1,
+      "message": "ChromeThreadDescriptor (same below)?",
+      "range": {
+        "startLine": 272,
+        "startChar": 9,
+        "endLine": 272,
+        "endChar": 25
+      },
+      "revId": "e0dbeb738eb5c90609a31ad6b09399d628a97472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
