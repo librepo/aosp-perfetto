@@ -216,6 +216,17 @@ function main() {
   window.addEventListener('error', e => reportError(e));
   window.addEventListener('unhandledrejection', e => reportError(e));
 
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service_worker.js').then(res => {  //
+      console.log('Service worker registration succeeded:', res);
+      try {
+      res.update();  // Can fail if offline, it's okay, don't caause a UI error.
+      } finally {}
+    }, err => {
+      console.log('Service worker registration failed:', err);
+    });
+  }
+
   const controller = new Worker('controller_bundle.js');
   const frontendChannel = new MessageChannel();
   const controllerChannel = new MessageChannel();
