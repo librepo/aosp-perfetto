@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b75a4b3_73ab8916",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-08T16:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc57fb01_7e305af3",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67a01bda_7219c7f4",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 21
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ee54fee9_17504ecd",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-08T16:14:43Z",
+      "side": 1,
+      "message": "That\u0027s right, I\u0027m trying to avoid adding anything extra to the most common case where we just target the default track. Added a note.",
+      "parentUuid": "67a01bda_7219c7f4",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb4111de_113cffb6",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 21
@@ -56,6 +98,24 @@
       "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7d39c43_67c50601",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-08T16:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4111de_113cffb6",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "bdf5ceea_6e72926c",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-08T16:14:43Z",
+      "side": 1,
+      "message": "Good idea, added in a few other places too.",
+      "parentUuid": "8f7c7f95_9248b586",
+      "range": {
+        "startLine": 150,
+        "startChar": 16,
+        "endLine": 150,
+        "endChar": 21
+      },
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "308649a0_3ac01d02",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 21
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "113f5d8a_2881afab",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-08T16:14:43Z",
+      "side": 1,
+      "message": "That\u0027s right, this is cleared together with other incremental state. This is here to reflect what the trace reader\u0027s idea about active tracks is.\n\n\u003e Why emit all descriptors in ResetIncrementalState() then?\n\nHmm, good point, now that we\u0027re emitting descriptors lazily as they\u0027re used, I think we only need to make sure the default track and process tracks get emitted since they don\u0027t necessarily otherwise get referenced. Simplified the code to do just that.",
+      "parentUuid": "308649a0_3ac01d02",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1342db8c_90218731",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 21
@@ -119,6 +227,24 @@
       "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edfc8c58_3fc991fd",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-08T16:14:43Z",
+      "side": 1,
+      "message": "Good idea -- rewrote this comment to make some things more obvious.",
+      "parentUuid": "1342db8c_90218731",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "ffaf11ea_636170d7",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-08T16:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3a36ad_6509de48",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 24
+      },
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7474019_8cdf96cf",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 21
@@ -159,6 +309,24 @@
       "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f34db30_79eb5720",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 4323,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-08T16:14:43Z",
+      "side": 1,
+      "message": "Oops, thanks for pointing this out!",
+      "parentUuid": "b7474019_8cdf96cf",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
