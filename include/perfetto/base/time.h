@@ -112,7 +112,27 @@ inline TimeNanos GetBootTimeNs() {
 
 #else
 
-constexpr clockid_t kWallTimeClockSource = CLOCK_MONOTONIC;
+// Not all systems (Chrome's NaCl for example) have all these CLOCK_* macros
+// defined (just CLOCK_MONOTONIC for NaCl). For consistency and readability
+// treat all the clocks we use the same.
+
+constexpr clockid_t kWallTimeClockSourceId = 1;
+#if defined(CLOCK_MONOTONIC)
+static_assert(CLOCK_MONOTONIC == kWallTimeClockSourceId,
+              "CLOCK_MONOTONIC disagreed with the expected value");
+#endif
+
+constexpr clockid_t kThreadCpuTimeClockSourceId = 3;
+#if defined(CLOCK_THREAD_CPUTIME_ID)
+static_assert(CLOCK_THREAD_CPUTIME_ID == kThreadCpuTimeClockSourceId,
+              "CLOCK_THREAD_CPUTIME_ID disagreed with the expected value");
+#endif
+
+constexpr clockid_t kBootTimeClockSourceId = 7;
+#if defined(CLOCK_BOOTTIME)
+static_assert(CLOCK_BOOTTIME == kBootTimeClockSourceId,
+              "CLOCK_BOOTTIME disagreed with the expected value");
+#endif
 
 inline TimeNanos GetTimeInternalNs(clockid_t clk_id) {
   struct timespec ts = {};
@@ -126,20 +146,29 @@ inline TimeNanos GetBootTimeNs() {
   // Determine if CLOCK_BOOTTIME is available on the first call.
   static const clockid_t kBootTimeClockSource = [] {
     struct timespec ts = {};
-    int res = clock_gettime(CLOCK_BOOTTIME, &ts);
-    return res == 0 ? CLOCK_BOOTTIME : kWallTimeClockSource;
+    int res = clock_gettime(kBootTimeClockSourceId, &ts);
+    return res == 0 ? kBootTimeClockSourceId : kWallTimeClockSourceId;
   }();
   return GetTimeInternalNs(kBootTimeClockSource);
 }
 
 inline TimeNanos GetWallTimeNs() {
-  return GetTimeInternalNs(kWallTimeClockSource);
+  return GetTimeInternalNs(kWallTimeClockSourceId);
 }
 
+// Return ns of the thread CPU time, returns 0 if this isn't supported.
 inline TimeNanos GetThreadCPUTimeNs() {
-  return GetTimeInternalNs(CLOCK_THREAD_CPUTIME_ID);
+  // Determine if thread CPU time is supported otherwise return 0.
+  static const bool thread_cpu_time_supported = [] {
+    struct timespec ts = {};
+    int res = clock_gettime(kThreadCpuTimeClockSourceId, &ts);
+    return res == 0;
+  }();
+  if (!thread_cpu_time_supported) {
+    return TimeNanos(0);
+  }
+  return GetTimeInternalNs(kThreadCpuTimeClockSourceId);
 }
-
 #endif
 
 inline TimeSeconds GetBootTimeS() {
