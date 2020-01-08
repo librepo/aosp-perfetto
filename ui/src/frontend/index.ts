@@ -210,11 +210,32 @@ function onExtensionMessage(message: object) {
   }
 }
 
+function setupServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('service_worker.js')
+      .then(
+          res => {
+            res.addEventListener('updatefound', () => {
+              console.log('A new version is detected');
+            });
+            try {
+              res.update();  // Can fail if offline, it's okay, don't cause a UI
+                             // error.
+            } catch {
+            }
+          },
+          err => {
+            console.log('Service worker registration failed:', err);
+          });
+}
+
 function main() {
   // Add Error handlers for JS error and for uncaught exceptions in promises.
   setErrorHandler((err: string) => maybeShowErrorDialog(err));
   window.addEventListener('error', e => reportError(e));
   window.addEventListener('unhandledrejection', e => reportError(e));
+
+  setupServiceWorker();
 
   const controller = new Worker('controller_bundle.js');
   const frontendChannel = new MessageChannel();
