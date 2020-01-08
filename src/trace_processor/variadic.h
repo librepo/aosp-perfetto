@@ -24,7 +24,24 @@ namespace trace_processor {
 
 // Variadic type representing value of different possible types.
 struct Variadic {
-  enum Type { kInt, kUint, kString, kReal, kPointer, kBool, kJson };
+  enum Type : size_t {
+    kInt,
+    kUint,
+    kString,
+    kReal,
+    kPointer,
+    kBool,
+    kJson,
+    // Remember to increment kNumTypes if a type is added here.
+  };
+
+  // Keep this in sync with the number of types in Type. We don't add
+  // num enum definition to Type so that we don't have to add a case to switch
+  // statements across the codebase.
+  static constexpr uint32_t kNumTypes = 7;
+
+  static constexpr const char* kTypeNames[] = {
+      "int", "uint", "string", "real", "pointer", "bool", "json"};
 
   static Variadic Integer(int64_t int_value) {
     Variadic variadic;
