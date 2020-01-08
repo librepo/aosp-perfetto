@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "8ce0f0eb_4cec6161",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T17:27:10Z",
+      "side": 1,
+      "message": "fwiw, I think some parts of chrome just do the following to work around NaCl and alike [1]:\n\n#if !defined(CLOCK_XX)\n#define CLOCK_XX Y\n#endif\n\nmight be a less complicated alternative?\n\n[1] https://cs.chromium.org/chromium/src/sandbox/linux/system_headers/linux_time.h?q\u003dclock_monotonic_raw+f%3Asandbox\u0026ss\u003dchromium\u0026l\u003d18",
+      "parentUuid": "b8a3d4d0_fb6c5310",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ed6420d_9b3fd058",
         "filename": "include/perfetto/base/time.h",
         "patchSetId": 8
