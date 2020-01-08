@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3087296_cafddfcc",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-08T16:31:16Z",
+      "side": 1,
+      "message": "don\u0027t you end up with both IOS and MACOSX in this case?",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a3d4d0_fb6c5310",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-08T16:31:16Z",
+      "side": 1,
+      "message": "this seems very fragile as it assume that CLOCK_MONOTONIC is a #define and not a enum or something else.\nIt seems way easier to reason about if you do.\n\n#if PERFETTO_BUILDFLAG.... !OS \u0026\u0026 !NACL\n\nconstexpr clockid_t kClockMonotonic \u003d CLOCK_MONOTONIC;\nconstexpr clockid_t kThreadCpuTime \u003d CLOCK_THREAD_CPUTIME_ID;\n#else\nconstexpr clockid_t kClockMonotonic \u003d 0\n...\n#endif\n\nP.S.  i\u0027m surprised Nacl doens\u0027t have CLOCK_MONOTONIC. Every posix app uses that.\nP.S2: I am not sure about on calling CLOCK_MONOTONIC  kWallTimeClockSourceId. That to me is CLOCK_REALTIME: Maybe stick with just kClockMontonic ?",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed6420d_9b3fd058",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-08T16:31:16Z",
+      "side": 1,
+      "message": "just check if \u003d\u003d 0/-1 (coming from the ifdef part above)",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
