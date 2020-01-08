@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be051858_6bb7b797",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4323,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T12:44:03Z",
+      "side": 1,
+      "message": "ah, we must have forgotten to check this in in Sami\u0027s most recent patch. either revert or add the missing .proto files to the generator script?",
+      "revId": "eb9507008cf43a36438d5ba3f181527007527e65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5c0255_9ea306f0",
+        "filename": "src/trace_processor/metadata_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T12:44:03Z",
+      "side": 1,
+      "message": "should this really be fatal? Once we start parsing more metadata from the traces themselves, and given incremental state reset, we\u0027ll probably start seeing duplicate metadata updates .. or would we add a new UpdateMetadata() method to the tracker for this then?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "eb9507008cf43a36438d5ba3f181527007527e65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
