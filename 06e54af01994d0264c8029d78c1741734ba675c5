@@ -69,6 +69,30 @@
       "revId": "06e54af01994d0264c8029d78c1741734ba675c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4686b5_f932c647",
+        "filename": "protos/perfetto/metrics/android/unmapped_java_symbols.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-01-08T10:19:55Z",
+      "side": 1,
+      "message": "No these are different concepts:\n- type name -\u003e \u003cclass name\u003e\n- field name -\u003e \u003cclass name\u003e.\u003cmember name\u003e (an object of type A extends B can have a field B.x so the class name needs to be specified at that point; this is the existing trace processor table semantics as well)",
+      "parentUuid": "b9cd6073_d325dcd4",
+      "range": {
+        "startLine": 26,
+        "startChar": 57,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "06e54af01994d0264c8029d78c1741734ba675c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
