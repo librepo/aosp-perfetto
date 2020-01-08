@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d0c9411_b9cca1d8",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-08T18:21:35Z",
+      "side": 1,
+      "message": "Yes, this is how Chromium does it: https://cs.chromium.org/chromium/src/build/build_config.h?l\u003d39\u0026rcl\u003d8b7d89e673ce1987504a76532d1c800b985e43f0\n\nIf you prefer it not to I\u0027m happy to set MACOSX to 0.",
+      "parentUuid": "b3087296_cafddfcc",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8a3d4d0_fb6c5310",
         "filename": "include/perfetto/base/time.h",
         "patchSetId": 8
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6e9364a7_594601ad",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-08T18:21:35Z",
+      "side": 1,
+      "message": "@primiano \nThis assumes no such thing, it assumes that they have stable values as defined in the linux implementation. HOWEVER if they are macros it just validates (by static assert) that their values are correct.\n\nNote re clock support that the comment above this says only CLOCK_MONOTONIC is supported by NaCl. I just did them all in the same way for consistency.\n\nNote also re the name kWallTime this was already used in place of CLOCK_MONOTONIC in the current state of the world at head. Happy to change names though.\n\n@eric I considered that, but I also felt it a bit weird because it leaks the definition of a new macro all around the place. Whereas this doesn\u0027t assume anything. And just leaks a constexpr clockid_t around.\n\nThis is not a complicated solution it just looks slightly complicated because I added static_asserts to ensure correct values where these variables are actually defined.\n\nI\u0027m fine with whatever you decide, honestly this was the most complicated in terms of style. Its not difficult to fix, but all ways felt messy to me.",
+      "parentUuid": "8ce0f0eb_4cec6161",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ed6420d_9b3fd058",
         "filename": "include/perfetto/base/time.h",
         "patchSetId": 8
@@ -83,6 +131,30 @@
       "writtenOn": "2020-01-08T16:31:16Z",
       "side": 1,
       "message": "just check if \u003d\u003d 0/-1 (coming from the ifdef part above)",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8017e6d4_162cc28c",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-08T18:21:35Z",
+      "side": 1,
+      "message": "So just because the macros don\u0027t exist doesn\u0027t mean the clock isn\u0027t supported right? If you are running old code (like NaCl) can\u0027t the actual underlying kernal KNOW about the clock? Don\u0027t you have to call clock_gettime?\n\nOr does NaCl have a frozen kernal as well? (I don\u0027t know much about NaCl to be honest)",
+      "parentUuid": "7ed6420d_9b3fd058",
       "range": {
         "startLine": 162,
         "startChar": 0,
