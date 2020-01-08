@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc57fb01_7e305af3",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:49:20Z",
+      "side": 1,
+      "message": "nit: maybe mention that this writes to the default track (i.e. current thread\u0027s track)",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67a01bda_7219c7f4",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:49:20Z",
+      "side": 1,
+      "message": "nit: mention why we don\u0027t implement this as a call to TraceForCategory( .. Track() ..) -- I assume that\u0027s to keep binary size overhead of a trace point small?",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb4111de_113cffb6",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:49:20Z",
+      "side": 1,
+      "message": "nit: mention that we don\u0027t need to emit the track descriptor for the default track, as that\u0027s handled in ResetIncrementalState",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7c7f95_9248b586",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:49:20Z",
+      "side": 1,
+      "message": "optional nit: add a DCHECK(track) for documentation purposes?",
+      "range": {
+        "startLine": 150,
+        "startChar": 16,
+        "endLine": 150,
+        "endChar": 21
+      },
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308649a0_3ac01d02",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:49:20Z",
+      "side": 1,
+      "message": "If this is part of incremental state, isn\u0027t this also cleared when incremental state is cleared? Is that what we want?\n\nIf we clear it, we\u0027d lazily re-emit the descriptors for any tracks a sequence writes to afterwards, right? Why emit all descriptors in ResetIncrementalState() then?",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1342db8c_90218731",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:49:20Z",
+      "side": 1,
+      "message": "should we mention the default track here too?",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3a36ad_6509de48",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:49:20Z",
+      "side": 1,
+      "message": "is this still accurate? (same for comments on other TRACE_EVENT* macros below)",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 24
+      },
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7474019_8cdf96cf",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 4323,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:49:20Z",
+      "side": 1,
+      "message": "should probably generate this again with these fields included",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
