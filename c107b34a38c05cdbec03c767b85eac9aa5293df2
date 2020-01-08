@@ -22,6 +22,30 @@
       "revId": "c107b34a38c05cdbec03c767b85eac9aa5293df2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92322902_d939b13b",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-08T09:58:34Z",
+      "side": 1,
+      "message": "Neat! Done.",
+      "parentUuid": "f752c909_3604c790",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "c107b34a38c05cdbec03c767b85eac9aa5293df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
