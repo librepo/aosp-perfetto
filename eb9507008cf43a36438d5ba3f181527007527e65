@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "48d7eaca_4e61e090",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-08T12:50:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be051858_6bb7b797",
+      "revId": "eb9507008cf43a36438d5ba3f181527007527e65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b5c0255_9ea306f0",
         "filename": "src/trace_processor/metadata_tracker.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "eb9507008cf43a36438d5ba3f181527007527e65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4627c2f0_e2f47c8c",
+        "filename": "src/trace_processor/metadata_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-08T12:50:53Z",
+      "side": 1,
+      "message": "I just copied the code which was already there. I don\u0027t mind just removing this DFATAL.",
+      "parentUuid": "8b5c0255_9ea306f0",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "eb9507008cf43a36438d5ba3f181527007527e65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
