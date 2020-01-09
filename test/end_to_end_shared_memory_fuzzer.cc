@@ -30,8 +30,6 @@
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "protos/perfetto/trace/test_event.pbzero.h"
 #include "src/base/test/test_task_runner.h"
-#include "test/task_runner_thread.h"
-#include "test/task_runner_thread_delegates.h"
 #include "test/test_helper.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -109,20 +107,54 @@ class FakeProducer : public Producer {
   std::function<void()> on_produced_and_committed_;
 };
 
-class FakeProducerDelegate : public ThreadDelegate {
+class FuzzerFakeProducerThread {
  public:
-  FakeProducerDelegate(const uint8_t* data,
-                       size_t size,
-                       std::function<void()> on_produced_and_committed)
+  FuzzerFakeProducerThread(const uint8_t* data,
+                           size_t size,
+                           std::function<void()> on_produced_and_committed)
       : data_(data),
         size_(size),
         on_produced_and_committed_(on_produced_and_committed) {}
-  ~FakeProducerDelegate() override = default;
 
-  void Initialize(base::TaskRunner* task_runner) override {
-    producer_.reset(new FakeProducer("android.perfetto.FakeProducer", data_,
-                                     size_, on_produced_and_committed_));
-    producer_->Connect(TEST_PRODUCER_SOCK_NAME, task_runner);
+  ~FuzzerFakeProducerThread() {
+    if (!runner_)
+      return;
+
+    // Make sure that the producer is destroyed on the task runner thread to
+    // avoid nasty race conditions.
+    std::mutex mutex;
+    std::condition_variable cv;
+
+    std::unique_lock<std::mutex> lock(mutex);
+    runner_->get()->PostTask([this, &mutex, &cv]() {
+      std::lock_guard<std::mutex> inner_lock(mutex);
+      producer_.reset();
+      cv.notify_one();
+    });
+    cv.wait(lock, [this] { return producer_.get() == nullptr; });
+  }
+
+  void Connect() {
+    runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.prd.fake");
+
+    // Wait to ensure that the producer is connected before returning from
+    // this method.
+    std::mutex mutex;
+    std::condition_variable cv;
+
+    std::unique_lock<std::mutex> lock(mutex);
+    runner_->get()->PostTask([this, &cv, &mutex]() {
+      std::unique_ptr<FakeProducer> producer(
+          new FakeProducer("android.perfetto.FakeProducer", data_, size_,
+                           on_produced_and_committed_));
+      producer->Connect(TEST_PRODUCER_SOCK_NAME, runner_->get());
+
+      // Expose the producer to the main thread.
+      std::lock_guard<std::mutex> inner_lock(mutex);
+      producer_ = std::move(producer);
+      cv.notify_one();
+    });
+    cv.wait(lock, [this] { return producer_.get() != nullptr; });
   }
 
  private:
@@ -130,6 +162,7 @@ class FakeProducerDelegate : public ThreadDelegate {
   const uint8_t* data_;
   const size_t size_;
   std::function<void()> on_produced_and_committed_;
+  base::Optional<base::ThreadTaskRunner> runner_;
 };
 
 int FuzzSharedMemory(const uint8_t* data, size_t size);
@@ -140,11 +173,10 @@ int FuzzSharedMemory(const uint8_t* data, size_t size) {
   TestHelper helper(&task_runner);
   helper.StartServiceIfRequired();
 
-  TaskRunnerThread producer_thread("perfetto.prd");
-  producer_thread.Start(std::unique_ptr<FakeProducerDelegate>(
-      new FakeProducerDelegate(data, size,
-                               helper.WrapTask(task_runner.CreateCheckpoint(
-                                   "produced.and.committed")))));
+  auto cp =
+      helper.WrapTask(task_runner.CreateCheckpoint("produced.and.committed"));
+  FuzzerFakeProducerThread producer_thread(data, size, cp);
+  producer_thread.Connect();
 
   helper.ConnectConsumer();
   helper.WaitForConsumerConnect();
