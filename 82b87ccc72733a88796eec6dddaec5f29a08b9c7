@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83eb3ca8_bf0022b3",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-09T14:01:05Z",
+      "side": 1,
+      "message": "Can we either use StringWriter or use base::ArraySize(buf) instead of sizeof(buf). sizeof is very error prone and we\u0027ve had subtle hard to catch issues with it in the past.",
+      "range": {
+        "startLine": 335,
+        "startChar": 38,
+        "endLine": 339,
+        "endChar": 59
+      },
+      "revId": "82b87ccc72733a88796eec6dddaec5f29a08b9c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
