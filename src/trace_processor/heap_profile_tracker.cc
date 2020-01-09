@@ -21,6 +21,9 @@
 
 #include "perfetto/base/logging.h"
 
+#include <map>
+#include <set>
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -41,54 +44,42 @@ void HeapProfileTracker::SetProfilePacketIndex(uint32_t seq_id,
 
 void HeapProfileTracker::AddAllocation(
     uint32_t seq_id,
-    StackProfileTracker* stack_profile_tracker,
-    const SourceAllocation& alloc,
-    const StackProfileTracker::InternLookup* intern_lookup) {
+    tables::HeapProfileAllocationTable::Row alloc_row,
+    tables::HeapProfileAllocationTable::Row free_row) {
+  PERFETTO_CHECK(alloc_row.callsite_id == free_row.callsite_id);
   SequenceState& sequence_state = sequence_state_[seq_id];
-  auto maybe_callstack_id =
-      stack_profile_tracker->FindCallstack(alloc.callstack_id, intern_lookup);
-  if (!maybe_callstack_id)
-    return;
-
-  int64_t callstack_id = *maybe_callstack_id;
-
-  UniquePid upid = context_->process_tracker->GetOrCreateProcess(
-      static_cast<uint32_t>(alloc.pid));
-
-  tables::HeapProfileAllocationTable::Row alloc_row{
-      alloc.timestamp, upid, callstack_id,
-      static_cast<int64_t>(alloc.alloc_count),
-      static_cast<int64_t>(alloc.self_allocated)};
-
-  tables::HeapProfileAllocationTable::Row free_row{
-      alloc.timestamp, upid, callstack_id,
-      -static_cast<int64_t>(alloc.free_count),
-      -static_cast<int64_t>(alloc.self_freed)};
+  UniquePid upid = sequence_state.upid;
 
   tables::HeapProfileAllocationTable::Row alloc_delta = alloc_row;
   tables::HeapProfileAllocationTable::Row free_delta = free_row;
 
-  auto prev_alloc_it = sequence_state.prev_alloc.find({upid, callstack_id});
+  auto prev_alloc_it =
+      sequence_state.prev_alloc.find({upid, alloc_row.callsite_id});
   if (prev_alloc_it == sequence_state.prev_alloc.end()) {
     std::tie(prev_alloc_it, std::ignore) = sequence_state.prev_alloc.emplace(
-        std::make_pair(upid, callstack_id),
+        std::make_pair(upid, alloc_row.callsite_id),
         tables::HeapProfileAllocationTable::Row{});
   }
 
   tables::HeapProfileAllocationTable::Row& prev_alloc = prev_alloc_it->second;
   alloc_delta.count -= prev_alloc.count;
   alloc_delta.size -= prev_alloc.size;
+  alloc_delta.cumulative_count -= prev_alloc.cumulative_count;
+  alloc_delta.cumulative_size -= prev_alloc.cumulative_size;
 
-  auto prev_free_it = sequence_state.prev_free.find({upid, callstack_id});
+  auto prev_free_it =
+      sequence_state.prev_free.find({upid, free_row.callsite_id});
   if (prev_free_it == sequence_state.prev_free.end()) {
     std::tie(prev_free_it, std::ignore) = sequence_state.prev_free.emplace(
-        std::make_pair(upid, callstack_id),
+        std::make_pair(upid, free_row.callsite_id),
         tables::HeapProfileAllocationTable::Row{});
   }
 
   tables::HeapProfileAllocationTable::Row& prev_free = prev_free_it->second;
   free_delta.count -= prev_free.count;
   free_delta.size -= prev_free.size;
+  free_delta.cumulative_count -= prev_free.cumulative_count;
+  free_delta.cumulative_size -= prev_free.cumulative_size;
 
   if (alloc_delta.count)
     context_->storage->mutable_heap_profile_allocation_table()->Insert(
@@ -97,13 +88,19 @@ void HeapProfileTracker::AddAllocation(
     context_->storage->mutable_heap_profile_allocation_table()->Insert(
         free_delta);
 
-  prev_alloc = alloc_row;
-  prev_free = free_row;
+  prev_alloc = std::move(alloc_row);
+  prev_free = std::move(free_row);
 }
 
 void HeapProfileTracker::StoreAllocation(uint32_t seq_id,
                                          SourceAllocation alloc) {
   SequenceState& sequence_state = sequence_state_[seq_id];
+
+  UniquePid upid = context_->process_tracker->GetOrCreateProcess(
+      static_cast<uint32_t>(alloc.pid));
+  PERFETTO_CHECK(sequence_state.upid == 0 || sequence_state.upid == upid);
+  sequence_state.upid = upid;
+
   sequence_state.pending_allocs.emplace_back(std::move(alloc));
 }
 
@@ -112,8 +109,63 @@ void HeapProfileTracker::CommitAllocations(
     StackProfileTracker* stack_profile_tracker,
     const StackProfileTracker::InternLookup* intern_lookup) {
   SequenceState& sequence_state = sequence_state_[seq_id];
-  for (const auto& p : sequence_state.pending_allocs)
-    AddAllocation(seq_id, stack_profile_tracker, p, intern_lookup);
+
+  std::set<int64_t> callstack_ids;
+  std::map<int64_t, tables::HeapProfileAllocationTable::Row> alloc_rows;
+  std::map<int64_t, tables::HeapProfileAllocationTable::Row> free_rows;
+  for (const auto& alloc : sequence_state.pending_allocs) {
+    auto maybe_callstack_id =
+        stack_profile_tracker->FindCallstack(alloc.callstack_id, intern_lookup);
+    if (!maybe_callstack_id)
+      continue;
+
+    int64_t id = *maybe_callstack_id;
+    callstack_ids.emplace(id);
+    alloc_rows[id].ts = alloc.timestamp;
+    alloc_rows[id].upid = sequence_state.upid;
+    alloc_rows[id].callsite_id = id;
+    alloc_rows[id].count = static_cast<int64_t>(alloc.alloc_count);
+    alloc_rows[id].size = static_cast<int64_t>(alloc.self_allocated);
+
+    free_rows[id].ts = alloc.timestamp;
+    free_rows[id].upid = sequence_state.upid;
+    free_rows[id].callsite_id = id;
+    free_rows[id].count -= alloc.free_count;
+    free_rows[id].size -= alloc.self_freed;
+  }
+
+  for (auto it = callstack_ids.rbegin(); it != callstack_ids.rend(); ++it) {
+    int64_t id = *it;
+    alloc_rows[id].cumulative_size += alloc_rows[id].size;
+    alloc_rows[id].cumulative_count += alloc_rows[id].count;
+    free_rows[id].cumulative_size -= free_rows[id].size;
+    free_rows[id].cumulative_count -= free_rows[id].count;
+
+    base::Optional<int64_t> maybe_parent_id =
+        stack_profile_tracker->FindParent(id);
+    if (maybe_parent_id) {
+      int64_t parent_id = *maybe_parent_id;
+      PERFETTO_CHECK(parent_id < id);
+      alloc_rows[parent_id].cumulative_size += alloc_rows[id].cumulative_size;
+      alloc_rows[parent_id].cumulative_count += alloc_rows[id].cumulative_count;
+      free_rows[parent_id].cumulative_size -= free_rows[id].cumulative_size;
+      free_rows[parent_id].cumulative_count -= free_rows[id].cumulative_count;
+    }
+  }
+
+  PERFETTO_CHECK(alloc_rows.size() == free_rows.size());
+
+  auto alloc_it = alloc_rows.begin();
+  auto free_it = free_rows.begin();
+
+  for (; alloc_it != alloc_rows.end() && free_it != free_rows.end();
+       ++alloc_it, ++free_it) {
+    tables::HeapProfileAllocationTable::Row& alloc_row = alloc_it->second;
+    tables::HeapProfileAllocationTable::Row& free_row = free_it->second;
+    AddAllocation(seq_id, std::move(alloc_row), std::move(free_row));
+  }
+
+  PERFETTO_CHECK(alloc_it == alloc_rows.end() && free_it == free_rows.end());
   sequence_state.pending_allocs.clear();
 }
 

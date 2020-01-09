@@ -81,7 +81,9 @@ PERFETTO_TP_TABLE(PERFETTO_TP_STACK_PROFILE_FRAME_DEF);
   C(uint32_t, upid)                                              \
   C(int64_t, callsite_id)                                        \
   C(int64_t, count)                                              \
-  C(int64_t, size)
+  C(int64_t, cumulative_count)                                   \
+  C(int64_t, size)                                               \
+  C(int64_t, cumulative_size)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_PROFILE_ALLOCATION_DEF);
 
