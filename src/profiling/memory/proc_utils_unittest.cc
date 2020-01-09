@@ -39,6 +39,11 @@ TEST(ProcUtilsTest, NormalizeNoop) {
   EXPECT_EQ(NormalizeToString(kCmdline, sizeof(kCmdline)), "surfaceflinger");
 }
 
+TEST(ProcUtilsTest, NormalizeWithoutNulTerminator) {
+  char kCmdline[] = "surfaceflinger";
+  EXPECT_EQ(NormalizeToString(kCmdline, strlen(kCmdline)), "surfaceflinger");
+}
+
 TEST(ProcUtilsTest, NormalizeTwoArgs) {
   char kCmdline[] = "surfaceflinger\0--foo";
   EXPECT_EQ(NormalizeToString(kCmdline, sizeof(kCmdline)), "surfaceflinger");
