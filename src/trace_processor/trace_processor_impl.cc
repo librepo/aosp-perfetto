@@ -36,6 +36,7 @@
 #include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/stats_table.h"
 #include "src/trace_processor/thread_table.h"
+#include "src/trace_processor/variadic.h"
 #include "src/trace_processor/window_operator_table.h"
 
 #include "src/trace_processor/metrics/metrics.descriptor.h"
@@ -483,6 +484,9 @@ void TraceProcessorImpl::NotifyEndOfFile() {
   TraceProcessorStorageImpl::NotifyEndOfFile();
 
   SchedEventTracker::GetOrCreate(&context_)->FlushPendingEvents();
+  context_.storage->SetMetadata(
+      metadata::trace_size_bytes,
+      Variadic::Integer(static_cast<int64_t>(bytes_parsed_)));
   BuildBoundsTable(*db_, context_.storage->GetTraceTimestampBoundsNs());
 
   // Create a snapshot of all tables and views created so far. This is so later
