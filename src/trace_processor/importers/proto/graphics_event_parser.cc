@@ -96,10 +96,6 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
       description_id_(context->storage->InternString("description")),
       gpu_render_stage_scope_id_(
           context->storage->InternString("gpu_render_stage")),
-      command_buffer_handle_id_(
-          context->storage->InternString("VkCommandBuffer")),
-      render_target_handle_id_(context->storage->InternString("VkFramebuffer")),
-      render_pass_handle_id_(context->storage->InternString("VkRenderPass")),
       graphics_event_scope_id_(
           context->storage->InternString("graphics_frame_event")),
       unknown_event_name_id_(context->storage->InternString("unknown_event")),
@@ -326,22 +322,6 @@ base::Optional<std::string> GraphicsEventParser::FindDebugName(
   }
 }
 
-void GraphicsEventParser::AddVulkanHandleArg(ArgsTracker::BoundInserter* inserter,
-                                             StringId key,
-                                             int32_t vk_object_type,
-                                             uint64_t vk_handle) {
-  char buf[256];
-  auto debug_marker_name = FindDebugName(vk_object_type, vk_handle);
-  if (debug_marker_name.has_value()) {
-    snprintf(buf, sizeof(buf), "0x%016" PRIx64 " (%s)", vk_handle,
-             debug_marker_name.value().c_str());
-  } else {
-    snprintf(buf, sizeof(buf), "0x%016" PRIx64, vk_handle);
-  }
-  StringId value = context_->storage->InternString(buf);
-  inserter->AddArg(key, Variadic::String(value));
-}
-
 void GraphicsEventParser::ParseGpuRenderStageEvent(int64_t ts,
                                                    ConstBytes blob) {
   protos::pbzero::GpuRenderStageEvent::Decoder event(blob.data, blob.size);
@@ -374,21 +354,6 @@ void GraphicsEventParser::ParseGpuRenderStageEvent(int64_t ts,
       if (description != kNullStringId) {
         inserter->AddArg(description_id_, Variadic::String(description));
       }
-    }
-    if (event.has_command_buffer_handle()) {
-      AddVulkanHandleArg(inserter, command_buffer_handle_id_,
-                         VK_OBJECT_TYPE_COMMAND_BUFFER,
-                         event.command_buffer_handle());
-    }
-    if (event.has_render_target_handle()) {
-      AddVulkanHandleArg(inserter, render_target_handle_id_,
-                         VK_OBJECT_TYPE_FRAMEBUFFER,
-                         event.render_target_handle());
-    }
-    if (event.has_render_pass_handle()) {
-      AddVulkanHandleArg(inserter, render_pass_handle_id_,
-                         VK_OBJECT_TYPE_RENDER_PASS,
-                         event.render_pass_handle());
     }
     for (auto it = event.extra_data(); it; ++it) {
       protos::pbzero::GpuRenderStageEvent_ExtraData_Decoder datum(*it);
@@ -435,14 +400,34 @@ void GraphicsEventParser::ParseGpuRenderStageEvent(int64_t ts,
         ts, track_id, 0 /* cat */, stage_name,
         static_cast<int64_t>(event.duration()), args_callback);
 
+    auto render_target_name =
+        FindDebugName(VK_OBJECT_TYPE_FRAMEBUFFER, event.render_target_handle());
+    auto render_target_name_id = render_target_name.has_value()
+                                     ? context_->storage->InternString(
+                                           render_target_name.value().c_str())
+                                     : kNullStringId;
+    auto render_pass_name =
+        FindDebugName(VK_OBJECT_TYPE_RENDER_PASS, event.render_pass_handle());
+    auto render_pass_name_id =
+        render_pass_name.has_value()
+            ? context_->storage->InternString(render_pass_name.value().c_str())
+            : kNullStringId;
+    auto command_buffer_name = FindDebugName(VK_OBJECT_TYPE_COMMAND_BUFFER,
+                                             event.command_buffer_handle());
+    auto command_buffer_name_id = command_buffer_name.has_value()
+                                      ? context_->storage->InternString(
+                                            command_buffer_name.value().c_str())
+                                      : kNullStringId;
     context_->storage->mutable_gpu_slice_table()->Insert(
         tables::GpuSliceTable::Row(
             slice_id.value(), static_cast<int64_t>(event.context()),
             static_cast<int64_t>(event.render_target_handle()),
+            render_target_name_id,
             static_cast<int64_t>(event.render_pass_handle()),
+            render_pass_name_id,
             static_cast<int64_t>(event.command_buffer_handle()),
-            base::nullopt /*frame_id*/, event.submission_id(),
-            static_cast<uint32_t>(event.hw_queue_id())));
+            command_buffer_name_id, base::nullopt /*frame_id*/,
+            event.submission_id(), static_cast<uint32_t>(event.hw_queue_id())));
   }
 }
 

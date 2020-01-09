@@ -55,8 +55,11 @@ PERFETTO_TP_TABLE(PERFETTO_TP_INSTANT_TABLE_DEF);
   C(uint32_t, slice_id, Column::kSorted)            \
   C(base::Optional<int64_t>, context_id)            \
   C(base::Optional<int64_t>, render_target)         \
+  C(StringPool::Id, render_target_name)             \
   C(base::Optional<int64_t>, render_pass)           \
+  C(StringPool::Id, render_pass_name)               \
   C(base::Optional<int64_t>, command_buffer)        \
+  C(StringPool::Id, command_buffer_name)            \
   C(base::Optional<uint32_t>, frame_id)             \
   C(base::Optional<uint32_t>, submission_id)        \
   C(base::Optional<uint32_t>, hw_queue_id)
