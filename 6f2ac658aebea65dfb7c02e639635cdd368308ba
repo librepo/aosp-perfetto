@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03b4cfa8_483199c4",
+        "filename": "include/perfetto/ext/base/thread_task_runner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T11:29:33Z",
+      "side": 1,
+      "message": "ForTesting?\nalso add a comment thaat says this can be called from another thread to get the traget thread cpu time",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "6f2ac658aebea65dfb7c02e639635cdd368308ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "021e495d_091a5cd8",
+        "filename": "include/perfetto/ext/base/thread_task_runner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T11:29:33Z",
+      "side": 1,
+      "message": "+explicit",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "6f2ac658aebea65dfb7c02e639635cdd368308ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba66a517_3e5f6fe5",
+        "filename": "test/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T11:29:33Z",
+      "side": 1,
+      "message": "I think these need to be posted into the runner, they need to happen onthe same thread.\nSame below",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "6f2ac658aebea65dfb7c02e639635cdd368308ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
