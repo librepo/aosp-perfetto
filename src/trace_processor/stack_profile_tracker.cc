@@ -207,6 +207,7 @@ base::Optional<int64_t> StackProfileTracker::AddCallstack(
       self_id = callsite_id.value;
       callsite_idx_.emplace(row, self_id);
     }
+    callstack_parents_.emplace(self_id, parent_id);
     parent_id = self_id;
   }
   callstacks_.emplace(id, parent_id);
@@ -324,6 +325,13 @@ base::Optional<int64_t> StackProfileTracker::FindCallstack(
   }
   res = it->second;
   return res;
+}
+
+base::Optional<int64_t> StackProfileTracker::FindParent(int64_t id) {
+  auto it = callstack_parents_.find(id);
+  if (it != callstack_parents_.end())
+    return it->second;
+  return base::nullopt;
 }
 
 void StackProfileTracker::ClearIndices() {
