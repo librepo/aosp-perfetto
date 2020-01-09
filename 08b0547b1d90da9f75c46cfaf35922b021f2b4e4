@@ -34,6 +34,24 @@
       "revId": "08b0547b1d90da9f75c46cfaf35922b021f2b4e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28e6cc9_dcd7217c",
+        "filename": "test/cts/producer/src/android/perfetto/producer/ProducerActivity.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-09T13:57:36Z",
+      "side": 1,
+      "message": "Generally you should actually do super.onDestroy first so I think this is correct anyway.",
+      "parentUuid": "85067f52_7f0afa01",
+      "revId": "08b0547b1d90da9f75c46cfaf35922b021f2b4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
