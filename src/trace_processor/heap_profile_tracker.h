@@ -68,13 +68,12 @@ class HeapProfileTracker {
   ~HeapProfileTracker();
 
  private:
-  void AddAllocation(
-      uint32_t seq_id,
-      StackProfileTracker* stack_profile_tracker,
-      const SourceAllocation&,
-      const StackProfileTracker::InternLookup* intern_lookup = nullptr);
+  void AddAllocation(uint32_t seq_id,
+                     tables::HeapProfileAllocationTable::Row alloc_row,
+                     tables::HeapProfileAllocationTable::Row free_row);
 
   struct SequenceState {
+    UniquePid upid = 0;
     std::vector<SourceAllocation> pending_allocs;
 
     std::unordered_map<std::pair<UniquePid, int64_t>,
