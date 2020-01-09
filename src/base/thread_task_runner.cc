@@ -19,6 +19,7 @@
 
 #include "perfetto/ext/base/thread_task_runner.h"
 
+#include <sys/prctl.h>
 #include <condition_variable>
 #include <functional>
 #include <mutex>
@@ -52,7 +53,7 @@ ThreadTaskRunner::~ThreadTaskRunner() {
     thread_.join();
 }
 
-ThreadTaskRunner::ThreadTaskRunner() {
+ThreadTaskRunner::ThreadTaskRunner(const std::string& name) : name_(name) {
   std::mutex init_lock;
   std::condition_variable init_cv;
 
@@ -75,9 +76,32 @@ ThreadTaskRunner::ThreadTaskRunner() {
 
 void ThreadTaskRunner::RunTaskThread(
     std::function<void(UnixTaskRunner*)> initializer) {
+  if (!name_.empty()) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
+    pthread_setname_np(name_.c_str());
+#else
+    prctl(PR_SET_NAME, name_.c_str());
+#endif
+  }
+
   UnixTaskRunner task_runner;
   task_runner.PostTask(std::bind(std::move(initializer), &task_runner));
   task_runner.Run();
+}
+
+uint64_t ThreadTaskRunner::GetThreadCPUTimeNsForTesting() {
+  std::mutex mutex;
+  std::condition_variable cv;
+
+  std::unique_lock<std::mutex> lock(mutex);
+  uint64_t thread_time_ns = 0;
+  task_runner_->PostTask([&mutex, &thread_time_ns, &cv] {
+    std::lock_guard<std::mutex> inner_lock(mutex);
+    thread_time_ns = static_cast<uint64_t>(base::GetThreadCPUTimeNs().count());
+    cv.notify_one();
+  });
+  cv.wait(lock, [&thread_time_ns] { return thread_time_ns != 0; });
+  return thread_time_ns;
 }
 
 }  // namespace base
