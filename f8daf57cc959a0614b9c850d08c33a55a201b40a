@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87b196be_8edf35f6",
+        "filename": "include/perfetto/ext/base/thread_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-09T16:11:40Z",
+      "side": 1,
+      "message": "Does it need to? I think the function would work even if another thread called it or if there were concurrent calls as well.",
+      "parentUuid": "cea9647b_86e7a647",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c47cdc03_d291df43",
         "filename": "src/base/thread_task_runner.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6922860a_722b8ed3",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-09T16:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47cdc03_d291df43",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 33
+      },
+      "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "078207f9_069f3471",
         "filename": "src/base/thread_task_runner.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2020-01-09T15:26:24Z",
       "side": 1,
       "message": "You don\u0027t need to hold the lock while calling cv.notify_one(); See https://en.cppreference.com/w/cpp/thread/condition_variable",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c5b072_f20fd466",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-09T16:11:40Z",
+      "side": 1,
+      "message": "If we don\u0027t hold the lock though, it could happen that the condition variable gets destroyed before we call this function leading to a illegal memory access.",
+      "parentUuid": "078207f9_069f3471",
       "range": {
         "startLine": 99,
         "startChar": 0,
@@ -91,6 +163,30 @@
       "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9ebf1f_ab24c785",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-09T16:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400786c4_f1565c56",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
