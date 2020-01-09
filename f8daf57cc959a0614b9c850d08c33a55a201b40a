@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cea9647b_86e7a647",
+        "filename": "include/perfetto/ext/base/thread_task_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-09T15:26:24Z",
+      "side": 1,
+      "message": "Maybe add note to this that this method may only be called from the thread that owns ThreadTaskRunner (in the old version Start/Stop used the same mutex as GetThreadCPUTimeNsForTesting so it wasn\u0027t an issue there).",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47cdc03_d291df43",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-09T15:26:24Z",
+      "side": 1,
+      "message": "I believe this can be a std::lock_guard",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 33
+      },
+      "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078207f9_069f3471",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-09T15:26:24Z",
+      "side": 1,
+      "message": "You don\u0027t need to hold the lock while calling cv.notify_one(); See https://en.cppreference.com/w/cpp/thread/condition_variable",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "400786c4_f1565c56",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-09T15:26:24Z",
+      "side": 1,
+      "message": "I think ideally this should be above the PostTask, otherwise the task runner thread can get to cv.notify_one(); before we get to cv.wait(); so we miss the wake up. I believe the condition is checked on entry (in which case this doesn\u0027t make a difference either way) but I\u0027m not 100%",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "f8daf57cc959a0614b9c850d08c33a55a201b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
