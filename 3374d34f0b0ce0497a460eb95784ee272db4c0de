@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a02b0f1f_964ca367",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "imho this should be just SetTrackDescriptor. \"Async\" doesn\u0027t seem any special here (see the other comment about async)",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 3
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eec4501b_db807a68",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "maybe base::FlatSet, given this is hardly going to be more than thousands (it\u0027s a vector with sort and binary search under the hoods)",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7c1634_954ce84f",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "what\u0027s the difference between creating a new \"non-default\" thread Track or an AsyncTrack?\nCan this be just \"for anything else, just create a \"Track\" under the right component)?",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590e7cc8_b243dfbe",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "\"an event that begins and ends on different threads\"? Async is imho too generic",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06378ea0_effccc1e",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "can this be just SetTrackDescriptor?",
+      "range": {
+        "startLine": 55,
+        "startChar": 27,
+        "endLine": 55,
+        "endChar": 50
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5289f4b_70b28d47",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "+explicit ?",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 10
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b2a602_f7341706",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "The existence and API of this one is the only thing that seems a bit unsound here, there are a bunch of things:\n1. (minor) would like to stop using the term \"async\" as it\u0027s very confusing for new people.\n2. (composability) this gives the impression that \"async\" tracks (beyond the name) are only for cpu/thread.\n\nProposal: could the generic Track just take a parent uuid as well (or if not, can we s/Track/TrackBase/, s/AsyncTrack/Track) and not be specific to uid/gid?\nSo one can create an asynctrack just by doing\n\nTrack(/*parent\u003d*/ThreadTrack(42))\nTrack(/*parent\u003d*/ProcessTrack(43))\n\nwhich seems more composable.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3c1862_4513c69d",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "maybe mention the faact that each TLS keeps a local presence-bit and this registry is accessed only when a new track is created (or deleted), but not in the fast-path.",
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b00e3c7_db1bdc2b",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "micro-nit: how about calling this \"fill_function\" or something similar  (or aat least comment it and say \"this is optional, to fill the descriptor proto\")?\nAt this point in the stack I got lost and couldn\u0027t figure out what the callback was for.\nAlso clarify that the callback is only (optionally) called inline and never retained.",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 184,
+        "endChar": 65
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c27e0e_b7628d93",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "add a comment specifying when this lambda body is called? Like \"the body might or might not be called depending on ...\"",
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a941437f_a2cb16dd",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "const TrackType\u0026 (or TrackType*)?\nYou don\u0027t seem to need a copy here",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546e02a4_e235432f",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "can you clarify:\n- in which case we expect the track to be found in the registry?\n- when it\u0027s not found, why we serialize without adding it?",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 30
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dad19fec_bd589ddf",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "Can this be just std::map\u003cuint64 /*uuid*/, std::string /*serialized_descriptor*/\u003e?\nMaybe I\u0027m missing something but not sure what\u0027s advantage of keepipng the HeapBuffered\u003cT\u003e object around  instead of the serialized bytes",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 65
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47692c60_2936d5fc",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-09T10:47:58Z",
+      "side": 1,
+      "message": "can we do the serialization outside of the lock, take the lock and std::move the serialized buffer?\nAlso see my other comment about just keeping a std::string, I\u0027d make this like:\n\n\n{\n  protozero::HeapBuffered\u003cprotos::pbzero::TrackDescriptor\u003e desc;\n  Track.Serialize(desc)\n  callback(desc)\n  std::string ser \u003d desc.SerializeAsString();\n \n  std::lock_guard\u003cstd::mutex\u003e lock(mutex_);\n  tracks_[track.uuid] \u003d std::move(ser);\n}",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 43
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
