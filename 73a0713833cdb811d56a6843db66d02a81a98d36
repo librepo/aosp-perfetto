@@ -22,6 +22,30 @@
       "revId": "73a0713833cdb811d56a6843db66d02a81a98d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2c4150_073bbc72",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-10T15:02:21Z",
+      "side": 1,
+      "message": "Really though should be elif posix (But perfetto doesn\u0027t define such a thing), and really its posix as long as your clock headers are up to date so you can see the same macros.\n\n*shurg* I think I\u0027m happy to do this in a follow up CL but probably unrelelated to adding iOS and NaCl support.",
+      "parentUuid": "1775ef35_39f8c8ed",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 5
+      },
+      "revId": "73a0713833cdb811d56a6843db66d02a81a98d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
