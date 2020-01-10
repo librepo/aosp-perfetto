@@ -39,11 +39,30 @@ class TrackEventParser {
  public:
   explicit TrackEventParser(TraceProcessorContext* context);
 
+  void ParseTrackDescriptor(PacketSequenceStateGeneration*,
+                            protozero::ConstBytes);
+
+  void ParseProcessDescriptor(PacketSequenceStateGeneration*,
+                              protozero::ConstBytes);
+
+  void ParseThreadDescriptor(PacketSequenceStateGeneration*,
+                             protozero::ConstBytes);
+
   void ParseTrackEvent(int64_t ts,
                        int64_t tts,
                        int64_t ticount,
                        PacketSequenceStateGeneration*,
                        protozero::ConstBytes);
+
+  void set_system_process_events_enabled(bool enabled) const {
+    system_process_events_enabled_ = enabled;
+  }
+
+ private:
+  void ParseChromeThreadDescriptor(
+      int32_t pid,
+      int32_t tid,
+      const protos::pbzero::ChromeThreadDescriptor_Decoder&);
   void ParseLegacyEventAsRawEvent(
       int64_t ts,
       int64_t tts,
@@ -80,7 +99,6 @@ class TrackEventParser {
   void ParseChromeHistogramSample(protozero::ConstBytes chrome_keyed_service,
                                   ArgsTracker::BoundInserter* inserter);
 
- private:
   TraceProcessorContext* context_;
 
   const StringId task_file_name_args_key_id_;

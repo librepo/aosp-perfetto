@@ -202,6 +202,21 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context)
            context->storage->InternString("SUBRESOURCE_FILTER"),
            context->storage->InternString("UNFREEZABLE_FRAME")}} {}
 
+void TrackEventParser::ParseTrackDescriptor(PacketSequenceStateGeneration*,
+                                            protozero::ConstBytes) {
+  // TODO(eseckler).
+}
+
+void TrackEventParser::ParseProcessDescriptor(PacketSequenceStateGeneration*,
+                                              protozero::ConstBytes) {
+  // TODO(eseckler).
+}
+
+void TrackEventParser::ParseThreadDescriptor(PacketSequenceStateGeneration*,
+                                             protozero::ConstBytes) {
+  // TODO(eseckler).
+}
+
 void TrackEventParser::ParseTrackEvent(
     int64_t ts,
     int64_t tts,

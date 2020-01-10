@@ -56,21 +56,33 @@ class TrackTracker {
   // Lazily creates the track for legacy Chrome global instant events.
   TrackId GetOrCreateLegacyChromeGlobalInstantTrack();
 
-  // Create or update the track for the TrackDescriptor with the given |uuid|.
-  // Optionally, associate the track with a process or thread.
-  TrackId UpdateDescriptorTrack(uint64_t uuid,
-                                StringId name,
-                                base::Optional<UniquePid> upid = base::nullopt,
-                                base::Optional<UniqueTid> utid = base::nullopt);
+  // Associate a TrackDescriptor track identified by the given |uuid| with a
+  // process's |pid|. This is called during tokenization. The track will be
+  // resolved to the process track (see InternProcessTrack()) upon the first
+  // call to GetDescriptorTrack() with the same |uuid|. At this time, |pid| will
+  // also be resolved to a |upid|.
+  void ReserveDescriptorProcessTrack(uint64_t uuid, uint32_t pid);
+
+  // Associate a TrackDescriptor track identified by the given |uuid| with a
+  // thread's |pid| and |tid|. This is called during tokenization. The track
+  // will be resolved to the thread track (see InternThreadTrack()) upon the
+  // first call to GetDescriptorTrack() with the same |uuid|. At this time,
+  // |pid| will also be resolved to a |upid|.
+  void ReserveDescriptorThreadTrack(uint64_t uuid, uint32_t pid, uint32_t tid);
+
+  // Associate a TrackDescriptor track identified by the given |uuid| with a
+  // parent track (usually a process- or thread-associated track). This is
+  // called during tokenization. The track will be created upon the first call
+  // to GetDescriptorTrack() with the same |uuid|. If |parent_uuid| is 0, the
+  // track will become a global track. Otherwise, it will become a new track of
+  // the same type as its parent track.
+  void ReserveDescriptorChildTrack(uint64_t uuid,
+                                   uint64_t parent_uuid,
+                                   StringId name);
 
   // Returns the ID of the track for the TrackDescriptor with the given |uuid|.
   // Returns nullopt if no TrackDescriptor with this |uuid| has been parsed yet.
   base::Optional<TrackId> GetDescriptorTrack(uint64_t uuid) const;
-
-  // Returns the ID of the TrackDescriptor track associated with the given utid.
-  // If the trace contained multiple tracks associated with the utid, the first
-  // created track is returned. Creates a new track if no such track exists.
-  TrackId GetOrCreateDescriptorTrackForThread(UniqueTid utid);
 
   // Returns the ID of the implicit trace-global default TrackDescriptor track.
   TrackId GetOrCreateDefaultDescriptorTrack();

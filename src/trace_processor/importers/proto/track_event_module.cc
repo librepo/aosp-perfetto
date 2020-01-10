@@ -14,9 +14,13 @@
  * limitations under the License.
  */
 #include "src/trace_processor/importers/proto/track_event_module.h"
+
 #include "perfetto/base/build_config.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/timestamped_trace_piece.h"
 
+#include "protos/perfetto/config/data_source_config.pbzero.h"
+#include "protos/perfetto/config/ftrace/ftrace_config.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
@@ -43,20 +47,14 @@ ModuleResult TrackEventModule::TokenizePacket(
     uint32_t field_id) {
   switch (field_id) {
     case TracePacket::kTrackDescriptorFieldNumber:
-      tokenizer_.TokenizeTrackDescriptorPacket(state, decoder);
-      return ModuleResult::Handled();
+      return tokenizer_.TokenizeTrackDescriptorPacket(state, decoder);
     case TracePacket::kTrackEventFieldNumber:
       tokenizer_.TokenizeTrackEventPacket(state, decoder, packet,
                                           packet_timestamp);
       return ModuleResult::Handled();
     case TracePacket::kThreadDescriptorFieldNumber:
-      // TODO(eseckler): Remove these once Chrome has switched fully over to
-      // TrackDescriptors.
-      tokenizer_.TokenizeThreadDescriptorPacket(state, decoder);
-      return ModuleResult::Handled();
-    case TracePacket::kProcessDescriptorFieldNumber:
-      tokenizer_.TokenizeProcessDescriptorPacket(decoder);
-      return ModuleResult::Handled();
+      // TODO(eseckler): Remove once Chrome has switched to TrackDescriptors.
+      return tokenizer_.TokenizeThreadDescriptorPacket(state, decoder);
   }
   return ModuleResult::Ignored();
 }
@@ -64,12 +62,66 @@ ModuleResult TrackEventModule::TokenizePacket(
 void TrackEventModule::ParsePacket(const TracePacket::Decoder& decoder,
                                    const TimestampedTracePiece& ttp,
                                    uint32_t field_id) {
-  if (field_id == TracePacket::kTrackEventFieldNumber) {
-    PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kTrackEvent);
-    parser_.ParseTrackEvent(
-        ttp.timestamp, ttp.track_event_data->thread_timestamp,
-        ttp.track_event_data->thread_instruction_count,
-        ttp.track_event_data->sequence_state, decoder.track_event());
+  switch (field_id) {
+    case TracePacket::kTrackDescriptorFieldNumber:
+      PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kTracePacket);
+      parser_.ParseTrackDescriptor(ttp.packet_data.sequence_state,
+                                   decoder.track_descriptor());
+      break;
+    case TracePacket::kTrackEventFieldNumber:
+      PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kTrackEvent);
+      parser_.ParseTrackEvent(
+          ttp.timestamp, ttp.track_event_data->thread_timestamp,
+          ttp.track_event_data->thread_instruction_count,
+          ttp.track_event_data->sequence_state, decoder.track_event());
+      break;
+    case TracePacket::kProcessDescriptorFieldNumber:
+      // TODO(eseckler): Remove once Chrome has switched to TrackDescriptors.
+      PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kTracePacket);
+      parser_.ParseProcessDescriptor(ttp.packet_data.sequence_state,
+                                     decoder.process_descriptor());
+      break;
+    case TracePacket::kThreadDescriptorFieldNumber:
+      // TODO(eseckler): Remove once Chrome has switched to TrackDescriptors.
+      PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kTracePacket);
+      parser_.ParseThreadDescriptor(ttp.packet_data.sequence_state,
+                                    decoder.thread_descriptor());
+      break;
+  }
+}
+
+void TrackEventModule::ParseTraceConfig(
+    const protos::pbzero::TraceConfig::Decoder& decoder) {
+  // Check if the trace is configured to contain system trace events about
+  // process/thread creation/termination and let the parser know. If not, the
+  // parser has to detect pid/tid reuse itself.
+  auto data_sources_it = decoder.data_sources();
+  while (data_sources_it) {
+    const protozero::ConstBytes& ds_bytes = *data_sources_it;
+    protos::pbzero::TraceConfig::DataSource::Decoder ds_decoder(ds_bytes);
+
+    const protozero::ConstBytes& config_bytes = ds_decoder.config();
+    if (!config_bytes.size)
+      continue;
+    protos::pbzero::DataSourceConfig::Decoder config_decoder(config_bytes);
+
+    const protozero::ConstBytes& ftrace_bytes = config_decoder.ftrace_config();
+    if (!ftrace_bytes.size)
+      continue;
+    protos::pbzero::FtraceConfig::Decoder ftrace_decoder(ftrace_bytes);
+
+    auto events_it = ftrace_decoder.ftrace_events();
+    while (events_it) {
+      const protozero::ConstChars& event = *events_it;
+      if (base::EndsWith(event.ToStdString(), "task_newtask") ||
+          base::EndsWith(event.ToStdString(), "sched_process_free")) {
+        parser_.set_system_process_events_enabled(true);
+        return;
+      }
+      events_it++;
+    }
+
+    data_sources_it++;
   }
 }
 
