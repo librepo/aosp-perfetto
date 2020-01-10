@@ -23,6 +23,8 @@ source_set("sqlite") {
     "scoped_db.h",
     "sqlite3_str_split.cc",
     "sqlite3_str_split.h",
+    "sqlite_raw_table.cc",
+    "sqlite_raw_table.h",
     "sqlite_table.cc",
     "sqlite_table.h",
     "sqlite_utils.h",
@@ -31,6 +33,7 @@ source_set("sqlite") {
     "../../../gn:default_deps",
     "../../../gn:sqlite",
     "../../../include/perfetto/trace_processor",
+    "../../../protos/perfetto/trace/ftrace:zero",
     "../../base",
     "../db:lib",
   ]

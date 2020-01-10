@@ -289,8 +289,6 @@ source_set("lib") {
     "filtered_row_index.h",
     "gfp_flags.cc",
     "gfp_flags.h",
-    "raw_table.cc",
-    "raw_table.h",
     "read_trace.cc",
     "row_iterators.cc",
     "row_iterators.h",
