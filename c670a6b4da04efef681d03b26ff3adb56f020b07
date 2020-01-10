@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a85a8f1_38ef5f18",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-10T14:55:34Z",
+      "side": 1,
+      "message": "isn\u0027t this fine? if the thread arrives first, task_runner will be there, the wait() will  just return immediately, because it checks the condition before waiting (I think).\nCan you try to add a sleep and see if it repros (with the old code)? I think should reliably work anyways",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "c670a6b4da04efef681d03b26ff3adb56f020b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb59fa02_5a581d77",
+        "filename": "src/base/thread_task_runner.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-10T14:55:34Z",
+      "side": 1,
+      "message": "not a huge deal but I don\u0027t see why fn() is done in the lock. the only thing you want to guard is |done| and |cv|",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "c670a6b4da04efef681d03b26ff3adb56f020b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0109d81b_0fa16fa2",
+        "filename": "test/test_helper.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-10T14:55:34Z",
+      "side": 1,
+      "message": "not a deal here, but as a habit, always init new stuff with parentheses (i.e. new ProbesProduce()).\nIf this was a pod or a pointer, the effect would have been different (not initialized)",
+      "range": {
+        "startLine": 86,
+        "startChar": 40,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "c670a6b4da04efef681d03b26ff3adb56f020b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
