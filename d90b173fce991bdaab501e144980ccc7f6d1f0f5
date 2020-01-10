@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ff067b04_9090dad1",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-10T14:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02137eac_cad6e4c1",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8a3d4d0_fb6c5310",
         "filename": "include/perfetto/base/time.h",
         "patchSetId": 8
@@ -168,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "e62c2c7a_ccf23620",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-10T14:21:31Z",
+      "side": 1,
+      "message": "If we don\u0027t care about NaCl there is potentially an easier fix. Just add an #elif NACL\n\nreturn TimeNanos(0);\n\nimplementation.\n\niOS is handled by the MacOSX ifdef.",
+      "parentUuid": "421cffae_18eca856",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ed6420d_9b3fd058",
         "filename": "include/perfetto/base/time.h",
         "patchSetId": 8
@@ -236,6 +284,30 @@
       "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a00544_47f9730b",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-10T14:21:31Z",
+      "side": 1,
+      "message": "I see, originally I started this with we don\u0027t care about it, but since the changes were so small I figured we might as well make perfetto in theory support tracing on those platforms, but NaCl is the only one causing the problem here and we don\u0027t care about it because it is dying shortly so fair enough.",
+      "parentUuid": "8076845d_bce2589b",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "d90b173fce991bdaab501e144980ccc7f6d1f0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
