@@ -69,6 +69,30 @@
       "revId": "80f566d584d0886dd4bc3c94a7bce093650398ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa113a79_f11bbf8b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-10T16:49:50Z",
+      "side": 1,
+      "message": "Will address in a follow up just to avoid losing CI on this CL.",
+      "parentUuid": "98029146_858c6e1e",
+      "range": {
+        "startLine": 644,
+        "startChar": 17,
+        "endLine": 644,
+        "endChar": 63
+      },
+      "revId": "80f566d584d0886dd4bc3c94a7bce093650398ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
