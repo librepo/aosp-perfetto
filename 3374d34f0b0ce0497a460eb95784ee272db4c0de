@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49416ea7_f5672c69",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02b0f1f_964ca367",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 3
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eec4501b_db807a68",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 25
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-09T10:47:58Z",
       "side": 1,
       "message": "maybe base::FlatSet, given this is hardly going to be more than thousands (it\u0027s a vector with sort and binary search under the hoods)",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c8ef85_28e28b89",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Sgtm, but for that we\u0027ll need to move it from ext/base to base. Maybe it should go into an internal namespace somehow?",
+      "parentUuid": "eec4501b_db807a68",
       "range": {
         "startLine": 78,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4fe49767_bb68bb59",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Yep, that\u0027s the case now that we no longer have AsyncTrack.",
+      "parentUuid": "6c7c1634_954ce84f",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "590e7cc8_b243dfbe",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 25
@@ -91,6 +163,30 @@
       "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a592fa3c_bf70324e",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "590e7cc8_b243dfbe",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9a639edf_461807fa",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06378ea0_effccc1e",
+      "range": {
+        "startLine": 55,
+        "startChar": 27,
+        "endLine": 55,
+        "endChar": 50
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5289f4b_70b28d47",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 25
@@ -137,6 +257,30 @@
       "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fdf1bf_fc529b19",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5289f4b_70b28d47",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 10
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5f45aa07_72517b82",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Agreed as discussed offline -- AsyncTrack is gone.",
+      "parentUuid": "f1b2a602_f7341706",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c3c1862_4513c69d",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 25
@@ -177,6 +345,24 @@
       "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37df01ed_3fded3c7",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c3c1862_4513c69d",
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "5b6e6e12_5a248ff2",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Good point -- actually we can now required that |fill_function| is always non-null. It doesn\u0027t make sense to call this function otherwise.",
+      "parentUuid": "7b00e3c7_db1bdc2b",
+      "range": {
+        "startLine": 184,
+        "startChar": 57,
+        "endLine": 184,
+        "endChar": 65
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11c27e0e_b7628d93",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 25
@@ -220,6 +430,24 @@
     },
     {
       "key": {
+        "uuid": "fd0ea0bf_289e1c06",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "It\u0027s always called synchronously and unconditionally. Added a note to the function comment to clarify.",
+      "parentUuid": "11c27e0e_b7628d93",
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a941437f_a2cb16dd",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 25
@@ -231,6 +459,30 @@
       "writtenOn": "2020-01-09T10:47:58Z",
       "side": 1,
       "message": "const TrackType\u0026 (or TrackType*)?\nYou don\u0027t seem to need a copy here",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30df2fa4_2a97bdff",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "I think passing 2x8 bytes is still more efficient through registers? That\u0027s one reason for keeping Track small so we can pass it around cheaply.",
+      "parentUuid": "a941437f_a2cb16dd",
       "range": {
         "startLine": 197,
         "startChar": 6,
@@ -266,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "353ff621_03be0098",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "546e02a4_e235432f",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 30
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dad19fec_bd589ddf",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 25
@@ -289,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "d6f4f5db_ea9c3e9b",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Yep, good idea -- earlier I needed to pass around the HeapBuffered objects, but a plain string is fine for now.",
+      "parentUuid": "dad19fec_bd589ddf",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 65
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47692c60_2936d5fc",
         "filename": "src/tracing/track.cc",
         "patchSetId": 25
@@ -309,6 +609,30 @@
       "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c51236d6_5124fbb4",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Indeed we can -- done!",
+      "parentUuid": "47692c60_2936d5fc",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 43
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

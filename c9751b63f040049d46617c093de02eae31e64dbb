@@ -368,6 +368,24 @@
       "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "512dc0d4_48ce8cf6",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-10T19:26:11Z",
+      "side": 1,
+      "message": "Not explicitly -- the idea is that ProcessTrack::Serialize() will eventually just write those things out automatically without needing to go through the registry.",
+      "parentUuid": "bee56436_d62ca9aa",
+      "revId": "c9751b63f040049d46617c093de02eae31e64dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
