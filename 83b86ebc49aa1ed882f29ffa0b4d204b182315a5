@@ -22,6 +22,30 @@
       "revId": "83b86ebc49aa1ed882f29ffa0b4d204b182315a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892d8e06_949eb6ab",
+        "filename": "test/test_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-10T13:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bec55a8_dd8da5e9",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 60
+      },
+      "revId": "83b86ebc49aa1ed882f29ffa0b4d204b182315a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
