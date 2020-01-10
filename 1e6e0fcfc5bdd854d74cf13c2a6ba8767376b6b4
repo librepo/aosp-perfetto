@@ -16,6 +16,24 @@
       "revId": "1e6e0fcfc5bdd854d74cf13c2a6ba8767376b6b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a2010f5_6d44ff45",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-10T16:36:53Z",
+      "side": 1,
+      "message": "Yup that\u0027s right.",
+      "parentUuid": "7bf49e0f_468ca8d0",
+      "revId": "1e6e0fcfc5bdd854d74cf13c2a6ba8767376b6b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
