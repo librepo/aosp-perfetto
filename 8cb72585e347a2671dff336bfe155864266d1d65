@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ea5c935_a8b8c060",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-10T14:19:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46c03ac3_a1b0deac",
+      "range": {
+        "startLine": 133,
+        "startChar": 32,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "8cb72585e347a2671dff336bfe155864266d1d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96154e62_303bcab2",
         "filename": "src/trace_processor/slice_tracker.cc",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2020-01-10T11:45:41Z",
       "side": 1,
       "message": "btw, some folks were confused that this results in child slices without end underneath a slice with finite end. Should we set the duration of these slices to end with their parent?",
+      "revId": "8cb72585e347a2671dff336bfe155864266d1d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0beb1747_025d2d95",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-10T14:19:06Z",
+      "side": 1,
+      "message": "This is actually more subtle than it looks - doing it like that breaks Fuchsia. I\u0027m going to send a follow up which properly addresses this.",
+      "parentUuid": "96154e62_303bcab2",
       "revId": "8cb72585e347a2671dff336bfe155864266d1d65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -62,6 +104,30 @@
       "revId": "8cb72585e347a2671dff336bfe155864266d1d65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7be1b3b_c8294ab7",
+        "filename": "src/trace_processor/slice_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-10T14:19:06Z",
+      "side": 1,
+      "message": "Just a habit I got into when writing trace processor to ensure that we don\u0027t accidentally use the slow paths of std::function\n\nIn this case, this is not super perf sensitive so I think we should be ok to use std function.",
+      "parentUuid": "8651a098_de24f1dc",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "8cb72585e347a2671dff336bfe155864266d1d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
