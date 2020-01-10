@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1775ef35_39f8c8ed",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-10T14:41:54Z",
+      "side": 1,
+      "message": "nit: maybe we can make this elif .. PERFETTO_OS_LINUX (or whatever this catches) and have an #else branch below that just says #error \"unsupported OS\"?\n\nThat way, we\u0027re documenting which OS(es) this branch should hit.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 5
+      },
+      "revId": "73a0713833cdb811d56a6843db66d02a81a98d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
