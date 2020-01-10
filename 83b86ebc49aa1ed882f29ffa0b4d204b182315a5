@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bec55a8_dd8da5e9",
+        "filename": "test/test_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-10T00:31:17Z",
+      "side": 1,
+      "message": "Instead of doing this stuff all the time you can just add a PostTaskAndWaitForTesting(std::function\u003cvoid()\u003e) method to TTR",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 60
+      },
+      "revId": "83b86ebc49aa1ed882f29ffa0b4d204b182315a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
