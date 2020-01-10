@@ -22,6 +22,30 @@
       "revId": "f1ab24fcfc8eb8c542c00fab4aee377c89286b2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f0ad50_b63769bf",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-10T16:50:18Z",
+      "side": 1,
+      "message": "Will tackle in a followup.",
+      "parentUuid": "c8597059_cfa6d982",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 30
+      },
+      "revId": "f1ab24fcfc8eb8c542c00fab4aee377c89286b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
