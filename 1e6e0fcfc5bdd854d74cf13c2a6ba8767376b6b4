@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bf49e0f_468ca8d0",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-10T16:11:42Z",
+      "side": 1,
+      "message": "I assume the other fields end up default initialized to empty optionals?",
+      "revId": "1e6e0fcfc5bdd854d74cf13c2a6ba8767376b6b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
