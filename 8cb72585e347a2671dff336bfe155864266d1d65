@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46c03ac3_a1b0deac",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-10T11:45:41Z",
+      "side": 1,
+      "message": "nit: columns?\n\nalso maybe mention that other columns (timestamp, track, ..) are filled in by inserter()",
+      "range": {
+        "startLine": 133,
+        "startChar": 32,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "8cb72585e347a2671dff336bfe155864266d1d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96154e62_303bcab2",
+        "filename": "src/trace_processor/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-10T11:45:41Z",
+      "side": 1,
+      "message": "btw, some folks were confused that this results in child slices without end underneath a slice with finite end. Should we set the duration of these slices to end with their parent?",
+      "revId": "8cb72585e347a2671dff336bfe155864266d1d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8651a098_de24f1dc",
+        "filename": "src/trace_processor/slice_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-10T11:45:41Z",
+      "side": 1,
+      "message": "why not pass an std::function\u003cSliceId()\u003e? (and maybe add a PERFETTO_ALWAYS_INLINE if that\u0027s a concern)\n\nIf you keep the template, is the \"\u003d SliceId()\" correct? wouldn\u0027t it be \"SliceId (*)()\"? (same for SliceIndexFinder below)",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "8cb72585e347a2671dff336bfe155864266d1d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
