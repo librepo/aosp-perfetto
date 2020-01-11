@@ -392,7 +392,7 @@ cc_library_shared {
     "libincident",
     "liblog",
     "libservices",
-    "libstatssocket",
+    "libstatspush",
     "libutils",
   ],
   static_libs: [
@@ -7368,7 +7368,7 @@ cc_library_static {
     shared_libs: [
         "libcutils",
         "liblog",
-        "libstatssocket",
+        "libstatspush",
         "libutils",
     ],
 }
