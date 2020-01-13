@@ -18,8 +18,8 @@
 
 #include "perfetto/ext/traced/traced.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
-#include "test/task_runner_thread_delegates.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
+#include "test/task_runner_thread_delegates.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
