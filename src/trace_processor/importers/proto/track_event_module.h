@@ -43,7 +43,10 @@ class TrackEventModule : public ProtoImporterModule {
                    const TimestampedTracePiece& ttp,
                    uint32_t field_id) override;
 
+  void ParseTraceConfig(const protos::pbzero::TraceConfig_Decoder&) override;
+
  private:
+  TraceProcessorContext* context_;
   TrackEventTokenizer tokenizer_;
   TrackEventParser parser_;
 };

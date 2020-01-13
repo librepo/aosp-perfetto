@@ -517,6 +517,12 @@ util::Status ExportSlices(const TraceStorage* storage,
                           TraceFormatWriter* writer) {
   const auto& slices = storage->slice_table();
   for (uint32_t i = 0; i < slices.row_count(); ++i) {
+    // Skip slices with empty category - these are ftrace/system slices that
+    // were also imported into the raw table and will be exported from there by
+    // trace_to_text.
+    if (slices.category()[i] == kNullStringId)
+      continue;
+
     Json::Value event;
     event["ts"] = Json::Int64(slices.ts()[i] / 1000);
     event["cat"] = GetNonNullString(storage, slices.category()[i]);
@@ -555,11 +561,6 @@ util::Status ExportSlices(const TraceStorage* storage,
       continue;
     const auto& track_args = args_builder.GetArgs(*track_args_id);
     bool legacy_chrome_track = track_args["source"].asString() == "chrome";
-    if (!track_args.isMember("source") ||
-        (!legacy_chrome_track &&
-         track_args["source"].asString() != "descriptor")) {
-      continue;
-    }
 
     const auto& thread_table = storage->thread_table();
     const auto& process_table = storage->process_table();
@@ -730,6 +731,7 @@ util::Status ExportSlices(const TraceStorage* storage,
       }
     } else {
       // Global or process-scoped instant event.
+      PERFETTO_DCHECK(legacy_chrome_track);
       PERFETTO_DCHECK(duration_ns == 0);
       // Use "I" instead of "i" phase for backwards-compat with old consumers.
       event["ph"] = "I";
