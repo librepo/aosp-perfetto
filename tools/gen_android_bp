@@ -109,7 +109,7 @@ shared_library_whitelist = [
     'incident',
     'log',
     'services',
-    'statssocket',
+    'statspush',
     'utils',
 ]
 
