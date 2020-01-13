@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "015fda21_f83bfab1",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-13T13:31:58Z",
+      "side": 1,
+      "message": "Yeah thinking more I agree with sami. The risk of random trace point bloating the UI it\u0027s real.\nSee also \"full-height vertical lines\" in trace viewer today. WHenever I get a trace with all categories enabled I get annoying full vertical lines and I don\u0027t even know where they come from.",
+      "parentUuid": "4b047c21_4089cbe2",
+      "range": {
+        "startLine": 52,
+        "startChar": 65,
+        "endLine": 52,
+        "endChar": 69
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7547bd40_cd4e50d8",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 26
