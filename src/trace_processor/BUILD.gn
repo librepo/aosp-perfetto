@@ -285,11 +285,7 @@ if (enable_perfetto_trace_processor_json) {
 
 source_set("lib") {
   sources = [
-    "filtered_row_index.cc",
-    "filtered_row_index.h",
     "read_trace.cc",
-    "row_iterators.cc",
-    "row_iterators.h",
     "span_join_operator_table.cc",
     "span_join_operator_table.h",
     "sql_stats_table.cc",
@@ -298,12 +294,6 @@ source_set("lib") {
     "sqlite_raw_table.h",
     "stats_table.cc",
     "stats_table.h",
-    "storage_columns.cc",
-    "storage_columns.h",
-    "storage_schema.cc",
-    "storage_schema.h",
-    "storage_table.cc",
-    "storage_table.h",
     "trace_processor.cc",
     "trace_processor_impl.cc",
     "trace_processor_impl.h",
@@ -364,7 +354,6 @@ perfetto_unittest_source_set("unittests") {
   sources = [
     "clock_tracker_unittest.cc",
     "event_tracker_unittest.cc",
-    "filtered_row_index_unittest.cc",
     "forwarding_trace_parser_unittest.cc",
     "ftrace_utils_unittest.cc",
     "heap_profile_tracker_unittest.cc",
