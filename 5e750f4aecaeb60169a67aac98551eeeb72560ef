@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0d5532d_64ffe7d6",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-13T11:36:53Z",
+      "side": 1,
+      "message": "Also service_worker/service_worker.ts?",
+      "revId": "5e750f4aecaeb60169a67aac98551eeeb72560ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
