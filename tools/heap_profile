@@ -214,6 +214,11 @@ def main(argv):
       help="Get simpleperf profile of heapprofd. This is "
       "only for heapprofd development.")
   parser.add_argument(
+      "--cpu-ticks",
+      action="store_true",
+      help="Get CPU ticks of heapprofd. This is "
+      "only for heapprofd development.")
+  parser.add_argument(
       "--trace-to-text-binary",
       help="Path to local trace to text. For debugging.")
   parser.add_argument(
@@ -332,6 +337,10 @@ def main(argv):
         '> /dev/null'
     ])
 
+  if args.cpu_ticks:
+    stat_before = subprocess.check_output(
+            ['adb', 'exec-out', 'cat /proc/$(pidof heapprofd)/stat'])
+    time_before = time.time()
   perfetto_pid = subprocess.check_output(
       ['adb', 'exec-out',
        PERFETTO_CMD.format(cfg=cfg, user=user)]).strip()
@@ -370,7 +379,17 @@ def main(argv):
     exists = subprocess.call(
         ['adb', 'shell', '[ -d /proc/{} ]'.format(perfetto_pid)]) == 0
     time.sleep(1)
-
+  if args.cpu_ticks:
+    stat_after = subprocess.check_output(
+            ['adb', 'exec-out', 'cat /proc/$(pidof heapprofd)/stat'])
+    stat_before = stat_before.split(' ')
+    stat_after = stat_after.split(' ')
+    # man 5 proc is 1 indexed, this list is 0 indexed
+    # This adds stime and utime.
+    ticks_before = int(stat_before[13]) + int(stat_before[14])
+    ticks_after = int(stat_after[13]) + int(stat_after[14])
+    print("CPU time: %d ticks" % (ticks_after - ticks_before))
+    print("Wall time: %.2f s" % (time.time() - time_before))
   subprocess.check_call([
       'adb', 'pull', '/data/misc/perfetto-traces/profile-{}'.format(user),
       '/tmp/profile'
