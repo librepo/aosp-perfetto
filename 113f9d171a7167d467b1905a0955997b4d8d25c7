@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4335ae7b_ae7237d8",
+        "filename": "include/perfetto/base/flat_set.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-13T09:30:18Z",
+      "side": 1,
+      "message": "Hmm the iterator here is entires.end(), captured before the insertion.\nThe insert can invalidate it (Because it\u0027s a vector) so this iterator is potentially stale.\nI think you need a \"it \u003d\" (it \u003d entries_.insert) in the previous statement to make this work like other STL containers",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3e83b75_ef1a0099",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-13T09:30:18Z",
+      "side": 1,
+      "message": "can we reduce the scope of this lock? Does it have to lock the actual packet writing?\nthe protozero writer in the unlucky case can end up hittnig some complex code path.\n\ncould this be something like:\nSerializeTrack(...) {\n  std::string descr_copy \u003d nullptr;\n  bool \u003d registetred \u003d false;\n  {\n    lock_guard(lock);\n     it \u003d find(...)\n    if (it !\u003d end()) {\n      descr_copy \u003d it-\u003esecond;\n      registered \u003d true;\n    }\n  }\n  // Do the rest unlocked?",
+      "range": {
+        "startLine": 180,
+        "startChar": 32,
+        "endLine": 180,
+        "endChar": 36
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

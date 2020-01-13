@@ -495,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "7a623e58_27ab9a90",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-13T09:30:18Z",
+      "side": 1,
+      "message": "ah okay. My only worry is about remembering to make tracks copyable, I can see somebody creating a derived class that breaks when copied.\n\nFWIW IIUC the register vs pointer doesn\u0027t really apply to inline functions, as the compiler can see through either way (https://godbolt.org/z/nGNVDn)",
+      "parentUuid": "30df2fa4_2a97bdff",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "546e02a4_e235432f",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 25
