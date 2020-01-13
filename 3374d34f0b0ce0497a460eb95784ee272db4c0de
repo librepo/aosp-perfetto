@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "fc10bcd1_72323665",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c8ef85_28e28b89",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c7c1634_954ce84f",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 25
@@ -516,6 +540,30 @@
       "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a160dfdf_7bd6187b",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Ah, true about copying. Like you said, the templated functions will work either way because of inlining, so let\u0027s switch them to const ref to make it more obvious that we don\u0027t need a copy. Interestingly, this made the generated assembly slightly more efficient (it was zeroing an extra xmm0 register before at the trace point for some reason -- alignment maybe).",
+      "parentUuid": "7a623e58_27ab9a90",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "3374d34f0b0ce0497a460eb95784ee272db4c0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d5830ef_5be96d7a",
+        "filename": "include/perfetto/base/flat_set.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce51fca5_ef0c7a52",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4335ae7b_ae7237d8",
         "filename": "include/perfetto/base/flat_set.h",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8727d292_e52598ea",
+        "filename": "include/perfetto/base/flat_set.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Gah, I knew I shouldn\u0027t touch STL containers on a late night in Friday :D Fixed and added a test.",
+      "parentUuid": "4335ae7b_ae7237d8",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3582f900_4a7876d1",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Agreed, that\u0027s a bit more readable. Done.",
+      "parentUuid": "323cef19_153712ec",
+      "range": {
+        "startLine": 369,
+        "startChar": 46,
+        "endLine": 369,
+        "endChar": 54
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ee1e320_a8704160",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 26
@@ -91,6 +163,30 @@
       "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b047c21_4089cbe2",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "I agree that this is pretty surprising, and probably not something we want. I think making the process the default parent is likely a good default. The problem with no parent by default is it\u0027s easy to forget to set it, which means the UI now needs to draw tons of probably unrelated tracks in the global scope since they don\u0027t have any other association. Also, you need to go out of your way a bit to have an id that makes sense globally (when there\u0027s no parent), so you might accidentally get conflicts that way too.\n\nSo, I propose we use a process track as the parent by default.",
+      "parentUuid": "4ee1e320_a8704160",
+      "range": {
+        "startLine": 52,
+        "startChar": 65,
+        "endLine": 52,
+        "endChar": 69
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f36f506a_a391a300",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Heh, good catch, done.",
+      "parentUuid": "7547bd40_cd4e50d8",
+      "range": {
+        "startLine": 146,
+        "startChar": 34,
+        "endLine": 146,
+        "endChar": 40
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3e83b75_ef1a0099",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 26
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d6bd2401_ef785c8f",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Good point -- we can indeed. Done.",
+      "parentUuid": "f3e83b75_ef1a0099",
+      "range": {
+        "startLine": 180,
+        "startChar": 32,
+        "endLine": 180,
+        "endChar": 36
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd739ac5_e4429ab2",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 26
@@ -154,6 +298,24 @@
       "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df205b40_1ab71141",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Yes, we should. Maybe something to verify in debug builds too (in a separate patch :)?",
+      "parentUuid": "bd739ac5_e4429ab2",
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -177,6 +339,30 @@
       "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a105c082_7d3f498a",
+        "filename": "src/tracing/api_integrationtest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-13T12:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5bf29f_ea729f3f",
+      "range": {
+        "startLine": 925,
+        "startChar": 8,
+        "endLine": 925,
+        "endChar": 9
+      },
+      "revId": "113f9d171a7167d467b1905a0955997b4d8d25c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
