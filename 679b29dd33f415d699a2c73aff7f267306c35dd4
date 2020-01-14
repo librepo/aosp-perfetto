@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f250e271_335c14a3",
+        "filename": "test/trace_processor/end_reason_match.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-14T14:52:52Z",
+      "side": 0,
+      "message": "How come this test is gone?",
+      "revId": "679b29dd33f415d699a2c73aff7f267306c35dd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
