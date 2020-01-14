@@ -27,10 +27,10 @@ namespace trace_processor {
 StringPool::StringPool(size_t block_size_bytes)
     : block_size_bytes_(block_size_bytes > 0 ? block_size_bytes
                                              : kDefaultBlockSize) {
-  blocks_.emplace_back(block_size_bytes_);
+  AddBlock(block_size_bytes_);
 
   // Reserve a slot for the null string.
-  PERFETTO_CHECK(blocks_.back().TryInsert(NullTermStringView()));
+  PERFETTO_CHECK(blocks_.back().TryInsert(NullTermStringView()).first);
 }
 
 StringPool::~StringPool() = default;
@@ -41,8 +41,10 @@ StringPool& StringPool::operator=(StringPool&&) = default;
 StringPool::Id StringPool::InsertString(base::StringView str, uint64_t hash) {
   // Try and find enough space in the current block for the string and the
   // metadata (varint-encoded size + the string data + the null terminator).
-  const uint8_t* ptr = blocks_.back().TryInsert(str);
-  if (PERFETTO_UNLIKELY(!ptr)) {
+  bool success;
+  Id string_id;
+  std::tie(success, string_id) = blocks_.back().TryInsert(str);
+  if (PERFETTO_UNLIKELY(!success)) {
     // This means the block did not have enough space. This should only happen
     // if the block size is small.
     PERFETTO_CHECK(block_size_bytes_ <= std::numeric_limits<uint32_t>::max());
@@ -50,35 +52,34 @@ StringPool::Id StringPool::InsertString(base::StringView str, uint64_t hash) {
     // Add a new block to store the data. If the string is larger that the
     // default block size, add a bigger block exlusively for this string.
     if (str.size() + kMaxMetadataSize > block_size_bytes_) {
-      blocks_.emplace_back(str.size() +
-                           base::AlignUp<base::kPageSize>(kMaxMetadataSize));
+      AddBlock(str.size() + base::AlignUp<base::kPageSize>(kMaxMetadataSize));
     } else {
-      blocks_.emplace_back(block_size_bytes_);
+      AddBlock(block_size_bytes_);
     }
 
     // Try and reserve space again - this time we should definitely succeed.
-    ptr = blocks_.back().TryInsert(str);
-    PERFETTO_CHECK(ptr);
+    std::tie(success, string_id) = blocks_.back().TryInsert(str);
+    PERFETTO_CHECK(success);
   }
 
-  // Finish by computing the id of the pointer and adding a mapping from the
-  // hash to the string_id.
-  Id string_id = PtrToId(ptr);
+  // Add a mapping from the hash to the string_id.
   string_index_.emplace(hash, string_id);
   return string_id;
 }
 
-const uint8_t* StringPool::Block::TryInsert(base::StringView str) {
+std::pair<bool, StringPool::Id> StringPool::Block::TryInsert(
+    base::StringView str) {
   auto str_size = str.size();
-  size_t max_pos = static_cast<size_t>(pos_) + str_size + kMaxMetadataSize;
-  if (max_pos > size_)
-    return nullptr;
+  size_t max_offset =
+      static_cast<size_t>(next_offset_) + str_size + kMaxMetadataSize;
+  if (max_offset > start_offset_ + size_)
+    return std::make_pair(false, Id(0));
 
   // Ensure that we commit up until the end of the string to memory.
-  mem_.EnsureCommitted(max_pos);
+  mem_.EnsureCommitted(max_offset - start_offset_);
 
   // Get where we should start writing this string.
-  uint8_t* begin = Get(pos_);
+  uint8_t* begin = Get(next_offset_);
 
   // First write the size of the string using varint encoding.
   uint8_t* end = protozero::proto_utils::WriteVarInt(str_size, begin);
@@ -92,10 +93,11 @@ const uint8_t* StringPool::Block::TryInsert(base::StringView str) {
   // Finally add a null terminator.
   *(end++) = '\0';
 
-  // Update the end of the block and return the pointer to the string.
-  pos_ = OffsetOf(end);
+  // Update the offset for the next string (end offset of the block).
+  next_offset_ = PoolOffsetOf(end);
 
-  return begin;
+  // Return the id.
+  return std::make_pair(true, PtrToId(begin));
 }
 
 StringPool::Iterator::Iterator(const StringPool* pool) : pool_(pool) {}
@@ -109,15 +111,16 @@ StringPool::Iterator& StringPool::Iterator::operator++() {
   // Find the size of the string at the current offset in the block
   // and increment the offset by that size.
   uint32_t str_size = 0;
-  const uint8_t* ptr = block.Get(block_offset_);
-  ptr = ReadSize(ptr, &str_size);
-  ptr += str_size + 1;
-  block_offset_ = block.OffsetOf(ptr);
+  const uint8_t* ptr = block.Get(pool_offset_);
+  const uint8_t* end_ptr = ReadSize(ptr, &str_size);
+  end_ptr += str_size + 1;
+  pool_offset_ += end_ptr - ptr;
 
-  // If we're out of bounds for this block, go to the start of the next block.
-  if (block.pos() <= block_offset_) {
+  // If we're out of bounds for this block, go to the next block.
+  if (block.next_offset() <= pool_offset_) {
     block_id_++;
-    block_offset_ = 0;
+    if (*this)
+      pool_offset_ = pool_->blocks_[block_id_].start_offset();
   }
   return *this;
 }
@@ -128,22 +131,22 @@ StringPool::Iterator::operator bool() const {
 
 NullTermStringView StringPool::Iterator::StringView() {
   PERFETTO_DCHECK(block_id_ < pool_->blocks_.size());
-  PERFETTO_DCHECK(block_offset_ < pool_->blocks_[block_id_].pos());
+  PERFETTO_DCHECK(pool_offset_ < pool_->blocks_[block_id_].next_offset());
 
-  // If we're at (0, 0), we have the null string.
-  if (block_id_ == 0 && block_offset_ == 0)
+  // If we're at offset 0, we have the null string.
+  if (pool_offset_ == 0)
     return NullTermStringView();
-  return GetFromPtr(pool_->blocks_[block_id_].Get(block_offset_));
+  return GetFromPtr(pool_->blocks_[block_id_].Get(pool_offset_));
 }
 
 StringPool::Id StringPool::Iterator::StringId() {
   PERFETTO_DCHECK(block_id_ < pool_->blocks_.size());
-  PERFETTO_DCHECK(block_offset_ < pool_->blocks_[block_id_].pos());
+  PERFETTO_DCHECK(pool_offset_ < pool_->blocks_[block_id_].next_offset());
 
-  // If we're at (0, 0), we have the null string which has id 0.
-  if (block_id_ == 0 && block_offset_ == 0)
+  // If we're at offset 0, we have the null string which has id 0.
+  if (pool_offset_ == 0)
     return 0;
-  return pool_->PtrToId(pool_->blocks_[block_id_].Get(block_offset_));
+  return pool_->blocks_[block_id_].IdOf(pool_offset_);
 }
 
 }  // namespace trace_processor

@@ -24,58 +24,56 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-TEST(StringPoolTest, EmptyPool) {
-  StringPool pool;
+class StringPoolTest : public testing::TestWithParam<size_t /*block_size*/> {
+ protected:
+  StringPoolTest() : pool_(GetParam()) {}
 
-  ASSERT_EQ(pool.Get(0).c_str(), nullptr);
+  StringPool pool_;
+};
 
-  auto it = pool.CreateIterator();
+TEST_P(StringPoolTest, EmptyPool) {
+  ASSERT_EQ(pool_.Get(0).c_str(), nullptr);
+
+  auto it = pool_.CreateIterator();
   ASSERT_TRUE(it);
   ASSERT_EQ(it.StringView().c_str(), nullptr);
   ASSERT_FALSE(++it);
 }
 
-TEST(StringPoolTest, InternAndRetrieve) {
-  StringPool pool;
-
+TEST_P(StringPoolTest, InternAndRetrieve) {
   static char kString[] = "Test String";
-  auto id = pool.InternString(kString);
-  ASSERT_STREQ(pool.Get(id).c_str(), kString);
-  ASSERT_EQ(pool.Get(id), kString);
-  ASSERT_EQ(id, pool.InternString(kString));
+  auto id = pool_.InternString(kString);
+  ASSERT_STREQ(pool_.Get(id).c_str(), kString);
+  ASSERT_EQ(pool_.Get(id), kString);
+  ASSERT_EQ(id, pool_.InternString(kString));
 }
 
-TEST(StringPoolTest, NullPointerHandling) {
-  StringPool pool;
-
-  auto id = pool.InternString(NullTermStringView());
+TEST_P(StringPoolTest, NullPointerHandling) {
+  auto id = pool_.InternString(NullTermStringView());
   ASSERT_EQ(id, 0u);
-  ASSERT_EQ(pool.Get(id).c_str(), nullptr);
+  ASSERT_EQ(pool_.Get(id).c_str(), nullptr);
 }
 
-TEST(StringPoolTest, Iterator) {
-  StringPool pool;
-
-  auto it = pool.CreateIterator();
+TEST_P(StringPoolTest, Iterator) {
+  auto it = pool_.CreateIterator();
   ASSERT_TRUE(it);
   ASSERT_EQ(it.StringView().c_str(), nullptr);
   ASSERT_FALSE(++it);
 
   static char kString[] = "Test String";
-  pool.InternString(kString);
+  pool_.InternString(kString);
 
-  it = pool.CreateIterator();
+  it = pool_.CreateIterator();
   ASSERT_TRUE(++it);
   ASSERT_STREQ(it.StringView().c_str(), kString);
   ASSERT_FALSE(++it);
 }
 
-TEST(StringPoolTest, ConstIterator) {
-  StringPool pool;
+TEST_P(StringPoolTest, ConstIterator) {
   static char kString[] = "Test String";
-  pool.InternString(kString);
+  pool_.InternString(kString);
 
-  const StringPool& const_pool = pool;
+  const StringPool& const_pool = pool_;
 
   auto it = const_pool.CreateIterator();
   ASSERT_TRUE(it);
@@ -84,7 +82,7 @@ TEST(StringPoolTest, ConstIterator) {
   ASSERT_FALSE(++it);
 }
 
-TEST(StringPoolTest, StressTest) {
+TEST_P(StringPoolTest, StressTest) {
   // First create a buffer with 8MB of random characters.
   constexpr size_t kBufferSize = 8 * 1024 * 1024;
   std::minstd_rand0 rnd_engine(0);
@@ -94,7 +92,6 @@ TEST(StringPoolTest, StressTest) {
 
   // Next create strings of length 0 to 16k in length from this buffer and
   // intern them, storing their ids.
-  StringPool pool;
   std::multimap<StringPool::Id, base::StringView> string_map;
   constexpr uint16_t kMaxStrSize = 16u * 1024u - 1;
   for (size_t i = 0;;) {
@@ -103,15 +100,15 @@ TEST(StringPoolTest, StressTest) {
       break;
 
     auto str = base::StringView(&buffer.get()[i], length);
-    string_map.emplace(pool.InternString(str), str);
+    string_map.emplace(pool_.InternString(str), str);
     i += length;
   }
 
   // Finally, iterate through each string in the string pool, check that all ids
   // that match in the multimap are equal, and finish by checking we've removed
   // every item in the multimap.
-  for (auto it = pool.CreateIterator(); it; ++it) {
-    ASSERT_EQ(it.StringView(), pool.Get(it.StringId()));
+  for (auto it = pool_.CreateIterator(); it; ++it) {
+    ASSERT_EQ(it.StringView(), pool_.Get(it.StringId()));
 
     auto it_pair = string_map.equal_range(it.StringId());
     for (auto in_it = it_pair.first; in_it != it_pair.second; ++in_it) {
@@ -122,7 +119,7 @@ TEST(StringPoolTest, StressTest) {
   ASSERT_EQ(string_map.size(), 0u);
 }
 
-TEST(StringPoolTest, BigString) {
+TEST_P(StringPoolTest, BigString) {
   constexpr size_t kBigStringSize = 33 * 1024 * 1024;
   std::unique_ptr<char[]> str1(new char[kBigStringSize + 1]);
   std::unique_ptr<char[]> str2(new char[kBigStringSize + 1]);
@@ -133,15 +130,18 @@ TEST(StringPoolTest, BigString) {
   str1.get()[kBigStringSize] = '\0';
   str2.get()[kBigStringSize] = '\0';
 
-  StringPool pool;
   StringPool::Id id1 =
-      pool.InternString(base::StringView(str1.get(), kBigStringSize));
+      pool_.InternString(base::StringView(str1.get(), kBigStringSize));
   StringPool::Id id2 =
-      pool.InternString(base::StringView(str2.get(), kBigStringSize));
+      pool_.InternString(base::StringView(str2.get(), kBigStringSize));
 
-  ASSERT_EQ(str1.get(), pool.Get(id1));
-  ASSERT_EQ(str2.get(), pool.Get(id2));
+  ASSERT_EQ(str1.get(), pool_.Get(id1));
+  ASSERT_EQ(str2.get(), pool_.Get(id2));
 }
+
+INSTANTIATE_TEST_SUITE_P(BlockSize,
+                         StringPoolTest,
+                         testing::Values(kDefaultBlockSize, 1024 * 1024));
 
 }  // namespace
 }  // namespace trace_processor
