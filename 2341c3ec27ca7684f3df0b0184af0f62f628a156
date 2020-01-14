@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77af9082_04af7bd4",
+        "filename": "src/trace_processor/args_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T08:40:37Z",
+      "side": 1,
+      "message": "nit: add a comment along the lines of \"We only care that all args for a specific arg set appear in a contiguous block, but not about the relative order of one block to another. The simplest way to achieve that is to sort by table column pointer \u0026 row, which identify the arg set.\"",
+      "revId": "2341c3ec27ca7684f3df0b0184af0f62f628a156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
