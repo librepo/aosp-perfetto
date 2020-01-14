@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d635f93_15035828",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-14T15:21:09Z",
+      "side": 0,
+      "message": "Did you mean to make these public? How about a friend declaration instead?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 2
+      },
+      "revId": "7d128472046e072073a7f4300a27591a836a89f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

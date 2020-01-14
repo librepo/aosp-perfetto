@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d12801bc_b96decdd",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-14T15:21:09Z",
+      "side": 1,
+      "message": "Are there any restrictions around how calls to Reserve() and Get() can be interleaved? (Thinking of streaming here). If so, should we DCHECK for those?",
+      "range": {
+        "startLine": 260,
+        "startChar": 38,
+        "endLine": 260,
+        "endChar": 56
+      },
+      "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8a980c_0e8789dc",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-14T15:21:09Z",
+      "side": 1,
+      "message": "/* parent_uuid */",
+      "range": {
+        "startLine": 387,
+        "startChar": 58,
+        "endLine": 387,
+        "endChar": 59
+      },
+      "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a61fc504_b78aab90",
+        "filename": "src/trace_processor/track_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-14T15:21:09Z",
+      "side": 1,
+      "message": "uber-nit: Should we move these to the top so the operations here match the overall order of parsing?",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3568f97e_35548a0f",
+        "filename": "test/trace_processor/track_event_tracks.textproto",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-14T15:21:09Z",
+      "side": 1,
+      "message": "Mind adding test for the case where an async event starts and ends on different threads (i.e., we see two track descriptors with the same uuid on different sequences and they should get merged into one track)?",
+      "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
