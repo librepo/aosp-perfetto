@@ -22,6 +22,30 @@
       "revId": "7d128472046e072073a7f4300a27591a836a89f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a01580d_28a9e1c7",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:42:30Z",
+      "side": 0,
+      "message": "\"private:\" just moved up. Too much of this was public before 😊",
+      "parentUuid": "3d635f93_15035828",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 2
+      },
+      "revId": "7d128472046e072073a7f4300a27591a836a89f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

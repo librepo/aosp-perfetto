@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8f5ce908_9f032867",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:42:30Z",
+      "side": 1,
+      "message": "You can interleave them in any order (for streaming). However, if data in one \"streamed trace chunk\" refers to a track (via track_uuid in TrackEvent or parent_uuid in TrackDescriptor) which isn\u0027t defined, you\u0027d end up dropping events on those tracks or parsing the track without its parent association (thus maybe displaying it in the wrong place).\n\nFor those situations, there are ELOGS/DLOGS below and in TrackEventParser.",
+      "parentUuid": "d12801bc_b96decdd",
+      "range": {
+        "startLine": 260,
+        "startChar": 38,
+        "endLine": 260,
+        "endChar": 56
+      },
+      "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c8a980c_0e8789dc",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8521838_e4998bcf",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c8a980c_0e8789dc",
+      "range": {
+        "startLine": 387,
+        "startChar": 58,
+        "endLine": 387,
+        "endChar": 59
+      },
+      "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cccf7862_4211da8c",
+        "filename": "src/trace_processor/track_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:42:30Z",
+      "side": 1,
+      "message": "Descriptor tracks are very track-event specific, while most of what\u0027s above is more generic (json traces, fuchsia, android, ..). This is in the \"top part\" of the \"descriptor track\" section, I think that\u0027s where it belongs 😊",
+      "parentUuid": "a61fc504_b78aab90",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3568f97e_35548a0f",
         "filename": "test/trace_processor/track_event_tracks.textproto",
         "patchSetId": 9
@@ -85,6 +157,24 @@
       "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d5bcb3_be2e4287",
+        "filename": "test/trace_processor/track_event_tracks.textproto",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3568f97e_35548a0f",
+      "revId": "c5b180b253f143a7ee10f4f305a765d898d65e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
