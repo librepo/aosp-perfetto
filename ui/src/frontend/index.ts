@@ -78,7 +78,7 @@ class FrontendApi {
   // want to keep in the global state. Figure out a more generic and type-safe
   // mechanism to achieve this.
 
-  publishOverviewData(data: {[key: string]: QuantizedLoad | QuantizedLoad[]}) {
+  publishOverviewData(data: {[key: string]: QuantizedLoad|QuantizedLoad[]}) {
     for (const [key, value] of Object.entries(data)) {
       if (!globals.overviewStore.has(key)) {
         globals.overviewStore.set(key, []);
@@ -210,11 +210,51 @@ function onExtensionMessage(message: object) {
   }
 }
 
+function setupServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+
+  const addServiceWorkerErrorHandler = (sw: ServiceWorker|null) => {
+    if (sw) sw.addEventListener('error', (e) => reportError(e));
+  };
+
+  const serviceWorkerWasInstalled = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('service_worker.js').then(registration => {
+    addServiceWorkerErrorHandler(registration.installing);
+    addServiceWorkerErrorHandler(registration.active);
+    addServiceWorkerErrorHandler(registration.waiting);
+
+    // Setup the event that shows the "A new release is available" notification.
+    registration.addEventListener('updatefound', () => {
+      const newWorker = registration.installing;
+      if (newWorker) {
+        newWorker.addEventListener('statechange', () => {
+          // Don't show the notification if the site was served straight from
+          // the network (e.g., on the very first visit or after Ctrl+Shift+R).
+          // In these cases, we are already at the last version.
+          if (newWorker.state === 'activated' && serviceWorkerWasInstalled) {
+            globals.frontendLocalState.newVersionAvailable = true;
+            globals.rafScheduler.scheduleFullRedraw();
+          } else if (newWorker.state === 'redundant') {
+            // This can happen if the subresource integrity check fails. In that
+            // case there doesn't seem to be any easy way to get the failure
+            // output from the service worker.
+            reportError(
+                'Service Worker installation failed.\n' +
+                'Please attach the JavaScript console output to the bug.');
+          }
+        });
+      }
+    });
+  });
+}
+
 function main() {
   // Add Error handlers for JS error and for uncaught exceptions in promises.
   setErrorHandler((err: string) => maybeShowErrorDialog(err));
   window.addEventListener('error', e => reportError(e));
   window.addEventListener('unhandledrejection', e => reportError(e));
+
+  setupServiceWorker();
 
   const controller = new Worker('controller_bundle.js');
   const frontendChannel = new MessageChannel();
