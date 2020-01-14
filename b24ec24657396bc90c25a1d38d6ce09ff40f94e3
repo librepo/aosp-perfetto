@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f48ce2ea_56867425",
+        "filename": "src/trace_processor/containers/string_pool.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:07:35Z",
+      "side": 1,
+      "message": "Hm, probably? Done. 😊",
+      "parentUuid": "ef3e88af_c0f08e40",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bad21ac_6db50184",
         "filename": "src/trace_processor/containers/string_pool.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51763129_081e6144",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:07:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bad21ac_6db50184",
+      "range": {
+        "startLine": 149,
+        "startChar": 59,
+        "endLine": 150,
+        "endChar": 77
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cffe6455_5a098b66",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:07:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ad5c25_9e57a6ad",
+      "range": {
+        "startLine": 182,
+        "startChar": 35,
+        "endLine": 182,
+        "endChar": 75
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51c34f2c_2b90ba7f",
         "filename": "src/trace_processor/containers/string_pool.h",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "40b4020d_c43764bd",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:07:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51c34f2c_2b90ba7f",
+      "range": {
+        "startLine": 186,
+        "startChar": 17,
+        "endLine": 188,
+        "endChar": 65
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db87732e_546d22f5",
         "filename": "src/trace_processor/containers/string_pool.h",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93352d0_f35f0f2d",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-14T15:07:35Z",
+      "side": 1,
+      "message": "Not really. lower_bound points to the first \u003e\u003d element, upper_bound to the first \u003e element. I want the last lower-or-equal one, which is the one before the first \u003e element.\n\nAdded a comment.",
+      "parentUuid": "db87732e_546d22f5",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 13
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
