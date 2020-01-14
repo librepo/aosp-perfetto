@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce25e76c_c9be2796",
+        "filename": "src/trace_processor/containers/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-14T19:35:12Z",
+      "side": 1,
+      "message": "I would add a static assert that kMinLargeStringSizeBytes \u003c kBlockSizeBytes - this is an implicit precondition in all the code below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 40
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadb4905_1fa5d4af",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-14T19:35:12Z",
+      "side": 1,
+      "message": "kLargeStringFlagBitMask",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d99908_3356841a",
+        "filename": "src/trace_processor/containers/string_pool_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-14T19:35:12Z",
+      "side": 1,
+      "message": "We should up the max size here to test the large string codepath.",
+      "range": {
+        "startLine": 99,
+        "startChar": 61,
+        "endLine": 100,
+        "endChar": 51
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
