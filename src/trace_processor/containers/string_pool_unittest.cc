@@ -85,8 +85,9 @@ TEST(StringPoolTest, ConstIterator) {
 }
 
 TEST(StringPoolTest, StressTest) {
-  // First create a buffer with 8MB of random characters.
-  constexpr size_t kBufferSize = 8 * 1024 * 1024;
+  // First create a buffer with 33MB of random characters, so that we insert
+  // into at least two chunks.
+  constexpr size_t kBufferSize = 33 * 1024 * 1024;
   std::minstd_rand0 rnd_engine(0);
   std::unique_ptr<char[]> buffer(new char[kBufferSize]);
   for (size_t i = 0; i < kBufferSize; i++)
@@ -115,7 +116,9 @@ TEST(StringPoolTest, StressTest) {
 
     auto it_pair = string_map.equal_range(it.StringId());
     for (auto in_it = it_pair.first; in_it != it_pair.second; ++in_it) {
-      ASSERT_EQ(it.StringView(), in_it->second);
+      ASSERT_EQ(it.StringView(), in_it->second)
+          << it.StringId().id << ": " << it.StringView().Hash() << " vs "
+          << in_it->second.Hash();
     }
     string_map.erase(it_pair.first, it_pair.second);
   }
