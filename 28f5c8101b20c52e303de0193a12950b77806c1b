@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "258fde69_3c3a7724",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-14T18:37:11Z",
+      "side": 0,
+      "message": "Should this be a DLOG? To aid with debugging? Or do these DFATALS map 1 to 1 to counters?",
+      "revId": "28f5c8101b20c52e303de0193a12950b77806c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
