@@ -46,8 +46,12 @@ class TestProcessStatsDataSource : public ProcessStatsDataSource {
                              TracingSessionID id,
                              std::unique_ptr<TraceWriter> writer,
                              const DataSourceConfig& config)
-      : ProcessStatsDataSource(task_runner, id, std::move(writer), config) {}
+      : ProcessStatsDataSource(task_runner, id, std::move(writer), config) {
+    has_checked_nul_term_bug_ = true;
+    has_nul_term_bug_ = false;
+  }
 
+  void set_has_checked_nul_term_bug(bool v) { has_checked_nul_term_bug_ = v; }
   MOCK_METHOD0(OpenProcDir, base::ScopedDir());
   MOCK_METHOD2(ReadProcPidFile, std::string(int32_t pid, const std::string&));
 };
@@ -91,12 +95,37 @@ TEST_F(ProcessStatsDataSourceTest, WriteOnceProcess) {
   ASSERT_THAT(first_process.cmdline(), ElementsAreArray({"foo", "bar", "baz"}));
 }
 
+TEST_F(ProcessStatsDataSourceTest, EmptyCmdlineArg) {
+  auto data_source = GetProcessStatsDataSource(DataSourceConfig());
+
+  EXPECT_CALL(*data_source, ReadProcPidFile(2, "status"))
+      .WillOnce(Return("Name: x\nTgid: 2\nPid: 2\nPPid:  1\nUid: 0\n"));
+  EXPECT_CALL(*data_source, ReadProcPidFile(2, "cmdline"))
+      .WillOnce(Return(std::string("cat\0\0", 5)));
+
+  EXPECT_CALL(*data_source, ReadProcPidFile(3, "status"))
+      .WillOnce(Return("Name: x\nTgid: 3\nPid: 3\nPPid:  1\nUid: 0\n"));
+  EXPECT_CALL(*data_source, ReadProcPidFile(3, "cmdline"))
+      .WillOnce(Return(std::string("cat\0arg1\0\0arg3\0\0\0arg6\0", 22)));
+
+  data_source->OnPids({2, 3});
+
+  auto trace = writer_raw_->GetAllTracePackets();
+  ASSERT_EQ(trace.size(), 1u);
+  auto ps_tree = trace[0].process_tree();
+  ASSERT_EQ(ps_tree.processes_size(), 2);
+  auto p1 = ps_tree.processes()[0];
+  auto p2 = ps_tree.processes()[1];
+  ASSERT_THAT(p1.cmdline(), ElementsAreArray({"cat", ""}));
+  ASSERT_THAT(p2.cmdline(),
+              ElementsAreArray({"cat", "arg1", "", "arg3", "", "", "arg6"}));
+}
+
 // Regression test for b/147438623.
 TEST_F(ProcessStatsDataSourceTest, NonNulTerminatedCmdline) {
   auto data_source = GetProcessStatsDataSource(DataSourceConfig());
   EXPECT_CALL(*data_source, ReadProcPidFile(42, "status"))
-      .WillOnce(Return(
-          "Name: foo\nTgid:\t42\nPid:   42\nPPid:  17\nUid:  43 44 45 56\n"));
+      .WillOnce(Return("Name: x\nTgid: 42\nPid: 42\nPPid:  1\nUid: 0\n"));
   EXPECT_CALL(*data_source, ReadProcPidFile(42, "cmdline"))
       .WillOnce(Return(std::string("surfaceflinger", 14)));
 
@@ -108,6 +137,28 @@ TEST_F(ProcessStatsDataSourceTest, NonNulTerminatedCmdline) {
   ASSERT_EQ(ps_tree.processes_size(), 1);
   auto first_process = ps_tree.processes()[0];
   ASSERT_THAT(first_process.cmdline(), ElementsAreArray({"surfaceflinger"}));
+}
+
+// Regression test for b/147438623. Emulates a `cat ""` cmdline.
+TEST_F(ProcessStatsDataSourceTest, NonNulTerminatedCmdlineWithEmptyArg) {
+  auto data_source = GetProcessStatsDataSource(DataSourceConfig());
+  // Force reading /proc/self/cmdline.
+  data_source->set_has_checked_nul_term_bug(false);
+  EXPECT_CALL(*data_source, ReadProcPidFile(0, "cmdline"))
+      .WillOnce(Return(std::string("self", 4)));  // Emulate the kernel bug.
+  EXPECT_CALL(*data_source, ReadProcPidFile(42, "status"))
+      .WillOnce(Return("Name: x\nTgid: 42\nPid: 42\nPPid:  1\nUid: 0\n"));
+  EXPECT_CALL(*data_source, ReadProcPidFile(42, "cmdline"))
+      .WillOnce(Return(std::string("cat\0", 4)));
+
+  data_source->OnPids({42});
+
+  auto trace = writer_raw_->GetAllTracePackets();
+  ASSERT_EQ(trace.size(), 1u);
+  auto ps_tree = trace[0].process_tree();
+  ASSERT_EQ(ps_tree.processes_size(), 1);
+  auto first_process = ps_tree.processes()[0];
+  ASSERT_THAT(first_process.cmdline(), ElementsAreArray({"cat", ""}));
 }
 
 TEST_F(ProcessStatsDataSourceTest, DontRescanCachedPIDsAndTIDs) {
