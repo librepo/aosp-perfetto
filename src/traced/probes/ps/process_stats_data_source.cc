@@ -241,13 +241,28 @@ void ProcessStatsDataSource::WriteProcess(int32_t pid,
 
   std::string cmdline = ReadProcPidFile(pid, "cmdline");
   if (!cmdline.empty()) {
-    if (cmdline.back() != '\0') {
-      // Some kernels can miss the NUL terminator due to a bug. b/147438623.
-      cmdline.push_back('\0');
+    // Some kernels can miss the NUL terminator due to a bug. b/147438623.
+    if (!has_checked_nul_term_bug_) {
+      has_checked_nul_term_bug_ = true;
+      std::string self_cmdline = ReadProcPidFile(0, "cmdline");
+      has_nul_term_bug_ = !self_cmdline.empty() && self_cmdline.back() != '\0';
     }
-    using base::StringSplitter;
-    for (StringSplitter ss(&cmdline[0], cmdline.size(), '\0'); ss.Next();)
-      proc->add_cmdline(ss.cur_token());
+
+    if (has_nul_term_bug_ || cmdline.back() != '\0')
+      cmdline.push_back('\0');
+
+    const size_t cmdline_size = cmdline.size();
+    for (size_t cur = 0, end = 0; cur < cmdline_size;) {
+      end = cmdline.find('\0', cur);
+      // PERFETTO_DLOG("cur=%zu, end=%zu, cmd=%.*s %zu", cur, end,
+      // int(cmdline_size), cmdline.data(), cmdline_size);
+      if (end == std::string::npos) {
+        PERFETTO_DCHECK(false);
+        break;  // Shouldn't really happen given that we force \0 at the end;
+      }
+      proc->add_cmdline(&cmdline[cur], end - cur);
+      cur = end + 1;
+    }
   } else {
     // Nothing in cmdline so use the thread name instead (which is == "comm").
     proc->add_cmdline(ReadProcStatusEntry(proc_status, "Name:").c_str());
@@ -277,7 +292,8 @@ std::string ProcessStatsDataSource::ReadProcPidFile(int32_t pid,
                                                     const std::string& file) {
   std::string contents;
   contents.reserve(4096);
-  if (!base::ReadFile("/proc/" + std::to_string(pid) + "/" + file, &contents))
+  std::string pid_str = pid ? std::to_string(pid) : "self";
+  if (!base::ReadFile("/proc/" + pid_str + "/" + file, &contents))
     return "";
   return contents;
 }
