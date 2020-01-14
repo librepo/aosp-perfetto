@@ -72,6 +72,11 @@ class ProcessStatsDataSource : public ProbesDataSource {
   virtual base::ScopedDir OpenProcDir();
   virtual std::string ReadProcPidFile(int32_t pid, const std::string& file);
 
+ protected:  // For testing
+  // If true /proc/pid/cmdline is missing a trailing \0 (b/147438623).
+  bool has_checked_nul_term_bug_ = false;
+  bool has_nul_term_bug_ = false;
+
  private:
   struct CachedProcessStats {
     uint32_t vm_size_kb = std::numeric_limits<uint32_t>::max();
