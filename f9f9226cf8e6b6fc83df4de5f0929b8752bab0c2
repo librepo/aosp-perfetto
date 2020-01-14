@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "fab1bbd3_09ac4ca0",
+        "filename": "src/trace_processor/containers/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-14T19:57:49Z",
+      "side": 1,
+      "message": "I never noticed this, but one EnsureCommitted() per string will be awfully slow on Windows (it\u0027s a syscall per string ^__^).\nIt\u0027s a bit of an aside (it was here before your CL) but perhaps we should do this on a per-block baasis (or, if we want to keep blocks large, only when crossing 64k boundaries).\nWe can move this to another CL though.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 32
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aadb4905_1fa5d4af",
         "filename": "src/trace_processor/containers/string_pool.h",
         "patchSetId": 7
@@ -41,6 +64,75 @@
         "startChar": 16,
         "endLine": 109,
         "endChar": 24
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77be1a0_a5d6eda8",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-14T19:57:49Z",
+      "side": 1,
+      "message": "kLargeStringFlagBitMask ?",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d64884_2f2f8704",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-14T19:57:49Z",
+      "side": 1,
+      "message": "why the extra parens?",
+      "range": {
+        "startLine": 174,
+        "startChar": 13,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bb02ae_57866e31",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-14T19:57:49Z",
+      "side": 1,
+      "message": "what\u0027s the \u003c\u003d trying to check? is this just DCHECK(!(index \u0026 kLargeStringFlagBitMask))?",
+      "range": {
+        "startLine": 222,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 76
       },
       "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
