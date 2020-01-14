@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef3e88af_c0f08e40",
+        "filename": "src/trace_processor/containers/string_pool.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-14T14:56:12Z",
+      "side": 1,
+      "message": "Now I think about this, shouldn\u0027t the AlignUp be around the entire size?",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bad21ac_6db50184",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-14T14:56:12Z",
+      "side": 1,
+      "message": "Breaking this up a bit may make this a bit more clear what is going on here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 59,
+        "endLine": 150,
+        "endChar": 77
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43ad5c25_9e57a6ad",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-14T14:56:12Z",
+      "side": 1,
+      "message": "Breaking this up a bit may make this a bit more clear what is going on here.",
+      "range": {
+        "startLine": 182,
+        "startChar": 35,
+        "endLine": 182,
+        "endChar": 75
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51c34f2c_2b90ba7f",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-14T14:56:12Z",
+      "side": 1,
+      "message": "I think we could do with a bit more explanation of what these offsets are. e.g.\n\n// The offset of the start of this block relative to the start of the pool. In other\n// words, this is the sum of sizes of all prior blocks in the pool.\nuint32_t start_offset_;\n\n// The next offset which will be written to in this block relative to the start of the\n// pool.\nuint32_t next_offset_;",
+      "range": {
+        "startLine": 186,
+        "startChar": 17,
+        "endLine": 188,
+        "endChar": 65
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db87732e_546d22f5",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-14T14:56:12Z",
+      "side": 1,
+      "message": "If you end up doing --it I think you want lower_bound not upper bound.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 13
+      },
+      "revId": "b24ec24657396bc90c25a1d38d6ce09ff40f94e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
