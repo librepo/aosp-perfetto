@@ -17,6 +17,8 @@
 #ifndef SRC_TRACE_PROCESSOR_TABLES_MACROS_H_
 #define SRC_TRACE_PROCESSOR_TABLES_MACROS_H_
 
+#pragma GCC system_header
+
 #include "src/trace_processor/tables/macros_internal.h"
 
 namespace perfetto {

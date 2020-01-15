@@ -19,6 +19,8 @@
 
 #include <stddef.h>
 
+#pragma GCC system_header
+
 namespace perfetto {
 namespace trace_processor {
 namespace stats {

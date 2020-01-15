@@ -17,6 +17,8 @@
 #ifndef SRC_TRACE_PROCESSOR_METADATA_H_
 #define SRC_TRACE_PROCESSOR_METADATA_H_
 
+#pragma GCC system_header
+
 #include <stddef.h>
 
 #include "src/trace_processor/containers/string_pool.h"

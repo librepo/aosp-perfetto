@@ -24,6 +24,8 @@
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/export.h"
 
+#pragma GCC system_header
+
 // TODO(primiano): move this to base/build_config.h, turn into
 // PERFETTO_BUILDFLAG(DCHECK_IS_ON) and update call sites to use that instead.
 #if defined(NDEBUG) && !defined(DCHECK_ALWAYS_ON)
@@ -176,5 +178,7 @@ PERFETTO_EXPORT void LogMessage(LogLev,
 
 }  // namespace base
 }  // namespace perfetto
+
+//#pragma GCC diagnostic pop
 
 #endif  // INCLUDE_PERFETTO_BASE_LOGGING_H_
