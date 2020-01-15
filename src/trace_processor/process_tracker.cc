@@ -86,7 +86,7 @@ base::Optional<UniqueTid> ProcessTracker::GetThreadOrNull(uint32_t tid) {
 
 UniqueTid ProcessTracker::GetOrCreateThread(uint32_t tid) {
   auto utid = GetThreadOrNull(tid);
-  return utid ? utid.value() : StartNewThread(0, tid, 0);
+  return utid ? utid.value() : StartNewThread(0, tid, kNullStringId);
 }
 
 UniqueTid ProcessTracker::UpdateThreadName(uint32_t tid,
@@ -147,7 +147,7 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
   }
 
   // If no matching thread was found, create a new one.
-  UniqueTid utid = opt_utid ? *opt_utid : StartNewThread(0, tid, 0);
+  UniqueTid utid = opt_utid ? *opt_utid : StartNewThread(0, tid, kNullStringId);
   PERFETTO_DCHECK(thread_table->tid()[utid] == tid);
 
   // Find matching process or create new one.
@@ -168,7 +168,7 @@ UniquePid ProcessTracker::StartNewProcess(int64_t timestamp,
 
   // Create a new UTID for the main thread, so we don't end up reusing an old
   // entry in case of TID recycling.
-  StartNewThread(timestamp, /*tid=*/pid, 0);
+  StartNewThread(timestamp, /*tid=*/pid, kNullStringId);
 
   // Note that we erased the pid above so this should always return a new
   // process.
@@ -177,7 +177,7 @@ UniquePid ProcessTracker::StartNewProcess(int64_t timestamp,
   auto* process_table = context_->storage->mutable_process_table();
   auto* thread_table = context_->storage->mutable_thread_table();
 
-  PERFETTO_DCHECK(process_table->name()[upid] == 0);
+  PERFETTO_DCHECK(process_table->name()[upid] == kNullStringId);
   process_table->mutable_start_ts()->Set(upid, timestamp);
   process_table->mutable_name()->Set(upid, main_thread_name);
 
