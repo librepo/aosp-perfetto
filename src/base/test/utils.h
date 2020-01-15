@@ -30,11 +30,15 @@
 
 #else  // PERFETTO_DCHECK_IS_ON()
 
+#if GTEST_HAS_DEATH_TEST
 #define EXPECT_DCHECK_DEATH(statement) \
     GTEST_EXECUTE_STATEMENT_(statement, "PERFETTO_CHECK")
 #define ASSERT_DCHECK_DEATH(statement) \
     GTEST_EXECUTE_STATEMENT_(statement, "PERFETTO_CHECK")
-
+#else
+#define EXPECT_DCHECK_DEATH(statement) statement
+#define ASSERT_DCHECK_DEATH(statement) statement
+#endif  // GTEST_HAS_DEATH_TEST
 #endif  // PERFETTO_DCHECK_IS_ON()
 
 namespace perfetto {
