@@ -92,11 +92,14 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_PROFILE_ALLOCATION_DEF);
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                                       \
   C(int64_t, ts, Column::Flag::kSorted)                                   \
   C(uint32_t, upid)                                                       \
-  C(int64_t, callsite_id)                                                 \
+  C(uint32_t, depth)                                                      \
+  C(StringPool::Id, name)                                                 \
+  C(StringPool::Id, map_name)                                             \
   C(int64_t, count)                                                       \
   C(int64_t, cumulative_count)                                            \
   C(int64_t, size)                                                        \
-  C(int64_t, cumulative_size)
+  C(int64_t, cumulative_size)                                             \
+  C(base::Optional<uint32_t>, parent_id)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_GRAPH_ALLOCATION_DEF);
 
