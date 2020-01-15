@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f2491c9c_8f0b736d",
+        "filename": "src/trace_processor/containers/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-15T07:59:18Z",
+      "side": 1,
+      "message": "I think it\u0027s |StringPool::kMinLargeStringSizeBytes \u003c\u003d StringPool::kBlockSizeBytes + 1|. It needs to be at least small enough to fit a string that wouldn\u0027t fit in a Block otherwise.\n\nAdded a static_assert for that.",
+      "parentUuid": "ce25e76c_c9be2796",
+      "range": {
+        "startLine": 42,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 40
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fab1bbd3_09ac4ca0",
         "filename": "src/trace_processor/containers/string_pool.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8df8b1bd_5a842c08",
+        "filename": "src/trace_processor/containers/string_pool.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-15T07:59:18Z",
+      "side": 1,
+      "message": "It\u0027s not quite like that, PagedMemory does chunk up the commits into bigger pieces (4MB). So it\u0027ll only issue a syscall if it didn\u0027t commit enough yet when it last committed 4MB.\n\nI don\u0027t know if we really need to change anything here. Either way, leaving that discussion for a future CL.",
+      "parentUuid": "fab1bbd3_09ac4ca0",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 32
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "8e9d724d_57ef8c9d",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-15T07:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77be1a0_a5d6eda8",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "694be87c_7fbaf363",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-15T07:59:18Z",
+      "side": 1,
+      "message": "Ah, missed an occurence, thanks! :) Done.",
+      "parentUuid": "aadb4905_1fa5d4af",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26d64884_2f2f8704",
         "filename": "src/trace_processor/containers/string_pool.h",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ae435c_e753bfe6",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-15T07:59:18Z",
+      "side": 1,
+      "message": "removed 😊",
+      "parentUuid": "26d64884_2f2f8704",
+      "range": {
+        "startLine": 174,
+        "startChar": 13,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "74e1a439_2932b177",
+        "filename": "src/trace_processor/containers/string_pool.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-15T07:59:18Z",
+      "side": 1,
+      "message": "since index input is size_t, this also checks that it\u0027s below uint32_t::max.\n\nreworked it to make this more obvious.",
+      "parentUuid": "a6bb02ae_57866e31",
+      "range": {
+        "startLine": 222,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 76
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0d99908_3356841a",
         "filename": "src/trace_processor/containers/string_pool_unittest.cc",
         "patchSetId": 7
@@ -151,6 +295,30 @@
       "writtenOn": "2020-01-14T19:35:12Z",
       "side": 1,
       "message": "We should up the max size here to test the large string codepath.",
+      "range": {
+        "startLine": 99,
+        "startChar": 61,
+        "endLine": 100,
+        "endChar": 51
+      },
+      "revId": "f9f9226cf8e6b6fc83df4de5f0929b8752bab0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a69b0e_2dd03644",
+        "filename": "src/trace_processor/containers/string_pool_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-15T07:59:18Z",
+      "side": 1,
+      "message": "Hm, then I\u0027ll probably have to fill more MBs of random data for this test. We have a test below that tests two large strings. I added some small strings in between those instead, to verify the interaction between the two as well. Does that make sense?",
+      "parentUuid": "b0d99908_3356841a",
       "range": {
         "startLine": 99,
         "startChar": 61,
