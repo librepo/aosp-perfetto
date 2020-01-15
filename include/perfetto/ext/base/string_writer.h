@@ -86,12 +86,18 @@ class StringWriter {
   }
 
   // Appends a hex integer to the buffer.
-  template <typename IntType>
-  void AppendHexInt(IntType value) {
+  void AppendHexInt(uint64_t value) {
+    AppendPaddedHexInt<0>(value);
+  }
+
+  // Appends a hex integer to the buffer, padding with '0' if the number of
+  // digits of the integer is less than |padding|.
+  template <int padding>
+  void AppendPaddedHexInt(uint64_t value) {
     // TODO(lalitm): trying to optimize this is premature given we almost never
     // print hex ints. Reevaluate this in the future if we do print them more.
     size_t res = static_cast<size_t>(
-        snprintf(buffer_ + pos_, size_ - pos_, "%" PRIx64, value));
+        snprintf(buffer_ + pos_, size_ - pos_, "%0*" PRIx64, padding, value));
     PERFETTO_DCHECK(pos_ + res <= size_);
     pos_ += res;
   }
