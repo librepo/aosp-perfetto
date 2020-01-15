@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3fd2795_5b2b7caf",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-15T11:01:31Z",
+      "side": 1,
+      "message": "nit: err?",
+      "range": {
+        "startLine": 967,
+        "startChar": 18,
+        "endLine": 967,
+        "endChar": 60
+      },
+      "revId": "e96f7a85016c969ab891f918d87bcc31d07e8a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
