@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c0ede9e_15b1a712",
+        "filename": "protos/perfetto/metrics/custom_options.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34be5478_6f7d36d6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5394ce4b_69053164",
         "filename": "src/trace_processor/proto_to_json.cc",
         "patchSetId": 3
@@ -57,6 +81,24 @@
       "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3695113_081b68eb",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fcf1509_6b39c70f",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "67fa6db2_41540858",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "No longer relevant in latest patchset.",
+      "parentUuid": "41c28104_9afabdca",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 5
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44898bac_2e5c75bd",
         "filename": "src/trace_processor/proto_to_json.cc",
         "patchSetId": 3
@@ -141,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "14ab3664_c282de9f",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44898bac_2e5c75bd",
+      "range": {
+        "startLine": 219,
+        "startChar": 13,
+        "endLine": 219,
+        "endChar": 46
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a86b952_658e3c06",
         "filename": "src/trace_processor/proto_to_json.cc",
         "patchSetId": 3
@@ -152,6 +242,30 @@
       "writtenOn": "2019-12-20T16:07:04Z",
       "side": 1,
       "message": "I this code would benefit using base::JoinToString instead of trying to join manually.",
+      "range": {
+        "startLine": 216,
+        "startChar": 3,
+        "endLine": 240,
+        "endChar": 3
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1a83b7_bac94e76",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "Thanks for the tip! Used in latest patchset.",
+      "parentUuid": "0a86b952_658e3c06",
       "range": {
         "startLine": 216,
         "startChar": 3,
@@ -187,6 +301,30 @@
     },
     {
       "key": {
+        "uuid": "da80a41c_0b2fe1f2",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "a3882874_cb197965",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 243,
+        "endChar": 26
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed11379d_21d819b2",
         "filename": "src/trace_processor/proto_to_json.cc",
         "patchSetId": 3
@@ -207,6 +345,30 @@
       "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3affb88e_dc8d0e80",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed11379d_21d819b2",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 47
+      },
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -268,6 +430,24 @@
     },
     {
       "key": {
+        "uuid": "780de962_12b38c41",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "+Eric: ping.",
+      "parentUuid": "b366b57d_81ed74ad",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "925e1d77_5250c5a0",
         "filename": "tools/gen_binary_descriptors",
         "patchSetId": 3
@@ -297,6 +477,24 @@
       "side": 1,
       "message": "We should probably just copy it over TBH. It\u0027s always felt a bit weird our descriptor.proto doesn\u0027t match libprotobuf\u0027s",
       "parentUuid": "925e1d77_5250c5a0",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1e676d_c579609a",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-15T20:55:25Z",
+      "side": 1,
+      "message": "I tried replacing the perfetto/common/descriptor.proto with libprotobuf and ran into some problems. Wrote up a one page doc because the details became too long for a code review reply: https://docs.google.com/document/d/1mVcQt6D5nh6O7iHrut4cWP8gYAy4eqUxxMuHyXmphVo/edit# \n\nCould you take a look?\n+primiano, this is the libprotobuf descriptor.proto issue I mentioned in our 1:1.",
+      "parentUuid": "d0e3e9cc_3b758283",
       "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
