@@ -16,6 +16,24 @@
       "revId": "28f5c8101b20c52e303de0193a12950b77806c1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc16eb41_278e0565",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-15T10:09:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "258fde69_3c3a7724",
+      "revId": "28f5c8101b20c52e303de0193a12950b77806c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
