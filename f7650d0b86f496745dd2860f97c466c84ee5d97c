@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d754205_edc29138",
+        "filename": "src/base/task_runner_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-15T17:21:52Z",
+      "side": 0,
+      "message": "thanks for cleaning this",
+      "revId": "f7650d0b86f496745dd2860f97c466c84ee5d97c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
