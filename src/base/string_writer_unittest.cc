@@ -71,6 +71,16 @@ TEST(StringWriterTest, BasicCases) {
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
+    writer.AppendHexInt(0x123ABCul);
+    ASSERT_EQ(writer.GetStringView().ToStdString(), "123abc");
+  }
+  {
+    base::StringWriter writer(buffer, sizeof(buffer));
+    writer.AppendPaddedHexInt<8>(0x123ABCul);
+    ASSERT_EQ(writer.GetStringView().ToStdString(), "00123abc");
+  }
+  {
+    base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendDouble(123.25);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "123.250000");
   }
@@ -137,6 +147,8 @@ TEST(StringWriterTest, WriteAllTypes) {
   writer.AppendPaddedInt<'0', 3>(1);
   writer.AppendPaddedInt<' ', 5>(123);
   writer.AppendPaddedUnsignedInt<' ', 5>(456);
+  writer.AppendHexInt(0x1Aul);
+  writer.AppendPaddedHexInt<4>(0x1Aul);
   writer.AppendDouble(123.25);
   writer.AppendBool(true);
 
@@ -146,7 +158,7 @@ TEST(StringWriterTest, WriteAllTypes) {
   writer.AppendString(kTestStr);
 
   ASSERT_EQ(writer.GetStringView().ToStdString(),
-            "01325455231000101001  123  456123.250000truetesttesttest");
+            "01325455231000101001  123  4561a001a123.250000truetesttesttest");
 }
 
 }  // namespace
