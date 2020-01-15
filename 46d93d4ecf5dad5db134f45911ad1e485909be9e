@@ -1,0 +1,31 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001365890",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1209087?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2a02c17c_d647af3b",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-01-15T15:44:00Z",
+      "side": 1,
+      "message": "This file contains a set of conflict markers.If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "46d93d4ecf5dad5db134f45911ad1e485909be9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
