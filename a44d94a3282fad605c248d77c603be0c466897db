@@ -16,6 +16,24 @@
       "revId": "a44d94a3282fad605c248d77c603be0c466897db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6268fb_b88e94e9",
+        "filename": "src/base/test/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-01-16T01:59:59Z",
+      "side": 1,
+      "message": "Done, surprised that \"EXPECT_DEATH and GTEST_EXECUTE_STATEMENT_ leaked in but GTEST_HAS_DEATH_TEST does not...",
+      "parentUuid": "02d13a2a_976f68dd",
+      "revId": "a44d94a3282fad605c248d77c603be0c466897db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
