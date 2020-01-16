@@ -466,6 +466,24 @@
     },
     {
       "key": {
+        "uuid": "0432779a_7093a412",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-01-16T14:38:41Z",
+      "side": 1,
+      "message": "From Results Processor side, this is fine, we\u0027ll just need to fix the RunMetric method accordingly:\nhttps://cs.chromium.org/chromium/src/tools/perf/core/tbmv3/trace_processor.py?q\u003dRunMetric\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d86",
+      "parentUuid": "6e620034_7e39fa0a",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "925e1d77_5250c5a0",
         "filename": "tools/gen_binary_descriptors",
         "patchSetId": 3
