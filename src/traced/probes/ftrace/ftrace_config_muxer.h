@@ -32,8 +32,11 @@ namespace perfetto {
 // that data source's config.
 struct FtraceDataSourceConfig {
   FtraceDataSourceConfig(EventFilter _event_filter,
-                         CompactSchedConfig _compact_sched)
-      : event_filter(std::move(_event_filter)), compact_sched(_compact_sched) {}
+                         CompactSchedConfig _compact_sched,
+                         bool _symbolize_ksyms)
+      : event_filter(std::move(_event_filter)),
+        compact_sched(_compact_sched),
+        symbolize_ksyms(_symbolize_ksyms) {}
 
   // The event filter allows to quickly check if a certain ftrace event with id
   // x is enabled for this data source.
@@ -41,6 +44,8 @@ struct FtraceDataSourceConfig {
 
   // Configuration of the optional compact encoding of scheduling events.
   const CompactSchedConfig compact_sched;
+
+  const bool symbolize_ksyms;
 };
 
 // Ftrace is a bunch of globally modifiable persistent state.
