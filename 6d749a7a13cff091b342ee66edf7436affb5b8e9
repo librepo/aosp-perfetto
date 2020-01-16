@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a43e4c1b_685a2cd0",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:49:20Z",
+      "side": 1,
+      "message": "Won\u0027t this cause an unfreed allocation?",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "6d749a7a13cff091b342ee66edf7436affb5b8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b1511c_af790fbb",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:49:20Z",
+      "side": 1,
+      "message": "Can be a private static function",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 3
+      },
+      "revId": "6d749a7a13cff091b342ee66edf7436affb5b8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0783b391_44572b6e",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:49:20Z",
+      "side": 1,
+      "message": "Can be private",
+      "range": {
+        "startLine": 182,
+        "startChar": 14,
+        "endLine": 182,
+        "endChar": 32
+      },
+      "revId": "6d749a7a13cff091b342ee66edf7436affb5b8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ccc11c_30d6c9e6",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:49:20Z",
+      "side": 1,
+      "message": "can be private",
+      "range": {
+        "startLine": 197,
+        "startChar": 14,
+        "endLine": 197,
+        "endChar": 45
+      },
+      "revId": "6d749a7a13cff091b342ee66edf7436affb5b8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db77dc1_09a7fc38",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:49:20Z",
+      "side": 1,
+      "message": "Should we make this an error instead of silent failure?",
+      "range": {
+        "startLine": 201,
+        "startChar": 44,
+        "endLine": 203,
+        "endChar": 16
+      },
+      "revId": "6d749a7a13cff091b342ee66edf7436affb5b8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff86fbdb_60d93b6d",
+        "filename": "src/trace_processor/proto_to_json.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:49:20Z",
+      "side": 1,
+      "message": "Putting \\n at the end rather than the start in all of these lines would make this a lot clearer",
+      "range": {
+        "startLine": 313,
+        "startChar": 10,
+        "endLine": 313,
+        "endChar": 16
+      },
+      "revId": "6d749a7a13cff091b342ee66edf7436affb5b8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d648d465_a3b124f5",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:49:20Z",
+      "side": 1,
+      "message": "nit: would move trailing \\n inside MessageToJson itself.",
+      "range": {
+        "startLine": 386,
+        "startChar": 17,
+        "endLine": 386,
+        "endChar": 21
+      },
+      "revId": "6d749a7a13cff091b342ee66edf7436affb5b8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
