@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "163c7bb5_3451e61e",
+        "filename": "gn/standalone/toolchain/linux_find_llvm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-16T16:00:43Z",
+      "side": 1,
+      "message": "nit: stray trailing whitespace",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 81
+      },
+      "revId": "d6cef690bb749d3f14c9204bab152bda6fd50027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
