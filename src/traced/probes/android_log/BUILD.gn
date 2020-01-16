@@ -42,8 +42,8 @@ perfetto_unittest_source_set("unittests") {
     "../../../../protos/perfetto/common:cpp",
     "../../../../protos/perfetto/config/android:cpp",
     "../../../../protos/perfetto/trace/android:cpp",
-    "../../../../src/base:test_support",
-    "../../../../src/tracing:test_support",
+    "../../../base:test_task_runner",
+    "../../../tracing:test_support",
   ]
   sources = [
     "android_log_data_source_unittest.cc",

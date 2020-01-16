@@ -212,7 +212,7 @@ perfetto_unittest_source_set("unittests") {
     "../../../gn:libunwindstack",
     "../../../include/perfetto/profiling:normalize",
     "../../base",
-    "../../base:test_support",
+    "../../base:test_task_runner",
     "../../tracing",
   ]
   sources = [
@@ -242,7 +242,7 @@ source_set("end_to_end_tests") {
     "../../../protos/perfetto/trace/profiling:cpp",
     "../../../test:test_helper",
     "../../base",
-    "../../base:test_support",
+    "../../base:test_task_runner",
   ]
   sources = [
     "heapprofd_end_to_end_test.cc",

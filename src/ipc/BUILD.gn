@@ -66,7 +66,7 @@ perfetto_unittest_source_set("unittests") {
     "../../gn:gtest_and_gmock",
     "../../protos/perfetto/ipc:wire_protocol_cpp",
     "../base",
-    "../base:test_support",
+    "../base:test_task_runner",
   ]
   sources = [
     "buffered_frame_deserializer_unittest.cc",

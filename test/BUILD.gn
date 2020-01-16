@@ -32,7 +32,7 @@ source_set("end_to_end_integrationtests") {
     "../protos/perfetto/trace/ftrace:cpp",
     "../protos/perfetto/trace/power:cpp",
     "../src/base:base",
-    "../src/base:test_support",
+    "../src/base:test_task_runner",
     "../src/traced/probes/ftrace",
   ]
   sources = [
@@ -74,7 +74,7 @@ perfetto_fuzzer_test("end_to_end_shared_memory_fuzzer") {
     ":test_helper",
     "../gn:default_deps",
     "../protos/perfetto/trace:zero",
-    "../src/base:test_support",
+    "../src/base:test_task_runner",
     "../src/protozero",
     "../src/tracing",
     "../src/tracing:ipc",
@@ -90,7 +90,7 @@ perfetto_fuzzer_test("producer_socket_fuzzer") {
     ":test_helper",
     "../gn:default_deps",
     "../protos/perfetto/trace:zero",
-    "../src/base:test_support",
+    "../src/base:test_task_runner",
   ]
 }
 
@@ -105,7 +105,7 @@ source_set("test_helper") {
     "../include/perfetto/ext/traced",
     "../protos/perfetto/config:cpp",
     "../protos/perfetto/trace:zero",
-    "../src/base:test_support",
+    "../src/base:test_task_runner",
     "../src/traced/probes:probes_src",
     "../src/tracing:ipc",
   ]
@@ -132,7 +132,7 @@ if (enable_perfetto_benchmarks) {
       "../protos/perfetto/config:cpp",
       "../protos/perfetto/trace:cpp",
       "../protos/perfetto/trace:zero",
-      "../src/base:test_support",
+      "../src/base:test_task_runner",
     ]
     sources = [
       "end_to_end_benchmark.cc",
