@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d407900b_f2591431",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-16T14:58:42Z",
+      "side": 1,
+      "message": "might need to \"\u0026\u0026 enable_perfetto_trace_processor_sqlite\" here (you can try via \"autoninja \u003coutdir\u003e ui\" with having .._sqlite\u003dfalse in gn args)",
+      "range": {
+        "startLine": 248,
+        "startChar": 23,
+        "endLine": 248,
+        "endChar": 48
+      },
+      "revId": "eace9dc9a82fd3c148f721eae574421ff0942892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
