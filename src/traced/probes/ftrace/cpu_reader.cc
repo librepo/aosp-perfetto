@@ -23,6 +23,7 @@
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/utils.h"
@@ -34,6 +35,7 @@
 #include "src/traced/probes/ftrace/ftrace_config_muxer.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 #include "src/traced/probes/ftrace/ftrace_data_source.h"
+#include "src/traced/probes/ftrace/kallsyms/kallsyms.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
 
 namespace perfetto {
@@ -63,6 +65,33 @@ struct TimeStamp {
   uint64_t tv_nsec;
   uint64_t tv_sec;
 };
+
+Kallsyms* GetOrCreateKsymsParser() {
+  auto initialize_once = [] {
+    auto* parser = new Kallsyms();
+    std::string kptr_restrict;
+    static const char kPath[] = "/proc/sys/kernel/kptr_restrict";
+    base::ScopedFile fd = base::OpenFile(kPath, O_RDONLY);
+
+    // If kptr_restrict is set, try temporarily lifting it (it works only if
+    // traced_probes is run as a privileged user).
+    if (fd && base::ReadFileDescriptor(*fd, &kptr_restrict)) {
+      if (kptr_restrict.empty() || kptr_restrict[0] != '0')
+        base::WriteAll(*fd, "0", 1);
+    }
+
+    parser->Parse("/proc/kallsyms");
+
+    // Restore kptr_restrict to the old value.
+    if (!kptr_restrict.empty()) {
+      fd = base::OpenFile(kPath, O_WRONLY);
+      base::WriteAll(*fd, kptr_restrict.data(), kptr_restrict.size());
+    }
+    return parser;
+  };
+  static Kallsyms* instance = initialize_once();
+  return instance;
+}
 
 bool ReadIntoString(const uint8_t* start,
                     const uint8_t* end,
@@ -280,16 +309,59 @@ bool CpuReader::ProcessPagesForDataSource(
   // Begin an FtraceEventBundle, and allocate the buffer for compact scheduler
   // events (which will be unused if the compact option isn't enabled).
   CompactSchedBuffer compact_sched;
-  auto packet = trace_writer->NewTracePacket();
-  auto* bundle = packet->set_ftrace_events();
-
   bool compact_sched_enabled = ds_config->compact_sched.enabled;
 
-  // Note: The fastpath in proto_trace_parser.cc speculates on the fact
-  // that the cpu field is the first field of the proto message. If this
-  // changes, change proto_trace_parser.cc accordingly.
-  bundle->set_cpu(static_cast<uint32_t>(cpu));
+  TraceWriter::TracePacketHandle packet;
+  protos::pbzero::FtraceEventBundle* bundle = nullptr;
 
+  auto finalize_cur_packet = [&] {
+    PERFETTO_DCHECK(packet);
+    if (compact_sched_enabled)
+      compact_sched.WriteAndReset(bundle);
+
+    // Write the kernel (mangled) address -> name table.
+    if (ds_config->symbolize_ksyms) {
+      uint32_t num_failed = 0;
+      Kallsyms* parser = GetOrCreateKsymsParser();
+      auto* syms_proto = bundle->set_kernel_symbols();
+      for (const FtraceMetadata::KernelAddr& kaddr : metadata->kernel_addrs) {
+        std::string sym_name = parser->Lookup(kaddr.addr);
+        if (sym_name.empty()) {
+          num_failed++;
+          continue;
+        }
+        syms_proto->add_symbol_index(kaddr.index);
+        syms_proto->add_symbol_name(sym_name);
+      }
+      if (num_failed)
+        syms_proto->set_symbolization_failures(num_failed);
+
+      // Deliberately not clearing metadata.kernel_addrs. We could, and would
+      // reduce the varint size of the next indexes. However I fear that, given
+      // that metadata is exposed in the FtraceMetadata struct, at some point
+      // in the future some other data source might end up reading that and
+      // mistakenly assuming it contains all the addresses seen since the
+      // last read.
+    }
+
+    packet->Finalize();
+    bundle = nullptr;
+  };
+
+  auto start_new_packet = [&](bool lost_events = false) {
+    if (packet)
+      finalize_cur_packet();
+    packet = trace_writer->NewTracePacket();
+    bundle = packet->set_ftrace_events();
+    // Note: The fastpath in proto_trace_parser.cc speculates on the fact
+    // that the cpu field is the first field of the proto message. If this
+    // changes, change proto_trace_parser.cc accordingly.
+    bundle->set_cpu(static_cast<uint32_t>(cpu));
+    if (lost_events)
+      bundle->set_lost_events(true);
+  };
+
+  start_new_packet();
   for (size_t i = 0; i < pages_read; i++) {
     const uint8_t* curr_page = parsing_buf + (i * base::kPageSize);
     const uint8_t* curr_page_end = curr_page + base::kPageSize;
@@ -315,17 +387,9 @@ bool CpuReader::ProcessPagesForDataSource(
         compact_sched_enabled &&
         compact_sched.interner().interned_comms_size() >
             kCompactSchedInternerThreshold;
-    if (page_header->lost_events || interner_past_threshold) {
-      if (compact_sched_enabled)
-        compact_sched.WriteAndReset(bundle);
-      packet->Finalize();
 
-      packet = trace_writer->NewTracePacket();
-      bundle = packet->set_ftrace_events();
-      bundle->set_cpu(static_cast<uint32_t>(cpu));
-      if (page_header->lost_events)
-        bundle->set_lost_events(true);
-    }
+    if (page_header->lost_events || interner_past_threshold)
+      start_new_packet(page_header->lost_events);
 
     size_t evt_size =
         ParsePagePayload(parse_pos, &page_header.value(), table, ds_config,
@@ -335,9 +399,7 @@ bool CpuReader::ProcessPagesForDataSource(
     // (FtraceMetadata -> FtraceStats in trace).
     PERFETTO_DCHECK(evt_size == page_header->size);
   }
-
-  if (compact_sched_enabled)
-    compact_sched.WriteAndReset(bundle);
+  finalize_cur_packet();
 
   return true;
 }
@@ -667,6 +729,9 @@ bool CpuReader::ParseField(const Field& field,
       return true;
     case kDevId64ToUint64:
       ReadDevId<uint64_t>(field_start, field_id, message, metadata);
+      return true;
+    case kFtraceSymAddr64ToUint64:
+      ReadSymbolAddr<uint64_t>(field_start, field_id, message, metadata);
       return true;
     case kInvalidTranslationStrategy:
       break;

@@ -169,6 +169,7 @@ perfetto_cc_library(
         ":src_traced_probes_filesystem_filesystem",
         ":src_traced_probes_ftrace_format_parser",
         ":src_traced_probes_ftrace_ftrace",
+        ":src_traced_probes_ftrace_kallsyms_kallsyms",
         ":src_traced_probes_metatrace_metatrace",
         ":src_traced_probes_packages_list_packages_list",
         ":src_traced_probes_power_power",
@@ -989,6 +990,15 @@ filegroup(
         "src/traced/probes/filesystem/prefix_finder.h",
         "src/traced/probes/filesystem/range_tree.cc",
         "src/traced/probes/filesystem/range_tree.h",
+    ],
+)
+
+# GN target: //src/traced/probes/ftrace/kallsyms:kallsyms
+filegroup(
+    name = "src_traced_probes_ftrace_kallsyms_kallsyms",
+    srcs = [
+        "src/traced/probes/ftrace/kallsyms/kallsyms.cc",
+        "src/traced/probes/ftrace/kallsyms/kallsyms.h",
     ],
 )
 

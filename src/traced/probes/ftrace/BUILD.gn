@@ -115,6 +115,7 @@ source_set("ftrace") {
     "../../../android_internal:lazy_library_loader",
     "../../../base",
     "../../../protozero",
+    "kallsyms",
   ]
   sources = [
     "atrace_hal_wrapper.cc",
