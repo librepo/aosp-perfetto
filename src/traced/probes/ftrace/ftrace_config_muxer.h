@@ -117,6 +117,8 @@ class FtraceConfigMuxer {
   void SetupBufferSize(const FtraceConfig& request);
   void UpdateAtrace(const FtraceConfig& request);
   void DisableAtrace();
+  bool IsValidAtraceCategory(const std::string& category);
+  bool RequiresAtrace(const FtraceConfig&);
 
   // This processes the config to get the exact events.
   // group/* -> Will read the fs and add all events in group.
@@ -142,6 +144,12 @@ class FtraceConfigMuxer {
   // Subset of |ds_configs_| that are currently active. At any time ftrace is
   // enabled iff |active_configs_| is not empty.
   std::set<FtraceConfigId> active_configs_;
+
+  // If we pass a single invalid category to atrace it will exit(1) without
+  // setting up anything so are conservative about what we pass to atrace using
+  // this filter.
+  bool has_fetched_valid_atrace_categories_ = false;
+  std::set<std::string> valid_atrace_categories_;
 };
 
 size_t ComputeCpuBufferSizeInPages(size_t requested_buffer_size_kb);

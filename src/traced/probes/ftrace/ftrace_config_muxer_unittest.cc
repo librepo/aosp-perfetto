@@ -717,5 +717,45 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfigWithInvalidFormat) {
   EXPECT_FALSE(ds_config->compact_sched.enabled);
 }
 
+TEST_F(FtraceConfigMuxerTest, AtraceBadCategories) {
+  NiceMock<MockFtraceProcfs> ftrace;
+  MockRunAtrace atrace;
+
+  FtraceConfig config = CreateFtraceConfig({"sched/sched_switch"});
+  *config.add_atrace_categories() = "sched";
+  *config.add_atrace_categories() = "NotACategory";
+
+  FtraceConfigMuxer model(&ftrace, table_.get());
+
+  EXPECT_CALL(ftrace, ReadOneCharFromFile("/root/tracing_on"))
+      .WillOnce(Return('0'));
+  EXPECT_CALL(atrace,
+              RunAtrace(ElementsAreArray(
+                  {"atrace", "--async_start", "--only_userspace", "sched"})))
+      .WillOnce(Return(true));
+
+  FtraceConfigId id = model.SetupConfig(config);
+  ASSERT_TRUE(id);
+
+  // "ftrace" group events are always enabled, and therefore the "print" event
+  // will show up in the per data source event filter (as we want to record it),
+  // but not the central filter (as we're not enabling/disabling it).
+  const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
+  ASSERT_TRUE(ds_config);
+  EXPECT_THAT(ds_config->event_filter.GetEnabledEvents(),
+              Contains(FtraceConfigMuxerTest::kFakeSchedSwitchEventId));
+  EXPECT_THAT(ds_config->event_filter.GetEnabledEvents(),
+              Contains(FtraceConfigMuxerTest::kFakePrintEventId));
+
+  const EventFilter* central_filter = model.GetCentralEventFilterForTesting();
+  EXPECT_THAT(central_filter->GetEnabledEvents(),
+              Contains(FtraceConfigMuxerTest::kFakeSchedSwitchEventId));
+
+  EXPECT_CALL(atrace, RunAtrace(ElementsAreArray(
+                          {"atrace", "--async_stop", "--only_userspace"})))
+      .WillOnce(Return(true));
+  ASSERT_TRUE(model.RemoveConfig(id));
+}
+
 }  // namespace
 }  // namespace perfetto
