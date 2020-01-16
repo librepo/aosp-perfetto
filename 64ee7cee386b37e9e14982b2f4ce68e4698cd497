@@ -87,6 +87,30 @@
       "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d31853_11f77359",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-01-16T22:20:09Z",
+      "side": 0,
+      "message": "By letting it stage, do you mean land it or just run all the presubmits / whatever trybots are called on android?",
+      "parentUuid": "7c492ecd_01bd0cb0",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
