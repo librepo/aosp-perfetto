@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e12717_23db6325",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-16T14:49:26Z",
+      "side": 1,
+      "message": "Also in the client library (TRACE_EVENT(...)) :)",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "edcd90f68d71f20e6784283ba3a211eeeb8bbea3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
