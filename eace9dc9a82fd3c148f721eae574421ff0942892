@@ -22,6 +22,30 @@
       "revId": "eace9dc9a82fd3c148f721eae574421ff0942892",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f088d9f_17124df3",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-01-16T15:39:54Z",
+      "side": 1,
+      "message": "Done. Had to add this condition to the line above too.",
+      "parentUuid": "d407900b_f2591431",
+      "range": {
+        "startLine": 248,
+        "startChar": 23,
+        "endLine": 248,
+        "endChar": 48
+      },
+      "revId": "eace9dc9a82fd3c148f721eae574421ff0942892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
