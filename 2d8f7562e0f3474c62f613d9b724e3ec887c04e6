@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ef39482_a91736d4",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:42:52Z",
+      "side": 1,
+      "message": "nit: you want to get rid of the arguments here to fix the build error.",
+      "range": {
+        "startLine": 335,
+        "startChar": 24,
+        "endLine": 335,
+        "endChar": 76
+      },
+      "revId": "2d8f7562e0f3474c62f613d9b724e3ec887c04e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
