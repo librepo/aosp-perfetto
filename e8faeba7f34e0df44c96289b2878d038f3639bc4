@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cb639a9_a577a0aa",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-16T16:14:39Z",
+      "side": 1,
+      "message": "was this meant to be non-zero?",
+      "range": {
+        "startLine": 61,
+        "startChar": 48,
+        "endLine": 61,
+        "endChar": 49
+      },
+      "revId": "e8faeba7f34e0df44c96289b2878d038f3639bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9f8093f_47c77ff3",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-16T16:14:39Z",
+      "side": 1,
+      "message": "It also makes sense to skip on attempt \u003d\u003d 1.\nI\u0027d consider moving the ratelmit check to line 209, at the start of the reparse block, it makes more sense there imo.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 61
+      },
+      "revId": "e8faeba7f34e0df44c96289b2878d038f3639bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
