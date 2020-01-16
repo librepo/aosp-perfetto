@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc93c0ef_f7b033ad",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-16T10:50:49Z",
+      "side": 1,
+      "message": "#endif  // PERFETTO_BUILDFLAG(PERFETTO_ZLIB)",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "0d680f2b974b19f95ee7bec9d57de105a685a4a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
