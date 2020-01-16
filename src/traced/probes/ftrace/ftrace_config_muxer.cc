@@ -563,6 +563,76 @@ size_t FtraceConfigMuxer::GetPerCpuBufferSizePages() {
   return current_state_.cpu_buffer_size_pages;
 }
 
+bool FtraceConfigMuxer::IsValidAtraceCategory(const std::string& category) {
+  if (!has_fetched_valid_atrace_categories_) {
+    // DONOTSUBMIT: Replace with call to atrace --list
+    valid_atrace_categories_.insert("gfx");
+    valid_atrace_categories_.insert("input");
+    valid_atrace_categories_.insert("view");
+    valid_atrace_categories_.insert("webview");
+    valid_atrace_categories_.insert("wm");
+    valid_atrace_categories_.insert("am");
+    valid_atrace_categories_.insert("sm");
+    valid_atrace_categories_.insert("audio");
+    valid_atrace_categories_.insert("video");
+    valid_atrace_categories_.insert("camera");
+    valid_atrace_categories_.insert("hal");
+    valid_atrace_categories_.insert("res");
+    valid_atrace_categories_.insert("dalvik");
+    valid_atrace_categories_.insert("rs");
+    valid_atrace_categories_.insert("bionic");
+    valid_atrace_categories_.insert("power");
+    valid_atrace_categories_.insert("pm");
+    valid_atrace_categories_.insert("ss");
+    valid_atrace_categories_.insert("database");
+    valid_atrace_categories_.insert("network");
+    valid_atrace_categories_.insert("adb");
+    valid_atrace_categories_.insert("vibrator");
+    valid_atrace_categories_.insert("aidl");
+    valid_atrace_categories_.insert("nnapi");
+    valid_atrace_categories_.insert("rro");
+    valid_atrace_categories_.insert("core_services");
+    valid_atrace_categories_.insert("pdx");
+    valid_atrace_categories_.insert("sched");
+    valid_atrace_categories_.insert("irq");
+    valid_atrace_categories_.insert("i2c");
+    valid_atrace_categories_.insert("freq");
+    valid_atrace_categories_.insert("idle");
+    valid_atrace_categories_.insert("disk");
+    valid_atrace_categories_.insert("sync");
+    valid_atrace_categories_.insert("workq");
+    valid_atrace_categories_.insert("memreclaim");
+    valid_atrace_categories_.insert("regulators");
+    valid_atrace_categories_.insert("binder_driver");
+    valid_atrace_categories_.insert("binder_lock");
+    valid_atrace_categories_.insert("pagecache");
+    valid_atrace_categories_.insert("memory");
+    valid_atrace_categories_.insert("freq");
+    valid_atrace_categories_.insert("gfx");
+    valid_atrace_categories_.insert("ion");
+    valid_atrace_categories_.insert("sched");
+  }
+  return valid_atrace_categories_.count(category) > 0;
+}
+
+bool FtraceConfigMuxer::RequiresAtrace(const FtraceConfig& config) {
+  // Need atrace if we have any apps:
+  if (!config.atrace_apps().empty()) {
+    return true;
+  }
+
+  // Or we have any atrace categories and at least one of those categories
+  // is valid:
+  if (!config.atrace_categories().empty()) {
+    for (const std::string& category : config.atrace_categories()) {
+      if (IsValidAtraceCategory(category))
+        return true;
+    }
+  }
+
+  return false;
+}
+
 void FtraceConfigMuxer::UpdateAtrace(const FtraceConfig& request) {
   PERFETTO_DLOG("Update atrace config...");
 
@@ -570,8 +640,13 @@ void FtraceConfigMuxer::UpdateAtrace(const FtraceConfig& request) {
   args.push_back("atrace");  // argv0 for exec()
   args.push_back("--async_start");
   args.push_back("--only_userspace");
-  for (const auto& category : request.atrace_categories())
+  for (const auto& category : request.atrace_categories()) {
+    if (!IsValidAtraceCategory(category)) {
+      PERFETTO_ELOG("Ignoring invalid atrace category %s", category.c_str());
+      continue;
+    }
     args.push_back(category);
+  }
   if (!request.atrace_apps().empty()) {
     args.push_back("-a");
     std::string arg = "";
