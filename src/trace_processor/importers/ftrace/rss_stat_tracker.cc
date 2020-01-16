@@ -76,14 +76,18 @@ base::Optional<UniqueTid> RssStatTracker::FindUtidForMmId(int64_t mm_id,
   }
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  PERFETTO_DCHECK(context_->process_tracker->IsThreadAlive(utid));
   if (it != mm_id_to_utid_.end() && it->second != utid) {
     // Since both of these structs have the same mm hash and both say that
-    // the mm hash is for the current project, we can assume they belong to
-    // the same process so we can associate them together.
+    // the mm hash is for the current project and both are alive, we can
+    // assume they belong to the same process so we can associate them
+    // together.
     // TODO(lalitm): investigate if it's possible for mm_id to be reused
     // between different processes if we have pid reuse and get unlucky. If
     // so, we'll need to do some more careful tracking here.
-    context_->process_tracker->AssociateThreads(it->second, utid);
+    bool is_alive = context_->process_tracker->IsThreadAlive(it->second);
+    if (is_alive)
+      context_->process_tracker->AssociateThreads(it->second, utid);
   }
   mm_id_to_utid_[mm_id] = utid;
   return utid;
