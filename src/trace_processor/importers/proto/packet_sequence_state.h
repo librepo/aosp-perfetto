@@ -78,10 +78,11 @@ class InternedMessageView {
       decoder_type_ = PERFETTO_TYPE_IDENTIFIER;
     }
     // Verify that the type of the decoder didn't change.
-    if (PERFETTO_TYPE_IDENTIFIER &&
+    if (PERFETTO_TYPE_IDENTIFIER != nullptr &&
         strcmp(decoder_type_,
                // GCC complains if this arg can be null.
-               PERFETTO_TYPE_IDENTIFIER ? PERFETTO_TYPE_IDENTIFIER : "") != 0) {
+               PERFETTO_TYPE_IDENTIFIER != nullptr ? PERFETTO_TYPE_IDENTIFIER
+                                                   : "") != 0) {
       PERFETTO_FATAL(
           "Interning entry accessed under different types! previous type: "
           "%s. new type: %s.",

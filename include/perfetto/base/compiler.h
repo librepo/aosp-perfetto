@@ -28,6 +28,16 @@
 #define PERFETTO_WARN_UNUSED_RESULT
 #endif
 
+#if __cplusplus >= 201703L
+#define PERFETTO_FALLTHROUGH [[fallthrough]]
+#elif defined(__clang__)
+#define PERFETTO_FALLTHROUGH [[clang::fallthrough]]
+#elif defined(__GNUC__) && __GNU_MAJOR__ >= 7
+#define PERFETTO_FALLTHROUGH [[gnu::fallthrough]]
+#else
+#define PERFETTO_FALLTHROUGH
+#endif
+
 #if defined(__clang__)
 #define PERFETTO_ALWAYS_INLINE __attribute__((__always_inline__))
 #define PERFETTO_NO_INLINE __attribute__((__noinline__))
