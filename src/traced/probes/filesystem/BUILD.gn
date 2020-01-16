@@ -50,7 +50,8 @@ perfetto_unittest_source_set("unittests") {
     "../../../../gn:gtest_and_gmock",
     "../../../../include/perfetto/protozero",
     "../../../../protos/perfetto/config/inode_file:zero",
-    "../../../../src/base:test_support",
+    "../../../base:test_support",
+    "../../../base:test_task_runner",
   ]
   sources = [
     "file_scanner_unittest.cc",

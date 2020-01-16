@@ -754,6 +754,7 @@ cc_library_static {
     ":perfetto_src_android_internal_lazy_library_loader",
     ":perfetto_src_base_base",
     ":perfetto_src_base_test_support",
+    ":perfetto_src_base_test_task_runner",
     ":perfetto_src_base_unix_socket",
     ":perfetto_src_ipc_ipc",
     ":perfetto_src_perfetto_cmd_perfetto_atoms",
@@ -974,6 +975,7 @@ cc_library_static {
     ":perfetto_src_android_internal_lazy_library_loader",
     ":perfetto_src_base_base",
     ":perfetto_src_base_test_support",
+    ":perfetto_src_base_test_task_runner",
     ":perfetto_src_base_unix_socket",
     ":perfetto_src_ipc_ipc",
     ":perfetto_src_perfetto_cmd_perfetto_atoms",
@@ -1308,6 +1310,7 @@ cc_test {
     ":perfetto_src_android_internal_lazy_library_loader",
     ":perfetto_src_base_base",
     ":perfetto_src_base_test_support",
+    ":perfetto_src_base_test_task_runner",
     ":perfetto_src_base_unix_socket",
     ":perfetto_src_ipc_ipc",
     ":perfetto_src_perfetto_cmd_perfetto_atoms",
@@ -5290,9 +5293,16 @@ filegroup {
 filegroup {
   name: "perfetto_src_base_test_support",
   srcs: [
-    "src/base/test/test_task_runner.cc",
     "src/base/test/utils.cc",
     "src/base/test/vm_test_utils.cc",
+  ],
+}
+
+// GN: //src/base:test_task_runner
+filegroup {
+  name: "perfetto_src_base_test_task_runner",
+  srcs: [
+    "src/base/test/test_task_runner.cc",
   ],
 }
 
@@ -6799,6 +6809,7 @@ cc_test {
     ":perfetto_src_android_internal_lazy_library_loader",
     ":perfetto_src_base_base",
     ":perfetto_src_base_test_support",
+    ":perfetto_src_base_test_task_runner",
     ":perfetto_src_base_unittests",
     ":perfetto_src_base_unix_socket",
     ":perfetto_src_ipc_ipc",

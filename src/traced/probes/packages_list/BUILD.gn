@@ -41,8 +41,8 @@ perfetto_unittest_source_set("unittests") {
     "../../../../gn:gtest_and_gmock",
     "../../../../protos/perfetto/trace/android:cpp",
     "../../../../protos/perfetto/trace/android:zero",
-    "../../../../src/base:test_support",
-    "../../../../src/tracing:test_support",
+    "../../../base:test_task_runner",
+    "../../../tracing:test_support",
   ]
   sources = [
     "packages_list_data_source_unittest.cc",

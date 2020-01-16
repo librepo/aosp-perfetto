@@ -40,8 +40,8 @@ perfetto_unittest_source_set("unittests") {
     "../../../../gn:gtest_and_gmock",
     "../../../../protos/perfetto/config/process_stats:cpp",
     "../../../../protos/perfetto/trace/ps:cpp",
-    "../../../../src/base:test_support",
-    "../../../../src/tracing:test_support",
+    "../../../base:test_task_runner",
+    "../../../tracing:test_support",
   ]
   sources = [
     "process_stats_data_source_unittest.cc",

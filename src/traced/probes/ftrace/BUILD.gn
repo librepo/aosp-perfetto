@@ -57,6 +57,7 @@ perfetto_unittest_source_set("unittests") {
     "../../../../protos/perfetto/trace/ftrace:cpp",
     "../../../../protos/perfetto/trace/ftrace:zero",
     "../../../base:test_support",
+    "../../../base:test_task_runner",
     "../../../tracing:test_support",
   ]
   sources = [

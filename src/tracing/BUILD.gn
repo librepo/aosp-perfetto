@@ -73,6 +73,7 @@ perfetto_unittest_source_set("unittests") {
     "../../protos/perfetto/trace/ftrace:cpp",
     "../base",
     "../base:test_support",
+    "../base:test_task_runner",
   ]
   sources = [
     "core/id_allocator_unittest.cc",
@@ -142,7 +143,9 @@ if (perfetto_build_standalone || perfetto_build_with_android) {
       "../../protos/perfetto/trace/ftrace:cpp",
       "../base",
     ]
-    sources = [ "api_impl/consumer_api_test.cc" ]
+    sources = [
+      "api_impl/consumer_api_test.cc",
+    ]
   }
 
   # Imlementation of the public-facing consumer API in libperfetto.so (only for
@@ -158,7 +161,9 @@ if (perfetto_build_standalone || perfetto_build_with_android) {
       "../../protos/perfetto/config:cpp",
       "../base",
     ]
-    sources = [ "api_impl/consumer_api.cc" ]
+    sources = [
+      "api_impl/consumer_api.cc",
+    ]
   }
 }
 
@@ -203,7 +208,9 @@ if (is_linux || is_mac || is_android) {
       "../../include/perfetto/tracing",
       "../base",
     ]
-    sources = [ "platform_posix.cc" ]
+    sources = [
+      "platform_posix.cc",
+    ]
   }
 }
 
@@ -214,7 +221,9 @@ source_set("platform_fake") {
     "../../gn:default_deps",
     "../../include/perfetto/tracing",
   ]
-  sources = [ "platform_fake.cc" ]
+  sources = [
+    "platform_fake.cc",
+  ]
 }
 
 # Code that both public headers and other non-public sources (e.g.
@@ -226,7 +235,9 @@ source_set("common") {
     "../../gn:default_deps",
     "../../include/perfetto/tracing",
   ]
-  sources = [ "trace_writer_base.cc" ]
+  sources = [
+    "trace_writer_base.cc",
+  ]
 }
 
 source_set("client_api") {
@@ -306,12 +317,16 @@ if (enable_perfetto_benchmarks) {
       "../../protos/perfetto/trace/ftrace:zero",
       "../protozero",
     ]
-    sources = [ "core/packet_stream_validator_benchmark.cc" ]
+    sources = [
+      "core/packet_stream_validator_benchmark.cc",
+    ]
   }
 }
 
 perfetto_fuzzer_test("packet_stream_validator_fuzzer") {
-  sources = [ "core/packet_stream_validator_fuzzer.cc" ]
+  sources = [
+    "core/packet_stream_validator_fuzzer.cc",
+  ]
   deps = [
     ":tracing",
     "../../../../gn:default_deps",

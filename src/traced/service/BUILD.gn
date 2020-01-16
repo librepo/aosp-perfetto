@@ -62,7 +62,7 @@ perfetto_unittest_source_set("unittests") {
     "../../../gn:default_deps",
     "../../../gn:gtest_and_gmock",
     "../../base",
-    "../../base:test_support",
+    "../../base:test_task_runner",
     "../../tracing",
   ]
   sources = [
