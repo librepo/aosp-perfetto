@@ -448,6 +448,24 @@
     },
     {
       "key": {
+        "uuid": "6e620034_7e39fa0a",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-16T11:29:18Z",
+      "side": 1,
+      "message": "I think telemetry runs trace_processor_shell for json2proto conversion. Not sure if this is a concern there though. Maybe you even want these annotations on telemetry? We can always start with it this way and add the guard should this be bothersome/break something.\n\n+Mikhail FYI\n\nChrome doesn\u0027t run the shell (instead calls ExportJson() using the minimal trace_processor_storage target), so this wouldn\u0027t affect it.",
+      "parentUuid": "780de962_12b38c41",
+      "revId": "d9c198fe525fdec20b7a9055baa7d98afe5395df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "925e1d77_5250c5a0",
         "filename": "tools/gen_binary_descriptors",
         "patchSetId": 3
