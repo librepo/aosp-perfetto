@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "441fd30e_e2937d24",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-16T11:37:59Z",
+      "side": 1,
+      "message": "nit: here and below - can just do:\nlegacy_passthrough_utid \u003d utid;",
+      "range": {
+        "startLine": 550,
+        "startChar": 22,
+        "endLine": 552,
+        "endChar": 42
+      },
+      "revId": "f9c9567ec8868e21eb51fe697366524124335ec7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
