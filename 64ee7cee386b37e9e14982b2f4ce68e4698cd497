@@ -63,6 +63,30 @@
       "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c492ecd_01bd0cb0",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-16T12:20:01Z",
+      "side": 0,
+      "message": "I think so, at this point we use this only in very few tests and in trace_to_text.\nI\u0027d do that in a separate CL and let it stage, I wouldn\u0027t be surprised if that breaks something down in Android, or blaze. (google3 should be fine, IIRC we strip them anyways in copybara).\n\nMy only unknown is code in android tree that depends on the proto, but they should depend only on the merged one (so maybe leave it there)",
+      "parentUuid": "bc3090aa_8158b989",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
