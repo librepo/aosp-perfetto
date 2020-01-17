@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65ee229a_b4c17384",
+        "filename": "src/trace_processor/heap_profile_tracker_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "nit: I think this should remain FrameId",
+      "range": {
+        "startLine": 184,
+        "startChar": 22,
+        "endLine": 184,
+        "endChar": 30
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c660276_6a2c86fa",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "Should change this to FindFrameIds",
+      "range": {
+        "startLine": 647,
+        "startChar": 59,
+        "endLine": 647,
+        "endChar": 71
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb23e4f_f28024f4",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "nit: frame_idsn",
+      "range": {
+        "startLine": 650,
+        "startChar": 37,
+        "endLine": 650,
+        "endChar": 47
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ead6a64_5efadea3",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "nit: frame_id",
+      "range": {
+        "startLine": 650,
+        "startChar": 25,
+        "endLine": 650,
+        "endChar": 34
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97a25e1_6008a72d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "Should do the indexOf thing here:\nuint32_t frame_row \u003d frames-\u003eid().IndexOf(frame_id);\nThen use frame_row here.",
+      "range": {
+        "startLine": 652,
+        "startChar": 45,
+        "endLine": 652,
+        "endChar": 61
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b760ef19_1262f8af",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "remove _id - it\u0027s confusing",
+      "range": {
+        "startLine": 95,
+        "startChar": 31,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ea31ad_ab2e0edd",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "should just use mappings-\u003e",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 59
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b5613e_0a9bb688",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "InsertMappingId",
+      "range": {
+        "startLine": 113,
+        "startChar": 38,
+        "endLine": 113,
+        "endChar": 41
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9625e5e_73e257dd",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "nit: mapping_id",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 23
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe6ad27e_77f91bb9",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "nit: frame_id",
+      "range": {
+        "startLine": 191,
+        "startChar": 12,
+        "endLine": 191,
+        "endChar": 21
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db98e077_fb6e37a7",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "nit: I think this should be callstack_ids_ now?",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 17
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5ea17c_5c7f9e4c",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T14:34:22Z",
+      "side": 1,
+      "message": "nit: frame_ids_",
+      "range": {
+        "startLine": 218,
+        "startChar": 12,
+        "endLine": 218,
+        "endChar": 23
+      },
+      "revId": "332bc94bf0105073c8a735c190fd834b7b15a54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
