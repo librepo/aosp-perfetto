@@ -39,6 +39,36 @@ struct hash<std::pair<uint32_t, int64_t>> {
 };
 
 template <>
+struct hash<perfetto::trace_processor::FrameId> {
+  using argument_type = perfetto::trace_processor::FrameId;
+  using result_type = size_t;
+
+  result_type operator()(const argument_type& p) const {
+    return std::hash<uint32_t>{}(p.value);
+  }
+};
+
+template <>
+struct hash<perfetto::trace_processor::MappingId> {
+  using argument_type = perfetto::trace_processor::MappingId;
+  using result_type = size_t;
+
+  result_type operator()(const argument_type& p) const {
+    return std::hash<uint32_t>{}(p.value);
+  }
+};
+
+template <>
+struct hash<perfetto::trace_processor::CallsiteId> {
+  using argument_type = perfetto::trace_processor::CallsiteId;
+  using result_type = size_t;
+
+  result_type operator()(const argument_type& p) const {
+    return std::hash<uint32_t>{}(p.value);
+  }
+};
+
+template <>
 struct hash<std::pair<uint32_t, perfetto::trace_processor::CallsiteId>> {
   using argument_type =
       std::pair<uint32_t, perfetto::trace_processor::CallsiteId>;
@@ -87,6 +117,7 @@ struct hash<std::vector<uint64_t>> {
 };
 
 }  // namespace std
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -168,6 +199,11 @@ class StackProfileTracker {
 
   FrameId GetDatabaseFrameIdForTesting(SourceFrameId);
 
+  base::Optional<SourceFrame> FindFrame(SourceFrameId,
+                                        const InternLookup* intern_lookup);
+  base::Optional<SourceMapping> FindMapping(SourceMappingId,
+                                            const InternLookup* intern_lookup);
+
   // Gets the row number of string / mapping / frame / callstack previously
   // added through AddString / AddMapping/ AddFrame / AddCallstack.
   //
@@ -208,6 +244,22 @@ class StackProfileTracker {
   std::unordered_map<SourceMappingId, MappingId> mapping_ids_;
   std::unordered_map<SourceFrameId, FrameId> frame_ids_;
   std::unordered_map<SourceCallstackId, CallsiteId> callstack_ids_;
+
+  struct AggregatedCallstack {
+    base::Optional<uint32_t> parent_id;
+    StringId name_id;
+    StringId mapping_name_id;
+
+    bool operator<(const AggregatedCallstack& o) const {
+      return std::tie(parent_id, name_id, mapping_name_id) <
+             std::tie(o.parent_id, o.name_id, o.mapping_name_id);
+    }
+  };
+  std::unordered_map<FrameId, SourceFrame> frames_;
+  std::unordered_map<SourceMappingId, StringId> merged_mapping_names_;
+
+  std::unordered_map<CallsiteId, uint32_t> callstack_to_aggregated_;
+  std::map<AggregatedCallstack, uint32_t> aggregated_callstack_tree_;
 
   // TODO(oysteine): Share these indices between the StackProfileTrackers,
   // since they're not sequence-specific.

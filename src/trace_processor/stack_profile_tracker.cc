@@ -73,6 +73,7 @@ base::Optional<MappingId> StackProfileTracker::AddMapping(
     build_id = context_->storage->InternString(base::StringView(hex_build_id));
   }
 
+  auto interned_path = context_->storage->InternString(base::StringView(path));
   tables::StackProfileMappingTable::Row row{
       build_id,
       static_cast<int64_t>(mapping.exact_offset),
@@ -80,7 +81,7 @@ base::Optional<MappingId> StackProfileTracker::AddMapping(
       static_cast<int64_t>(mapping.start),
       static_cast<int64_t>(mapping.end),
       static_cast<int64_t>(mapping.load_bias),
-      context_->storage->InternString(base::StringView(path))};
+      interned_path};
 
   tables::StackProfileMappingTable* mappings =
       context_->storage->mutable_stack_profile_mapping_table();
@@ -112,6 +113,7 @@ base::Optional<MappingId> StackProfileTracker::AddMapping(
       cur_id = mapping_id;
     }
     mapping_idx_.emplace(row, *cur_id);
+    merged_mapping_names_.emplace(id, interned_path);
   }
   mapping_ids_.emplace(id, *cur_id);
   return cur_id;
@@ -167,6 +169,7 @@ base::Optional<FrameId> StackProfileTracker::AddFrame(
           mapping_id, static_cast<uint64_t>(row.rel_pc), *cur_id);
     }
     frame_idx_.emplace(row, *cur_id);
+    frames_.emplace(*cur_id, frame);
   }
   frame_ids_.emplace(id, *cur_id);
   return cur_id;
@@ -178,6 +181,7 @@ base::Optional<CallsiteId> StackProfileTracker::AddCallstack(
     const InternLookup* intern_lookup) {
   // TODO(fmayer): This should be NULL.
   base::Optional<CallsiteId> parent_id;
+  base::Optional<uint32_t> aggregated_parent_id;
   for (size_t depth = 0; depth < frame_ids.size(); ++depth) {
     auto maybe_frame_id = FindOrInsertFrame(frame_ids[depth], intern_lookup);
     if (!maybe_frame_id) {
@@ -186,6 +190,34 @@ base::Optional<CallsiteId> StackProfileTracker::AddCallstack(
       return base::nullopt;
     }
     FrameId frame_id = *maybe_frame_id;
+    auto it = frames_.find(frame_id);
+    // FindOrInsertFrame will have inserted this frame, so we can CHECK on it
+    // existing.
+    PERFETTO_CHECK(it != frames_.end());
+    const SourceFrame& frame = it->second;
+    // Inserting this frame will have interned its name, so we can dereference
+    // without checking.
+    StringId name_id = *FindAndInternString(frame.name_id, intern_lookup,
+                                            InternedStringType::kFunctionName);
+    auto mapping_it = merged_mapping_names_.find(frame.mapping_id);
+    // Inserting a frame inserts its mapping, which inserts its merged name
+    // into this table.
+    PERFETTO_CHECK(mapping_it != merged_mapping_names_.end());
+    StringId mapping_name_id = mapping_it->second;
+    AggregatedCallstack aggregated_callstack{aggregated_parent_id, name_id,
+                                             mapping_name_id};
+    auto aggregated_it = aggregated_callstack_tree_.find(aggregated_callstack);
+    int64_t agg_parent = -1;
+    if (aggregated_parent_id)
+      agg_parent = *aggregated_parent_id;
+
+    if (aggregated_it == aggregated_callstack_tree_.end()) {
+      bool inserted;
+      std::tie(aggregated_it, inserted) = aggregated_callstack_tree_.emplace(
+          std::move(aggregated_callstack), aggregated_callstack_tree_.size());
+      PERFETTO_CHECK(inserted);
+    }
+    aggregated_parent_id = aggregated_it->second;
 
     // TODO(fmayer): Store roots as having null parent_id instead of -1.
     int64_t db_parent_id = -1;
@@ -207,6 +239,7 @@ base::Optional<CallsiteId> StackProfileTracker::AddCallstack(
     parent_id = self_id;
   }
   callstack_ids_.emplace(id, *parent_id);
+  callstack_to_aggregated_.emplace(id, *aggregated_parent_id);
   return parent_id;
 }
 
@@ -324,6 +357,7 @@ base::Optional<CallsiteId> StackProfileTracker::FindOrInsertCallstack(
 }
 
 void StackProfileTracker::ClearIndices() {
+  PERFETTO_LOG("Flame nodes %zu", aggregated_callstack_tree_.size());
   string_map_.clear();
   mapping_ids_.clear();
   callstack_ids_.clear();
