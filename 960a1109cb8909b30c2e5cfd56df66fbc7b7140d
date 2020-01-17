@@ -22,6 +22,30 @@
       "revId": "960a1109cb8909b30c2e5cfd56df66fbc7b7140d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03dd4022_8815d5a4",
+        "filename": "src/trace_processor/containers/row_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T16:31:28Z",
+      "side": 1,
+      "message": "This is correct - we basically want the \"intersection\" of the range and bitvector so if the the selector bitvector is missing rows, they shouldn\u0027t be in the output row.\n\nEssentially we treat a missing row identical to a bit set to 0 - this optimizes cases where we do sorted filters (e.g. on ts).",
+      "parentUuid": "a9f201d4_55231218",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "960a1109cb8909b30c2e5cfd56df66fbc7b7140d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
