@@ -43,14 +43,14 @@ void StackProfileTracker::AddString(SourceStringId id, base::StringView str) {
   string_map_.emplace(id, str.ToStdString());
 }
 
-base::Optional<int64_t> StackProfileTracker::AddMapping(
+base::Optional<MappingId> StackProfileTracker::AddMapping(
     SourceMappingId id,
     const SourceMapping& mapping,
     const InternLookup* intern_lookup) {
   std::string path;
   for (SourceStringId str_id : mapping.name_ids) {
-    auto opt_str =
-        FindString(str_id, intern_lookup, InternedStringType::kMappingPath);
+    auto opt_str = FindOrInsertString(str_id, intern_lookup,
+                                      InternedStringType::kMappingPath);
     if (!opt_str)
       break;
     path += "/" + *opt_str;
@@ -84,16 +84,17 @@ base::Optional<int64_t> StackProfileTracker::AddMapping(
 
   tables::StackProfileMappingTable* mappings =
       context_->storage->mutable_stack_profile_mapping_table();
-  int64_t cur_row = -1;
+  base::Optional<MappingId> cur_row;
   auto it = mapping_idx_.find(row);
   if (it != mapping_idx_.end()) {
     cur_row = it->second;
   } else {
-    std::vector<int64_t> db_mappings =
+    std::vector<MappingId> db_mappings =
         context_->storage->FindMappingRow(row.name, row.build_id);
-    for (const int64_t preexisting_mapping : db_mappings) {
-      PERFETTO_DCHECK(preexisting_mapping >= 0);
-      uint32_t preexisting_row_id = static_cast<uint32_t>(preexisting_mapping);
+    for (const MappingId preexisting_mapping : db_mappings) {
+      uint32_t preexisting_row_id =
+          *context_->storage->stack_profile_mapping_table().id().IndexOf(
+              preexisting_mapping);
       tables::StackProfileMappingTable::Row preexisting_row{
           mappings->build_id()[preexisting_row_id],
           mappings->exact_offset()[preexisting_row_id],
@@ -107,19 +108,18 @@ base::Optional<int64_t> StackProfileTracker::AddMapping(
         cur_row = preexisting_mapping;
       }
     }
-    if (cur_row == -1) {
+    if (!cur_row) {
       MappingId mapping_id = mappings->Insert(row);
-      uint32_t mapping_row = *mappings->id().IndexOf(mapping_id);
-      context_->storage->InsertMappingRow(row.name, row.build_id, mapping_row);
-      cur_row = mapping_row;
+      context_->storage->InsertMappingRow(row.name, row.build_id, mapping_id);
+      cur_row = mapping_id;
     }
-    mapping_idx_.emplace(row, cur_row);
+    mapping_idx_.emplace(row, *cur_row);
   }
-  mappings_.emplace(id, cur_row);
+  mapping_rows_.emplace(id, *cur_row);
   return cur_row;
 }
 
-base::Optional<int64_t> StackProfileTracker::AddFrame(
+base::Optional<FrameId> StackProfileTracker::AddFrame(
     SourceFrameId id,
     const SourceFrame& frame,
     const InternLookup* intern_lookup) {
@@ -132,29 +132,28 @@ base::Optional<int64_t> StackProfileTracker::AddFrame(
   }
   const StringId& str_id = opt_str_id.value();
 
-  auto maybe_mapping = FindMapping(frame.mapping_id, intern_lookup);
+  auto maybe_mapping = FindOrInsertMapping(frame.mapping_id, intern_lookup);
   if (!maybe_mapping) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
     PERFETTO_ELOG("Invalid mapping for frame %" PRIu64, id);
     return base::nullopt;
   }
-  int64_t mapping_row = *maybe_mapping;
+  MappingId mapping_row = *maybe_mapping;
 
-  tables::StackProfileFrameTable::Row row{str_id, mapping_row,
+  tables::StackProfileFrameTable::Row row{str_id, mapping_row.value,
                                           static_cast<int64_t>(frame.rel_pc)};
 
   auto* frames = context_->storage->mutable_stack_profile_frame_table();
 
-  int64_t cur_row = -1;
+  base::Optional<FrameId> cur_row;
   auto it = frame_idx_.find(row);
   if (it != frame_idx_.end()) {
     cur_row = it->second;
   } else {
-    std::vector<int64_t> db_frames = context_->storage->FindFrameRow(
-        static_cast<size_t>(mapping_row), frame.rel_pc);
-    for (const int64_t preexisting_frame : db_frames) {
-      PERFETTO_DCHECK(preexisting_frame >= 0);
-      uint32_t preexisting_row_id = static_cast<uint32_t>(preexisting_frame);
+    std::vector<FrameId> db_frames =
+        context_->storage->FindFrameRow(mapping_row, frame.rel_pc);
+    for (const FrameId preexisting_frame : db_frames) {
+      uint32_t preexisting_row_id = preexisting_frame.value;
       tables::StackProfileFrameTable::Row preexisting_row{
           frames->name()[preexisting_row_id],
           frames->mapping()[preexisting_row_id],
@@ -164,61 +163,62 @@ base::Optional<int64_t> StackProfileTracker::AddFrame(
         cur_row = preexisting_frame;
       }
     }
-    if (cur_row == -1) {
-      auto new_id = frames->Insert(row);
-      cur_row = *frames->id().IndexOf(new_id);
-      context_->storage->InsertFrameRow(static_cast<size_t>(row.mapping),
-                                        static_cast<uint64_t>(row.rel_pc),
-                                        static_cast<uint32_t>(cur_row));
+    if (!cur_row) {
+      cur_row = frames->Insert(row);
+      context_->storage->InsertFrameRow(
+          mapping_row, static_cast<uint64_t>(row.rel_pc), *cur_row);
     }
-    frame_idx_.emplace(row, cur_row);
+    frame_idx_.emplace(row, *cur_row);
   }
-  frames_.emplace(id, cur_row);
+  frame_rows_.emplace(id, *cur_row);
   return cur_row;
 }
 
-base::Optional<int64_t> StackProfileTracker::AddCallstack(
+base::Optional<CallsiteId> StackProfileTracker::AddCallstack(
     SourceCallstackId id,
     const SourceCallstack& frame_ids,
     const InternLookup* intern_lookup) {
   // TODO(fmayer): This should be NULL.
-  int64_t parent_id = -1;
+  base::Optional<CallsiteId> parent_id;
   for (size_t depth = 0; depth < frame_ids.size(); ++depth) {
     SourceFrameId frame_id = frame_ids[depth];
-    auto maybe_frame_row = FindFrame(frame_id, intern_lookup);
+    auto maybe_frame_row = FindOrInsertFrame(frame_id, intern_lookup);
     if (!maybe_frame_row) {
       context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
       PERFETTO_ELOG("Unknown frame in callstack; ignoring.");
       return base::nullopt;
     }
-    int64_t frame_row = *maybe_frame_row;
+    FrameId frame_row = *maybe_frame_row;
 
+    // TODO(fmayer): Store roots as having null parent_id instead of -1.
+    int64_t db_parent_id = -1;
+    if (parent_id)
+      db_parent_id = parent_id->value;
     tables::StackProfileCallsiteTable::Row row{static_cast<int64_t>(depth),
-                                               parent_id, frame_row};
+                                               db_parent_id, frame_row.value};
 
-    int64_t self_id;
+    CallsiteId self_id;
     auto callsite_it = callsite_idx_.find(row);
     if (callsite_it != callsite_idx_.end()) {
       self_id = callsite_it->second;
     } else {
       auto* callsite =
           context_->storage->mutable_stack_profile_callsite_table();
-      auto callsite_id = callsite->Insert(row);
-      self_id = callsite_id.value;
+      self_id = callsite->Insert(row);
       callsite_idx_.emplace(row, self_id);
     }
     parent_id = self_id;
   }
-  callstacks_.emplace(id, parent_id);
+  callstack_rows_.emplace(id, *parent_id);
   return parent_id;
 }
 
-int64_t StackProfileTracker::GetDatabaseFrameIdForTesting(
+FrameId StackProfileTracker::GetDatabaseFrameIdForTesting(
     SourceFrameId frame_id) {
-  auto it = frames_.find(frame_id);
-  if (it == frames_.end()) {
+  auto it = frame_rows_.find(frame_id);
+  if (it == frame_rows_.end()) {
     PERFETTO_DLOG("Invalid frame.");
-    return -1;
+    return {};
   }
   return it->second;
 }
@@ -230,14 +230,14 @@ base::Optional<StringId> StackProfileTracker::FindAndInternString(
   if (id == 0)
     return GetEmptyStringId();
 
-  auto opt_str = FindString(id, intern_lookup, type);
+  auto opt_str = FindOrInsertString(id, intern_lookup, type);
   if (!opt_str)
     return GetEmptyStringId();
 
   return context_->storage->InternString(base::StringView(*opt_str));
 }
 
-base::Optional<std::string> StackProfileTracker::FindString(
+base::Optional<std::string> StackProfileTracker::FindOrInsertString(
     SourceStringId id,
     const InternLookup* intern_lookup,
     StackProfileTracker::InternedStringType type) {
@@ -262,12 +262,12 @@ base::Optional<std::string> StackProfileTracker::FindString(
   return it->second;
 }
 
-base::Optional<int64_t> StackProfileTracker::FindMapping(
+base::Optional<MappingId> StackProfileTracker::FindOrInsertMapping(
     SourceMappingId mapping_id,
     const InternLookup* intern_lookup) {
-  base::Optional<int64_t> res;
-  auto it = mappings_.find(mapping_id);
-  if (it == mappings_.end()) {
+  base::Optional<MappingId> res;
+  auto it = mapping_rows_.find(mapping_id);
+  if (it == mapping_rows_.end()) {
     if (intern_lookup) {
       auto interned_mapping = intern_lookup->GetMapping(mapping_id);
       if (interned_mapping) {
@@ -277,19 +277,19 @@ base::Optional<int64_t> StackProfileTracker::FindMapping(
     }
     context_->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
     PERFETTO_ELOG("Unknown mapping %" PRIu64 " : %zu", mapping_id,
-                  mappings_.size());
+                  mapping_rows_.size());
     return res;
   }
   res = it->second;
   return res;
 }
 
-base::Optional<int64_t> StackProfileTracker::FindFrame(
+base::Optional<FrameId> StackProfileTracker::FindOrInsertFrame(
     SourceFrameId frame_id,
     const InternLookup* intern_lookup) {
-  base::Optional<int64_t> res;
-  auto it = frames_.find(frame_id);
-  if (it == frames_.end()) {
+  base::Optional<FrameId> res;
+  auto it = frame_rows_.find(frame_id);
+  if (it == frame_rows_.end()) {
     if (intern_lookup) {
       auto interned_frame = intern_lookup->GetFrame(frame_id);
       if (interned_frame) {
@@ -298,19 +298,20 @@ base::Optional<int64_t> StackProfileTracker::FindFrame(
       }
     }
     context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
-    PERFETTO_DLOG("Unknown frame %" PRIu64 " : %zu", frame_id, frames_.size());
+    PERFETTO_DLOG("Unknown frame %" PRIu64 " : %zu", frame_id,
+                  frame_rows_.size());
     return res;
   }
   res = it->second;
   return res;
 }
 
-base::Optional<int64_t> StackProfileTracker::FindCallstack(
+base::Optional<CallsiteId> StackProfileTracker::FindOrInsertCallstack(
     SourceCallstackId callstack_id,
     const InternLookup* intern_lookup) {
-  base::Optional<int64_t> res;
-  auto it = callstacks_.find(callstack_id);
-  if (it == callstacks_.end()) {
+  base::Optional<CallsiteId> res;
+  auto it = callstack_rows_.find(callstack_id);
+  if (it == callstack_rows_.end()) {
     auto interned_callstack = intern_lookup->GetCallstack(callstack_id);
     if (interned_callstack) {
       res = AddCallstack(callstack_id, *interned_callstack, intern_lookup);
@@ -318,7 +319,7 @@ base::Optional<int64_t> StackProfileTracker::FindCallstack(
     }
     context_->storage->IncrementStats(stats::stackprofile_invalid_callstack_id);
     PERFETTO_DLOG("Unknown callstack %" PRIu64 " : %zu", callstack_id,
-                  callstacks_.size());
+                  callstack_rows_.size());
     return res;
   }
   res = it->second;
@@ -327,9 +328,9 @@ base::Optional<int64_t> StackProfileTracker::FindCallstack(
 
 void StackProfileTracker::ClearIndices() {
   string_map_.clear();
-  mappings_.clear();
-  callstacks_.clear();
-  frames_.clear();
+  mapping_rows_.clear();
+  callstack_rows_.clear();
+  frame_rows_.clear();
 }
 
 }  // namespace trace_processor
