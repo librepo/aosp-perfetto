@@ -94,6 +94,30 @@
       "revId": "ff596b4eabede0f117918ab21d6f0f854cdd13db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "635b6aad_3d1f5e99",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-01-17T01:23:20Z",
+      "side": 1,
+      "message": "Yeah it\u0027s some single-byte \"age\" field in addition to the 128 bit GUID, apparently.",
+      "parentUuid": "ff2f8411_bb1e8098",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "ff596b4eabede0f117918ab21d6f0f854cdd13db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
