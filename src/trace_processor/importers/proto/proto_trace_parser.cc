@@ -445,15 +445,15 @@ void ProtoTraceParser::ParseStreamingProfilePacket(
       break;
     }
 
-    auto maybe_callstack_id =
-        stack_profile_tracker.FindCallstack(*callstack_it, &intern_lookup);
+    auto maybe_callstack_id = stack_profile_tracker.FindOrInsertCallstack(
+        *callstack_it, &intern_lookup);
     if (!maybe_callstack_id) {
       context_->storage->IncrementStats(stats::stackprofile_parser_error);
       PERFETTO_ELOG("StreamingProfilePacket referencing invalid callstack!");
       continue;
     }
 
-    int64_t callstack_id = *maybe_callstack_id;
+    uint32_t callstack_id = maybe_callstack_id->value;
 
     tables::CpuProfileStackSampleTable::Row sample_row{
         sequence_state->state()->IncrementAndGetTrackEventTimeNs(*timestamp_it *
@@ -643,16 +643,13 @@ void ProtoTraceParser::ParseModuleSymbols(ConstBytes blob) {
 
     uint32_t symbol_set_id = context_->storage->symbol_table().row_count();
     bool frame_found = false;
-    for (int64_t mapping_row : mapping_rows) {
-      std::vector<int64_t> frame_rows = context_->storage->FindFrameRow(
-          static_cast<size_t>(mapping_row), address_symbols.address());
+    for (MappingId mapping_row : mapping_rows) {
+      std::vector<FrameId> frame_rows = context_->storage->FindFrameRow(
+          mapping_row, address_symbols.address());
 
-      for (const int64_t frame_row : frame_rows) {
-        PERFETTO_DCHECK(frame_row >= 0);
-
-        uint32_t row_idx = static_cast<uint32_t>(frame_row);
+      for (const FrameId frame_row : frame_rows) {
         auto* frames = context_->storage->mutable_stack_profile_frame_table();
-        frames->mutable_symbol_set_id()->Set(row_idx, symbol_set_id);
+        frames->mutable_symbol_set_id()->Set(frame_row.value, symbol_set_id);
         frame_found = true;
       }
     }
