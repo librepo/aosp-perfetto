@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "413f0247_575c835b",
+        "filename": "sdk/perfetto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-17T00:43:10Z",
+      "side": 1,
+      "message": "uh I never realized we spewed these. Will fix soon",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 65
+      },
+      "revId": "eb31b1f1a6e8711e2a677ce0fc5b6c90215f65ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
