@@ -147,15 +147,18 @@ class StackProfileTracker {
       SourceStringId,
       const InternLookup* intern_lookup,
       InternedStringType type);
-  base::Optional<std::string> FindString(SourceStringId,
-                                         const InternLookup* intern_lookup,
-                                         InternedStringType type);
-  base::Optional<int64_t> FindMapping(SourceMappingId,
-                                      const InternLookup* intern_lookup);
-  base::Optional<int64_t> FindFrame(SourceFrameId,
-                                    const InternLookup* intern_lookup);
-  base::Optional<int64_t> FindCallstack(SourceCallstackId,
-                                        const InternLookup* intern_lookup);
+  base::Optional<std::string> FindOrInsertString(
+      SourceStringId,
+      const InternLookup* intern_lookup,
+      InternedStringType type);
+  base::Optional<int64_t> FindOrInsertMapping(
+      SourceMappingId,
+      const InternLookup* intern_lookup);
+  base::Optional<int64_t> FindOrInsertFrame(SourceFrameId,
+                                            const InternLookup* intern_lookup);
+  base::Optional<int64_t> FindOrInsertCallstack(
+      SourceCallstackId,
+      const InternLookup* intern_lookup);
 
   // Clear indices when they're no longer needed.
   void ClearIndices();
@@ -164,12 +167,17 @@ class StackProfileTracker {
   StringId GetEmptyStringId();
 
   std::unordered_map<SourceStringId, std::string> string_map_;
-  std::unordered_map<SourceMappingId, int64_t> mappings_;
-  std::unordered_map<SourceFrameId, int64_t> frames_;
-  std::unordered_map<SourceCallstackId, int64_t> callstacks_;
+
+  // Mapping from ID of mapping / frame / callstack in original trace and the
+  // index in the respective table it was inserted into.
+  std::unordered_map<SourceMappingId, int64_t> mapping_rows_;
+  std::unordered_map<SourceFrameId, int64_t> frame_rows_;
+  std::unordered_map<SourceCallstackId, int64_t> callstack_rows_;
 
   // TODO(oysteine): Share these indices between the StackProfileTrackers,
   // since they're not sequence-specific.
+  //
+  // Mapping from content of database row to the index of the raw.
   std::unordered_map<tables::StackProfileMappingTable::Row, int64_t>
       mapping_idx_;
   std::unordered_map<tables::StackProfileFrameTable::Row, int64_t> frame_idx_;

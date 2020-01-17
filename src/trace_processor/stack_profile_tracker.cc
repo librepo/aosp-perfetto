@@ -49,8 +49,8 @@ base::Optional<int64_t> StackProfileTracker::AddMapping(
     const InternLookup* intern_lookup) {
   std::string path;
   for (SourceStringId str_id : mapping.name_ids) {
-    auto opt_str =
-        FindString(str_id, intern_lookup, InternedStringType::kMappingPath);
+    auto opt_str = FindOrInsertString(str_id, intern_lookup,
+                                      InternedStringType::kMappingPath);
     if (!opt_str)
       break;
     path += "/" + *opt_str;
@@ -115,7 +115,7 @@ base::Optional<int64_t> StackProfileTracker::AddMapping(
     }
     mapping_idx_.emplace(row, cur_row);
   }
-  mappings_.emplace(id, cur_row);
+  mapping_rows_.emplace(id, cur_row);
   return cur_row;
 }
 
@@ -132,7 +132,7 @@ base::Optional<int64_t> StackProfileTracker::AddFrame(
   }
   const StringId& str_id = opt_str_id.value();
 
-  auto maybe_mapping = FindMapping(frame.mapping_id, intern_lookup);
+  auto maybe_mapping = FindOrInsertMapping(frame.mapping_id, intern_lookup);
   if (!maybe_mapping) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
     PERFETTO_ELOG("Invalid mapping for frame %" PRIu64, id);
@@ -173,7 +173,7 @@ base::Optional<int64_t> StackProfileTracker::AddFrame(
     }
     frame_idx_.emplace(row, cur_row);
   }
-  frames_.emplace(id, cur_row);
+  frame_rows_.emplace(id, cur_row);
   return cur_row;
 }
 
@@ -185,7 +185,7 @@ base::Optional<int64_t> StackProfileTracker::AddCallstack(
   int64_t parent_id = -1;
   for (size_t depth = 0; depth < frame_ids.size(); ++depth) {
     SourceFrameId frame_id = frame_ids[depth];
-    auto maybe_frame_row = FindFrame(frame_id, intern_lookup);
+    auto maybe_frame_row = FindOrInsertFrame(frame_id, intern_lookup);
     if (!maybe_frame_row) {
       context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
       PERFETTO_ELOG("Unknown frame in callstack; ignoring.");
@@ -209,14 +209,14 @@ base::Optional<int64_t> StackProfileTracker::AddCallstack(
     }
     parent_id = self_id;
   }
-  callstacks_.emplace(id, parent_id);
+  callstack_rows_.emplace(id, parent_id);
   return parent_id;
 }
 
 int64_t StackProfileTracker::GetDatabaseFrameIdForTesting(
     SourceFrameId frame_id) {
-  auto it = frames_.find(frame_id);
-  if (it == frames_.end()) {
+  auto it = frame_rows_.find(frame_id);
+  if (it == frame_rows_.end()) {
     PERFETTO_DLOG("Invalid frame.");
     return -1;
   }
@@ -230,14 +230,14 @@ base::Optional<StringId> StackProfileTracker::FindAndInternString(
   if (id == 0)
     return GetEmptyStringId();
 
-  auto opt_str = FindString(id, intern_lookup, type);
+  auto opt_str = FindOrInsertString(id, intern_lookup, type);
   if (!opt_str)
     return GetEmptyStringId();
 
   return context_->storage->InternString(base::StringView(*opt_str));
 }
 
-base::Optional<std::string> StackProfileTracker::FindString(
+base::Optional<std::string> StackProfileTracker::FindOrInsertString(
     SourceStringId id,
     const InternLookup* intern_lookup,
     StackProfileTracker::InternedStringType type) {
@@ -262,12 +262,12 @@ base::Optional<std::string> StackProfileTracker::FindString(
   return it->second;
 }
 
-base::Optional<int64_t> StackProfileTracker::FindMapping(
+base::Optional<int64_t> StackProfileTracker::FindOrInsertMapping(
     SourceMappingId mapping_id,
     const InternLookup* intern_lookup) {
   base::Optional<int64_t> res;
-  auto it = mappings_.find(mapping_id);
-  if (it == mappings_.end()) {
+  auto it = mapping_rows_.find(mapping_id);
+  if (it == mapping_rows_.end()) {
     if (intern_lookup) {
       auto interned_mapping = intern_lookup->GetMapping(mapping_id);
       if (interned_mapping) {
@@ -277,19 +277,19 @@ base::Optional<int64_t> StackProfileTracker::FindMapping(
     }
     context_->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
     PERFETTO_ELOG("Unknown mapping %" PRIu64 " : %zu", mapping_id,
-                  mappings_.size());
+                  mapping_rows_.size());
     return res;
   }
   res = it->second;
   return res;
 }
 
-base::Optional<int64_t> StackProfileTracker::FindFrame(
+base::Optional<int64_t> StackProfileTracker::FindOrInsertFrame(
     SourceFrameId frame_id,
     const InternLookup* intern_lookup) {
   base::Optional<int64_t> res;
-  auto it = frames_.find(frame_id);
-  if (it == frames_.end()) {
+  auto it = frame_rows_.find(frame_id);
+  if (it == frame_rows_.end()) {
     if (intern_lookup) {
       auto interned_frame = intern_lookup->GetFrame(frame_id);
       if (interned_frame) {
@@ -298,19 +298,20 @@ base::Optional<int64_t> StackProfileTracker::FindFrame(
       }
     }
     context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
-    PERFETTO_DLOG("Unknown frame %" PRIu64 " : %zu", frame_id, frames_.size());
+    PERFETTO_DLOG("Unknown frame %" PRIu64 " : %zu", frame_id,
+                  frame_rows_.size());
     return res;
   }
   res = it->second;
   return res;
 }
 
-base::Optional<int64_t> StackProfileTracker::FindCallstack(
+base::Optional<int64_t> StackProfileTracker::FindOrInsertCallstack(
     SourceCallstackId callstack_id,
     const InternLookup* intern_lookup) {
   base::Optional<int64_t> res;
-  auto it = callstacks_.find(callstack_id);
-  if (it == callstacks_.end()) {
+  auto it = callstack_rows_.find(callstack_id);
+  if (it == callstack_rows_.end()) {
     auto interned_callstack = intern_lookup->GetCallstack(callstack_id);
     if (interned_callstack) {
       res = AddCallstack(callstack_id, *interned_callstack, intern_lookup);
@@ -318,7 +319,7 @@ base::Optional<int64_t> StackProfileTracker::FindCallstack(
     }
     context_->storage->IncrementStats(stats::stackprofile_invalid_callstack_id);
     PERFETTO_DLOG("Unknown callstack %" PRIu64 " : %zu", callstack_id,
-                  callstacks_.size());
+                  callstack_rows_.size());
     return res;
   }
   res = it->second;
@@ -327,9 +328,9 @@ base::Optional<int64_t> StackProfileTracker::FindCallstack(
 
 void StackProfileTracker::ClearIndices() {
   string_map_.clear();
-  mappings_.clear();
-  callstacks_.clear();
-  frames_.clear();
+  mapping_rows_.clear();
+  callstack_rows_.clear();
+  frame_rows_.clear();
 }
 
 }  // namespace trace_processor
