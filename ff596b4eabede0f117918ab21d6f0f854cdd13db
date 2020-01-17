@@ -22,6 +22,30 @@
       "revId": "ff596b4eabede0f117918ab21d6f0f854cdd13db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a38900f_818c08ea",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-01-17T00:12:39Z",
+      "side": 1,
+      "message": "I tested on all the platforms; seems to be 33 characters everywhere. We can\u0027t for the string being hex, since a valid decimal string is still a valid hex string.",
+      "parentUuid": "aad32cf9_65ed6f93",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "ff596b4eabede0f117918ab21d6f0f854cdd13db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
