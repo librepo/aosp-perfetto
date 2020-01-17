@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5b9abe0_9892fcdb",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-17T07:37:55Z",
+      "side": 1,
+      "message": "how will an embedder (e.g. v8) set this? Are we going to proxy the include of perfetto/tracing.h in some header that defines it? Via gn may be tricky because you\u0027d have to insert it into the tracing source_set as an all_deps_config or alike?",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "558d4bad_5236bd26",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-17T07:37:55Z",
+      "side": 1,
+      "message": "nit: maybe mention that these are #defines in the legacy impl, which is why they are outside any namespace",
+      "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c278a7_ce155f9a",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-17T07:37:55Z",
+      "side": 1,
+      "message": "do we need the if(false), isn\u0027t ignore_result a noop too?\n\ndo we need to ignore_result the other params too? if not, why do we need to ignore_result cat/name?",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
