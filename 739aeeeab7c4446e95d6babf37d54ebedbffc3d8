@@ -152,6 +152,30 @@
       "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74552789_dfd1e48c",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-17T11:29:31Z",
+      "side": 1,
+      "message": "The short answer is that V8 doesn\u0027t have any such cases, so it\u0027s not an issue right now :) Also, if something like that exists in real code, we should fix it because it means those arguments get computed even if tracing is disabled. (If they\u0027re also used for something else besides tracing, then we won\u0027t get the warning in the first place.)",
+      "parentUuid": "af91f6bb_58790b92",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
