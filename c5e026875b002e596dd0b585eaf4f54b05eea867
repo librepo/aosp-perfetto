@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ed2fabf_faee4e4e",
+        "filename": "src/trace_processor/stack_profile_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T13:32:44Z",
+      "side": 1,
+      "message": "If these are really rows, all of these should be uint32_t instead of int64_t",
+      "range": {
+        "startLine": 173,
+        "startChar": 38,
+        "endLine": 173,
+        "endChar": 45
+      },
+      "revId": "c5e026875b002e596dd0b585eaf4f54b05eea867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e113e3_d127754a",
+        "filename": "src/trace_processor/stack_profile_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-17T13:32:44Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 181,
+        "startChar": 60,
+        "endLine": 181,
+        "endChar": 67
+      },
+      "revId": "c5e026875b002e596dd0b585eaf4f54b05eea867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
