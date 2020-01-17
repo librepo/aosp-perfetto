@@ -128,6 +128,30 @@
       "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af91f6bb_58790b92",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-17T11:16:43Z",
+      "side": 1,
+      "message": "How come we don\u0027t need ignore_result() it for the remaining args though?\n\nI mean, dynamically computed arg values for example, as in\n\nTracedValue v \u003d Compute();\nTRACE_EVENT1(\"cat\", \"name\", \"v\", v);",
+      "parentUuid": "3e55233a_690f5a8c",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
