@@ -32,8 +32,13 @@ namespace perfetto {
 // that data source's config.
 struct FtraceDataSourceConfig {
   FtraceDataSourceConfig(EventFilter _event_filter,
-                         CompactSchedConfig _compact_sched)
-      : event_filter(std::move(_event_filter)), compact_sched(_compact_sched) {}
+                         CompactSchedConfig _compact_sched,
+                         std::set<std::string> _atrace_apps,
+                         std::set<std::string> _atrace_categories)
+      : event_filter(std::move(_event_filter)),
+        compact_sched(_compact_sched),
+        atrace_apps(std::move(_atrace_apps)),
+        atrace_categories(std::move(_atrace_categories)) {}
 
   // The event filter allows to quickly check if a certain ftrace event with id
   // x is enabled for this data source.
@@ -41,6 +46,9 @@ struct FtraceDataSourceConfig {
 
   // Configuration of the optional compact encoding of scheduling events.
   const CompactSchedConfig compact_sched;
+
+  std::set<std::string> atrace_apps;
+  std::set<std::string> atrace_categories;
 };
 
 // Ftrace is a bunch of globally modifiable persistent state.
@@ -103,11 +111,16 @@ class FtraceConfigMuxer {
   }
 
  private:
+  static bool StartAtrace(const std::set<std::string>& apps,
+                          const std::set<std::string>& categories);
+
   struct FtraceState {
     EventFilter ftrace_events;
+    std::set<std::string> atrace_apps;
+    std::set<std::string> atrace_categories;
+    size_t cpu_buffer_size_pages = 0;
     bool tracing_on = false;
     bool atrace_on = false;
-    size_t cpu_buffer_size_pages = 0;
   };
 
   FtraceConfigMuxer(const FtraceConfigMuxer&) = delete;
