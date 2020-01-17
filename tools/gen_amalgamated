@@ -117,6 +117,7 @@ system_library_map = {
 # ----------------------------------------------------------------------------
 
 tool_name = os.path.basename(__file__)
+project_root = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 preamble = """// Copyright (C) 2019 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -141,6 +142,12 @@ def apply_blacklist(blacklist, items):
 
 def apply_whitelist(whitelist, items):
   return [item for item in items if re.match(whitelist, item)]
+
+
+def normalize_path(path):
+  path = os.path.relpath(path, project_root)
+  path = re.sub(r'^out/[^/]+/', '', path)
+  return path
 
 
 class Error(Exception):
@@ -332,7 +339,7 @@ class AmalgamatedProject(object):
         if not rel_path in allowed_files:
           return
         with open(full_path) as f:
-          self.source.append('// %s begin header: %s' % (tool_name, rel_path))
+          self.source.append('// begin header: %s' % normalize_path(rel_path))
           self.source.extend(
               self._process_source_includes(include_dirs, allowed_files, f))
         return
@@ -368,7 +375,7 @@ class AmalgamatedProject(object):
       full_path = os.path.join(gn_utils.repo_root(), include_dir, header_name)
       if os.path.exists(full_path):
         with open(full_path) as f:
-          self.header.append('// %s begin header: %s' % (tool_name, full_path))
+          self.header.append('// begin header: %s' % normalize_path(full_path))
           self.header.extend(self._process_header_includes(include_dirs, f))
         return
     if self._compute_deps_only:
@@ -387,7 +394,7 @@ class AmalgamatedProject(object):
         return
       raise Error('Header file %s not found' % header_name)
     with open(full_path) as f:
-      self.header.append('// %s begin header: %s' % (tool_name, header_name))
+      self.header.append('// begin header: %s' % normalize_path(header_name))
       try:
         self.header.extend(self._process_header_includes(include_dirs, f))
       except Error as e:
