@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aad32cf9_65ed6f93",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-01-17T00:04:56Z",
+      "side": 1,
+      "message": "I think the length of build ids are different in different platforms. On Win / Android it should 40.\nCan we test if it\u0027s chrome trace, or check if all characters are hex in the string?",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "ff596b4eabede0f117918ab21d6f0f854cdd13db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
