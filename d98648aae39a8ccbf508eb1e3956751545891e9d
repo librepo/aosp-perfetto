@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79d58b0a_e4508bd4",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-17T11:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7c5464_9a0da969",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "d98648aae39a8ccbf508eb1e3956751545891e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68f8b617_5add19bb",
         "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "d98648aae39a8ccbf508eb1e3956751545891e9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187a7e2b_4ff00ff0",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-17T11:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f8b617_5add19bb",
+      "range": {
+        "startLine": 224,
+        "startChar": 24,
+        "endLine": 224,
+        "endChar": 38
+      },
+      "revId": "d98648aae39a8ccbf508eb1e3956751545891e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
