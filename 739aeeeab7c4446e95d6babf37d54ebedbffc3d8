@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a58586f4_ae23722d",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-17T11:11:38Z",
+      "side": 1,
+      "message": "The idea is that you proxy your tracing.h include through one header of your own. You kind of need to that anyway since you have the declare your tracing categories in a single place, and this fits pretty naturally in with that.\n\nIn the case of V8 \u0026 Chrome, each one will have its own single place where tracing.h is included from.",
+      "parentUuid": "b5b9abe0_9892fcdb",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "558d4bad_5236bd26",
         "filename": "include/perfetto/tracing/track_event_legacy.h",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6944e94e_03b0474d",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-17T11:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558d4bad_5236bd26",
+      "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e55233a_690f5a8c",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-17T11:11:38Z",
+      "side": 1,
+      "message": "ignore_result() is still a function call, which could cause us to evaluate its arguments even though the result isn\u0027t used for anything.\n\nWe need to ignore |cat| and |name| specifically because there are some places in v8 (and probably Chrome too) that otherwise result in an unused variable warning (e.g., dynamically computed trace point names).\n\nThis was a bit fiddly and I wasn\u0027t able to find a simpler form. Other contenders:\n\n1. if (false) { ignore_result(...); }        \u003d\u003e can\u0027t be followed by a semicolon\n2. do { ignore_result(...); } while(false)   \u003d\u003e still evaluates function arguments\n3. while (false) { ignore_result(...); }     \u003d\u003e also can\u0027t be followed by a semicolon\n\nI don\u0027t mind the current form too much, especially since we\u0027ll eventually route all the callers to the real implementation.",
+      "parentUuid": "32c278a7_ce155f9a",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "739aeeeab7c4446e95d6babf37d54ebedbffc3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
