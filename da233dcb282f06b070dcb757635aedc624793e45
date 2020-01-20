@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b431665c_ecc7c355",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T18:40:22Z",
+      "side": 1,
+      "message": "You should just do symbols_tbl.Filter(symbols_tbl.symbol_set_id().eq(*symbol_set_id)) to give you a table with exactly the rows matching that constraint",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "revId": "da233dcb282f06b070dcb757635aedc624793e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb87682d_573a999a",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T18:40:22Z",
+      "side": 1,
+      "message": "merged_callsite_to_table_idx?",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 53
+      },
+      "revId": "da233dcb282f06b070dcb757635aedc624793e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c8a421_abfe60c1",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T18:40:22Z",
+      "side": 1,
+      "message": "Should we change parent_id to actually be a base::Optional\u003cuint32_t\u003e in that case?",
+      "range": {
+        "startLine": 112,
+        "startChar": 59,
+        "endLine": 112,
+        "endChar": 68
+      },
+      "revId": "da233dcb282f06b070dcb757635aedc624793e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0faa9fc_96ddeee2",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T18:40:22Z",
+      "side": 1,
+      "message": "callsites_tbl.parent_id()[parent_idx].value",
+      "range": {
+        "startLine": 136,
+        "startChar": 24,
+        "endLine": 136,
+        "endChar": 34
+      },
+      "revId": "da233dcb282f06b070dcb757635aedc624793e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a93f5ec_b0ae6d6c",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T18:40:22Z",
+      "side": 1,
+      "message": "If you\u0027re going to filter multiple rows, you should use allocation_tbl.Filter instead of doing this manually. It will be a lot clearer what\u0027s going on.",
+      "range": {
+        "startLine": 148,
+        "startChar": 53,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "da233dcb282f06b070dcb757635aedc624793e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "585b51b7_a3054bc1",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T18:40:22Z",
+      "side": 1,
+      "message": "Pull this out?",
+      "range": {
+        "startLine": 178,
+        "startChar": 13,
+        "endLine": 178,
+        "endChar": 41
+      },
+      "revId": "da233dcb282f06b070dcb757635aedc624793e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d480af_49d05512",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T18:40:22Z",
+      "side": 1,
+      "message": "Memoize this to save the double lookup?",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 29
+      },
+      "revId": "da233dcb282f06b070dcb757635aedc624793e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c66c1d26_acb3009d",
+        "filename": "src/trace_processor/sqlite_experimental_flamegraph_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T18:40:22Z",
+      "side": 1,
+      "message": "Remove this todo?",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 65
+      },
+      "revId": "da233dcb282f06b070dcb757635aedc624793e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
