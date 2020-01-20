@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef8c2589_1cb25493",
+        "filename": "src/tracing/tracing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-20T17:03:47Z",
+      "side": 1,
+      "message": "How about computing a hash so we don\u0027t need to copy or compare anything?\n\nbase::Hash hash;\nhash.Update(\u0026args, sizeof(args));\ninit_args_hash \u003d hash.digest();\n...",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "e5a42479aa1fcceca1cd26c4ba80b53934895e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "841f12fe_79aff70b",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-20T17:03:47Z",
+      "side": 1,
+      "message": "TODO to bring the DCHECK back once Chrome stops calling this directly?",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "e5a42479aa1fcceca1cd26c4ba80b53934895e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
