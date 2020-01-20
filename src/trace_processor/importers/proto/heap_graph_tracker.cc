@@ -196,8 +196,8 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
 }
 
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
-HeapGraphTracker::BuildFlamegraph(const UniquePid current_upid,
-                                  const int64_t current_ts) {
+HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
+                                  const UniquePid current_upid) {
   auto it = walkers_.find(std::make_pair(current_upid, current_ts));
   if (it == walkers_.end())
     return nullptr;
