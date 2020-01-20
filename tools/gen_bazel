@@ -165,7 +165,10 @@ class BazelLabel(object):
         continue
       res += '    %s = ' % k
       if isinstance(v, basestring):
-        res += '"%s",\n' % v
+        if v.startswith('PERFETTO_CONFIG.'):
+          res += '%s,\n' % v
+        else:
+          res += '"%s",\n' % v
       elif isinstance(v, bool):
         res += '%s,\n' % v
       elif isinstance(v, list):
@@ -198,7 +201,7 @@ class BazelLabel(object):
 
 
 # Public visibility for targets in Bazel.
-PUBLIC_VISIBILITY = ['//visibility:public']
+PUBLIC_VISIBILITY = 'PERFETTO_CONFIG.public_visibility'
 
 
 def get_bazel_label_name(gn_name):
@@ -280,7 +283,7 @@ def gen_proto_labels(target):
   if target.name in proto_targets:
     sources_label.visibility = PUBLIC_VISIBILITY
   else:
-    sources_label.visibility = ['PERFETTO_CONFIG.proto_library_visibility']
+    sources_label.visibility = 'PERFETTO_CONFIG.proto_library_visibility'
 
   return [plugin_label, sources_label]
 
