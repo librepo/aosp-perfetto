@@ -57,7 +57,8 @@ TrackRegistry::~TrackRegistry() = default;
 
 // static
 void TrackRegistry::InitializeInstance() {
-  PERFETTO_DCHECK(!instance_);
+  if (instance_)
+    return;
   instance_ = new TrackRegistry();
   Track::process_uuid = static_cast<uint64_t>(base::Uuidv4().lsb());
 }

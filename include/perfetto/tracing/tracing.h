@@ -75,6 +75,14 @@ struct TracingInitArgs {
   // Must be one of [4, 8, 16, 32].
   uint32_t shmem_page_size_hint_kb = 0;
 
+  bool operator==(const TracingInitArgs& other) const {
+    return std::tie(backends, custom_backend, platform, shmem_size_hint_kb,
+                    shmem_page_size_hint_kb, dcheck_is_on_) ==
+           std::tie(other.backends, other.custom_backend, other.platform,
+                    other.shmem_size_hint_kb, other.shmem_page_size_hint_kb,
+                    other.dcheck_is_on_);
+  }
+
  protected:
   friend class Tracing;
   bool dcheck_is_on_ = PERFETTO_DCHECK_IS_ON();
