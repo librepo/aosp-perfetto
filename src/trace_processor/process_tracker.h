@@ -62,6 +62,9 @@ class ProcessTracker {
   // Returns the thread utid (or creates a new entry if not present)
   UniqueTid GetOrCreateThread(uint32_t tid);
 
+  // Returns whether a thread is considered alive by the process tracker.
+  bool IsThreadAlive(UniqueTid utid);
+
   // Called when a sched switch event is seen in the trace. Retrieves the
   // UniqueTid that matches the tid or assigns a new UniqueTid and stores
   // the thread_name_id.
@@ -126,6 +129,12 @@ class ProcessTracker {
   void AssociateThreads(UniqueTid, UniqueTid);
 
  private:
+  // Returns the utid of a thread having |tid| and |pid| as the parent process.
+  // pid == base::nullopt matches all processes.
+  // Returns base::nullopt if such a thread doesn't exist.
+  base::Optional<uint32_t> GetThreadOrNull(uint32_t tid,
+                                           base::Optional<uint32_t> pid);
+
   // Called whenever we discover that the passed thread belongs to the passed
   // process. The |pending_assocs_| vector is scanned to see if there are any
   // other threads associated to the passed thread.
