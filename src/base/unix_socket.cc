@@ -466,8 +466,13 @@ std::unique_ptr<UnixSocket> UnixSocket::Connect(const std::string& socket_name,
                                                 SockFamily sock_family,
                                                 SockType sock_type) {
   std::unique_ptr<UnixSocket> sock(
-      new UnixSocket(event_listener, task_runner, sock_family, sock_type));
+      new UnixSocket(event_listener, task_runner, sock_family, sock_type,
+                     /* add_file_descriptor_watch = */ false));
   sock->DoConnect(socket_name);
+  // Only add the descriptor if DoConnect() succeeded.
+  if (sock->state_ == State::kConnecting || sock->state_ == State::kConnected) {
+    sock->AddFileDescriptorWatch();
+  }
   return sock;
 }
 
@@ -486,20 +491,23 @@ std::unique_ptr<UnixSocket> UnixSocket::AdoptConnected(
 UnixSocket::UnixSocket(EventListener* event_listener,
                        TaskRunner* task_runner,
                        SockFamily sock_family,
-                       SockType sock_type)
+                       SockType sock_type,
+                       bool add_file_descriptor_watch)
     : UnixSocket(event_listener,
                  task_runner,
                  ScopedFile(),
                  State::kDisconnected,
                  sock_family,
-                 sock_type) {}
+                 sock_type,
+                 add_file_descriptor_watch) {}
 
 UnixSocket::UnixSocket(EventListener* event_listener,
                        TaskRunner* task_runner,
                        ScopedFile adopt_fd,
                        State adopt_state,
                        SockFamily sock_family,
-                       SockType sock_type)
+                       SockType sock_type,
+                       bool add_file_descriptor_watch)
     : event_listener_(event_listener),
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
@@ -541,12 +549,9 @@ UnixSocket::UnixSocket(EventListener* event_listener,
 
   sock_raw_.SetBlocking(false);
 
-  WeakPtr<UnixSocket> weak_ptr = weak_ptr_factory_.GetWeakPtr();
-
-  task_runner_->AddFileDescriptorWatch(sock_raw_.fd(), [weak_ptr] {
-    if (weak_ptr)
-      weak_ptr->OnEvent();
-  });
+  if (add_file_descriptor_watch) {
+    AddFileDescriptorWatch();
+  }
 }
 
 UnixSocket::~UnixSocket() {
@@ -558,7 +563,7 @@ UnixSocketRaw UnixSocket::ReleaseSocket() {
   // This will invalidate any pending calls to OnEvent.
   state_ = State::kDisconnected;
   if (sock_raw_)
-    task_runner_->RemoveFileDescriptorWatch(sock_raw_.fd());
+    RemoveFileDescriptorWatch();
 
   return std::move(sock_raw_);
 }
@@ -729,7 +734,7 @@ void UnixSocket::Shutdown(bool notify) {
   }
 
   if (sock_raw_) {
-    task_runner_->RemoveFileDescriptorWatch(sock_raw_.fd());
+    RemoveFileDescriptorWatch();
     sock_raw_.Shutdown();
   }
   state_ = State::kDisconnected;
@@ -775,6 +780,22 @@ void UnixSocket::NotifyConnectionState(bool success) {
     if (weak_ptr)
       weak_ptr->event_listener_->OnConnect(weak_ptr.get(), success);
   });
+}
+
+void UnixSocket::AddFileDescriptorWatch() {
+  added_file_descriptor_watch_ = true;
+  WeakPtr<UnixSocket> weak_ptr = weak_ptr_factory_.GetWeakPtr();
+  task_runner_->AddFileDescriptorWatch(sock_raw_.fd(), [weak_ptr] {
+    if (weak_ptr)
+      weak_ptr->OnEvent();
+  });
+}
+
+void UnixSocket::RemoveFileDescriptorWatch() {
+  if (!added_file_descriptor_watch_) {
+    return;
+  }
+  task_runner_->RemoveFileDescriptorWatch(sock_raw_.fd());
 }
 
 UnixSocket::EventListener::~EventListener() {}

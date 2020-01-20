@@ -313,13 +313,18 @@ class UnixSocket {
   UnixSocketRaw ReleaseSocket();
 
  private:
-  UnixSocket(EventListener*, TaskRunner*, SockFamily, SockType);
+  UnixSocket(EventListener*,
+             TaskRunner*,
+             SockFamily,
+             SockType,
+             bool add_file_descriptor_watch = true);
   UnixSocket(EventListener*,
              TaskRunner*,
              ScopedFile,
              State,
              SockFamily,
-             SockType);
+             SockType,
+             bool add_file_descriptor_watch = true);
 
   // Called once by the corresponding public static factory methods.
   void DoConnect(const std::string& socket_name);
@@ -328,8 +333,12 @@ class UnixSocket {
   void OnEvent();
   void NotifyConnectionState(bool success);
 
+  void AddFileDescriptorWatch();
+  void RemoveFileDescriptorWatch();
+
   UnixSocketRaw sock_raw_;
   State state_ = State::kDisconnected;
+  bool added_file_descriptor_watch_ = false;
   int last_error_ = 0;
   uid_t peer_uid_ = kInvalidUid;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
