@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9504ac5_f1df36d4",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-20T21:47:50Z",
+      "side": 1,
+      "message": "I\u0027add to the comment:\n# See comment in XXX for the reason why.",
+      "range": {
+        "startLine": 143,
+        "startChar": 47,
+        "endLine": 143,
+        "endChar": 48
+      },
+      "revId": "df44e20f98723ab1c0f631c43dcb6c1f2496a3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
