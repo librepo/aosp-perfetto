@@ -231,13 +231,6 @@ if (build_with_chromium) {
   component("libperfetto") {
     public_configs = [ "gn:public_config" ]
     deps = [
-      "src/trace_processor:export_json",
-      "src/trace_processor:storage_minimal",
-      "src/tracing",
-    ]
-    configs -= [ "//build/config/compiler:chromium_code" ]
-    configs += [ "//build/config/compiler:no_chromium_code" ]
-    public_deps = [
       "include/perfetto/ext/trace_processor:export_json",
       "include/perfetto/ext/tracing/core",
       "include/perfetto/trace_processor:storage",
@@ -247,7 +240,12 @@ if (build_with_chromium) {
       "protos/perfetto/trace/interned_data:zero",
       "protos/perfetto/trace/profiling:zero",
       "protos/perfetto/trace/track_event:zero",
+      "src/trace_processor:export_json",
+      "src/trace_processor:storage_minimal",
+      "src/tracing",
     ]
+    configs -= [ "//build/config/compiler:chromium_code" ]
+    configs += [ "//build/config/compiler:no_chromium_code" ]
   }
   component("libtrace_processor") {
     public_configs = [ "gn:public_config" ]
