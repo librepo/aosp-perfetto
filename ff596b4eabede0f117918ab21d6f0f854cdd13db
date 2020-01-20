@@ -142,6 +142,29 @@
       "revId": "ff596b4eabede0f117918ab21d6f0f854cdd13db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "718ad799_3af30baa",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-20T11:42:05Z",
+      "side": 1,
+      "message": "Add TODO and tracking bug to remove this workaround.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 77
+      },
+      "revId": "ff596b4eabede0f117918ab21d6f0f854cdd13db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
