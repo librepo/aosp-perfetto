@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "979daf68_903df91b",
+        "filename": "src/tracing/tracing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-20T21:50:02Z",
+      "side": 1,
+      "message": "I thought the same initialy. But then the problem is that uninitialized bytes (e.g. paddiing between struct fields inserted for alignment) will bite us",
+      "parentUuid": "ef8c2589_1cb25493",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "e5a42479aa1fcceca1cd26c4ba80b53934895e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "841f12fe_79aff70b",
         "filename": "src/tracing/track.cc",
         "patchSetId": 2
