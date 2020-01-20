@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04bd72a_33430a9d",
+        "filename": "src/trace_processor/sqlite_experimental_flamegraph_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-20T16:24:19Z",
+      "side": 1,
+      "message": "Can it happen that this does not find anything? Or is this conditioned on the BestIndex below? Can you add a comment?",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "14a8e9279700e9bb5e23538785edcdaf6ec89d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86dcdb4_8668f86f",
+        "filename": "src/trace_processor/sqlite_experimental_flamegraph_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-20T16:24:19Z",
+      "side": 1,
+      "message": "Can it happen that this does not find anything?",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "14a8e9279700e9bb5e23538785edcdaf6ec89d4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
