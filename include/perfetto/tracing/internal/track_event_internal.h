@@ -105,7 +105,7 @@ class TrackEventInternal {
                                  const char* name,
                                  T&& value) {
     auto annotation = AddDebugAnnotation(event_ctx, name);
-    WriteDebugAnnotation(annotation, value);
+    WriteDebugAnnotation(annotation, std::move(value));
   }
 
   // If the given track hasn't been seen by the trace writer yet, write a
