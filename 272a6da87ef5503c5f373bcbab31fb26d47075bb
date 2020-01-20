@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41218daf_fd8b3d6d",
+        "filename": "bazel/standalone/perfetto_cfg.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-20T18:29:09Z",
+      "side": 1,
+      "message": "is this necessary? this is going to be a breaking change for gapid (even if easy to solve)",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "272a6da87ef5503c5f373bcbab31fb26d47075bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
