@@ -255,6 +255,30 @@ class NewVersionNotification implements m.ClassComponent {
   }
 }
 
+
+class HelpPanningNotification implements m.ClassComponent {
+  view() {
+    if (!globals.frontendLocalState.showHint ||
+        globals.frontendLocalState.selectedArea.area === undefined) {
+      return;
+    }
+    return m(
+        '.helpful-hint',
+        m('.hint-text',
+          'Are you trying to pan? Use the WASD keys or hold shift to click ' +
+              'and drag. Press \'?\' for more help.'),
+        m('button.hint-dismiss-button',
+          {
+            onclick: () => {
+              globals.frontendLocalState.showHint = false;
+              globals.rafScheduler.scheduleFullRedraw();
+            }
+          },
+          'Dismiss'),
+    );
+  }
+}
+
 export class Topbar implements m.ClassComponent {
   view() {
     return m(
@@ -262,6 +286,7 @@ export class Topbar implements m.ClassComponent {
         globals.frontendLocalState.newVersionAvailable ?
             m(NewVersionNotification) :
             m(Omnibox),
-        m(Progress));
+        m(Progress),
+        m(HelpPanningNotification));
   }
 }

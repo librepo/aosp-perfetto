@@ -99,6 +99,7 @@ export class FrontendLocalState {
   showNotePreview = false;
   localOnlyMode = false;
   sidebarVisible = true;
+  showHint = true;
   // This is used to calculate the tracks within a Y range for area selection.
   areaY: Range = {};
   visibleTracks = new Set<string>();

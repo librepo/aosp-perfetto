@@ -126,6 +126,7 @@ export class PanAndZoomHandler {
     let prevX = -1;
     let dragStartX = -1;
     let dragStartY = -1;
+    let firstDragDone = false;
     let edit = false;
     new DragGestureHandler(
         this.element,
@@ -138,6 +139,9 @@ export class PanAndZoomHandler {
           prevX = x;
         },
         (x, y) => {
+          if (globals.frontendLocalState.showHint && firstDragDone) {
+            globals.frontendLocalState.showHint = false;
+          }
           prevX = x;
           dragStartX = x;
           dragStartY = y;
@@ -155,6 +159,7 @@ export class PanAndZoomHandler {
           this.element.style.cursor = this.shiftDown ? PAN_CURSOR : DRAG_CURSOR;
           dragStartX = -1;
           dragStartY = -1;
+          if (!firstDragDone) firstDragDone = true;
         });
   }
 
