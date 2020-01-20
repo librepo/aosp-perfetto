@@ -111,6 +111,30 @@
       "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c4b688c_e43bf731",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-20T16:06:05Z",
+      "side": 0,
+      "message": "I think Primiano means to land it and figure out if anything breaks after landing.",
+      "parentUuid": "42d31853_11f77359",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "64ee7cee386b37e9e14982b2f4ce68e4698cd497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
