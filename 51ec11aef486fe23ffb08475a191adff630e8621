@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfbb0423_66d71c85",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-21T10:39:31Z",
+      "side": 1,
+      "message": "nit: for consistency with surrounding code, I\u0027d do c !\u003d \u0027\\0\u0027",
+      "range": {
+        "startLine": 157,
+        "startChar": 24,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "51ec11aef486fe23ffb08475a191adff630e8621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
