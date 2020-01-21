@@ -93,6 +93,30 @@
       "revId": "e68b69b50734f6aed8f8cf0c492db9f394a0dfc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2721683_29577944",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-21T16:29:28Z",
+      "side": 1,
+      "message": "I\u0027ll call it done and can change in a later CL if necessary :)",
+      "parentUuid": "00790eb1_0a2e30ba",
+      "range": {
+        "startLine": 274,
+        "startChar": 36,
+        "endLine": 274,
+        "endChar": 56
+      },
+      "revId": "e68b69b50734f6aed8f8cf0c492db9f394a0dfc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
