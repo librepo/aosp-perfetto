@@ -34,6 +34,24 @@
       "revId": "fe0d4f7ac3b0717cfa73d5b957c5e502b449674a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79f335dc_97067271",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-21T09:40:54Z",
+      "side": 1,
+      "message": "That one merged, so this needs rebasing now (reopening comment since there\u0027s no merge conflict that our tooling would pick up on).",
+      "parentUuid": "b4297d90_a9cbcea4",
+      "revId": "fe0d4f7ac3b0717cfa73d5b957c5e502b449674a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
