@@ -715,12 +715,22 @@ void FtraceParser::ParseTaskNewTask(int64_t ts,
   // task_newtask is raised both in the case of a new process creation (fork()
   // family) and thread creation (clone(CLONE_THREAD, ...)).
   static const uint32_t kCloneThread = 0x00010000;  // From kernel's sched.h.
+  static const uint32_t kCloneVm = 0x00000100;      // From kernel's sched.h.
+  static const uint32_t kCloneVfork = 0x00004000;   // From kernel's sched.h.
 
   // If the process is a fork, start a new process except if the source tid is
   // kthreadd in which case just make it a new thread associated with kthreadd.
   if ((clone_flags & kCloneThread) == 0 && source_tid != kKthreaddPid) {
     // This is a plain-old fork() or equivalent.
     proc_tracker->StartNewProcess(ts, source_tid, new_tid, new_comm);
+
+    // If we have CLONE_VM and CLONE_VFORK set, we need to inform the rss
+    // stat tracker to make sure that we get accurate tracking before exec.
+    // TODO(lalitm): figure out if this flag is relevant to kthreadd as well.
+    if ((clone_flags & kCloneVm) != 0 && (clone_flags & kCloneVfork) != 0) {
+      UniqueTid source_utid = proc_tracker->GetOrCreateThread(source_tid);
+      rss_stat_tracker_.OnVmVforkClone(source_utid);
+    }
     return;
   }
 

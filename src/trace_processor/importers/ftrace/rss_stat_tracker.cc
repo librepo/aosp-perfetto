@@ -66,27 +66,90 @@ void RssStatTracker::ParseRssStat(int64_t ts, uint32_t pid, ConstBytes blob) {
   }
 }
 
+void RssStatTracker::OnVmVforkClone(UniqueTid parent) {
+  using ValueType = decltype(mm_id_to_thead_)::value_type;
+
+  // This code assumes that a multithreaded process is not vm vfork cloning (as
+  // that process would be quite badly behaved). If we find that this happens in
+  // practice down the line, we should change this code to update the state of
+  // any threads also sharing the process of this utid.
+  auto fn = [parent](const ValueType& v) { return v.second.utid == parent; };
+  auto it = std::find_if(mm_id_to_thead_.begin(), mm_id_to_thead_.end(), fn);
+  if (it == mm_id_to_thead_.end())
+    return;
+
+  it->second.in_vm_vfork_clone = true;
+}
+
 base::Optional<UniqueTid> RssStatTracker::FindUtidForMmId(int64_t mm_id,
                                                           bool is_curr,
                                                           uint32_t pid) {
-  auto it = mm_id_to_utid_.find(mm_id);
+  auto it = mm_id_to_thead_.find(mm_id);
+
+  // If |is_curr| is false, this means |pid| is changing the mm of another
+  // process. Lookup the thread last modifying this mm struct to find whose mm
+  // struct is actually being changed.
   if (!is_curr) {
-    return it == mm_id_to_utid_.end() ? base::nullopt
-                                      : base::make_optional(it->second);
+    return it == mm_id_to_thead_.end() ? base::nullopt
+                                       : base::make_optional(it->second.utid);
   }
 
+  // If |is_curr| is true, that means the |pid| is changing its own mm struct.
+  // However, since in Linux, mm structs can be shared between processes in
+  // some cases, this codepath is more subtle than it appears.
+  //
+  // Processes can share mm structs for example when forking with CLONE_VM
+  // and CLONE_VFORK set. In this case, the child process would emit rss
+  // stat events with |is_curr| set to true even though this mm will not
+  // belong to them for long.
+  //
+  // To deal with this situation, we plumb through fork events when these flags
+  // are set to prevent overwriting the stored utid. That means we keep storing
+  // the utid of the parent process and return that utid even though |is_curr|
+  // is true for the child process.
+
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  if (it != mm_id_to_utid_.end() && it->second != utid) {
-    // Since both of these structs have the same mm hash and both say that
-    // the mm hash is for the current project, we can assume they belong to
-    // the same process so we can associate them together.
-    // TODO(lalitm): investigate if it's possible for mm_id to be reused
-    // between different processes if we have pid reuse and get unlucky. If
-    // so, we'll need to do some more careful tracking here.
-    context_->process_tracker->AssociateThreads(it->second, utid);
+
+  // If we haven't seen this mm_id before, just store a link between this mm
+  // id and the thread and return the utid.
+  if (it == mm_id_to_thead_.end()) {
+    mm_id_to_thead_.emplace(mm_id, ThreadState{utid, false});
+    return utid;
   }
-  mm_id_to_utid_[mm_id] = utid;
-  return utid;
+
+  // If the utid matches the one in the state, we can't be in the middle of
+  // a vm vfork clone (as that would have suspended ourselves) so reset the flag
+  // and return.
+  ThreadState* state = &it->second;
+  if (state->utid == utid) {
+    state->in_vm_vfork_clone = false;
+    return utid;
+  }
+
+  // If we're not in the middle of a vm vfork clone, it's always safe to
+  // overwrite the state with the current thread.
+  if (!state->in_vm_vfork_clone) {
+    state->utid = utid;
+    return utid;
+  }
+
+  // If we've got to this point, we are in the middle of a vm vfork clone,
+  // is_curr is true and the state's utid doesn't match the event's utid. This
+  // likely means that the vforked child process is emitting an event for its
+  // parent's mm.
+
+  // Sanity check that the process in the state is alive. If it's not alive,
+  // that would mean that the process died in the middle of a vm vfork clone
+  // which would be highly unexpected.
+  if (!context_->process_tracker->IsThreadAlive(state->utid)) {
+    state->utid = utid;
+    context_->storage->IncrementStats(stats::rss_stat_process_dead_in_vmfork);
+    return utid;
+  }
+
+  // Return the state's utid as this is the child vmfork process emitting an
+  // event on behalf of its parent.
+  return state->utid;
 }
 
 }  // namespace trace_processor
