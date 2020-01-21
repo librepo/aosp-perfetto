@@ -22,6 +22,7 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <iterator>
 
 #include "perfetto/ext/base/utils.h"
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
@@ -65,6 +66,26 @@ std::pair<std::string, std::string> EventToStringGroupAndName(
     return std::make_pair("", event);
   return std::make_pair(event.substr(0, slash_pos),
                         event.substr(slash_pos + 1));
+}
+
+void UnionInPlace(const std::vector<std::string>& a,
+                  std::vector<std::string>* out) {
+  PERFETTO_DCHECK(std::is_sorted(a.begin(), a.end()));
+  PERFETTO_DCHECK(std::is_sorted(out->begin(), out->end()));
+  std::vector<std::string> v;
+  std::set_union(a.begin(), a.end(), out->begin(), out->end(),
+                 std::back_inserter(v));
+  *out = std::move(v);
+}
+
+void IntersectInPlace(const std::vector<std::string>& a,
+                      std::vector<std::string>* out) {
+  PERFETTO_DCHECK(std::is_sorted(a.begin(), a.end()));
+  PERFETTO_DCHECK(std::is_sorted(out->begin(), out->end()));
+  std::vector<std::string> v;
+  std::set_intersection(a.begin(), a.end(), out->begin(), out->end(),
+                        std::back_inserter(v));
+  *out = std::move(v);
 }
 
 }  // namespace
@@ -453,10 +474,16 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
   auto compact_sched =
       CreateCompactSchedConfig(request, table_->compact_sched_format());
 
-  FtraceConfigId id = ++last_id_;
-  ds_configs_.emplace(std::piecewise_construct, std::forward_as_tuple(id),
-                      std::forward_as_tuple(std::move(filter), compact_sched));
+  std::vector<std::string> apps(request.atrace_apps());
+  std::sort(apps.begin(), apps.end());
+  std::vector<std::string> categories(request.atrace_categories());
+  std::sort(categories.begin(), categories.end());
 
+  FtraceConfigId id = ++last_id_;
+  ds_configs_.emplace(
+      std::piecewise_construct, std::forward_as_tuple(id),
+      std::forward_as_tuple(std::move(filter), compact_sched, std::move(apps),
+                            std::move(categories)));
   return id;
 }
 
@@ -487,8 +514,13 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
   if (!config_id || !ds_configs_.erase(config_id))
     return false;
   EventFilter expected_ftrace_events;
-  for (const auto& ds_config : ds_configs_) {
-    expected_ftrace_events.EnableEventsFrom(ds_config.second.event_filter);
+  std::vector<std::string> expected_apps;
+  std::vector<std::string> expected_categories;
+  for (const auto& id_config : ds_configs_) {
+    const perfetto::FtraceDataSourceConfig& config = id_config.second;
+    expected_ftrace_events.EnableEventsFrom(config.event_filter);
+    UnionInPlace(config.atrace_apps, &expected_apps);
+    UnionInPlace(config.atrace_categories, &expected_categories);
   }
 
   // Disable any events that are currently enabled, but are not in any configs
@@ -503,6 +535,11 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
     if (ftrace_->DisableEvent(event->group, event->name))
       current_state_.ftrace_events.DisableEvent(event->ftrace_event_id);
   }
+
+  // Forget about any atrace_apps/atrace_categories that are currently enabled,
+  // but are not in any configs anymore.
+  IntersectInPlace(expected_apps, &current_state_.atrace_apps);
+  IntersectInPlace(expected_categories, &current_state_.atrace_categories);
 
   // If there aren't any more active configs, disable ftrace.
   auto active_it = active_configs_.find(config_id);
@@ -526,6 +563,12 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
     ftrace_->ClearTrace();
     if (current_state_.atrace_on)
       DisableAtrace();
+  } else if (current_state_.atrace_on) {
+    // Update atrace to remove the no longer wanted categories/apps. For
+    // some categories this won't disable them (e.g. categories that just
+    // enable ftrace events) for those there is nothing we can do till the
+    // last ftrace config is removed.
+    StartAtrace(current_state_.atrace_apps, current_state_.atrace_categories);
   }
 
   return true;
@@ -564,29 +607,54 @@ size_t FtraceConfigMuxer::GetPerCpuBufferSizePages() {
 }
 
 void FtraceConfigMuxer::UpdateAtrace(const FtraceConfig& request) {
+  // We want to avoid poisoning current_state_.atrace_{categories, apps}
+  // if for some reason these args make atrace unhappy so we stash the
+  // union into temps and only update current_state_ if we successfully
+  // run atrace.
+
+  std::vector<std::string> combined_categories = request.atrace_categories();
+  std::sort(combined_categories.begin(), combined_categories.end());
+  UnionInPlace(current_state_.atrace_categories, &combined_categories);
+
+  std::vector<std::string> combined_apps = request.atrace_apps();
+  std::sort(combined_apps.begin(), combined_apps.end());
+  UnionInPlace(current_state_.atrace_apps, &combined_apps);
+
+  if (StartAtrace(combined_apps, combined_categories)) {
+    current_state_.atrace_categories = combined_categories;
+    current_state_.atrace_apps = combined_apps;
+    current_state_.atrace_on = true;
+  }
+}
+
+// static
+bool FtraceConfigMuxer::StartAtrace(
+    const std::vector<std::string>& apps,
+    const std::vector<std::string>& categories) {
   PERFETTO_DLOG("Update atrace config...");
 
   std::vector<std::string> args;
   args.push_back("atrace");  // argv0 for exec()
   args.push_back("--async_start");
   args.push_back("--only_userspace");
-  for (const auto& category : request.atrace_categories())
+
+  for (const auto& category : categories)
     args.push_back(category);
-  if (!request.atrace_apps().empty()) {
+
+  if (!apps.empty()) {
     args.push_back("-a");
     std::string arg = "";
-    for (const auto& app : request.atrace_apps()) {
+    for (const auto& app : apps) {
       arg += app;
-      if (app != request.atrace_apps().back())
-        arg += ",";
+      arg += ",";
     }
+    arg.resize(arg.size() - 1);
     args.push_back(arg);
   }
 
-  if (RunAtrace(args))
-    current_state_.atrace_on = true;
-
-  PERFETTO_DLOG("...done");
+  bool result = RunAtrace(args);
+  PERFETTO_DLOG("...done (%s)", result ? "success" : "fail");
+  return result;
 }
 
 void FtraceConfigMuxer::DisableAtrace() {
