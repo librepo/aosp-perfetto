@@ -15,6 +15,7 @@
 import * as m from 'mithril';
 import {TimestampedAreaSelection} from 'src/common/state';
 
+import {searchSegment} from '../base/binary_search';
 import {assertExists, assertTrue} from '../base/logging';
 
 import {TOPBAR_HEIGHT, TRACK_SHELL_WIDTH} from './css_constants';
@@ -344,8 +345,52 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
       this.ctx.restore();
       panelYStart += panelHeight;
     }
+
+    this.drawTopLayerOnCanvas();
     const redrawDur = debugNow() - redrawStart;
     this.updatePerfStats(redrawDur, panels.length, totalOnCanvas);
+  }
+
+  // The panels each draw on the canvas but some details need to be drawn across
+  // the whole canvas rather than per panel.
+  private drawTopLayerOnCanvas() {
+    if (!this.ctx) return;
+    if (this.attrs.kind !== 'TRACKS') return;
+    const selection = globals.frontendLocalState.selectedArea;
+    const area = selection.area;
+    if (area === undefined ||
+        globals.frontendLocalState.areaY.start === undefined ||
+        globals.frontendLocalState.areaY.end === undefined ||
+        !globals.frontendLocalState.selecting) {
+      return;
+    }
+
+    this.ctx.save();
+    this.ctx.strokeStyle = 'rgba(52,69,150)';
+    this.ctx.lineWidth = 1;
+    const canvasYStart =
+        Math.floor(this.scrollTop - this.getCanvasOverdrawHeightPerSide());
+    this.ctx.translate(TRACK_SHELL_WIDTH, -canvasYStart);
+
+    const startX = globals.frontendLocalState.timeScale.timeToPx(area.startSec);
+    const endX = globals.frontendLocalState.timeScale.timeToPx(area.endSec);
+    const firstPanelY = this.panelPositions[0].y;
+
+    const allYPos = this.panelPositions.map(pos => {
+      return pos.y;
+    });
+    const snapStart = searchSegment(
+        allYPos, globals.frontendLocalState.areaY.start + TOPBAR_HEIGHT);
+    const snapEnd = searchSegment(
+        allYPos, globals.frontendLocalState.areaY.end + TOPBAR_HEIGHT);
+
+    // The areaY values are given from the top of the pan and zoom handler.
+    // To align with the current panel container we need the Y pos of the
+    // first panel and topbar height.
+    const startY = allYPos[snapStart[0]] - firstPanelY;
+    const endY = allYPos[snapEnd[1]] - firstPanelY;
+    this.ctx.strokeRect(startX, startY, endX - startX, endY - startY);
+    this.ctx.restore();
   }
 
   private updatePanelStats(
