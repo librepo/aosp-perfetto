@@ -35,6 +35,19 @@ using Inode = decltype(stat::st_ino);
 // Container for tracking miscellaneous information while parsing ftrace events,
 // scoped to an individual data source.
 struct FtraceMetadata {
+  struct KernelAddr {
+    KernelAddr(uint64_t addr_, uint32_t index_) : addr(addr_), index(index_) {}
+    uint64_t addr = 0;
+    uint32_t index = 0;
+
+    friend bool operator<(const KernelAddr& lhs, const KernelAddr& rhs) {
+      return lhs.addr < rhs.addr;
+    }
+    friend bool operator==(const KernelAddr& lhs, const KernelAddr& rhs) {
+      return lhs.addr == rhs.addr;
+    }
+  };
+
   FtraceMetadata() {
     // A sched_switch is 64 bytes, a page is 4096 bytes and we expect
     // 2 pid's per sched_switch. 4096/64*2=128. Give it a 2x margin.
@@ -42,6 +55,8 @@ struct FtraceMetadata {
 
     // We expect to see only a small number of task rename events.
     rename_pids.reserve(32);
+
+    kernel_addrs.reserve(256);
   }
 
   void AddDevice(BlockDeviceID device_id) {
@@ -85,11 +100,25 @@ struct FtraceMetadata {
     AddPid(pid);
   }
 
+  // Returns the index of the symbol (a monotonic counter, which is set when
+  // the symbol is inserted the first time).
+  uint32_t AddSymbolAddr(uint64_t addr) {
+    auto it_and_inserted = kernel_addrs.insert(KernelAddr(addr, 0));
+    // Deliberately prefer a branch here to always computing and passing
+    // size + 1 to the above.
+    if (it_and_inserted.second) {
+      const auto index = static_cast<uint32_t>(kernel_addrs.size() + 1);
+      it_and_inserted.first->index = index;
+    }
+    return it_and_inserted.first->index;
+  }
+
   void Clear() {
     inode_and_device.clear();
     rename_pids.clear();
     pids.clear();
     pids_cache.reset();
+    kernel_addrs.clear();
     FinishEvent();
   }
 
@@ -110,6 +139,7 @@ struct FtraceMetadata {
   base::FlatSet<InodeBlockPair> inode_and_device;
   base::FlatSet<int32_t> rename_pids;
   base::FlatSet<int32_t> pids;
+  base::FlatSet<KernelAddr> kernel_addrs;
 
   // This bitmap is a cache for |pids|. It speculates on the fact that on most
   // Android kernels, PID_MAX=32768. It saves ~1-2% cpu time on high load

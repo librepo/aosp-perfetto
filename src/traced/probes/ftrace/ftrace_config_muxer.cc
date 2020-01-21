@@ -455,7 +455,8 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
 
   FtraceConfigId id = ++last_id_;
   ds_configs_.emplace(std::piecewise_construct, std::forward_as_tuple(id),
-                      std::forward_as_tuple(std::move(filter), compact_sched));
+                      std::forward_as_tuple(std::move(filter), compact_sched,
+                                            request.symbolize_ksyms()));
 
   return id;
 }
