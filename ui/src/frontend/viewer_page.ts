@@ -219,6 +219,15 @@ class TraceViewer implements m.ClassComponent {
           frontendLocalState.areaY.end = currentY;
         }
         globals.rafScheduler.scheduleRedraw();
+      },
+      selectingStarted: () => {
+        globals.frontendLocalState.selecting = true;
+      },
+      selectingEnded: () => {
+        globals.frontendLocalState.selecting = false;
+        globals.frontendLocalState.areaY.start = undefined;
+        globals.frontendLocalState.areaY.end = undefined;
+        globals.rafScheduler.scheduleFullRedraw();
       }
     });
   }
