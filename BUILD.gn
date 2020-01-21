@@ -155,7 +155,9 @@ group("all") {
 # depending on other GN files.
 group("default") {
   testonly = true
-  deps = [ ":all" ]
+  deps = [
+    ":all",
+  ]
 }
 
 # +----------------------------------------------------------------------------+
@@ -164,7 +166,9 @@ group("default") {
 
 if (enable_perfetto_ui) {
   group("ui") {
-    deps = [ "ui" ]
+    deps = [
+      "ui",
+    ]
   }
 }
 
@@ -212,7 +216,9 @@ if (!build_with_chromium) {
       "src/tracing:client_api",
       "src/tracing:platform_posix",
     ]
-    sources = [ "include/perfetto/tracing.h" ]
+    sources = [
+      "include/perfetto/tracing.h",
+    ]
     assert_no_deps = [ "//gn:protobuf_lite" ]
   }
 }
@@ -242,12 +248,20 @@ if (build_with_chromium) {
       "protos/perfetto/trace/profiling:zero",
       "protos/perfetto/trace/track_event:zero",
     ]
+    if (enable_perfetto_ipc) {
+      deps += [ "src/tracing:ipc" ]
+      public_deps += [ "include/perfetto/ext/tracing/ipc:ipc" ]
+    }
   }
   component("libtrace_processor") {
     public_configs = [ "gn:public_config" ]
-    deps = [ "src/trace_processor:lib" ]
+    deps = [
+      "src/trace_processor:lib",
+    ]
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
-    public_deps = [ "include/perfetto/trace_processor" ]
+    public_deps = [
+      "include/perfetto/trace_processor",
+    ]
   }
 }
