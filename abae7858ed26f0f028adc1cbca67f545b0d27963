@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "64748437_4885fc1d",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aafeac22_2a79fc5c",
+      "range": {
+        "startLine": 63,
+        "startChar": 26,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "407ecd84_077f4487",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -59,6 +83,30 @@
       "writtenOn": "2020-01-16T19:16:49Z",
       "side": 1,
       "message": "Should we dcheck here that sym_type \u003d\u003d \u0027\\0\u0027?",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 42
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b92c6ee_377b2412",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "shouldn\u0027t happen right? the state switches once it\u0027s !\u003d0",
+      "parentUuid": "407ecd84_077f4487",
       "range": {
         "startLine": 93,
         "startChar": 22,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "266f84fc_be5cb37a",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0c4909_202d2159",
+      "range": {
+        "startLine": 109,
+        "startChar": 43,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77ff0bbb_c95b73ff",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "eee41df8_bb873d8c",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "if the strnig ends with traling _, you want to count one less, because when you re-join the act of re-join  will add another _ (see the test)",
+      "parentUuid": "77ff0bbb_c95b73ff",
+      "range": {
+        "startLine": 146,
+        "startChar": 20,
+        "endLine": 146,
+        "endChar": 25
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48e0370f_87eb871b",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -128,6 +224,30 @@
       "writtenOn": "2020-01-16T19:16:49Z",
       "side": 1,
       "message": "This directly conflicts with the comment above which suggests that null token is id 0.",
+      "range": {
+        "startLine": 174,
+        "startChar": 41,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cdf7244_a8dfcf08",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "It doesn\u0027t. This one just returns without addnig anything, which is what the comment above says (?)",
+      "parentUuid": "48e0370f_87eb871b",
       "range": {
         "startLine": 174,
         "startChar": 41,
@@ -186,6 +306,54 @@
     },
     {
       "key": {
+        "uuid": "27e82b93_1bb6d0bd",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028d134e_683434cb",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 8
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60f8d3f9_4b50a4bd",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6eb3e58_8a6f26c7",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 42
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e639f7e9_c1873eda",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -197,6 +365,30 @@
       "writtenOn": "2020-01-16T19:16:49Z",
       "side": 1,
       "message": "Doesn\u0027t this mean null token will never be used?",
+      "range": {
+        "startLine": 190,
+        "startChar": 66,
+        "endLine": 192,
+        "endChar": 30
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16270904_40a1a785",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "No. It just doesn\u0027t bother looking it up because we know the null token has always id 0 (because we insert upfront in the ctor). The problem is that the lookup data struccture cannot work with 0-sized tokens, and we don\u0027t want to return the fake 0th token because that\u0027s a weird StringView (it has size 1 but \\0 as content)",
+      "parentUuid": "e639f7e9_c1873eda",
       "range": {
         "startLine": 190,
         "startChar": 66,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "e16b392f_a79186db",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0628835f_dd86afdd",
+      "range": {
+        "startLine": 256,
+        "startChar": 42,
+        "endLine": 259,
+        "endChar": 37
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d66c6c1_54f36c2c",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "def093e4_f4d9913f",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d66c6c1_54f36c2c",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 25
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fe751dc_e916b9da",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -266,6 +506,30 @@
       "writtenOn": "2020-01-16T19:16:49Z",
       "side": 1,
       "message": "Extract this as a constant?",
+      "range": {
+        "startLine": 290,
+        "startChar": 32,
+        "endLine": 290,
+        "endChar": 37
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e88271_5c7f41d0",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "The value is really irrelevant, it just bigger to amortise the cost here.\nOn the good side, this comment made me realize about a bug on the line below: it was \n      wptr \u003d buf_.data() + size_before; not just wptr \u003d buf_.data()",
+      "parentUuid": "2fe751dc_e916b9da",
       "range": {
         "startLine": 290,
         "startChar": 32,
@@ -301,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "c39a5276_b8d6d7a5",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "that\u0027s parseVarInt. WriteVarInt never fails. If you hold it wrong writes out of bounds (which is why I used PagedMemory here, because it has red zones)",
+      "parentUuid": "6127ab4a_3d537ea3",
+      "range": {
+        "startLine": 299,
+        "startChar": 69,
+        "endLine": 300,
+        "endChar": 60
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90d43efe_8768a619",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "fb85e8e7_cd1f9596",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "90d43efe_8768a619",
+      "range": {
+        "startLine": 306,
+        "startChar": 73,
+        "endLine": 307,
+        "endChar": 65
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e3821a0_1e59a66e",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -335,6 +647,30 @@
       "writtenOn": "2020-01-16T19:16:49Z",
       "side": 1,
       "message": "This isn\u0027t used anywhere apart from assigning to addr?",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 32
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc6b878e_4dd7a1fb",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "very true.",
+      "parentUuid": "1e3821a0_1e59a66e",
       "range": {
         "startLine": 331,
         "startChar": 0,
@@ -370,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "e39b9937_26c43e2b",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74d874fa_b99e831c",
+      "range": {
+        "startLine": 336,
+        "startChar": 27,
+        "endLine": 338,
+        "endChar": 35
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bdf6f49_c9b71548",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
         "patchSetId": 16
@@ -390,6 +750,30 @@
       "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d725fb_829873be",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Yes. improved comments.",
+      "parentUuid": "4bdf6f49_c9b71548",
+      "range": {
+        "startLine": 339,
+        "startChar": 27,
+        "endLine": 342,
+        "endChar": 0
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -416,6 +800,30 @@
     },
     {
       "key": {
+        "uuid": "e758747f_7ce96044",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0516b979_c93be3a1",
+      "range": {
+        "startLine": 65,
+        "startChar": 30,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a638dfb_2d12393d",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.h",
         "patchSetId": 16
@@ -439,6 +847,30 @@
     },
     {
       "key": {
+        "uuid": "a3fce72f_cf6e0e28",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a638dfb_2d12393d",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 19
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "095b42c5_b7315f61",
         "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.h",
         "patchSetId": 16
@@ -459,6 +891,30 @@
       "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a2c950_2a54efae",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T10:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "095b42c5_b7315f61",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 50
+      },
+      "revId": "abae7858ed26f0f028adc1cbca67f545b0d27963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
