@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a540524_8ddc9e70",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-21T11:31:58Z",
+      "side": 1,
+      "message": "nit: maybe showPanningHint? I guess there may be other hints in future.",
+      "range": {
+        "startLine": 262,
+        "startChar": 60,
+        "endLine": 262,
+        "endChar": 68
+      },
+      "revId": "e68b69b50734f6aed8f8cf0c492db9f394a0dfc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "212e4f76_a0b527a4",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-21T11:31:58Z",
+      "side": 1,
+      "message": "nit: maybe this could be a constant since I see it is also used from PanAndZoomHandler.",
+      "range": {
+        "startLine": 274,
+        "startChar": 36,
+        "endLine": 274,
+        "endChar": 56
+      },
+      "revId": "e68b69b50734f6aed8f8cf0c492db9f394a0dfc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
