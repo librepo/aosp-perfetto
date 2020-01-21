@@ -22,6 +22,30 @@
       "revId": "df44e20f98723ab1c0f631c43dcb6c1f2496a3e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4c5ef1_ae26c1d5",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-21T08:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9504ac5_f1df36d4",
+      "range": {
+        "startLine": 143,
+        "startChar": 47,
+        "endLine": 143,
+        "endChar": 48
+      },
+      "revId": "df44e20f98723ab1c0f631c43dcb6c1f2496a3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
