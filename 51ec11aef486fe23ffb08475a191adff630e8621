@@ -22,6 +22,30 @@
       "revId": "51ec11aef486fe23ffb08475a191adff630e8621",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9daf6e28_ad2256e2",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-21T11:38:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bfbb0423_66d71c85",
+      "range": {
+        "startLine": 157,
+        "startChar": 24,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "51ec11aef486fe23ffb08475a191adff630e8621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
