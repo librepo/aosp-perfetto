@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ca7e31a_8b014bf2",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "Imo worth documenting that, afaiu, this isn\u0027t just \"errors\", but would also count any void* fields written by ftrace that refer to non-ksyms.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 58
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d308b1_671c074e",
+        "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "aside: please put proto changes into separate CLs wherever possible, descriptor deltas make gerrit review a bit unwiedly.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e8c059b_9af81ede",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "Am not an expert on threadsafe initialization, but would like to note that I\u0027d expect this to live somewhere in FtraceController (since that\u0027s the daemon-lived ftrace class), not stashed in a static deep inside the implementation.\n\nAs is, it\u0027s some hidden state that hurts understanding of the ftrace module.\nAlso, to an extent, I have some concerns regarding this making test coverage harder to achieve.\n\nHowever, not sure if it\u0027s worth the extra plumbing (and whether initialization would be easy there).\nWould like to hear Hector\u0027s opinion.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783c3427_af0f5705",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "optional: could avoid writing the empty proto for messages that don\u0027t have ksyms.",
+      "range": {
+        "startLine": 329,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 54
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3753be_5d81201c",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "As mentioned over chat, this ends up with a weird lifetime of the \"interned\" symbols.\nEach packet re-walks \u0026 re-emits all previously seen symbols for this DS, until ProbesProducer::OnFtraceDataWrittenIntoDataSourceBuffers calls metadata-\u003eClear():\nhttps://cs.android.com/android/_/android/platform/external/perfetto/+/ee6356efe903a65f3fce4b4a9122516482dc51c7:src/traced/probes/probes_producer.cc;l\u003d477;drc\u003d1ac973045929bc57e274bdfa100f509413af626b\n\nSeparately, the fact that each per-cpu packet is duplicating the info is indeed wasteful. From the proto comments, I had originally expected that each FtraceEventBundle contains exactly the set of ksysms its payload references (no more and no less).",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 19
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c9494f_239352ea",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "nit: let\u0027s avoid default arg, there\u0027s only one callsite where it applies anyway.",
+      "range": {
+        "startLine": 354,
+        "startChar": 47,
+        "endLine": 354,
+        "endChar": 54
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7aa1ac2_0562207f",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "nitty nit: elsewhere we do \"_addr\" to disambiguate for the compiler. This looks doubly-weird since you\u0027re using the naming style for class fields.",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338c7fd6_0348d168",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "Might be worth highlighting to the reader that the KernelAddr comparisons ignore the index (with a note as to why), otherwise it\u0027s very easy to overlook this entire block as if it was doing the full lexicographic comparison.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead07072_a2f67440",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-21T18:52:40Z",
+      "side": 1,
+      "message": "I\u0027m missing something, what\u0027s the +1 offsetting for? we\u0027re counting from 2?",
+      "range": {
+        "startLine": 110,
+        "startChar": 66,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
