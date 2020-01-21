@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54a64148_b7879ba8",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T09:10:49Z",
+      "side": 1,
+      "message": "UnionInPlace(result, b);\n\njust to keep the code paths not diverging\n(also move this aftere the *InPlace at that point)",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "4f8f237c673e09cac3844eec907e499800442dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d745fe_bd07a70b",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T09:10:49Z",
+      "side": 1,
+      "message": "+ // Used only in Android for ATRACE_EVENT/os.Trace() userspace annotations",
+      "revId": "4f8f237c673e09cac3844eec907e499800442dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
