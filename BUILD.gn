@@ -251,6 +251,9 @@ if (build_with_chromium) {
       "protos/perfetto/trace/profiling:zero",
       "protos/perfetto/trace/track_event:zero",
     ]
+    if (enable_perfetto_ipc) {
+      deps += [ "include/perfetto/ext/tracing/ipc:ipc" ]
+    }
   }
 
   component("libperfetto") {
@@ -260,6 +263,9 @@ if (build_with_chromium) {
       "src/trace_processor:storage_minimal",
       "src/tracing",
     ]
+    if (enable_perfetto_ipc) {
+      deps += [ "src/tracing:ipc" ]
+    }
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
     public_deps = [
