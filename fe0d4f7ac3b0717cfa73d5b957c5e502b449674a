@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c9dbc1b_44524240",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-21T09:25:13Z",
+      "side": 1,
+      "message": "this will have to move into the copy() added in aosp/1212251 😊",
+      "revId": "fe0d4f7ac3b0717cfa73d5b957c5e502b449674a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
