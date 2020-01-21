@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c19d0e49_b6f3d5d5",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T15:47:25Z",
+      "side": 1,
+      "message": "imho seems easier to reaosn about if you do the std::sort in the FtraceDataSourceConfig ctor.\nSo here you can avoid these lines and just pass request.atrace_apps()/cats() below",
+      "range": {
+        "startLine": 477,
+        "startChar": 1,
+        "endLine": 480,
+        "endChar": 50
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac3fe31_647a9fec",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T15:47:25Z",
+      "side": 1,
+      "message": "maybe add a comment: // At this point expected_apps/cats contains the union of the leftover configs (if any) that should be still on.",
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0304adc_cfde5507",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T15:47:25Z",
+      "side": 1,
+      "message": "for consistency with the UpdateAtrace() logic,  shouldn\u0027s you do this only if StartAtrace() succeeds?",
+      "range": {
+        "startLine": 539,
+        "startChar": 1,
+        "endLine": 543,
+        "endChar": 0
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd4a845_f1d9b82d",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T15:47:25Z",
+      "side": 1,
+      "message": "I think this should be another block and be\n\n}  // Closes the if ds_configs.empty()\n\nif (current_state_.atrace_on) {\n  if (expected_apps.empty() \u0026\u0026   expected_categories.empty()) {\n    DisableAtrace();\n  } else {\n    IntersectInPlace(current_state_.atrace_apps, \u0026expected_apps);\n    .. same for cats\n    if (StartAtrace(expected_apps, ...)) {\n      current_state_.atrace_apps \u003d expected_apps\n      .. same for cat\n    }\n  }\n}\n\nallso maybe s/expected_apps/apps_left/ or similar",
+      "range": {
+        "startLine": 564,
+        "startChar": 4,
+        "endLine": 572,
+        "endChar": 3
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8069b45_e7582069",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T15:47:25Z",
+      "side": 1,
+      "message": "this should also clear categories and apps in a block",
+      "range": {
+        "startLine": 665,
+        "startChar": 63,
+        "endLine": 665,
+        "endChar": 64
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ecb0a64_2ae209db",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T15:47:25Z",
+      "side": 1,
+      "message": "Given that this code is already complicated enough, I\u0027d make this a CHECK (or if it\u0027s easier just std::sort in here. stdD::sort is very cheap on already sorted collections).\nEDIT after looking at the next .cc file, seems easier if you std::sort here?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26497b5e_5ccffb24",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-21T15:47:25Z",
+      "side": 1,
+      "message": "can you also add some cases for configs like\n\nftrace-only f+atrace1 ftrace-only f+atrace2\n\n?",
+      "range": {
+        "startLine": 529,
+        "startChar": 30,
+        "endLine": 529,
+        "endChar": 51
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
