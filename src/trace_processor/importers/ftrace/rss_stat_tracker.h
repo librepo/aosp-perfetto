@@ -35,12 +35,21 @@ class RssStatTracker {
 
   void ParseRssStat(int64_t ts, uint32_t pid, ConstBytes blob);
 
+  // Called when a process forks with the clone flags CLONE_VM | CLONE_VFORK
+  // set.
+  void OnVmVforkClone(UniqueTid parent_utid);
+
  private:
+  struct ThreadState {
+    UniqueTid utid;
+    bool in_vm_vfork_clone;
+  };
+
   base::Optional<UniqueTid> FindUtidForMmId(int64_t mm_id,
                                             bool is_curr,
                                             uint32_t pid);
 
-  std::unordered_map<int64_t, UniqueTid> mm_id_to_utid_;
+  std::unordered_map<int64_t, ThreadState> mm_id_to_thead_;
   std::vector<StringId> rss_members_;
   TraceProcessorContext* const context_;
 };
