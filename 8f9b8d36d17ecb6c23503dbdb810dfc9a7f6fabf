@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66feff6b_240781c5",
+        "filename": "protos/perfetto/metrics/android/hwui_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1338300
+      },
+      "writtenOn": "2020-01-21T16:51:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "401657e5_b302de03",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c11ab74_96108c12",
         "filename": "protos/perfetto/metrics/android/hwui_metric.proto",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c408c850_9416a40a",
+        "filename": "protos/perfetto/metrics/android/hwui_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1338300
+      },
+      "writtenOn": "2020-01-21T16:51:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "6c11ab74_96108c12",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "17fe14c1_5fe33a6d",
+        "filename": "protos/perfetto/metrics/android/hwui_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1338300
+      },
+      "writtenOn": "2020-01-21T16:51:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "527c55f2_4aee89ae",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e2c4370_3cebe76e",
         "filename": "protos/perfetto/metrics/android/hwui_metric.proto",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddee2bb_f341fd0e",
+        "filename": "protos/perfetto/metrics/android/hwui_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1338300
+      },
+      "writtenOn": "2020-01-21T16:51:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "5e2c4370_3cebe76e",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 21
+      },
+      "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9d5958e8_195bceab",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1338300
+      },
+      "writtenOn": "2020-01-21T16:51:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c80c4868_908460c2",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f00486d_e7b7d506",
         "filename": "src/trace_processor/metrics/android/hwui_metric.sql",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "05ffbdbf_c0398a81",
+        "filename": "src/trace_processor/metrics/android/hwui_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1338300
+      },
+      "writtenOn": "2020-01-21T16:51:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "9f00486d_e7b7d506",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43397247_ed202fa1",
         "filename": "src/trace_processor/metrics/android/hwui_metric.sql",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ece7b20_1a385b27",
+        "filename": "src/trace_processor/metrics/android/hwui_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1338300
+      },
+      "writtenOn": "2020-01-21T16:51:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "43397247_ed202fa1",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 30
+      },
+      "revId": "8f9b8d36d17ecb6c23503dbdb810dfc9a7f6fabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
