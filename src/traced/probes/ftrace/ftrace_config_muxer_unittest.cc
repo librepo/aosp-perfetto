@@ -509,7 +509,7 @@ TEST_F(FtraceConfigMuxerTest, AtraceTwoApps) {
       atrace,
       RunAtrace(ElementsAreArray(
           {"atrace", "--async_start", "--only_userspace", "-a",
-           "com.google.android.gms.persistent,com.google.android.gms"})))
+           "com.google.android.gms,com.google.android.gms.persistent"})))
       .WillOnce(Return(true));
 
   FtraceConfigId id = model.SetupConfig(config);
@@ -524,6 +524,66 @@ TEST_F(FtraceConfigMuxerTest, AtraceTwoApps) {
                           {"atrace", "--async_stop", "--only_userspace"})))
       .WillOnce(Return(true));
   ASSERT_TRUE(model.RemoveConfig(id));
+}
+
+TEST_F(FtraceConfigMuxerTest, AtraceMultipleConfigs) {
+  NiceMock<MockFtraceProcfs> ftrace;
+  MockRunAtrace atrace;
+
+  FtraceConfig config_a = CreateFtraceConfig({});
+  *config_a.add_atrace_apps() = "app_a";
+  *config_a.add_atrace_categories() = "cat_a";
+
+  FtraceConfig config_b = CreateFtraceConfig({});
+  *config_b.add_atrace_apps() = "app_b";
+  *config_b.add_atrace_categories() = "cat_b";
+
+  FtraceConfig config_c = CreateFtraceConfig({});
+  *config_c.add_atrace_apps() = "app_c";
+  *config_c.add_atrace_categories() = "cat_c";
+
+  FtraceConfigMuxer model(&ftrace, table_.get());
+
+  EXPECT_CALL(atrace, RunAtrace(ElementsAreArray({"atrace", "--async_start",
+                                                  "--only_userspace", "cat_a",
+                                                  "-a", "app_a"})))
+      .WillOnce(Return(true));
+  FtraceConfigId id_a = model.SetupConfig(config_a);
+  ASSERT_TRUE(id_a);
+
+  EXPECT_CALL(
+      atrace,
+      RunAtrace(ElementsAreArray({"atrace", "--async_start", "--only_userspace",
+                                  "cat_a", "cat_b", "-a", "app_a,app_b"})))
+      .WillOnce(Return(true));
+  FtraceConfigId id_b = model.SetupConfig(config_b);
+  ASSERT_TRUE(id_b);
+
+  EXPECT_CALL(atrace,
+              RunAtrace(ElementsAreArray({"atrace", "--async_start",
+                                          "--only_userspace", "cat_a", "cat_b",
+                                          "cat_c", "-a", "app_a,app_b,app_c"})))
+      .WillOnce(Return(true));
+  FtraceConfigId id_c = model.SetupConfig(config_c);
+  ASSERT_TRUE(id_c);
+
+  EXPECT_CALL(
+      atrace,
+      RunAtrace(ElementsAreArray({"atrace", "--async_start", "--only_userspace",
+                                  "cat_a", "cat_c", "-a", "app_a,app_c"})))
+      .WillOnce(Return(true));
+  ASSERT_TRUE(model.RemoveConfig(id_b));
+
+  EXPECT_CALL(atrace, RunAtrace(ElementsAreArray({"atrace", "--async_start",
+                                                  "--only_userspace", "cat_c",
+                                                  "-a", "app_c"})))
+      .WillOnce(Return(true));
+  ASSERT_TRUE(model.RemoveConfig(id_a));
+
+  EXPECT_CALL(atrace, RunAtrace(ElementsAreArray(
+                          {"atrace", "--async_stop", "--only_userspace"})))
+      .WillOnce(Return(true));
+  ASSERT_TRUE(model.RemoveConfig(id_c));
 }
 
 TEST_F(FtraceConfigMuxerTest, SetupClockForTesting) {
