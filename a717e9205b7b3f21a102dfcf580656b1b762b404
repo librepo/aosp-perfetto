@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "35126ef2_fe70c43f",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-22T19:23:40Z",
+      "side": 1,
+      "message": "I\u0027m missing something, maybe it\u0027s too late here\n\nIf the GUID string is the concatenation of hex and decimal, can you not just, in chrome:\n1. decode as if was a hex (decimal is still a subset of hex)\n2. Store in the proto (and here) as raw bytes\n3. be guaranteed that when you take it back here via ToHex() it\u0027s going to produce the same exact string?",
+      "parentUuid": "16763c93_1f09622e",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "a717e9205b7b3f21a102dfcf580656b1b762b404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c690cbe_bf2eb1e8",
         "filename": "src/trace_processor/stack_profile_tracker.cc",
         "patchSetId": 4
