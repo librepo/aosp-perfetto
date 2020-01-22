@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "94bd2c50_26623e0f",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-22T16:43:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we care what the specific underlying type and its wire type.\nThe only thing we all care about is having something (a string or a byte array) that can be used to lookup symbols on the backend.\nYou really want just a joinable key.",
+      "parentUuid": "0efbe9c3_048f2cfa",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "a717e9205b7b3f21a102dfcf580656b1b762b404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c690cbe_bf2eb1e8",
         "filename": "src/trace_processor/stack_profile_tracker.cc",
         "patchSetId": 4
