@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8723709_93023302",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-22T13:27:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be stable_sort according to the above comment?",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 15
+      },
+      "revId": "1454b7f55d2f482549c20272370de9c528dac8cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50860453_d4569783",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-22T13:27:25Z",
+      "side": 1,
+      "message": "nit: here and below, we should just explicitly capture - it\u0027s only two variables.",
+      "range": {
+        "startLine": 246,
+        "startChar": 32,
+        "endLine": 246,
+        "endChar": 33
+      },
+      "revId": "1454b7f55d2f482549c20272370de9c528dac8cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f45c6f_695d8cfa",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-22T13:27:25Z",
+      "side": 1,
+      "message": "Should pull out this logic as it\u0027s used here and below",
+      "range": {
+        "startLine": 265,
+        "startChar": 46,
+        "endLine": 271,
+        "endChar": 11
+      },
+      "revId": "1454b7f55d2f482549c20272370de9c528dac8cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c9fad2_ab97d969",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-22T13:27:25Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 272,
+        "startChar": 16,
+        "endLine": 278,
+        "endChar": 11
+      },
+      "revId": "1454b7f55d2f482549c20272370de9c528dac8cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
