@@ -64,6 +64,7 @@ class HeapProfileTrack extends Track<Config, Data> {
       const isSelected = selection !== null &&
           selection.kind === 'HEAP_PROFILE' && selection.ts === centerX;
       const strokeWidth = isSelected ? 3 : 0;
+      console.log("Calling drawMaker at " + centerX);
       this.drawMarker(
           ctx,
           timeScale.timeToPx(fromNs(centerX)),
@@ -76,6 +77,8 @@ class HeapProfileTrack extends Track<Config, Data> {
   drawMarker(
       ctx: CanvasRenderingContext2D, x: number, y: number, isHovered: boolean,
       strokeWidth: number): void {
+    x -= 100;
+    console.log("DRAWING at " + x + " " + y + "!");
     ctx.beginPath();
     ctx.moveTo(x, y - this.markerWidth);
     ctx.lineTo(x - this.markerWidth, y);
@@ -118,10 +121,11 @@ class HeapProfileTrack extends Track<Config, Data> {
 
     if (index !== -1) {
       const ts = data.tsStarts[index];
+      const type = data.types[index];
       globals.dispatch(Actions.showHeapProfileFlamegraph(
-          {id: index, upid: this.config.upid, ts}));
-      globals.makeSelection(
-          Actions.selectHeapProfile({id: index, upid: this.config.upid, ts}));
+          {id: index, upid: this.config.upid, ts, type: type}));
+      globals.makeSelection(Actions.selectHeapProfile(
+          {id: index, upid: this.config.upid, ts, type: type}));
       return true;
     }
     return false;
