@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74e8fba3_e9e76d57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-22T11:52:45Z",
+      "side": 1,
+      "message": "nit: capitalization",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "cf1f1e9d5b8ccc17d05cf473b304b101ff902dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3049a8e7_4119d829",
+        "filename": "src/trace_processor/containers/bit_vector_benchmark.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-22T11:52:45Z",
+      "side": 1,
+      "message": "nit: is this rename necessary? isn\u0027t it still the bit vector args?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "cf1f1e9d5b8ccc17d05cf473b304b101ff902dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
