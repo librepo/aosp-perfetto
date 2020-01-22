@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a59499e_9d87daea",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-22T15:58:31Z",
+      "side": 1,
+      "message": "back to the systrace text format impossible. On the other side it saves ~50% of memory usage of trace processor.\nI\u0027ll also add \"Studio is (planning to) use this\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 62,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "f27ce0cd064de55538257cdf3356228adfb3beb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af740cc1_35a1111d",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-22T15:58:31Z",
+      "side": 1,
+      "message": "in_raw_table ? otherwise I feel is a bit confusing",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "f27ce0cd064de55538257cdf3356228adfb3beb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
