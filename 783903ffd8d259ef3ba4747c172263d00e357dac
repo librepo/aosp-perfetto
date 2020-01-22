@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4edbc218_a3ead1ea",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-22T18:12:36Z",
+      "side": 1,
+      "message": "maybe for consistency you should put them all here (like proto_in_dir).\nI am 99% sure that everything goes through perfetto_proto_library() these days and there are no direct call to protozero_library anymore (maybe some test).",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 33
+      },
+      "revId": "783903ffd8d259ef3ba4747c172263d00e357dac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
