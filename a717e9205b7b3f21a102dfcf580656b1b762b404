@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "16763c93_1f09622e",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-01-22T18:56:38Z",
+      "side": 1,
+      "message": "Right, but that means that doing the below base::ToHex on the raw bytes won\u0027t produce a string that we can use to look up the correct symbols, without further de-mangling.\n\nI think this may leave the enum to specify the format, as the only option and if it\u0027s unset, we default to doing the base::ToHex?",
+      "parentUuid": "94bd2c50_26623e0f",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "a717e9205b7b3f21a102dfcf580656b1b762b404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c690cbe_bf2eb1e8",
         "filename": "src/trace_processor/stack_profile_tracker.cc",
         "patchSetId": 4
@@ -83,6 +107,30 @@
       "writtenOn": "2020-01-22T16:06:25Z",
       "side": 1,
       "message": "The hex part of the string is guaranteed to be 32 chars, but the decimal part is of arbitrary length, so it\u0027s not correct to identify based on length alone.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "a717e9205b7b3f21a102dfcf580656b1b762b404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b732ad4_6911dad0",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-01-22T18:56:38Z",
+      "side": 1,
+      "message": "Given that this is temporary: Is the age field used much, in practice?",
+      "parentUuid": "5c690cbe_bf2eb1e8",
       "range": {
         "startLine": 75,
         "startChar": 8,
