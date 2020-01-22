@@ -109,6 +109,8 @@ export class FrontendLocalState {
   scrollToTrackId?: string|number;
   httpRpcState: HttpRpcState = {connected: false};
   newVersionAvailable = false;
+  // True if the user is in the process of doing an area selection.
+  selecting = false;
   private scrollBarWidth?: number;
 
   private _omniboxState: OmniboxState = {
