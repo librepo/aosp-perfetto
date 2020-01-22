@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "773c45e0_feb5bd59",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-01-22T21:37:53Z",
+      "side": 1,
+      "message": "Ah okay yeah I was picturing storing the original raw bytes, but that would work. It feels slightly awkward to essentially have to apply the inverse of what Perfetto does, to reach the original result in the end but maybe it\u0027s the most practical option at this point.",
+      "parentUuid": "35126ef2_fe70c43f",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "a717e9205b7b3f21a102dfcf580656b1b762b404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c690cbe_bf2eb1e8",
         "filename": "src/trace_processor/stack_profile_tracker.cc",
         "patchSetId": 4
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "How temporary?\n\nThe age field is always 0 on non-Windows. On Windows it\u0027s usually 1 but can be any integer -- under normal circumstances it gets updated when relinking a DLL.  We also use a non-1 age in synthetic build ids to identify JavaScript[1] code and I\u0027ve seen third party modules with clearly hand-generated non-1 ages.\n\n1. https://cs.chromium.org/chromium/src/chrome/renderer/v8_unwinder.cc?rcl\u003d4189e014e00fc9a147c7162e0cac1f699d37f33f\u0026l\u003d108-111",
       "parentUuid": "6b732ad4_6911dad0",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "a717e9205b7b3f21a102dfcf580656b1b762b404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeb8db42_d81bf6ac",
+        "filename": "src/trace_processor/stack_profile_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-01-22T21:37:53Z",
+      "side": 1,
+      "message": "I\u0027ll modify Chrome to write out the de-hexified string next, we just need to keep the workaround alive while we still have Chrome versions we care about that still upload the old format (i.e. a few months).",
+      "parentUuid": "e3f662f8_daeeadcc",
       "range": {
         "startLine": 75,
         "startChar": 8,
