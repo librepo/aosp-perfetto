@@ -79,6 +79,11 @@ template("protozero_library") {
 
     deps += [ perfetto_root_path + "src/protozero" ]
 
+    # gn:public_config propagates the gen dir as include directory. We disable
+    # the proto_library's public_config to avoid duplicate include directory
+    # command line flags (crbug.com/1043279, crbug.com/gn/142).
+    propagate_imports_configs = false
+
     forward_variables_from(invoker,
                            [
                              "defines",
@@ -122,6 +127,11 @@ template("protozero_cpp_library") {
       deps += invoker.deps
     }
 
+    # gn:public_config propagates the gen dir as include directory. We disable
+    # the proto_library's public_config to avoid duplicate include directory
+    # command line flags (crbug.com/1043279, crbug.com/gn/142).
+    propagate_imports_configs = false
+
     forward_variables_from(invoker,
                            [
                              "defines",
@@ -146,12 +156,19 @@ template("ipc_library") {
     generator_plugin_label =
         "$perfetto_root_path/src/ipc/protoc_plugin:ipc_plugin"
     generator_plugin_suffix = ".ipc"
+
     deps = [
       "$perfetto_root_path/src/ipc",
     ]
     if (defined(invoker.deps)) {
       deps += invoker.deps
     }
+
+    # gn:public_config propagates the gen dir as include directory. We disable
+    # the proto_library's public_config to avoid duplicate include directory
+    # command line flags (crbug.com/1043279, crbug.com/gn/142).
+    propagate_imports_configs = false
+
     forward_variables_from(invoker,
                            [
                              "defines",
@@ -236,6 +253,12 @@ template("perfetto_proto_library") {
         generate_python = false
         deps = deps_
         cc_generator_options = "lite=true:"
+
+        # gn:public_config propagates the gen dir as include directory. We
+        # disable the proto_library's public_config to avoid duplicate include
+        # directory command line flags (crbug.com/1043279, crbug.com/gn/142).
+        propagate_imports_configs = false
+
         forward_variables_from(invoker, vars_to_forward)
       }
     } else if (gen_type == "descriptor") {
