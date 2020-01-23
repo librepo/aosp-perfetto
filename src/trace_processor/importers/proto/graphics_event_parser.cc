@@ -254,15 +254,12 @@ const StringId GraphicsEventParser::GetFullStageName(
     str_writer.AppendString(context_->storage->GetString(stage_name));
     auto debug_marker_name =
         FindDebugName(VK_OBJECT_TYPE_FRAMEBUFFER, event.render_target_handle());
-    str_writer.AppendChar('[');
     if (debug_marker_name.has_value()) {
+      str_writer.AppendChar('[');
       str_writer.AppendString(base::StringView(debug_marker_name.value()));
-    } else {
-      str_writer.AppendLiteral("0x");
-      str_writer.AppendHexInt(event.render_target_handle());
+      str_writer.AppendChar(']');
+      stage_name = context_->storage->InternString(str_writer.GetStringView());
     }
-    str_writer.AppendChar(']');
-    stage_name = context_->storage->InternString(str_writer.GetStringView());
   }
   return stage_name;
 }
