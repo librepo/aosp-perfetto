@@ -973,6 +973,7 @@ source_set("libunwindstack") {
   ]
   sources = [
     "android-core/base/file.cpp",
+    "android-core/base/liblog_symbols.cpp",
     "android-core/base/logging.cpp",
     "android-core/base/stringprintf.cpp",
     "android-core/base/strings.cpp",
