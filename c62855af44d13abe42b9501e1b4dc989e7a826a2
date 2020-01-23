@@ -16,6 +16,24 @@
       "revId": "c62855af44d13abe42b9501e1b4dc989e7a826a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b637ce_10799561",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-23T11:42:16Z",
+      "side": 1,
+      "message": "Discussed offline, this is only for heap graphs so is fine",
+      "parentUuid": "3fad84a4_ffa2377b",
+      "revId": "c62855af44d13abe42b9501e1b4dc989e7a826a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
