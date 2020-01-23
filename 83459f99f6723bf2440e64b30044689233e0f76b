@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42e31243_67c319be",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T10:34:25Z",
+      "side": 1,
+      "message": "It\u0027s trickier than that. Because on every iteration you should work back what was the max_ts in the original clock domain that would have stayed within the same snapshot.",
+      "parentUuid": "b49bf282_0a0cd38d",
+      "range": {
+        "startLine": 214,
+        "startChar": 54,
+        "endLine": 216,
+        "endChar": 42
+      },
+      "revId": "83459f99f6723bf2440e64b30044689233e0f76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c5075b0_a0295217",
         "filename": "src/trace_processor/clock_tracker.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-23T10:13:57Z",
       "side": 1,
       "message": "FYI, in chromium we\u0027re switching to \"sequence-local clock -\u003e clock monotonic -\u003e clock boottime\" paths soon.",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 17
+      },
+      "revId": "83459f99f6723bf2440e64b30044689233e0f76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a6fac63_f4612666",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T10:34:25Z",
+      "side": 1,
+      "message": "Ah dang :( we\u0027ll need to figure out something different then. Is there any chance you can snapshot BOOTTIME at that point?",
+      "parentUuid": "2c5075b0_a0295217",
       "range": {
         "startLine": 217,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7ee3c8a2_3e6e9f8a",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T10:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aab4f13_ae2f4b30",
+      "range": {
+        "startLine": 265,
+        "startChar": 58,
+        "endLine": 265,
+        "endChar": 68
+      },
+      "revId": "83459f99f6723bf2440e64b30044689233e0f76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01fb828f_255decbe",
         "filename": "src/trace_processor/clock_tracker_unittest.cc",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2020-01-23T10:13:57Z",
       "side": 1,
       "message": "should this be false?",
+      "range": {
+        "startLine": 253,
+        "startChar": 49,
+        "endLine": 253,
+        "endChar": 53
+      },
+      "revId": "83459f99f6723bf2440e64b30044689233e0f76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e8c92b5_ef493db3",
+        "filename": "src/trace_processor/clock_tracker_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T10:34:25Z",
+      "side": 1,
+      "message": "Ooh very well spotted, thanks. Yes this test would have been useless otherwise.",
+      "parentUuid": "01fb828f_255decbe",
       "range": {
         "startLine": 253,
         "startChar": 49,
