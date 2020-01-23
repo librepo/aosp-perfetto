@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "04c01d0a_3a87209e",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-23T14:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2029b1_3640dd85",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb945cd_dc374931",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b81734a_c0199eff",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-23T14:41:18Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "0eb945cd_dc374931",
+      "range": {
+        "startLine": 388,
+        "startChar": 22,
+        "endLine": 388,
+        "endChar": 35
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d76efbb3_d12b1042",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-23T14:41:18Z",
+      "side": 1,
+      "message": "I think I have covered the edge cases now. Done.",
+      "parentUuid": "5c542547_ad945bff",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 51
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec504615_cfe97b7c",
         "filename": "ui/src/frontend/track_group_panel.ts",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbd107a_bb7b4659",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-23T14:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec504615_cfe97b7c",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 39
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a4a11d30_5f00e140",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-23T14:41:18Z",
+      "side": 1,
+      "message": "True, done.",
+      "parentUuid": "2936fefa_4ddfb986",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 40
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dfef0b9_270ab5d3",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00be1cf1_131ebe1a",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-23T14:41:18Z",
+      "side": 1,
+      "message": "To color the track shell, will also be needed to draw the checkboxes eventually. Added a comment.",
+      "parentUuid": "5dfef0b9_270ab5d3",
+      "range": {
+        "startLine": 233,
+        "startChar": 29,
+        "endLine": 233,
+        "endChar": 47
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
