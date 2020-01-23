@@ -81,6 +81,7 @@ export function mergeCallsites(data: CallsiteInfo[], minSizeDisplayed: number) {
         j++;
         nextCallsite = data[j];
       }
+      copiedCallsite.name = '[merged]';
     }
     mergedData.push(copiedCallsite);
   }
