@@ -2906,7 +2906,7 @@ message MmVmscanKswapdSleepFtraceEvent {
 // emitted proactively in advance of referring to them in later packets.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 23.
+// Next id: 24.
 message InternedData {
   // TODO(eseckler): Replace iid fields inside interned messages with
   // map<iid, message> type fields in InternedData.
@@ -2946,6 +2946,14 @@ message InternedData {
 
   // Additional Vulkan information sent in a VulkanMemoryEvent message
   repeated InternedString vulkan_memory_keys = 22;
+
+  // This is set when FtraceConfig.symbolize_ksyms = true.
+  // Each |symbol_index| is a mangled address (the same that will appear in
+  // ftrace events like sched_block_reason.caller) and is valid
+  // only within the scope of the current bundle. The same symbol can have
+  // different indexes in different bundles. It is NOT the real address. This
+  // is to avoid disclosing KASLR through traces.
+  repeated InternedString kernel_symbols = 23;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto
@@ -4996,6 +5004,12 @@ message FtraceConfig {
     optional bool enabled = 1;
   }
   optional CompactSchedConfig compact_sched = 12;
+
+  // Enables symbol name resolution against /proc/kallsyms.
+  // It requires that either traced_probes is running as root or that
+  // kptr_restrict has been manually lowered.
+  // It does not disclose KASLR, symbol addresses are mangled.
+  optional bool symbolize_ksyms = 13;
 }
 
 // End of protos/perfetto/config/ftrace/ftrace_config.proto
