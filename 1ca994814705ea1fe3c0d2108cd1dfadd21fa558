@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d8945ee_d72e9746",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "I removed it, didn\u0027t make sense after I realized many symbolizations will fail by-design (structs, as you say)",
+      "parentUuid": "1ca7e31a_8b014bf2",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 58
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75d308b1_671c074e",
         "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-21T18:52:40Z",
       "side": 1,
       "message": "aside: please put proto changes into separate CLs wherever possible, descriptor deltas make gerrit review a bit unwiedly.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c76fcf3_7995c9e4",
+        "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "Not sure I agree as a general principle. in cases like this I want to see the proto as well as the code that uses it.",
+      "parentUuid": "75d308b1_671c074e",
       "range": {
         "startLine": 30,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "62c08c79_de160336",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "Hmm okay i hear your feelings. will look into this in the next patchset",
+      "parentUuid": "1e8c059b_9af81ede",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "783c3427_af0f5705",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7e02a752_2b163a2a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "783c3427_af0f5705",
+      "range": {
+        "startLine": 329,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 54
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c3753be_5d81201c",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
@@ -105,6 +201,30 @@
       "writtenOn": "2020-01-21T18:52:40Z",
       "side": 1,
       "message": "As mentioned over chat, this ends up with a weird lifetime of the \"interned\" symbols.\nEach packet re-walks \u0026 re-emits all previously seen symbols for this DS, until ProbesProducer::OnFtraceDataWrittenIntoDataSourceBuffers calls metadata-\u003eClear():\nhttps://cs.android.com/android/_/android/platform/external/perfetto/+/ee6356efe903a65f3fce4b4a9122516482dc51c7:src/traced/probes/probes_producer.cc;l\u003d477;drc\u003d1ac973045929bc57e274bdfa100f509413af626b\n\nSeparately, the fact that each per-cpu packet is duplicating the info is indeed wasteful. From the proto comments, I had originally expected that each FtraceEventBundle contains exactly the set of ksysms its payload references (no more and no less).",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 19
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425ba145_f1918b5d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "Yeah I reworked all this",
+      "parentUuid": "7c3753be_5d81201c",
       "range": {
         "startLine": 342,
         "startChar": 0,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "388810df_ed9987ac",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7c9494f_239352ea",
+      "range": {
+        "startLine": 354,
+        "startChar": 47,
+        "endLine": 354,
+        "endChar": 54
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7aa1ac2_0562207f",
         "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
         "patchSetId": 9
@@ -160,6 +304,30 @@
       "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870e01bc_dacc49d8",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7aa1ac2_0562207f",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "697c8a88_8c59f8ab",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "338c7fd6_0348d168",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ead07072_a2f67440",
         "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
         "patchSetId": 9
@@ -206,6 +398,30 @@
       "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19df3974_2eeeef52",
+        "filename": "src/traced/probes/ftrace/ftrace_metadata.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-23T11:18:23Z",
+      "side": 1,
+      "message": "leftover form a previous approach. fixed.",
+      "parentUuid": "ead07072_a2f67440",
+      "range": {
+        "startLine": 110,
+        "startChar": 66,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
