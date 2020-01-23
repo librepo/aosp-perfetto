@@ -31,8 +31,6 @@
 #define PERFETTO_ENABLE_LEGACY_TRACE_EVENTS 0
 #endif
 
-#if PERFETTO_ENABLE_LEGACY_TRACE_EVENTS
-
 // Ignore GCC warning about a missing argument for a variadic macro parameter.
 #pragma GCC system_header
 
@@ -74,19 +72,17 @@ static constexpr char TRACE_EVENT_PHASE_LEAVE_CONTEXT = ')';
 static constexpr uint32_t TRACE_EVENT_FLAG_NONE = 0;
 static constexpr uint32_t TRACE_EVENT_FLAG_COPY = 1u << 0;
 static constexpr uint32_t TRACE_EVENT_FLAG_HAS_ID = 1u << 1;
-// TODO(crbug.com/639003): Free this bit after ID mangling is deprecated.
-static constexpr uint32_t TRACE_EVENT_FLAG_MANGLE_ID = 1u << 2;
-static constexpr uint32_t TRACE_EVENT_FLAG_SCOPE_OFFSET = 1u << 3;
-static constexpr uint32_t TRACE_EVENT_FLAG_SCOPE_EXTRA = 1u << 4;
-static constexpr uint32_t TRACE_EVENT_FLAG_EXPLICIT_TIMESTAMP = 1u << 5;
-static constexpr uint32_t TRACE_EVENT_FLAG_ASYNC_TTS = 1u << 6;
-static constexpr uint32_t TRACE_EVENT_FLAG_BIND_TO_ENCLOSING = 1u << 7;
-static constexpr uint32_t TRACE_EVENT_FLAG_FLOW_IN = 1u << 8;
-static constexpr uint32_t TRACE_EVENT_FLAG_FLOW_OUT = 1u << 9;
-static constexpr uint32_t TRACE_EVENT_FLAG_HAS_CONTEXT_ID = 1u << 10;
-static constexpr uint32_t TRACE_EVENT_FLAG_HAS_PROCESS_ID = 1u << 11;
-static constexpr uint32_t TRACE_EVENT_FLAG_HAS_LOCAL_ID = 1u << 12;
-static constexpr uint32_t TRACE_EVENT_FLAG_HAS_GLOBAL_ID = 1u << 13;
+static constexpr uint32_t TRACE_EVENT_FLAG_SCOPE_OFFSET = 1u << 2;
+static constexpr uint32_t TRACE_EVENT_FLAG_SCOPE_EXTRA = 1u << 3;
+static constexpr uint32_t TRACE_EVENT_FLAG_EXPLICIT_TIMESTAMP = 1u << 4;
+static constexpr uint32_t TRACE_EVENT_FLAG_ASYNC_TTS = 1u << 5;
+static constexpr uint32_t TRACE_EVENT_FLAG_BIND_TO_ENCLOSING = 1u << 6;
+static constexpr uint32_t TRACE_EVENT_FLAG_FLOW_IN = 1u << 7;
+static constexpr uint32_t TRACE_EVENT_FLAG_FLOW_OUT = 1u << 8;
+static constexpr uint32_t TRACE_EVENT_FLAG_HAS_CONTEXT_ID = 1u << 9;
+static constexpr uint32_t TRACE_EVENT_FLAG_HAS_PROCESS_ID = 1u << 10;
+static constexpr uint32_t TRACE_EVENT_FLAG_HAS_LOCAL_ID = 1u << 11;
+static constexpr uint32_t TRACE_EVENT_FLAG_HAS_GLOBAL_ID = 1u << 12;
 // TODO(eseckler): Remove once we have native support for typed proto events in
 // TRACE_EVENT macros.
 static constexpr uint32_t TRACE_EVENT_FLAG_TYPED_PROTO_ARGS = 1u << 15;
@@ -107,9 +103,9 @@ static constexpr uint8_t TRACE_VALUE_TYPE_CONVERTABLE = 8;
 
 // Enum reflecting the scope of an INSTANT event. Must fit within
 // TRACE_EVENT_FLAG_SCOPE_MASK.
-static constexpr uint8_t TRACE_EVENT_SCOPE_GLOBAL = 0u << 3;
-static constexpr uint8_t TRACE_EVENT_SCOPE_PROCESS = 1u << 3;
-static constexpr uint8_t TRACE_EVENT_SCOPE_THREAD = 2u << 3;
+static constexpr uint8_t TRACE_EVENT_SCOPE_GLOBAL = 0u << 2;
+static constexpr uint8_t TRACE_EVENT_SCOPE_PROCESS = 1u << 2;
+static constexpr uint8_t TRACE_EVENT_SCOPE_THREAD = 2u << 2;
 
 static constexpr char TRACE_EVENT_SCOPE_NAME_GLOBAL = 'g';
 static constexpr char TRACE_EVENT_SCOPE_NAME_PROCESS = 'p';
@@ -120,7 +116,118 @@ static constexpr char TRACE_EVENT_SCOPE_NAME_THREAD = 't';
 // ----------------------------------------------------------------------------
 
 namespace perfetto {
+namespace legacy {
+
+class ThreadId;
+class Timestamp;
+
+void WriteThreadId(protos::pbzero::TrackEvent*, const ThreadId&);
+void WriteTimestamp(protos::pbzero::TrackEvent*, const Timestamp&);
+
+}  // namespace legacy
+
 namespace internal {
+
+// LegacyTraceId encapsulates an ID that can either be an integer or pointer.
+class LegacyTraceId {
+ public:
+  // Can be combined with WithScope.
+  class LocalId {
+   public:
+    explicit LocalId(const void* raw_id)
+        : raw_id_(static_cast<uint64_t>(reinterpret_cast<uintptr_t>(raw_id))) {}
+    explicit LocalId(uint64_t raw_id) : raw_id_(raw_id) {}
+    uint64_t raw_id() const { return raw_id_; }
+
+   private:
+    uint64_t raw_id_;
+  };
+
+  // Can be combined with WithScope.
+  class GlobalId {
+   public:
+    explicit GlobalId(uint64_t raw_id) : raw_id_(raw_id) {}
+    uint64_t raw_id() const { return raw_id_; }
+
+   private:
+    uint64_t raw_id_;
+  };
+
+  class WithScope {
+   public:
+    WithScope(const char* scope, uint64_t raw_id)
+        : scope_(scope), raw_id_(raw_id) {}
+    WithScope(const char* scope, LocalId local_id)
+        : scope_(scope), raw_id_(local_id.raw_id()) {
+      id_flags_ = TRACE_EVENT_FLAG_HAS_LOCAL_ID;
+    }
+    WithScope(const char* scope, GlobalId global_id)
+        : scope_(scope), raw_id_(global_id.raw_id()) {
+      id_flags_ = TRACE_EVENT_FLAG_HAS_GLOBAL_ID;
+    }
+    WithScope(const char* scope, uint64_t prefix, uint64_t raw_id)
+        : scope_(scope), has_prefix_(true), prefix_(prefix), raw_id_(raw_id) {}
+    WithScope(const char* scope, uint64_t prefix, GlobalId global_id)
+        : scope_(scope),
+          has_prefix_(true),
+          prefix_(prefix),
+          raw_id_(global_id.raw_id()) {
+      id_flags_ = TRACE_EVENT_FLAG_HAS_GLOBAL_ID;
+    }
+    uint64_t raw_id() const { return raw_id_; }
+    const char* scope() const { return scope_; }
+    bool has_prefix() const { return has_prefix_; }
+    uint64_t prefix() const { return prefix_; }
+    uint32_t id_flags() const { return id_flags_; }
+
+   private:
+    const char* scope_ = nullptr;
+    bool has_prefix_ = false;
+    uint64_t prefix_;
+    uint64_t raw_id_;
+    uint32_t id_flags_ = TRACE_EVENT_FLAG_HAS_ID;
+  };
+
+  LegacyTraceId(const void* raw_id)
+      : raw_id_(static_cast<uint64_t>(reinterpret_cast<uintptr_t>(raw_id))) {
+    id_flags_ = TRACE_EVENT_FLAG_HAS_LOCAL_ID;
+  }
+  LegacyTraceId(uint64_t raw_id) : raw_id_(raw_id) {}
+  LegacyTraceId(uint32_t raw_id) : raw_id_(raw_id) {}
+  LegacyTraceId(uint16_t raw_id) : raw_id_(raw_id) {}
+  LegacyTraceId(uint8_t raw_id) : raw_id_(raw_id) {}
+  LegacyTraceId(int64_t raw_id) : raw_id_(static_cast<uint64_t>(raw_id)) {}
+  LegacyTraceId(int32_t raw_id) : raw_id_(static_cast<uint64_t>(raw_id)) {}
+  LegacyTraceId(int16_t raw_id) : raw_id_(static_cast<uint64_t>(raw_id)) {}
+  LegacyTraceId(int8_t raw_id) : raw_id_(static_cast<uint64_t>(raw_id)) {}
+  LegacyTraceId(LocalId raw_id) : raw_id_(raw_id.raw_id()) {
+    id_flags_ = TRACE_EVENT_FLAG_HAS_LOCAL_ID;
+  }
+  LegacyTraceId(GlobalId raw_id) : raw_id_(raw_id.raw_id()) {
+    id_flags_ = TRACE_EVENT_FLAG_HAS_GLOBAL_ID;
+  }
+  LegacyTraceId(WithScope scoped_id)
+      : scope_(scoped_id.scope()),
+        has_prefix_(scoped_id.has_prefix()),
+        prefix_(scoped_id.prefix()),
+        raw_id_(scoped_id.raw_id()),
+        id_flags_(scoped_id.id_flags()) {}
+
+  uint64_t raw_id() const { return raw_id_; }
+  const char* scope() const { return scope_; }
+  bool has_prefix() const { return has_prefix_; }
+  uint64_t prefix() const { return prefix_; }
+  uint32_t id_flags() const { return id_flags_; }
+
+  void Write(protos::pbzero::TrackEvent* event) const;
+
+ private:
+  const char* scope_ = nullptr;
+  bool has_prefix_ = false;
+  uint64_t prefix_;
+  uint64_t raw_id_;
+  uint32_t id_flags_ = TRACE_EVENT_FLAG_HAS_ID;
+};
 
 class TrackEventLegacy {
  public:
@@ -145,6 +252,26 @@ class TrackEventLegacy {
                                Args&&... args) PERFETTO_NO_INLINE {
     AddDebugAnnotations(&ctx, std::forward<Args>(args)...);
     SetTrackIfNeeded(&ctx, flags);
+    if (PhaseToType(phase) == protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {
+      auto legacy_event = ctx.event()->set_legacy_event();
+      legacy_event->set_phase(phase);
+    }
+  }
+
+  template <typename... Args>
+  static void WriteLegacyEventWithIdTidAndTimestamp(
+      EventContext ctx,
+      char phase,
+      uint32_t flags,
+      const LegacyTraceId& id,
+      const legacy::ThreadId& thread_id,
+      const legacy::Timestamp& timestamp,
+      Args&&... args) PERFETTO_NO_INLINE {
+    AddDebugAnnotations(&ctx, std::forward<Args>(args)...);
+    SetTrackIfNeeded(&ctx, flags);
+    id.Write(ctx.event());
+    legacy::WriteThreadId(ctx.event(), thread_id);
+    legacy::WriteTimestamp(ctx.event(), timestamp);
     if (PhaseToType(phase) == protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {
       auto legacy_event = ctx.event()->set_legacy_event();
       legacy_event->set_phase(phase);
@@ -194,6 +321,8 @@ class TrackEventLegacy {
 }  // namespace internal
 }  // namespace perfetto
 
+#if 1  // PERFETTO_ENABLE_LEGACY_TRACE_EVENTS
+
 // A black hole trace point where unsupported trace events are routed.
 #define PERFETTO_INTERNAL_EVENT_NOOP(cat, name, ...) \
   do {                                               \
@@ -226,8 +355,22 @@ class TrackEventLegacy {
   PERFETTO_INTERNAL_EVENT_NOOP(__VA_ARGS__)
 #define INTERNAL_TRACE_EVENT_ADD_WITH_TIMESTAMP(...) \
   PERFETTO_INTERNAL_EVENT_NOOP(__VA_ARGS__)
-#define INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(...) \
-  PERFETTO_INTERNAL_EVENT_NOOP(__VA_ARGS__)
+
+#define INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(          \
+    phase, category, name, id, thread_id, timestamp, flags, ...)     \
+  PERFETTO_INTERNAL_TRACK_EVENT(                                     \
+      category, name,                                                \
+      ::perfetto::internal::TrackEventLegacy::PhaseToType(phase),    \
+      [&](perfetto::EventContext ctx) {                              \
+        using ::perfetto::internal::TrackEventLegacy;                \
+        ::perfetto::internal::LegacyTraceId trace_id(id);            \
+        ::perfetto::legacy::ThreadId trace_thread_id(thread_id);     \
+        ::perfetto::legacy::Timestamp trace_timestamp(timestamp);    \
+        TrackEventLegacy::WriteLegacyEventWithIdTidAndTimestamp(     \
+            std::move(ctx), phase, flags, trace_id, trace_thread_id, \
+            trace_timestamp, ##__VA_ARGS__);                         \
+      })
+
 #define INTERNAL_TRACE_EVENT_ADD_WITH_ID(...) \
   PERFETTO_INTERNAL_EVENT_NOOP(__VA_ARGS__)
 #define INTERNAL_TRACE_EVENT_METADATA_ADD(...) \
@@ -918,10 +1061,12 @@ class TrackEventLegacy {
 // ----------------------------------------------------------------------------
 
 // We can implement the following subset of the legacy tracing API without
-// involvement from the embedder. APIs such as TraceId and
-// TRACE_EVENT_API_ADD_TRACE_EVENT are still up to the embedder to define.
+// involvement from the embedder. APIs such as TRACE_EVENT_API_ADD_TRACE_EVENT
+// are still up to the embedder to define.
 
 #define TRACE_STR_COPY(str) (str)
+
+enum PerfettoLegacyCurrentThreadId { TRACE_EVENT_API_CURRENT_THREAD_ID };
 
 // TODO(skyostil): Implement properly using CategoryRegistry.
 #define TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(category) \
