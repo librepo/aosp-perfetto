@@ -379,7 +379,8 @@ TEST(CpuReaderTest, ParseSinglePrint) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("ftrace", "print")));
 
@@ -508,7 +509,8 @@ TEST(CpuReaderTest, ReallyLongEvent) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("ftrace", "print")));
 
@@ -558,7 +560,8 @@ TEST(CpuReaderTest, ParseSinglePrintMalformed) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("ftrace", "print")));
 
@@ -599,7 +602,8 @@ TEST(CpuReaderTest, FilterByEvent) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
 
   FtraceMetadata metadata{};
   CompactSchedBuffer compact_buffer;
@@ -663,7 +667,8 @@ TEST(CpuReaderTest, ParseThreePrint) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("ftrace", "print")));
 
@@ -773,7 +778,8 @@ TEST(CpuReaderTest, ParseSixSchedSwitch) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 
@@ -820,7 +826,8 @@ TEST(CpuReaderTest, ParseSixSchedSwitchCompactFormat) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   EnabledCompactSchedConfigForTesting()};
+                                   EnabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 
@@ -1161,7 +1168,8 @@ TEST(CpuReaderTest, NewPacketOnLostEvents) {
   ProtoTranslationTable* table = GetTable("synthetic");
   FtraceMetadata metadata{};
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 
@@ -1619,7 +1627,8 @@ TEST(CpuReaderTest, ParseFullPageSchedSwitch) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 
@@ -2064,7 +2073,8 @@ TEST(CpuReaderTest, ParseExt4WithOverwrite) {
   auto page = PageFromXxd(test_case->data);
 
   FtraceDataSourceConfig ds_config{EventFilter{},
-                                   DisabledCompactSchedConfigForTesting()};
+                                   DisabledCompactSchedConfigForTesting(),
+                                   false /*symbolize_ksyms*/};
   ds_config.event_filter.AddEnabledEvent(
       table->EventToFtraceId(GroupAndName("sched", "sched_switch")));
 
