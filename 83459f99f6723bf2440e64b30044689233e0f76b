@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b49bf282_0a0cd38d",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-23T10:13:57Z",
+      "side": 1,
+      "message": "Does this just mean we would have to consider every iteration in the for() below to determine the min/max timestamp of the cache entry?",
+      "range": {
+        "startLine": 214,
+        "startChar": 54,
+        "endLine": 216,
+        "endChar": 42
+      },
+      "revId": "83459f99f6723bf2440e64b30044689233e0f76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c5075b0_a0295217",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-23T10:13:57Z",
+      "side": 1,
+      "message": "FYI, in chromium we\u0027re switching to \"sequence-local clock -\u003e clock monotonic -\u003e clock boottime\" paths soon.",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 17
+      },
+      "revId": "83459f99f6723bf2440e64b30044689233e0f76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aab4f13_ae2f4b30",
+        "filename": "src/trace_processor/clock_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-23T10:13:57Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 265,
+        "startChar": 58,
+        "endLine": 265,
+        "endChar": 68
+      },
+      "revId": "83459f99f6723bf2440e64b30044689233e0f76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fb828f_255decbe",
+        "filename": "src/trace_processor/clock_tracker_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-23T10:13:57Z",
+      "side": 1,
+      "message": "should this be false?",
+      "range": {
+        "startLine": 253,
+        "startChar": 49,
+        "endLine": 253,
+        "endChar": 53
+      },
+      "revId": "83459f99f6723bf2440e64b30044689233e0f76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
