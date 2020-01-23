@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11909fbf_4b9b6b62",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "Optional/opinion: I find the term \"mangled address\" a bit misleading, as it suggests that the result is something that is as wide as / looks like an address. Given that it\u0027ll be assigned from a basic interning index counter (1,2,3...), can we just call it the \"interning index\" or similar (and then instead explain that ftrace events have any pointers replaced with their interning indices)?",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 45
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7992d92_3dd0012e",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "This isn\u0027t true anymore, right? Internings should be unique within a packet sequence (modulo incremental state resets)?",
+      "range": {
+        "startLine": 98,
+        "startChar": 51,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0911d4_ca802cdf",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "nit: comment partially stale",
+      "range": {
+        "startLine": 315,
+        "startChar": 5,
+        "endLine": 315,
+        "endChar": 32
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5053a7_a394be3f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "optional: |last_written_index|?\n\nIn general, it feels like naming/comment/dcheck don\u0027t match the actual logic in this patch set.",
+      "range": {
+        "startLine": 338,
+        "startChar": 15,
+        "endLine": 338,
+        "endChar": 33
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b05816e_332091e8",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "This DCHECK looks wrong - if there were new internings, then the current size will be - by design - higher than the last emitted index.",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adf5ae66_1171da17",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "noting that if your event stream doesn\u0027t have many/any addresses in practice, we\u0027ll keep hitting this case.",
+      "range": {
+        "startLine": 353,
+        "startChar": 14,
+        "endLine": 353,
+        "endChar": 37
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9c62e0_31322ced",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "it\u0027s rather weird for something that affects the entire packet sequence to be this deep inside the callstack, with a condition that tries to figure out \"is this the first time since last OnFtraceDataWritten...\". On the other hand, it does keep the interning logic in once place. So I guess this works.",
+      "range": {
+        "startLine": 355,
+        "startChar": 45,
+        "endLine": 355,
+        "endChar": 74
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cf1f69_a081d65d",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "while we\u0027re here, can we change this to a DLOG, and add a comment clarifying that we don\u0027t care about closing the packet correctly as we\u0027re in a \"should never happen\" circumstance (otherwise the lack of cleanup looks like a bug (same for the existing code)).",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 19
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

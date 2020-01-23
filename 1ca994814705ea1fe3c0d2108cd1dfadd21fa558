@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9b506e3b_707278b0",
+        "filename": "src/perfetto_cmd/perfetto_config.descriptor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-23T15:48:01Z",
+      "side": 1,
+      "message": "I was suggesting 2 stacked patches, then it\u0027s actually easier to refer to just the proto changes in a separate tab, AND the reviewer doesn\u0027t have to deal with the descriptor delta noise. I would still prefer to see split patches in the future.",
+      "parentUuid": "8c76fcf3_7995c9e4",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "1ca994814705ea1fe3c0d2108cd1dfadd21fa558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e8c059b_9af81ede",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
         "patchSetId": 9
