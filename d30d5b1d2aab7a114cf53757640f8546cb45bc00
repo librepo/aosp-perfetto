@@ -16,6 +16,24 @@
       "revId": "d30d5b1d2aab7a114cf53757640f8546cb45bc00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708a9248_6108dbaa",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-23T10:34:13Z",
+      "side": 1,
+      "message": "The cases it doesn\u0027t work for (e.g., async events, counters with ids) are still routed to the no-op trace point since we don\u0027t support ids as you said. Everything else (e.g., metadata, marks, plain counters, clock sync) comes in here and should work properly already.",
+      "parentUuid": "d0bc831c_2de12130",
+      "revId": "d30d5b1d2aab7a114cf53757640f8546cb45bc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
