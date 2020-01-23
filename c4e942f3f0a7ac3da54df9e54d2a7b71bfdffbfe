@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e46bce8f_0a38e58e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T15:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19d0e49_b6f3d5d5",
+      "range": {
+        "startLine": 477,
+        "startChar": 1,
+        "endLine": 480,
+        "endChar": 50
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dac3fe31_647a9fec",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6016fe_af91f06e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T15:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac3fe31_647a9fec",
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "34cefce1_8e441002",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T15:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0304adc_cfde5507",
+      "range": {
+        "startLine": 539,
+        "startChar": 1,
+        "endLine": 543,
+        "endChar": 0
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cd4a845_f1d9b82d",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 5
@@ -85,6 +151,54 @@
       "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c174da_e5255f6f",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T15:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd4a845_f1d9b82d",
+      "range": {
+        "startLine": 564,
+        "startChar": 4,
+        "endLine": 572,
+        "endChar": 3
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a79d512a_15a527fb",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T15:44:15Z",
+      "side": 1,
+      "message": "Done, although I moved the IntersectInPlace to happen at the beginning of the function.",
+      "parentUuid": "8cd4a845_f1d9b82d",
+      "range": {
+        "startLine": 564,
+        "startChar": 4,
+        "endLine": 572,
+        "endChar": 3
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "07a03c9e_ab5acefc",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T15:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8069b45_e7582069",
+      "range": {
+        "startLine": 665,
+        "startChar": 63,
+        "endLine": 665,
+        "endChar": 64
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ecb0a64_2ae209db",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
         "patchSetId": 5
@@ -131,6 +269,30 @@
       "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "567ae2a1_22c63d04",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T15:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ecb0a64_2ae209db",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "c4e942f3f0a7ac3da54df9e54d2a7b71bfdffbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
