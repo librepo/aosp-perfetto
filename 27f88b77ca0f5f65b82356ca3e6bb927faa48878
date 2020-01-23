@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f2029b1_3640dd85",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T11:07:12Z",
+      "side": 1,
+      "message": "nit: maybe selectingArea or something as we also have the other kind of selection. Also maybe this could be grouped next to areaY and any other members that mainly support area selection",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb945cd_dc374931",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T11:07:12Z",
+      "side": 1,
+      "message": "Above in the this.panelPositions.map you walk though all of the panels so you lose a lot of the benefit of doing binary search here. A way to do everything in a single pass might be something like:\n\nlet startY \u003d -1;\nlet endY \u003d -1;\nfor (...) {\n  const y \u003d this.panelPositions.y;\n  if (y \u003c boxTop) {\n     startY \u003d y;\n  }\n  if (y \u003e boxBottom) {\n     endY \u003d y;\n     break;\n  }\n}\n\nAlternatively we could make a binary search that worked directly on the panelPositions but I\u0027m not sure it is worth it.",
+      "range": {
+        "startLine": 388,
+        "startChar": 22,
+        "endLine": 388,
+        "endChar": 35
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c542547_ad945bff",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T11:07:12Z",
+      "side": 1,
+      "message": "I think there could be a couple edge cases here, snapStart[0] and snapEnd[1] can be -1 (https://source.corp.google.com/piper///depot/google3/third_party/perfetto/ui/src/base/binary_search.ts;l\u003d88?q\u003df:perfetto%20searchSegment%20) if e.g. there is only one panel or if the boxStart is past the last y in panelPositions. (My pseudocode above also suffers from these edge cases but it is a little more obvious there)",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 51
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec504615_cfe97b7c",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T11:07:12Z",
+      "side": 1,
+      "message": "same comment as on track_panel for here.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 39
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2936fefa_4ddfb986",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T11:07:12Z",
+      "side": 1,
+      "message": "Rather than translating this and then reversing translation at the end could you do ctx.fillRect(timeScale.timeToPx(area.startSec) + TRACK_SHELL_WIDTH, ...)?\n\nThat means you don\u0027t pay the cost of translation twice and I it\u0027s not that awkward here (since it\u0027s just that one place where it needs to be added.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 40
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dfef0b9_270ab5d3",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-23T11:07:12Z",
+      "side": 1,
+      "message": "Why full redraw here?",
+      "range": {
+        "startLine": 233,
+        "startChar": 29,
+        "endLine": 233,
+        "endChar": 47
+      },
+      "revId": "27f88b77ca0f5f65b82356ca3e6bb927faa48878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
