@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fad84a4_ffa2377b",
+        "filename": "src/trace_processor/trace_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-23T11:39:48Z",
+      "side": 1,
+      "message": "We can\u0027t submit this workaround, so I\u0027ll hopefully fix the bug this afternoon.",
+      "revId": "c62855af44d13abe42b9501e1b4dc989e7a826a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
