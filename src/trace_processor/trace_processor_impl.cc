@@ -18,9 +18,11 @@
 
 #include <inttypes.h>
 #include <algorithm>
+#include <mutex>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
@@ -360,13 +362,30 @@ void SetupMetrics(TraceProcessor* tp,
       PERFETTO_ELOG("Error initializing RepeatedField");
   }
 }
+
+void EnsureSqliteInitialized() {
+  static base::NoDestructor<std::mutex> init_lock;
+  std::lock_guard<std::mutex> lock(init_lock.ref());
+
+  static bool first_call = true;
+  if (!first_call)
+    return;
+
+  // sqlite3_initialize isn't actually thread-safe despite being documented
+  // as such; we need to make sure multiple TraceProcessorImpl instances don't
+  // call it concurrently.
+  PERFETTO_CHECK(sqlite3_initialize() == SQLITE_OK);
+
+  first_call = false;
+}
+
 }  // namespace
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     : TraceProcessorStorageImpl(cfg) {
   RegisterAdditionalModules(&context_);
   sqlite3* db = nullptr;
-  PERFETTO_CHECK(sqlite3_initialize() == SQLITE_OK);
+  EnsureSqliteInitialized();
   PERFETTO_CHECK(sqlite3_open(":memory:", &db) == SQLITE_OK);
   InitializeSqlite(db);
   CreateBuiltinTables(db);
