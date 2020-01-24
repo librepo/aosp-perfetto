@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4e17028_a07af27b",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-24T17:37:13Z",
+      "side": 1,
+      "message": "Are the non-leaf classes ever instantiated/used? Or should you always be accessing via one of the leaf classes",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "6e291feb7f1ae3d218c9559ec4360da9f5a1e395",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba6ba8e_21184cd9",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-24T17:37:13Z",
+      "side": 1,
+      "message": "I\u0027m scared to ask for fear of learning too much about templates: can you static_assert here that either std::is_same\u003cS, double\u003e or std::is_convertible\u003cS, int64_t\u003e?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "6e291feb7f1ae3d218c9559ec4360da9f5a1e395",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d291fa_c19142cb",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-24T17:37:13Z",
+      "side": 1,
+      "message": "Was this something you wanted to check before landing this,\nit doesn\u0027t seem related to the next line?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 59
+      },
+      "revId": "6e291feb7f1ae3d218c9559ec4360da9f5a1e395",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
