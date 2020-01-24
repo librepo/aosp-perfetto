@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a48e67b_a44e4337",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-24T22:41:37Z",
+      "side": 1,
+      "message": "Should this be by ref? Do we need to copy this?",
+      "range": {
+        "startLine": 450,
+        "startChar": 25,
+        "endLine": 450,
+        "endChar": 26
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76910d8_915b73a4",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-24T22:41:37Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 459,
+        "startChar": 25,
+        "endLine": 459,
+        "endChar": 26
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b29f45f_497fffe7",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-24T22:41:37Z",
+      "side": 1,
+      "message": "why is this a pointer and not a ref? Do we even need this extra name?",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 527,
+        "endChar": 12
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa7c71e_a4a3dfaa",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-24T22:41:37Z",
+      "side": 1,
+      "message": "DCHECK the mode_?",
+      "range": {
+        "startLine": 605,
+        "startChar": 11,
+        "endLine": 605,
+        "endChar": 19
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79436c2d_7cd41ec2",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-24T22:41:37Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 607,
+        "startChar": 11,
+        "endLine": 607,
+        "endChar": 23
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61a9966_b87d6c9f",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-24T22:41:37Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 611,
+        "startChar": 11,
+        "endLine": 611,
+        "endChar": 25
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
