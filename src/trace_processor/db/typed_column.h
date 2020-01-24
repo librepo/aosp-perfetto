@@ -39,33 +39,72 @@ struct IdColumn : public Column {
   Constraint le(uint32_t v) const { return le_value(SqlValue::Long(v)); }
 };
 
-// Represents a column containing data with the given type T.
-//
-// This class exists as a memberless subclass of Column (i.e. sizeof(Column) ==
-// sizeof(TypedColumn<T>)); this is because Columns are type erased but we still
-// want low boilerplate methods to get/set rows in columns where we know the
-// type.
-template <typename T>
-struct TypedColumn : public Column {
-  using StoredType = T;
+// Helper function for checking if a type is arithmetic and enabling a SFINAE
+// specialization on that.
+template <typename S>
+using EnableIfArithmetic =
+    typename std::enable_if<std::is_arithmetic<S>::value>::type;
 
-  // Returns the data in the column at index |row|.
-  T operator[](uint32_t row) const {
-    return sparse_vector<T>().GetNonNull(row_map().Get(row));
-  }
+// TypedColumn<T>
+//
+// Introduction:
+// TypedColumn exists to allow efficient access to the data in a Column without
+// having to go through dynamic type checking. There are two main reasons for
+// this:
+// 1. Performance: dynamic type checking is not free and so if this is used
+//    in a particularily hot codepath, the typechecking can be a significant
+//    overhead.
+// 2. Ergonomics: having to convert back andforth from/to SqlValue causes
+//    signifcant clutter in parts of the code which can already be quite hard
+//    to follow (e.g. trackers like StackProfileTracker which perform cross
+//    checking of various ids).
+//
+// Implementation:
+// The implementations of TypedColumn below are organised in a particular way
+// to maximise performance and code reuse:
+//  * We completely avoid virtual function calls - using them would be
+//    worse than relying on the dynamic type checking of Column.
+//  * At the cost of some esoteric C++ templating, we choose to maximise reuse
+//    of code. Many of these functions can be subtle and writing them multiple
+//    times (or more likely copy/pasting them) several times will definitely
+//    lead to tricky bugs.
+//
+// Concretely, we have the following hierarchy of classes:
+//  TypedColumnBase (level 0)
+//   |
+//   |--> TypedColumnNullableBase (level 1)
+//   |     |-> TypedColumnArithmeticBase (level 2)
+//   |     |    |-> TypedColumn<ArithmeticType> (level 3)
+//   |     |
+//   |     |-> TypedColumn<StringPool::Id> (level 2)
+//   |     |    |-> TypedColumn<base::Optional<StringPool::Id>> (level 3)
+//   |
+//   |--> TypedColumnNonNullBase (level 1)
+//   |     |-> TypedColumnArithmeticBase (level 2)
+//   |          |-> TypedColumn<base::Optional<ArithmeticType>> (level 3)
+//
+// Each of the classes has more specific documentation so those can be found
+// below.
+template <typename T, typename Selector = void>
+struct TypedColumn {};  // See documation above + specialisations below.
+
+// Base class for all implementations of TypedColumn.
+// This class contains all the functions which do not care about nullability and
+// the exact typing of what they are working with.
+template <typename T, typename S>
+struct TypedColumnBase : public Column {
+  using StoredType = S;
 
   // Sets the data in the column at index |row|.
-  void Set(uint32_t row, T v) {
-    mutable_sparse_vector<T>()->Set(row_map().Get(row), v);
+  void Set(uint32_t row, S v) {
+    mutable_sparse_vector<S>()->Set(row_map().Get(row), v);
   }
 
   // Inserts the value at the end of the column.
-  void Append(T v) { mutable_sparse_vector<T>()->Append(v); }
+  void Append(T v) { mutable_sparse_vector<S>()->Append(v); }
 
   // Returns the row containing the given value in the Column.
-  base::Optional<uint32_t> IndexOf(T v) const {
-    return Column::IndexOf(NumericToSqlValue(v));
-  }
+  base::Optional<uint32_t> IndexOf(S v) const { return IndexOf(ToSqlValue(v)); }
 
   std::vector<T> ToVectorForTesting() const {
     std::vector<T> result(row_map().size());
@@ -73,49 +112,16 @@ struct TypedColumn : public Column {
       result[i] = (*this)[i];
     return result;
   }
-
-  // Implements equality between two items of type |T|.
-  static bool Equals(T a, T b) {
-    // We need to use equal_to here as it could be T == double and because we
-    // enable all compile time warnings, we will get complaints if we just use
-    // a == b.
-    return std::equal_to<T>()(a, b);
-  }
-
-  // Helper functions to create constraints for the given value.
-  Constraint eq(T v) const { return eq_value(NumericToSqlValue(v)); }
-  Constraint gt(T v) const { return gt_value(NumericToSqlValue(v)); }
-  Constraint lt(T v) const { return lt_value(NumericToSqlValue(v)); }
-  Constraint ne(T v) const { return ne_value(NumericToSqlValue(v)); }
-  Constraint ge(T v) const { return ge_value(NumericToSqlValue(v)); }
-  Constraint le(T v) const { return le_value(NumericToSqlValue(v)); }
-
-  // Encodes the default flags for a column of the current type.
-  static constexpr uint32_t default_flags() { return Flag::kNonNull; }
 };
 
-template <typename T>
-struct TypedColumn<base::Optional<T>> : public Column {
-  using StoredType = T;
+// Nullability handling
 
+// This class contains functions for columns which contain nullable data.
+template <typename T>
+struct TypedColumnNullableBase : public TypedColumnBase<base::Optional<T>, T> {
   // Returns the data in the column at index |row|.
   base::Optional<T> operator[](uint32_t row) const {
-    return sparse_vector<T>().Get(row_map().Get(row));
-  }
-
-  // Sets the data in the column at index |row|.
-  void Set(uint32_t row, T v) {
-    mutable_sparse_vector<T>()->Set(row_map().Get(row), v);
-  }
-
-  // Inserts the value at the end of the column.
-  void Append(base::Optional<T> v) { mutable_sparse_vector<T>()->Append(v); }
-
-  std::vector<base::Optional<T>> ToVectorForTesting() const {
-    std::vector<T> result(row_map().size());
-    for (uint32_t i = 0; i < row_map().size(); ++i)
-      result[i] = (*this)[i];
-    return result;
+    return Column::sparse_vector<T>().Get(this->row_map().Get(row));
   }
 
   // Implements equality between two items of type |T|.
@@ -129,55 +135,81 @@ struct TypedColumn<base::Optional<T>> : public Column {
            (!a.has_value() || std::equal_to<T>()(*a, *b));
   }
 
-  // Helper functions to create constraints for the given value.
-  Constraint eq(T v) const { return eq_value(NumericToSqlValue(v)); }
-  Constraint gt(T v) const { return gt_value(NumericToSqlValue(v)); }
-  Constraint lt(T v) const { return lt_value(NumericToSqlValue(v)); }
-  Constraint ne(T v) const { return ne_value(NumericToSqlValue(v)); }
-  Constraint ge(T v) const { return ge_value(NumericToSqlValue(v)); }
-  Constraint le(T v) const { return le_value(NumericToSqlValue(v)); }
-
   // Encodes the default flags for a column of the current type.
-  static constexpr uint32_t default_flags() { return Flag::kNoFlag; }
+  static constexpr uint32_t default_flags() { return Column::Flag::kNoFlag; }
 };
 
-template <>
-struct TypedColumn<StringPool::Id> : public Column {
-  using StoredType = StringPool::Id;
-
+// This class contains functions for columns which have non-null data.
+template <typename T>
+struct TypedColumnNonNullBase : public TypedColumnBase<T, T> {
   // Returns the data in the column at index |row|.
-  StringPool::Id operator[](uint32_t row) const {
-    return sparse_vector<StringPool::Id>().GetNonNull(row_map().Get(row));
+  T operator[](uint32_t row) const {
+    return Column::sparse_vector<T>().GetNonNull(Column::row_map().Get(row));
   }
 
-  // Returns the string in the column by looking up the id at |row| in the
-  // StringPool.
-  NullTermStringView GetString(uint32_t row) const {
-    return GetStringPoolStringAtIdx(row_map().Get(row));
+  // Implements equality between two items of type |T|.
+  static bool Equals(T a, T b) {
+    // We need to use equal_to here as it could be T == double and because we
+    // enable all compile time warnings, we will get complaints if we just use
+    // a == b.
+    return std::equal_to<T>()(a, b);
   }
 
-  // Sets the data in the column at index |row|.
-  void Set(uint32_t row, StringPool::Id v) {
-    mutable_sparse_vector<StringPool::Id>()->Set(row_map().Get(row), v);
-  }
+  // Encodes the default flags for a column of the current type.
+  static constexpr uint32_t default_flags() { return Column::Flag::kNonNull; }
+};
 
-  // Inserts the value at the end of the column.
-  void Append(StringPool::Id v) {
-    mutable_sparse_vector<StringPool::Id>()->Append(v);
-  }
+// Type handling.
 
-  // Returns the row containing the given value in the Column.
-  base::Optional<uint32_t> IndexOf(StringPool::Id v) const {
-    return Column::IndexOf(SqlValue::String(string_pool().Get(v).c_str()));
-  }
+// This class contains functions for columns which have arithmetic types.
+template <typename NullBase>
+struct TypedColumnArithmeticBase : public NullBase {
+  using S = typename NullBase::StoredType;
 
+  // Helper functions to create constraints for the given value.
+  Constraint eq(S v) const { return Column::eq_value(ToSqlValue(v)); }
+  Constraint gt(S v) const { return Column::gt_value(ToSqlValue(v)); }
+  Constraint lt(S v) const { return Column::lt_value(ToSqlValue(v)); }
+  Constraint ne(S v) const { return Column::ne_value(ToSqlValue(v)); }
+  Constraint ge(S v) const { return Column::ge_value(ToSqlValue(v)); }
+  Constraint le(S v) const { return Column::le_value(ToSqlValue(v)); }
+
+ private:
+  // Converts a value of a supported type to an SqlValue.
+  static SqlValue ToSqlValue(S value) {
+    if (std::is_same<S, double>::value) {
+      return SqlValue::Double(value);
+    } else if (std::is_convertible<S, int64_t>::value) {
+      return SqlValue::Long(value);
+    }
+    PERFETTO_FATAL("Invalid type");
+  }
+};
+
+// Concrete specializations of TypedColumn.
+
+// TypedColumn implementation for non-null arithmetic types.
+template <typename T>
+struct TypedColumn<T, EnableIfArithmetic<T>>
+    : public TypedColumnArithmeticBase<TypedColumnNonNullBase<T>> {};
+
+// TypedColumn implementation for nullable arithmetic types.
+template <typename T>
+struct TypedColumn<base::Optional<T>, EnableIfArithmetic<T>>
+    : public TypedColumnArithmeticBase<TypedColumnNullableBase<T>> {};
+
+// TypedColumn implementation for string types.
+// All string in trace processor are stored in a StringPool so we actually
+// store the StringPool ids in the SparseVector. This specialization
+// contains methods which allow you to work with actual strings as well as
+// StringPool ids.
+template <>
+struct TypedColumn<StringPool::Id>
+    : public TypedColumnNonNullBase<StringPool::Id> {
   // Returns the row containing the given value in the Column.
   base::Optional<uint32_t> IndexOf(NullTermStringView v) const {
     return Column::IndexOf(SqlValue::String(v.c_str()));
   }
-
-  // Implements equality between two items of type |T|.
-  static bool Equals(StringPool::Id a, StringPool::Id b) { return a == b; }
 
   // Helper functions to create constraints for the given value.
   Constraint eq(const char* v) const { return eq_value(SqlValue::String(v)); }
@@ -186,14 +218,20 @@ struct TypedColumn<StringPool::Id> : public Column {
   Constraint ne(const char* v) const { return ne_value(SqlValue::String(v)); }
   Constraint ge(const char* v) const { return ge_value(SqlValue::String(v)); }
   Constraint le(const char* v) const { return le_value(SqlValue::String(v)); }
-
-  static constexpr uint32_t default_flags() { return Flag::kNonNull; }
 };
 
+// TypedColumn implementation for (nullable) string types.
+//
+// Nullability of strings is handled within the StringPool itself (using id ==
+// StringPoolId::Null()) rather than using the SparseVector null handling.
+// However, table authors often want explicit notion of nullability on tables
+// and this class allows for them to document that.
+//
+// This class proxies between base::Optional<StringPool::Id> and StringPool::Id
+// to make using both equivalent.
 template <>
 struct TypedColumn<base::Optional<StringPool::Id>>
     : public TypedColumn<StringPool::Id> {
-  // Inserts the value at the end of the column.
   void Append(base::Optional<StringPool::Id> v) {
     // Since StringPool::Id == 0 is always treated as null, rewrite
     // base::nullopt -> 0 to remove an extra check at filter time for
@@ -206,13 +244,11 @@ struct TypedColumn<base::Optional<StringPool::Id>>
     return TypedColumn<StringPool::Id>::Append(v ? *v : StringPool::Id::Null());
   }
 
-  // Implements equality between two items of type |T|.
   static bool Equals(base::Optional<StringPool::Id> a,
                      base::Optional<StringPool::Id> b) {
-    return a == b;
+    // Ensure that base::nullopt == StringPool::Id::Null().
+    return a == b || (!a && b->is_null()) || (!b && a->is_null());
   }
-
-  static constexpr uint32_t default_flags() { return Flag::kNonNull; }
 };
 
 }  // namespace trace_processor
