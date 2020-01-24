@@ -22,6 +22,29 @@
       "revId": "9735d76b9fd666d9a6fb09e1d0fd51995a00bf74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a7d51d_409f7559",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-24T10:04:17Z",
+      "side": 1,
+      "message": "Should this comment be moved to below?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 22
+      },
+      "revId": "9735d76b9fd666d9a6fb09e1d0fd51995a00bf74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
