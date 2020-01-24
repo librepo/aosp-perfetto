@@ -18,9 +18,6 @@ import("../../../gn/test.gni")
 
 assert(enable_perfetto_traced_perf)
 
-# TODO(rsavitski): only building in-tree at the moment (so this build file is
-# only used for gen_android_bp, expect bitrot).
-
 executable("traced_perf") {
   deps = [
     ":traced_perf_main",
@@ -46,7 +43,6 @@ source_set("traced_perf_main") {
 
 source_set("producer") {
   deps = [
-    ":unwind_support",
     "../../../gn:default_deps",
     "../../../protos/perfetto/config:cpp",
     "../../../protos/perfetto/config/profiling:zero",
@@ -56,6 +52,7 @@ source_set("producer") {
     "../../../src/tracing:ipc",
   ]
   public_deps = [
+    ":unwind_support",
     "../../../include/perfetto/tracing/core",
   ]
   sources = [
@@ -68,9 +65,12 @@ source_set("producer") {
 }
 
 source_set("unwind_support") {
-  deps = [
-    "../../../gn:default_deps",
+  public_deps = [
     "../../../gn:libunwindstack",
+  ]
+  deps = [
+    "../../../gn:bionic_kernel_uapi_headers",
+    "../../../gn:default_deps",
     "../../../src/base",
   ]
   sources = [
