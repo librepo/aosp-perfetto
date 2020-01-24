@@ -143,34 +143,13 @@ class TrackEventLegacy {
                                char phase,
                                uint32_t flags,
                                Args&&... args) PERFETTO_NO_INLINE {
-    AddDebugAnnotations(&ctx, std::forward<Args>(args)...);
+    TrackEventInternal::WriteDebugAnnotations(&ctx,
+                                              std::forward<Args>(args)...);
     SetTrackIfNeeded(&ctx, flags);
     if (PhaseToType(phase) == protos::pbzero::TrackEvent::TYPE_UNSPECIFIED) {
       auto legacy_event = ctx.event()->set_legacy_event();
       legacy_event->set_phase(phase);
     }
-  }
-
-  // No arguments.
-  static void AddDebugAnnotations(EventContext*) {}
-
-  // One argument.
-  template <typename ArgType>
-  static void AddDebugAnnotations(EventContext* ctx,
-                                  const char* arg_name,
-                                  ArgType&& arg_value) {
-    TrackEventInternal::AddDebugAnnotation(ctx, arg_name, arg_value);
-  }
-
-  // Two arguments.
-  template <typename ArgType, typename ArgType2>
-  static void AddDebugAnnotations(EventContext* ctx,
-                                  const char* arg_name,
-                                  ArgType&& arg_value,
-                                  const char* arg_name2,
-                                  ArgType2&& arg_value2) {
-    TrackEventInternal::AddDebugAnnotation(ctx, arg_name, arg_value);
-    TrackEventInternal::AddDebugAnnotation(ctx, arg_name2, arg_value2);
   }
 
  private:
@@ -215,11 +194,12 @@ class TrackEventLegacy {
                                            ##__VA_ARGS__);               \
       })
 
-#define INTERNAL_TRACE_EVENT_ADD_SCOPED(category, name, ...)        \
-  PERFETTO_INTERNAL_SCOPED_TRACK_EVENT(                             \
-      category, name, [&](perfetto::EventContext ctx) {             \
-        using ::perfetto::internal::TrackEventLegacy;               \
-        TrackEventLegacy::AddDebugAnnotations(&ctx, ##__VA_ARGS__); \
+#define INTERNAL_TRACE_EVENT_ADD_SCOPED(category, name, ...)             \
+  PERFETTO_INTERNAL_SCOPED_TRACK_EVENT(                                  \
+      category, name, [&](perfetto::EventContext ctx) {                  \
+        using ::perfetto::internal::TrackEventLegacy;                    \
+        ::perfetto::internal::TrackEventInternal::WriteDebugAnnotations( \
+            &ctx, ##__VA_ARGS__);                                        \
       })
 
 #define INTERNAL_TRACE_EVENT_ADD_SCOPED_WITH_FLOW(...) \

@@ -39,6 +39,16 @@ class DebugAnnotation;
 namespace internal {
 class TrackEventCategoryRegistry;
 
+// A helper that ensures movable debug annotations are passed by value to
+// minimize binary size at the call site, while allowing non-movable and
+// non-copiable arguments to be passed by reference.
+// TODO(skyostil): Remove this with C++17.
+template <typename T>
+struct DebugAnnotationArg {
+  using type = typename std::
+      conditional<std::is_move_constructible<T>::value, T, T&&>::type;
+};
+
 class BaseTrackEventInternedDataIndex {
  public:
   virtual ~BaseTrackEventInternedDataIndex();
@@ -100,12 +110,31 @@ class TrackEventInternal {
       const char* name,
       perfetto::protos::pbzero::TrackEvent::Type);
 
-  template <typename T>
-  static void AddDebugAnnotation(perfetto::EventContext* event_ctx,
-                                 const char* name,
-                                 T&& value) {
+  // No arguments.
+  static void WriteDebugAnnotations(EventContext*) {}
+
+  // One argument.
+  template <typename ArgType>
+  static void WriteDebugAnnotations(
+      EventContext* event_ctx,
+      const char* name,
+      /*typename DebugAnnotationArg<ArgType>::type*/ ArgType&& value) {
     auto annotation = AddDebugAnnotation(event_ctx, name);
     WriteDebugAnnotation(annotation, value);
+  }
+
+  // Two arguments.
+  template <typename ArgType, typename ArgType2>
+  static void WriteDebugAnnotations(
+      EventContext* event_ctx,
+      const char* name,
+      /*typename DebugAnnotationArg<ArgType>::type*/ ArgType&& value,
+      const char* name2,
+      /*typename DebugAnnotationArg<ArgType2>::type*/ ArgType2&& value2) {
+    auto annotation = AddDebugAnnotation(event_ctx, name);
+    WriteDebugAnnotation(annotation, value);
+    auto annotation2 = AddDebugAnnotation(event_ctx, name2);
+    WriteDebugAnnotation(annotation2, value2);
   }
 
   // If the given track hasn't been seen by the trace writer yet, write a

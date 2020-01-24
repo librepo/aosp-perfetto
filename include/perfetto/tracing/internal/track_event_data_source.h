@@ -26,6 +26,8 @@
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
+#pragma clang diagnostic ignored "-Wunused-parameter"
+
 #include <type_traits>
 #include <unordered_map>
 
@@ -69,16 +71,6 @@ struct TrackEventDataSourceTraits : public perfetto::DefaultDataSourceTraits {
                                                       TracingTLS* root_tls) {
     return &root_tls->track_event_tls;
   }
-};
-
-// A helper that ensures movable debug annotations are passed by value to
-// minimize binary size at the call site, while allowing non-movable and
-// non-copiable arguments to be passed by reference.
-// TODO(skyostil): Remove this with C++17.
-template <typename T>
-struct DebugAnnotationArg {
-  using type = typename std::
-      conditional<std::is_move_constructible<T>::value, T, T&&>::type;
 };
 
 // A generic track event data source which is instantiated once per track event
@@ -185,40 +177,41 @@ class TrackEventDataSource
   // to be inlined at the call site while the _inner_ function
   // (TraceForCategoryWithDebugAnnotations) is still outlined to minimize
   // overall binary size.
-  template <size_t CategoryIndex, typename ArgType>
+  template <size_t CategoryIndex, typename... Args>
   static void TraceForCategory(uint32_t instances,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
-                               const char* arg_name,
-                               ArgType&& arg_value) PERFETTO_ALWAYS_INLINE {
-    TraceForCategoryWithDebugAnnotations<CategoryIndex, Track, ArgType>(
-        instances, event_name, type, Track(), arg_name,
-        std::forward<ArgType>(arg_value));
+                               const char* arg1_name,
+                               Args&&... args) PERFETTO_ALWAYS_INLINE {
+    TraceForCategoryWithDebugAnnotations<CategoryIndex, Track>(
+        instances, event_name, type, Track(), arg1_name,
+        std::forward<Args>(args)...);
   }
 
   // A one argument trace point which takes an explicit track.
-  template <size_t CategoryIndex, typename TrackType, typename ArgType>
-  static void TraceForCategory(uint32_t instances,
-                               const char* event_name,
-                               perfetto::protos::pbzero::TrackEvent::Type type,
-                               const TrackType& track,
-                               const char* arg_name,
-                               ArgType&& arg_value) PERFETTO_ALWAYS_INLINE {
+  template <size_t CategoryIndex, typename TrackType, typename... Args>
+  static typename std::enable_if<
+      std::is_convertible<TrackType, Track>::value>::type
+  TraceForCategory(uint32_t instances,
+                   const char* event_name,
+                   perfetto::protos::pbzero::TrackEvent::Type type,
+                   const TrackType& track,
+                   const char* arg1_name,
+                   Args&&... args) PERFETTO_ALWAYS_INLINE {
     PERFETTO_DCHECK(track);
-    TraceForCategoryWithDebugAnnotations<CategoryIndex, TrackType, ArgType>(
-        instances, event_name, type, track, arg_name,
-        std::forward<ArgType>(arg_value));
+    TraceForCategoryWithDebugAnnotations<CategoryIndex, TrackType>(
+        instances, event_name, type, track, arg1_name,
+        std::forward<Args>(args)...);
   }
 
-  template <size_t CategoryIndex, typename TrackType, typename ArgType>
+  template <size_t CategoryIndex, typename TrackType, typename... Args>
   static void TraceForCategoryWithDebugAnnotations(
       uint32_t instances,
       const char* event_name,
       perfetto::protos::pbzero::TrackEvent::Type type,
       const TrackType& track,
-      const char* arg_name,
-      typename internal::DebugAnnotationArg<ArgType>::type arg_value)
-      PERFETTO_NO_INLINE {
+      const char* arg1_name,
+      Args&&... args) PERFETTO_NO_INLINE {
     Base::template TraceWithInstances<CategoryTracePointTraits<CategoryIndex>>(
         instances, [&](typename Base::TraceContext ctx) {
           {
@@ -228,8 +221,8 @@ class TrackEventDataSource
                 Registry->GetCategory(CategoryIndex)->name, event_name, type);
             if (track)
               event_ctx.event()->set_track_uuid(track.uuid);
-            TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
-                                                   arg_value);
+            TrackEventInternal::WriteDebugAnnotations(
+                &event_ctx, arg1_name, std::forward<Args>(args)...);
           }
           if (track) {
             TrackEventInternal::WriteTrackDescriptorIfNeeded(
@@ -302,10 +295,10 @@ class TrackEventDataSource
                 Registry->GetCategory(CategoryIndex)->name, event_name, type);
             if (track)
               event_ctx.event()->set_track_uuid(track.uuid);
-            TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
-                                                   arg_value);
-            TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name2,
-                                                   arg_value2);
+            // TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
+            // arg_value);
+            // TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name2,
+            // arg_value2);
           }
           if (track) {
             TrackEventInternal::WriteTrackDescriptorIfNeeded(
