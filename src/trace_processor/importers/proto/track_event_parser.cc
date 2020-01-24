@@ -493,7 +493,7 @@ void TrackEventParser::ParseTrackEvent(
           uint32_t pid = static_cast<uint32_t>(sequence_state->state()->pid());
           uint32_t tid = static_cast<uint32_t>(sequence_state->state()->tid());
           UniqueTid utid_candidate = procs->UpdateThread(tid, pid);
-          if (storage->thread_table().upid()[*utid] == upid)
+          if (storage->thread_table().upid()[utid_candidate] == upid)
             legacy_passthrough_utid = utid_candidate;
         }
       }
