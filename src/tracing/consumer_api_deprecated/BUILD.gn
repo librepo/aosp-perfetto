@@ -1,0 +1,40 @@
+# Imlementation of the public-facing consumer API in libperfetto.so (only for
+# Android builds).
+# TODO(primiano): remove this. This is a legacy and deprecated API. The only
+# user is iorap which should be moved to the perfetto Client API.
+
+import("../../../gn/perfetto.gni")
+import("../../../gn/test.gni")
+
+assert(perfetto_build_standalone || perfetto_build_with_android)
+
+source_set("consumer_api_deprecated") {
+  deps = [
+    "../../../gn:default_deps",
+    "../../../include/perfetto/public",
+    "../../../protos/perfetto/config:cpp",
+    "../../base",
+    "../core",
+    "../ipc/consumer",
+  ]
+  sources = [
+    "consumer_api_deprecated.cc",
+  ]
+}
+
+executable("consumer_api_test") {
+  testonly = true
+  deps = [
+    ":consumer_api_deprecated",
+    "../../../gn:default_deps",
+    "../../../include/perfetto/public",
+    "../../../protos/perfetto/config:cpp",
+    "../../../protos/perfetto/config/ftrace:cpp",
+    "../../../protos/perfetto/trace:cpp",
+    "../../../protos/perfetto/trace/ftrace:cpp",
+    "../../base",
+  ]
+  sources = [
+    "consumer_api_deprecated_test.cc",
+  ]
+}
