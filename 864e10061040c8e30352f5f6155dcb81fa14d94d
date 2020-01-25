@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9af5439_0f3fb7f6",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-25T00:04:25Z",
+      "side": 1,
+      "message": "you could leverage C++11 static initialization and make it a bit cleaner:\n\nEnsureSqliteInitialized() {\n  static bool init_once \u003d []  { return sqlite3_initialize() \u003d\u003d SQLITE_OK; }\n  PERFETTO_CHECK(init_once);\n}\n\n(I am 90% sure I learned this pattern while revieweing one of your CLs at some point. ;) )",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 21
+      },
+      "revId": "864e10061040c8e30352f5f6155dcb81fa14d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
