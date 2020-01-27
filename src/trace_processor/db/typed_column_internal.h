@@ -41,6 +41,26 @@ struct Serializer {
   }
 };
 
+template <typename T>
+using is_id = std::is_base_of<BaseId, T>;
+
+// Specialization of Serializer for id types.
+template <typename T>
+struct Serializer<T, typename std::enable_if<is_id<T>::value>::type> {
+  using ser_t = uint32_t;
+  using de_t = T;
+
+  static ser_t Serialize(de_t value) { return value.value; }
+  static de_t Deserialize(ser_t value) { return T{value}; }
+
+  static base::Optional<ser_t> Serialize(base::Optional<de_t> value) {
+    return value ? base::make_optional(Serialize(*value)) : base::nullopt;
+  }
+  static base::Optional<de_t> Deserialize(base::Optional<ser_t> value) {
+    return value ? base::make_optional(Deserialize(*value)) : base::nullopt;
+  }
+};
+
 // Specialization of Serializer for StringPool types.
 template <>
 struct Serializer<StringPool::Id> {
