@@ -1,0 +1,9 @@
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  interned_data {
+    callstacks {
+      iid: 1
+    }
+  }
+}
