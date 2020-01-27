@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a05e74_c46fc561",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-27T16:23:03Z",
+      "side": 1,
+      "message": "DCHECK(current_state.atrace_on) ?",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 6
+      },
+      "revId": "293b401da3abd8056b9f85d27108afdde9431906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a40ac5f_900df0e2",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-27T16:23:03Z",
+      "side": 1,
+      "message": "if you make any change to this cl, \narg.pop_back() is a bit cleare, but otherwise doesn\u0027t matter really",
+      "range": {
+        "startLine": 673,
+        "startChar": 7,
+        "endLine": 673,
+        "endChar": 31
+      },
+      "revId": "293b401da3abd8056b9f85d27108afdde9431906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
