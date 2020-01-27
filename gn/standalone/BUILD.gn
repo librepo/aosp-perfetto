@@ -44,6 +44,11 @@ config("extra_warnings") {
       "-Wno-unknown-sanitizers",
     ]
   }
+
+  # TODO(b/148406059): temporary workaround after clang roll.
+  if (is_hermetic_clang && !is_fuzzer) {
+    cflags += [ "-Wno-implicit-int-float-conversion" ]
+  }
 }
 
 config("no_exceptions") {
