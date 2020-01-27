@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7120855b_f3a011ed",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-27T13:51:51Z",
+      "side": 1,
+      "message": "I\u0027ll keep a TODO since I do want to take a closer look at how involved gcc support would be. Since we do intend to depend on this on standalone builds, it\u0027d be nice to not be overly toolchain-specific.",
+      "parentUuid": "a1624699_5ed5378a",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 157,
+        "endChar": 41
+      },
+      "revId": "7c6ae9595ef411a6d3e96d5958fc03c5de08e25b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd826406_3e287234",
         "filename": "src/profiling/perf/unwind_support.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "7c6ae9595ef411a6d3e96d5958fc03c5de08e25b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750b5b28_1a653a44",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-27T13:51:51Z",
+      "side": 1,
+      "message": "Done (though I personally find that clarifying -64 is often moot as it\u0027s obvious from context)",
+      "parentUuid": "cd826406_3e287234",
+      "range": {
+        "startLine": 239,
+        "startChar": 5,
+        "endLine": 239,
+        "endChar": 8
+      },
+      "revId": "7c6ae9595ef411a6d3e96d5958fc03c5de08e25b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

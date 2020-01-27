@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49187d2d_c103ff6c",
+        "filename": "src/profiling/perf/unwind_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-01-27T13:51:51Z",
+      "side": 1,
+      "message": "For posterity: before the fix, this ended up in UB land (-\u003e spooky debug crashes) due to a shift by 33.",
+      "range": {
+        "startLine": 225,
+        "startChar": 21,
+        "endLine": 225,
+        "endChar": 31
+      },
+      "revId": "56bc0c6ea56325b6f5ba2225e6b1f27f5a5eb978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
