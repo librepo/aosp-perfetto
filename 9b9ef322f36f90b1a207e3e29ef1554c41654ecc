@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "9325e33f_1d519e0c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-27T15:08:31Z",
+      "side": 1,
+      "message": "Moved the comment below up to here.",
+      "parentUuid": "0a44501d_ffd97ce7",
+      "range": {
+        "startLine": 351,
+        "startChar": 40,
+        "endLine": 351,
+        "endChar": 64
+      },
+      "revId": "9b9ef322f36f90b1a207e3e29ef1554c41654ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9feb305d_409f5c45",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
