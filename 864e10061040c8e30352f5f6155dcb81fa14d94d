@@ -22,6 +22,30 @@
       "revId": "864e10061040c8e30352f5f6155dcb81fa14d94d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765cafcd_1ef85164",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-01-27T19:08:19Z",
+      "side": 1,
+      "message": "Haha good call, forgot about that. Done.",
+      "parentUuid": "c9af5439_0f3fb7f6",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 21
+      },
+      "revId": "864e10061040c8e30352f5f6155dcb81fa14d94d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
