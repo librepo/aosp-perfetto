@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60612fab_078ecde6",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-27T12:19:52Z",
+      "side": 1,
+      "message": "Is it required to save/restore the ctx here? It seems like this is the last thing to happen to the canvas each frame?",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 20
+      },
+      "revId": "1303fd11aeab5d6a41b1442764060be394c5a2db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "941451b4_72d5633c",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-27T12:19:52Z",
+      "side": 1,
+      "message": "If there are no panels maybe we should early out above?",
+      "range": {
+        "startLine": 376,
+        "startChar": 24,
+        "endLine": 376,
+        "endChar": 46
+      },
+      "revId": "1303fd11aeab5d6a41b1442764060be394c5a2db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
