@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baaf36ed_61055693",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-27T20:41:29Z",
+      "side": 1,
+      "message": "nit: I find 32 * 1024 more readable than bitshifts.\nI never trust comments, they are often outdated. The bitshift requires me to do the math every time I see this code and I ask myself \"is this really true?\"\n32*1024 makes it more evident. Same above",
+      "range": {
+        "startLine": 62,
+        "startChar": 49,
+        "endLine": 62,
+        "endChar": 60
+      },
+      "revId": "f515ea5724358002048538922f891c48dd5b26d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
