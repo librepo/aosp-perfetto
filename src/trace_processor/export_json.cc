@@ -748,11 +748,11 @@ class JsonExporter {
       // or chrome tracks (i.e. TrackEvent slices). Slices on other tracks may
       // also be present as raw events and handled by trace_to_text. Only add
       // more track types here if they are not already covered by trace_to_text.
-      uint32_t track_id = slices.track_id()[i];
+      TrackId track_id = slices.track_id()[i];
 
       const auto& track_table = storage_->track_table();
 
-      uint32_t track_row = *track_table.id().IndexOf(TrackId{track_id});
+      uint32_t track_row = *track_table.id().IndexOf(track_id);
       auto track_args_id = track_table.source_arg_set_id()[track_row];
       const Json::Value* track_args = nullptr;
       bool legacy_chrome_track = false;
@@ -881,7 +881,7 @@ class JsonExporter {
         } else {
           if (opt_process_row) {
             uint32_t upid = process_track.upid()[*opt_process_row];
-            event["id2"]["local"] = PrintUint64(track_id);
+            event["id2"]["local"] = PrintUint64(track_id.value);
             uint32_t exported_pid = UpidToPid(upid);
             event["pid"] = Json::Int(exported_pid);
             event["tid"] =
@@ -892,7 +892,7 @@ class JsonExporter {
             // the "usually" global "id" field instead. This works as long as
             // the event phase is not in {'N', 'D', 'O', '(', ')'}, see
             // "LOCAL_ID_PHASES" in catapult.
-            event["id"] = PrintUint64(track_id);
+            event["id"] = PrintUint64(track_id.value);
           }
         }
 
@@ -935,7 +935,7 @@ class JsonExporter {
         // Use "I" instead of "i" phase for backwards-compat with old consumers.
         event["ph"] = "I";
 
-        auto opt_process_row = process_track.id().IndexOf(TrackId{track_id});
+        auto opt_process_row = process_track.id().IndexOf(track_id);
         if (opt_process_row.has_value()) {
           uint32_t upid = process_track.upid()[*opt_process_row];
           uint32_t exported_pid = UpidToPid(upid);
