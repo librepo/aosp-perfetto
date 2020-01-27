@@ -77,6 +77,7 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
       BufferID target_buffer,
       BufferExhaustedPolicy) override;
   SharedMemoryArbiter* GetInProcessShmemArbiter() override;
+  bool IsShmemProvidedByProducer() const override;
   void NotifyFlushComplete(FlushRequestID) override;
   SharedMemory* shared_memory() const override;
   size_t shared_buffer_page_size_kb() const override;
@@ -89,7 +90,8 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
 
  private:
   // Invoked soon after having established the connection with the service.
-  void OnConnectionInitialized(bool connection_succeeded);
+  void OnConnectionInitialized(bool connection_succeeded,
+                               bool using_shmem_provided_by_producer);
 
   // Invoked when the remote Service sends an IPC to tell us to do something
   // (e.g. start/stop a data source).
@@ -115,6 +117,7 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
   size_t shared_memory_page_size_hint_bytes_ = 0;
   size_t shared_memory_size_hint_bytes_ = 0;
   TracingService::ProducerSMBScrapingMode const smb_scraping_mode_;
+  bool is_shmem_provided_by_producer_ = false;
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };
 

@@ -86,7 +86,8 @@ void ProducerIPCClientImpl::OnConnect() {
   ipc::Deferred<protos::gen::InitializeConnectionResponse> on_init;
   on_init.Bind(
       [this](ipc::AsyncResult<protos::gen::InitializeConnectionResponse> resp) {
-        OnConnectionInitialized(resp.success());
+        OnConnectionInitialized(resp.success(),
+                                resp->using_shmem_provided_by_producer());
       });
   protos::gen::InitializeConnectionRequest req;
   req.set_producer_name(name_);
@@ -138,12 +139,15 @@ void ProducerIPCClientImpl::OnDisconnect() {
   data_sources_setup_.clear();
 }
 
-void ProducerIPCClientImpl::OnConnectionInitialized(bool connection_succeeded) {
+void ProducerIPCClientImpl::OnConnectionInitialized(
+    bool connection_succeeded,
+    bool using_shmem_provided_by_producer) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   // If connection_succeeded == false, the OnDisconnect() call will follow next
   // and there we'll notify the |producer_|. TODO: add a test for this.
   if (!connection_succeeded)
     return;
+  is_shmem_provided_by_producer_ = using_shmem_provided_by_producer;
   producer_->OnConnect();
 }
 
@@ -186,7 +190,8 @@ void ProducerIPCClientImpl::OnServiceRequest(
     PERFETTO_CHECK(shmem_fd);
 
     // TODO(primiano): handle mmap failure in case of OOM.
-    shared_memory_ = PosixSharedMemory::AttachToFd(std::move(shmem_fd));
+    shared_memory_ = PosixSharedMemory::AttachToFd(std::move(shmem_fd),
+                                                   /*require_seals=*/false);
     shared_buffer_page_size_kb_ =
         cmd.setup_tracing().shared_buffer_page_size_kb();
     shared_memory_arbiter_ = SharedMemoryArbiter::CreateInstance(
@@ -361,6 +366,10 @@ std::unique_ptr<TraceWriter> ProducerIPCClientImpl::CreateTraceWriter(
 SharedMemoryArbiter* ProducerIPCClientImpl::GetInProcessShmemArbiter() {
   PERFETTO_DLOG("Cannot GetInProcessShmemArbiter() via the IPC layer.");
   return nullptr;
+}
+
+bool ProducerIPCClientImpl::IsShmemProvidedByProducer() const {
+  return is_shmem_provided_by_producer_;
 }
 
 void ProducerIPCClientImpl::NotifyFlushComplete(FlushRequestID req_id) {
