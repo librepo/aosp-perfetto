@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//gn/perfetto.gni")
 import("//gn/standalone/android.gni")
 import("//gn/standalone/sanitizers/sanitizers.gni")
 import("//gn/standalone/wasm.gni")
@@ -43,6 +44,12 @@ config("extra_warnings") {
       "-Wno-reserved-id-macro",
       "-Wno-unknown-sanitizers",
     ]
+  }
+
+  # TODO(b/148406059): temporary workaround after clang roll.
+  if (is_hermetic_clang && !is_fuzzer && !is_wasm &&
+      !(is_android && perfetto_build_standalone)) {
+    cflags += [ "-Wno-implicit-int-float-conversion" ]
   }
 }
 

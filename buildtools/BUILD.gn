@@ -833,6 +833,12 @@ source_set("sqlite") {
   ]
   configs -= [ "//gn/standalone:extra_warnings" ]
   public_configs = [ ":sqlite_config" ]
+
+  # TODO(b/148406059): temporary workaround after clang roll.
+  if (is_hermetic_clang && !is_fuzzer && !is_wasm &&
+      !(is_android && perfetto_build_standalone)) {
+    cflags = [ "-Wno-implicit-int-float-conversion" ]
+  }
   deps = [ "//gn:default_deps" ]
 }
 
@@ -995,6 +1001,12 @@ source_set("libunwindstack") {
     "//gn/standalone:visibility_hidden",
   ]
   cflags = [ "-DFAKE_LOG_DEVICE=1" ]
+
+  # TODO(b/148406059): temporary workaround after clang roll.
+  if (is_hermetic_clang && !is_fuzzer && !is_wasm &&
+      !(is_android && perfetto_build_standalone)) {
+    cflags += [ "-Wno-c99-designator" ]
+  }
   configs += [ "//gn/standalone:c++17" ]
   public_configs = [ ":libunwindstack_config" ]
 }
