@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dce2e1e3_e4e816be",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-27T17:28:04Z",
+      "side": 1,
+      "message": "It\u0027s a lambda so it\u0027s quite small - I\u0027d prefer to leave this as is as I don\u0027t want to find out if there\u0027s a perf impact by using by reference (if the predicate doesn\u0027t get inlined).",
+      "parentUuid": "5a48e67b_a44e4337",
+      "range": {
+        "startLine": 450,
+        "startChar": 25,
+        "endLine": 450,
+        "endChar": 26
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e76910d8_915b73a4",
         "filename": "src/trace_processor/containers/row_map.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-24T22:41:37Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 459,
+        "startChar": 25,
+        "endLine": 459,
+        "endChar": 26
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef26d05_6949617f",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-27T17:28:04Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "e76910d8_915b73a4",
       "range": {
         "startLine": 459,
         "startChar": 25,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ee774283_d275633d",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-27T17:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b29f45f_497fffe7",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 527,
+        "endChar": 12
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fa7c71e_a4a3dfaa",
         "filename": "src/trace_processor/containers/row_map.h",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cbc8a18_d3782e55",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-27T17:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fa7c71e_a4a3dfaa",
+      "range": {
+        "startLine": 605,
+        "startChar": 11,
+        "endLine": 605,
+        "endChar": 19
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b6be1380_c0e960b9",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-27T17:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79436c2d_7cd41ec2",
+      "range": {
+        "startLine": 607,
+        "startChar": 11,
+        "endLine": 607,
+        "endChar": 23
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61a9966_b87d6c9f",
         "filename": "src/trace_processor/containers/row_map.h",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b21c48e_ceac0ad9",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-27T17:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61a9966_b87d6c9f",
+      "range": {
+        "startLine": 611,
+        "startChar": 11,
+        "endLine": 611,
+        "endChar": 25
+      },
+      "revId": "8cc3a9b55f2a97a1acd74f0705b98d800c11bc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
