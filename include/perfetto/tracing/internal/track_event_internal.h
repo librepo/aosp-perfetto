@@ -98,7 +98,8 @@ class TrackEventInternal {
       TrackEventIncrementalState*,
       const char* category,
       const char* name,
-      perfetto::protos::pbzero::TrackEvent::Type);
+      perfetto::protos::pbzero::TrackEvent::Type,
+      uint64_t timestamp = GetTimeNs());
 
   template <typename T>
   static void AddDebugAnnotation(perfetto::EventContext* event_ctx,

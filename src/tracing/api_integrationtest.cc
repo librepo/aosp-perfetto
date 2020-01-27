@@ -93,6 +93,36 @@ struct hash<SourceLocation> {
 };
 }  // namespace std
 
+// Represents an opaque (from Perfetto's point of view) thread identifier (e.g.,
+// base::PlatformThreadId in Chromium).
+struct MyThreadId {
+  int pid;
+};
+
+// Represents an opaque timestamp (e.g., base::TimeTicks in Chromium).
+class MyTimestamp {
+ public:
+  explicit MyTimestamp(int64_t ts_) : ts(ts_) {}
+
+  const int64_t ts;
+};
+
+namespace perfetto {
+namespace legacy {
+
+template <>
+void WriteThreadId(protos::pbzero::TrackEvent*, const MyThreadId&) {
+  // TODO
+}
+
+template <>
+void WriteTimestamp(protos::pbzero::TrackEvent*, const MyTimestamp&) {
+  // TODO
+}
+
+}  // namespace legacy
+}  // namespace perfetto
+
 namespace {
 
 using ::testing::_;
@@ -1991,7 +2021,8 @@ TEST_F(PerfettoApiTest, LegacyTraceEvents) {
 
   // Event with id, thread id and timestamp (and dynamic name).
   TRACE_EVENT_COPY_BEGIN_WITH_ID_TID_AND_TIMESTAMP0(
-      "cat", std::string("LegacyWithIdTidAndTimestamp").c_str(), 1, 2, 3);
+      "cat", std::string("LegacyWithIdTidAndTimestamp").c_str(), 1,
+      MyThreadId{123}, MyTimestamp{3});
 
   // Event with id.
   TRACE_COUNTER1("cat", "LegacyCounter", 1234);
@@ -2067,6 +2098,32 @@ TEST_F(PerfettoApiTest, LegacyTraceEventsWithConcurrentSessions) {
   slices = ReadSlicesFromTrace(tracing_session2->get());
   EXPECT_THAT(slices,
               ElementsAre("B:cat.LegacyEvent(arg=(json){\"key\": 123})"));
+}
+
+TEST_F(PerfettoApiTest, LegacyTraceEventsWithId) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_ASYNC_BEGIN0("cat", "async default process scope", 0x1000);
+  TRACE_EVENT_ASYNC_BEGIN0("cat", "async local id", TRACE_ID_LOCAL(0x2000));
+  TRACE_EVENT_ASYNC_BEGIN0("cat", "async global id", TRACE_ID_GLOBAL(0x3000));
+  TRACE_EVENT_ASYNC_BEGIN0(
+      "cat", "async global id with scope string",
+      TRACE_ID_WITH_SCOPE("scope string", TRACE_ID_GLOBAL(0x4000)));
+
+  perfetto::TrackEvent::Flush();
+  tracing_session->get()->StopBlocking();
+  auto slices = ReadSlicesFromTrace(tracing_session->get());
+  EXPECT_THAT(slices,
+              ElementsAre("B:cat.LegacyEvent(arg=(json){\"key\": 123})",
+                          "B:cat.LegacyEvent(arg=(json){\"key\": 123})"));
 }
 
 }  // namespace
