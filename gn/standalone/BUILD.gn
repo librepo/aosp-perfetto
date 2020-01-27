@@ -42,6 +42,9 @@ config("extra_warnings") {
       "-Wno-padded",
       "-Wno-reserved-id-macro",
       "-Wno-unknown-sanitizers",
+
+      # TODO(primiano): temporarily allow for clang roll (aosp/1217306).
+      "-Wno-implicit-int-float-conversion",
     ]
   }
 }

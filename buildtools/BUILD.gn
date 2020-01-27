@@ -833,6 +833,7 @@ source_set("sqlite") {
   ]
   configs -= [ "//gn/standalone:extra_warnings" ]
   public_configs = [ ":sqlite_config" ]
+  cflags = [ "-Wno-implicit-int-float-conversion" ]
   deps = [ "//gn:default_deps" ]
 }
 
@@ -994,7 +995,10 @@ source_set("libunwindstack") {
     "//gn/standalone:c++11",
     "//gn/standalone:visibility_hidden",
   ]
-  cflags = [ "-DFAKE_LOG_DEVICE=1" ]
+  cflags = [
+    "-DFAKE_LOG_DEVICE=1",
+    "-Wno-c99-designator",
+  ]
   configs += [ "//gn/standalone:c++17" ]
   public_configs = [ ":libunwindstack_config" ]
 }
