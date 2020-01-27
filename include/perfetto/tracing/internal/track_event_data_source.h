@@ -116,10 +116,8 @@ class TrackEventDataSource
   }
 
   // Once we've determined tracing to be enabled for this category, actually
-  // write a trace event onto this thread's default track. Outlined to avoid
-  // bloating code at the actual trace point.
-  // TODO(skyostil): Investigate whether this should be fully outlined to reduce
-  // binary size.
+  // write a trace event onto this thread's default track. Inlined to make sure
+  // the indirection through|arg_function| can be fully optimized out.
   template <size_t CategoryIndex,
             typename ArgumentFunction = void (*)(EventContext)>
   static void TraceForCategory(
@@ -128,19 +126,9 @@ class TrackEventDataSource
       perfetto::protos::pbzero::TrackEvent::Type type,
       ArgumentFunction arg_function = [](EventContext) {},
       typename std::enable_if<IsValidTraceLambda<ArgumentFunction>()>::type* =
-          nullptr) PERFETTO_NO_INLINE {
-    // We don't simply call TraceForCategory(..., Track(), ...) here, since that
-    // would add extra binary bloat to all trace points that target the default
-    // track.
-    Base::template TraceWithInstances<CategoryTracePointTraits<CategoryIndex>>(
-        instances, [&](typename Base::TraceContext ctx) {
-          // TODO(skyostil): Intern categories at compile time.
-          arg_function(TrackEventInternal::WriteEvent(
-              ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
-              Registry->GetCategory(CategoryIndex)->name, event_name, type));
-          // There's no need to emit a track descriptor for the default track
-          // here since that's done in ResetIncrementalState().
-        });
+          nullptr) PERFETTO_ALWAYS_INLINE {
+    TraceForCategory<CategoryIndex>(instances, event_name, type, Track(),
+                                    std::move(arg_function));
   }
 
   // This variant of the inner trace point takes a Track argument which can be
@@ -158,19 +146,21 @@ class TrackEventDataSource
           nullptr,
       typename std::enable_if<
           std::is_convertible<TrackType, Track>::value>::type* = nullptr)
-      PERFETTO_NO_INLINE {
-    PERFETTO_DCHECK(track);
+      PERFETTO_ALWAYS_INLINE {
     Base::template TraceWithInstances<CategoryTracePointTraits<CategoryIndex>>(
         instances, [&](typename Base::TraceContext ctx) {
           // TODO(skyostil): Intern categories at compile time.
           auto event_ctx = TrackEventInternal::WriteEvent(
               ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
               Registry->GetCategory(CategoryIndex)->name, event_name, type);
-          event_ctx.event()->set_track_uuid(track.uuid);
+          if (track.uuid)
+            event_ctx.event()->set_track_uuid(track.uuid);
           arg_function(std::move(event_ctx));
-          TrackEventInternal::WriteTrackDescriptorIfNeeded(
-              track, ctx.tls_inst_->trace_writer.get(),
-              ctx.GetIncrementalState());
+          if (track.uuid) {
+            TrackEventInternal::WriteTrackDescriptorIfNeeded(
+                track, ctx.tls_inst_->trace_writer.get(),
+                ctx.GetIncrementalState());
+          }
         });
   }
 
@@ -185,6 +175,9 @@ class TrackEventDataSource
   // to be inlined at the call site while the _inner_ function
   // (TraceForCategoryWithDebugAnnotations) is still outlined to minimize
   // overall binary size.
+  //
+  // TODO(skyostil): Make |CategoryIndex| a regular parameter to reuse trace
+  // point code across different categories.
   template <size_t CategoryIndex, typename ArgType>
   static void TraceForCategory(uint32_t instances,
                                const char* event_name,
