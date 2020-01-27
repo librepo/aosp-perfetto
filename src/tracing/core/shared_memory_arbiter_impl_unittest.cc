@@ -51,6 +51,7 @@ class MockProducerEndpoint : public TracingService::ProducerEndpoint {
     return nullptr;
   }
   SharedMemoryArbiter* GetInProcessShmemArbiter() override { return nullptr; }
+  bool IsShmemProvidedByProducer() const override { return false; }
 
   MOCK_METHOD2(CommitData, void(const CommitDataRequest&, CommitDataCallback));
   MOCK_METHOD2(RegisterTraceWriter, void(uint32_t, uint32_t));
@@ -108,7 +109,7 @@ TEST_P(SharedMemoryArbiterImplTest, GetAndReturnChunks) {
         for (size_t i = 0; i < 14 * 2; i++) {
           ASSERT_EQ(i / 14, req.chunks_to_move()[i].page());
           ASSERT_EQ((i % 14) ^ 1, req.chunks_to_move()[i].chunk());
-          ASSERT_EQ(i % 5, req.chunks_to_move()[i].target_buffer());
+          ASSERT_EQ(i % 5 + 1, req.chunks_to_move()[i].target_buffer());
         }
         ASSERT_EQ(2u, req.chunks_to_move()[28].page());
         ASSERT_EQ(1u, req.chunks_to_move()[28].chunk());
@@ -116,8 +117,10 @@ TEST_P(SharedMemoryArbiterImplTest, GetAndReturnChunks) {
         on_commit_1();
       }));
   PatchList ignored;
-  for (size_t i = 0; i < 14 * 2; i++)
-    arbiter_->ReturnCompletedChunk(std::move(chunks[i ^ 1]), i % 5, &ignored);
+  for (size_t i = 0; i < 14 * 2; i++) {
+    arbiter_->ReturnCompletedChunk(std::move(chunks[i ^ 1]), i % 5 + 1,
+                                   &ignored);
+  }
   arbiter_->ReturnCompletedChunk(std::move(chunks[29]), 42, &ignored);
   task_runner_->RunUntilCheckpoint("on_commit_1");
 
@@ -184,7 +187,7 @@ TEST_P(SharedMemoryArbiterImplTest, WriterIDsAllocation) {
     std::map<WriterID, std::unique_ptr<TraceWriter>> writers;
 
     for (size_t i = 0; i < kMaxWriterID; i++) {
-      std::unique_ptr<TraceWriter> writer = arbiter_->CreateTraceWriter(0);
+      std::unique_ptr<TraceWriter> writer = arbiter_->CreateTraceWriter(1);
       ASSERT_TRUE(writer);
       WriterID writer_id = writer->writer_id();
       ASSERT_TRUE(writers.emplace(writer_id, std::move(writer)).second);
@@ -192,7 +195,7 @@ TEST_P(SharedMemoryArbiterImplTest, WriterIDsAllocation) {
 
     // A further call should return a null impl of trace writer as we exhausted
     // writer IDs.
-    ASSERT_EQ(arbiter_->CreateTraceWriter(0)->writer_id(), 0);
+    ASSERT_EQ(arbiter_->CreateTraceWriter(1)->writer_id(), 0);
   }
 
   // This should run the Register/UnregisterTraceWriter tasks enqueued by the
@@ -223,7 +226,7 @@ TEST_P(SharedMemoryArbiterImplTest, BufferExhaustedPolicyDrop) {
 
   // Returning the chunk is not enough to be able to reacquire it.
   PatchList ignored;
-  arbiter_->ReturnCompletedChunk(std::move(chunks[0]), 0, &ignored);
+  arbiter_->ReturnCompletedChunk(std::move(chunks[0]), 1, &ignored);
 
   invalid_chunk = arbiter_->GetNewChunk({}, BufferExhaustedPolicy::kDrop);
   ASSERT_FALSE(invalid_chunk.is_valid());
