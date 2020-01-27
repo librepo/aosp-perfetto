@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1cddaba_65d725d7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-27T13:59:46Z",
+      "side": 1,
+      "message": "DCHECK(shm_size);\nDCHECK(page_size);\n\n(or alternatively move the \u003d\u003d 0 check here)",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "1e1c3ccf15a178439cd76ab834b3e131323cc2dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2bf55a7_679c4258",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-27T13:59:46Z",
+      "side": 1,
+      "message": "Should we log a warning here? Otherwise it might be hard to track down that this is happening.",
+      "range": {
+        "startLine": 159,
+        "startChar": 16,
+        "endLine": 159,
+        "endChar": 26
+      },
+      "revId": "1e1c3ccf15a178439cd76ab834b3e131323cc2dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4ae5ba_c527b0f1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2793,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-27T13:59:46Z",
+      "side": 1,
+      "message": "DCHECK(page_size_bytes % 1024 \u003d\u003d 0)",
+      "range": {
+        "startLine": 2793,
+        "startChar": 2,
+        "endLine": 2793,
+        "endChar": 29
+      },
+      "revId": "1e1c3ccf15a178439cd76ab834b3e131323cc2dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
