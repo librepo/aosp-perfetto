@@ -34,6 +34,9 @@
 #if PERFETTO_MEMFD_ENABLED()
 #include <linux/memfd.h>
 #include <sys/syscall.h>
+#define PERFETTO_MEMFD_ENABLED() 1
+#else
+#define PERFETTO_MEMFD_ENABLED() 0
 #endif
 
 namespace perfetto {
