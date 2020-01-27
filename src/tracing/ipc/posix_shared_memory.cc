@@ -28,20 +28,43 @@
 #include <utility>
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/temp_file.h"
 
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
 #include <linux/memfd.h>
 #include <sys/syscall.h>
+#define PERFETTO_MEMFD_ENABLED() 1
+#else
+#define PERFETTO_MEMFD_ENABLED() 0
 #endif
 
 namespace perfetto {
 
+namespace {
+
+#if PERFETTO_MEMFD_ENABLED()
+int kFileSeals = F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_SEAL;
+
+bool HasMemFdSupport() {
+  static bool kSupportsMemfd = []() {
+    base::ScopedFile fd;
+    fd.reset(static_cast<int>(syscall(__NR_memfd_create, "perfetto_shmem",
+                                      MFD_CLOEXEC | MFD_ALLOW_SEALING)));
+    return !!fd;
+  }();
+  return kSupportsMemfd;
+}
+#endif
+
+}  // namespace
+
 // static
 std::unique_ptr<PosixSharedMemory> PosixSharedMemory::Create(size_t size) {
   base::ScopedFile fd;
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#if PERFETTO_MEMFD_ENABLED()
   bool is_memfd = false;
   fd.reset(static_cast<int>(syscall(__NR_memfd_create, "perfetto_shmem",
                                     MFD_CLOEXEC | MFD_ALLOW_SEALING)));
@@ -59,9 +82,9 @@ std::unique_ptr<PosixSharedMemory> PosixSharedMemory::Create(size_t size) {
   PERFETTO_CHECK(fd);
   int res = ftruncate(fd.get(), static_cast<off_t>(size));
   PERFETTO_CHECK(res == 0);
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#if PERFETTO_MEMFD_ENABLED()
   if (is_memfd) {
-    res = fcntl(*fd, F_ADD_SEALS, F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_SEAL);
+    res = fcntl(*fd, F_ADD_SEALS, kFileSeals);
     PERFETTO_DCHECK(res == 0);
   }
 #endif
@@ -70,7 +93,20 @@ std::unique_ptr<PosixSharedMemory> PosixSharedMemory::Create(size_t size) {
 
 // static
 std::unique_ptr<PosixSharedMemory> PosixSharedMemory::AttachToFd(
-    base::ScopedFile fd) {
+    base::ScopedFile fd,
+    bool require_seals) {
+#if PERFETTO_MEMFD_ENABLED()
+  if (require_seals && HasMemFdSupport()) {
+    // If the system supports memfd, we require a sealed memfd.
+    int res = fcntl(*fd, F_GET_SEALS);
+    if (res == -1 || (res & kFileSeals) != kFileSeals) {
+      PERFETTO_PLOG("Couldn't verify file seals on shmem FD");
+      return nullptr;
+    }
+  }
+#else
+  base::ignore_result(require_seals);  // ignore unused param.
+#endif
   struct stat stat_buf = {};
   int res = fstat(fd.get(), &stat_buf);
   PERFETTO_CHECK(res == 0 && stat_buf.st_size > 0);

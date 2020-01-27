@@ -35,11 +35,17 @@ class PosixSharedMemory : public SharedMemory {
     std::unique_ptr<SharedMemory> CreateSharedMemory(size_t) override;
   };
 
-  // Create a brand new SHM region (the service uses this).
+  // Create a brand new SHM region.
   static std::unique_ptr<PosixSharedMemory> Create(size_t size);
 
-  // Mmaps a file descriptor to an existing SHM region (the producer uses this).
-  static std::unique_ptr<PosixSharedMemory> AttachToFd(base::ScopedFile);
+  // Mmaps a file descriptor to an existing SHM region. If |require_seals| is
+  // true and the system supports memfd_create(), the FD is required to be a
+  // sealed memfd with F_SEAL_SEAL, F_SEAL_GROW, and F_SEAL_SHRINK seals set
+  // (otherwise, nullptr is returned). May also return nullptr if mapping fails
+  // for another reason (e.g. OOM).
+  static std::unique_ptr<PosixSharedMemory> AttachToFd(
+      base::ScopedFile,
+      bool require_seals = true);
 
   ~PosixSharedMemory() override;
 
