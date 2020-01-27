@@ -332,15 +332,19 @@ class Column {
     return *static_cast<const SparseVector<T>*>(sparse_vector_);
   }
 
-  // Converts a primitive numeric value to an SqlValue of the correct type.
-  template <typename T>
+  // Converts a primitive numeric value to an SqlValue of the correct type
+  // (T == double case)
+  template <
+      typename T,
+      typename std::enable_if<std::is_same<T, double>::value, int>::type = 0>
   static SqlValue NumericToSqlValue(T value) {
-    if (std::is_same<T, double>::value) {
-      return SqlValue::Double(value);
-    } else if (std::is_convertible<T, int64_t>::value) {
-      return SqlValue::Long(value);
-    }
-    PERFETTO_FATAL("Invalid type");
+    return SqlValue::Double(value);
+  }
+  // (is_integral<T> case)
+  template <typename T,
+            typename std::enable_if<std::is_integral<T>::value, int>::type = 0>
+  static SqlValue NumericToSqlValue(T value) {
+    return SqlValue::Long(value);
   }
 
   const StringPool& string_pool() const { return *string_pool_; }
