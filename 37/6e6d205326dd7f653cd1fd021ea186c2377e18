@@ -1,0 +1,7 @@
+Code-Review+2: Oystein Eftevaag <oysteine@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Mon, 27 Jan 2020 20:15:38 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1218898
+Project: platform/external/perfetto
+Branch: refs/heads/master
