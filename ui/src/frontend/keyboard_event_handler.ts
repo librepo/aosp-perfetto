@@ -27,7 +27,15 @@ import {executeSearch} from './search_handler';
 export function handleKey(e: KeyboardEvent, down: boolean) {
   const key = e.key.toLowerCase();
   if (down && 'm' === key) {
-    selectSliceSpan();
+    const selectedArea = globals.frontendLocalState.selectedArea.area;
+    if (!selectedArea && globals.state.currentSelection !== null) {
+      selectSliceSpan();
+      globals.frontendLocalState.toggleLockArea();
+      return;
+    }
+    if (selectedArea) {
+      globals.frontendLocalState.toggleLockArea();
+    }
   }
   if (down && 'f' === key) {
     findCurrentSelection();
