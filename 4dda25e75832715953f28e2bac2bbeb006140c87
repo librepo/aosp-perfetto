@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b3cf481_cb644ba7",
+        "filename": "src/trace_processor/heap_profile_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-28T12:53:21Z",
+      "side": 1,
+      "message": "Put this in a variable with a type? It\u0027s quite hard to tell what\u0027s going on here without going back and forth to the definitions.",
+      "range": {
+        "startLine": 284,
+        "startChar": 6,
+        "endLine": 284,
+        "endChar": 78
+      },
+      "revId": "4dda25e75832715953f28e2bac2bbeb006140c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
