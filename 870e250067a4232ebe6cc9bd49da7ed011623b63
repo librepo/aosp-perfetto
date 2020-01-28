@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "815abb3c_c3c5e8de",
+        "filename": "src/tracing/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T11:14:35Z",
+      "side": 1,
+      "message": "now that I see this code I have some vague memories about memfd.h not being present in all sysroots.\nNot sure if this is still a problem. If this works and rolls maybe we are all happy?",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "870e250067a4232ebe6cc9bd49da7ed011623b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e520e6bb_c1dd0ce6",
+        "filename": "src/tracing/ipc/posix_shared_memory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T11:14:35Z",
+      "side": 1,
+      "message": "nit \u0027()\u0027 is unnecessary",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "870e250067a4232ebe6cc9bd49da7ed011623b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd04d53d_12d4f062",
+        "filename": "src/tracing/ipc/posix_shared_memory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T11:14:35Z",
+      "side": 1,
+      "message": "why this is defined here if it\u0027s only used in the cc file? can you move it there?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "870e250067a4232ebe6cc9bd49da7ed011623b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
