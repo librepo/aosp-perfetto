@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6857dee_a6992f4a",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-28T14:48:02Z",
+      "side": 1,
+      "message": "Pull this out int a variable to make this more readable.",
+      "range": {
+        "startLine": 222,
+        "startChar": 14,
+        "endLine": 223,
+        "endChar": 60
+      },
+      "revId": "c11b27636484229c2bf268ae1ae5f8f2a0b977ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ea9bab_8e1937e6",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-28T14:48:02Z",
+      "side": 1,
+      "message": "Variable for readability",
+      "range": {
+        "startLine": 231,
+        "startChar": 19,
+        "endLine": 233,
+        "endChar": 75
+      },
+      "revId": "c11b27636484229c2bf268ae1ae5f8f2a0b977ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604c4207_8969b72d",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-28T14:48:02Z",
+      "side": 1,
+      "message": "Can just do base::StringView(arrayed_deobfuscated_name) - we have a string constructor for StringView",
+      "range": {
+        "startLine": 232,
+        "startChar": 24,
+        "endLine": 233,
+        "endChar": 74
+      },
+      "revId": "c11b27636484229c2bf268ae1ae5f8f2a0b977ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba06a9d1_2c78cb00",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-28T14:48:02Z",
+      "side": 1,
+      "message": "stringviews are so cheap it\u0027s not worth moving them.",
+      "range": {
+        "startLine": 141,
+        "startChar": 51,
+        "endLine": 141,
+        "endChar": 77
+      },
+      "revId": "c11b27636484229c2bf268ae1ae5f8f2a0b977ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
