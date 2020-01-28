@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10e6e0f1_f211df3b",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e348b67b_e874b599",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "nit: member",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1d6d49_c386ffda",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "So type \u003d\u003d T except if T \u003d base::Optional\u003cT\u0027\u003e in which case type \u003d\u003d T\u0027?",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314e9517_7d67b215",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "and then this is type but with the optional wrapper reapplied?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 69
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f555733_bb74255f",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "svt_t and type seem to be identical",
+      "range": {
+        "startLine": 153,
+        "startChar": 21,
+        "endLine": 153,
+        "endChar": 25
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d48597_3ebf20d1",
+        "filename": "src/trace_processor/db/typed_column_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd899598_885c1268",
+        "filename": "src/trace_processor/db/typed_column_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "ser_t and de_t seem to always be the same",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8486cbcb_ad7d5d36",
+        "filename": "src/trace_processor/db/typed_column_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "it seems like all the Serialize/Deserialize stuff exists to allow special casing this one line? Rather than this could we have a one off templated function for this?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535e2551_9edf65ac",
+        "filename": "src/trace_processor/db/typed_column_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-28T14:04:28Z",
+      "side": 1,
+      "message": "I\u0027m finding this a bit confusing, is there something not present in this diff that creates a SparseVector\u003cStringId\u003e out of a SparseVector\u003cOptional\u003cStringId\u003e\u003e?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "abc702195b6be99e0a846585fef0bcfb233bd5c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
