@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cde74ae_7490164e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T10:19:35Z",
+      "side": 0,
+      "message": "why these are moved within the SetupSharedMemory()?",
+      "range": {
+        "startLine": 1993,
+        "startChar": 0,
+        "endLine": 1994,
+        "endChar": 28
+      },
+      "revId": "5e2dbac05619598f7aee7a0e4bcbd5c11798a4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

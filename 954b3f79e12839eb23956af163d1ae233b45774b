@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a3c53f_381462ef",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T10:19:35Z",
+      "side": 1,
+      "message": "Since you  are here can you also\n\n// Theoretically the max page size supported by the ABI is 64KB.\n// However, the current implementation of TraceBuffer (the non-shared \n// userspace buffer where the service copies data) supports at most\n// 32K. Setting 64K \"works\" from the producer\u003c\u003econsumer viewpoint\n// but then causes the data to be discarded when copying it into\n// TraceBuffer.\nkMaxPageSize\u003d 32768;\nstatic_assert(kMaxPageSize \u003c\u003dkMaxPageSize);\npage_size \u003d std::min\u003csize_t\u003e(page_size,kMaxPageSize);",
+      "range": {
+        "startLine": 160,
+        "startChar": 59,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5613d30_4fedcf7c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T10:19:35Z",
+      "side": 1,
+      "message": "This still allows a page size of 12 K and a buffer size of 24K,\nI am not sure i event want to know if that happens to work.\nI\u0027d just do a very explicit\n\nif (page_size !\u003d 4*1024 \u0026\u0026 page_size !\u003d 8*1024 \u0026\u0026 page_size !\u003d 16*1024 \u0026\u0026 page_size !\u003d 32*1024)\n  page_size \u003d kDefaultPageSize",
+      "range": {
+        "startLine": 163,
+        "startChar": 6,
+        "endLine": 163,
+        "endChar": 55
+      },
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69057975_80fdda1f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T10:19:35Z",
+      "side": 1,
+      "message": "add a LOG() ?",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 10
+      },
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd201569_1a71fa5b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T10:19:35Z",
+      "side": 1,
+      "message": "I\u0027d just move the log to the Ensure function and here just do\n\n std::tie(shm_size, page_size) \u003d  EnsureValidShmSizes(shm_size, page_size)\n\n\nOr actually, could that logic just be inlined in SetupSharedMemory? unless you plan to use them from somewhere else, makes the code easier to reason about.",
+      "range": {
+        "startLine": 1995,
+        "startChar": 0,
+        "endLine": 2003,
+        "endChar": 48
+      },
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beccfd5d_e8057bca",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-28T10:19:35Z",
+      "side": 1,
+      "message": "if you are going to call this from more places, mind adding a \nPERFETTO_CHECK(!shared_memory_)",
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
