@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d0bcabd_2e4353d6",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-28T16:10:32Z",
+      "side": 1,
+      "message": "nit: move this to TraceForCategoryImpl (or up to the first TraceForCategory)",
+      "revId": "082d09046fbee275988d1c4f6f4ecf141692164c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
