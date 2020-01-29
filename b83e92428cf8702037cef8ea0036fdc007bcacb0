@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49c046be_dccbe798",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-29T12:52:00Z",
+      "side": 1,
+      "message": "should we make this !parent_id_value.is_null() to make this more explicit?",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 71
+      },
+      "revId": "b83e92428cf8702037cef8ea0036fdc007bcacb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
