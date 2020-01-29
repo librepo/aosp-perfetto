@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc685390_acdac735",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-29T13:50:24Z",
+      "side": 1,
+      "message": "be consistent about idx and index with IsSet.",
+      "range": {
+        "startLine": 735,
+        "startChar": 47,
+        "endLine": 735,
+        "endChar": 52
+      },
+      "revId": "ede831960c9e40e1c0faa10a85d3da93257f9d49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070a9d50_1b5d17ce",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-29T13:50:24Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 743,
+        "startChar": 48,
+        "endLine": 743,
+        "endChar": 53
+      },
+      "revId": "ede831960c9e40e1c0faa10a85d3da93257f9d49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
