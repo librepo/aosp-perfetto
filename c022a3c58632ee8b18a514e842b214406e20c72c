@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deb8d390_830c45f2",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-29T13:25:29Z",
+      "side": 1,
+      "message": "I think this comment is incorrect. This does not write a bit but a word. Also this does not take |idx| or |value|.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 42
+      },
+      "revId": "c022a3c58632ee8b18a514e842b214406e20c72c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb5c0805_c95628cf",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-29T13:25:29Z",
+      "side": 1,
+      "message": "is this faster than just doing if (res) { b.words_.Or(mask) }? Both of those have a branch",
+      "range": {
+        "startLine": 654,
+        "startChar": 10,
+        "endLine": 654,
+        "endChar": 41
+      },
+      "revId": "c022a3c58632ee8b18a514e842b214406e20c72c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4175c25c_06c609d5",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-29T13:25:29Z",
+      "side": 1,
+      "message": "Explain why",
+      "range": {
+        "startLine": 702,
+        "startChar": 38,
+        "endLine": 703,
+        "endChar": 44
+      },
+      "revId": "c022a3c58632ee8b18a514e842b214406e20c72c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
