@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adb1e81c_57e0f4b7",
+        "filename": "src/trace_processor/stats.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-01-29T10:39:39Z",
+      "side": 1,
+      "message": "In what legitimate cases would we have a disconnect? Profiled process death? Can we tell the unexpected ones apart?",
+      "range": {
+        "startLine": 119,
+        "startChar": 56,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "revId": "8c5b4dd129867a799e92d62a116645791955c7de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
