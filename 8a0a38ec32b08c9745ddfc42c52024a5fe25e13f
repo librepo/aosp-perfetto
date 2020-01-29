@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b41549f_dacd2656",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-29T10:11:12Z",
+      "side": 1,
+      "message": "I\u0027ad also say \"The SHM will be rejected when connecting to a service that is too old (pre Android-11)\"",
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b75821_cb92436f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-29T10:11:12Z",
+      "side": 1,
+      "message": "Can you say, for posterity. \"This is used only by chrome, in the most common cases the SMB is created by the service and passed via OnTracingSetup()\"",
+      "range": {
+        "startLine": 252,
+        "startChar": 35,
+        "endLine": 252,
+        "endChar": 36
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df87d67c_6173bf98",
+        "filename": "src/tracing/ipc/posix_shared_memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-29T10:11:12Z",
+      "side": 1,
+      "message": "is this aa merge conflict? If you are in here this is already set",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571abc6b_0e10ea77",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-29T10:11:12Z",
+      "side": 1,
+      "message": "can we just make shared_memory_ a unique_ptr\u003cSharedMemory\u003e instead of unique_ptr\u003cPosixSharedMemory\u003e. Nothing seems to rely on the \"Posix\" part, and this cast can cause headaches in future.",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca957c1_8a2b3ff6",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-29T10:11:12Z",
+      "side": 1,
+      "message": "hmm here you take a SHaredMemory but you really want a PosixSharedMemory.\nThe downcast is too subtle. IMHO there are two options here:\n1. THis method signature takes a PosixSharedMemory\n2. We add a ScopedFile accessor to the base SharedMemory class (So aat very least people will codesearch it if subclassing SharedMemory on another platform).",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc309db5_dc778d17",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-29T10:11:12Z",
+      "side": 1,
+      "message": "might be nice for debguging if the server did set an explicit bool accepted_producer_shmem in the protocol, instead of just relying on the presence of the FD (and turn this into a CHECK).\nit will make porting the IPC layer less surprising.",
+      "range": {
+        "startLine": 201,
+        "startChar": 10,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "856b1889_6ccb3c16",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-29T10:11:12Z",
+      "side": 1,
+      "message": "same here about explicit signalling",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 14
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
