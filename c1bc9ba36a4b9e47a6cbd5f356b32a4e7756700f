@@ -22,6 +22,30 @@
       "revId": "c1bc9ba36a4b9e47a6cbd5f356b32a4e7756700f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4094faed_b341941f",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-29T11:48:13Z",
+      "side": 1,
+      "message": "Hahah thanks!",
+      "parentUuid": "eb873ac5_97f6645e",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "c1bc9ba36a4b9e47a6cbd5f356b32a4e7756700f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
