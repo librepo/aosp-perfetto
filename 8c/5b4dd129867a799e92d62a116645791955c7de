@@ -1,0 +1,8 @@
+Code-Review+2: Ioannis Ilkos <ilkos@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Presubmit-Ready+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Wed, 29 Jan 2020 11:34:36 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1219700
+Project: platform/external/perfetto
+Branch: refs/heads/master
