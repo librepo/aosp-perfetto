@@ -22,6 +22,30 @@
       "revId": "8c5b4dd129867a799e92d62a116645791955c7de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90442d7b_3164e764",
+        "filename": "src/trace_processor/stats.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-29T10:50:40Z",
+      "side": 1,
+      "message": "If buffer_overran is also set, it\u0027s unexpected. Otherwise, the process just went away and we cannot tell why.",
+      "parentUuid": "adb1e81c_57e0f4b7",
+      "range": {
+        "startLine": 119,
+        "startChar": 56,
+        "endLine": 119,
+        "endChar": 61
+      },
+      "revId": "8c5b4dd129867a799e92d62a116645791955c7de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
