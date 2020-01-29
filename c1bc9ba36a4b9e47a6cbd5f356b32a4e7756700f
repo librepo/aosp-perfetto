@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb873ac5_97f6645e",
+        "filename": "src/trace_processor/db/typed_column.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-29T11:04:46Z",
+      "side": 1,
+      "message": "nit: there is a happy medium between 2019 and 20120 :P",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "c1bc9ba36a4b9e47a6cbd5f356b32a4e7756700f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
