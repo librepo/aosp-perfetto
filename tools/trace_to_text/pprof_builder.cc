@@ -31,6 +31,7 @@
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/trace_processor/sql_value_ext.h"
 #include "perfetto/protozero/packed_repeated_fields.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/trace_processor.h"
@@ -377,9 +378,7 @@ class GProfileBuilder {
       std::string frame_name = frame_it.Get(1).string_value;
       int64_t mapping_id = frame_it.Get(2).long_value;
       int64_t rel_pc = frame_it.Get(3).long_value;
-      base::Optional<int64_t> symbol_set_id;
-      if (!frame_it.Get(4).is_null())
-        symbol_set_id = frame_it.Get(4).long_value;
+      base::Optional<int64_t> symbol_set_id = NullableLong(frame_it.Get(4));
 
       seen_mappings->emplace(mapping_id);
       auto* glocation = result_->add_location();
