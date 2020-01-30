@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2339df7_7b7228c6",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-01-30T19:54:13Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "95fc7c41be8d6ae815fcce2c3bc73d0c4c861d07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
