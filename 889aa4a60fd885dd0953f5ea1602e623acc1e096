@@ -22,6 +22,30 @@
       "revId": "889aa4a60fd885dd0953f5ea1602e623acc1e096",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d5cafb_5d8c1c25",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-01-30T15:32:22Z",
+      "side": 1,
+      "message": "Added a comment and made the naming consistent.",
+      "parentUuid": "56d23fd4_93842ecc",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "889aa4a60fd885dd0953f5ea1602e623acc1e096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
