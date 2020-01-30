@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c5edf43_3cc0035f",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-30T13:39:27Z",
+      "side": 1,
+      "message": "nit: this can be combined wit the condition above",
+      "range": {
+        "startLine": 99,
+        "startChar": 12,
+        "endLine": 99,
+        "endChar": 49
+      },
+      "revId": "39f32f238009fed59e36d570d8583c5e2d645655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba74235_efb9a4a9",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-30T13:39:27Z",
+      "side": 1,
+      "message": "nit: no need to do `\u003d\u003d\u003d true`",
+      "range": {
+        "startLine": 99,
+        "startChar": 49,
+        "endLine": 99,
+        "endChar": 58
+      },
+      "revId": "39f32f238009fed59e36d570d8583c5e2d645655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
