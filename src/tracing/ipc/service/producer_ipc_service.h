@@ -95,6 +95,8 @@ class ProducerIPCService : public protos::gen::ProducerPort {
     void ClearIncrementalState(const DataSourceInstanceID* data_source_ids,
                                size_t num_data_sources) override;
 
+    void SendSetupTracing();
+
     // The interface obtained from the core service business logic through
     // Service::ConnectProducer(this). This allows to invoke methods for a
     // specific Producer on the Service business logic.
@@ -104,6 +106,9 @@ class ProducerIPCService : public protos::gen::ProducerPort {
     // to send asynchronous commands to the remote Producer (e.g. start/stop a
     // data source).
     DeferredGetAsyncCommandResponse async_producer_commands;
+
+    // Whether the service called OnTracingSetup().
+    bool is_tracing_setup = false;
   };
 
   ProducerIPCService(const ProducerIPCService&) = delete;
