@@ -277,7 +277,8 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
         static_cast<int64_t>(node.count),
         static_cast<int64_t>(node_to_cumulative_count[i]),
         static_cast<int64_t>(node.size),
-        static_cast<int64_t>(node_to_cumulative_size[i]), parent_id};
+        static_cast<int64_t>(node_to_cumulative_size[i]), base::nullopt,
+        base::nullopt, parent_id};
     node_to_id[i] = tbl->Insert(alloc_row);
   }
   return tbl;

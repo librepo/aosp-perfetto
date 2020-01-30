@@ -64,13 +64,13 @@ PERFETTO_TP_TABLE(PERFETTO_TP_STACK_PROFILE_CALLSITE_DEF);
 
 PERFETTO_TP_TABLE(PERFETTO_TP_CPU_PROFILE_STACK_SAMPLE_DEF);
 
-#define PERFETTO_TP_SYMBOL_DEF(NAME, PARENT, C) \
-  NAME(SymbolTable, "stack_profile_symbol")     \
-  PERFETTO_TP_ROOT_TABLE(PARENT, C)             \
-  C(uint32_t, symbol_set_id)                    \
-  C(StringPool::Id, name)                       \
-  C(StringPool::Id, source_file)                \
-  C(uint32_t, line_number)
+#define PERFETTO_TP_SYMBOL_DEF(NAME, PARENT, C)  \
+  NAME(SymbolTable, "stack_profile_symbol")      \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)              \
+  C(uint32_t, symbol_set_id)                     \
+  C(StringPool::Id, name)                        \
+  C(base::Optional<StringPool::Id>, source_file) \
+  C(base::Optional<uint32_t>, line_number)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_SYMBOL_DEF);
 
@@ -104,6 +104,8 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_PROFILE_ALLOCATION_DEF);
   C(int64_t, cumulative_alloc_count)                                      \
   C(int64_t, alloc_size)                                                  \
   C(int64_t, cumulative_alloc_size)                                       \
+  C(base::Optional<uint32_t>, line_number)                                \
+  C(base::Optional<StringPool::Id>, source_file)                          \
   C(base::Optional<ExperimentalFlamegraphNodesTable::Id>, parent_id)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_EXPERIMENTAL_FLAMEGRAPH_NODES);

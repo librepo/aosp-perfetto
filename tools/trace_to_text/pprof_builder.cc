@@ -67,6 +67,8 @@ void MaybeDemangle(std::string* name) {
   }
 }
 
+constexpr int64_t kEmptyStringId = 0;
+
 const View kSpaceView{"space", "bytes", "SUM(size)", nullptr};
 const View kAllocSpaceView{"alloc_space", "bytes", "SUM(size)", "size > 0"};
 const View kAllocObjectsView{"alloc_objects", "count", "sum(count)",
@@ -180,7 +182,7 @@ std::vector<std::vector<int64_t>> GetCallsiteToFrames(
 
 struct Line {
   int64_t symbol_id;
-  uint32_t line_number;
+  base::Optional<uint32_t> line_number;
 };
 
 std::map<int64_t, std::vector<Line>> GetSymbolSetIdToLines(
@@ -191,9 +193,10 @@ std::map<int64_t, std::vector<Line>> GetSymbolSetIdToLines(
   while (it.Next()) {
     int64_t symbol_set_id = it.Get(0).long_value;
     int64_t id = it.Get(1).long_value;
-    int64_t line_number = it.Get(2).long_value;
-    result[symbol_set_id].emplace_back(
-        Line{id, static_cast<uint32_t>(line_number)});
+    base::Optional<uint32_t> line_number;
+    if (!it.Get(2).is_null())
+      line_number = static_cast<uint32_t>(it.Get(2).long_value);
+    result[symbol_set_id].emplace_back(Line{id, line_number});
   }
 
   if (!it.Status().ok()) {
@@ -216,7 +219,7 @@ class GProfileBuilder {
     // The pprof format expects the first entry in the string table to be the
     // empty string.
     int64_t empty_id = Intern("");
-    PERFETTO_CHECK(empty_id == 0);
+    PERFETTO_CHECK(empty_id == kEmptyStringId);
   }
 
   std::vector<Iterator> BuildViewIterators(trace_processor::TraceProcessor* tp,
@@ -340,7 +343,9 @@ class GProfileBuilder {
 
       auto interned_demangled_name = Intern(demangled_name);
       auto interned_system_name = Intern(name);
-      auto interned_filename = Intern(symbol_it.Get(2).string_value);
+      auto interned_filename = kEmptyStringId;
+      if (!symbol_it.Get(2).is_null())
+        interned_filename = Intern(symbol_it.Get(2).string_value);
       auto* gfunction = result_->add_function();
       gfunction->set_id(ToPprofId(id));
       gfunction->set_name(interned_demangled_name);
@@ -393,7 +398,8 @@ class GProfileBuilder {
         for (const Line& line : LineForSymbolSetId(*symbol_set_id)) {
           seen_symbol_ids->emplace(line.symbol_id);
           auto* gline = glocation->add_line();
-          gline->set_line(line.line_number);
+          if (line.line_number)
+            gline->set_line(*line.line_number);
           gline->set_function_id(ToPprofId(line.symbol_id));
         }
       } else {
