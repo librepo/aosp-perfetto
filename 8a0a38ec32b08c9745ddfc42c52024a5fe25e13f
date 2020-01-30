@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ee7a0eaa_4138b20a",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-30T08:52:33Z",
+      "side": 1,
+      "message": "typo: Producer",
+      "range": {
+        "startLine": 260,
+        "startChar": 64,
+        "endLine": 260,
+        "endChar": 71
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee503d7_e0448d0b",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-30T08:52:33Z",
+      "side": 1,
+      "message": "typo: Endpoint",
+      "range": {
+        "startLine": 261,
+        "startChar": 14,
+        "endLine": 261,
+        "endChar": 29
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b41549f_dacd2656",
         "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
         "patchSetId": 2
@@ -13,6 +59,29 @@
       "writtenOn": "2020-01-29T10:11:12Z",
       "side": 1,
       "message": "I\u0027ad also say \"The SHM will be rejected when connecting to a service that is too old (pre Android-11)\"",
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a086fa7f_1d73f3b5",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-30T08:52:33Z",
+      "side": 1,
+      "message": "Is there an issue with lifetimes here when the service rejects the shm? In that case random threads might still be writing into it and it will get deleted at some point during the connection?",
+      "range": {
+        "startLine": 304,
+        "startChar": 36,
+        "endLine": 304,
+        "endChar": 39
+      },
       "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -35,6 +104,29 @@
         "startChar": 35,
         "endLine": 252,
         "endChar": 36
+      },
+      "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7287b3bf_39bbe4e6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-30T08:52:33Z",
+      "side": 1,
+      "message": "Could we shm.reset() here so there\u0027s no risk of accidentally using it later?",
+      "range": {
+        "startLine": 266,
+        "startChar": 6,
+        "endLine": 266,
+        "endChar": 18
       },
       "revId": "8a0a38ec32b08c9745ddfc42c52024a5fe25e13f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
