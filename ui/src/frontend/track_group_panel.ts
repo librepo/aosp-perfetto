@@ -34,6 +34,9 @@ import {
   drawVerticalSelection,
 } from './vertical_line_helper';
 
+const BLANK_CHECKBOX = 'check_box_outline_blank';
+const CHECKBOX = 'check_box';
+const INDETERMINATE_CHECKBOX = 'indeterminate_check_box';
 
 interface Attrs {
   trackGroupId: string;
@@ -82,11 +85,18 @@ export class TrackGroupPanel extends Panel<Attrs> {
     }
 
     const selectedArea = globals.frontendLocalState.selectedArea.area;
-    const markSelectedClass = selectedArea &&
-            selectedArea.tracks.includes(attrs.trackGroupId) &&
-            !globals.frontendLocalState.selectingArea ?
-        'selected' :
-        '';
+    const trackGroup = globals.state.trackGroups[attrs.trackGroupId];
+    let checkBox = BLANK_CHECKBOX;
+    if (selectedArea && selectedArea.tracks.includes(attrs.trackGroupId) &&
+        trackGroup.tracks.every(id => selectedArea.tracks.includes(id))) {
+      checkBox = CHECKBOX;
+    } else if (
+        selectedArea &&
+        (selectedArea.tracks.includes(attrs.trackGroupId) ||
+         trackGroup.tracks.some(id => selectedArea.tracks.includes(id)))) {
+      checkBox = INDETERMINATE_CHECKBOX;
+    }
+
 
     return m(
         `.track-group-panel[collapsed=${collapsed}]`,
@@ -99,16 +109,28 @@ export class TrackGroupPanel extends Panel<Attrs> {
               })),
                   e.stopPropagation();
             },
-            class: `${highlightClass} ${markSelectedClass}`,
+            class: `${highlightClass}`,
           },
+
+          m('.fold-button',
+            m('i.material-icons',
+              this.trackGroupState.collapsed ? 'expand_more' : 'expand_less')),
           m('h1',
             {
               title: name,
             },
             name),
-          m('.fold-button',
-            m('i.material-icons',
-              this.trackGroupState.collapsed ? 'expand_more' : 'expand_less'))),
+          selectedArea ? m('i.material-icons.track-button',
+                           {
+                             onclick: (e: MouseEvent) => {
+                               globals.frontendLocalState.toggleTrackSelection(
+                                   attrs.trackGroupId, true /*trackGroup*/);
+                               e.stopPropagation();
+                             }
+                           },
+                           checkBox) :
+                         ''),
+
         this.summaryTrack ? m(TrackContent, {track: this.summaryTrack}) : null);
   }
 
