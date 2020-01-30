@@ -1348,10 +1348,6 @@ TEST_F(ExportJsonTest, CpuProfileEvent) {
       {storage->InternString("bar_module_id"), 0, 0, 0, 0, 0,
        storage->InternString("bar_module_name")});
 
-  // TODO(140860736): Once we support null values for
-  // stack_profile_frame.symbol_set_id remove this hack
-  storage->mutable_symbol_table()->Insert({0, kNullStringId, kNullStringId, 0});
-
   auto* frames = storage->mutable_stack_profile_frame_table();
   auto frame_id_1 =
       frames->Insert({/*name_id=*/kNullStringId, module_id_1.value, 0x42});
@@ -1360,7 +1356,7 @@ TEST_F(ExportJsonTest, CpuProfileEvent) {
   uint32_t symbol_set_id = storage->symbol_table().row_count();
   storage->mutable_symbol_table()->Insert(
       {symbol_set_id, storage->InternString("foo_func"),
-       storage->InternString("foo_file"), 66});
+       storage->InternString("foo_file"), 66u});
   frames->mutable_symbol_set_id()->Set(frame_row_1, symbol_set_id);
 
   auto frame_id_2 =
@@ -1370,7 +1366,7 @@ TEST_F(ExportJsonTest, CpuProfileEvent) {
   symbol_set_id = storage->symbol_table().row_count();
   storage->mutable_symbol_table()->Insert(
       {symbol_set_id, storage->InternString("bar_func"),
-       storage->InternString("bar_file"), 77});
+       storage->InternString("bar_file"), 77u});
   frames->mutable_symbol_set_id()->Set(frame_row_2, symbol_set_id);
 
   auto frame_callsite_id_1 =
