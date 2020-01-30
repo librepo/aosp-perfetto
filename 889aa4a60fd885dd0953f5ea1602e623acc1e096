@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56d23fd4_93842ecc",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-30T12:02:51Z",
+      "side": 1,
+      "message": "why do we have a RowAndId and an IdAndRow - especially since the Insert() below \"Should not be called\"?",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "889aa4a60fd885dd0953f5ea1602e623acc1e096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
