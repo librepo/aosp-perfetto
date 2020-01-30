@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c252b0f9_9bd498cd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-30T12:52:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a3c53f_381462ef",
+      "range": {
+        "startLine": 160,
+        "startChar": 59,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5613d30_4fedcf7c",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e3289e7_56194981",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-30T12:52:07Z",
+      "side": 1,
+      "message": "Alright 😊",
+      "parentUuid": "e5613d30_4fedcf7c",
+      "range": {
+        "startLine": 163,
+        "startChar": 6,
+        "endLine": 163,
+        "endChar": 55
+      },
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "309d0496_85260df4",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-30T12:52:07Z",
+      "side": 1,
+      "message": "The LOG() is in the callsite, because of how I want to reuse this method in the follow up patch for producer-provided SMBs (see aosp/1218420).",
+      "parentUuid": "69057975_80fdda1f",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 10
+      },
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd201569_1a71fa5b",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "25f2d4f2_66542a94",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-30T12:52:07Z",
+      "side": 1,
+      "message": "See above, the code will be reused in follow-up. Thus why the log is here and the logic is extracted.",
+      "parentUuid": "dd201569_1a71fa5b",
+      "range": {
+        "startLine": 1995,
+        "startChar": 0,
+        "endLine": 2003,
+        "endChar": 48
+      },
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beccfd5d_e8057bca",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 4
@@ -108,6 +204,24 @@
       "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a806ec75_971b45b8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-30T12:52:07Z",
+      "side": 1,
+      "message": "Already there (first dcheck).",
+      "parentUuid": "beccfd5d_e8057bca",
+      "revId": "954b3f79e12839eb23956af163d1ae233b45774b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

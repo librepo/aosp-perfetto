@@ -22,6 +22,30 @@
       "revId": "5e2dbac05619598f7aee7a0e4bcbd5c11798a4ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0944aedc_da573aab",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-30T12:52:07Z",
+      "side": 0,
+      "message": "Same reason, reuse in follow up.",
+      "parentUuid": "4cde74ae_7490164e",
+      "range": {
+        "startLine": 1993,
+        "startChar": 0,
+        "endLine": 1994,
+        "endChar": 28
+      },
+      "revId": "5e2dbac05619598f7aee7a0e4bcbd5c11798a4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
