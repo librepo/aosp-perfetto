@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a25497f4_cddf738a",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-30T13:31:35Z",
+      "side": 1,
+      "message": "Could this logic go in the cache_ now? It seems a little odd that the caching policy is distributed amongest many Cursor instances.",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "3afe2f3d697672ecc00b5220f9ba13b7f4de4f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672baf59_8de434f5",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-30T13:31:35Z",
+      "side": 1,
+      "message": "Should you clear sorted_table here? otherwise you can end up hanging on to the cached value (retaining the memory) until the next query.",
+      "revId": "3afe2f3d697672ecc00b5220f9ba13b7f4de4f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfe4640e_e32920ba",
+        "filename": "src/trace_processor/sqlite/query_cache.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-30T13:31:35Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "3afe2f3d697672ecc00b5220f9ba13b7f4de4f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c13f0aa7_b44013db",
+        "filename": "src/trace_processor/sqlite/query_cache.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-30T13:31:35Z",
+      "side": 1,
+      "message": "Should this be private? Seems like it should not be exposed",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "3afe2f3d697672ecc00b5220f9ba13b7f4de4f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d1ad6a_a79fae67",
+        "filename": "src/trace_processor/sqlite/query_cache.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-30T13:31:35Z",
+      "side": 1,
+      "message": "Would it be possible to combine the two methods of this interface? Then it would be harder for someone in future to use it incorrectly, I\u0027m imagining something like:\n\nquery_cache-\u003eGet(initial_db_table_, query_constraints, []() {\n    return initial_db_table_-\u003eSort({Order{col, false}});\n});\n\nWhich only executes the closure if it hasn\u0027t cached a result for the {initial_db_table_, query_constraints} pair.",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "3afe2f3d697672ecc00b5220f9ba13b7f4de4f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
