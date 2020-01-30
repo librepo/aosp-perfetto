@@ -34,6 +34,11 @@ function isPinned(id: string) {
   return globals.state.pinnedTracks.indexOf(id) !== -1;
 }
 
+function isSelected(id: string) {
+  return globals.frontendLocalState.selectedArea.area &&
+      globals.frontendLocalState.selectedArea.area.tracks.includes(id);
+}
+
 interface TrackShellAttrs {
   track: Track;
   trackState: TrackState;
@@ -64,17 +69,10 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
 
     const dragClass = this.dragging ? `drag` : '';
     const dropClass = this.dropping ? `drop-${this.dropping}` : '';
-    const selectedArea = globals.frontendLocalState.selectedArea.area;
-    const markSelectedClass = selectedArea &&
-            selectedArea.tracks.includes(attrs.trackState.id) &&
-            !globals.frontendLocalState.selectingArea ?
-        'selected' :
-        '';
     return m(
         `.track-shell[draggable=true]`,
         {
-          class: `${highlightClass} ${markSelectedClass} ${dragClass} ${
-              dropClass}`,
+          class: `${highlightClass} ${dragClass} ${dropClass}`,
           onmousedown: this.onmousedown.bind(this),
           ondragstart: this.ondragstart.bind(this),
           ondragend: this.ondragend.bind(this),
@@ -87,16 +85,29 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
             title: attrs.trackState.name,
           },
           attrs.trackState.name),
-        attrs.track.getTrackShellButtons(),
-        m(TrackButton, {
-          action: () => {
-            globals.dispatch(
-                Actions.toggleTrackPinned({trackId: attrs.trackState.id}));
-          },
-          i: isPinned(attrs.trackState.id) ? 'star' : 'star_border',
-          tooltip: isPinned(attrs.trackState.id) ? 'Unpin' : 'Pin to top',
-          selected: isPinned(attrs.trackState.id),
-        }));
+        m('.track-buttons',
+          attrs.track.getTrackShellButtons(),
+          m(TrackButton, {
+            action: () => {
+              globals.dispatch(
+                  Actions.toggleTrackPinned({trackId: attrs.trackState.id}));
+            },
+            i: isPinned(attrs.trackState.id) ? 'star' : 'star_border',
+            tooltip: isPinned(attrs.trackState.id) ? 'Unpin' : 'Pin to top',
+            selected: isPinned(attrs.trackState.id),
+          }),
+          globals.frontendLocalState.selectedArea.area ? m(TrackButton, {
+            action: () => {
+              globals.frontendLocalState.toggleTrackSelection(
+                  attrs.trackState.id);
+            },
+            i: isSelected(attrs.trackState.id) ? 'check_box' :
+                                                 'check_box_outline_blank',
+            tooltip: isSelected(attrs.trackState.id) ? 'Remove track' :
+                                                       'Add track to selection',
+            selected: true,
+          }) :
+                                                         ''));
   }
 
   onmousedown(e: MouseEvent) {
