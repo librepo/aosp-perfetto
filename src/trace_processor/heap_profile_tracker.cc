@@ -29,9 +29,13 @@ struct MergedCallsite {
   StringId frame_name;
   StringId mapping_name;
   base::Optional<uint32_t> parent_idx;
+  base::Optional<StringId> file_name;
+  base::Optional<uint32_t> line_number;
   bool operator<(const MergedCallsite& o) const {
-    return std::tie(frame_name, mapping_name, parent_idx) <
-           std::tie(o.frame_name, o.mapping_name, o.parent_idx);
+    return std::tie(frame_name, mapping_name, parent_idx, file_name,
+                    line_number) < std::tie(o.frame_name, o.mapping_name,
+                                            o.parent_idx, o.file_name,
+                                            o.line_number);
   }
 };
 
@@ -59,7 +63,8 @@ std::vector<MergedCallsite> GetMergedCallsites(TraceStorage* storage,
 
   if (!symbol_set_id) {
     StringId frame_name = frames_tbl.name()[frame_idx];
-    return {{frame_name, mapping_name, base::nullopt}};
+    return {{frame_name, mapping_name, base::nullopt, base::nullopt,
+             base::nullopt}};
   }
 
   std::vector<MergedCallsite> result;
@@ -71,8 +76,9 @@ std::vector<MergedCallsite> GetMergedCallsites(TraceStorage* storage,
        i < symbols_tbl.row_count() &&
        symbols_tbl.symbol_set_id()[i] == *symbol_set_id;
        ++i) {
-    result.emplace_back(
-        MergedCallsite{symbols_tbl.name()[i], mapping_name, base::nullopt});
+    result.emplace_back(MergedCallsite{
+        symbols_tbl.name()[i], mapping_name, base::nullopt,
+        symbols_tbl.source_file()[i], symbols_tbl.line_number()[i]});
   }
   return result;
 }
