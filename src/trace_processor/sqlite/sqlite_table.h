@@ -119,6 +119,8 @@ class SqliteTable : public sqlite3_vtab {
     Cursor(Cursor&&) noexcept = default;
     Cursor& operator=(Cursor&&) = default;
 
+    const std::string& table_name() const { return table_->name(); }
+
    private:
     friend class SqliteTable;
 
