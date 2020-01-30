@@ -172,10 +172,6 @@ ProtoTraceParser::ProtoTraceParser(TraceProcessorContext* context)
           context->storage->InternString("chrome_event.legacy_system_trace")),
       raw_chrome_legacy_user_trace_event_id_(
           context->storage->InternString("chrome_event.legacy_user_trace")) {
-  // TODO(140860736): Once we support null values for
-  // stack_profile_frame.symbol_set_id remove this hack
-  context_->storage->mutable_symbol_table()->Insert(
-      {0, kNullStringId, kNullStringId, 0});
 }
 
 ProtoTraceParser::~ProtoTraceParser() = default;
@@ -669,10 +665,16 @@ void ProtoTraceParser::ParseModuleSymbols(ConstBytes blob) {
 
     for (auto line_it = address_symbols.lines(); line_it; ++line_it) {
       protos::pbzero::Line::Decoder line(*line_it);
+      base::Optional<uint32_t> opt_line_number;
+      if (line.line_number())
+        opt_line_number = line.line_number();
+      base::Optional<StringPool::Id> opt_file_name;
+      if (line.source_file_name().size == 0)
+        opt_file_name =
+            context_->storage->InternString(line.source_file_name());
       context_->storage->mutable_symbol_table()->Insert(
           {symbol_set_id, context_->storage->InternString(line.function_name()),
-           context_->storage->InternString(line.source_file_name()),
-           line.line_number()});
+           opt_file_name, opt_line_number});
     }
   }
 }
