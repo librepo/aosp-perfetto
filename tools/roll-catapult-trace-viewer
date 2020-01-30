@@ -44,7 +44,7 @@ ARCHIVE="$OUTDIR/catapult_trace_viewer.tar.gz"
   cd "$OUTDIR"
   mv about_tracing.html catapult_trace_viewer.html
   mv about_tracing.js catapult_trace_viewer.js
-  sed -i '' -e \
+  sed -i'' -e \
       's|src="tracing.js"|src="/assets/catapult_trace_viewer.js"|g' \
       catapult_trace_viewer.html
   tar -zcf "$ARCHIVE" catapult_trace_viewer.{js,html}
@@ -57,7 +57,7 @@ gsutil cp -n -a public-read "$ARCHIVE" "$GCS_TARGET"
 rm -rf "$OUTDIR"
 
 # Update the reference to the new prebuilt in tools/install-build-deps.
-sed -i '' -e \
+sed -i'' -e \
     "s/^CATAPULT_SHA1 =.*/CATAPULT_SHA1 = '"$SHA1"'/g" \
      "$PROJECT_ROOT/tools/install-build-deps"
 
