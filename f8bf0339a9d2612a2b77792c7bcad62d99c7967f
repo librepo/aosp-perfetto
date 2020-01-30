@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eadd1550_056fd99f",
+        "filename": "src/tracing/core/startup_trace_writer_registry.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-30T12:00:07Z",
+      "side": 1,
+      "message": "(It\u0027s also thread safe refcounted so you could take a copy here if you don\u0027t want to rely on this being true in the future.)",
+      "range": {
+        "startLine": 76,
+        "startChar": 54,
+        "endLine": 76,
+        "endChar": 66
+      },
+      "revId": "f8bf0339a9d2612a2b77792c7bcad62d99c7967f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
