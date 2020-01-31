@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e168d3f5_d011d66b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-01-31T11:37:02Z",
+      "side": 1,
+      "message": "What\u0027s the overall impact? Slower? Faster? About the same?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "ccca94e3c175a758b0fa602fe70667548eb08aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
