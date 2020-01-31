@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58299e67_d4f99cf0",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-31T18:47:13Z",
+      "side": 1,
+      "message": "maybe also \" \u0026\u0026 track_uuid !\u003d ThreadTrack::Current().uuid\"",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 315,
+        "endChar": 18
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7a22e0_c9caf10b",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-31T18:47:13Z",
+      "side": 1,
+      "message": "if (!pid/tid_override)",
+      "range": {
+        "startLine": 317,
+        "startChar": 10,
+        "endLine": 317,
+        "endChar": 11
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9297651_ae22fdc3",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-31T18:47:13Z",
+      "side": 1,
+      "message": "|| pid/tid_override?",
+      "range": {
+        "startLine": 320,
+        "startChar": 37,
+        "endLine": 320,
+        "endChar": 38
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899641d9_83341baa",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-31T18:47:13Z",
+      "side": 1,
+      "message": "if you want to use these, and not the default track, you\u0027ll have to clear track_uuid explicitly too, i.e. (1) don\u0027t call SetTrackIfNeeded if you have pid/tid override, and (2) set_track_uuid(0).",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3453b086_ec61873d",
+        "filename": "src/tracing/track_event_legacy.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-01-31T18:47:13Z",
+      "side": 1,
+      "message": "what if has_flow but with a global id? don\u0027t we need to set_bind_id() still?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
