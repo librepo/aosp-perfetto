@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a97e7f99_1e748b5d",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-31T14:27:31Z",
+      "side": 1,
+      "message": "Drive by comment on this, you initialise class_name to -1 (which is why you need the cast here) but you don\u0027t check for -1 anywhere so you almost might as well initialise to 0 and have class_name by a uint32_t and avoid the cast.",
+      "range": {
+        "startLine": 274,
+        "startChar": 35,
+        "endLine": 274,
+        "endChar": 56
+      },
+      "revId": "2516cb308c9230632dea147f305df14cfa70c940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00404fe1_6ed8e1cd",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-01-31T14:27:31Z",
+      "side": 1,
+      "message": "You are not setting alloc_size etc now, is that on purpose?",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 36
+      },
+      "revId": "2516cb308c9230632dea147f305df14cfa70c940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
