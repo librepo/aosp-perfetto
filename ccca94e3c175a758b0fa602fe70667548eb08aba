@@ -22,6 +22,30 @@
       "revId": "ccca94e3c175a758b0fa602fe70667548eb08aba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c51c60_087902ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T11:48:26Z",
+      "side": 1,
+      "message": "Will figure out in a couple of days from the stats.\nWho knows :)",
+      "parentUuid": "e168d3f5_d011d66b",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "ccca94e3c175a758b0fa602fe70667548eb08aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
