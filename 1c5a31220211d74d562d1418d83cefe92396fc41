@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "81ad2544_cd899ccf",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-31T11:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff47da45_f74d783d",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "1c5a31220211d74d562d1418d83cefe92396fc41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "293839fe_9ee449ef",
         "filename": "ui/src/frontend/track_panel.ts",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c9f044df_2d8abc33",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-31T11:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293839fe_9ee449ef",
+      "range": {
+        "startLine": 104,
+        "startChar": 50,
+        "endLine": 105,
+        "endChar": 73
+      },
+      "revId": "1c5a31220211d74d562d1418d83cefe92396fc41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a270dae_976f4b54",
         "filename": "ui/src/frontend/track_panel.ts",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "1c5a31220211d74d562d1418d83cefe92396fc41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c42dc3_89ff0ae0",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-31T11:37:47Z",
+      "side": 1,
+      "message": "Renamed for clarity - the other buttons only show when selected (or hovered) but the checkbox is always visible.",
+      "parentUuid": "2a270dae_976f4b54",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "1c5a31220211d74d562d1418d83cefe92396fc41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
