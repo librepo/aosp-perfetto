@@ -22,6 +22,276 @@
       "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab547a5_0474da72",
+        "filename": "src/tracing/internal/in_process_tracing_backend.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "we use -1 for invalid FDs elsewhere. 0 is technically a valid fd",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1daea3f6_d584ff10",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "Add a comment: // This is the nominal case used in most configurations, where the service provides the SMB.",
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1e51e7_b3480252",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "I\u0027d just CHECK to make sure we are not getting ordering wrong. If we have a valid shmem maybe something hanedd out pointers already.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 39
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1b5d91_948ff8b2",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "// This is used by Chrome for startup tracing",
+      "range": {
+        "startLine": 215,
+        "startChar": 11,
+        "endLine": 215,
+        "endChar": 12
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5396a82f_7475b044",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "// If the service accepted our SMB then it must match our page layout. The protocol doesn\u0027t allow the sservice to change the size and layout when the SMB is provided by the producer.",
+      "range": {
+        "startLine": 218,
+        "startChar": 36,
+        "endLine": 218,
+        "endChar": 71
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e1a9248_a4ed1a7f",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "mind making the /*require_seals_if_supported\u003d*/ true explicit?",
+      "range": {
+        "startLine": 103,
+        "startChar": 63,
+        "endLine": 103,
+        "endChar": 64
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a83d52c_99204728",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "nit: s/an/a",
+      "range": {
+        "startLine": 112,
+        "startChar": 43,
+        "endLine": 112,
+        "endChar": 45
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb846ae_049a0adb",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "imho is_tracing_setup is a bit misleading as a name (I can see somebody misusing in future).\ncan this be more a \"setup_tracing_on_async_command_bound\" or something similar?",
+      "range": {
+        "startLine": 426,
+        "startChar": 4,
+        "endLine": 426,
+        "endChar": 20
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ad1050_3693b16b",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "just CHECK, if we get this wrong I\u0027d like to know asap",
+      "range": {
+        "startLine": 433,
+        "startChar": 11,
+        "endLine": 433,
+        "endChar": 12
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d250bb23_14107d16",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "// Nominal case (% Chrome)",
+      "range": {
+        "startLine": 439,
+        "startChar": 4,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b919ddfd_6f23bb78",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "else  { CHECK that it has a shmem at this point ? }",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 445,
+        "endChar": 3
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8106f58a_73827083",
+        "filename": "src/tracing/test/test_shared_memory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-01-31T12:24:42Z",
+      "side": 1,
+      "message": "-1",
+      "range": {
+        "startLine": 44,
+        "startChar": 35,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
