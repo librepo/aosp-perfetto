@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e35f5d3_ea7f6240",
+        "filename": "include/perfetto/ext/tracing/ipc/producer_ipc_client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-01-31T11:13:39Z",
+      "side": 1,
+      "message": "Let\u0027s mention here that |shm| will still remain valid after adoption fails until this class goes away.",
+      "range": {
+        "startLine": 46,
+        "startChar": 58,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "963a5b7226f967f87d161b6427f6e831923c4a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
