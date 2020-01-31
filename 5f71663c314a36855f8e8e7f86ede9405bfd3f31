@@ -22,6 +22,30 @@
       "revId": "5f71663c314a36855f8e8e7f86ede9405bfd3f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e4f8ae_ba7bddfc",
+        "filename": "ui/src/frontend/drag_gesture_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-31T15:04:32Z",
+      "side": 0,
+      "message": "It\u0027s still in OnMouseDown, just not in our new startDragGesture function :)",
+      "parentUuid": "5617d15c_0a1fc646",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "5f71663c314a36855f8e8e7f86ede9405bfd3f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

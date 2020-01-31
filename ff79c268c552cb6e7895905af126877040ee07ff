@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20daad9b_9447b750",
+        "filename": "ui/src/frontend/drag_gesture_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-31T15:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84521e43_4219010d",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "ff79c268c552cb6e7895905af126877040ee07ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a74e10ee_1fdb3dd6",
         "filename": "ui/src/frontend/drag_gesture_handler.ts",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4c7fe0ed_b166593c",
+        "filename": "ui/src/frontend/drag_gesture_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-31T15:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74e10ee_1fdb3dd6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "ff79c268c552cb6e7895905af126877040ee07ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e6058e3_757aeb3e",
         "filename": "ui/src/frontend/drag_gesture_handler.ts",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "ff79c268c552cb6e7895905af126877040ee07ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26e29bac_1973913b",
+        "filename": "ui/src/frontend/drag_gesture_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-01-31T15:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6058e3_757aeb3e",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 63
+      },
+      "revId": "ff79c268c552cb6e7895905af126877040ee07ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
