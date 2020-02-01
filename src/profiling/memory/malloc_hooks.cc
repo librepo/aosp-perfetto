@@ -626,7 +626,7 @@ int HEAPPROFD_ADD_PREFIX(_malloc_iterate)(uintptr_t,
                                                    size_t size,
                                                    void* arg),
                                           void*) {
-  return 0;
+  return dispatch->malloc_disable();
 }
 
 void HEAPPROFD_ADD_PREFIX(_malloc_disable)() {
