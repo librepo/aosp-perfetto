@@ -22,6 +22,30 @@
       "revId": "2f9fbe0c6d7741e8de3aded360f5bb3f42939eeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb322b08_4ed6841a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-03T13:48:08Z",
+      "side": 1,
+      "message": "kDisabled should still be the default, but agreed on making it explicit here.",
+      "parentUuid": "7baabe97_0361b9b4",
+      "range": {
+        "startLine": 536,
+        "startChar": 47,
+        "endLine": 536,
+        "endChar": 55
+      },
+      "revId": "2f9fbe0c6d7741e8de3aded360f5bb3f42939eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
