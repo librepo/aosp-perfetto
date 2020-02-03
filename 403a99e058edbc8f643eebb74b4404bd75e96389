@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4432da1f_54af2ef4",
+        "filename": "src/tracing/ipc/memfd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T11:41:54Z",
+      "side": 1,
+      "message": "given that this is not used anywhere else, and you have only one #if/else branch, can this jusr be:\n\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \\\n    PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)\n\n#include ...\n\n#else\n\n... return false\n#endif",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40876f9a_8dc73779",
+        "filename": "src/tracing/ipc/memfd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T11:41:54Z",
+      "side": 1,
+      "message": "the OS_LINUX imho is redundant here",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd39c1fa_425141bd",
+        "filename": "src/tracing/ipc/memfd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T11:41:54Z",
+      "side": 1,
+      "message": "can you also add\n\n#if defined(__aarch64__)\n#define __NR_memfd_create 279\n#elif defined(__arm__) \n#define __NR_memfd_create 385\n\notherwise this will fail on ARM\u0027s linux+arm builds",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ee0c71_8018fe87",
+        "filename": "src/tracing/ipc/memfd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T11:41:54Z",
+      "side": 1,
+      "message": "if uname() fails I\u0027d much rather return true. This could happen because of selinux in some weird case, and in that case I woulnd\u0027t silently fallback.\nAt this point the chance of hitting 3.14 are very low, but the chances of being hit by selinux are way higher",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de7293c_e3ace98e",
+        "filename": "src/tracing/ipc/memfd.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T11:41:54Z",
+      "side": 1,
+      "message": "We don\u0027t use this, right?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68366b28_22baef1f",
+        "filename": "src/tracing/ipc/memfd.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T11:41:54Z",
+      "side": 1,
+      "message": "imho Scoped is redundant given the return signature",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
