@@ -56,10 +56,9 @@ size_t FDMemory::Read(uint64_t addr, void* dst, size_t size) {
   return static_cast<size_t>(rd);
 }
 
-FileDescriptorMaps::FileDescriptorMaps(base::ScopedFile fd)
-    : fd_(std::move(fd)) {}
+FDMaps::FDMaps(base::ScopedFile fd) : fd_(std::move(fd)) {}
 
-bool FileDescriptorMaps::Parse() {
+bool FDMaps::Parse() {
   // If the process has already exited, lseek or ReadFileDescriptor will
   // return false.
   if (lseek(*fd_, 0, SEEK_SET) == -1)
@@ -88,7 +87,7 @@ bool FileDescriptorMaps::Parse() {
       });
 }
 
-void FileDescriptorMaps::Reset() {
+void FDMaps::Reset() {
   maps_.clear();
 }
 

@@ -22,6 +22,13 @@
 namespace perfetto {
 namespace profiling {
 
+// TODO(rsavitski): the intention behind these wrappers was to support
+// pread/pwrite on 32 bit platforms without playing games with
+// _FILE_OFFSET_BITS=64 defines. On such platforms, off64_t won't be defined
+// (and therefore this code won't compile). We either need to use uint64_t
+// address arguments, or delete this and conclude that we'll never support
+// platforms without off64_t.
+
 ssize_t ReadAtOffsetClobberSeekPos(int fd,
                                    void* buf,
                                    size_t count,

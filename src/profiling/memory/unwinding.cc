@@ -137,7 +137,8 @@ bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
                                            alloc_metadata->stack_pointer, stack,
                                            msg->payload_size);
 
-  unwindstack::Unwinder unwinder(kMaxFrames, &metadata->maps, regs.get(), mems);
+  unwindstack::Unwinder unwinder(kMaxFrames, &metadata->fd_maps, regs.get(),
+                                 mems);
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
   unwinder.SetJitDebug(metadata->jit_debug.get(), regs->Arch());
   unwinder.SetDexFiles(metadata->dex_files.get(), regs->Arch());
@@ -173,7 +174,7 @@ bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
   for (unwindstack::FrameData& fd : frames) {
     std::string build_id;
     if (fd.map_name != "") {
-      unwindstack::MapInfo* map_info = metadata->maps.Find(fd.pc);
+      unwindstack::MapInfo* map_info = metadata->fd_maps.Find(fd.pc);
       if (map_info)
         build_id = map_info->GetBuildID();
     }
