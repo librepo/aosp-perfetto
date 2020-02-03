@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa8905ac_f788f6e3",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-03T13:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58299e67_d4f99cf0",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 315,
+        "endChar": 18
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e7a22e0_c9caf10b",
         "filename": "include/perfetto/tracing/track_event_legacy.h",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8749bb94_93973ef6",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-03T13:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e7a22e0_c9caf10b",
+      "range": {
+        "startLine": 317,
+        "startChar": 10,
+        "endLine": 317,
+        "endChar": 11
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a3af053e_b4fb179b",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-03T13:59:55Z",
+      "side": 1,
+      "message": "Ah, well spotted.",
+      "parentUuid": "a9297651_ae22fdc3",
+      "range": {
+        "startLine": 320,
+        "startChar": 37,
+        "endLine": 320,
+        "endChar": 38
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "899641d9_83341baa",
         "filename": "include/perfetto/tracing/track_event_legacy.h",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6deb619e_d6e502d0",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-03T13:59:55Z",
+      "side": 1,
+      "message": "Got it, should work accordingly now. Also I think we should allow just a pid or a tid override, or both.",
+      "parentUuid": "899641d9_83341baa",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3453b086_ec61873d",
         "filename": "src/tracing/track_event_legacy.cc",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a8dea5_8625095a",
+        "filename": "src/tracing/track_event_legacy.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-03T13:59:55Z",
+      "side": 1,
+      "message": "Indeed we do, done.",
+      "parentUuid": "3453b086_ec61873d",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "51cf9c0d92f5ea3d6e7c34b6b7b2b6b9156760fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
