@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd33742b_d9535125",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-03T13:44:48Z",
+      "side": 0,
+      "message": "Does Chrome still set this? Do we need to keep this for backwards compat?",
+      "range": {
+        "startLine": 766,
+        "startChar": 27,
+        "endLine": 766,
+        "endChar": 46
+      },
+      "revId": "784967be4d56903b43b4bcaf2606bcb26be1597e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
