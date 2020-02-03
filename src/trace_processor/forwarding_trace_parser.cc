@@ -152,6 +152,8 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
   std::string start(reinterpret_cast<const char*>(data),
                     std::min<size_t>(size, 20));
   std::string start_minus_white_space = RemoveWhitespace(start);
+  if (base::StartsWith(start_minus_white_space, "{\"displayTimeUnit\":"))
+    return kJsonTraceType;
   if (base::StartsWith(start_minus_white_space, "{\"traceEvents\":["))
     return kJsonTraceType;
   if (base::StartsWith(start_minus_white_space, "[{"))

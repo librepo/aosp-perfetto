@@ -32,9 +32,12 @@ class TraceProcessorContext;
 
 namespace json_trace_utils {
 
-base::Optional<int64_t> CoerceToNs(const Json::Value& value);
+enum class TimeUnit { kNs = 1, kUs = 1000, kMs = 1000000 };
+
+base::Optional<int64_t> CoerceToTs(TimeUnit unit, const Json::Value& value);
 base::Optional<int64_t> CoerceToInt64(const Json::Value& value);
 base::Optional<uint32_t> CoerceToUint32(const Json::Value& value);
+base::Optional<int64_t> CoerceToNs(const Json::Value& value);
 
 }  // namespace json_trace_utils
 }  // namespace trace_processor

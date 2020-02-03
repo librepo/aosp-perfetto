@@ -98,6 +98,8 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
       break;
     }
     case 'X': {  // TRACE_EVENT (scoped event).
+      // Not sure what to do about this, kinda awkward to plumb the timeUnit
+      // here currently :(
       base::Optional<int64_t> opt_dur =
           json_trace_utils::CoerceToNs(value["dur"]);
       if (!opt_dur.has_value())

@@ -31,6 +31,8 @@
 namespace perfetto {
 namespace trace_processor {
 
+using json_trace_utils::TimeUnit;
+
 // Parses at most one JSON dictionary and returns a pointer to the end of it,
 // or nullptr if no dict could be detected.
 // This is to avoid decoding the full trace in memory and reduce heap traffic.
@@ -109,6 +111,16 @@ util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
   const char* next = buf;
   const char* end = buf + buffer_.size();
 
+  const base::StringView view(buf, buffer_.size());
+
+  TimeUnit timeUnit = TimeUnit::kUs;
+  if (view.find("\"displayTimeUnit\":\"ns\"") != base::StringView::npos) {
+    timeUnit = TimeUnit::kNs;
+  } else if (view.find("\"displayTimeUnit\":\"ms\"") !=
+             base::StringView::npos) {
+    timeUnit = TimeUnit::kMs;
+  }
+
   if (offset_ == 0) {
     // Trace could begin in any of these ways:
     // {"traceEvents":[{
@@ -134,7 +146,7 @@ util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
       break;
 
     base::Optional<int64_t> opt_ts =
-        json_trace_utils::CoerceToNs((*value)["ts"]);
+        json_trace_utils::CoerceToTs(timeUnit, (*value)["ts"]);
     if (!opt_ts.has_value()) {
       context_->storage->IncrementStats(stats::json_tokenizer_failure);
       continue;
