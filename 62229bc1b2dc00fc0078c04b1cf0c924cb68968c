@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f74c109a_35c87522",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-03T20:08:46Z",
+      "side": 1,
+      "message": "Not sure how best to plumb the TimeUnit over here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 26
+      },
+      "revId": "62229bc1b2dc00fc0078c04b1cf0c924cb68968c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
