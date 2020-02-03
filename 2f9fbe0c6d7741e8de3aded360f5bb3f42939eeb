@@ -46,6 +46,30 @@
       "revId": "2f9fbe0c6d7741e8de3aded360f5bb3f42939eeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "352ffd4c_fcc8866e",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T14:13:20Z",
+      "side": 1,
+      "message": "Ack (I misread the code when I wrongly concludedit waas enabled by default, it was surprising in fact)",
+      "parentUuid": "eb322b08_4ed6841a",
+      "range": {
+        "startLine": 536,
+        "startChar": 47,
+        "endLine": 536,
+        "endChar": 55
+      },
+      "revId": "2f9fbe0c6d7741e8de3aded360f5bb3f42939eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
