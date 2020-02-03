@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1682394_ca90f401",
+        "filename": "src/tracing/ipc/memfd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-03T13:58:38Z",
+      "side": 1,
+      "message": "Simplified this a bit, but still keeping PERFETTO_MEMFD_ENABLED, to avoid double-line comments on the #else/endif",
+      "parentUuid": "4432da1f_54af2ef4",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40876f9a_8dc73779",
         "filename": "src/tracing/ipc/memfd.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70eeb31b_94409eb0",
+        "filename": "src/tracing/ipc/memfd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-03T13:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40876f9a_8dc73779",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3b1bb489_6fbd20be",
+        "filename": "src/tracing/ipc/memfd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-03T13:58:38Z",
+      "side": 1,
+      "message": "hm, I assumed they\u0027ll include __NR_memfd_create in their sysroot\u0027s sys/syscall.h. Anyway, added.",
+      "parentUuid": "bd39c1fa_425141bd",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70ee0c71_8018fe87",
         "filename": "src/tracing/ipc/memfd.cc",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781fce57_579fbc3a",
+        "filename": "src/tracing/ipc/memfd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-03T13:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ee0c71_8018fe87",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a4a4a964_1f0e5c8c",
+        "filename": "src/tracing/ipc/memfd.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-03T13:58:38Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "1de7293c_e3ace98e",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68366b28_22baef1f",
         "filename": "src/tracing/ipc/memfd.h",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1523d436_1ea868eb",
+        "filename": "src/tracing/ipc/memfd.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-03T13:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68366b28_22baef1f",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "403a99e058edbc8f643eebb74b4404bd75e96389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
