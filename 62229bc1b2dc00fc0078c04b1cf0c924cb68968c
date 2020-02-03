@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3ccfe86e_4836577b",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T20:15:47Z",
+      "side": 1,
+      "message": "maybe just {\\\" at this point? I don\u0027t think a proto trace will ever start with those two bytes (the last famous words :D)",
+      "range": {
+        "startLine": 155,
+        "startChar": 49,
+        "endLine": 155,
+        "endChar": 52
+      },
+      "revId": "62229bc1b2dc00fc0078c04b1cf0c924cb68968c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f74c109a_35c87522",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 1
