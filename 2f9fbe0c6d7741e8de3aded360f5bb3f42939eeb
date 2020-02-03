@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7baabe97_0361b9b4",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-03T12:45:30Z",
+      "side": 1,
+      "message": "kDisabled, we handle flush explicitly in traced_probes. I didn\u0027t even realize we did implicitly switch to scraping",
+      "range": {
+        "startLine": 536,
+        "startChar": 47,
+        "endLine": 536,
+        "endChar": 55
+      },
+      "revId": "2f9fbe0c6d7741e8de3aded360f5bb3f42939eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
