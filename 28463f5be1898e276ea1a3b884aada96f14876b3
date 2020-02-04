@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "8b34d5be_0d152c04",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-04T11:18:25Z",
+      "side": 1,
+      "message": "Please add a TODO.\n\nBut what I meant is: can\u0027t we just make the load / store with seq consistency explicit and remove this pragma?",
+      "parentUuid": "b9859275_bf483e1f",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 58
+      },
+      "revId": "28463f5be1898e276ea1a3b884aada96f14876b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6364e5ea_3d91b5f3",
         "filename": "src/profiling/perf/event_reader.cc",
         "patchSetId": 4
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "20a296c2_e39fc0df",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-04T11:18:25Z",
+      "side": 1,
+      "message": "Not sure what the parsed_regs variable is for if it immediately gets moved.",
+      "parentUuid": "0bdcdb85_3996a01d",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "28463f5be1898e276ea1a3b884aada96f14876b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5a78ded_f840759d",
         "filename": "src/profiling/perf/event_reader.h",
         "patchSetId": 4
@@ -319,6 +367,30 @@
       "side": 1,
       "message": "Not exactly sure why it matters/helps here? also, fwiw, I don\u0027t think it\u0027s worth having shorthand comments for anything below 1\u003c\u003c20.",
       "parentUuid": "c5a78ded_f840759d",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 80
+      },
+      "revId": "28463f5be1898e276ea1a3b884aada96f14876b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a473196c_36bcacf1",
+        "filename": "src/profiling/perf/event_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-04T11:18:25Z",
+      "side": 1,
+      "message": "Because this is a size, gets used as the size of an array, and KB are a more natural way to describe a size than how many bits its size integer has.",
+      "parentUuid": "172d6706_e584824a",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -469,6 +541,30 @@
       "revId": "28463f5be1898e276ea1a3b884aada96f14876b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fda817_d7968414",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-04T11:18:25Z",
+      "side": 1,
+      "message": "Ah, sorry, my fault. I forgot that this is in `ds`.  That\u0027s okay.",
+      "parentUuid": "d9291e59_808c82ac",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 77
+      },
+      "revId": "28463f5be1898e276ea1a3b884aada96f14876b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
