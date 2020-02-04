@@ -16,6 +16,10 @@
 
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 
+#include <algorithm>
+#include <limits>
+#include <utility>
+
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
@@ -25,9 +29,6 @@
 #include "src/tracing/core/null_trace_writer.h"
 #include "src/tracing/core/trace_writer_impl.h"
 
-#include <limits>
-#include <utility>
-
 namespace perfetto {
 
 using Chunk = SharedMemoryABI::Chunk;
@@ -35,6 +36,9 @@ using Chunk = SharedMemoryABI::Chunk;
 // static
 SharedMemoryABI::PageLayout SharedMemoryArbiterImpl::default_page_layout =
     SharedMemoryABI::PageLayout::kPageDiv1;
+
+// static
+constexpr BufferID SharedMemoryArbiterImpl::kStartupBufferPlaceholderId;
 
 // static
 std::unique_ptr<SharedMemoryArbiter> SharedMemoryArbiter::CreateInstance(
@@ -47,16 +51,27 @@ std::unique_ptr<SharedMemoryArbiter> SharedMemoryArbiter::CreateInstance(
                                   page_size, producer_endpoint, task_runner));
 }
 
+// static
+std::unique_ptr<SharedMemoryArbiter> SharedMemoryArbiter::CreateUnbound(
+    SharedMemory* shared_memory,
+    size_t page_size) {
+  return std::unique_ptr<SharedMemoryArbiterImpl>(new SharedMemoryArbiterImpl(
+      shared_memory->start(), shared_memory->size(), page_size,
+      /*producer_endpoint=*/nullptr, /*task_runner=*/nullptr));
+}
+
 SharedMemoryArbiterImpl::SharedMemoryArbiterImpl(
     void* start,
     size_t size,
     size_t page_size,
     TracingService::ProducerEndpoint* producer_endpoint,
     base::TaskRunner* task_runner)
-    : task_runner_(task_runner),
+    : initially_bound_(task_runner && producer_endpoint),
       producer_endpoint_(producer_endpoint),
+      task_runner_(task_runner),
       shmem_abi_(reinterpret_cast<uint8_t*>(start), size, page_size),
       active_writer_ids_(kMaxWriterID),
+      fully_bound_(initially_bound_),
       weak_ptr_factory_(this) {}
 
 Chunk SharedMemoryArbiterImpl::GetNewChunk(
@@ -64,8 +79,16 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
     BufferExhaustedPolicy buffer_exhausted_policy,
     size_t size_hint) {
   PERFETTO_DCHECK(size_hint == 0);  // Not implemented yet.
+  // If initially unbound, we do not support stalling. In theory, we could
+  // support stalling for TraceWriters created after the arbiter and startup
+  // session buffers were bound, but to avoid raciness between the creation of
+  // startup writers and binding, we categorically forbid kStall mode.
+  PERFETTO_DCHECK(initially_bound_ ||
+                  buffer_exhausted_policy == BufferExhaustedPolicy::kDrop);
+
   int stall_count = 0;
   unsigned stall_interval_us = 0;
+  bool task_runner_runs_on_current_thread = false;
   static const unsigned kMaxStallIntervalUs = 100000;
   static const int kLogAfterNStalls = 3;
   static const int kFlushCommitsAfterEveryNStalls = 2;
@@ -78,6 +101,9 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
     {
       std::unique_lock<std::mutex> scoped_lock(lock_);
 
+      task_runner_runs_on_current_thread =
+          task_runner_ && task_runner_->RunsTasksOnCurrentThread();
+
       // If more than half of the SMB.size() is filled with completed chunks for
       // which we haven't notified the service yet (i.e. they are still enqueued
       // in |commit_data_req_|), force a synchronous CommitDataRequest() even if
@@ -89,9 +115,9 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
       // synchronously on another thread will lead to subtle bugs caused by
       // out-of-order commit requests (crbug.com/919187#c28).
       bool should_commit_synchronously =
+          task_runner_runs_on_current_thread &&
           buffer_exhausted_policy == BufferExhaustedPolicy::kStall &&
-          commit_data_req_ && bytes_pending_commit_ >= shmem_abi_.size() / 2 &&
-          task_runner_->RunsTasksOnCurrentThread();
+          commit_data_req_ && bytes_pending_commit_ >= shmem_abi_.size() / 2;
 
       const size_t initial_page_idx = page_idx_;
       for (size_t i = 0; i < shmem_abi_.num_pages(); i++) {
@@ -143,6 +169,8 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
       return Chunk();
     }
 
+    PERFETTO_DCHECK(initially_bound_);
+
     // All chunks are taken (either kBeingWritten by us or kBeingRead by the
     // Service).
     if (stall_count++ == kLogAfterNStalls) {
@@ -165,7 +193,7 @@ Chunk SharedMemoryArbiterImpl::GetNewChunk(
     // is the service thread. To avoid remaining stalled forever in such a
     // situation, we attempt to flush periodically after every N stalls.
     if (stall_count % kFlushCommitsAfterEveryNStalls == 0 &&
-        task_runner_->RunsTasksOnCurrentThread()) {
+        task_runner_runs_on_current_thread) {
       // TODO(primiano): sending the IPC synchronously is a temporary workaround
       // until the backpressure logic in probes_producer is sorted out. Until
       // then the risk is that we stall the message loop waiting for the tracing
@@ -204,7 +232,7 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
                                                       BufferID target_buffer,
                                                       PatchList* patch_list) {
   // Note: chunk will be invalid if the call came from SendPatches().
-  bool should_post_callback = false;
+  base::TaskRunner* task_runner_to_post_callback_on = nullptr;
   base::WeakPtr<SharedMemoryArbiterImpl> weak_this;
   {
     std::lock_guard<std::mutex> scoped_lock(lock_);
@@ -212,7 +240,11 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
     if (!commit_data_req_) {
       commit_data_req_.reset(new CommitDataRequest());
       weak_this = weak_ptr_factory_.GetWeakPtr();
-      should_post_callback = true;
+
+      // Flushing the commit is only supported while we're |fully_bound_|. If we
+      // aren't, we'll flush when |fully_bound_| is updated.
+      if (fully_bound_)
+        task_runner_to_post_callback_on = task_runner_;
     }
 
     // If a valid chunk is specified, return it and attach it to the request.
@@ -229,6 +261,7 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
       ctm->set_page(static_cast<uint32_t>(page_idx));
       ctm->set_chunk(chunk_idx);
       ctm->set_target_buffer(target_buffer);
+      ctm->set_writer_id(writer_id);
     }
 
     // Get the completed patches for previous chunks from the |patch_list|
@@ -260,8 +293,10 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
     }
   }  // scoped_lock(lock_)
 
-  if (should_post_callback) {
-    task_runner_->PostTask([weak_this] {
+  // We shouldn't post tasks while locked. |task_runner_to_post_callback_on|
+  // remains valid after unlocking, because |task_runner_| is never reset.
+  if (task_runner_to_post_callback_on) {
+    task_runner_to_post_callback_on->PostTask([weak_this] {
       if (weak_this)
         weak_this->FlushPendingCommitDataRequests();
     });
@@ -279,25 +314,50 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(Chunk chunk,
 //    crbug.com/919187 for more context.
 void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
     std::function<void()> callback) {
-  // May be called by TraceWriterImpl on any thread.
-  if (!task_runner_->RunsTasksOnCurrentThread()) {
-    auto weak_this = weak_ptr_factory_.GetWeakPtr();
-    task_runner_->PostTask([weak_this, callback] {
-      if (weak_this)
-        weak_this->FlushPendingCommitDataRequests(std::move(callback));
-    });
-    return;
-  }
-
-  std::shared_ptr<CommitDataRequest> req;
+  std::unique_ptr<CommitDataRequest> req;
   {
-    std::lock_guard<std::mutex> scoped_lock(lock_);
-    req = std::move(commit_data_req_);
-    bytes_pending_commit_ = 0;
+    std::unique_lock<std::mutex> scoped_lock(lock_);
+
+    // Flushing is only supported while |fully_bound_|, and there may still be
+    // unbound startup trace writers. If so, skip the commit for now - it'll be
+    // done when |fully_bound_| is updated.
+    if (!fully_bound_) {
+      if (callback)
+        pending_flush_callbacks_.push_back(callback);
+      return;
+    }
+
+    // May be called by TraceWriterImpl on any thread.
+    base::TaskRunner* task_runner = task_runner_;
+    if (!task_runner->RunsTasksOnCurrentThread()) {
+      // We shouldn't post a task while holding a lock. |task_runner| remains
+      // valid after unlocking, because |task_runner_| is never reset.
+      scoped_lock.unlock();
+
+      auto weak_this = weak_ptr_factory_.GetWeakPtr();
+      task_runner->PostTask([weak_this, callback] {
+        if (weak_this)
+          weak_this->FlushPendingCommitDataRequests(std::move(callback));
+      });
+      return;
+    }
+
+    // |commit_data_req_| could have become a nullptr, for example when a forced
+    // sync flush happens in GetNewChunk().
+    if (commit_data_req_) {
+      // Make sure any placeholder buffer IDs from StartupWriters are replaced
+      // before sending the request.
+      bool all_placeholders_replaced =
+          ReplaceCommitPlaceholderBufferIdsLocked();
+      // We're |fully_bound_|, thus all writers are bound and all placeholders
+      // should have been replaced.
+      PERFETTO_DCHECK(all_placeholders_replaced);
+
+      req = std::move(commit_data_req_);
+      bytes_pending_commit_ = 0;
+    }
   }
 
-  // |req| could be a nullptr if |commit_data_req_| became a nullptr. For
-  // example when a forced sync flush happens in GetNewChunk().
   if (req) {
     producer_endpoint_->CommitData(*req, callback);
   } else if (callback) {
@@ -312,25 +372,162 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
 std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriter(
     BufferID target_buffer,
     BufferExhaustedPolicy buffer_exhausted_policy) {
-  WriterID id;
+  PERFETTO_DCHECK(target_buffer != kStartupBufferPlaceholderId);
+  return InternalCreateTraceWriter(target_buffer, buffer_exhausted_policy,
+                                   /*startup_session_id=*/0);
+}
+
+std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateStartupTraceWriter(
+    uint32_t startup_session_id) {
+  PERFETTO_DCHECK(!initially_bound_);
+  return InternalCreateTraceWriter(kStartupBufferPlaceholderId,
+                                   BufferExhaustedPolicy::kDrop,
+                                   startup_session_id);
+}
+
+void SharedMemoryArbiterImpl::BindToProducerEndpoint(
+    TracingService::ProducerEndpoint* producer_endpoint,
+    base::TaskRunner* task_runner) {
+  PERFETTO_DCHECK(!initially_bound_);
+  PERFETTO_DCHECK(producer_endpoint && task_runner);
+  PERFETTO_DCHECK(task_runner->RunsTasksOnCurrentThread());
+
+  BindArbiterOrStartupTargetBufferInternal(
+      producer_endpoint, task_runner,
+      /*startup_session_id=*/0,
+      /*startup_target_buffer=*/kStartupBufferPlaceholderId);
+}
+
+void SharedMemoryArbiterImpl::BindStartupTargetBuffer(
+    uint32_t startup_session_id,
+    BufferID startup_target_buffer) {
+  PERFETTO_DCHECK(startup_target_buffer != kStartupBufferPlaceholderId);
+
+  BindArbiterOrStartupTargetBufferInternal(
+      /*producer_endpoint=*/nullptr, /*task_runner=*/nullptr,
+      startup_session_id, startup_target_buffer);
+}
+
+void SharedMemoryArbiterImpl::BindArbiterOrStartupTargetBufferInternal(
+    TracingService::ProducerEndpoint* producer_endpoint,
+    base::TaskRunner* task_runner,
+    uint32_t startup_session_id,
+    BufferID startup_target_buffer) {
+  PERFETTO_DCHECK(!initially_bound_);
+
+  bool should_flush = false;
+  std::function<void()> flush_callback;
+  std::vector<PendingWriterRegistration> writers_to_register;
   {
     std::lock_guard<std::mutex> scoped_lock(lock_);
-    id = active_writer_ids_.Allocate();
+    PERFETTO_DCHECK(!fully_bound_);
+
+    if (producer_endpoint) {
+      // Bind to a producer endpoint.
+      PERFETTO_DCHECK(startup_target_buffer == kStartupBufferPlaceholderId);
+      PERFETTO_DCHECK(!producer_endpoint_ && !task_runner_);
+
+      producer_endpoint_ = producer_endpoint;
+      task_runner_ = task_runner;
+
+      // Collect writers we need to register now that we're bound. We can't do
+      // anything about startup writers though, because their startup sessions
+      // haven't been bound yet.
+      for (auto it = pending_writers_.begin(); it != pending_writers_.end();) {
+        if (it->second.target_buffer != kStartupBufferPlaceholderId) {
+          if (!it->second.unregistered) {
+            writers_to_register.push_back(it->second);
+            registered_writers_[it->first] = it->second.target_buffer;
+          } else {
+            active_writer_ids_.Free(it->first);
+          }
+          it = pending_writers_.erase(it);
+        } else {
+          it++;
+        }
+      }
+    } else {
+      // Bind a startup session to a target buffer. We should already be bound
+      // to an endpoint.
+      PERFETTO_DCHECK(startup_target_buffer != kStartupBufferPlaceholderId);
+      PERFETTO_DCHECK(producer_endpoint_);
+      PERFETTO_DCHECK(task_runner_);
+      PERFETTO_DCHECK(task_runner_->RunsTasksOnCurrentThread());
+
+      PERFETTO_DCHECK(startup_target_buffers_[startup_session_id] ==
+                      kStartupBufferPlaceholderId);
+      startup_target_buffers_[startup_session_id] = startup_target_buffer;
+
+      // Collect trace writers associated with the session.
+      for (auto it = pending_writers_.begin(); it != pending_writers_.end();) {
+        if (it->second.target_buffer == kStartupBufferPlaceholderId &&
+            it->second.startup_session_id == startup_session_id) {
+          writers_to_register.push_back(it->second);
+          registered_writers_[it->first] = startup_target_buffer;
+          it = pending_writers_.erase(it);
+        } else {
+          it++;
+        }
+      }
+
+      // Update the buffer IDs in the pending commit request.
+      ReplaceCommitPlaceholderBufferIdsLocked();
+
+      // Remove any already unregistered writers. We have to do this after
+      // ReplaceCommitPlaceholderBufferIdsLocked() since the unregistered
+      // writers might have commits in the pending request.
+      for (auto it = writers_to_register.begin();
+           it != writers_to_register.end();) {
+        if (it->unregistered) {
+          active_writer_ids_.Free(it->writer_id);
+          registered_writers_.erase(it->writer_id);
+          it = writers_to_register.erase(it);
+        } else {
+          it++;
+        }
+      }
+    }
+
+    UpdateFullyBoundLocked();
+
+    // If all startup sessions are bound, we can flush pending commits.
+    if (fully_bound_) {
+      should_flush = true;
+      if (!pending_flush_callbacks_.empty()) {
+        std::vector<std::function<void()>> pending_flush_callbacks;
+        pending_flush_callbacks.swap(pending_flush_callbacks_);
+        // Capture the callback list into the lambda by copy.
+        flush_callback = [pending_flush_callbacks]() {
+          for (auto& callback : pending_flush_callbacks)
+            callback();
+        };
+      }
+    }
   }
-  if (!id)
-    return std::unique_ptr<TraceWriter>(new NullTraceWriter());
-  auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, id, target_buffer] {
-    if (weak_this)
-      weak_this->producer_endpoint_->RegisterTraceWriter(id, target_buffer);
-  });
-  return std::unique_ptr<TraceWriter>(
-      new TraceWriterImpl(this, id, target_buffer, buffer_exhausted_policy));
+
+  // Register any newly bound trace writers with the service.
+  for (const PendingWriterRegistration& writer : writers_to_register) {
+    producer_endpoint_->RegisterTraceWriter(writer.writer_id,
+                                            startup_target_buffer);
+  }
+
+  // Attempt to flush any pending commits (and run pending flush callbacks). If
+  // there are none, this will have no effect. If we ended up in a race that
+  // changed |fully_bound_| back to false, the commit will happen once we become
+  // |fully_bound_| again.
+  if (should_flush)
+    FlushPendingCommitDataRequests(flush_callback);
 }
 
 void SharedMemoryArbiterImpl::BindStartupTraceWriterRegistry(
     std::unique_ptr<StartupTraceWriterRegistry> registry,
     BufferID target_buffer) {
+  // StartupTraceWriterRegistry is deprecated, and only supported on initially
+  // bound arbiters.
+  PERFETTO_DCHECK(initially_bound_);
+
+  // OK to access |task_runner_| without a lock because this method should only
+  // be called if |task_runner_| was set during construction.
   if (!task_runner_->RunsTasksOnCurrentThread()) {
     auto weak_this = weak_ptr_factory_.GetWeakPtr();
     auto* raw_reg = registry.release();
@@ -373,14 +570,19 @@ void SharedMemoryArbiterImpl::BindStartupTraceWriterRegistry(
 }
 
 void SharedMemoryArbiterImpl::NotifyFlushComplete(FlushRequestID req_id) {
-  bool should_post_commit_task = false;
+  base::TaskRunner* task_runner_to_commit_on = nullptr;
+
   {
     std::lock_guard<std::mutex> scoped_lock(lock_);
     // If a commit_data_req_ exists it means that somebody else already posted a
     // FlushPendingCommitDataRequests() task.
     if (!commit_data_req_) {
       commit_data_req_.reset(new CommitDataRequest());
-      should_post_commit_task = true;
+
+      // Flushing the commit is only supported while we're |fully_bound_|. If we
+      // aren't, we'll flush when |fully_bound_| is updated.
+      if (fully_bound_)
+        task_runner_to_commit_on = task_runner_;
     } else {
       // If there is another request queued and that also contains is a reply
       // to a flush request, reply with the highest id.
@@ -388,24 +590,147 @@ void SharedMemoryArbiterImpl::NotifyFlushComplete(FlushRequestID req_id) {
     }
     commit_data_req_->set_flush_request_id(req_id);
   }
-  if (should_post_commit_task) {
+
+  // We shouldn't post tasks while locked. |task_runner_to_commit_on|
+  // remains valid after unlocking, because |task_runner_| is never reset.
+  if (task_runner_to_commit_on) {
     auto weak_this = weak_ptr_factory_.GetWeakPtr();
-    task_runner_->PostTask([weak_this] {
+    task_runner_to_commit_on->PostTask([weak_this] {
       if (weak_this)
         weak_this->FlushPendingCommitDataRequests();
     });
   }
 }
 
+std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::InternalCreateTraceWriter(
+    BufferID target_buffer,
+    BufferExhaustedPolicy buffer_exhausted_policy,
+    uint32_t startup_session_id) {
+  WriterID id;
+  base::TaskRunner* task_runner_to_register_on = nullptr;
+
+  {
+    std::lock_guard<std::mutex> scoped_lock(lock_);
+    if (target_buffer == kStartupBufferPlaceholderId) {
+      // Mark the session as unbound if it doesn't exist in
+      // |startup_target_buffers_| yet. Otherwise, choose the bound buffer now.
+      auto it_and_inserted = startup_target_buffers_.insert(
+          {startup_session_id, kStartupBufferPlaceholderId});
+      if (!it_and_inserted.second)
+        target_buffer = it_and_inserted.first->second;
+    }
+
+    id = active_writer_ids_.Allocate();
+
+    if (!id)
+      return std::unique_ptr<TraceWriter>(new NullTraceWriter());
+
+    PERFETTO_DCHECK(!registered_writers_.count(id));
+    PERFETTO_DCHECK(!pending_writers_.count(id));
+
+    if (task_runner_ && target_buffer != kStartupBufferPlaceholderId) {
+      task_runner_to_register_on = task_runner_;
+    } else {
+      // The arbiter and/or startup session are not bound yet, so buffer the
+      // registration of the writer until after we're bound.
+      PendingWriterRegistration* pending_writer = &pending_writers_[id];
+      pending_writer->writer_id = id;
+      pending_writer->target_buffer = target_buffer;
+      pending_writer->startup_session_id = startup_session_id;
+
+      fully_bound_ = false;
+    }
+  }
+
+  // We shouldn't post tasks while locked. |task_runner_to_register_on|
+  // remains valid after unlocking, because |task_runner_| is never reset.
+  if (task_runner_to_register_on) {
+    auto weak_this = weak_ptr_factory_.GetWeakPtr();
+    task_runner_to_register_on->PostTask([weak_this, id, target_buffer] {
+      if (weak_this)
+        weak_this->producer_endpoint_->RegisterTraceWriter(id, target_buffer);
+    });
+  }
+
+  return std::unique_ptr<TraceWriter>(
+      new TraceWriterImpl(this, id, target_buffer, buffer_exhausted_policy));
+}
+
 void SharedMemoryArbiterImpl::ReleaseWriterID(WriterID id) {
+  base::TaskRunner* task_runner = nullptr;
+  {
+    std::lock_guard<std::mutex> scoped_lock(lock_);
+    auto it = pending_writers_.find(id);
+    if (it != pending_writers_.end()) {
+      // Writer hasn't been bound yet and thus also not yet registered with the
+      // service. Since it may still have chunks in the commit request, we have
+      // to continue tracking it until its buffer is bound. We also delay
+      // freeing its writer ID until it was bound.
+      it->second.unregistered = true;
+      return;
+    }
+
+    // This writer might have been a startup writer, in which case we have to
+    // ensure all its chunks are replaced in the pending commit request before
+    // removing its association from |registered_writers_|.
+    ReplaceCommitPlaceholderBufferIdsLocked();
+
+    active_writer_ids_.Free(id);
+    registered_writers_.erase(id);
+    task_runner = task_runner_;
+  }
+
+  // We shouldn't post tasks while locked. |task_runner| remains valid after
+  // unlocking, because |task_runner_| is never reset.
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, id] {
+  task_runner->PostTask([weak_this, id] {
     if (weak_this)
       weak_this->producer_endpoint_->UnregisterTraceWriter(id);
   });
+}
 
-  std::lock_guard<std::mutex> scoped_lock(lock_);
-  active_writer_ids_.Free(id);
+bool SharedMemoryArbiterImpl::ReplaceCommitPlaceholderBufferIdsLocked() {
+  if (!commit_data_req_)
+    return true;
+
+  bool all_placeholders_replaced = true;
+  for (CommitDataRequest::ChunksToMove& chunk :
+       *commit_data_req_->mutable_chunks_to_move()) {
+    if (chunk.target_buffer() != kStartupBufferPlaceholderId)
+      continue;
+    const auto it =
+        registered_writers_.find(static_cast<WriterID>(chunk.writer_id()));
+    if (it == registered_writers_.end()) {
+      all_placeholders_replaced = false;
+      continue;
+    }
+    PERFETTO_DCHECK(it->second != kStartupBufferPlaceholderId);
+    chunk.set_target_buffer(it->second);
+  }
+  for (CommitDataRequest::ChunkToPatch& chunk :
+       *commit_data_req_->mutable_chunks_to_patch()) {
+    if (chunk.target_buffer() != kStartupBufferPlaceholderId)
+      continue;
+    const auto it =
+        registered_writers_.find(static_cast<WriterID>(chunk.writer_id()));
+    if (it == registered_writers_.end()) {
+      all_placeholders_replaced = false;
+      continue;
+    }
+    PERFETTO_DCHECK(it->second != kStartupBufferPlaceholderId);
+    chunk.set_target_buffer(it->second);
+  }
+  return all_placeholders_replaced;
+}
+
+void SharedMemoryArbiterImpl::UpdateFullyBoundLocked() {
+  PERFETTO_DCHECK(producer_endpoint_);
+  fully_bound_ =
+      std::find_if(
+          startup_target_buffers_.begin(), startup_target_buffers_.end(),
+          [](const std::pair<uint32_t /*startup_session_id*/, BufferID>& pair) {
+            return pair.second == kStartupBufferPlaceholderId;
+          }) == startup_target_buffers_.end();
 }
 
 }  // namespace perfetto
