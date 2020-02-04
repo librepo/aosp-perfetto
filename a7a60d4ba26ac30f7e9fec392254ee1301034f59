@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3470705_c4849532",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-04T20:33:10Z",
+      "side": 1,
+      "message": "I\u0027d add a static_assert(sizeof(atomic\u003cuint64_t\u003e) \u003d\u003d sizeof(uint64_t)), otherwise this will do something super weird.\nPractically this is always true on 64 bit (and I don\u0027t think we should care about 32)",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 46
+      },
+      "revId": "a7a60d4ba26ac30f7e9fec392254ee1301034f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
