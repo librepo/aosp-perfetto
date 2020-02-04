@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85fc59e2_5b758e07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "nit: messages",
+      "range": {
+        "startLine": 21,
+        "startChar": 46,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96631d7_24ab9446",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "cleared away \u003d\u003e consumed or something like that?",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90f6ac7_45775b77",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "Any lifetime constraints for the parameters?",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6a9c8a_9e578062",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "Would this be more obvious as a map given to BindToProducerEndpoint? I assume that\u0027s all meant to be an atomic operation? That also gets around the question of what if this gets called multiple times.",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e123e6bc_67818ea5",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "ultra-nit: task_runner_to_post_callback_on",
+      "range": {
+        "startLine": 235,
+        "startChar": 20,
+        "endLine": 235,
+        "endChar": 55
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f677e8db_87b4cfd6",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "Can we avoid holding this lock on the thread that happened to want to commit? It might cause some unexpected stalls.",
+      "range": {
+        "startLine": 319,
+        "startChar": 33,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "413a0c28_e92a221b",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "Do we need to grab a lock for this? (The header makes it sound like it\u0027s lock-protected).",
+      "range": {
+        "startLine": 386,
+        "startChar": 2,
+        "endLine": 386,
+        "endChar": 25
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305535d6_bd24ae22",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "DCHECK(!initially_bound_);",
+      "range": {
+        "startLine": 397,
+        "startChar": 2,
+        "endLine": 397,
+        "endChar": 17
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab48ce20_99930d61",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "Given the duplicate-seeming code here, maybe there\u0027s some way to combine this with BindToProducerEndpoint?",
+      "range": {
+        "startLine": 457,
+        "startChar": 30,
+        "endLine": 457,
+        "endChar": 53
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3b0cdd6_bd865e48",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "Could we make this a very large number to make it more obvious to spot if we need to?",
+      "range": {
+        "startLine": 132,
+        "startChar": 58,
+        "endLine": 132,
+        "endChar": 59
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc200838_4e6db44f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "Let\u0027s add a note here that this may become false again in some cases.",
+      "range": {
+        "startLine": 181,
+        "startChar": 7,
+        "endLine": 181,
+        "endChar": 19
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd957bf_711975cd",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T15:42:37Z",
+      "side": 1,
+      "message": "nit: this part seems redundant",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
