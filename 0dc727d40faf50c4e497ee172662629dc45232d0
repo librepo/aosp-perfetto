@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aba4367b_546b65dc",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-04T16:48:12Z",
+      "side": 1,
+      "message": "Let\u0027s use the normal C++ API like elsewhere in Perfetto:\n\nreinterpret_cast\u003cstd::atomic\u003cuint64_t\u003e*\u003e(\u0026metadata_page_-\u003edata_head)-\u003eload(\n  std::memory_order_acquire);",
+      "range": {
+        "startLine": 141,
+        "startChar": 26,
+        "endLine": 143,
+        "endChar": 33
+      },
+      "revId": "0dc727d40faf50c4e497ee172662629dc45232d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93f9cd3_50fb0c69",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-04T16:48:12Z",
+      "side": 1,
+      "message": "I do not understand this. This release is not matched up with an acquire. Release only makes sense with a matching acquire.\n\nLet\u0027s use the normal C++ API like elsewhere in Perfetto:\n\nreinterpret_cast\u003cstd::atomic\u003cuint64_t\u003e*\u003e(\u0026metadata_page_-\u003edata_tail)-\u003estore(\n  updated_tail, std::memory_order_release);",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 47
+      },
+      "revId": "0dc727d40faf50c4e497ee172662629dc45232d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
