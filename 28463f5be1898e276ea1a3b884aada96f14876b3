@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "8014ab27_093c3f8d",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-04T15:05:56Z",
+      "side": 1,
+      "message": "Clarified offline that the pragma is about __sync_synchronize(), which is a rough primitive to use in C++11.\nThe TODO above is exactly for using atomic loads/stores here, but I\u0027m still sending that in a separate patch as it requires more careful thought.",
+      "parentUuid": "8b34d5be_0d152c04",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 58
+      },
+      "revId": "28463f5be1898e276ea1a3b884aada96f14876b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6364e5ea_3d91b5f3",
         "filename": "src/profiling/perf/event_reader.cc",
         "patchSetId": 4
@@ -332,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "e43fbdb6_41534170",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-04T15:05:56Z",
+      "side": 1,
+      "message": "code is hard :P",
+      "parentUuid": "20a296c2_e39fc0df",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "28463f5be1898e276ea1a3b884aada96f14876b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5a78ded_f840759d",
         "filename": "src/profiling/perf/event_reader.h",
         "patchSetId": 4
@@ -391,6 +439,30 @@
       "side": 1,
       "message": "Because this is a size, gets used as the size of an array, and KB are a more natural way to describe a size than how many bits its size integer has.",
       "parentUuid": "172d6706_e584824a",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 80
+      },
+      "revId": "28463f5be1898e276ea1a3b884aada96f14876b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "563df0ae_ad50eb52",
+        "filename": "src/profiling/perf/event_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-04T15:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a473196c_36bcacf1",
       "range": {
         "startLine": 68,
         "startChar": 0,
