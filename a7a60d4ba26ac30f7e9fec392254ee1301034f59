@@ -22,6 +22,30 @@
       "revId": "a7a60d4ba26ac30f7e9fec392254ee1301034f59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcf30a1f_e205dc29",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-04T21:13:55Z",
+      "side": 1,
+      "message": "Will add in a follow-up patch, hadn\u0027t even consider us running on a platform (even 32 bit) where this isn\u0027t true.",
+      "parentUuid": "a3470705_c4849532",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 46
+      },
+      "revId": "a7a60d4ba26ac30f7e9fec392254ee1301034f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
