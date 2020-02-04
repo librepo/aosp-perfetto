@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5367b868_b618c361",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-04T13:36:45Z",
+      "side": 1,
+      "message": "Add const MallocDispatch* dispatch \u003d GetDispatch();",
+      "revId": "f62bbfb1c27b9c2238e882db25efdd162ca9dfcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
