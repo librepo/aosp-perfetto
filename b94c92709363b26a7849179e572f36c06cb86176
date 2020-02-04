@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eb193c4_21838dce",
+        "filename": "ui/src/frontend/drag_gesture_handler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-04T11:18:29Z",
+      "side": 1,
+      "message": "nit: capital m here I think",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "b94c92709363b26a7849179e572f36c06cb86176",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
