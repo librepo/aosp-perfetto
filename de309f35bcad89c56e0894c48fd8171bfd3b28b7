@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af1160c6_3e1d7149",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-04T11:04:31Z",
+      "side": 1,
+      "message": "Good idea to add this as regression test!",
+      "range": {
+        "startLine": 37,
+        "startChar": 41,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "de309f35bcad89c56e0894c48fd8171bfd3b28b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
