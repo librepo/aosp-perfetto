@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0eb12585_de1c38cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85fc59e2_5b758e07",
+      "range": {
+        "startLine": 21,
+        "startChar": 46,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f96631d7_24ab9446",
         "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8bf971a_2ee35498",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96631d7_24ab9446",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "257af8b8_9b29d928",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90f6ac7_45775b77",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6a9c8a_9e578062",
         "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 15
@@ -91,6 +163,30 @@
       "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbfc34df_a36ee755",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Two things:\n 1) This is called by a data source after it receives its config (and target buffer), while BindToProducerEndpoint() is called by the \"producer\", i.e. not a specific data source.\n 2) Since we can create and later bind another startup session even after the arbiter was bound to an endpoint, this needs to stay separate.\n\nUpdated comment to clarify.",
+      "parentUuid": "ee6a9c8a_9e578062",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "fb1bce6c_3d5f6e0d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e123e6bc_67818ea5",
+      "range": {
+        "startLine": 235,
+        "startChar": 20,
+        "endLine": 235,
+        "endChar": 55
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f677e8db_87b4cfd6",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 15
@@ -128,6 +248,30 @@
       "writtenOn": "2020-02-04T15:42:37Z",
       "side": 1,
       "message": "Can we avoid holding this lock on the thread that happened to want to commit? It might cause some unexpected stalls.",
+      "range": {
+        "startLine": 319,
+        "startChar": 33,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec044f2b_eba6ec0d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Hm, I could make task_runner_ an atomic to avoid it most of the time. Not sure if that\u0027s really necessary though, since you will usually have called ReturnCompletedChunk() / UpdateCommitDataRequest() right before, which also requires the lock.",
+      "parentUuid": "f677e8db_87b4cfd6",
       "range": {
         "startLine": 319,
         "startChar": 33,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6a676a5f_bb7de6af",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Done - moved to InternalCreateTraceWriter. Also realized that we should check if the session was already bound and use the bound buffer ID if so.",
+      "parentUuid": "413a0c28_e92a221b",
+      "range": {
+        "startLine": 386,
+        "startChar": 2,
+        "endLine": 386,
+        "endChar": 25
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "305535d6_bd24ae22",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 15
@@ -183,6 +351,30 @@
       "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66401d8e_e43146b8",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "305535d6_bd24ae22",
+      "range": {
+        "startLine": 397,
+        "startChar": 2,
+        "endLine": 397,
+        "endChar": 17
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "ed008a57_a5b33692",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "See comment in header - combining into a single call isn\u0027t possible, but I refactored this to combine both types of binding in one internal method.",
+      "parentUuid": "ab48ce20_99930d61",
+      "range": {
+        "startLine": 457,
+        "startChar": 30,
+        "endLine": 457,
+        "endChar": 53
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3b0cdd6_bd865e48",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 15
@@ -229,6 +445,30 @@
       "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f7eb10c_d916e9b3",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "I mean, we could, but BufferID is a uint16_t. I think we could use a uint32_t here instead to track the IDs within SharedMemoryArbiterImpl, but that might make this more confusing 😊\n\nSince 0 is an invalid buffer ID, it feels appropriate here.",
+      "parentUuid": "b3b0cdd6_bd865e48",
+      "range": {
+        "startLine": 132,
+        "startChar": 58,
+        "endLine": 132,
+        "endChar": 59
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "371eb6b9_0275bdc9",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc200838_4e6db44f",
+      "range": {
+        "startLine": 181,
+        "startChar": 7,
+        "endLine": 181,
+        "endChar": 19
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cd957bf_711975cd",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 15
@@ -275,6 +539,30 @@
       "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade4a7f9_7f094d31",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-04T17:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd957bf_711975cd",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
