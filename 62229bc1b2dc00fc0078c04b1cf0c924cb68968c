@@ -45,6 +45,30 @@
       "revId": "62229bc1b2dc00fc0078c04b1cf0c924cb68968c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92859011_608e9571",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-04T14:53:46Z",
+      "side": 1,
+      "message": "So if I understand correctly, we see the timeunit once at the start of the trace and then the rest of the packets? If so, could we not just parse/store the timeunit as an enum and then multiply all ts/dur by that in this file?",
+      "parentUuid": "f74c109a_35c87522",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 26
+      },
+      "revId": "62229bc1b2dc00fc0078c04b1cf0c924cb68968c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
