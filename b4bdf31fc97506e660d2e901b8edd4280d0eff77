@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5363148f_f5d5a614",
+        "filename": "src/profiling/common/unwind_support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T16:32:06Z",
+      "side": 1,
+      "message": "human clang-tidy 😄",
+      "parentUuid": "f4b9a9a2_5f443d11",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdff96d4_bc029d44",
         "filename": "src/profiling/common/unwind_support.h",
         "patchSetId": 2
@@ -96,6 +120,29 @@
     },
     {
       "key": {
+        "uuid": "8eba8987_be34b865",
+        "filename": "src/profiling/common/unwind_support.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T16:32:06Z",
+      "side": 1,
+      "message": "ultra-nit: \"annotated with\" to make consistent with AnnotateFrame",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4ff7706_739c8269",
         "filename": "src/profiling/common/unwind_support.h",
         "patchSetId": 2
@@ -140,6 +187,30 @@
       "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec00db60_31549f36",
+        "filename": "src/profiling/common/unwind_support.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T16:32:06Z",
+      "side": 1,
+      "message": "Ok, either is fine",
+      "parentUuid": "65d29ae4_33fef6ff",
+      "range": {
+        "startLine": 114,
+        "startChar": 12,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "484953ea_b7de26c8",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T16:32:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42afecc4_3146ee23",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 31
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26dfe8b1_8c419b7f",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 2
@@ -272,6 +367,30 @@
       "side": 1,
       "message": "Agreed that it makes sense since there\u0027s still a partially-unwound stack in case of an error.\nStill thinking through the specific trace format, will keep this in mind. Thanks.",
       "parentUuid": "26dfe8b1_8c419b7f",
+      "range": {
+        "startLine": 408,
+        "startChar": 2,
+        "endLine": 408,
+        "endChar": 44
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6dda4c4_85146234",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T16:32:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "61f684b7_3a78c2f7",
       "range": {
         "startLine": 408,
         "startChar": 2,
@@ -331,6 +450,30 @@
     },
     {
       "key": {
+        "uuid": "cc7bef55_ff6ef3a3",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T16:32:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0f0d291_8ad72261",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 104,
+        "endChar": 57
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "240c2176_d2a6c4f3",
         "filename": "src/profiling/perf/perf_producer.h",
         "patchSetId": 2
@@ -366,6 +509,30 @@
       "side": 1,
       "message": "My reasoning for a dedicated (per data source instance) queue is primarily around on-demand flushes. As it allows for identifying \u0026 processing just the queue for that specific data source.\n\nIf each instance pushed a task per bookkeep, then you\u0027d have to do something like enqueueing an ack at the back of the queue, and then waiting for it to reach the front of the task queue.\nWhich might also be fine, if we assume that the main thread should never be so busy that the backlog matters for flushes.\nDoes my reasoning make sense? Am I overdesigning? WDYT?\n\nRe: one sample at a time bookkeeping: that wasn\u0027t the intention, good catch. Changed to a loop that drains the full queue.\nAlso, note that we will probably be writing to the trace for each sample as we bookkeep them. Not sure if batching there will be needed, but it could fit with a batched bookkeping tick.",
       "parentUuid": "240c2176_d2a6c4f3",
+      "range": {
+        "startLine": 171,
+        "startChar": 73,
+        "endLine": 173,
+        "endChar": 25
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e6aa8e_22cda114",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T16:32:06Z",
+      "side": 1,
+      "message": "Ok, with draining the whole queue I am less concerned. But then we have to be careful not to hit watchdog timeouts for the tasks handling the whole queue if it grows too fast.\n\n\u003e If each instance pushed a task per bookkeep, then you\u0027d have to do something like enqueueing an ack at the back of the queue, and then waiting for it to reach the front of the task queue.\n\nCan you elaborate? What would that ACK do?",
+      "parentUuid": "584ced17_493d082a",
       "range": {
         "startLine": 171,
         "startChar": 73,
