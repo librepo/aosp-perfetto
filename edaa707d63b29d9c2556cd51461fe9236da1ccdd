@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f018c9be_749e2616",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f73052c_d50f6176",
+      "range": {
+        "startLine": 73,
+        "startChar": 66,
+        "endLine": 73,
+        "endChar": 67
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccb8eee_aa834211",
         "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 19
@@ -45,6 +69,30 @@
       "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5b822d6_c2337671",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "startup_session_id is per arbiter, i.e. per producer. And the producer is responsible for figuring out how to assign startup_session_id. If the producer needs startup tracing for multiple data sources for a single session, they could increment the session_id more frequently (e.g. use even session IDs for the first data source, and odd ones for another).\n\nFor chrome, we currently only need a single data source per session.\n\nAdded a comment to CreateStartupTraceWriter() about this.",
+      "parentUuid": "9ccb8eee_aa834211",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "853995f6_92a18c4f",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "You can have many trace writers per session - think of \"startup_session\" per data source, whereas trace writers are per thread. We can\u0027t PostTask to every thread, so doing this binding on individual TraceWriters would be much more complicated.",
+      "parentUuid": "24d8104c_6db6b488",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0f0f9b1_9773744c",
         "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 19
@@ -91,6 +163,30 @@
       "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8b996d_0dcc61b5",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0f0f9b1_9773744c",
+      "range": {
+        "startLine": 161,
+        "startChar": 46,
+        "endLine": 161,
+        "endChar": 59
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6480e788_0513004a",
+        "filename": "protos/perfetto/common/commit_data_request.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "The service ignores this at the moment (added comment). It\u0027s used by SMA when replacing placeholder target buffer IDs.\n\nWe don\u0027t really need to send this to the service, but keeping this info in the queued up request makes it much easier to replace the placeholder values in SMA.",
+      "parentUuid": "f3596da0_dcbfded2",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfba5182_d56e64c0",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 19
@@ -137,6 +257,30 @@
       "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb9ed2e8_cd4ccfdd",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "This can be called by the ~TraceWriterImpl() destructor, for example.\n\nWithin SMA, we only post FlushPendingCommitDataRequests() as a task when fully_bound_. But fully_bound_ can become false again if you call CreateStartupTraceWriter() with a new session ID. And since the task posting races with that, you could end up here without being fully_bound_ even then.",
+      "parentUuid": "bfba5182_d56e64c0",
+      "range": {
+        "startLine": 324,
+        "startChar": 5,
+        "endLine": 326,
+        "endChar": 32
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "057b80e9_1328444e",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0501e2e5_69fe949b",
+      "range": {
+        "startLine": 376,
+        "startChar": 9,
+        "endLine": 376,
+        "endChar": 34
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9da98a19_e303fe17",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 19
@@ -183,6 +351,30 @@
       "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6053fd7_c85ed61d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "9da98a19_e303fe17",
+      "range": {
+        "startLine": 432,
+        "startChar": 67,
+        "endLine": 433,
+        "endChar": 47
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "8fdcccdc_9224bdf4",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Hmm, you\u0027re right. Let me just CHECK this instead then 😊",
+      "parentUuid": "969810b8_4d417f17",
+      "range": {
+        "startLine": 436,
+        "startChar": 12,
+        "endLine": 436,
+        "endChar": 36
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49bef2be_01d50879",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 19
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "eaf56f01_a5399b56",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49bef2be_01d50879",
+      "range": {
+        "startLine": 451,
+        "startChar": 13,
+        "endLine": 456,
+        "endChar": 22
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ffe8203_0c9e7ad4",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 19
@@ -246,6 +486,24 @@
       "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447f67ce_871314e1",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ffe8203_0c9e7ad4",
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "41b73f8f_6e27aa09",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92050c36_5dba3330",
+      "range": {
+        "startLine": 630,
+        "startChar": 7,
+        "endLine": 630,
+        "endChar": 68
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1796f79_5bdb43b1",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 19
@@ -286,6 +568,24 @@
       "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c26efd_cfd8e116",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-05T15:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1796f79_5bdb43b1",
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
