@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "f1473c26_bd1c0efc",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-05T14:29:08Z",
+      "side": 1,
+      "message": "Fair enough, if we already grab the lock before it doesn\u0027t seem bad to grab it here too.",
+      "parentUuid": "ec044f2b_eba6ec0d",
+      "range": {
+        "startLine": 319,
+        "startChar": 33,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "a3580f5dd7952a1496fa6c06a0b3dccdb1598282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "413a0c28_e92a221b",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 15

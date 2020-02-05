@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "24d8104c_6db6b488",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-05T14:29:08Z",
+      "side": 1,
+      "message": "Naive question: could we move this method to TraceWriter (or a subclass)? That would make the flow a bit more obvious -- but if it\u0027s too much plumbing I wouldn\u0027t bother.",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0f0f9b1_9773744c",
         "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 19
@@ -203,6 +226,63 @@
         "endLine": 456,
         "endChar": 22
       },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ffe8203_0c9e7ad4",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-05T14:29:08Z",
+      "side": 1,
+      "message": "// lock scope (or something like that)",
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92050c36_5dba3330",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-05T14:29:08Z",
+      "side": 1,
+      "message": "If target_buffer !\u003d placeholder, should we always have a task_runner_ at that point? Maybe DCHECK for that?",
+      "range": {
+        "startLine": 630,
+        "startChar": 7,
+        "endLine": 630,
+        "endChar": 68
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1796f79_5bdb43b1",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-05T14:29:08Z",
+      "side": 1,
+      "message": "//  lock scope",
       "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
