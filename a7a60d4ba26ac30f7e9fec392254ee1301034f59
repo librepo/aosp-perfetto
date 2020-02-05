@@ -46,6 +46,30 @@
       "revId": "a7a60d4ba26ac30f7e9fec392254ee1301034f59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e9a46b8_4adfcd5c",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T11:58:35Z",
+      "side": 1,
+      "message": "Drive-by, FYI: libcxx (and probably also libstdcxx, but I will have to double-check) uses a static array of spinlocks even for non-lockless atomics. This means that sizeof(std::atomic\u003cX\u003e) \u003d\u003d sizeof(X).",
+      "parentUuid": "fcf30a1f_e205dc29",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 46
+      },
+      "revId": "a7a60d4ba26ac30f7e9fec392254ee1301034f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
