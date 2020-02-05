@@ -203,6 +203,16 @@ class CounterTrack extends Track<Config, Data> {
     ctx.textBaseline = 'alphabetic';
     ctx.fillText(`${yLabel}`, 5, 14);
 
+    {
+      const counterStartPx =
+          Math.max(timeScale.timeToPx(this.config.startTs || -Infinity), 0);
+      const counterEndPx =
+          Math.min(timeScale.timeToPx(this.config.endTs || Infinity), endPx);
+      ctx.fillStyle = '#0000001f';
+      ctx.fillRect(0, 0, counterStartPx, this.getHeight());
+      ctx.fillRect(counterEndPx, 0, counterEndPx, this.getHeight());
+    }
+
     // If the cached trace slices don't fully cover the visible time range,
     // show a gray rectangle with a "Loading..." label.
     checkerboardExcept(
