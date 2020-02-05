@@ -32,6 +32,12 @@ message CommitDataRequest {
     // The target buffer it should be moved onto. The service will check that
     // the producer is allowed to write into that buffer before the move.
     optional uint32 target_buffer = 3;
+
+    // Introduced in Android R. ID of the writer that wrote the chunk. Currently
+    // ignored by the service. Used internally by SharedMemoryArbiterImpl to
+    // determine the correct startup target buffer when replacing placeholder
+    // target buffer IDs.
+    optional uint32 writer_id = 4;
   }
   repeated ChunksToMove chunks_to_move = 1;
 
