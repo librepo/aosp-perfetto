@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "d34f59b7_b8178143",
+        "filename": "src/profiling/common/unwind_support.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eba8987_be34b865",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ff7706_739c8269",
         "filename": "src/profiling/common/unwind_support.h",
         "patchSetId": 2
@@ -533,6 +557,30 @@
       "side": 1,
       "message": "Ok, with draining the whole queue I am less concerned. But then we have to be careful not to hit watchdog timeouts for the tasks handling the whole queue if it grows too fast.\n\n\u003e If each instance pushed a task per bookkeep, then you\u0027d have to do something like enqueueing an ack at the back of the queue, and then waiting for it to reach the front of the task queue.\n\nCan you elaborate? What would that ACK do?",
       "parentUuid": "584ced17_493d082a",
+      "range": {
+        "startLine": 171,
+        "startChar": 73,
+        "endLine": 173,
+        "endChar": 25
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13aa3a8e_7d7c4c1c",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:53:54Z",
+      "side": 1,
+      "message": "I\u0027ll explain my reasoning (in a poorly structured brain dump), please point out if I\u0027m overcomplicating/overlooking anything:\nWhen receiving a flush, the producer is expected to commit the data to the SMB in some consistent format. But they\u0027re not strictly required to do anything (assuming the trace processor is sorting widely enough). On the other hand, for the final flush, you do actually want to flush all queues and finalize the trace packets.\nMy thinking for traced_perf, is that upon receiving a normal flush, we at the very list process the current backlog of unwinding+bookkeeping for that DS (although that\u0027s also doesn\u0027t have a sensible interpretation given that we allow for OOO-unwinding and might still have delayed samples... So I don\u0027t know whether flushing anything at all is useful here?).\n\nThe reason I brought up the ack: with an explicit queue we can easily identify \u0026 process the outstanding entries, then ack the flush. If we use a task per bookkeeping entry however, we won\u0027t necessarily know what the outstanding samples are, therefore we\u0027ll need to instead push the \"flush ack\" to the back of the post task queue. The latter is fine as well, but doesn\u0027t prioritise the DS instance in question (which should also be fine).\n\n... I\u0027m not sure where I\u0027m going with this anymore.\n\nre: batching and liveliness: agreed, will need to tweak the flow control. Generally, I have some concerns over doing all of the reading/ipc/bookkeeping/interning/dumping on the same thread, even if we split the work into small chunks...",
+      "parentUuid": "21e6aa8e_22cda114",
       "range": {
         "startLine": 171,
         "startChar": 73,
