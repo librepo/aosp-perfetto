@@ -2221,6 +2221,30 @@ TEST_F(PerfettoApiTest, LegacyTraceEventsWithFlow) {
                           "E"));
 }
 
+TEST_F(PerfettoApiTest, LegacyCategoryGroupEnabledState) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("foo");
+
+  const auto foo_enabled = TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED("foo");
+  const auto bar_enabled = TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED("bar");
+  EXPECT_FALSE(*foo_enabled);
+  EXPECT_FALSE(*bar_enabled);
+
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+  EXPECT_TRUE(*foo_enabled);
+  EXPECT_FALSE(*bar_enabled);
+
+  tracing_session->get()->StopBlocking();
+  EXPECT_FALSE(*foo_enabled);
+  EXPECT_FALSE(*bar_enabled);
+}
+
 }  // namespace
 
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource);
