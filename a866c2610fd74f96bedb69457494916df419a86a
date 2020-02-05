@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e9e69b3_89b844e9",
+        "filename": "src/profiling/common/unwind_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-05T16:52:35Z",
+      "side": 1,
+      "message": "drive-by nit: !frame.map_name.empty()",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "a866c2610fd74f96bedb69457494916df419a86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
