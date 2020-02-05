@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4b9a9a2_5f443d11",
+        "filename": "src/profiling/common/unwind_support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:14:34Z",
+      "side": 1,
+      "message": "good catch, thanks.",
+      "parentUuid": "64a3503a_53d93525",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdff96d4_bc029d44",
         "filename": "src/profiling/common/unwind_support.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1ba5e26a_43010fe7",
+        "filename": "src/profiling/common/unwind_support.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdff96d4_bc029d44",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ff7706_739c8269",
         "filename": "src/profiling/common/unwind_support.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-02-05T15:00:17Z",
       "side": 1,
       "message": "nit: WrapFrame?",
+      "range": {
+        "startLine": 114,
+        "startChar": 12,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65d29ae4_33fef6ff",
+        "filename": "src/profiling/common/unwind_support.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:14:34Z",
+      "side": 1,
+      "message": "Opinion: in my head, the two names read as follows:\nAnnotateFrame -\u003e information is added to the input, and the types are different to carry the extra information.\nWrapFrame -\u003e the type is wrapped, but it\u0027s not immediately explained as to why (conforming to a different API? something for lifetimes?)\n\notoh, I can see it either way, if you have a stronger preference towards WrapFrame, I\u0027ll go with that.",
+      "parentUuid": "c4ff7706_739c8269",
       "range": {
         "startLine": 114,
         "startChar": 12,
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "42afecc4_3146ee23",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:14:34Z",
+      "side": 1,
+      "message": "I agree that it makes sense to deduplicate the \"DoUnwind\" once this implementation is more mature. For now reimplementing it in parallel for flexiblity (e.g. the register reparsing is in the middle of DoUnwind in heapprofd atm, which diverges from here).",
+      "parentUuid": "6e893825_68bdf6c0",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 31
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26dfe8b1_8c419b7f",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 2
@@ -161,6 +257,30 @@
       "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f684b7_3a78c2f7",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:14:34Z",
+      "side": 1,
+      "message": "Agreed that it makes sense since there\u0027s still a partially-unwound stack in case of an error.\nStill thinking through the specific trace format, will keep this in mind. Thanks.",
+      "parentUuid": "26dfe8b1_8c419b7f",
+      "range": {
+        "startLine": 408,
+        "startChar": 2,
+        "endLine": 408,
+        "endChar": 44
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a0f0d291_8ad72261",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:14:34Z",
+      "side": 1,
+      "message": "For UnwindingMetadata? I think it\u0027s few enough args that explicitly supplying them here (which is the only place that would need the default ctor) is making it clear as to what\u0027s happening.",
+      "parentUuid": "1f3e9f18_2d7fa20e",
+      "range": {
+        "startLine": 103,
+        "startChar": 37,
+        "endLine": 104,
+        "endChar": 57
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "240c2176_d2a6c4f3",
         "filename": "src/profiling/perf/perf_producer.h",
         "patchSetId": 2
@@ -198,6 +342,30 @@
       "writtenOn": "2020-02-05T15:00:17Z",
       "side": 1,
       "message": "Why do we have a queue and DelayedTasks that poll it rather than just posting the work? This seems hard to tune properly – you need to know the rate of bookkeeping events, especially as the current implementation only handles one entry at a time. This way it could easily happen that the queue grows indefinitely.",
+      "range": {
+        "startLine": 171,
+        "startChar": 73,
+        "endLine": 173,
+        "endChar": 25
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "584ced17_493d082a",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T16:14:34Z",
+      "side": 1,
+      "message": "My reasoning for a dedicated (per data source instance) queue is primarily around on-demand flushes. As it allows for identifying \u0026 processing just the queue for that specific data source.\n\nIf each instance pushed a task per bookkeep, then you\u0027d have to do something like enqueueing an ack at the back of the queue, and then waiting for it to reach the front of the task queue.\nWhich might also be fine, if we assume that the main thread should never be so busy that the backlog matters for flushes.\nDoes my reasoning make sense? Am I overdesigning? WDYT?\n\nRe: one sample at a time bookkeeping: that wasn\u0027t the intention, good catch. Changed to a loop that drains the full queue.\nAlso, note that we will probably be writing to the trace for each sample as we bookkeep them. Not sure if batching there will be needed, but it could fit with a batched bookkeping tick.",
+      "parentUuid": "240c2176_d2a6c4f3",
       "range": {
         "startLine": 171,
         "startChar": 73,
