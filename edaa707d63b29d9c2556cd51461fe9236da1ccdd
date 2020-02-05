@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f73052c_d50f6176",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "aand is only used to translate packets into the actual buffer id once BindStartupTargetBuffer(session_id) is called",
+      "range": {
+        "startLine": 73,
+        "startChar": 66,
+        "endLine": 73,
+        "endChar": 67
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ccb8eee_aa834211",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "hmm two data sources, unaware of each other, might write into the same buffer. What happens then?",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f0f9b1_9773744c",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "+Instance (CreateUnboundInstance), just to make it clear this is an alterntaive to CreateInstance ?",
+      "range": {
+        "startLine": 161,
+        "startChar": 46,
+        "endLine": 161,
+        "endChar": 59
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3596da0_dcbfded2",
+        "filename": "protos/perfetto/common/commit_data_request.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "hmm what do you need this for? The service shouldn\u0027t care about this right?",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfba5182_d56e64c0",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "wait, in which case you end up calling FlushPendingCDR while not fully_bound?\nCan we just \"not flush\" and keep growing the pending CommitDataRequest ?",
+      "range": {
+        "startLine": 324,
+        "startChar": 5,
+        "endLine": 326,
+        "endChar": 32
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0501e2e5_69fe949b",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "micro nit, I\u0027ve usually seen CreateTraceWriterInternal (internal at the end)",
+      "range": {
+        "startLine": 376,
+        "startChar": 9,
+        "endLine": 376,
+        "endChar": 34
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da98a19_e303fe17",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "? Not sure I understand this part",
+      "range": {
+        "startLine": 432,
+        "startChar": 67,
+        "endLine": 433,
+        "endChar": 47
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "969810b8_4d417f17",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "i\u0027m confused aa bit. How can you be in a state where you know the traget buffer for aa startup trace writer?",
+      "range": {
+        "startLine": 436,
+        "startChar": 12,
+        "endLine": 436,
+        "endChar": 36
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49bef2be_01d50879",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-05T11:07:04Z",
+      "side": 1,
+      "message": "I\u0027ll make these all CHECKs given that:\n1. this is not a fast path \n2. we really want to know if we get this wrong",
+      "range": {
+        "startLine": 451,
+        "startChar": 13,
+        "endLine": 456,
+        "endChar": 22
+      },
+      "revId": "edaa707d63b29d9c2556cd51461fe9236da1ccdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
