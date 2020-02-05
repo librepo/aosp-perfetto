@@ -614,6 +614,30 @@
       "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55b08524_e6bbf256",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-05T18:02:38Z",
+      "side": 1,
+      "message": "Clarified my own understanding offline, thanks for the patience. Will add the appropriate todo in a follow-up, to be pragmatic with presubmits.",
+      "parentUuid": "8b79fd82_3511410c",
+      "range": {
+        "startLine": 171,
+        "startChar": 73,
+        "endLine": 173,
+        "endChar": 25
+      },
+      "revId": "b4bdf31fc97506e660d2e901b8edd4280d0eff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
