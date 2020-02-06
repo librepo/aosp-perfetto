@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb6bc28_c80c1fa2",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-06T17:11:22Z",
+      "side": 1,
+      "message": "This feels really wrong.\n\nI think the correct way would be to have a tracker which contains the timeunit and does conversions. This can then live in the context and be accessed by both the parser and tokenizer.",
+      "range": {
+        "startLine": 84,
+        "startChar": 47,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "5ca9e4468f7183b4fabbd5df2da1b054beae188c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
