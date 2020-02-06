@@ -69,6 +69,17 @@
 #include "protos/perfetto/trace/track_event/track_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/track_event.gen.h"
 
+namespace perfetto {
+namespace internal {
+
+template <>
+constexpr bool IsDynamicCategory(const char* name) {
+  return name[0] == 'd';
+}
+
+}  // namespace internal
+}  // namespace perfetto
+
 // Trace categories used in the tests.
 PERFETTO_DEFINE_CATEGORIES(PERFETTO_CATEGORY(test),
                            PERFETTO_CATEGORY(foo),
@@ -868,6 +879,24 @@ TEST_F(PerfettoApiTest, TrackEventCategoriesWithModule) {
       EXPECT_EQ(sequence_id, packet.trusted_packet_sequence_id());
     }
   }
+}
+
+TEST_F(PerfettoApiTest, TrackEventDynamicCategories) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->set_legacy_config("dynamic");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_BEGIN("dynamic", "EventInDynamicCategory");
+
+  tracing_session->get()->StopBlocking();
 }
 
 TEST_F(PerfettoApiTest, TrackEventConcurrentSessions) {

@@ -81,9 +81,9 @@ class TrackEventCategoryRegistry {
   }
 
   // A helper for validating that a category was registered at compile time.
-  template <size_t CategoryIndex>
+  template <size_t CategoryIndex, bool IsDynamic = false>
   static constexpr size_t Validate() {
-    static_assert(CategoryIndex != kInvalidCategoryIndex,
+    static_assert(IsDynamic || CategoryIndex != kInvalidCategoryIndex,
                   "A track event used an unknown category. Please add it to "
                   "PERFETTO_DEFINE_CATEGORIES().");
     return CategoryIndex;

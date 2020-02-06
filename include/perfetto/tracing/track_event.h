@@ -130,6 +130,17 @@
 #define PERFETTO_CATEGORY(name) \
   { #name }
 
+namespace PERFETTO_TRACK_EVENT_NAMESPACE {
+namespace internal {
+
+template <typename... T>
+constexpr bool IsDynamicCategory(const char*) {
+  return false;
+}
+
+}  // namespace internal
+}  // namespace PERFETTO_TRACK_EVENT_NAMESPACE
+
 // Register the set of available categories by passing a list of categories to
 // this macro: PERFETTO_CATEGORY(cat1), PERFETTO_CATEGORY(cat2), ...
 #define PERFETTO_DEFINE_CATEGORIES(...)                        \
