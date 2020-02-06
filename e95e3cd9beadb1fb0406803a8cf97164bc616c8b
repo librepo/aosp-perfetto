@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ebcc658_6a8f583d",
+        "filename": "src/trace_processor/sqlite_experimental_counter_dur_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-06T17:12:56Z",
+      "side": 1,
+      "message": "nit: // static\nbefore this line",
+      "revId": "e95e3cd9beadb1fb0406803a8cf97164bc616c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5771591f_703277af",
+        "filename": "src/trace_processor/sqlite_experimental_counter_dur_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-06T17:12:56Z",
+      "side": 1,
+      "message": "Are TrackIds reasonable dense? If so maybe it would be better to use a vector here",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "e95e3cd9beadb1fb0406803a8cf97164bc616c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
