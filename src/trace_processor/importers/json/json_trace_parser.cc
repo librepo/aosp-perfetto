@@ -39,10 +39,8 @@
 namespace perfetto {
 namespace trace_processor {
 
-using json_trace_utils::TimeUnit;
-
 JsonTraceParser::JsonTraceParser(TraceProcessorContext* context,
-                                 TimeUnit time_unit)
+                                 json::TimeUnit time_unit)
     : context_(context), time_unit_(time_unit) {}
 
 JsonTraceParser::~JsonTraceParser() = default;
@@ -71,9 +69,9 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
   base::Optional<uint32_t> opt_tid;
 
   if (value.isMember("pid"))
-    opt_pid = json_trace_utils::CoerceToUint32(value["pid"]);
+    opt_pid = json::CoerceToUint32(value["pid"]);
   if (value.isMember("tid"))
-    opt_tid = json_trace_utils::CoerceToUint32(value["tid"]);
+    opt_tid = json::CoerceToUint32(value["tid"]);
 
   uint32_t pid = opt_pid.value_or(0);
   uint32_t tid = opt_tid.value_or(pid);
@@ -102,7 +100,7 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
     }
     case 'X': {  // TRACE_EVENT (scoped event).
       base::Optional<int64_t> opt_dur =
-          json_trace_utils::CoerceToTs(time_unit_, value["dur"]);
+          json::CoerceToTs(time_unit_, value["dur"]);
       if (!opt_dur.has_value())
         return;
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);

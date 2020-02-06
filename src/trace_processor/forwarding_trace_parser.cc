@@ -92,12 +92,12 @@ util::Status ForwardingTraceParser::Parse(std::unique_ptr<uint8_t[]> data,
         const base::StringView view(buf, size);
         // Json trace event timestamps are in us by default. See:
         // https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/edit#heading=h.nso4gcezn7n1
-        json_trace_utils::TimeUnit time_unit = json_trace_utils::TimeUnit::kUs;
+        json::TimeUnit time_unit = json::TimeUnit::kUs;
         if (view.find("\"displayTimeUnit\":\"ns\"") != base::StringView::npos) {
-          time_unit = json_trace_utils::TimeUnit::kNs;
+          time_unit = json::TimeUnit::kNs;
         } else if (view.find("\"displayTimeUnit\":\"ms\"") !=
                    base::StringView::npos) {
-          time_unit = json_trace_utils::TimeUnit::kMs;
+          time_unit = json::TimeUnit::kMs;
         }
 
         reader_.reset(new JsonTraceTokenizer(context_, time_unit));

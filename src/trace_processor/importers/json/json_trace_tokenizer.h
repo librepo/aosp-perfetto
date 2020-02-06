@@ -44,8 +44,7 @@ ReadDictRes ReadOneJsonDict(const char* start,
 // Reads a JSON trace in chunks and extracts top level json objects.
 class JsonTraceTokenizer : public ChunkedTraceReader {
  public:
-  explicit JsonTraceTokenizer(TraceProcessorContext*,
-                              json_trace_utils::TimeUnit);
+  explicit JsonTraceTokenizer(TraceProcessorContext*, json::TimeUnit);
   ~JsonTraceTokenizer() override;
 
   // ChunkedTraceReader implementation.
@@ -53,7 +52,7 @@ class JsonTraceTokenizer : public ChunkedTraceReader {
 
  private:
   TraceProcessorContext* const context_;
-  const json_trace_utils::TimeUnit time_unit_;
+  const json::TimeUnit time_unit_;
 
   uint64_t offset_ = 0;
   // Used to glue together JSON objects that span across two (or more)

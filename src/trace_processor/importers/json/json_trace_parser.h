@@ -41,7 +41,7 @@ class TraceProcessorContext;
 // and supports only explicit TRACE_EVENT_BEGIN/END events.
 class JsonTraceParser : public TraceParser {
  public:
-  explicit JsonTraceParser(TraceProcessorContext*, json_trace_utils::TimeUnit);
+  explicit JsonTraceParser(TraceProcessorContext*, json::TimeUnit);
   ~JsonTraceParser() override;
 
   // TraceParser implementation.
@@ -50,7 +50,7 @@ class JsonTraceParser : public TraceParser {
 
  private:
   TraceProcessorContext* const context_;
-  const json_trace_utils::TimeUnit time_unit_;
+  const json::TimeUnit time_unit_;
 };
 
 }  // namespace trace_processor
