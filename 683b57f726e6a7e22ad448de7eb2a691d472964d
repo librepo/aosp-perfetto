@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da1a9691_f6b6da1f",
+        "filename": "src/profiling/common/callstack_trie.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-06T22:38:12Z",
+      "side": 1,
+      "message": "Florian: I updated this based on my understanding of the current state of the world (the frame reversing never landed?).",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 76
+      },
+      "revId": "683b57f726e6a7e22ad448de7eb2a691d472964d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
