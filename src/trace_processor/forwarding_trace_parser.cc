@@ -33,6 +33,7 @@
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON_IMPORT)
 #include "src/trace_processor/importers/json/json_trace_parser.h"
 #include "src/trace_processor/importers/json/json_trace_tokenizer.h"
+#include "src/trace_processor/importers/json/json_trace_utils.h"
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_JSON_IMPORT)
 
 namespace perfetto {
@@ -81,11 +82,27 @@ util::Status ForwardingTraceParser::Parse(std::unique_ptr<uint8_t[]> data,
       case kJsonTraceType: {
         PERFETTO_DLOG("JSON trace detected");
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON_IMPORT)
-        reader_.reset(new JsonTraceTokenizer(context_));
+
+        // It's possible the displayTimeUnit key is at the end of the json
+        // file so to be correct we ought to parse the whole file looking
+        // for this key before parsing any events however this would require
+        // two passes on the file so for now we only handle displayTimeUnit
+        // correctly if it is at the beginning of the file.
+        const char* buf = reinterpret_cast<char*>(data.get());
+        const base::StringView view(buf, size);
+        json_trace_utils::TimeUnit time_unit = json_trace_utils::TimeUnit::kUs;
+        if (view.find("\"displayTimeUnit\":\"ns\"") != base::StringView::npos) {
+          time_unit = json_trace_utils::TimeUnit::kNs;
+        } else if (view.find("\"displayTimeUnit\":\"ms\"") !=
+                   base::StringView::npos) {
+          time_unit = json_trace_utils::TimeUnit::kMs;
+        }
+
+        reader_.reset(new JsonTraceTokenizer(context_, time_unit));
         // JSON traces have no guarantees about the order of events in them.
         int64_t window_size_ns = std::numeric_limits<int64_t>::max();
         context_->sorter.reset(new TraceSorter(context_, window_size_ns));
-        context_->parser.reset(new JsonTraceParser(context_));
+        context_->parser.reset(new JsonTraceParser(context_, time_unit));
 #else   // PERFETTO_BUILDFLAG(PERFETTO_TP_JSON_IMPORT)
         PERFETTO_FATAL("JSON traces not supported.");
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_JSON_IMPORT)
@@ -151,16 +168,16 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
     return kUnknownTraceType;
   std::string start(reinterpret_cast<const char*>(data),
                     std::min<size_t>(size, 20));
-  std::string start_minus_white_space = RemoveWhitespace(start);
-  if (base::StartsWith(start_minus_white_space, "{\"traceEvents\":["))
-    return kJsonTraceType;
-  if (base::StartsWith(start_minus_white_space, "[{"))
-    return kJsonTraceType;
   if (size >= 8) {
     uint64_t first_word = *reinterpret_cast<const uint64_t*>(data);
     if (first_word == kFuchsiaMagicNumber)
       return kFuchsiaTraceType;
   }
+  std::string start_minus_white_space = RemoveWhitespace(start);
+  if (base::StartsWith(start_minus_white_space, "{"))
+    return kJsonTraceType;
+  if (base::StartsWith(start_minus_white_space, "[{"))
+    return kJsonTraceType;
 
   // Systrace with header but no leading HTML.
   if (base::StartsWith(start, "# tracer"))
