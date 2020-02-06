@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include "src/trace_processor/chunked_trace_reader.h"
+#include "src/trace_processor/importers/json/json_trace_utils.h"
 #include "src/trace_processor/trace_storage.h"
 
 namespace Json {
@@ -43,7 +44,8 @@ ReadDictRes ReadOneJsonDict(const char* start,
 // Reads a JSON trace in chunks and extracts top level json objects.
 class JsonTraceTokenizer : public ChunkedTraceReader {
  public:
-  explicit JsonTraceTokenizer(TraceProcessorContext*);
+  explicit JsonTraceTokenizer(TraceProcessorContext*,
+                              json_trace_utils::TimeUnit);
   ~JsonTraceTokenizer() override;
 
   // ChunkedTraceReader implementation.
@@ -51,6 +53,7 @@ class JsonTraceTokenizer : public ChunkedTraceReader {
 
  private:
   TraceProcessorContext* const context_;
+  const json_trace_utils::TimeUnit time_unit_;
 
   uint64_t offset_ = 0;
   // Used to glue together JSON objects that span across two (or more)

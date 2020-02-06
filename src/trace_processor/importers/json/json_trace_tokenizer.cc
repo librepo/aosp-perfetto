@@ -31,6 +31,8 @@
 namespace perfetto {
 namespace trace_processor {
 
+using json_trace_utils::TimeUnit;
+
 // Parses at most one JSON dictionary and returns a pointer to the end of it,
 // or nullptr if no dict could be detected.
 // This is to avoid decoding the full trace in memory and reduce heap traffic.
@@ -98,8 +100,9 @@ ReadDictRes ReadOneJsonDict(const char* start,
   return kNeedsMoreData;
 }
 
-JsonTraceTokenizer::JsonTraceTokenizer(TraceProcessorContext* ctx)
-    : context_(ctx) {}
+JsonTraceTokenizer::JsonTraceTokenizer(TraceProcessorContext* ctx,
+                                       json_trace_utils::TimeUnit time_unit)
+    : context_(ctx), time_unit_(time_unit) {}
 JsonTraceTokenizer::~JsonTraceTokenizer() = default;
 
 util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
@@ -134,7 +137,7 @@ util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
       break;
 
     base::Optional<int64_t> opt_ts =
-        json_trace_utils::CoerceToNs((*value)["ts"]);
+        json_trace_utils::CoerceToTs(time_unit_, (*value)["ts"]);
     if (!opt_ts.has_value()) {
       context_->storage->IncrementStats(stats::json_tokenizer_failure);
       continue;
