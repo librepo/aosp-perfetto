@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3e06455_8187eaba",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-06T14:01:22Z",
+      "side": 1,
+      "message": "good point, Done",
+      "parentUuid": "3ccfe86e_4836577b",
+      "range": {
+        "startLine": 155,
+        "startChar": 49,
+        "endLine": 155,
+        "endChar": 52
+      },
+      "revId": "62229bc1b2dc00fc0078c04b1cf0c924cb68968c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f74c109a_35c87522",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "62229bc1b2dc00fc0078c04b1cf0c924cb68968c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b655c862_1dc11c3c",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-06T14:01:22Z",
+      "side": 1,
+      "message": "wasn\u0027t sure how to pass information from a tokeniser to a parser without adding a bunch of methods everywhere but in the end I moved the logic about which time unit the trace is in up from the tokeniser to the forwarding_trace_parser.cc level.",
+      "parentUuid": "92859011_608e9571",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 26
+      },
+      "revId": "62229bc1b2dc00fc0078c04b1cf0c924cb68968c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
