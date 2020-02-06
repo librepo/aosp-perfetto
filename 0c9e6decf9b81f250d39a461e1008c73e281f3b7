@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76b96b1b_e12720f7",
+        "filename": "src/profiling/common/interning_output.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-06T22:52:46Z",
+      "side": 1,
+      "message": "Florian: I\u0027ve replicated the current functionality. Wanted to double-check with you that the conversion to WriteCallstack would be sensible.",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "0c9e6decf9b81f250d39a461e1008c73e281f3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
