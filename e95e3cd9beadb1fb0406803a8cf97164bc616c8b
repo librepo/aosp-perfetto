@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d3deae6e_b014224c",
+        "filename": "src/trace_processor/sqlite_experimental_counter_dur_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-06T18:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ebcc658_6a8f583d",
+      "revId": "e95e3cd9beadb1fb0406803a8cf97164bc616c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5771591f_703277af",
         "filename": "src/trace_processor/sqlite_experimental_counter_dur_table.cc",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "e95e3cd9beadb1fb0406803a8cf97164bc616c8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ebaa7a_b18182a4",
+        "filename": "src/trace_processor/sqlite_experimental_counter_dur_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-06T18:59:26Z",
+      "side": 1,
+      "message": "As discussed offline.",
+      "parentUuid": "5771591f_703277af",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "e95e3cd9beadb1fb0406803a8cf97164bc616c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
