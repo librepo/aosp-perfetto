@@ -19,6 +19,7 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/protozero/message_handle.h"
+#include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/data_source.h"
 #include "perfetto/tracing/event_context.h"
 #include "perfetto/tracing/internal/track_event_internal.h"
@@ -27,7 +28,6 @@
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
 #include <type_traits>
-#include <unordered_map>
 
 namespace perfetto {
 namespace internal {
@@ -91,6 +91,7 @@ class TrackEventDataSource
  public:
   // DataSource implementation.
   void OnSetup(const DataSourceBase::SetupArgs& args) override {
+    config_ = *args.config;
     TrackEventInternal::EnableTracing(*Registry, *args.config,
                                       args.internal_instance_index);
   }
@@ -109,10 +110,38 @@ class TrackEventDataSource
   // to be as lightweight as possible in terms of instructions and aims to
   // compile down to an unlikely conditional jump to the actual trace writing
   // function.
-  template <size_t CategoryIndex, typename Callback>
-  static void CallIfCategoryEnabled(Callback callback) PERFETTO_ALWAYS_INLINE {
+  template <size_t CategoryIndex, typename CategoryType, typename Callback>
+  static void CallIfCategoryEnabled(const CategoryType& dynamic_category,
+                                    Callback callback) PERFETTO_ALWAYS_INLINE {
+    static_assert(
+        CategoryIndex != TrackEventCategoryRegistry::kInvalidCategoryIndex,
+        "Invalid category index");
+    // Handle dynamic categories separately. This path gets optimized out for
+    // static categories.
+    if (CategoryIndex == TrackEventCategoryRegistry::kDynamicCategoryIndex) {
+      return CallIfDynamicCategoryEnabled(std::move(dynamic_category),
+                                          std::move(callback));
+    }
     Base::template CallIfEnabled<CategoryTracePointTraits<CategoryIndex>>(
         [&callback](uint32_t instances) { callback(instances); });
+  }
+
+  template <typename Callback>
+  static void CallIfDynamicCategoryEnabled(const std::string& dynamic_category,
+                                           Callback callback)
+      PERFETTO_ALWAYS_INLINE {
+    Base::template CallIfEnabled([&](uint32_t instances) {
+      // We first need to determine which instances have this dynamic category
+      // enabled.
+      Base::template TraceWithInstances(
+          instances, [&](typename Base::TraceContext ctx) {
+            PERFETTO_DCHECK(instances & (1u << ctx.instance_index_));
+            if (!IsDynamicCategoryEnabled(&ctx, dynamic_category))
+              instances &= ~(1u << ctx.instance_index_);
+          });
+      if (instances)
+        callback(instances);
+    });
   }
 
   // Once we've determined tracing to be enabled for this category, actually
@@ -133,75 +162,87 @@ class TrackEventDataSource
   // - Track + two debug annotations
 
   // Trace point which takes no arguments.
-  template <size_t CategoryIndex>
+  template <size_t CategoryIndex, typename CategoryType>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type)
       PERFETTO_NO_INLINE {
-    TraceForCategoryImpl<CategoryIndex>(instances, event_name, type);
+    TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
+                                        type);
   }
 
   // Trace point which takes a lambda function argument.
   template <size_t CategoryIndex,
+            typename CategoryType,
             typename ArgumentFunction = void (*)(EventContext),
             typename ArgumentFunctionCheck = typename std::enable_if<
                 IsValidTraceLambda<ArgumentFunction>()>::type>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
-    TraceForCategoryImpl<CategoryIndex>(instances, event_name, type, Track(),
-                                        TrackEventInternal::GetTimeNs(),
-                                        std::move(arg_function));
+    TraceForCategoryImpl<CategoryIndex>(
+        instances, dynamic_category, event_name, type, Track(),
+        TrackEventInternal::GetTimeNs(), std::move(arg_function));
   }
 
   // Trace point which takes a lambda function argument and an overridden
   // timestamp. |timestamp| must be in nanoseconds in the trace clock timebase.
   template <size_t CategoryIndex,
+            typename CategoryType,
             typename ArgumentFunction = void (*)(EventContext),
             typename ArgumentFunctionCheck = typename std::enable_if<
                 IsValidTraceLambda<ArgumentFunction>()>::type>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                uint64_t timestamp,
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
-    TraceForCategoryImpl<CategoryIndex>(instances, event_name, type, Track(),
-                                        timestamp, std::move(arg_function));
+    TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
+                                        type, Track(), timestamp,
+                                        std::move(arg_function));
   }
 
   // This variant of the inner trace point takes a Track argument which can be
   // used to emit events on a non-default track.
   template <size_t CategoryIndex,
+            typename CategoryType,
             typename TrackType,
             typename TrackTypeCheck = typename std::enable_if<
                 std::is_convertible<TrackType, Track>::value>::type>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const TrackType& track) PERFETTO_NO_INLINE {
-    TraceForCategoryImpl<CategoryIndex>(instances, event_name, type, track);
+    TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
+                                        type, track);
   }
 
   // Trace point with a track and a lambda function.
   template <size_t CategoryIndex,
             typename TrackType,
+            typename CategoryType,
             typename ArgumentFunction = void (*)(EventContext),
             typename ArgumentFunctionCheck = typename std::enable_if<
                 IsValidTraceLambda<ArgumentFunction>()>::type,
             typename TrackTypeCheck = typename std::enable_if<
                 std::is_convertible<TrackType, Track>::value>::type>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const TrackType& track,
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
-    TraceForCategoryImpl<CategoryIndex>(instances, event_name, type, track,
-                                        TrackEventInternal::GetTimeNs(),
-                                        std::move(arg_function));
+    TraceForCategoryImpl<CategoryIndex>(
+        instances, dynamic_category, event_name, type, track,
+        TrackEventInternal::GetTimeNs(), std::move(arg_function));
   }
 
   // Trace point with one debug annotation.
@@ -215,34 +256,45 @@ class TrackEventDataSource
   // to be inlined at the call site while the _inner_ function
   // (TraceForCategoryWithDebugAnnotations) is still outlined to minimize
   // overall binary size.
-  template <size_t CategoryIndex, typename ArgType>
+  template <size_t CategoryIndex, typename CategoryType, typename ArgType>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const char* arg_name,
                                ArgType&& arg_value) PERFETTO_ALWAYS_INLINE {
-    TraceForCategoryWithDebugAnnotations<CategoryIndex, Track, ArgType>(
-        instances, event_name, type, Track(), arg_name,
+    TraceForCategoryWithDebugAnnotations<CategoryIndex, CategoryType, Track,
+                                         ArgType>(
+        instances, dynamic_category, event_name, type, Track(), arg_name,
         std::forward<ArgType>(arg_value));
   }
 
   // A one argument trace point which takes an explicit track.
-  template <size_t CategoryIndex, typename TrackType, typename ArgType>
+  template <size_t CategoryIndex,
+            typename CategoryType,
+            typename TrackType,
+            typename ArgType>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const TrackType& track,
                                const char* arg_name,
                                ArgType&& arg_value) PERFETTO_ALWAYS_INLINE {
     PERFETTO_DCHECK(track);
-    TraceForCategoryWithDebugAnnotations<CategoryIndex, TrackType, ArgType>(
-        instances, event_name, type, track, arg_name,
+    TraceForCategoryWithDebugAnnotations<CategoryIndex, CategoryType, TrackType,
+                                         ArgType>(
+        instances, dynamic_category, event_name, type, track, arg_name,
         std::forward<ArgType>(arg_value));
   }
 
-  template <size_t CategoryIndex, typename TrackType, typename ArgType>
+  template <size_t CategoryIndex,
+            typename CategoryType,
+            typename TrackType,
+            typename ArgType>
   static void TraceForCategoryWithDebugAnnotations(
       uint32_t instances,
+      const CategoryType& dynamic_category,
       const char* event_name,
       perfetto::protos::pbzero::TrackEvent::Type type,
       const TrackType& track,
@@ -255,7 +307,8 @@ class TrackEventDataSource
             // TODO(skyostil): Intern categories at compile time.
             auto event_ctx = TrackEventInternal::WriteEvent(
                 ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
-                Registry->GetCategory(CategoryIndex)->name, event_name, type);
+                GetCategoryName(CategoryIndex, dynamic_category), event_name,
+                type);
             if (track)
               event_ctx.event()->set_track_uuid(track.uuid);
             TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
@@ -273,27 +326,33 @@ class TrackEventDataSource
   // direct debug annotations. For more complicated arguments, you should
   // define your own argument type in track_event.proto and use a lambda to fill
   // it in your trace point.
-  template <size_t CategoryIndex, typename ArgType, typename ArgType2>
+  template <size_t CategoryIndex,
+            typename CategoryType,
+            typename ArgType,
+            typename ArgType2>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const char* arg_name,
                                ArgType&& arg_value,
                                const char* arg_name2,
                                ArgType2&& arg_value2) PERFETTO_ALWAYS_INLINE {
-    TraceForCategoryWithDebugAnnotations<CategoryIndex, Track, ArgType,
-                                         ArgType2>(
-        instances, event_name, type, Track(), arg_name,
+    TraceForCategoryWithDebugAnnotations<CategoryIndex, CategoryType, Track,
+                                         ArgType, ArgType2>(
+        instances, dynamic_category, event_name, type, Track(), arg_name,
         std::forward<ArgType>(arg_value), arg_name2,
         std::forward<ArgType2>(arg_value2));
   }
 
   // A two argument trace point which takes an explicit track.
   template <size_t CategoryIndex,
+            typename CategoryType,
             typename TrackType,
             typename ArgType,
             typename ArgType2>
   static void TraceForCategory(uint32_t instances,
+                               const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const TrackType& track,
@@ -302,19 +361,21 @@ class TrackEventDataSource
                                const char* arg_name2,
                                ArgType2&& arg_value2) PERFETTO_ALWAYS_INLINE {
     PERFETTO_DCHECK(track);
-    TraceForCategoryWithDebugAnnotations<CategoryIndex, TrackType, ArgType,
-                                         ArgType2>(
-        instances, event_name, type, track, arg_name,
+    TraceForCategoryWithDebugAnnotations<CategoryIndex, CategoryType, TrackType,
+                                         ArgType, ArgType2>(
+        instances, dynamic_category, event_name, type, track, arg_name,
         std::forward<ArgType>(arg_value), arg_name2,
         std::forward<ArgType2>(arg_value2));
   }
 
   template <size_t CategoryIndex,
+            typename CategoryType,
             typename TrackType,
             typename ArgType,
             typename ArgType2>
   static void TraceForCategoryWithDebugAnnotations(
       uint32_t instances,
+      const CategoryType& dynamic_category,
       const char* event_name,
       perfetto::protos::pbzero::TrackEvent::Type type,
       TrackType track,
@@ -329,7 +390,8 @@ class TrackEventDataSource
           {
             auto event_ctx = TrackEventInternal::WriteEvent(
                 ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
-                Registry->GetCategory(CategoryIndex)->name, event_name, type);
+                GetCategoryName(CategoryIndex, dynamic_category), event_name,
+                type);
             if (track)
               event_ctx.event()->set_track_uuid(track.uuid);
             TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
@@ -387,9 +449,24 @@ class TrackEventDataSource
     }
   };
 
+  static const char* GetCategoryName(size_t category_index,
+                                     const char* dynamic_category)
+      PERFETTO_ALWAYS_INLINE {
+    if (category_index == TrackEventCategoryRegistry::kDynamicCategoryIndex)
+      return dynamic_category;
+    return Registry->GetCategory(category_index)->name;
+  }
+
+  static const char* GetCategoryName(size_t,
+                                     const std::string& dynamic_category)
+      PERFETTO_ALWAYS_INLINE {
+    return dynamic_category.c_str();
+  }
+
   // TODO(skyostil): Make |CategoryIndex| a regular parameter to reuse trace
   // point code across different categories.
   template <size_t CategoryIndex,
+            typename CategoryType,
             typename TrackType = Track,
             typename ArgumentFunction = void (*)(EventContext),
             typename ArgumentFunctionCheck = typename std::enable_if<
@@ -398,6 +475,7 @@ class TrackEventDataSource
                 std::is_convertible<TrackType, Track>::value>::type>
   static void TraceForCategoryImpl(
       uint32_t instances,
+      const CategoryType& dynamic_category,
       const char* event_name,
       perfetto::protos::pbzero::TrackEvent::Type type,
       const TrackType& track = Track(),
@@ -410,8 +488,8 @@ class TrackEventDataSource
             // TODO(skyostil): Intern categories at compile time.
             auto event_ctx = TrackEventInternal::WriteEvent(
                 ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
-                Registry->GetCategory(CategoryIndex)->name, event_name, type,
-                timestamp);
+                GetCategoryName(CategoryIndex, dynamic_category), event_name,
+                type, timestamp);
             if (track)
               event_ctx.event()->set_track_uuid(track.uuid);
             arg_function(std::move(event_ctx));
@@ -437,6 +515,29 @@ class TrackEventDataSource
           track, ctx.tls_inst_->trace_writer.get());
     });
   }
+
+  // Determines if the given dynamic category is enabled, first by checking the
+  // per-trace writer cache or by falling back to computing it based on the
+  // trace config for the given session.
+  static bool IsDynamicCategoryEnabled(typename Base::TraceContext* ctx,
+                                       const std::string& dynamic_category) {
+    auto incr_state = ctx->GetIncrementalState();
+    auto it = incr_state->dynamic_categories.find(dynamic_category);
+    if (it == incr_state->dynamic_categories.end()) {
+      // We haven't seen this category before. Let's figure out if it's enabled.
+      // This requires grabbing a lock to read the session's trace config.
+      auto ds = ctx->GetDataSourceLocked();
+      bool enabled = TrackEventInternal::IsCategoryEnabled(
+          ds->config_, TrackEventCategory{dynamic_category.c_str()});
+      // TODO(skyostil): Cap the size of |dynamic_categories|.
+      incr_state->dynamic_categories[dynamic_category] = enabled;
+      return enabled;
+    }
+    return it->second;
+  }
+
+  // Config for the current tracing session.
+  DataSourceConfig config_;
 };
 
 }  // namespace internal
