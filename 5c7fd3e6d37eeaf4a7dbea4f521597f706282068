@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e2faaab_30786b28",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "OK, moved it back into the original functions and added a small helper.",
+      "parentUuid": "2fb2c43e_181ba5c7",
+      "range": {
+        "startLine": 424,
+        "startChar": 4,
+        "endLine": 461,
+        "endChar": 7
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af3f004f_2da12fc1",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 24
@@ -45,6 +69,30 @@
       "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c3468a_20d20e31",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "This code doesn\u0027t execute the callbacks synchronously. It captures the callbacks into |flush_callback| only.\n\nMade this more explicit with a small helper function for this.",
+      "parentUuid": "af3f004f_2da12fc1",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 23
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3c63346c_66031c46",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "Renamed startup_target_buffers_ to target_buffer_reservations_. This map contains unbound AND bound buffer IDs - It\u0027s possible to call CreateStartupTraceWriter(reservation_id) even after the reservation_id was bound (e.g. because threading constraints would make it hard to forbid this).\n\nAlso updated the comment here to make clearer what happens:\n\n      // If the reservation is new, mark it as unbound in\n      // |target_buffer_reservations_|. Otherwise, if the reservation was\n      // already bound, choose the bound buffer ID now.",
+      "parentUuid": "c81e64df_369674bb",
+      "range": {
+        "startLine": 607,
+        "startChar": 6,
+        "endLine": 610,
+        "endChar": 54
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a893288_91cb4531",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 24
@@ -91,6 +163,30 @@
       "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61c2ede_ccff65ca",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a893288_91cb4531",
+      "range": {
+        "startLine": 693,
+        "startChar": 61,
+        "endLine": 693,
+        "endChar": 70
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a0447477_f0a92e5d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e896946_0d9321a6",
+      "range": {
+        "startLine": 701,
+        "startChar": 7,
+        "endLine": 701,
+        "endChar": 37
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "119be43f_72605420",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 24
@@ -137,6 +257,30 @@
       "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf23651_a5be6357",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119be43f_72605420",
+      "range": {
+        "startLine": 174,
+        "startChar": 36,
+        "endLine": 174,
+        "endChar": 37
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5a49adad_4ada6baf",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbe2c25_f7af306d",
+      "range": {
+        "startLine": 180,
+        "startChar": 20,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c67a477c_11ca22a2",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 24
@@ -177,6 +345,24 @@
       "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "630d44b0_9e82b6d6",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c67a477c_11ca22a2",
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "ce4002be_80b858ae",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e23b5e_5ea24e27",
+      "range": {
+        "startLine": 240,
+        "startChar": 22,
+        "endLine": 240,
+        "endChar": 23
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31b392b3_6eec4482",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 24
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "088b9d8b_660acbc3",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b392b3_6eec4482",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 51
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99483ae7_f1675828",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 24
@@ -246,6 +480,30 @@
       "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5223799b_af39b534",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:29:50Z",
+      "side": 1,
+      "message": "See comment, this contains both unbound and bound reservations/sessions (unbound ones to tell whether anything is still unbound, bound ones so that you can later call CreateStartupTraceWriter() again with a previously bound session/reservation ID).",
+      "parentUuid": "99483ae7_f1675828",
+      "range": {
+        "startLine": 266,
+        "startChar": 54,
+        "endLine": 266,
+        "endChar": 77
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
