@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef1e035b_a41a31db",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:37:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85cb152_92c45579",
+      "range": {
+        "startLine": 1072,
+        "startChar": 0,
+        "endLine": 1072,
+        "endChar": 56
+      },
+      "revId": "90571765879416c7b3144c978fee0e0f695a5481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fdde346_45176d97",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "90571765879416c7b3144c978fee0e0f695a5481",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1976ef7c_17043c71",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-07T16:37:45Z",
+      "side": 1,
+      "message": "I don\u0027t think we use this yet anywhere else (only the counterpart). I\u0027ll leave it here for now, but we will want to move it somewhere else once we parse arguments from JSON traces 😊",
+      "parentUuid": "1fdde346_45176d97",
+      "range": {
+        "startLine": 1086,
+        "startChar": 0,
+        "endLine": 1112,
+        "endChar": 3
+      },
+      "revId": "90571765879416c7b3144c978fee0e0f695a5481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
