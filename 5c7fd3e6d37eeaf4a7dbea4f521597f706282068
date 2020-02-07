@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb2c43e_181ba5c7",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "imho this is easier to reaadd if each branch is done in the original function and then call into this.\nIIUC you have two functions here BindToProducer, BindStartupTargetBuffer, which both call into this with two different args. Buth then here you split them again based on those args.\nMayabe do the different stuff in the original function and then call in only for the code that it\u0027s the same",
+      "range": {
+        "startLine": 424,
+        "startChar": 4,
+        "endLine": 461,
+        "endChar": 7
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af3f004f_2da12fc1",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "you are still locked here, do you really want to call callbaacks locked?\nAlso, regardless of the lock, can you really call the calllbaacks directly here?\nIn the old code, the callback was passed to CommitData in the service, so they would be called by the service only when data is committed.\nhere you are acking the callback as soon as you connect / bind, not sure it maintains the same semantic",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 23
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81e64df_369674bb",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "I am not sure I understand this (in reality I really don\u0027t understand what startup_target_buffers_ is). How is the value any number !\u003d kStartupBufferPlaceholderId",
+      "range": {
+        "startLine": 607,
+        "startChar": 6,
+        "endLine": 610,
+        "endChar": 54
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a893288_91cb4531",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "hmm, so you add a writer_id to the pending chunk, just because then here you use that writer_id to lookup the actual buffer id that was assigned to the writer.\nbut then you have the problem that a writer can go away before you bind, so you have the problem that you have to keep the writer somewhat \"alive\" via unregistered.\n\nIMHO what you need instead is a notion of a \"future buffer\", decoupled from trace writers, so you don\u0027t have to make too many assumptions on the lifetime of trace writers.",
+      "range": {
+        "startLine": 693,
+        "startChar": 61,
+        "endLine": 693,
+        "endChar": 70
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e896946_0d9321a6",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "auto",
+      "range": {
+        "startLine": 701,
+        "startChar": 7,
+        "endLine": 701,
+        "endChar": 37
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119be43f_72605420",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "either +const or \u003d nullptr",
+      "range": {
+        "startLine": 174,
+        "startChar": 36,
+        "endLine": 174,
+        "endChar": 37
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbbe2c25_f7af306d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "\u003d nullptr",
+      "range": {
+        "startLine": 180,
+        "startChar": 20,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67a477c_11ca22a2",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "I\u0027d move the diagram to the class header.\nOtherwise I reaad this comment and I think you forgot a field",
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e23b5e_5ea24e27",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "\u003d 0, same below\nSeeing only unregistered being initialized seems very odd",
+      "range": {
+        "startLine": 240,
+        "startChar": 22,
+        "endLine": 240,
+        "endChar": 23
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31b392b3_6eec4482",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "do you really need two distinct maps? Iit\u0027s a bit weird to see a map\u003cWriterID, BufferID\u003e and (above) a map\u003cBufferID, PWR_Thaat_has_also_a_bufid\u003e",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 51
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99483ae7_f1675828",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-07T09:47:19Z",
+      "side": 1,
+      "message": "not sure when you track this. When you create a startup TW you can\u0027t possibly know the BufferID. Maybe you discover this only later?",
+      "range": {
+        "startLine": 266,
+        "startChar": 54,
+        "endLine": 266,
+        "endChar": 77
+      },
+      "revId": "5c7fd3e6d37eeaf4a7dbea4f521597f706282068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
