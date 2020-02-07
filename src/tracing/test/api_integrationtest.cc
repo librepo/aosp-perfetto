@@ -69,6 +69,17 @@
 #include "protos/perfetto/trace/track_event/track_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/track_event.gen.h"
 
+namespace perfetto {
+namespace internal {
+
+template <>
+constexpr bool IsDynamicCategory(const char* name) {
+  return name[0] == 'd';
+}
+
+}  // namespace internal
+}  // namespace perfetto
+
 // Trace categories used in the tests.
 PERFETTO_DEFINE_CATEGORIES(PERFETTO_CATEGORY(test),
                            PERFETTO_CATEGORY(foo),
@@ -868,6 +879,61 @@ TEST_F(PerfettoApiTest, TrackEventCategoriesWithModule) {
       EXPECT_EQ(sequence_id, packet.trusted_packet_sequence_id());
     }
   }
+}
+
+TEST_F(PerfettoApiTest, TrackEventDynamicCategories) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  // Session #1 enabled the "dynamic" category.
+  ds_cfg->set_legacy_config("dynamic");
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Session #2 enables "dynamic_2".
+  ds_cfg->set_legacy_config("dynamic_2");
+  auto* tracing_session2 = NewTrace(cfg);
+  tracing_session2->get()->StartBlocking();
+
+  std::string dynamic = "dynamic";
+  TRACE_EVENT_BEGIN(dynamic, "EventInDynamicCategory");
+  std::string dynamic_disabled = "dynamic_disabled";
+  TRACE_EVENT_BEGIN(dynamic_disabled, "EventInDisabledDynamicCategory");
+
+  std::string dynamic_2 = "dynamic_2";
+  TRACE_EVENT_BEGIN(dynamic_2, "EventInSecondDynamicCategory");
+
+  std::thread thread([] {
+    // Make sure the category name can actually be computed at runtime.
+    std::string cat = "dyn";
+    if (perfetto::base::GetThreadId())
+      cat += "amic";
+    TRACE_EVENT_BEGIN(cat, "DynamicFromOtherThread");
+    std::string cat2 = "dynamic_disabled";
+    TRACE_EVENT_BEGIN(cat2, "EventInDisabledDynamicCategory");
+  });
+  thread.join();
+
+  perfetto::TrackEvent::Flush();
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  std::string trace(raw_trace.data(), raw_trace.size());
+  EXPECT_THAT(trace, HasSubstr("EventInDynamicCategory"));
+  EXPECT_THAT(trace, Not(HasSubstr("EventInDisabledDynamicCategory")));
+  EXPECT_THAT(trace, HasSubstr("DynamicFromOtherThread"));
+  EXPECT_THAT(trace, Not(HasSubstr("EventInSecondDynamicCategory")));
+
+  tracing_session2->get()->StopBlocking();
+  raw_trace = tracing_session2->get()->ReadTraceBlocking();
+  trace = std::string(raw_trace.data(), raw_trace.size());
+  EXPECT_THAT(trace, Not(HasSubstr("EventInDynamicCategory")));
+  EXPECT_THAT(trace, Not(HasSubstr("EventInDisabledDynamicCategory")));
+  EXPECT_THAT(trace, Not(HasSubstr("DynamicFromOtherThread")));
+  EXPECT_THAT(trace, HasSubstr("EventInSecondDynamicCategory"));
 }
 
 TEST_F(PerfettoApiTest, TrackEventConcurrentSessions) {

@@ -71,8 +71,10 @@ class TrackEventCategoryRegistry {
   // implementation and typically don't need to be called by other code.)
 
   // At compile time, turn a category name into an index into the registry.
-  // Returns kInvalidCategoryIndex if the category was not found.
+  // Returns kInvalidCategoryIndex if the category was not found, or
+  // kDynamicCategoryIndex if an std::string is passed in.
   static constexpr size_t kInvalidCategoryIndex = static_cast<size_t>(-1);
+  static constexpr size_t kDynamicCategoryIndex = static_cast<size_t>(-2);
   constexpr size_t Find(const char* name, size_t index = 0) const {
     return (index == category_count_) ? kInvalidCategoryIndex
                                       : StringEq(categories_[index].name, name)
@@ -80,10 +82,15 @@ class TrackEventCategoryRegistry {
                                             : Find(name, index + 1);
   }
 
+  constexpr size_t Find(const std::string&) const {
+    return kDynamicCategoryIndex;
+  }
+
   // A helper for validating that a category was registered at compile time.
   template <size_t CategoryIndex>
   static constexpr size_t Validate() {
-    static_assert(CategoryIndex != kInvalidCategoryIndex,
+    static_assert(CategoryIndex != kInvalidCategoryIndex ||
+                      CategoryIndex != kDynamicCategoryIndex,
                   "A track event used an unknown category. Please add it to "
                   "PERFETTO_DEFINE_CATEGORIES().");
     return CategoryIndex;
