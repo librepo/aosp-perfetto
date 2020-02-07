@@ -7,7 +7,7 @@ Run:
 ```bash
 $ git clone https://android.googlesource.com/platform/external/perfetto/
 $ cd perfetto
-$ tools/install-build-deps --no-android --ui
+$ tools/install-build-deps --android --ui
 $ tools/gn gen out/debug --args='is_debug=true is_clang=true'
 $ tools/ninja -C out/debug ui
 ```
