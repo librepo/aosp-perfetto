@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f85cb152_92c45579",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-07T10:56:33Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need to do this - you can just use flat_key directly below",
+      "range": {
+        "startLine": 1072,
+        "startChar": 0,
+        "endLine": 1072,
+        "endChar": 56
+      },
+      "revId": "90571765879416c7b3144c978fee0e0f695a5481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fdde346_45176d97",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-07T10:56:33Z",
+      "side": 1,
+      "message": "If we do this somewhere else in the codebase, it may be worth having a generic function converting Json::Value -\u003e Variadic. If not, feel free to ignore this message.",
+      "range": {
+        "startLine": 1086,
+        "startChar": 0,
+        "endLine": 1112,
+        "endChar": 3
+      },
+      "revId": "90571765879416c7b3144c978fee0e0f695a5481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
