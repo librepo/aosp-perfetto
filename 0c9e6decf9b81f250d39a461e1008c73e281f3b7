@@ -22,6 +22,99 @@
       "revId": "0c9e6decf9b81f250d39a461e1008c73e281f3b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44cc85f2_27dd0f1d",
+        "filename": "src/profiling/common/interning_output.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-07T10:28:24Z",
+      "side": 1,
+      "message": "Conversion to WriteCallstack looks good. The only thing that should change is that then the value gets emplaced before, not after.",
+      "parentUuid": "76b96b1b_e12720f7",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "0c9e6decf9b81f250d39a461e1008c73e281f3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "436c9c67_d2b04dd3",
+        "filename": "src/profiling/common/interning_output.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-07T10:28:24Z",
+      "side": 1,
+      "message": "Refer to the constants in the cc file",
+      "range": {
+        "startLine": 71,
+        "startChar": 44,
+        "endLine": 71,
+        "endChar": 66
+      },
+      "revId": "0c9e6decf9b81f250d39a461e1008c73e281f3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1523b29_5872987e",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-07T10:28:24Z",
+      "side": 1,
+      "message": "Why is this called root? The Node* is the leaf.",
+      "range": {
+        "startLine": 461,
+        "startChar": 31,
+        "endLine": 461,
+        "endChar": 45
+      },
+      "revId": "0c9e6decf9b81f250d39a461e1008c73e281f3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "233a37e3_a1292cd5",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-07T10:28:24Z",
+      "side": 1,
+      "message": "\"will be partially misparsed\"?",
+      "range": {
+        "startLine": 474,
+        "startChar": 49,
+        "endLine": 474,
+        "endChar": 77
+      },
+      "revId": "0c9e6decf9b81f250d39a461e1008c73e281f3b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
