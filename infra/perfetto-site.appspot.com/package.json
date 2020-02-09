@@ -1,11 +1,25 @@
 {
-  "name": "perfetto-docs",
+  "name": "perfetto-dev",
   "version": "1.0.0",
-  "main": "index.html",
-  "dependencies": {
-    "docsify": "^4.7.1",
-    "docsify-copy-code": "^2.0.2",
-    "docsify-themeable": "^0.4.0",
-    "prismjs": "^1.15.0"
+  "description": "Perfetto Site",
+  "repository": "https://perfetto.dev",
+  "main": "main.js",
+  "author": "Perfetto Team",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^3.5.0",
+    "http-server": "^0.12.0",
+    "marked": "^0.8.0",
+    "mustache": "^4.0.0",
+    "node-sass": "^4.13.0",
+    "onchange": "^6.1.0",
+    "yargs": "^15.1.0"
+  },
+  "scripts": {
+    "serve": "cd ../../out/perfetto.dev/site; http-server -c-1",
+    "build": "gn gen --args='' ../../out/perfetto.dev; ninja -C ../../out/perfetto.dev site",
+    "watch": "onchange 'src/*' -- npm run build",
+    "start": "npm run build; concurrently \"npm run serve\" \"npm run watch\""
   }
 }
