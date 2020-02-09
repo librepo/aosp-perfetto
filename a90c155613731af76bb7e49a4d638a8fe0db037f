@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7652fbc2_e31d7920",
+        "filename": "tools/trace_to_text/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-09T22:50:14Z",
+      "side": 1,
+      "message": "Ouch, nice find.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 74
+      },
+      "revId": "a90c155613731af76bb7e49a4d638a8fe0db037f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
