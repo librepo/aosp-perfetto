@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "467c898b_25881e4d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Ah, yeah, outdated comment. (Was experimenting with signed integers before)",
+      "parentUuid": "a247c0b6_eba11b43",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "799c6179_8a4cdcf8",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 25
@@ -45,6 +69,30 @@
       "revId": "7526f826250598cbdce588016a73713a51012e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e3c4830_e2a76599",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "799c6179_8a4cdcf8",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "17b74580_2ac5f1c3",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7539d3b_4fbd64f4",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6071150e_fb6cdb59",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 25
@@ -85,6 +157,24 @@
       "revId": "7526f826250598cbdce588016a73713a51012e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a9287f0_2de4e480",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6071150e_fb6cdb59",
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "d0bdd0a4_8be7d78d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbda4490_8524512d",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 23
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38c64e21_9b9e9874",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 25
@@ -125,6 +239,24 @@
       "revId": "7526f826250598cbdce588016a73713a51012e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf9a7de_aaae9d3d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c64e21_9b9e9874",
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "89c1a6f7_a5cb1519",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Renamed. The lock_guard thing requires you to be lock_guard-locked rather than unique_locked... dunno 😊",
+      "parentUuid": "fac58cee_b7d58d7c",
+      "range": {
+        "startLine": 501,
+        "startChar": 72,
+        "endLine": 501,
+        "endChar": 74
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5d57d18_5d914a49",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 25
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "d49ba555_ded2f46b",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d57d18_5d914a49",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 42
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0636e6a_512ddfbd",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 25
@@ -188,6 +368,24 @@
       "revId": "7526f826250598cbdce588016a73713a51012e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ed630c_b47746c2",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0636e6a_512ddfbd",
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -214,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "0662836f_6d916b57",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5791af9b_b2892eaf",
+      "range": {
+        "startLine": 711,
+        "startChar": 5,
+        "endLine": 711,
+        "endChar": 18
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "825d9192_49224b0c",
         "filename": "src/tracing/core/trace_writer_impl.h",
         "patchSetId": 25
@@ -234,6 +456,30 @@
       "revId": "7526f826250598cbdce588016a73713a51012e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0486d2f3_f965c6b3",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T15:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825d9192_49224b0c",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
