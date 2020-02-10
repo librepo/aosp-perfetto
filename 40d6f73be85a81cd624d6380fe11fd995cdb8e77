@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "315c4207_d158ff67",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-10T14:09:53Z",
+      "side": 1,
+      "message": "nit: Would be great if the Ibar terminology didn\u0027t leak out of time_selection_panel.ts (I kind of regret it even there but I couldn\u0027t think of a better name), maybe showHoveredTimestamp?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 14
+      },
+      "revId": "40d6f73be85a81cd624d6380fe11fd995cdb8e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db152514_feb8b3a7",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-10T14:09:53Z",
+      "side": 1,
+      "message": "Do we need setShowTimeIbar in addition to setHoveredTimestamp? This comment  kind of implies setHoveredTimestamp determines if the line should be shown",
+      "revId": "40d6f73be85a81cd624d6380fe11fd995cdb8e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
