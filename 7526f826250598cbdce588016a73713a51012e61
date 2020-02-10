@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a247c0b6_eba11b43",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "isn\u0027t it just \u003e 0xffff?",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799c6179_8a4cdcf8",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "technically I think this should be static_cast\u003cTargetBufferID\u003e(reservation_id) \u003c\u003c 16.\nIn theory here you\u0027d be shiftning-left a uint16-type, which should return zeros if you had a 16 bit arch (or not? I never remembe the full rules, anyhow let\u0027s play saafe)",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7539d3b_4fbd64f4",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "maybe somewhere static_assert(sizeof(BufferID) \u003d\u003d sizeof(uint16_t)) so if we ever change it all this logic this doesn\u0027t explode",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6071150e_fb6cdb59",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "// scoped_lock",
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbda4490_8524512d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "maybe a liittle bit more readable and concise if UpdateFullyBoundLocked() returns fully_bound_, so you can write\n\nif (UpdateFullyBoundLocked()) { ...\n\nSame for the other one",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 23
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38c64e21_9b9e9874",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "// scoped_lock",
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac58cee_b7d58d7c",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "This should be called \"Locked\" as well.\n(one pattern somebody used somewhere else, is to take a const std::lock_guard\u003cstd::mutex\u003e\u0026 and do nothing with it. It just forces the caller to pass the guard and is a bit less error-prone than remembering to addd Locked to the name. I\u0027m fine either way)",
+      "range": {
+        "startLine": 501,
+        "startChar": 72,
+        "endLine": 501,
+        "endChar": 74
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d57d18_5d914a49",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "nit: if (...empty())\n  return std::function\u003cvoid()\u003e();\n\nMakes the code below less indented and less curly",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 42
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0636e6a_512ddfbd",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "// scoped_lock",
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5791af9b_b2892eaf",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "reads a bit better if you use std::none_of I think",
+      "range": {
+        "startLine": 711,
+        "startChar": 5,
+        "endLine": 711,
+        "endChar": 18
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "825d9192_49224b0c",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T09:47:46Z",
+      "side": 1,
+      "message": "Instead of adding a cross-dependency can you add TargetBufferID to basic_types.h?\nAlso TargetBufferID imho doesn\u0027t say too much. I\u0027d call it something like MaybeUnboundBufferID or something similar",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "7526f826250598cbdce588016a73713a51012e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
