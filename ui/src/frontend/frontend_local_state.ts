@@ -96,6 +96,7 @@ export class FrontendLocalState {
   hoveredPid = -1;
   hoveredTimestamp = -1;
   vidTimestamp = -1;
+  showTimeIbar = false;
   showNotePreview = false;
   localOnlyMode = false;
   sidebarVisible = true;
@@ -169,6 +170,11 @@ export class FrontendLocalState {
 
   setShowNotePreview(show: boolean) {
     this.showNotePreview = show;
+    globals.rafScheduler.scheduleRedraw();
+  }
+
+  setShowTimeIbar(show: boolean) {
+    this.showTimeIbar = show;
     globals.rafScheduler.scheduleRedraw();
   }
 
