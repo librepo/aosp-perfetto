@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae58ae0d_2ba3c60c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T08:41:54Z",
+      "side": 1,
+      "message": "Let\u0027s mention this somewhere in the source code comments too. I think you already do for TEST categories, but maybe we should also explicitly mention this for std::string ones.",
+      "range": {
+        "startLine": 22,
+        "startChar": 56,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a03e15_9e6d3e5f",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T08:41:54Z",
+      "side": 1,
+      "message": "Y_PREFIXES?",
+      "range": {
+        "startLine": 139,
+        "startChar": 47,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ccbe24_3aa80b45",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T08:41:54Z",
+      "side": 1,
+      "message": "Does this mean that we allow all std::string categories by default?\n\nI wonder if this makes it too easy to pass in an std::string category by accident, e.g.\n\nconst std::string kCat \u003d \"cc\";\nconst std::string kName \u003d \"SchedulerState\";\n...\nTRACE_EVENT(kCat, kName);",
+      "range": {
+        "startLine": 145,
+        "startChar": 28,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
