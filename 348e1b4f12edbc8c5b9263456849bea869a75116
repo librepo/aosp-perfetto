@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f56e2226_8b13f22d",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-10T18:56:00Z",
+      "side": 1,
+      "message": "nit:\n// when json importing is enabled:\nis more accurate",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "348e1b4f12edbc8c5b9263456849bea869a75116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
