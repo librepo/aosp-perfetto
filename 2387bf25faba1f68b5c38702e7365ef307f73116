@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baf82606_79f1981b",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-10T10:23:23Z",
+      "side": 1,
+      "message": "CHECK on ds-\u003ereader_stopping maybe?",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 55
+      },
+      "revId": "2387bf25faba1f68b5c38702e7365ef307f73116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f09cf68_f9aa32d5",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-10T10:23:23Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 11
+      },
+      "revId": "2387bf25faba1f68b5c38702e7365ef307f73116",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
