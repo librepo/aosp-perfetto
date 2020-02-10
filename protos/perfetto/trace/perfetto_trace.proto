@@ -4084,6 +4084,19 @@ message ChromeLegacyIpc {
 
 message ChromeLatencyInfo {
   optional int64 trace_id = 1;
+
+  enum Step {
+    UNSPECIFIED = 0;
+    HANDLE_INPUT_EVENT_MAIN_COMMIT = 1;
+    MAIN_THREAD_SCROLL_UPDATE = 2;
+    SEND_INPUT_EVENT_UI = 3;
+    HANDLE_INPUT_EVENT_MAIN = 4;
+    HANDLE_INPUT_EVENT_IMPL = 5;
+    SWAP_BUFFERS = 6;
+    DRAW_AND_SWAP = 7;
+  };
+
+  optional Step step = 2;
 }
 
 // End of protos/perfetto/trace/track_event/chrome_latency_info.proto
