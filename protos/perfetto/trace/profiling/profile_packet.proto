@@ -155,11 +155,18 @@ message PerfSample {
   optional uint32 pid = 2;
   optional uint32 tid = 3;
 
-  optional uint64 callstack_iid = 4;
-
   // Execution state that the process was sampled at.
   // 1: kernel
   // 2: userspace
   // TODO(rsavitski): turn into portable enum.
   optional uint32 cpu_mode = 5;
+
+  // Unwound callstack. Might be partial, in which case a synthetic "error"
+  // frame is appended, and |unwind_error| is set appropriately.
+  optional uint64 callstack_iid = 4;
+
+  // If set, stack unwinding was incomplete due to an error. Corresponds to the
+  // error code from libunwindstack (see unwindstack/Error.h).
+  // TODO(rsavitski): turn into portable enum.
+  optional uint32 unwind_error = 6;
 }
