@@ -85,20 +85,40 @@
 
 // At compile time, turns a category name represented by a static string into an
 // index into the current category registry. A build error will be generated if
-// the category hasn't been registered. See PERFETTO_DEFINE_CATEGORIES.
-#define PERFETTO_GET_CATEGORY_INDEX(category)                                \
-  ::perfetto::internal::TrackEventCategoryRegistry::Validate<                \
-      ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::kConstExprCategoryRegistry \
-          .Find(category)>()
+// the category hasn't been registered or added to the list of allowed dynamic
+// categories. See PERFETTO_DEFINE_CATEGORIES.
+#define PERFETTO_GET_CATEGORY_INDEX(category)                                  \
+  ::perfetto::internal::TrackEventCategoryRegistry::Validate<                  \
+      ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::kConstExprCategoryRegistry   \
+          .Find(category,                                                      \
+                ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::IsDynamicCategory( \
+                    category))>()
+
+// Evaluates to the name of a dynamic (std::string) category name or nullptr if
+// the category name is static. This is used to avoid needlessly passing in the
+// category name to the trace point for static categories.
+// TODO(skyostil): Avoid passing this parameter completely for static
+// categories.
+#define PERFETTO_INTERNAL_DYNAMIC_CATEGORY_NAME_OR_NULL(category) \
+  (PERFETTO_GET_CATEGORY_INDEX(category) ==                       \
+           ::perfetto::internal::TrackEventCategoryRegistry::     \
+               kDynamicCategoryIndex                              \
+       ? (category)                                               \
+       : ::perfetto::internal::NullCategory(category))
 
 // Efficiently determines whether tracing is enabled for the given category, and
 // if so, emits one trace event with the given arguments.
-#define PERFETTO_INTERNAL_TRACK_EVENT(category, ...)                      \
-  ::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::CallIfCategoryEnabled<    \
-      PERFETTO_GET_CATEGORY_INDEX(category)>([&](uint32_t instances) {    \
-    ::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::TraceForCategory<       \
-        PERFETTO_GET_CATEGORY_INDEX(category)>(instances, ##__VA_ARGS__); \
-  })
+#define PERFETTO_INTERNAL_TRACK_EVENT(category, ...)                    \
+  ::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::CallIfCategoryEnabled<  \
+      PERFETTO_GET_CATEGORY_INDEX(category)>(                           \
+      PERFETTO_INTERNAL_DYNAMIC_CATEGORY_NAME_OR_NULL(category),        \
+      [&](uint32_t instances) {                                         \
+        ::PERFETTO_TRACK_EVENT_NAMESPACE::TrackEvent::TraceForCategory< \
+            PERFETTO_GET_CATEGORY_INDEX(category)>(                     \
+            instances,                                                  \
+            PERFETTO_INTERNAL_DYNAMIC_CATEGORY_NAME_OR_NULL(category),  \
+            ##__VA_ARGS__);                                             \
+      })
 
 // Generate a unique variable name with a given prefix.
 #define PERFETTO_INTERNAL_CONCAT2(a, b) a##b
