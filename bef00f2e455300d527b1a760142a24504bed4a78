@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "71431aa2_b0e8ad3e",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T10:00:29Z",
+      "side": 1,
+      "message": "If the dynamic category is a temporary / stack object, don\u0027t we risk that above we hand off a char* pointe that outlives it?",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 3
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3406203e_be82ba7e",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T10:00:29Z",
+      "side": 1,
+      "message": "can we caache only the category list instead of the full DSconfig? This can be a large-ish object",
+      "range": {
+        "startLine": 540,
+        "startChar": 19,
+        "endLine": 540,
+        "endChar": 26
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6a03e15_9e6d3e5f",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 7
@@ -59,6 +105,30 @@
       "writtenOn": "2020-02-10T08:41:54Z",
       "side": 1,
       "message": "Does this mean that we allow all std::string categories by default?\n\nI wonder if this makes it too easy to pass in an std::string category by accident, e.g.\n\nconst std::string kCat \u003d \"cc\";\nconst std::string kName \u003d \"SchedulerState\";\n...\nTRACE_EVENT(kCat, kName);",
+      "range": {
+        "startLine": 145,
+        "startChar": 28,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8694a746_13440654",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-10T10:00:29Z",
+      "side": 1,
+      "message": "could we require that the caller explicitly wraps them?\nSomething like\nTRACE_EVENT(TRACE_CAT_DYNAMIC(blah), ...) ?",
+      "parentUuid": "98ccbe24_3aa80b45",
       "range": {
         "startLine": 145,
         "startChar": 28,
