@@ -1,0 +1,11 @@
+<%- include('template_header.html'); -%>
+<div class="docs">
+  <section class="nav"><%- nav %></section>
+
+  <section class="doc" data-md-file="<%= fileName %>">
+    <%- markdown %>
+  </section>
+
+  <section class="toc"></section>
+</div>
+<%- include('template_footer.html'); -%>

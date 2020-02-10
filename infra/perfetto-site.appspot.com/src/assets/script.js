@@ -1,0 +1,94 @@
+// Copyright (C) 2020 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+'use strict';
+
+function genToc() {
+  const tocContainer = document.querySelector('.docs .toc');
+  if (!tocContainer)
+    return;
+  const arr = [];  // TODO update on resize.
+  const toc = document.createElement('ul');
+  const anchors = document.querySelectorAll('.doc a.anchor');
+  for (const anchor of anchors) {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.innerText = anchor.parentElement.innerText;
+    link.href = anchor.href;
+    li.appendChild(link);
+    if (anchor.parentElement.tagName === 'H3')
+      li.style.paddingLeft = '10px';
+    toc.appendChild(li);
+    arr.push({top: anchor.offsetTop + anchor.offsetHeight / 2, obj: link});
+  }
+  document.addEventListener('scroll', () => {
+    const y = document.documentElement.scrollTop;
+    let highEl = undefined;
+    for (const x of arr) {
+      if (y < x.top)
+        continue;
+      highEl = x.obj;
+    }
+    for (const link of document.querySelectorAll('.docs .toc a')) {
+      if (link === highEl) {
+        link.classList.add('highlighted');
+      } else {
+        link.classList.remove('highlighted');
+      }
+    }
+  }, {passive: true});
+  tocContainer.innerHTML = '';
+  tocContainer.appendChild(toc);
+}
+
+
+function setupNav() {
+  const curDoc = document.querySelector('.doc');
+  let curFileName = '';
+  if (curDoc)
+    curFileName = curDoc.dataset['mdFile'];
+  const exps = document.querySelectorAll('.docs .nav ul a');
+  for (const x of exps) {
+    // If the url of the entry matches the url of the page, mark the item as
+    // highlighted and expand all its parents.
+    const url = new URL(x.href);
+    if (!x.href.endsWith('#') && url.pathname === curFileName) {
+      x.classList.add('selected');
+      for (let par = x.parentElement; par; par = par.parentElement) {
+        if (par.tagName.toUpperCase() !== 'LI')
+          continue;
+        par.classList.add('expanded');
+      }
+    }
+
+    // Add custom click handler to toggle collaps/expand of non-leaf entries.
+    if (x.href.endsWith('#')) {
+      x.addEventListener('click', (evt) => {
+        x.parentElement.classList.toggle('expanded');
+        evt.preventDefault();
+      });
+    }
+  }
+}
+
+function main() {
+  setupNav();
+  genToc();
+}
+
+if (document.readyState !== 'loading') {
+  main();
+} else {
+  document.addEventListener('DOMContentLoaded', main);
+}
