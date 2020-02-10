@@ -156,4 +156,10 @@ message PerfSample {
   optional uint32 tid = 3;
 
   optional uint64 callstack_iid = 4;
+
+  // Execution state that the process was sampled at.
+  // 1: kernel
+  // 2: userspace
+  // TODO(rsavitski): turn into portable enum.
+  optional uint32 cpu_mode = 5;
 }

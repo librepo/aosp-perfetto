@@ -3379,6 +3379,12 @@ message PerfSample {
   optional uint32 tid = 3;
 
   optional uint64 callstack_iid = 4;
+
+  // Execution state that the process was sampled at.
+  // 1: kernel
+  // 2: userspace
+  // TODO(rsavitski): turn into portable enum.
+  optional uint32 cpu_mode = 5;
 }
 // End of protos/perfetto/trace/profiling/profile_packet.proto
 
@@ -5639,8 +5645,15 @@ message JavaHprofConfig {
 // Begin of protos/perfetto/config/profiling/perf_event_config.proto
 
 // TODO(b/144281346): unstable, do not use. Will change in incompatible ways.
+// At the time of writing, the config options are restricted to the periodic
+// system-wide stack sampling use-case.
 message PerfEventConfig {
-  optional int32 tid = 1;
+  // If true, sample events on all CPUs.
+  optional bool all_cpus = 1;
+  // Per-cpu sampling frequency (requested from the kernel). Not guaranteed to
+  // be honored as the kernel can throttle the sampling rate if it's too high.
+  // If unset, and implementation-defined default is used.
+  optional uint32 sampling_frequency = 2;
 }
 
 // End of protos/perfetto/config/profiling/perf_event_config.proto
