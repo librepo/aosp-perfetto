@@ -309,6 +309,14 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
           size.height,
           `#aaa`);
     }
+    if (localState.showTimeIbar) {
+      drawVerticalLineAtTime(
+          ctx,
+          localState.timeScale,
+          localState.hoveredTimestamp,
+          size.height,
+          `rgb(52,69,150)`);
+    }
     if (localState.selectedArea.area !== undefined &&
         !globals.frontendLocalState.selectingArea) {
       drawVerticalSelection(

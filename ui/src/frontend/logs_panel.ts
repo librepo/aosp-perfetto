@@ -138,6 +138,14 @@ export class LogPanel extends Panel<{}> {
 
     return m(
         '.log-panel',
+        {
+          onmouseenter: () => {
+            globals.frontendLocalState.setShowTimeIbar(true);
+          },
+          onmouseleave: () => {
+            globals.frontendLocalState.setShowTimeIbar(false);
+          }
+        },
         m('header',
           {
             'class': isStale ? 'stale' : '',
