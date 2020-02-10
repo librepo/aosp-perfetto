@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5bcf33d7_1e1acbc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-10T15:49:00Z",
+      "side": 1,
+      "message": "Good point, done. It\u0027s now even more explicit that we require DynamicCategory().",
+      "parentUuid": "ae58ae0d_2ba3c60c",
+      "range": {
+        "startLine": 22,
+        "startChar": 56,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71431aa2_b0e8ad3e",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f625660e_9842e507",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-10T15:49:00Z",
+      "side": 1,
+      "message": "Added a note about this -- the caller has to ensure |dynamic_category| outlives the returned value (similar to std::string::c_str). Since this is an internal utility that\u0027s only in a couple of spots, I don\u0027t think we\u0027ll get this wrong.",
+      "parentUuid": "71431aa2_b0e8ad3e",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 3
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "970536f8_2ee1b1c2",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-10T15:49:00Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll replace this with TrackEventConfig in my next patch (since that class doesn\u0027t exist yet) (added a TODO).",
+      "parentUuid": "3406203e_be82ba7e",
+      "range": {
+        "startLine": 540,
+        "startChar": 19,
+        "endLine": 540,
+        "endChar": 26
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6a03e15_9e6d3e5f",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c068bb5f_807ae81b",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-10T15:49:00Z",
+      "side": 1,
+      "message": "Ah, thanks!",
+      "parentUuid": "b6a03e15_9e6d3e5f",
+      "range": {
+        "startLine": 139,
+        "startChar": 47,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +234,30 @@
       "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "584c6ed5_3bda8571",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-10T15:49:00Z",
+      "side": 1,
+      "message": "Good point, that\u0027s a bit too easy of a trap to fall into. I\u0027ve now changed this to require perfetto::DynamicCategory around the std::string. Note that you can\u0027t use it directly in the TRACE_EVENT macro because of the rules around constexpr rvalues, i.e., you have to say this instead:\n\n  perfetto::DynamicCategory cat{...};\n  TRACE_EVENT(cat, \"name\", ...);",
+      "parentUuid": "8694a746_13440654",
+      "range": {
+        "startLine": 145,
+        "startChar": 28,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "bef00f2e455300d527b1a760142a24504bed4a78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
