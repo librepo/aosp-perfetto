@@ -6,12 +6,6 @@ unmapped_java_symbols {
     }
     type_name: "FactoryProducerDelegateImplActor"
     type_name: "a"
-    field {
-      field_name: "FactoryProducerDelegateImplActor.a"
-    }
-    field {
-      field_name: "FactoryProducerDelegateImplActor.b"
-      field_type_name: "FactoryProducerDelegateImplActor"
-    }
+    field_name: "FactoryProducerDelegateImplActor.a"
   }
 }
