@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f405fc1b_822265bf",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-10T11:56:04Z",
+      "side": 1,
+      "message": "nit: prefix (all values) with STEP_ please, in case we add another enum here later 😊\n\n(https://developers.google.com/protocol-buffers/docs/style#enums)",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "7f3ccd21adc7775a94763eb51436cbfc6699b663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
