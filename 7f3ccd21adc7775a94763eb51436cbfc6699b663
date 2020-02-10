@@ -22,6 +22,30 @@
       "revId": "7f3ccd21adc7775a94763eb51436cbfc6699b663",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09533909_b7e65bf7",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-10T11:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f405fc1b_822265bf",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "7f3ccd21adc7775a94763eb51436cbfc6699b663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
