@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2cc0d2db_6d2d34ed",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-11T23:13:47Z",
+      "side": 1,
+      "message": "plz don\u0027t do this: a top-level enum, not nested, pollutes the global namespace.\nIn C++ this is creating\nperfetto::protos::MODE_KERNEL, which will conflict at some point.\nEither nest in a message of prefix as PERF_MODE_",
+      "parentUuid": "61ac877c_705494e1",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 12
+      },
+      "revId": "7a74735e5c71e869cbaa2ef9c046ee9c59eb67d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecbc5a03_73bb5d68",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 3
