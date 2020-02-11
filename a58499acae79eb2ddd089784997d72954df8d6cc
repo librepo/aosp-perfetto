@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a2e1bc8_1717df5b",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-11T13:58:34Z",
+      "side": 1,
+      "message": "nit: imo this is unnecessary for two reasons:\n* given the context (synthetic frame in a callstack)\n* pushes out the relevant info if looking at a dense callstack",
+      "range": {
+        "startLine": 181,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 23
+      },
+      "revId": "a58499acae79eb2ddd089784997d72954df8d6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
