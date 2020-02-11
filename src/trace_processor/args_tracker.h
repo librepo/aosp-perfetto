@@ -29,6 +29,8 @@ namespace trace_processor {
 // allows args to pushed as a group into storage.
 class ArgsTracker {
  public:
+  using UpdatePolicy = GlobalArgsTracker::UpdatePolicy;
+
   // Stores the table and row at creation time which args are associated with.
   // This allows callers to directly add args without repeating the row the
   // args should be associated with.
@@ -37,14 +39,31 @@ class ArgsTracker {
     virtual ~BoundInserter();
 
     // Adds an arg with the same key and flat_key.
-    BoundInserter& AddArg(StringId key, Variadic v) {
-      return AddArg(key, key, v);
+    BoundInserter& AddArg(
+        StringId key,
+        Variadic v,
+        UpdatePolicy update_policy = UpdatePolicy::kAddOrUpdate) {
+      return AddArg(key, key, v, update_policy);
     }
 
-    // Virtual for testing.
-    virtual BoundInserter& AddArg(StringId flat_key, StringId key, Variadic v) {
-      args_tracker_->AddArg(arg_set_id_column_, row_, flat_key, key, v);
+    virtual BoundInserter& AddArg(
+        StringId flat_key,
+        StringId key,
+        Variadic v,
+        UpdatePolicy update_policy = UpdatePolicy::kAddOrUpdate) {
+      args_tracker_->AddArg(arg_set_id_column_, row_, flat_key, key, v,
+                            update_policy);
       return *this;
+    }
+
+    void IncrementArrayEntryIndex(const std::string& key) {
+      // Zero-initializes |key| in the map if it doesn't exist yet.
+      array_indexes_[key]++;
+    }
+
+    size_t GetNextArrayEntryIndex(const std::string& key) {
+      // Zero-initializes |key| in the map if it doesn't exist yet.
+      return array_indexes_[key];
     }
 
    protected:
@@ -52,12 +71,14 @@ class ArgsTracker {
                   Column* arg_set_id_column,
                   uint32_t row);
 
-   private:
-    friend class ArgsTracker;
-
     ArgsTracker* args_tracker_ = nullptr;
     Column* arg_set_id_column_ = nullptr;
     uint32_t row_ = 0;
+
+    std::map<std::string /*key*/, size_t /*next_index*/> array_indexes_;
+
+   private:
+    friend class ArgsTracker;
   };
 
   explicit ArgsTracker(TraceProcessorContext*);
@@ -111,7 +132,8 @@ class ArgsTracker {
               uint32_t row,
               StringId flat_key,
               StringId key,
-              Variadic);
+              Variadic,
+              UpdatePolicy);
 
   std::vector<GlobalArgsTracker::Arg> args_;
   TraceProcessorContext* const context_;
