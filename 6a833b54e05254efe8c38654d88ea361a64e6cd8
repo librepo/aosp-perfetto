@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a3ac126_1a32821d",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-11T16:45:08Z",
+      "side": 1,
+      "message": "I\u0027m not convinced about putting state into the BoundInserter vs the ArgsTracker. I kind of liked the fact that the BoundInserter was stateless and could be dynamically created at any time to bind to the same row. How would it be if we moved this to the ArgsTracker instead?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "6a833b54e05254efe8c38654d88ea361a64e6cd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
