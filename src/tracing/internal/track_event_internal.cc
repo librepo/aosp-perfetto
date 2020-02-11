@@ -24,6 +24,8 @@
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "perfetto/tracing/track_event_interned_data_index.h"
 #include "protos/perfetto/common/data_source_descriptor.gen.h"
+#include "protos/perfetto/common/track_event_descriptor.gen.h"
+#include "protos/perfetto/config/track_event/track_event_config.gen.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/trace_packet_defaults.pbzero.h"
@@ -94,6 +96,34 @@ constexpr protos::pbzero::ClockSnapshot::Clock::BuiltinClocks GetClockType() {
 #endif
 }
 
+bool NameMatchesPattern(const std::string& pattern, const std::string& name) {
+  // To avoid pulling in all of std::regex, for now we only support a single "*"
+  // wildcard at the end of the pattern.
+  // TODO(skyostil): Support comma-separated categories.
+  size_t i = pattern.find('*');
+  if (i != std::string::npos) {
+    PERFETTO_DCHECK(i == pattern.size() - 1);
+    return name.substr(0, i) == pattern.substr(0, i);
+  }
+  return name == pattern;
+}
+
+bool NameMatchesPatternList(const std::vector<std::string>& patterns,
+                            const std::string& name) {
+  for (const auto& pattern : patterns) {
+    if (NameMatchesPattern(pattern, name))
+      return true;
+  }
+  return false;
+}
+
+bool IsCategoryEnabledInConfig(const protos::gen::TrackEventConfig& config,
+                               const TrackEventCategory& category) {
+  if (NameMatchesPatternList(config.disabled_categories(), category.name))
+    return NameMatchesPatternList(config.enabled_categories(), category.name);
+  return true;
+}
+
 }  // namespace
 
 // static
@@ -111,13 +141,14 @@ bool TrackEventInternal::Initialize(
 // static
 void TrackEventInternal::EnableTracing(
     const TrackEventCategoryRegistry& registry,
-    const DataSourceConfig& config,
+    const std::string& config_raw,
     uint32_t instance_index) {
+  protos::gen::TrackEventConfig config;
+  bool ok = config.ParseFromArray(config_raw.data(), config_raw.size());
+  PERFETTO_DCHECK(ok);
+
   for (size_t i = 0; i < registry.category_count(); i++) {
-    // TODO(skyostil): Support the full category config syntax instead of
-    // just strict matching.
-    // TODO(skyostil): Support comma-separated categories.
-    if (IsCategoryEnabled(config, *registry.GetCategory(i)))
+    if (IsCategoryEnabledInConfig(config, *registry.GetCategory(i)))
       registry.EnableCategoryForInstance(i, instance_index);
   }
 }
@@ -131,13 +162,12 @@ void TrackEventInternal::DisableTracing(
 }
 
 // static
-bool TrackEventInternal::IsCategoryEnabled(const DataSourceConfig& config,
+bool TrackEventInternal::IsCategoryEnabled(const std::string& config_raw,
                                            const TrackEventCategory& category) {
-  // TODO(skyostil): Support the full category config syntax instead of just
-  // strict matching.
-  // TODO(skyostil): Support comma-separated categories.
-  return config.legacy_config().empty() ||
-         config.legacy_config() == category.name;
+  protos::gen::TrackEventConfig config;
+  bool ok = config.ParseFromArray(config_raw.data(), config_raw.size());
+  PERFETTO_DCHECK(ok);
+  return IsCategoryEnabledInConfig(config, category);
 }
 
 // static

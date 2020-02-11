@@ -91,8 +91,8 @@ class TrackEventDataSource
  public:
   // DataSource implementation.
   void OnSetup(const DataSourceBase::SetupArgs& args) override {
-    config_ = *args.config;
-    TrackEventInternal::EnableTracing(*Registry, *args.config,
+    config_raw_ = args.config->track_event_config_raw();
+    TrackEventInternal::EnableTracing(*Registry, config_raw_,
                                       args.internal_instance_index);
   }
 
@@ -500,7 +500,7 @@ class TrackEventDataSource
       // This requires grabbing a lock to read the session's trace config.
       auto ds = ctx->GetDataSourceLocked();
       bool enabled = TrackEventInternal::IsCategoryEnabled(
-          ds->config_, TrackEventCategory{dynamic_category.name.c_str()});
+          ds->config_raw_, TrackEventCategory{dynamic_category.name.c_str()});
       // TODO(skyostil): Cap the size of |dynamic_categories|.
       incr_state->dynamic_categories[dynamic_category.name] = enabled;
       return enabled;
@@ -509,8 +509,7 @@ class TrackEventDataSource
   }
 
   // Config for the current tracing session.
-  // TODO(skyostil): Replace with just the part we need (TrackEventConfig).
-  DataSourceConfig config_;
+  std::string config_raw_;
 };
 
 }  // namespace internal

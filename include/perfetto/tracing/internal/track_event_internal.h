@@ -31,6 +31,9 @@
 namespace perfetto {
 class EventContext;
 namespace protos {
+namespace gen {
+class TrackEventConfig;
+}  // namespace gen
 namespace pbzero {
 class DebugAnnotation;
 }  // namespace pbzero
@@ -94,11 +97,11 @@ class TrackEventInternal {
       bool (*register_data_source)(const DataSourceDescriptor&));
 
   static void EnableTracing(const TrackEventCategoryRegistry& registry,
-                            const DataSourceConfig& config,
+                            const std::string& config_raw,
                             uint32_t instance_index);
   static void DisableTracing(const TrackEventCategoryRegistry& registry,
                              uint32_t instance_index);
-  static bool IsCategoryEnabled(const DataSourceConfig&,
+  static bool IsCategoryEnabled(const std::string& config_raw,
                                 const TrackEventCategory& category);
 
   static perfetto::EventContext WriteEvent(
