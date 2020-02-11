@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c50b0bd_b1840d60",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3386,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-11T11:10:32Z",
+      "side": 1,
+      "message": "Would this be worth doing right now? Does not seem hard to do a two state enum and then we never have to deal with a different definition.",
+      "range": {
+        "startLine": 3386,
+        "startChar": 2,
+        "endLine": 3386,
+        "endChar": 46
+      },
+      "revId": "2efc02d662725a916949efc3452c69c8e055085f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72bdf4a3_3344a450",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-11T11:10:32Z",
+      "side": 1,
+      "message": "\"support sampling specific CPUs\"?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "2efc02d662725a916949efc3452c69c8e055085f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130f0d2f_6620f3c2",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-11T11:10:32Z",
+      "side": 1,
+      "message": "+ \"for CPU $n. Discarding data source\"?",
+      "range": {
+        "startLine": 104,
+        "startChar": 49,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "2efc02d662725a916949efc3452c69c8e055085f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b93d7ec_eac3c9de",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-11T11:10:32Z",
+      "side": 1,
+      "message": "optional: Not a huge fan of using bitwise operations for logical ones. This could as well be\n\nif (ReadAndParsePerCpuBuffer(...))\n   more_records_available \u003d true;",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 186,
+        "endChar": 59
+      },
+      "revId": "2efc02d662725a916949efc3452c69c8e055085f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1417e417_d6cecd7f",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-11T11:10:32Z",
+      "side": 1,
+      "message": "To determine whether the buffer has been drained, correct? Please mention this.",
+      "range": {
+        "startLine": 160,
+        "startChar": 16,
+        "endLine": 161,
+        "endChar": 17
+      },
+      "revId": "2efc02d662725a916949efc3452c69c8e055085f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
