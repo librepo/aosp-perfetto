@@ -24,6 +24,66 @@
 
 namespace perfetto {
 
+// A compile-time representation of a track event category. See
+// PERFETTO_DEFINE_CATEGORIES for registering your own categories.
+struct TrackEventCategory {
+  using Tags = std::array<const char*, 4>;
+
+  const char* const name = nullptr;
+  const char* const description = nullptr;
+  const Tags tags = {};
+
+  constexpr TrackEventCategory(const TrackEventCategory&) = default;
+  constexpr TrackEventCategory(const char* name_)
+      : name(name_), comma_offsets(ComputeCommaOffsets(name)) {}
+
+  constexpr TrackEventCategory SetDescription(const char* description_) const {
+    return TrackEventCategory(name, description_, tags, comma_offsets);
+  }
+
+  template <typename... Args>
+  constexpr TrackEventCategory SetTags(Args&&... args) const {
+    return TrackEventCategory(name, description, comma_offsets,
+                              {std::forward<Args>(args)...});
+  }
+
+ private:
+  const uint32_t comma_offsets;
+
+  constexpr TrackEventCategory(const char* name_,
+                               const char* description_,
+                               Tags tags_,
+                               uint32_t comma_offsets_)
+      : name(name_),
+        description(description_),
+        tags(tags_),
+        comma_offsets(comma_offsets_) {}
+
+  static constexpr uint32_t ComputeCommaOffsets(const char* s) {
+    return static_cast<uint32_t>(
+        GetNthCommaOffset(s, 0) | (GetNthCommaOffset(s, 1) << 8) |
+        (GetNthCommaOffset(s, 2) << 16) | (GetNthCommaOffset(s, 3) << 24));
+  }
+
+  static constexpr uint8_t GetNthCommaOffset(const char* str, int n) {
+    return static_cast<uint8_t>(FindNthCharOffset(str, ',', n)
+                                    ? str - FindNthCharOffset(str, ',', n)
+                                    : 0xff);
+  }
+
+  static constexpr const char* FindNthCharOffset(const char* str,
+                                                 char c,
+                                                 int n,
+                                                 int counter = 0) {
+    return !*str ? nullptr
+                 : *str == c
+                       ? (counter == n
+                              ? str
+                              : FindNthCharOffset(str + 1, c, n, counter + 1))
+                       : FindNthCharOffset(str + 1, c, n, counter);
+  }
+};
+
 // Dynamically constructed category names should marked as such through this
 // container type to make it less likely for trace points to accidentally start
 // using dynamic categories. Events with dynamic categories will always be
@@ -65,12 +125,6 @@ constexpr bool IsStringInPrefixList(const char* str,
   return StringMatchesPrefix(str, prefix) ||
          IsStringInPrefixList(str, std::forward<Args>(args)...);
 }
-
-// A compile-time representation of a track event category. See
-// PERFETTO_DEFINE_CATEGORIES for registering your own categories.
-struct TrackEventCategory {
-  const char* const name;
-};
 
 // Holds all the registered categories for one category namespace. See
 // PERFETTO_DEFINE_CATEGORIES for building the registry.

@@ -30,6 +30,7 @@
 
 namespace perfetto {
 class EventContext;
+struct TrackEventCategory;
 namespace protos {
 namespace gen {
 class TrackEventConfig;
@@ -40,7 +41,6 @@ class DebugAnnotation;
 }  // namespace protos
 
 namespace internal {
-struct TrackEventCategory;
 class TrackEventCategoryRegistry;
 
 class BaseTrackEventInternedDataIndex {
