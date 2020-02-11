@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db6e823e_6343d302",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-11T17:56:34Z",
+      "side": 1,
+      "message": "why store it raw rather than the parsed version? Do we have to reparse it for every dynamic category check?",
+      "range": {
+        "startLine": 512,
+        "startChar": 14,
+        "endLine": 512,
+        "endChar": 25
+      },
+      "revId": "41036323df37b25ae0887bb071abb3eb30dfac2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc73db1b_d3b89b64",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-11T17:56:34Z",
+      "side": 1,
+      "message": "TODO(skyostil): Support tag-based category configs.",
+      "revId": "41036323df37b25ae0887bb071abb3eb30dfac2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
