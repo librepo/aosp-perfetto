@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed744f1d_b27ec9b5",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-11T20:39:22Z",
+      "side": 1,
+      "message": "Originally I wanted to avoid making everyone who uses track events also include the gen-headers for TrackEventConfig, but since it\u0027s a leaf class (unlike, say, DataSourceConfig), I don\u0027t think adding the dependency here is an issue after all. That avoids having to reparse the config again and again. (An alternative would be to use the pbzero version, but that\u0027s more fiddly and I don\u0027t think it makes a huge difference either way.)",
+      "parentUuid": "db6e823e_6343d302",
+      "range": {
+        "startLine": 512,
+        "startChar": 14,
+        "endLine": 512,
+        "endChar": 25
+      },
+      "revId": "41036323df37b25ae0887bb071abb3eb30dfac2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc73db1b_d3b89b64",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "41036323df37b25ae0887bb071abb3eb30dfac2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bc7b71_8b0b657c",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-11T20:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc73db1b_d3b89b64",
+      "revId": "41036323df37b25ae0887bb071abb3eb30dfac2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
