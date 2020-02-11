@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61ac877c_705494e1",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-11T15:01:28Z",
+      "side": 1,
+      "message": "I\u0027d say this is generally reusable, hence why I\u0027ve put it at the outermost scope (this file is still the most sensible until we start sharing it though).",
+      "parentUuid": "27e08952_80fccbf6",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 12
+      },
+      "revId": "7a74735e5c71e869cbaa2ef9c046ee9c59eb67d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecbc5a03_73bb5d68",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "nevermind. can see this either way really.",
       "parentUuid": "ecbc5a03_73bb5d68",
+      "range": {
+        "startLine": 122,
+        "startChar": 54,
+        "endLine": 122,
+        "endChar": 57
+      },
+      "revId": "7a74735e5c71e869cbaa2ef9c046ee9c59eb67d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38020d67_f19a5398",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-11T15:01:28Z",
+      "side": 1,
+      "message": "Ack. (I understand that I\u0027m being a bit all over the place (at least with the DLOGs)).",
+      "parentUuid": "eed84fa2_49a1953c",
       "range": {
         "startLine": 122,
         "startChar": 54,
