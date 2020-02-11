@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fce132aa_1bad11f0",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-11T11:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315c4207_d158ff67",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 14
+      },
+      "revId": "40d6f73be85a81cd624d6380fe11fd995cdb8e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db152514_feb8b3a7",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "40d6f73be85a81cd624d6380fe11fd995cdb8e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1523cbca_5d8dbca3",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-11T11:49:48Z",
+      "side": 1,
+      "message": "Changed to have a separate hoveredNoteTimestamp and hoveredLogsTimestamp... let me know what you think.",
+      "parentUuid": "db152514_feb8b3a7",
+      "revId": "40d6f73be85a81cd624d6380fe11fd995cdb8e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
