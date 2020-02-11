@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27e08952_80fccbf6",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-11T14:57:37Z",
+      "side": 1,
+      "message": "this is perfetto.protos.CpuMode. Maybe call it PerfCpuMode? Or is this more general?",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 12
+      },
+      "revId": "7a74735e5c71e869cbaa2ef9c046ee9c59eb67d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecbc5a03_73bb5d68",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-11T14:57:37Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 122,
+        "startChar": 54,
+        "endLine": 122,
+        "endChar": 57
+      },
+      "revId": "7a74735e5c71e869cbaa2ef9c046ee9c59eb67d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
