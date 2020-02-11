@@ -46,6 +46,30 @@
       "revId": "6a833b54e05254efe8c38654d88ea361a64e6cd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e95861_f5b3f2eb",
+        "filename": "src/trace_processor/args_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-11T16:56:12Z",
+      "side": 1,
+      "message": "My suspicion is that it will end up easier to reason about by doing that - I am sure we will end up creating a BoundInserter down the line dynamically and be burned by doing this.",
+      "parentUuid": "113c74ef_b7ec815d",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "6a833b54e05254efe8c38654d88ea361a64e6cd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
