@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "680075f1_c8b89dc2",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-11T10:58:03Z",
+      "side": 1,
+      "message": "Might this be worth doing now? It does not seem a lot of work (just a long switch-case) and then we never have to deal with potentially two different definitions of this field out there.",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 46
+      },
+      "revId": "19cff7c5f3c3d10e1cd9ad167e4442692ce7f2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
