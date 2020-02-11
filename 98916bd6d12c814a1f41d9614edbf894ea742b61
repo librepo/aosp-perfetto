@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcf46062_5b522fc2",
+        "filename": "traced_perf.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-11T23:02:14Z",
+      "side": 1,
+      "message": "I\u0027d start with\nwritepid /dev/cpuset/foreground/tasks\n\nJust in case we forget. It gives you big cores, but not all of them (in case something goes horribly wrong)",
+      "revId": "98916bd6d12c814a1f41d9614edbf894ea742b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1db9ca_d4dcc7b5",
+        "filename": "traced_perf.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-11T23:02:14Z",
+      "side": 1,
+      "message": "add a TODO and use the lazy pattern that heapprofd uses?\naalso doesn\u0027t this require some selinux CL just for the property?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "98916bd6d12c814a1f41d9614edbf894ea742b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
