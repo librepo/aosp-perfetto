@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd151623_065f4450",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-11T18:04:14Z",
+      "side": 1,
+      "message": "Took me a little bit to figure out where these were coming from since gerrit had it all collapsed.\n\nCould we put a little comment here saying these are the categories that were registered at the top of this file by PERFETTO_DEFINE_CATEGORIES? Just so its immediately clear to readers.",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 59
+      },
+      "revId": "ecd575d4dfe4598e71e29ffa03dae5ff9678150f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
