@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "94e4a2b9_133a117a",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-12T17:40:25Z",
+      "side": 1,
+      "message": "do we need to static assert that this doesn\u0027t return nullptr when called in the constructor? (or does it break compile some other way? maybe add a comment :))",
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef6db671_e88e89bb",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 10
