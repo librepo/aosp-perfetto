@@ -674,11 +674,12 @@ export class Sidebar implements m.ClassComponent {
         'nav.sidebar',
         {
           class: globals.frontendLocalState.sidebarVisible ? 'show-sidebar' :
-                                                             'hide-sidebar'
+                                                             'hide-sidebar',
+          ontransitionend: () => globals.rafScheduler.scheduleFullRedraw(),
         },
         m(
             'header',
-            'Perfetto',
+            m('img[src=assets/brand.png].brand'),
             m('button.sidebar-button',
               {
                 onclick: () => {
