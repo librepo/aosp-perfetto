@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49f0ebd0_2ad4aa38",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-12T18:51:28Z",
+      "side": 1,
+      "message": "Good idea -- done.",
+      "parentUuid": "ef2dd74e_57211b11",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 43
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "279b56d8_a1739b69",
         "filename": "include/perfetto/tracing/track_event.h",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b12c34c8_dadb875e",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-12T18:51:28Z",
+      "side": 1,
+      "message": "Right, that would be a little clearer (Minus the quotes -- we need to keep the old entries unquoted for compatibility. That was a big reason for moving into the new syntax too.)",
+      "parentUuid": "279b56d8_a1739b69",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 11
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "251f64a0_55359421",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 10
@@ -59,6 +107,30 @@
       "writtenOn": "2020-02-12T15:43:40Z",
       "side": 1,
       "message": "Man I wish android was not c++11... this would be so much nicer in 14.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "591453d8_dc51e5dd",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-12T18:51:28Z",
+      "side": 1,
+      "message": "Yuuup. There\u0027s already a TODO about that below.",
+      "parentUuid": "251f64a0_55359421",
       "range": {
         "startLine": 95,
         "startChar": 0,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "7d20d3e2_e5734591",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-12T18:51:28Z",
+      "side": 1,
+      "message": "It fails a static assert further down the stack in TrackEventCategoryRegistry::ValidateCategories(). It was...hard...to do that same check here :D (constexpr and static_assert don\u0027t mix very nicely.). Added a comment.",
+      "parentUuid": "94e4a2b9_133a117a",
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef6db671_e88e89bb",
         "filename": "include/perfetto/tracing/track_event_category_registry.h",
         "patchSetId": 10
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "b16ea334_741d15f0",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-12T18:51:28Z",
+      "side": 1,
+      "message": "Basically...laziness. I went ahead and implemented them now. It actually helped to simplify some things here and there, so thanks for the nudge :)",
+      "parentUuid": "ef6db671_e88e89bb",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 56
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f90e8a1_29d61b6f",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 10
@@ -131,6 +245,30 @@
       "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9dd4de3_603a7809",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-12T18:51:28Z",
+      "side": 1,
+      "message": "Hmm, yeah, I think your way is a bit easier for humans to understand :) As far as I can tell, it matches what I would expect -- and also the tests I have here so far. Deal!",
+      "parentUuid": "1f90e8a1_29d61b6f",
+      "range": {
+        "startLine": 1165,
+        "startChar": 0,
+        "endLine": 1165,
+        "endChar": 76
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
