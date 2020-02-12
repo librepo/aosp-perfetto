@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef2dd74e_57211b11",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-12T15:43:40Z",
+      "side": 1,
+      "message": "Move this into the scope below (just below the TODO)? It doesn\u0027t appear to be used anywhere else. Don\u0027t need to create it for the kIsDymanic if below.",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 43
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "279b56d8_a1739b69",
+        "filename": "include/perfetto/tracing/track_event.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-12T15:43:40Z",
+      "side": 1,
+      "message": "Should this macro be changed to \n\n#define PERFETTO_CATEGORY(name) perfetto::Category(\"#name\");\n\nTo be clearer? I see you have a test for backwards compatibility so this is fine, but using initalization syntax seems to make this a little unclear compared to explicitly calling perfetto::Category. Any reason not to?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 11
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251f64a0_55359421",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-12T15:43:40Z",
+      "side": 1,
+      "message": "Man I wish android was not c++11... this would be so much nicer in 14.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef6db671_e88e89bb",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-12T15:43:40Z",
+      "side": 1,
+      "message": "Why not? And will they forever not?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 56
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f90e8a1_29d61b6f",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-12T15:43:40Z",
+      "side": 1,
+      "message": "This is... strange to me.\n\nI sort of get it and thinking about its fine, but can we not just say:\n\nExact matches for Enabled categories/tags are checked first.\nExact matches for disabled categories/tags are checked second.\nwild card matches for enabled cats/tags are checked third\nwild card matches for disabled cats/tags are checked fourth.\n\nso\n\nenabled_categories \u003d [\"my_*\", \"my_category2\"]\ndisabled_categories \u003d [\"my_category1\", \"my_category2\"]\n\nWill enable\nmy_category2, and any other my_* category that isn\u0027t my_category1.\n\ncomparing to the the score system I think my_category1 has +3 for enabled and -2 for disable. So behaviour is the same maybe? but seems clearer to explain and understand.",
+      "range": {
+        "startLine": 1165,
+        "startChar": 0,
+        "endLine": 1165,
+        "endChar": 76
+      },
+      "revId": "f39e6b10fb78b6e4052b8b4704a50653019c0483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
