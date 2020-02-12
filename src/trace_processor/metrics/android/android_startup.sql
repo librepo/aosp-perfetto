@@ -74,6 +74,7 @@ JOIN slice ON (
   slice.track_id = thread_track.id
   AND slice.ts BETWEEN launches.ts AND launches.ts + launches.dur)
 WHERE slice.name IN (
+  'PostFork',
   'ActivityThreadMain',
   'bindApplication',
   'activityStart',
@@ -123,6 +124,18 @@ SELECT
             WHERE launch_id = launches.id AND state = 'interruptible'
             ), 0)
       ),
+      'to_post_fork', (
+        SELECT (dur - launches.ts) FROM main_process_slice
+        WHERE launch_id = launches.id AND name = 'PostFork'
+      ),
+      'to_activity_thread_main', (
+        SELECT (dur - launches.ts) FROM main_process_slice
+        WHERE launch_id = launches.id AND name = 'ActivityThreadMain'
+      ),
+      'to_bind_application', (
+        SELECT (dur - launches.ts) FROM main_process_slice
+        WHERE launch_id = launches.id AND name = 'bindApplication'
+      ),
       'other_processes_spawned_count', (
         SELECT COUNT(1) FROM process
         WHERE (process.name IS NULL OR process.name != launches.package)
@@ -134,6 +147,10 @@ SELECT
           WHERE launching_events.launch_type = 'S'
           AND launching_events.ts BETWEEN launches.ts AND launches.ts + launches.dur
         )
+      ),
+      'time_post_fork', (
+        SELECT slice_proto FROM main_process_slice
+        WHERE launch_id = launches.id AND name = 'PostFork'
       ),
       'time_activity_thread_main', (
         SELECT slice_proto FROM main_process_slice
