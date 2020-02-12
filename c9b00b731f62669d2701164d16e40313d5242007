@@ -16,6 +16,24 @@
       "revId": "c9b00b731f62669d2701164d16e40313d5242007",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b558d3e_6810a5d1",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-12T17:10:39Z",
+      "side": 1,
+      "message": "Clearly I\u0027ve been trying to write overly efficient code lately -- std::vector sgtm :)",
+      "parentUuid": "65177c4c_2ba60e3b",
+      "revId": "c9b00b731f62669d2701164d16e40313d5242007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
