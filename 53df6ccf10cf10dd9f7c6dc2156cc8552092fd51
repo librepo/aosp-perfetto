@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc9aa41e_789f582b",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-12T10:48:26Z",
+      "side": 1,
+      "message": "Let\u0027s hope this doesn\u0027t trigger a dead-code error on some compiler.",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 48
+      },
+      "revId": "53df6ccf10cf10dd9f7c6dc2156cc8552092fd51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
