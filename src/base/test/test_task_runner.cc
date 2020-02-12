@@ -53,6 +53,7 @@ void TestTaskRunner::QuitIfIdle() {
 
 void TestTaskRunner::RunUntilCheckpoint(const std::string& checkpoint,
                                         uint32_t timeout_ms) {
+  printf("run until %s\n", checkpoint.c_str());
   PERFETTO_DCHECK_THREAD(thread_checker_);
   if (checkpoints_.count(checkpoint) == 0) {
     fprintf(stderr, "[TestTaskRunner] Checkpoint \"%s\" does not exist.\n",
@@ -81,8 +82,9 @@ std::function<void()> TestTaskRunner::CreateCheckpoint(
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(checkpoints_.count(checkpoint) == 0);
   auto checkpoint_iter = checkpoints_.emplace(checkpoint, false);
-  return [this, checkpoint_iter] {
+  return [this, checkpoint_iter, checkpoint] {
     PERFETTO_DCHECK_THREAD(thread_checker_);
+    printf("activate %s\n", checkpoint.c_str());
     checkpoint_iter.first->second = true;
     if (pending_checkpoint_ == checkpoint_iter.first->first) {
       pending_checkpoint_.clear();

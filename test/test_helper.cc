@@ -142,6 +142,7 @@ void TestHelper::FlushAndWait(uint32_t timeout_ms) {
 }
 
 void TestHelper::ReadData(uint32_t read_count) {
+  printf("create checkpoint %s\n", ("readback.complete." + std::to_string(read_count)).c_str());
   on_packets_finished_callback_ =
       CreateCheckpoint("readback.complete." + std::to_string(read_count));
   endpoint_->ReadBuffers();
@@ -164,6 +165,7 @@ void TestHelper::WaitForTracingDisabled(uint32_t timeout_ms) {
 }
 
 void TestHelper::WaitForReadData(uint32_t read_count, uint32_t timeout_ms) {
+  printf("wait for checkpoint %s, %d\n", ("readback.complete." + std::to_string(read_count)).c_str(), timeout_ms);
   RunUntilCheckpoint("readback.complete." + std::to_string(read_count),
                      timeout_ms);
 }
