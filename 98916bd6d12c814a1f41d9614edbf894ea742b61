@@ -39,6 +39,30 @@
       "revId": "98916bd6d12c814a1f41d9614edbf894ea742b61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2036f9_381ebc6f",
+        "filename": "traced_perf.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-12T10:52:28Z",
+      "side": 1,
+      "message": "traced_perf is an init_daemon_domain: https://cs.android.com/android/platform/superproject/+/master:system/sepolicy/private/traced_perf.te;l\u003d8?q\u003dtraced_perf.te\u0026ss\u003dandroid\n\nThe property should be okay, as it\u0027s init reading it, which is root.",
+      "parentUuid": "8b1db9ca_d4dcc7b5",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "98916bd6d12c814a1f41d9614edbf894ea742b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
