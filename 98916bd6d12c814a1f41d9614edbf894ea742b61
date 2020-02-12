@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b02ea7f_56112c78",
+        "filename": "traced_perf.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-12T14:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf46062_5b522fc2",
+      "revId": "98916bd6d12c814a1f41d9614edbf894ea742b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b1db9ca_d4dcc7b5",
         "filename": "traced_perf.rc",
         "patchSetId": 2
@@ -63,6 +81,30 @@
       "revId": "98916bd6d12c814a1f41d9614edbf894ea742b61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f21c75e4_e1c3c5a5",
+        "filename": "traced_perf.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-12T14:27:05Z",
+      "side": 1,
+      "message": "setting the prop requires root atm (which I think is fine for now), but it works otherwise.",
+      "parentUuid": "eb2036f9_381ebc6f",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "98916bd6d12c814a1f41d9614edbf894ea742b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
