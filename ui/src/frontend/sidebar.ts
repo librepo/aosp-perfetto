@@ -678,7 +678,7 @@ export class Sidebar implements m.ClassComponent {
         },
         m(
             'header',
-            'Perfetto',
+            m('img[src=assets/brand.png].brand'),
             m('button.sidebar-button',
               {
                 onclick: () => {
