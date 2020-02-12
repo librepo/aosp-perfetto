@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65177c4c_2ba60e3b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-12T12:06:18Z",
+      "side": 1,
+      "message": "nit: In a test its probably clearer to just take a const std::vector\u003cconst char*\u003e\u0026 since there are no performance concerns.\n\nI think it would be beneficial if someone wants to write a test where they build up the categories or store them for later verification (or emitting events with the right categories). Since you can\u0027t modify the initializer_list and you shouldn\u0027t be storing it in as a list in the test. Feel free to ignore if you disagree 😊",
+      "revId": "c9b00b731f62669d2701164d16e40313d5242007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
