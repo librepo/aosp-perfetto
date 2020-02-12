@@ -1,20 +1,20 @@
-* Development workflow
+* [Development workflow](#)
   * [Contributing](contributing.md)
   * [Build instructions](build-instructions.md)
   * [Running tests](testing.md)
-* On-device tracer
+* [On-device tracer](#)
   * [Running Perfetto](running.md)
   * [Capturing long traces](long-traces.md)
   * [Advanced trace config](trace-config.md)
   * [Running in detached mode](detached-mode.md)
   * [Native Heap Profiling](heapprofd.md)
   * [Java Heap Profiling](java-hprof.md)
-* Trace analysis
+* [Trace analysis](#)
   * [Trace processor](trace-processor.md)
   * [Trace-based metrics](metrics.md)
   * [Trace conversion](traceconv.md)
   * [Clock synchronization](clock-sync.md)
-* Architectural docs
+* [Architectural docs](#)
   * [Key concepts](architecture.md)
   * [Life of a tracing session](life-of-a-tracing-session.md)
   * [Ftrace interop](ftrace.md)
