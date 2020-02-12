@@ -76,7 +76,18 @@ class SliceTracker {
   void FlushPendingSlices();
 
  private:
-  using SlicesStack = std::vector<std::pair<uint32_t /* row */, ArgsTracker>>;
+  struct BoundArgsTracker {
+    BoundArgsTracker(TraceProcessorContext* const context, SliceId slice_id)
+        : tracker(context), inserter(tracker.AddArgsTo(slice_id)) {}
+
+    ArgsTracker tracker;
+    ArgsTracker::BoundInserter inserter;
+  };
+  struct SlicesStackEntry {
+    uint32_t row = 0;
+    std::unique_ptr<BoundArgsTracker> args = nullptr;
+  };
+  using SlicesStack = std::vector<SlicesStackEntry>;
   using StackMap = std::unordered_map<TrackId, SlicesStack>;
 
   base::Optional<uint32_t> StartSlice(int64_t timestamp,

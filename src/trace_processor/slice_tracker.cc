@@ -127,11 +127,14 @@ base::Optional<uint32_t> SliceTracker::StartSlice(
     return base::nullopt;
   }
   int64_t parent_stack_id =
-      depth == 0 ? 0 : slices->stack_id()[stack->back().first];
+      depth == 0 ? 0 : slices->stack_id()[stack->back().row];
 
   SliceId id = inserter();
   uint32_t slice_idx = *slices->id().IndexOf(id);
-  stack->emplace_back(std::make_pair(slice_idx, ArgsTracker(context_)));
+
+  stack->emplace_back();
+  SlicesStackEntry* entry = &stack->back();
+  entry->row = slice_idx;
 
   // Post fill all the relevant columns. All the other columns should have
   // been filled by the inserter.
@@ -140,9 +143,8 @@ base::Optional<uint32_t> SliceTracker::StartSlice(
   slices->mutable_stack_id()->Set(slice_idx, GetStackHash(*stack));
 
   if (args_callback) {
-    ArgsTracker* tracker = &stack->back().second;
-    auto bound_inserter = tracker->AddArgsTo(id);
-    args_callback(&bound_inserter);
+    entry->args.reset(new BoundArgsTracker(context_, id));
+    args_callback(&entry->args->inserter);
   }
   return slice_idx;
 }
@@ -172,20 +174,24 @@ base::Optional<SliceId> SliceTracker::CompleteSlice(
   if (!stack_idx)
     return base::nullopt;
 
-  uint32_t slice_idx = stack[stack_idx.value()].first;
+  SlicesStackEntry* entry = &stack[stack_idx.value()];
+
+  uint32_t slice_idx = entry->row;
+  SliceId id = slices->id()[slice_idx];
+
   PERFETTO_DCHECK(slices->dur()[slice_idx] == kPendingDuration);
   slices->mutable_dur()->Set(slice_idx, timestamp - slices->ts()[slice_idx]);
 
   if (args_callback) {
-    ArgsTracker* tracker = &stack.back().second;
-    auto bound_inserter = tracker->AddArgsTo(slices->id()[slice_idx]);
-    args_callback(&bound_inserter);
+    if (!entry->args)
+      entry->args.reset(new BoundArgsTracker(context_, id));
+    args_callback(&entry->args->inserter);
   }
 
   // If this slice is the top slice on the stack, pop it off.
   if (*stack_idx == stack.size() - 1)
     stack.pop_back();
-  return slices->id()[slice_idx];
+  return id;
 }
 
 // Returns the first incomplete slice in the stack with matching name and
@@ -197,7 +203,7 @@ base::Optional<uint32_t> SliceTracker::MatchingIncompleteSliceIndex(
     StringId category) {
   auto* slices = context_->storage->mutable_slice_table();
   for (int i = static_cast<int>(stack.size()) - 1; i >= 0; i--) {
-    uint32_t slice_idx = stack[static_cast<size_t>(i)].first;
+    uint32_t slice_idx = stack[static_cast<size_t>(i)].row;
     if (slices->dur()[slice_idx] != kPendingDuration)
       continue;
     const StringId& other_category = slices->category()[slice_idx];
@@ -227,7 +233,7 @@ void SliceTracker::MaybeCloseStack(int64_t ts, SlicesStack* stack) {
   auto* slices = context_->storage->mutable_slice_table();
   bool incomplete_descendent = false;
   for (int i = static_cast<int>(stack->size()) - 1; i >= 0; i--) {
-    uint32_t slice_idx = (*stack)[static_cast<size_t>(i)].first;
+    uint32_t slice_idx = (*stack)[static_cast<size_t>(i)].row;
 
     int64_t start_ts = slices->ts()[slice_idx];
     int64_t dur = slices->dur()[slice_idx];
@@ -260,7 +266,7 @@ void SliceTracker::MaybeCloseStack(int64_t ts, SlicesStack* stack) {
       // of them to have the end ts of the current slice and pop them
       // all off.
       for (int j = static_cast<int>(stack->size()) - 1; j > i; --j) {
-        uint32_t child_idx = (*stack)[static_cast<size_t>(j)].first;
+        uint32_t child_idx = (*stack)[static_cast<size_t>(j)].row;
         PERFETTO_DCHECK(slices->dur()[child_idx] == kPendingDuration);
         slices->mutable_dur()->Set(child_idx, end_ts - slices->ts()[child_idx]);
         stack->pop_back();
@@ -286,7 +292,7 @@ int64_t SliceTracker::GetStackHash(const SlicesStack& stack) {
 
   base::Hash hash;
   for (size_t i = 0; i < stack.size(); i++) {
-    uint32_t slice_idx = stack[i].first;
+    uint32_t slice_idx = stack[i].row;
     hash.Update(slices.category()[slice_idx]);
     hash.Update(slices.name()[slice_idx]);
   }
