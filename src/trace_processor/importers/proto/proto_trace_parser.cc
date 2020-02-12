@@ -456,8 +456,8 @@ void ProtoTraceParser::ParseStreamingProfilePacket(
       continue;
     }
 
-    int64_t ts = sequence_state->state()->IncrementAndGetTrackEventTimeNs(
-        *timestamp_it * 1000);
+    int64_t ts =
+        sequence_state->IncrementAndGetTrackEventTimeNs(*timestamp_it * 1000);
     auto trace_ts = context_->clock_tracker->ToTraceTime(
         protos::pbzero::ClockSnapshot::Clock::MONOTONIC, ts);
     if (trace_ts)
