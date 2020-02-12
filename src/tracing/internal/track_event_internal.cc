@@ -39,6 +39,9 @@ BaseTrackEventInternedDataIndex::~BaseTrackEventInternedDataIndex() = default;
 namespace {
 
 std::atomic<perfetto::base::PlatformThreadId> g_main_thread;
+static constexpr const char kLegacySlowPrefix[] = "disabled-by-default-";
+static constexpr const char kSlowTag[] = "slow";
+static constexpr const char kDebugTag[] = "debug";
 
 struct InternedEventCategory
     : public TrackEventInternedDataIndex<
@@ -48,10 +51,11 @@ struct InternedEventCategory
           SmallInternedDataTraits> {
   static void Add(protos::pbzero::InternedData* interned_data,
                   size_t iid,
-                  const char* value) {
+                  const char* value,
+                  size_t length) {
     auto category = interned_data->add_event_categories();
     category->set_iid(iid);
-    category->set_name(value);
+    category->set_name(value, length);
   }
 };
 
@@ -95,25 +99,26 @@ constexpr protos::pbzero::ClockSnapshot::Clock::BuiltinClocks GetClockType() {
 #endif
 }
 
-bool NameMatchesPattern(const std::string& pattern, const std::string& name) {
+enum MatchScore { kNoMatch = 0, kPatternMatch = 1, kExactMatch = 2 };
+
+MatchScore GetPatternMatchScore(const std::string& pattern,
+                                const std::string& name) {
   // To avoid pulling in all of std::regex, for now we only support a single "*"
   // wildcard at the end of the pattern.
-  // TODO(skyostil): Support comma-separated categories.
   size_t i = pattern.find('*');
   if (i != std::string::npos) {
     PERFETTO_DCHECK(i == pattern.size() - 1);
-    return name.substr(0, i) == pattern.substr(0, i);
+    return name.substr(0, i) == pattern.substr(0, i) ? kPatternMatch : kNoMatch;
   }
-  return name == pattern;
+  return name == pattern ? kExactMatch : kNoMatch;
 }
 
-bool NameMatchesPatternList(const std::vector<std::string>& patterns,
-                            const std::string& name) {
-  for (const auto& pattern : patterns) {
-    if (NameMatchesPattern(pattern, name))
-      return true;
-  }
-  return false;
+MatchScore GetPatternListMatchScore(const std::vector<std::string>& patterns,
+                                    const std::string& name) {
+  MatchScore score = kNoMatch;
+  for (const auto& pattern : patterns)
+    score = std::max(score, GetPatternMatchScore(pattern, name));
+  return score;
 }
 
 }  // namespace
@@ -131,9 +136,20 @@ bool TrackEventInternal::Initialize(
   protozero::HeapBuffered<protos::pbzero::TrackEventDescriptor> ted;
   for (size_t i = 0; i < registry.category_count(); i++) {
     auto category = registry.GetCategory(i);
+    // Don't register group categories.
+    if (category->IsGroup())
+      continue;
     auto cat = ted->add_available_categories();
     cat->set_name(category->name);
-    // TODO(skyostil): Advertise category tags and descriptions.
+    if (category->description)
+      cat->set_description(category->description);
+    for (const auto& tag : category->tags) {
+      if (tag)
+        cat->add_tags(tag);
+    }
+    // Disabled-by-default categories get a "slow" tag.
+    if (!strncmp(category->name, kLegacySlowPrefix, strlen(kLegacySlowPrefix)))
+      cat->add_tags(kSlowTag);
   }
   dsd.set_track_event_descriptor_raw(ted.SerializeAsString());
 
@@ -146,7 +162,7 @@ void TrackEventInternal::EnableTracing(
     const protos::gen::TrackEventConfig& config,
     uint32_t instance_index) {
   for (size_t i = 0; i < registry.category_count(); i++) {
-    if (IsCategoryEnabled(config, *registry.GetCategory(i)))
+    if (IsCategoryEnabled(registry, config, *registry.GetCategory(i)))
       registry.EnableCategoryForInstance(i, instance_index);
   }
 }
@@ -161,12 +177,68 @@ void TrackEventInternal::DisableTracing(
 
 // static
 bool TrackEventInternal::IsCategoryEnabled(
+    const TrackEventCategoryRegistry& registry,
     const protos::gen::TrackEventConfig& config,
-    const TrackEventCategory& category) {
-  if (NameMatchesPatternList(config.disabled_categories(), category.name))
-    return NameMatchesPatternList(config.enabled_categories(), category.name);
-  // TODO(skyostil): Support tag-based category configs.
-  return true;
+    const Category& category) {
+  // If this is a group category, check if any of its constituent categories are
+  // enabled. If so, then this one is enabled too.
+  if (category.IsGroup()) {
+    const char* name_ptr = category.name;
+    size_t i = 0;
+    while (size_t name_size = category.GetNameSize(i++)) {
+      for (size_t j = 0; j < registry.category_count(); j++) {
+        const auto ref_category = registry.GetCategory(j);
+        // Groups can't refer to other groups.
+        if (ref_category->IsGroup())
+          continue;
+        // Require an exact match.
+        if (ref_category->GetNameSize(0) != name_size ||
+            strncmp(ref_category->name, name_ptr, name_size)) {
+          continue;
+        }
+        if (IsCategoryEnabled(registry, config, *ref_category))
+          return true;
+        break;
+      }
+      name_ptr += name_size + 1;
+    }
+    return false;
+  }
+
+  MatchScore enable_score =
+      GetPatternListMatchScore(config.enabled_categories(), category.name);
+  MatchScore disable_score =
+      GetPatternListMatchScore(config.disabled_categories(), category.name);
+
+  const auto get_tag_enable_score = [&](const char* tag) {
+    return GetPatternListMatchScore(config.enabled_tags(), tag);
+  };
+
+  const auto get_tag_disable_score = [&](const char* tag) {
+    if (config.disabled_tags_size()) {
+      return GetPatternListMatchScore(config.disabled_tags(), tag);
+    } else {
+      // The "slow" and "debug" tags are disabled by default.
+      return std::max(GetPatternMatchScore(kSlowTag, tag),
+                      GetPatternMatchScore(kDebugTag, tag));
+    }
+  };
+
+  for (const auto& tag : category.tags) {
+    if (!tag)
+      break;
+    enable_score = std::max(enable_score, get_tag_enable_score(tag));
+    disable_score = std::max(disable_score, get_tag_disable_score(tag));
+  }
+
+  // Legacy "disabled-by-default" categories automatically get the "slow" tag.
+  if (!strncmp(category.name, kLegacySlowPrefix, strlen(kLegacySlowPrefix))) {
+    enable_score = std::max(enable_score, get_tag_enable_score(kSlowTag));
+    disable_score = std::max(disable_score, get_tag_disable_score(kSlowTag));
+  }
+
+  // The highest score wins, with "enable" given priority in a tie.
+  return enable_score >= disable_score;
 }
 
 // static
@@ -224,11 +296,10 @@ TrackEventInternal::NewTracePacket(TraceWriterBase* trace_writer,
 EventContext TrackEventInternal::WriteEvent(
     TraceWriterBase* trace_writer,
     TrackEventIncrementalState* incr_state,
-    const char* category,
+    const Category* category,
     const char* name,
     perfetto::protos::pbzero::TrackEvent::Type type,
     uint64_t timestamp) {
-  PERFETTO_DCHECK(category);
   PERFETTO_DCHECK(g_main_thread);
 
   if (incr_state->was_cleared) {
@@ -244,10 +315,15 @@ EventContext TrackEventInternal::WriteEvent(
 
   // We assume that |category| and |name| point to strings with static lifetime.
   // This means we can use their addresses as interning keys.
-  if (type != protos::pbzero::TrackEvent::TYPE_SLICE_END) {
-    // TODO(skyostil): Handle multiple categories.
-    size_t category_iid = InternedEventCategory::Get(&ctx, category);
-    track_event->add_category_iids(category_iid);
+  if (category && type != protos::pbzero::TrackEvent::TYPE_SLICE_END) {
+    const char* name_ptr = category->name;
+    size_t i = 0;
+    while (size_t name_size = category->GetNameSize(i++)) {
+      size_t category_iid =
+          InternedEventCategory::Get(&ctx, name_ptr, name_size);
+      track_event->add_category_iids(category_iid);
+      name_ptr += name_size + 1;
+    }
   }
   if (name) {
     size_t name_iid = InternedEventName::Get(&ctx, name);
