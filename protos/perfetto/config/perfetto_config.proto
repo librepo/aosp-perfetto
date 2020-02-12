@@ -1154,13 +1154,34 @@ message TrackEventConfig {
   // The following fields define the set of enabled trace categories. Each list
   // item is a glob.
   //
-  // To determine if category X is enabled:
+  // To determine if category is enabled, it is compared against the enabled
+  // and disabled category and tag lists to compute "enable" and "disable"
+  // scores for each list:
   //
-  //   if (X in disabled_categories):
-  //     return (X in enabled_categories)
-  //   else if (X in disabled_tags):
-  //     return (X in enabled_categories or X in enabled_tags)
-  //   else return true
+  //   1. An exact match (no wildcard) counts for 2 points.
+  //   2. A wildcard match counts for 1 point.
+  //   3. No match gives 0 points.
+  //
+  // The score for each type of list is the MAX() of each individual pattern
+  // match. These scores are then MAX()'d again to obtain the overall
+  // enable/disable score. If the total enable score is greater than or equal to
+  // the maximum disable score, the category is enabled.
+  //
+  // Examples:
+  //
+  //  - To enable all non-slow/debug categories:
+  //
+  //       No configuration needed, happens by default.
+  //
+  //  - To enable a specific category:
+  //
+  //       disabled_categories = ["*"]
+  //       enabled_categories = ["my_category"]
+  //
+  //  - To enable only categories with a specific tag:
+  //
+  //       disabled_tags = ["*"]
+  //       enabled_tags = ["my_tag"]
   //
   repeated string disabled_categories = 1;  // Default: []
   repeated string enabled_categories = 2;   // Default: []
