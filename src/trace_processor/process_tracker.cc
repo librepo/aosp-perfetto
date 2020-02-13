@@ -26,9 +26,12 @@ namespace trace_processor {
 
 ProcessTracker::ProcessTracker(TraceProcessorContext* context)
     : context_(context) {
-  // Create a mapping from (t|p)id 0 -> u(t|p)id 0 for the idle process.
-  tids_.emplace(0, std::vector<UniqueTid>{0});
-  pids_.emplace(0, 0);
+  // Reserve utid/upid 0. These are special as embedders (e.g. Perfetto UI)
+  // exclude them by filtering them out. If the parsed trace contains ftrace
+  // data, CreateFtracePidMappings will create a mapping to these rows for
+  // tid/pid 0.
+  context_->storage->mutable_thread_table()->Insert({});
+  context_->storage->mutable_process_table()->Insert({});
 }
 
 ProcessTracker::~ProcessTracker() = default;
@@ -397,6 +400,12 @@ void ProcessTracker::ResolvePendingAssociations(UniqueTid utid_arg,
       resolved_utids.emplace_back(other_utid);
     }
   }  // while (!resolved_utids.empty())
+}
+
+void ProcessTracker::CreateFtracePidMappings() {
+  // Create a mapping from (t|p)id 0 -> u(t|p)id 0 for the idle process.
+  tids_.emplace(0, std::vector<UniqueTid>{0});
+  pids_.emplace(0, 0);
 }
 
 }  // namespace trace_processor
