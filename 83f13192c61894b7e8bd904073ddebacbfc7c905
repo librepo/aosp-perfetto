@@ -124,6 +124,24 @@
       "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f51e52ec_e722eff2",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-02-13T20:08:28Z",
+      "side": 1,
+      "message": "Even if we tracked the accumulated timestamps in a separate tracker object during parsing, that would still break in the \"new track/thread descriptor emitted without clearing incremental state\" scenario, right? Unless that triggers a new generation (with copied data), like a new TracePacketDefaults already does.\n\nThat case is essentially the same as emitting new interned data re-using IDs previously seen in the generation though, right? I.e. in all these cases we\u0027re re-emitting the \"base\" data we\u0027re building the incremental state on (new \"base\" timestamps, new TracePacketDefaults, changing interned data), but without clearing the incremental state, which I\u0027m not sure if is something we want/need to support. Re-emitting new TracePacketDefaults multiple times seem to fall into the same bucket.\n\nWe could manage the timestamps in a separate tracker object during parsing, but since this would have to be reset on generation changes anyway I\u0027m not sure if it makes sense to separate this out..? All of the same logic would apply.\n\nI think there\u0027s basically three options:\n\n* If we can add a general constraint of \"after each incremental state reset, incremental state can only be added to, not modified\" that seems like it would simplify a lot of this. Meaning, if you want to re-issue track/thread descriptors with new absolute timestamps, or new defaults, you have to reset the state first. Least code complexity, and doesn\u0027t really lose out on any needed functionality.\n\n* Treat re-emitting descriptors (and anything else that modifies existing base sequence state) as the kind of \"new non-resetting-generation event\" that a new TracePacketDefault is.\n\n* Resolve the timestamps during tokenization, but that would also mean a bunch of additional StreamingProfilePacket special casing.\n\nwdyt?",
+      "parentUuid": "bab2927c_30cdc3d5",
+      "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
