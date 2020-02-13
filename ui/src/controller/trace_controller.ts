@@ -662,12 +662,13 @@ export class TraceController extends Controller<States> {
           config: {pidForColor, upid, utid},
         });
 
-        const name = upid === null ?
-            `${threadName} ${tid}` :
-            `${
-                processName === null && heapUpids.has(upid) ?
-                    'Heap Profile for' :
-                    processName} ${pid}`;
+        let name = '';
+        if (pid === null || tid === pid && processName === null) {
+          name = threadName === null ? `Thread ${tid}` : `${threadName} ${tid}`;
+        } else {
+          name =
+              processName === null ? `Process ${pid}` : `${processName} ${pid}`;
+        }
         addTrackGroupActions.push(Actions.addTrackGroup({
           engineId: this.engineId,
           summaryTrackId,
@@ -752,6 +753,8 @@ export class TraceController extends Controller<States> {
         });
       }
     }
+
+
 
     const logCount = await engine.query(`select count(1) from android_logs`);
     if (logCount.columns[0].longValues![0] > 0) {
