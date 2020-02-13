@@ -88,6 +88,24 @@
       "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ccaabb_7bc7672f",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-02-13T18:50:01Z",
+      "side": 1,
+      "message": "Hmm, this is a little confusing. So it looks like this complexity is to support the case where an additional TracePacketDefaults arrives, when we\u0027ve already encountered a prior one in the current generation (since last incremental state reset)? What\u0027s the use-case for this?",
+      "parentUuid": "e0fa7325_3f3d3b34",
+      "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
