@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "868fd9f0_d3f9cc95",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-13T10:57:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad600cd1_70843861",
+      "revId": "aabd8918ca7d59722d7bccec1ca593c003be4b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "240a9a15_09b473d1",
         "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "aabd8918ca7d59722d7bccec1ca593c003be4b05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48c59a3_b92664c3",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-13T10:57:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240a9a15_09b473d1",
+      "revId": "aabd8918ca7d59722d7bccec1ca593c003be4b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
