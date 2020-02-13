@@ -662,12 +662,13 @@ export class TraceController extends Controller<States> {
           config: {pidForColor, upid, utid},
         });
 
-        const name = upid === null ?
-            `${threadName} ${tid}` :
-            `${
-                processName === null && heapUpids.has(upid) ?
-                    'Heap Profile for' :
-                    processName} ${pid}`;
+        let name = '';
+        if (pid === null || tid === pid && processName === null) {
+          name = threadName === null ? `Thread ${tid}` : `${threadName} ${tid}`;
+        } else {
+          name =
+              processName === null ? `Process ${pid}` : `${processName} ${pid}`;
+        }
         addTrackGroupActions.push(Actions.addTrackGroup({
           engineId: this.engineId,
           summaryTrackId,
