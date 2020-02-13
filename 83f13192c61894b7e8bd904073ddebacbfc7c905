@@ -34,6 +34,24 @@
       "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e65bd7e5_b6f6592e",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-13T18:22:46Z",
+      "side": 1,
+      "message": "I just realized - if you\u0027re resolving these timestamps after parsing, starting out with valid timestamps from the previous generation in the new generation is actually incorrect .. since you may have later parse some packets that increment the timestamp of the former generation (and that should affect the reference timestamp of the later one too).\n\nnot quite sure how we\u0027d prevent that. feels like we\u0027d have to create a sub-generation that shares some state with the prior one, so that modifications to the shared state (timestamps + maybe interning) affect both. wdyt?",
+      "parentUuid": "21eb4f7b_3ab7d646",
+      "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
