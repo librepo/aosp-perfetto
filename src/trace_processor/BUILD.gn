@@ -212,6 +212,8 @@ source_set("storage_full") {
     "importers/ftrace/rss_stat_tracker.h",
     "importers/ftrace/sched_event_tracker.cc",
     "importers/ftrace/sched_event_tracker.h",
+    "importers/ninja/ninja_log_parser.cc",
+    "importers/ninja/ninja_log_parser.h",
     "importers/proto/android_probes_module.cc",
     "importers/proto/android_probes_module.h",
     "importers/proto/android_probes_parser.cc",
