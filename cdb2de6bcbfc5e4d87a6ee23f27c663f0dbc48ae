@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb17f9b5_8bf56279",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-13T16:15:46Z",
+      "side": 1,
+      "message": "It seems from above that we\u0027re grouping by upid then if upid is null by utid and can also have not have tid/pid/threadName/processName. Given that it seems like there is a hierarchy of our most preferred names which is something like processName \u003e pid \u003e threadName \u003e tid \u003e upid \u003e utid\n\nSo that might be best expressed by something like:\n\nif (upid \u0026\u0026 processName !\u003d\u003d null) {\n  return `${processName} ${pid}`;\n} else if (upid \u0026\u0026 pid !\u003d\u003d null) {\n  return `Process ${pid}`;\n} else if (threadName) {\n// ...\n} else {\n  return `utid: ${utid}`;\n}\n\nwhich seems a little easier to reason about to me",
+      "range": {
+        "startLine": 666,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 9
+      },
+      "revId": "cdb2de6bcbfc5e4d87a6ee23f27c663f0dbc48ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
