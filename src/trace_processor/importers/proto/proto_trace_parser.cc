@@ -46,6 +46,7 @@
 #include "src/trace_processor/types/variadic.h"
 
 #include "protos/perfetto/common/trace_stats.pbzero.h"
+#include "protos/perfetto/config/data_source_config.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_trace_event.pbzero.h"
@@ -633,6 +634,14 @@ void ProtoTraceParser::ParseTraceConfig(ConstBytes blob) {
     StringId id = context_->storage->InternString(base::StringView(str));
     context_->metadata_tracker->SetMetadata(metadata::trace_uuid,
                                             Variadic::String(id));
+  }
+
+  for (auto it = trace_config.data_sources(); it; ++it) {
+    protos::pbzero::TraceConfig_DataSource::Decoder data_source(*it);
+    protos::pbzero::DataSourceConfig::Decoder config(data_source.config());
+    StringId id = context_->storage->InternString(config.name());
+    context_->metadata_tracker->AppendMetadata(metadata::data_source_name,
+                                               Variadic::String(id));
   }
 }
 
