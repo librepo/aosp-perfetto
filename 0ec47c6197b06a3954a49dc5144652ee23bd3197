@@ -22,6 +22,30 @@
       "revId": "0ec47c6197b06a3954a49dc5144652ee23bd3197",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ebf6c7_bf91a281",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-13T13:12:37Z",
+      "side": 1,
+      "message": "I changed the argparse to use all by default so I don\u0027t need to do it again here.",
+      "parentUuid": "60667271_7a8a180f",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 78
+      },
+      "revId": "0ec47c6197b06a3954a49dc5144652ee23bd3197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
