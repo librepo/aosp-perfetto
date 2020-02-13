@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b98ce56_6881c8b1",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-13T07:47:22Z",
+      "side": 1,
+      "message": "I think this needs to adopt the timestamp state of the prior generation now too.",
+      "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
