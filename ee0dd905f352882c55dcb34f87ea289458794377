@@ -22,6 +22,46 @@
       "revId": "ee0dd905f352882c55dcb34f87ea289458794377",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1096101_f8ed10d7",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-13T10:40:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the default be nothing? They can always add a \"*\" in enabled categories if they want the default categories to be its enabled (slow and debug will be disabled because of exact matches on tags).",
+      "range": {
+        "startLine": 1169,
+        "startChar": 0,
+        "endLine": 1169,
+        "endChar": 79
+      },
+      "revId": "ee0dd905f352882c55dcb34f87ea289458794377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18152739_bd67bbc2",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-13T10:40:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t the default for disable also include debug? So to enable everything you also need to add_enabled_tags(\"debug\") right?",
+      "revId": "ee0dd905f352882c55dcb34f87ea289458794377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
