@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad600cd1_70843861",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-13T10:50:51Z",
+      "side": 1,
+      "message": "I believe you need to run tools/gen_binary_descriptors as well since this is changing the TrackEvent proto.",
+      "revId": "aabd8918ca7d59722d7bccec1ca593c003be4b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "240a9a15_09b473d1",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-13T10:50:51Z",
+      "side": 1,
+      "message": "nit: Don\u0027t think we need the extra line between fields yet since the proto is small and readable.",
+      "revId": "aabd8918ca7d59722d7bccec1ca593c003be4b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
