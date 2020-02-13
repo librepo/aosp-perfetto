@@ -55,6 +55,18 @@ inline Optional<int32_t> CStringToInt32(const char* s) {
   return result;
 }
 
+inline Optional<int64_t> CStringToInt64(const char* s, int base = 10) {
+  char* endptr = nullptr;
+  int64_t value = strtoll(s, &endptr, base);
+  return (*s && !*endptr) ? base::make_optional(value) : base::nullopt;
+}
+
+inline Optional<uint64_t> CStringToUInt64(const char* s, int base = 10) {
+  char* endptr = nullptr;
+  uint64_t value = strtoull(s, &endptr, base);
+  return (*s && !*endptr) ? base::make_optional(value) : base::nullopt;
+}
+
 inline Optional<double> CStringToDouble(const char* s) {
   char* endptr = nullptr;
   double value = strtod(s, &endptr);
