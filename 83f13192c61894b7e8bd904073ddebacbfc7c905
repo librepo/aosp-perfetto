@@ -70,6 +70,24 @@
       "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0fa7325_3f3d3b34",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-13T18:32:50Z",
+      "side": 1,
+      "message": "here we start a new generation when new TracePacketDefaults are set. that can happen independently from incremental state reset (which is why interned data stays valid).",
+      "parentUuid": "4193b6a7_9eb3d2e3",
+      "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
