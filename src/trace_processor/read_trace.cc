@@ -42,7 +42,7 @@ util::Status ReadTrace(
     return util::ErrStatus("Could not open trace file (path: %s)", filename);
 
   // 1MB chunk size seems the best tradeoff on a MacBook Pro 2013 - i7 2.8 GHz.
-  constexpr size_t kChunkSize = 1024 * 1024;
+  constexpr size_t kChunkSize = 1024;  // TODO  DNS 1024 * 1024;
   uint64_t file_size = 0;
 
 #if PERFETTO_HAS_AIO_H()
