@@ -957,6 +957,8 @@ filegroup(
         "src/trace_processor/metadata.h",
         "src/trace_processor/metadata_tracker.cc",
         "src/trace_processor/metadata_tracker.h",
+        "src/trace_processor/perf_sample_tracker.cc",
+        "src/trace_processor/perf_sample_tracker.h",
         "src/trace_processor/process_tracker.cc",
         "src/trace_processor/process_tracker.h",
         "src/trace_processor/slice_tracker.cc",

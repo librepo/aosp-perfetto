@@ -114,6 +114,8 @@ source_set("storage_minimal") {
     "metadata.h",
     "metadata_tracker.cc",
     "metadata_tracker.h",
+    "perf_sample_tracker.cc",
+    "perf_sample_tracker.h",
     "process_tracker.cc",
     "process_tracker.h",
     "slice_tracker.cc",
@@ -392,9 +394,7 @@ perfetto_unittest_source_set("unittests") {
   ]
 
   if (enable_perfetto_trace_processor_sqlite) {
-    deps += [
-      "sqlite:unittests",
-    ]
+    deps += [ "sqlite:unittests" ]
   }
 
   if (enable_perfetto_trace_processor_json) {
