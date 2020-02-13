@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b578363b_2bcf76de",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-13T09:42:56Z",
+      "side": 1,
+      "message": "nit: move field decls at the end?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "ee0dd905f352882c55dcb34f87ea289458794377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
