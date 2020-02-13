@@ -106,6 +106,24 @@
       "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab2927c_30cdc3d5",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-13T19:17:23Z",
+      "side": 1,
+      "message": "changing the defaults, essentially. I didn\u0027t want to tie that to requiring a state reset initially. We could simplify the parsing here a bit if we do, but we\u0027d have to add some more requirements/restrictions to the comment here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/trace/trace_packet.proto;l\u003d209?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nthinking about this some more - you could also emit a new track/thread descriptor without clearing incremental state. and that would break timestamp resolution during parsing too (because we override the timestamps when the new descriptor is tokenized). Chrome doesn\u0027t do this at the moment, but I don\u0027t think we should add a restriction on that in general.\n\nI\u0027m wondering whether for streaming profile packets we might want to use something other than PacketSequenceState/Generation to manage timestamps at parsing time.",
+      "parentUuid": "b7ccaabb_7bc7672f",
+      "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
