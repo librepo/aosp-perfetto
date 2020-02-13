@@ -142,6 +142,24 @@
       "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43480f11_3bb7d27e",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-02-13T20:10:50Z",
+      "side": 1,
+      "message": "(Option 2 would also have to deal with the issue of parse-time modification of previous generations having an effect on later generations, that you mentioned).",
+      "parentUuid": "f51e52ec_e722eff2",
+      "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
