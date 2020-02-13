@@ -198,6 +198,8 @@ source_set("storage_minimal") {
 
 source_set("storage_full") {
   sources = [
+    "importers/ninja/ninja_log_parser.cc",
+    "importers/ninja/ninja_log_parser.h",
     "importers/ftrace/binder_tracker.cc",
     "importers/ftrace/binder_tracker.h",
     "importers/ftrace/ftrace_descriptors.cc",
