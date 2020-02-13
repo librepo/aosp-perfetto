@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af832d82_754ba161",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-13T15:35:24Z",
+      "side": 1,
+      "message": "I\u0027m confused I\u0027m didn\u0027t touch FinalizeCompressedPacket at all?\n\nI changed it to\n\"Do not compress large packets in ZipPacketWriter\"\nhow is that?",
+      "parentUuid": "f626ecdc_5dd74485",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "ed164db41b36a5fc792eac0eea1f79f569a9ccf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1675dbd_2612afa3",
         "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-13T14:06:19Z",
       "side": 1,
       "message": "Can this be CreateUnlinked? Without this, doesn\u0027t this leak the tempfile?",
+      "range": {
+        "startLine": 235,
+        "startChar": 39,
+        "endLine": 235,
+        "endChar": 45
+      },
+      "revId": "ed164db41b36a5fc792eac0eea1f79f569a9ccf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d819974_e54d6d6d",
+        "filename": "src/perfetto_cmd/packet_writer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-13T15:35:24Z",
+      "side": 1,
+      "message": "I don\u0027t think this leaks the TempFile, it seems like ~TempFile calls Unlink?\n\nWith respect to changing all the base::TempFile::Create() to base::TempFile::CreateUnlinked() that is fine by me but I might do it in a separate CL, since there are some other clean ups this test file could do with.",
+      "parentUuid": "c1675dbd_2612afa3",
       "range": {
         "startLine": 235,
         "startChar": 39,
