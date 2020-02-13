@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f626ecdc_5dd74485",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-13T14:00:24Z",
+      "side": 1,
+      "message": "Do not compress large packets in FinalizeCompressedPacket?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "ed164db41b36a5fc792eac0eea1f79f569a9ccf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
