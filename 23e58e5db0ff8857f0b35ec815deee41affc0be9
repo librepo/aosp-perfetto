@@ -140,6 +140,30 @@
       "revId": "23e58e5db0ff8857f0b35ec815deee41affc0be9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "183274e8_287b13bb",
+        "filename": "src/perfetto_cmd/packet_writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-13T15:37:08Z",
+      "side": 1,
+      "message": "Ah, yes, my fault.",
+      "parentUuid": "5ec7fe0b_1f4fe59b",
+      "range": {
+        "startLine": 182,
+        "startChar": 11,
+        "endLine": 182,
+        "endChar": 35
+      },
+      "revId": "23e58e5db0ff8857f0b35ec815deee41affc0be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
