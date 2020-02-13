@@ -174,6 +174,39 @@ class PacketSequenceStateGeneration {
 
   PacketSequenceState* state() const { return state_; }
 
+  int64_t IncrementAndGetTrackEventTimeNs(int64_t delta_ns) {
+    PERFETTO_DCHECK(track_event_timestamps_valid());
+    track_event_timestamp_ns_ += delta_ns;
+    return track_event_timestamp_ns_;
+  }
+
+  int64_t IncrementAndGetTrackEventThreadTimeNs(int64_t delta_ns) {
+    PERFETTO_DCHECK(track_event_timestamps_valid());
+    track_event_thread_timestamp_ns_ += delta_ns;
+    return track_event_thread_timestamp_ns_;
+  }
+
+  int64_t IncrementAndGetTrackEventThreadInstructionCount(int64_t delta) {
+    PERFETTO_DCHECK(track_event_timestamps_valid());
+    track_event_thread_instruction_count_ += delta;
+    return track_event_thread_instruction_count_;
+  }
+
+  void SetThreadDescriptor(int64_t timestamp_ns,
+                           int64_t thread_timestamp_ns,
+                           int64_t thread_instruction_count) {
+    track_event_timestamps_valid_ = true;
+    track_event_timestamp_ns_ = timestamp_ns;
+    track_event_thread_timestamp_ns_ = thread_timestamp_ns;
+    track_event_thread_instruction_count_ = thread_instruction_count;
+  }
+
+  bool track_event_timestamps_valid() const {
+    return track_event_timestamps_valid_;
+  }
+
+  void OnPacketLoss() { track_event_timestamps_valid_ = false; }
+
  private:
   friend class PacketSequenceState;
 
@@ -198,6 +231,16 @@ class PacketSequenceStateGeneration {
     trace_packet_defaults_ = InternedMessageView(std::move(defaults));
   }
 
+  // We can only consider TrackEvent delta timestamps to be correct after we
+  // have observed a thread descriptor (since the last packet loss).
+  bool track_event_timestamps_valid_ = false;
+
+  // Current wall/thread timestamps/counters used as reference for the next
+  // TrackEvent delta timestamp.
+  int64_t track_event_timestamp_ns_ = 0;
+  int64_t track_event_thread_timestamp_ns_ = 0;
+  int64_t track_event_thread_instruction_count_ = 0;
+
   PacketSequenceState* state_;
   size_t generation_index_;
   InternedFieldMap interned_data_;
@@ -212,23 +255,6 @@ class PacketSequenceState {
         new PacketSequenceStateGeneration(this, generations_.size()));
   }
 
-  int64_t IncrementAndGetTrackEventTimeNs(int64_t delta_ns) {
-    PERFETTO_DCHECK(track_event_timestamps_valid());
-    track_event_timestamp_ns_ += delta_ns;
-    return track_event_timestamp_ns_;
-  }
-
-  int64_t IncrementAndGetTrackEventThreadTimeNs(int64_t delta_ns) {
-    PERFETTO_DCHECK(track_event_timestamps_valid());
-    track_event_thread_timestamp_ns_ += delta_ns;
-    return track_event_thread_timestamp_ns_;
-  }
-
-  int64_t IncrementAndGetTrackEventThreadInstructionCount(int64_t delta) {
-    PERFETTO_DCHECK(track_event_timestamps_valid());
-    track_event_thread_instruction_count_ += delta;
-    return track_event_thread_instruction_count_;
-  }
 
   // Intern a message into the current generation.
   void InternMessage(uint32_t field_id, TraceBlobView message) {
@@ -257,18 +283,16 @@ class PacketSequenceState {
                            int64_t timestamp_ns,
                            int64_t thread_timestamp_ns,
                            int64_t thread_instruction_count) {
-    track_event_timestamps_valid_ = true;
     pid_and_tid_valid_ = true;
     pid_ = pid;
     tid_ = tid;
-    track_event_timestamp_ns_ = timestamp_ns;
-    track_event_thread_timestamp_ns_ = thread_timestamp_ns;
-    track_event_thread_instruction_count_ = thread_instruction_count;
+    current_generation()->SetThreadDescriptor(timestamp_ns, thread_timestamp_ns,
+                                              thread_instruction_count);
   }
 
   void OnPacketLoss() {
     packet_loss_ = true;
-    track_event_timestamps_valid_ = false;
+    current_generation()->OnPacketLoss();
   }
 
   // Starts a new generation with clean-slate incremental state and defaults.
@@ -287,10 +311,6 @@ class PacketSequenceState {
   // Returns a pointer to the current generation.
   PacketSequenceStateGeneration* current_generation() const {
     return generations_.back().get();
-  }
-
-  bool track_event_timestamps_valid() const {
-    return track_event_timestamps_valid_;
   }
 
   bool pid_and_tid_valid() const { return pid_and_tid_valid_; }
@@ -313,10 +333,6 @@ class PacketSequenceState {
   // missed some packets at the beginning of the trace.
   bool packet_loss_ = true;
 
-  // We can only consider TrackEvent delta timestamps to be correct after we
-  // have observed a thread descriptor (since the last packet loss).
-  bool track_event_timestamps_valid_ = false;
-
   // |pid_| and |tid_| are only valid after we parsed at least one
   // ThreadDescriptor packet on the sequence.
   bool pid_and_tid_valid_ = false;
@@ -326,12 +342,6 @@ class PacketSequenceState {
   // pid/tid override. Only valid after |pid_and_tid_valid_| is set to true.
   int32_t pid_ = 0;
   int32_t tid_ = 0;
-
-  // Current wall/thread timestamps/counters used as reference for the next
-  // TrackEvent delta timestamp.
-  int64_t track_event_timestamp_ns_ = 0;
-  int64_t track_event_thread_timestamp_ns_ = 0;
-  int64_t track_event_thread_instruction_count_ = 0;
 
   GenerationList generations_;
   StackProfileTracker stack_profile_tracker_;

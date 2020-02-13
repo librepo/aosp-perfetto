@@ -194,11 +194,11 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
           event_decoder.FindField(kTimestampDeltaUsFieldNumber)) {
     // Delta timestamps require a valid ThreadDescriptor packet since the last
     // packet loss.
-    if (!state->track_event_timestamps_valid()) {
+    if (!state->current_generation()->track_event_timestamps_valid()) {
       context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
       return;
     }
-    timestamp = state->IncrementAndGetTrackEventTimeNs(
+    timestamp = state->current_generation()->IncrementAndGetTrackEventTimeNs(
         ts_delta_field.as_int64() * 1000);
 
     // Legacy TrackEvent timestamp fields are in MONOTONIC domain. Adjust to
@@ -231,12 +231,13 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
           event_decoder.FindField(kThreadTimeDeltaUsFieldNumber)) {
     // Delta timestamps require a valid ThreadDescriptor packet since the last
     // packet loss.
-    if (!state->track_event_timestamps_valid()) {
+    if (!state->current_generation()->track_event_timestamps_valid()) {
       context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
       return;
     }
-    thread_timestamp = state->IncrementAndGetTrackEventThreadTimeNs(
-        tt_delta_field.as_int64() * 1000);
+    thread_timestamp =
+        state->current_generation()->IncrementAndGetTrackEventThreadTimeNs(
+            tt_delta_field.as_int64() * 1000);
   } else if (auto tt_absolute_field =
                  event_decoder.FindField(kThreadTimeAbsoluteUsFieldNumber)) {
     // One-off absolute timestamps don't affect delta computation.
@@ -247,13 +248,13 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
           event_decoder.FindField(kThreadInstructionCountDeltaFieldNumber)) {
     // Delta timestamps require a valid ThreadDescriptor packet since the last
     // packet loss.
-    if (!state->track_event_timestamps_valid()) {
+    if (!state->current_generation()->track_event_timestamps_valid()) {
       context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
       return;
     }
-    thread_instructions =
-        state->IncrementAndGetTrackEventThreadInstructionCount(
-            ti_delta_field.as_int64());
+    thread_instructions = state->current_generation()
+                              ->IncrementAndGetTrackEventThreadInstructionCount(
+                                  ti_delta_field.as_int64());
   } else if (auto ti_absolute_field = event_decoder.FindField(
                  kThreadInstructionCountAbsoluteFieldNumber)) {
     // One-off absolute timestamps don't affect delta computation.
