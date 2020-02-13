@@ -77,7 +77,7 @@ class FilePacketWriter : public PacketWriter {
  public:
   FilePacketWriter(FILE* fd);
   ~FilePacketWriter() override;
-  bool WritePackets(const std::vector<TracePacket>& packets) override;
+  bool WritePacket(const TracePacket& packet) override;
 
  private:
   FILE* fd_;
@@ -89,17 +89,15 @@ FilePacketWriter::~FilePacketWriter() {
   fflush(fd_);
 }
 
-bool FilePacketWriter::WritePackets(const std::vector<TracePacket>& packets) {
-  for (const TracePacket& packet : packets) {
-    Preamble preamble;
-    size_t size = GetPreamble<kPacketId>(packet.size(), &preamble);
-    if (fwrite(preamble.data(), 1, size, fd_) != size)
+bool FilePacketWriter::WritePacket(const TracePacket& packet) {
+  Preamble preamble;
+  size_t size = GetPreamble<kPacketId>(packet.size(), &preamble);
+  if (fwrite(preamble.data(), 1, size, fd_) != size)
+    return false;
+  for (const Slice& slice : packet.slices()) {
+    if (fwrite(reinterpret_cast<const char*>(slice.start), 1, slice.size,
+               fd_) != slice.size) {
       return false;
-    for (const Slice& slice : packet.slices()) {
-      if (fwrite(reinterpret_cast<const char*>(slice.start), 1, slice.size,
-                 fd_) != slice.size) {
-        return false;
-      }
     }
   }
 
@@ -112,10 +110,9 @@ class ZipPacketWriter : public PacketWriter {
  public:
   ZipPacketWriter(std::unique_ptr<PacketWriter>);
   ~ZipPacketWriter() override;
-  bool WritePackets(const std::vector<TracePacket>& packets) override;
+  bool WritePacket(const TracePacket& packet) override;
 
  private:
-  bool WritePacket(const TracePacket& packet);
   void CheckEq(int actual_code, int expected_code);
   bool FinalizeCompressedPacket();
   inline void Deflate(const char* ptr, size_t size) {
@@ -148,14 +145,6 @@ ZipPacketWriter::~ZipPacketWriter() {
     FinalizeCompressedPacket();
 }
 
-bool ZipPacketWriter::WritePackets(const std::vector<TracePacket>& packets) {
-  for (const TracePacket& packet : packets) {
-    if (!WritePacket(packet))
-      return false;
-  }
-  return true;
-}
-
 bool ZipPacketWriter::WritePacket(const TracePacket& packet) {
   // If we have already written one compressed packet, check whether we should
   // flush the buffer.
@@ -186,6 +175,15 @@ bool ZipPacketWriter::WritePacket(const TracePacket& packet) {
         return false;
       }
     }
+  }
+
+  if (packet.size() > kMaxPacketSize) {
+    if (is_compressing_) {
+      if (!FinalizeCompressedPacket()) {
+        return false;
+      }
+    }
+    return writer_->WritePacket(packet);
   }
 
   // Reinitialize the compresser if needed:
