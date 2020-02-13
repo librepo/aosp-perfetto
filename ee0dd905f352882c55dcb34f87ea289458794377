@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9bda981a_fbb9deb5",
+        "filename": "include/perfetto/tracing/track_event_category_registry.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-13T16:33:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b578363b_2bcf76de",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "ee0dd905f352882c55dcb34f87ea289458794377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1096101_f8ed10d7",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ee97c29d_f8508619",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-13T16:33:02Z",
+      "side": 1,
+      "message": "I think we want to match Chrome\u0027s current behavior so that just adding the data source gives you a reasonable default (i.e., enable all non-slow/debug categories). I don\u0027t think it\u0027s very common for someone to add the track event data source and not want any categories to be enabled.",
+      "parentUuid": "e1096101_f8ed10d7",
+      "range": {
+        "startLine": 1169,
+        "startChar": 0,
+        "endLine": 1169,
+        "endChar": 79
+      },
+      "revId": "ee0dd905f352882c55dcb34f87ea289458794377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18152739_bd67bbc2",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 11
@@ -62,6 +110,24 @@
       "revId": "ee0dd905f352882c55dcb34f87ea289458794377",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f2167d7_b0f1c073",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-13T16:33:02Z",
+      "side": 1,
+      "message": "That\u0027s true -- we just didn\u0027t have any debug tags in use yet. Fixed :)",
+      "parentUuid": "18152739_bd67bbc2",
+      "revId": "ee0dd905f352882c55dcb34f87ea289458794377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
