@@ -60,9 +60,14 @@ struct InlineSchedWaking {
   StringId comm;
 };
 
+struct InlineTrackSlice {
+  uint32_t build_id;
+  StringId name;
+  int64_t dur_ns;
+};
+
 struct TracePacketData {
   TraceBlobView packet;
-
   PacketSequenceStateGeneration* sequence_state;
 };
 
@@ -88,9 +93,10 @@ struct TimestampedTracePiece {
     kTracePacket,
     kInlineSchedSwitch,
     kInlineSchedWaking,
+    kInlineTrackSlice,
     kJsonValue,
     kFuchsiaRecord,
-    kTrackEvent
+    kTrackEvent,
   };
 
   TimestampedTracePiece(int64_t ts,
@@ -144,6 +150,12 @@ struct TimestampedTracePiece {
         packet_idx(idx),
         type(Type::kInlineSchedWaking) {}
 
+  TimestampedTracePiece(int64_t ts, uint64_t idx, InlineTrackSlice its)
+      : track_slice(std::move(its)),
+        timestamp(ts),
+        packet_idx(idx),
+        type(Type::kInlineTrackSlice) {}
+
   TimestampedTracePiece(TimestampedTracePiece&& ttp) noexcept {
     // Adopt |ttp|'s data. We have to use placement-new to fill the fields
     // because their original values may be uninitialized and thus
@@ -162,6 +174,9 @@ struct TimestampedTracePiece {
         break;
       case Type::kInlineSchedWaking:
         new (&sched_waking) InlineSchedWaking(std::move(ttp.sched_waking));
+        break;
+      case Type::kInlineTrackSlice:
+        new (&track_slice) InlineTrackSlice(std::move(ttp.track_slice));
         break;
       case Type::kJsonValue:
         new (&json_value)
@@ -199,6 +214,7 @@ struct TimestampedTracePiece {
       case Type::kInvalid:
       case Type::kInlineSchedSwitch:
       case Type::kInlineSchedWaking:
+      case Type::kInlineTrackSlice:
         break;
       case Type::kFtraceEvent:
         ftrace_event.~TraceBlobView();
@@ -237,6 +253,7 @@ struct TimestampedTracePiece {
     TracePacketData packet_data;
     InlineSchedSwitch sched_switch;
     InlineSchedWaking sched_waking;
+    InlineTrackSlice track_slice;
     std::unique_ptr<Json::Value> json_value;
     std::unique_ptr<FuchsiaRecord> fuchsia_record;
     std::unique_ptr<TrackEventData> track_event_data;

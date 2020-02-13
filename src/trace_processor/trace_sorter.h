@@ -130,6 +130,14 @@ class TraceSorter {
         TimestampedTracePiece(timestamp, packet_idx_++, inline_sched_waking));
   }
 
+  inline void PushInlineTrackSlice(int64_t timestamp,
+                                   InlineTrackSlice inline_thread_slice) {
+    auto* queue = GetQueue(0);
+    queue->Append(
+        TimestampedTracePiece(timestamp, packet_idx_++, inline_thread_slice));
+    MaybeExtractEvents(queue);
+  }
+
   inline void PushTrackEventPacket(int64_t timestamp,
                                    int64_t thread_time,
                                    int64_t thread_instruction_count,
