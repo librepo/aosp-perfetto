@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc082860_7c002996",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T13:01:14Z",
+      "side": 1,
+      "message": "Lalit pointed out that interacting with the process tracker during tokenization is not valid either. So looks like this won\u0027t work as-is either.",
+      "revId": "01d259115bb13f1d7571add81d5511e00da14588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
