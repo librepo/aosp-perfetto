@@ -45,9 +45,16 @@ std::unique_ptr<PosixSharedMemory> PosixSharedMemory::Create(size_t size) {
   bool is_memfd = !!fd;
 
   if (!fd) {
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+    // In-tree builds only allow mem_fd (all in-tree kernels should support it),
+    // so we can inspect the seals to verify the fd is appropriately sealed.
+    PERFETTO_FATAL("memfd_create() failed");
+    return nullptr;
+#else
     // TODO: if this fails on Android we should fall back on ashmem.
     PERFETTO_DPLOG("memfd_create() failed");
     fd = base::TempFile::CreateUnlinked().ReleaseFD();
+#endif
   }
 
   PERFETTO_CHECK(fd);
@@ -67,7 +74,18 @@ std::unique_ptr<PosixSharedMemory> PosixSharedMemory::Create(size_t size) {
 std::unique_ptr<PosixSharedMemory> PosixSharedMemory::AttachToFd(
     base::ScopedFile fd,
     bool require_seals_if_supported) {
-  if (require_seals_if_supported && HasMemfdSupport()) {
+  bool requires_seals = require_seals_if_supported;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  // In-tree kernels all support memfd.
+  PERFETTO_CHECK(HasMemfdSupport();
+#else
+  // In out-of-tree builds, we only require seals if the kernel supports memfd.
+  if (requires_seals)
+    requires_seals = HasMemfdSupport();
+#endif
+
+  if (requires_seals) {
     // If the system supports memfd, we require a sealed memfd.
     int res = fcntl(*fd, F_GET_SEALS);
     if (res == -1 || (res & kFileSeals) != kFileSeals) {
