@@ -24,6 +24,7 @@ namespace trace_processor {
 
 // static
 constexpr uint64_t TrackTracker::kDefaultDescriptorTrackUuid;
+constexpr uint64_t TrackTracker::kDefaultTriggerTrackUuid;
 
 TrackTracker::TrackTracker(TraceProcessorContext* context)
     : source_key_(context->storage->InternString("source")),
@@ -38,6 +39,8 @@ TrackTracker::TrackTracker(TraceProcessorContext* context)
       descriptor_source_(context->storage->InternString("descriptor")),
       default_descriptor_track_name_(
           context->storage->InternString("Default Track")),
+      default_trigger_track_name_(
+          context->storage->InternString("Trigger Track")),
       context_(context) {}
 
 TrackId TrackTracker::InternThreadTrack(UniqueTid utid) {
@@ -411,6 +414,24 @@ TrackId TrackTracker::GetOrCreateDefaultDescriptorTrack() {
   auto* tracks = context_->storage->mutable_track_table();
   tracks->mutable_name()->Set(*tracks->id().IndexOf(*track_id),
                               default_descriptor_track_name_);
+  return *track_id;
+}
+
+TrackId TrackTracker::GetOrCreateTriggerTrack() {
+  // If the default track was already reserved (e.g. because a producer emitted
+  // a descriptor for it) or created, resolve and return it.
+  base::Optional<TrackId> track_id =
+      GetDescriptorTrack(kDefaultTriggerTrackUuid);
+  if (track_id)
+    return *track_id;
+
+  // Otherwise reserve a new track and resolve it.
+  ReserveDescriptorChildTrack(kDefaultTriggerTrackUuid, /*parent_uuid=*/0);
+  track_id = GetDescriptorTrack(kDefaultTriggerTrackUuid);
+
+  auto* tracks = context_->storage->mutable_track_table();
+  tracks->mutable_name()->Set(*tracks->id().IndexOf(*track_id),
+                              default_trigger_track_name_);
   return *track_id;
 }
 

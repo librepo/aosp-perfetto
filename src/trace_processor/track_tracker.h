@@ -110,6 +110,10 @@ class TrackTracker {
   // Returns the ID of the implicit trace-global default TrackDescriptor track.
   TrackId GetOrCreateDefaultDescriptorTrack();
 
+  // Returns the ID of the implicit trace-global default track for triggers
+  // received by the service.
+  TrackId GetOrCreateTriggerTrack();
+
   // Interns a global counter track into the storage.
   TrackId InternGlobalCounterTrack(StringId name);
 
@@ -189,6 +193,7 @@ class TrackTracker {
                                  const DescriptorTrackReservation&);
 
   static constexpr uint64_t kDefaultDescriptorTrackUuid = 0u;
+  static constexpr uint64_t kDefaultTriggerTrackUuid = 0u;
 
   std::map<UniqueTid, TrackId> thread_tracks_;
   std::map<UniquePid, TrackId> process_tracks_;
@@ -228,6 +233,7 @@ class TrackTracker {
   const StringId descriptor_source_ = kNullStringId;
 
   const StringId default_descriptor_track_name_ = kNullStringId;
+  const StringId default_trigger_track_name_ = kNullStringId;
 
   TraceProcessorContext* const context_;
 };
