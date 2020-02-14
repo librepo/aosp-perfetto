@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7efe2d17_48df4a11",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T11:08:42Z",
+      "side": 1,
+      "message": "This was confusing to me, maybe add comment \"// Break ForEachGroupMember() loop.\"",
+      "range": {
+        "startLine": 205,
+        "startChar": 10,
+        "endLine": 205,
+        "endChar": 23
+      },
+      "revId": "896e092ad29dd7cbcf9d824dbe692e594f69b388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50aa4457_39e94520",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T11:08:42Z",
+      "side": 1,
+      "message": "nit: has_matching_tag (or check_any_tag_matches?)",
+      "range": {
+        "startLine": 214,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "896e092ad29dd7cbcf9d824dbe692e594f69b388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02f45ba_1bc37dff",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T11:08:42Z",
+      "side": 1,
+      "message": "I wonder whether we should complain at compile time about having too many categories in a Group.",
+      "range": {
+        "startLine": 90,
+        "startChar": 31,
+        "endLine": 90,
+        "endChar": 59
+      },
+      "revId": "896e092ad29dd7cbcf9d824dbe692e594f69b388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
