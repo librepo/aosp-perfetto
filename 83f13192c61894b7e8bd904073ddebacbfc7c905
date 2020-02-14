@@ -160,6 +160,24 @@
       "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c54427_ab0f850f",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T11:30:50Z",
+      "side": 1,
+      "message": "Hmm. Regarding (1), I\u0027m not super enthusiastic about adding such a constraint. Might make the parsing easier, but it would probably make emitting harder in the long run. It\u0027s not super clear what\u0027s an addition vs. a modification (e.g. delta timestamps modify the reference timestamp for the next packet too). Also makes it harder to answer \"Can I emit this particular ClockSnapshot/descriptor/.. without resetting the state? Did I already emit the same descriptor before?\" .. Replacing defaults or updating descriptors without loosing all interning state might come in useful, too.\n\nSince you say that StreamingProfilePackets don\u0027t need to be resorted, can we simply move their parsing into the tokenization phase entirely? This would also prepare us for ClockSnapshot-based timestamps, too (moving clock-snapshot delta timestamps into the generations would be hard). I\u0027d prefer it if we can keep delta-timestamp resolution in the tokenization phase.\n\nI tried this on aosp/1235210 - tests seem to pass (also in chromium [1]), but I\u0027m not sure if we really have thorough coverage for this feature? 😊\n\n[1] https://chromium-review.googlesource.com/c/chromium/src/+/2056943",
+      "parentUuid": "43480f11_3bb7d27e",
+      "revId": "83f13192c61894b7e8bd904073ddebacbfc7c905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
