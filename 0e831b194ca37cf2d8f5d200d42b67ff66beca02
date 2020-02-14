@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b55fb408_d8a94a6e",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T14:50:07Z",
+      "side": 1,
+      "message": "nit: reflow / whitespace is broken here 😊",
+      "range": {
+        "startLine": 130,
+        "startChar": 70,
+        "endLine": 130,
+        "endChar": 71
+      },
+      "revId": "0e831b194ca37cf2d8f5d200d42b67ff66beca02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
