@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "175d2eb3_927d9a72",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-14T14:19:56Z",
+      "side": 1,
+      "message": "nit: ../common/state to match rest",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "8d29e2c2a81622d85762085222bc671069a5a80f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
