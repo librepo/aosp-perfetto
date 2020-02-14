@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b54a8e2c_2840c65d",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-14T10:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51b212e_1081b87c",
+      "range": {
+        "startLine": 37,
+        "startChar": 56,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e85fcb1_32cd6eec",
         "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1b97ccf_bef1f01c",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-14T10:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e85fcb1_32cd6eec",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d43af03c_c07732b2",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-14T10:50:38Z",
+      "side": 1,
+      "message": "Done.\n\nAlthough it then feels we shouldn\u0027t have a Status(const char*) ctor then? What is that for?",
+      "parentUuid": "2b190fa0_59429e7d",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0db40145_34dd89dc",
         "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
         "patchSetId": 11
@@ -82,6 +154,30 @@
       "writtenOn": "2020-02-14T10:31:49Z",
       "side": 1,
       "message": "nit: base::ArraySize",
+      "range": {
+        "startLine": 170,
+        "startChar": 21,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42384575_a26a989b",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-14T10:50:38Z",
+      "side": 1,
+      "message": "I\u0027d argue in this case I want really sizeof. Even if name was accidentally of a different type, what matters for N-variants of stdio is the byte size (it\u0027s the same, it\u0027s a 1 byte array).",
+      "parentUuid": "0db40145_34dd89dc",
       "range": {
         "startLine": 170,
         "startChar": 21,
