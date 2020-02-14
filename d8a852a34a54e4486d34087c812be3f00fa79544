@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "3d85a97a_439301fa",
+        "filename": "test/trace_processor/index",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-14T17:49:03Z",
+      "side": 1,
+      "message": "Done, LOL so that explains it I used the config \u0026 metadata one as an example but the add_tp_diff_test wanted the textproto in the parent directory.",
+      "parentUuid": "41d1cdad_4dfa967c",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "d8a852a34a54e4486d34087c812be3f00fa79544",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46fcb785_6df44bf1",
+        "filename": "test/trace_processor/index",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-14T17:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eef558f_36e1d7e0",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 96
+      },
+      "revId": "d8a852a34a54e4486d34087c812be3f00fa79544",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "750a9fed_568b1895",
         "filename": "test/trigger_packet_trace.textproto",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "d8a852a34a54e4486d34087c812be3f00fa79544",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571fb8d2_45dcd3a4",
+        "filename": "test/trigger_packet_trace.textproto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-14T17:49:03Z",
+      "side": 1,
+      "message": "tools/add_tp_diff_test expects it to be in this directory by default, but I don\u0027t mind moving it 😊",
+      "parentUuid": "750a9fed_568b1895",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "d8a852a34a54e4486d34087c812be3f00fa79544",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
