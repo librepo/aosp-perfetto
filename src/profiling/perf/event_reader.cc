@@ -16,6 +16,7 @@
 
 #include "src/profiling/perf/event_reader.h"
 
+#include <inttypes.h>
 #include <linux/perf_event.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
@@ -298,7 +299,7 @@ ParsedSample EventReader::ParseSampleRecord(uint32_t cpu,
 
   if (cfg->sample_type &
       (~uint64_t(PERF_SAMPLE_TID | PERF_SAMPLE_TIME | PERF_SAMPLE_STACK_USER |
-                 PERF_SAMPLE_REGS_USER))) {
+                 PERF_SAMPLE_REGS_USER | PERF_SAMPLE_RAW))) {
     PERFETTO_FATAL("Unsupported sampling option");
   }
 
@@ -320,10 +321,32 @@ ParsedSample EventReader::ParseSampleRecord(uint32_t cpu,
     parse_pos = ReadValue(&tid, parse_pos);
     sample.pid = static_cast<pid_t>(pid);
     sample.tid = static_cast<pid_t>(tid);
+
+    PERFETTO_LOG("pid: %d, tid: %d", sample.pid, sample.tid);
   }
 
   if (cfg->sample_type & PERF_SAMPLE_TIME) {
     parse_pos = ReadValue(&sample.timestamp, parse_pos);
+    PERFETTO_LOG("ts: [%" PRIu64 "]", sample.timestamp);
+  }
+
+  if (cfg->sample_type & PERF_SAMPLE_RAW) {
+    uint32_t sz = 0;
+    parse_pos = ReadValue(&sz, parse_pos);
+    PERFETTO_LOG("raw sz: %" PRIu32, sz);
+
+    // according to docs, payload might be smaller, as the kernel 0-pads it to
+    // 64 bit alignment (the size field is 4 bytes).
+
+    // common fields are included (unlike in tracepoint bpf iirc)
+
+    PERFETTO_CHECK(sz % 4 == 0);
+    for (uint32_t i = 0; i < sz; i += 4) {
+      PERFETTO_LOG("raw[%" PRIu32 "]: 0x[%" PRIx32 "]", i,
+                   *reinterpret_cast<const uint32_t*>(parse_pos + i));
+    }
+
+    parse_pos += sz;
   }
 
   if (cfg->sample_type & PERF_SAMPLE_REGS_USER) {
@@ -334,7 +357,7 @@ ParsedSample EventReader::ParseSampleRecord(uint32_t cpu,
   if (cfg->sample_type & PERF_SAMPLE_STACK_USER) {
     uint64_t max_stack_size;  // the requested size
     parse_pos = ReadValue(&max_stack_size, parse_pos);
-    PERFETTO_DLOG("max_stack_size: %" PRIu64 "", max_stack_size);
+    PERFETTO_LOG("max_stack_size: %" PRIu64 "", max_stack_size);
 
     const char* stack_start = parse_pos;
     parse_pos += max_stack_size;  // skip to dyn_size
@@ -344,7 +367,7 @@ ParsedSample EventReader::ParseSampleRecord(uint32_t cpu,
     if (max_stack_size > 0) {
       uint64_t filled_stack_size;
       parse_pos = ReadValue(&filled_stack_size, parse_pos);
-      PERFETTO_DLOG("filled_stack_size: %" PRIu64 "", filled_stack_size);
+      PERFETTO_LOG("filled_stack_size: %" PRIu64 "", filled_stack_size);
 
       // copy stack bytes into a vector
       size_t payload_sz = static_cast<size_t>(filled_stack_size);

@@ -65,18 +65,28 @@ class EventConfig {
 
     pe.disabled = false;
 
-    // Ask the kernel to sample at a given frequency.
-    pe.type = PERF_TYPE_SOFTWARE;
-    pe.config = PERF_COUNT_SW_CPU_CLOCK;
+    pe.type = PERF_TYPE_TRACEPOINT;
+    // HACK: local machine only:
+    pe.config = 116;  // exceptions/page_fault_user
+    // pe.config = 316; // sched/sched_switch
+
     pe.freq = true;
     pe.sample_freq = (cfg.sampling_frequency() > 0) ? cfg.sampling_frequency()
                                                     : kDefaultSamplingFrequency;
 
-    pe.sample_type = PERF_SAMPLE_TID | PERF_SAMPLE_TIME |
-                     PERF_SAMPLE_STACK_USER | PERF_SAMPLE_REGS_USER;
-    // PERF_SAMPLE_TIME:
-    pe.clockid = CLOCK_BOOTTIME;
-    pe.use_clockid = true;
+    // TODO: PERF_SAMPLE_TIME works, but you can't set |use_clockid| or it
+    // EINVALs. Probably a conservative assumption in that the kernel can't
+    // choose an arbitrary clock source from within a tracepoint sampling
+    // context. But otherwise should default to logging the ftrace clock? Check
+    // kernel sources.
+
+    pe.sample_type = PERF_SAMPLE_TID | PERF_SAMPLE_STACK_USER |
+                     PERF_SAMPLE_REGS_USER | PERF_SAMPLE_TIME | PERF_SAMPLE_RAW;
+
+    // // PERF_SAMPLE_TIME:
+    // pe.clockid = CLOCK_BOOTTIME;
+    // pe.use_clockid = true;
+
     // PERF_SAMPLE_STACK_USER:
     // Needs to be < ((u16)(~0u)), and have bottom 8 bits clear.
     pe.sample_stack_user = (1u << 15);
