@@ -69,6 +69,30 @@
       "revId": "e59b230f9e8ed60d82671a60b6bb8a85307f436e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2771a2_0cf85d8f",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T10:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "596d2a87_a7d7072a",
+      "range": {
+        "startLine": 399,
+        "startChar": 21,
+        "endLine": 399,
+        "endChar": 44
+      },
+      "revId": "e59b230f9e8ed60d82671a60b6bb8a85307f436e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
