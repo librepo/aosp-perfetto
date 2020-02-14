@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88977786_5e5c5ca8",
+        "filename": "src/trace_processor/importers/proto/profile_packet_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-02-14T19:37:06Z",
+      "side": 1,
+      "message": "probably {} here since the for() statement covers two lines?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "7a3b7828a79b7305d2093f4f7972c469c992a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f6eeea8_21740bc4",
+        "filename": "src/trace_processor/importers/proto/profile_packet_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-02-14T19:37:06Z",
+      "side": 1,
+      "message": "nit: explicit",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "7a3b7828a79b7305d2093f4f7972c469c992a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
