@@ -1209,6 +1209,15 @@ cc_defaults {
   },
 }
 
+// GN: //gn:gen_git_revision
+genrule {
+  name: "perfetto_gn_gen_git_revision",
+  cmd: "$(location gn/gen_version.py) --out=$(out)",
+  tool_files: [
+    "gn/gen_version.py",
+  ],
+}
+
 // GN: //include/perfetto/base:base
 filegroup {
   name: "perfetto_include_perfetto_base_base",
@@ -5480,6 +5489,7 @@ filegroup {
     "src/base/time.cc",
     "src/base/unix_task_runner.cc",
     "src/base/uuid.cc",
+    "src/base/version.cc",
     "src/base/virtual_destructors.cc",
     "src/base/waitable_event.cc",
     "src/base/watchdog_posix.cc",

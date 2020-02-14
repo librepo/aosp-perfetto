@@ -20,7 +20,10 @@ import("../../gn/wasm.gni")
 enable_stack_trace = is_debug && perfetto_build_standalone && !is_wasm
 
 source_set("base") {
-  deps = [ "../../gn:default_deps" ]
+  deps = [
+    "../../gn:default_deps",
+    "../../gn:gen_git_revision($default_toolchain)",
+  ]
   public_deps = [
     "../../include/perfetto/base",
     "../../include/perfetto/ext/base",
@@ -35,6 +38,7 @@ source_set("base") {
     "string_view.cc",
     "thread_checker.cc",
     "time.cc",
+    "version.cc",
     "uuid.cc",
     "virtual_destructors.cc",
     "waitable_event.cc",

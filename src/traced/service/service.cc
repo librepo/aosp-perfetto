@@ -18,17 +18,12 @@
 #include <stdio.h>
 
 #include "perfetto/ext/base/unix_task_runner.h"
+#include "perfetto/ext/base/version.h"
 #include "perfetto/ext/base/watchdog.h"
 #include "perfetto/ext/traced/traced.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 #include "perfetto/ext/tracing/ipc/service_ipc_host.h"
 #include "src/traced/service/builtin_producer.h"
-
-#if PERFETTO_BUILDFLAG(PERFETTO_VERSION_GEN)
-#include "perfetto_version.gen.h"
-#else
-#define PERFETTO_GET_GIT_REVISION() "unknown"
-#endif
 
 namespace perfetto {
 
@@ -48,7 +43,7 @@ int __attribute__((visibility("default"))) ServiceMain(int argc, char** argv) {
       break;
     switch (option) {
       case OPT_VERSION:
-        printf("%s\n", PERFETTO_GET_GIT_REVISION());
+        printf("%s\n", base::GetVersionString());
         return 0;
       default:
         PERFETTO_ELOG("Usage: %s [--version]", argv[0]);
