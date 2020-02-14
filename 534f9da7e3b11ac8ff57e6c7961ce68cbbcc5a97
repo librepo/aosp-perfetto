@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf447f3a_00b8c83d",
+        "filename": "src/tracing/ipc/posix_shared_memory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-14T15:03:01Z",
+      "side": 1,
+      "message": "optional: might be slightly simpler to have the entire \"if (!fd)\" be under out-of-tree builds, and let the in-tree codepath blow up on the PERFETTO_CHECK(fd) immediately below. (can move the comment as you see fit).\n\ntangent: as-is, the \"return\" must be dead code, not sure if the compiler will complain.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "534f9da7e3b11ac8ff57e6c7961ce68cbbcc5a97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
