@@ -3357,11 +3357,13 @@ std::array<MessageDescriptor, 334> descriptors{{
     },
     {
         "rss_stat",
-        2,
+        4,
         {
             {},
             {"member", ProtoSchemaType::kInt32},
             {"size", ProtoSchemaType::kInt64},
+            {"curr", ProtoSchemaType::kUint32},
+            {"mm_id", ProtoSchemaType::kUint32},
         },
     },
     {
