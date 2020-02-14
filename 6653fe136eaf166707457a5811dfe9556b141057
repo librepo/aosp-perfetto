@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a4aa80b_333f7487",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T14:17:44Z",
+      "side": 1,
+      "message": "Ack - other modules don\u0027t do this, let\u0027s be consistent (happy to add braces, but then everywhere :))",
+      "parentUuid": "561d9af6_3e5e841b",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 55,
+        "endChar": 80
+      },
+      "revId": "6653fe136eaf166707457a5811dfe9556b141057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22c935fc_5c532bb6",
         "filename": "src/trace_processor/importers/proto/profile_module.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9641f5ec_dd4faece",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T14:17:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22c935fc_5c532bb6",
+      "range": {
+        "startLine": 64,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 13
+      },
+      "revId": "6653fe136eaf166707457a5811dfe9556b141057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5190c5fa_a14f8807",
         "filename": "src/trace_processor/importers/proto/profile_module.cc",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "6653fe136eaf166707457a5811dfe9556b141057",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77821b2c_4336f1cd",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T14:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5190c5fa_a14f8807",
+      "range": {
+        "startLine": 88,
+        "startChar": 67,
+        "endLine": 88,
+        "endChar": 68
+      },
+      "revId": "6653fe136eaf166707457a5811dfe9556b141057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
