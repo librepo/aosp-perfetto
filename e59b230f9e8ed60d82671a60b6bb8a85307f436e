@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5fc6bc1f_1a024092",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T10:41:59Z",
+      "side": 1,
+      "message": "Yes the GzipTracerParser uses ForwardingTraceParser internally so we should end up back in the systrace/proto codepaths as appropriate.",
+      "parentUuid": "e8edc03d_7cd15bc2",
+      "range": {
+        "startLine": 139,
+        "startChar": 26,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "e59b230f9e8ed60d82671a60b6bb8a85307f436e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "596d2a87_a7d7072a",
         "filename": "src/trace_processor/process_tracker.cc",
         "patchSetId": 2
