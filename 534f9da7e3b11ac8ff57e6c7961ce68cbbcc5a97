@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b3f6d27_3f51cdd3",
+        "filename": "src/tracing/ipc/posix_shared_memory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T16:16:55Z",
+      "side": 1,
+      "message": "It doesn\u0027t complain, I think it doesn\u0027t realize that PERFETTO_FATAL will crash :) But good point, moved this around.",
+      "parentUuid": "bf447f3a_00b8c83d",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "534f9da7e3b11ac8ff57e6c7961ce68cbbcc5a97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac34f6cf_3f8719ea",
         "filename": "src/tracing/ipc/posix_shared_memory.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "534f9da7e3b11ac8ff57e6c7961ce68cbbcc5a97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb885d1_f4c004e6",
+        "filename": "src/tracing/ipc/posix_shared_memory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T16:16:55Z",
+      "side": 1,
+      "message": "Doh! 😊",
+      "parentUuid": "ac34f6cf_3f8719ea",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "534f9da7e3b11ac8ff57e6c7961ce68cbbcc5a97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
