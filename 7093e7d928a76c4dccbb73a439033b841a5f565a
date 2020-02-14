@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a51b212e_1081b87c",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T10:31:49Z",
+      "side": 1,
+      "message": "nit: call",
+      "range": {
+        "startLine": 37,
+        "startChar": 56,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e85fcb1_32cd6eec",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T10:31:49Z",
+      "side": 1,
+      "message": "nit: ErrStatus for consistency and clarity",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b190fa0_59429e7d",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T10:31:49Z",
+      "side": 1,
+      "message": "nit: ErrStatus for consistency and clarity",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0db40145_34dd89dc",
+        "filename": "src/trace_processor/importers/ninja/ninja_log_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T10:31:49Z",
+      "side": 1,
+      "message": "nit: base::ArraySize",
+      "range": {
+        "startLine": 170,
+        "startChar": 21,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "7093e7d928a76c4dccbb73a439033b841a5f565a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
