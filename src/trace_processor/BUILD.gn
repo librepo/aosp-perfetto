@@ -293,10 +293,8 @@ if (enable_perfetto_trace_processor_sqlite) {
       "read_trace.cc",
       "sql_stats_table.cc",
       "sql_stats_table.h",
-      "sqlite_experimental_counter_dur_table.cc",
-      "sqlite_experimental_counter_dur_table.h",
-      "sqlite_experimental_flamegraph_table.cc",
-      "sqlite_experimental_flamegraph_table.h",
+      "sqlite_dynamic_tables.cc",
+      "sqlite_dynamic_tables.h",
       "sqlite_raw_table.cc",
       "sqlite_raw_table.h",
       "stats_table.cc",
@@ -401,7 +399,7 @@ perfetto_unittest_source_set("unittests") {
   ]
 
   if (enable_perfetto_trace_processor_sqlite) {
-    sources += [ "sqlite_experimental_counter_dur_table_unittest.cc" ]
+    # sources += [ "sqlite_experimental_counter_dur_table_unittest.cc" ]
     deps += [
       ":lib",
       "../../gn:sqlite",
