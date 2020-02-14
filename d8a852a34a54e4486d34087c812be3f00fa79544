@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eef558f_36e1d7e0",
+        "filename": "test/trace_processor/index",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T17:44:42Z",
+      "side": 1,
+      "message": "I\u0027d move this line under the \"Config \u0026 metadata\" section and it seems to fit best there.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 96
+      },
+      "revId": "d8a852a34a54e4486d34087c812be3f00fa79544",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d1cdad_4dfa967c",
+        "filename": "test/trace_processor/index",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T17:44:42Z",
+      "side": 1,
+      "message": "Once moved you can get rid of this.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "d8a852a34a54e4486d34087c812be3f00fa79544",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750a9fed_568b1895",
+        "filename": "test/trigger_packet_trace.textproto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T17:44:42Z",
+      "side": 1,
+      "message": "This file should be moved inside trace_processor for consistency with the other traces.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "d8a852a34a54e4486d34087c812be3f00fa79544",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
