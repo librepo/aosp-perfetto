@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<MessageDescriptor, 334> descriptors{{
+std::array<MessageDescriptor, 335> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -3357,11 +3357,13 @@ std::array<MessageDescriptor, 334> descriptors{{
     },
     {
         "rss_stat",
-        2,
+        4,
         {
             {},
             {"member", ProtoSchemaType::kInt32},
             {"size", ProtoSchemaType::kInt64},
+            {"curr", ProtoSchemaType::kUint32},
+            {"mm_id", ProtoSchemaType::kUint32},
         },
     },
     {
@@ -3563,6 +3565,16 @@ std::array<MessageDescriptor, 334> descriptors{{
             {"trace_type", ProtoSchemaType::kUint32},
             {"value", ProtoSchemaType::kInt32},
             {"trace_begin", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "gpu_mem_total",
+        3,
+        {
+            {},
+            {"gpu_id", ProtoSchemaType::kUint32},
+            {"pid", ProtoSchemaType::kUint32},
+            {"size", ProtoSchemaType::kUint64},
         },
     },
 }};
