@@ -16,6 +16,24 @@
       "revId": "01d259115bb13f1d7571add81d5511e00da14588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60df6d1_84b77673",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-14T13:25:35Z",
+      "side": 1,
+      "message": "Reworked by splitting reference timestamp resolution off other parsing logic. PTAL",
+      "parentUuid": "dc082860_7c002996",
+      "revId": "01d259115bb13f1d7571add81d5511e00da14588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
