@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "561d9af6_3e5e841b",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T13:35:12Z",
+      "side": 1,
+      "message": "nit: braces around this",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 55,
+        "endChar": 80
+      },
+      "revId": "6653fe136eaf166707457a5811dfe9556b141057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c935fc_5c532bb6",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T13:35:12Z",
+      "side": 1,
+      "message": "nit: braces around this",
+      "range": {
+        "startLine": 64,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 13
+      },
+      "revId": "6653fe136eaf166707457a5811dfe9556b141057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5190c5fa_a14f8807",
+        "filename": "src/trace_processor/importers/proto/profile_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-14T13:35:12Z",
+      "side": 1,
+      "message": "nit: add a parameter comment indicating this was the delta - had to look up the function signature to figure out what was going on here.",
+      "range": {
+        "startLine": 88,
+        "startChar": 67,
+        "endLine": 88,
+        "endChar": 68
+      },
+      "revId": "6653fe136eaf166707457a5811dfe9556b141057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
