@@ -282,10 +282,35 @@ class HelpPanningNotification implements m.ClassComponent {
   }
 }
 
+class SignInWidget implements m.ClassComponent {
+  view() {
+    const gdrive = globals.gdrive;
+    const user = gdrive.signedInUser;
+    const clazz = user ? '.signed-in' : '.signed-out';
+    const title = user ? 'Sign out' : 'Sign in';
+    let div;
+    if (user) {
+      div = m(`img[src=${user.getImageUrl()}]`);
+    } else {
+      div = m('i.material-icons', 'account_circle');
+    }
+    return m(
+        '.identity',
+        m(`a[href=#][title="${title}"].${clazz}`,
+          {
+            onclick: () => {
+              user ? gdrive.signOut() : gdrive.signIn();
+            }
+          },
+          div));
+  }
+}
+
 export class Topbar implements m.ClassComponent {
   view() {
     return m(
         '.topbar',
+        m(SignInWidget),
         globals.frontendLocalState.newVersionAvailable ?
             m(NewVersionNotification) :
             m(Omnibox),

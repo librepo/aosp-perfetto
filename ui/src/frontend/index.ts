@@ -41,7 +41,6 @@ import {
 } from './globals';
 import {HomePage} from './home_page';
 import {openBufferWithLegacyTraceViewer} from './legacy_trace_viewer';
-import {postMessageHandler} from './post_message_handler';
 import {RecordPage, updateAvailableAdbDevices} from './record_page';
 import {Router} from './router';
 import {CheckHttpRpcConnection} from './rpc_http_dialog';
@@ -295,7 +294,7 @@ function main() {
       m.render(main, m(router.resolve(globals.state.route)));
 
   // Add support for opening traces from postMessage().
-  window.addEventListener('message', postMessageHandler, {passive: true});
+  // window.addEventListener('message', postMessageHandler, {passive: true});
 
   // Put these variables in the global scope for better debugging.
   (window as {} as {m: {}}).m = m;

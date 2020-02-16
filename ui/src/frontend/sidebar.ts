@@ -604,6 +604,7 @@ const SidebarFooter: m.Component = {
             'assessment')),
         m(EngineRPCWidget),
         m(ServiceWorkerWidget),
+        m('.g-signin2', {'data-onsuccess': 'foo'}),
     );
   }
 };

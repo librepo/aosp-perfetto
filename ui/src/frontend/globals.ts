@@ -19,6 +19,7 @@ import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, createEmptyState, State} from '../common/state';
 
 import {FrontendLocalState} from './frontend_local_state';
+import {GDrive} from './gdrive';
 import {RafScheduler} from './raf_scheduler';
 import {ServiceWorkerController} from './service_worker_controller';
 
@@ -89,6 +90,7 @@ class Globals {
   private _frontendLocalState?: FrontendLocalState = undefined;
   private _rafScheduler?: RafScheduler = undefined;
   private _serviceWorkerController?: ServiceWorkerController = undefined;
+  private _gdrive?: GDrive = undefined;
 
   // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
   private _trackDataStore?: TrackDataStore = undefined;
@@ -131,6 +133,7 @@ class Globals {
     this._frontendLocalState = new FrontendLocalState();
     this._rafScheduler = new RafScheduler();
     this._serviceWorkerController = new ServiceWorkerController();
+    this._gdrive = new GDrive();
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
     this._trackDataStore = new Map<string, {}>();
@@ -164,6 +167,10 @@ class Globals {
 
   get serviceWorkerController() {
     return assertExists(this._serviceWorkerController);
+  }
+
+  get gdrive() {
+    return assertExists(this._gdrive);
   }
 
   // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
@@ -271,6 +278,7 @@ class Globals {
     this._state = undefined;
     this._frontendLocalState = undefined;
     this._rafScheduler = undefined;
+    this._gdrive = undefined;
     this._serviceWorkerController = undefined;
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
