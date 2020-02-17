@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6106302_d6adc6ce",
+        "filename": "src/trace_processor/analysis/describe_slice.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "statusor + optional this seems way too much, can you pick just one?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac57eb46_bfb820a0",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "i\u0027m still a bit confused by this, when should we return SQLITE_CONSTRAINT then?\nthe fact that this sneakily turns innto SQLITE_ok seems quite subtle andd prone to cause headaches in future, but don\u0027t know if there\u0027s a better way tbh.",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78aebf2d_015ef3f3",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "s/in/is ?",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 261,
+        "endChar": 11
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe191b1_07a66174",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "is this more like a kInvalidsomething?",
+      "range": {
+        "startLine": 343,
+        "startChar": 23,
+        "endLine": 343,
+        "endChar": 52
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d8bc78_caae1009",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "nit: DST? T really seems a template arg.",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c39154_7c078069",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "how come these are not in a class each? they are harder to find this way",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d384d7d_c01920d4",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "+expplicit",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 24
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e32b7a3_2183a2f8",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "no inline virtual functions (doesn\u0027t this fail with -Wno-weak-vtables? I\u0027m surprised)\nsame below",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5744dba2_c815ab44",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "either +const or \u003dnullptr",
+      "range": {
+        "startLine": 132,
+        "startChar": 23,
+        "endLine": 132,
+        "endChar": 25
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5230924f_bcf69ce1",
+        "filename": "src/trace_processor/tables/dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "why this is moved? TBH made more sense in heap profiler tables.h\n\nI am not sure I am a huge fan of \"dynamic_tables\" as a concept, seems a bit of an arbitrary grouping",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e6f78c_ba785f4a",
+        "filename": "src/trace_processor/tables/dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-17T20:09:04Z",
+      "side": 1,
+      "message": "I think this comment doesn\u0027t apply here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
