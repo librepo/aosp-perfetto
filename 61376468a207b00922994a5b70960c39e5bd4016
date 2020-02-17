@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a26af44_7d4a718d",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-17T14:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89cdb5a0_2a6ef984",
+      "range": {
+        "startLine": 402,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 72
+      },
+      "revId": "61376468a207b00922994a5b70960c39e5bd4016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad3d3d58_5b3fbe93",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "61376468a207b00922994a5b70960c39e5bd4016",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6913ad9b_1422fbcd",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-17T14:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3d3d58_5b3fbe93",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "61376468a207b00922994a5b70960c39e5bd4016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d34dfcac_9e4f8210",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-17T14:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f2c0025_90a44368",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "61376468a207b00922994a5b70960c39e5bd4016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d4daef2_834c1eb1",
         "filename": "src/trace_processor/sqlite_dynamic_tables.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "61376468a207b00922994a5b70960c39e5bd4016",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7185728_f6fd18b1",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-17T14:55:00Z",
+      "side": 1,
+      "message": "No - we leave it like that and let the metrics/UI decide what to do about the last even on each track.",
+      "parentUuid": "0d4daef2_834c1eb1",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "61376468a207b00922994a5b70960c39e5bd4016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

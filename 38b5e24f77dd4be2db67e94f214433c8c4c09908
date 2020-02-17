@@ -16,6 +16,24 @@
       "revId": "38b5e24f77dd4be2db67e94f214433c8c4c09908",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9241f4_ce5dcb7e",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-17T14:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb413c0_aed36b72",
+      "revId": "38b5e24f77dd4be2db67e94f214433c8c4c09908",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
