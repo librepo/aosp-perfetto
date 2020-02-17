@@ -158,7 +158,7 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   size_t num_pages() const { return shmem_abi_.num_pages(); }
 
   base::WeakPtr<SharedMemoryArbiterImpl> GetWeakPtr() const {
-    return weak_ptr_factory_.GetWeakPtr();
+    return weak_ptr_factory_->GetWeakPtr();
   }
 
  private:
@@ -248,8 +248,10 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
 
   // --- End lock-protected members ---
 
-  // Keep at the end.
-  base::WeakPtrFactory<SharedMemoryArbiterImpl> weak_ptr_factory_;
+  // Keep at the end. Initialized when the arbiter is bound to a task runner and
+  // only accessed after.
+  std::unique_ptr<base::WeakPtrFactory<SharedMemoryArbiterImpl>>
+      weak_ptr_factory_;
 };
 
 }  // namespace perfetto

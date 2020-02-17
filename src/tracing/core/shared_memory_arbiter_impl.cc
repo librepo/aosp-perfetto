@@ -88,7 +88,10 @@ SharedMemoryArbiterImpl::SharedMemoryArbiterImpl(
       shmem_abi_(reinterpret_cast<uint8_t*>(start), size, page_size),
       active_writer_ids_(kMaxWriterID),
       fully_bound_(initially_bound_),
-      weak_ptr_factory_(this) {}
+      weak_ptr_factory_(
+          initially_bound_
+              ? new base::WeakPtrFactory<SharedMemoryArbiterImpl>(this)
+              : nullptr) {}
 
 Chunk SharedMemoryArbiterImpl::GetNewChunk(
     const SharedMemoryABI::ChunkHeader& header,
@@ -257,12 +260,13 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
 
     if (!commit_data_req_) {
       commit_data_req_.reset(new CommitDataRequest());
-      weak_this = weak_ptr_factory_.GetWeakPtr();
 
       // Flushing the commit is only supported while we're |fully_bound_|. If we
       // aren't, we'll flush when |fully_bound_| is updated.
-      if (fully_bound_)
+      if (fully_bound_) {
+        weak_this = weak_ptr_factory_->GetWeakPtr();
         task_runner_to_post_callback_on = task_runner_;
+      }
     }
 
     // If a valid chunk is specified, return it and attach it to the request.
@@ -351,7 +355,7 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
       // valid after unlocking, because |task_runner_| is never reset.
       scoped_lock.unlock();
 
-      auto weak_this = weak_ptr_factory_.GetWeakPtr();
+      auto weak_this = weak_ptr_factory_->GetWeakPtr();
       task_runner->PostTask([weak_this, callback] {
         if (weak_this)
           weak_this->FlushPendingCommitDataRequests(std::move(callback));
@@ -413,10 +417,16 @@ void SharedMemoryArbiterImpl::BindToProducerEndpoint(
   {
     std::lock_guard<std::mutex> scoped_lock(lock_);
     PERFETTO_CHECK(!fully_bound_);
-    PERFETTO_CHECK(!producer_endpoint_ && !task_runner_);
+    PERFETTO_CHECK(!producer_endpoint_ && !task_runner_ && !weak_ptr_factory_);
 
     producer_endpoint_ = producer_endpoint;
     task_runner_ = task_runner;
+
+    // Now that we're bound to a task runner, also initialize the
+    // WeakPtrFactory. Because this code runs on the task runner, the factory's
+    // weak pointers will be valid on it.
+    weak_ptr_factory_.reset(
+        new base::WeakPtrFactory<SharedMemoryArbiterImpl>(this));
 
     // All writers registered so far should be startup trace writers, since
     // the producer cannot feasibly know the target buffer for any future
@@ -521,7 +531,7 @@ void SharedMemoryArbiterImpl::BindStartupTraceWriterRegistry(
   // OK to access |task_runner_| without a lock because this method should only
   // be called if |task_runner_| was set during construction.
   if (!task_runner_->RunsTasksOnCurrentThread()) {
-    auto weak_this = weak_ptr_factory_.GetWeakPtr();
+    auto weak_this = weak_ptr_factory_->GetWeakPtr();
     auto* raw_reg = registry.release();
     task_runner_->PostTask([weak_this, raw_reg, target_buffer]() {
       std::unique_ptr<StartupTraceWriterRegistry> owned_reg(raw_reg);
@@ -586,7 +596,7 @@ void SharedMemoryArbiterImpl::NotifyFlushComplete(FlushRequestID req_id) {
   // We shouldn't post tasks while locked. |task_runner_to_commit_on|
   // remains valid after unlocking, because |task_runner_| is never reset.
   if (task_runner_to_commit_on) {
-    auto weak_this = weak_ptr_factory_.GetWeakPtr();
+    auto weak_this = weak_ptr_factory_->GetWeakPtr();
     task_runner_to_commit_on->PostTask([weak_this] {
       if (weak_this)
         weak_this->FlushPendingCommitDataRequests();
@@ -637,7 +647,7 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
   // We shouldn't post tasks while locked. |task_runner_to_register_on|
   // remains valid after unlocking, because |task_runner_| is never reset.
   if (task_runner_to_register_on) {
-    auto weak_this = weak_ptr_factory_.GetWeakPtr();
+    auto weak_this = weak_ptr_factory_->GetWeakPtr();
     task_runner_to_register_on->PostTask([weak_this, id, target_buffer] {
       if (weak_this)
         weak_this->producer_endpoint_->RegisterTraceWriter(id, target_buffer);
@@ -666,7 +676,7 @@ void SharedMemoryArbiterImpl::ReleaseWriterID(WriterID id) {
 
   // We shouldn't post tasks while locked. |task_runner| remains valid after
   // unlocking, because |task_runner_| is never reset.
-  auto weak_this = weak_ptr_factory_.GetWeakPtr();
+  auto weak_this = weak_ptr_factory_->GetWeakPtr();
   task_runner->PostTask([weak_this, id] {
     if (weak_this)
       weak_this->producer_endpoint_->UnregisterTraceWriter(id);
