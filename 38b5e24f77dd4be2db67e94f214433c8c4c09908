@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb413c0_aed36b72",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-17T12:40:01Z",
+      "side": 1,
+      "message": "nit:",
+      "revId": "38b5e24f77dd4be2db67e94f214433c8c4c09908",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

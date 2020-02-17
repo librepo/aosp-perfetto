@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89cdb5a0_2a6ef984",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-17T12:40:01Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 402,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 72
+      },
+      "revId": "61376468a207b00922994a5b70960c39e5bd4016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3d3d58_5b3fbe93",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-17T12:40:01Z",
+      "side": 1,
+      "message": "nit: line wrapping is off",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "61376468a207b00922994a5b70960c39e5bd4016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2c0025_90a44368",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-17T12:40:01Z",
+      "side": 1,
+      "message": "nit: mark",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "61376468a207b00922994a5b70960c39e5bd4016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4daef2_834c1eb1",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-17T12:40:01Z",
+      "side": 1,
+      "message": "Do you need to do some clean up on the remaining -1s here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "61376468a207b00922994a5b70960c39e5bd4016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
