@@ -105,6 +105,33 @@ class ExperimentalFlamegraphGenerator
   TraceProcessorContext* context_;
 };
 
+class DescribeSliceGenerator : public DbSqliteTable::DynamicTableGenerator {
+ public:
+  struct InputValues {
+    uint32_t slice_id_value;
+  };
+
+  DescribeSliceGenerator(TraceProcessorContext* context);
+  virtual ~DescribeSliceGenerator() override;
+
+  Table::Schema CreateSchema() override {
+    return tables::DescribeSliceTable::Schema();
+  }
+
+  std::string TableName() override { return "describe_slice"; }
+
+  uint32_t EstimateRowCount() override { return 1; }
+
+  util::Status ValidateConstraints(const QueryConstraints&) override;
+
+  Table* ComputeTable(const std::vector<Constraint>& cs,
+                      const std::vector<Order>& ob) override;
+
+ private:
+  std::unique_ptr<tables::DescribeSliceTable> table_;
+  TraceProcessorContext* context_;
+};
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
