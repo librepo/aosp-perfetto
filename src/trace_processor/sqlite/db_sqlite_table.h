@@ -69,7 +69,7 @@ class DbSqliteTable : public SqliteTable {
     // object. The pointer should not be freed until a successive call to
     // |ComputeTable|.
     virtual Table* ComputeTable(const std::vector<Constraint>& cs,
-                                const std::vector<Order>& ob);
+                                const std::vector<Order>& ob) = 0;
   };
 
   class Cursor : public SqliteTable::Cursor {
