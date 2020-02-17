@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/sqlite_dynamic_tables.h"
 
+#include "src/trace_processor/analysis/describe_slice.h"
 #include "src/trace_processor/heap_profile_tracker.h"
 #include "src/trace_processor/importers/proto/heap_graph_tracker.h"
 #include "src/trace_processor/trace_processor_context.h"
@@ -25,7 +26,7 @@ namespace trace_processor {
 
 namespace {
 
-ExperimentalFlamegraphGenerator::InputValues GetInputValues(
+ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
     const std::vector<Constraint>& cs) {
   using T = tables::ExperimentalFlamegraphNodesTable;
 
@@ -58,6 +59,25 @@ ExperimentalFlamegraphGenerator::InputValues GetInputValues(
   std::string profile_type = profile_type_it->value.AsString();
 
   return ExperimentalFlamegraphGenerator::InputValues{ts, upid, profile_type};
+}
+
+DescribeSliceGenerator::InputValues GetDescribeSliceInputValues(
+    const std::vector<Constraint>& cs) {
+  using T = tables::DescribeSliceTable;
+
+  auto slice_id_fn = [](const Constraint& c) {
+    return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::slice_id) &&
+           c.op == FilterOp::kEq;
+  };
+  auto slice_id_it = std::find_if(cs.begin(), cs.end(), slice_id_fn);
+
+  // We should always have valid iterators here because BestIndex should only
+  // allow the constraint set to be chosen when we have an equality constraint
+  // on both ts and upid.
+  PERFETTO_CHECK(slice_id_it != cs.end());
+
+  uint32_t slice_id_value = static_cast<uint32_t>(slice_id_it->value.AsLong());
+  return DescribeSliceGenerator::InputValues{slice_id_value};
 }
 
 }  // namespace
@@ -135,7 +155,7 @@ Table* ExperimentalFlamegraphGenerator::ComputeTable(
     const std::vector<Constraint>& cs,
     const std::vector<Order>&) {
   // Get the input column values and compute the flamegraph using them.
-  auto values = GetInputValues(cs);
+  auto values = GetFlamegraphInputValues(cs);
 
   if (values.profile_type == "graph") {
     auto* tracker = HeapGraphTracker::GetOrCreate(context_);
@@ -144,6 +164,54 @@ Table* ExperimentalFlamegraphGenerator::ComputeTable(
   if (values.profile_type == "native") {
     table_ =
         BuildNativeFlamegraph(context_->storage.get(), values.upid, values.ts);
+  }
+  return table_.get();
+}
+
+DescribeSliceGenerator::DescribeSliceGenerator(TraceProcessorContext* context)
+    : context_(context) {}
+
+DescribeSliceGenerator::~DescribeSliceGenerator() = default;
+
+util::Status DescribeSliceGenerator::ValidateConstraints(
+    const QueryConstraints& qc) {
+  using T = tables::DescribeSliceTable;
+
+  const auto& cs = qc.constraints();
+
+  auto slice_id_fn = [](const QueryConstraints::Constraint& c) {
+    return c.column == static_cast<int>(T::ColumnIndex::slice_id) &&
+           c.op == SQLITE_INDEX_CONSTRAINT_EQ;
+  };
+  bool has_slice_id_cs =
+      std::find_if(cs.begin(), cs.end(), slice_id_fn) != cs.end();
+
+  return has_slice_id_cs
+             ? util::OkStatus()
+             : util::ErrStatus("Failed to find required constraints");
+}
+
+Table* DescribeSliceGenerator::ComputeTable(const std::vector<Constraint>& cs,
+                                            const std::vector<Order>&) {
+  auto input = GetDescribeSliceInputValues(cs);
+
+  const auto& slices = context_->storage->slice_table();
+  auto statusor_desc = DescribeSlice(slices, SliceId{input.slice_id_value});
+  if (!statusor_desc.ok())
+    return nullptr;
+
+  auto* pool = context_->storage->mutable_string_pool();
+  table_.reset(new tables::DescribeSliceTable(pool, nullptr));
+
+  auto opt_desc = *statusor_desc;
+  if (opt_desc) {
+    tables::DescribeSliceTable::Row row;
+    row.description = context_->storage->InternString(
+        base::StringView(opt_desc->description));
+    row.doc_link =
+        context_->storage->InternString(base::StringView(opt_desc->doc_link));
+    row.slice_id = input.slice_id_value;
+    table_->Insert(row);
   }
   return table_.get();
 }
