@@ -118,6 +118,30 @@
       "revId": "e3a7dfb427742a42e6db3eb9f2101ae62d888fce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce61e429_7bde47ce",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-18T19:42:25Z",
+      "side": 1,
+      "message": "per the chat, using oneofs now, PTAL. Thanks.",
+      "parentUuid": "6f0bb971_ff38cb2a",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 26
+      },
+      "revId": "e3a7dfb427742a42e6db3eb9f2101ae62d888fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
