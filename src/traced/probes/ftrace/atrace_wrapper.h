@@ -26,6 +26,8 @@ namespace perfetto {
 using RunAtraceFunction =
     std::add_pointer<bool(const std::vector<std::string>& /*args*/)>::type;
 
+bool RunAtraceWithOutput(const std::vector<std::string>& args,
+                         std::string* output);
 bool RunAtrace(const std::vector<std::string>& args);
 void SetRunAtraceForTesting(RunAtraceFunction);
 

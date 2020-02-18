@@ -38,7 +38,7 @@ RunAtraceFunction g_run_atrace_for_testing = nullptr;
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 // Args should include "atrace" for argv[0].
-bool ExecvAtrace(const std::vector<std::string>& args) {
+bool ExecvAtrace(const std::vector<std::string>& args, std::string* output) {
   int status = 1;
 
   std::vector<char*> argv;
@@ -68,7 +68,7 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
       _exit(1);
     }
 
-    if ((dup2(null_fd, STDOUT_FILENO) == -1)) {
+    if ((dup2(STDERR_FILENO, STDOUT_FILENO) == -1)) {
       const char kError[] = "Unable to duplicate stdout fd";
       base::ignore_result(write(*err_pipe.wr, kError, sizeof(kError)));
       _exit(1);
@@ -152,6 +152,9 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
       break;
     }
     error.append(buffer, static_cast<size_t>(count));
+    if (output) {
+      output->append(buffer, static_cast<size_t>(count));
+    }
   }
 
   // Wait until the child process exits fully.
@@ -168,15 +171,21 @@ bool ExecvAtrace(const std::vector<std::string>& args) {
 
 }  // namespace
 
-bool RunAtrace(const std::vector<std::string>& args) {
+bool RunAtraceWithOutput(const std::vector<std::string>& args,
+                         std::string* output) {
   if (g_run_atrace_for_testing)
     return g_run_atrace_for_testing(args);
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  return ExecvAtrace(args);
+  return ExecvAtrace(args, output);
 #else
+  *output = "";
   PERFETTO_LOG("Atrace only supported on Android.");
   return false;
 #endif
+}
+
+bool RunAtrace(const std::vector<std::string>& args) {
+  return RunAtraceWithOutput(args, nullptr);
 }
 
 void SetRunAtraceForTesting(RunAtraceFunction f) {

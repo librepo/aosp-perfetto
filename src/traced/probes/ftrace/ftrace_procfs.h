@@ -20,6 +20,7 @@
 #include <memory>
 #include <set>
 #include <string>
+#include <vector>
 
 #include "perfetto/ext/base/scoped_file.h"
 
@@ -90,6 +91,9 @@ class FtraceProcfs {
 
   // Get all the available clocks.
   std::set<std::string> AvailableClocks();
+
+  // Get all the enabled events.
+  std::vector<std::string> ReadEnabledEvents();
 
   // Open the raw pipe for |cpu|.
   virtual base::ScopedFile OpenPipeForCpu(size_t cpu);
