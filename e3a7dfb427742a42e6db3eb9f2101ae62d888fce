@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbc03892_ae445c3a",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-18T17:59:20Z",
+      "side": 1,
+      "message": "Isn\u0027t the problem in this that for a consumer (that respects normal proto rules) unset is indistinguishable from unknown here?",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 26
+      },
+      "revId": "e3a7dfb427742a42e6db3eb9f2101ae62d888fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
