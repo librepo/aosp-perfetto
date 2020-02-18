@@ -22,6 +22,30 @@
       "revId": "e3a7dfb427742a42e6db3eb9f2101ae62d888fce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c523432e_6594b0d8",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-18T18:19:55Z",
+      "side": 1,
+      "message": "Assuming that the reader is agnostic towards set/unset status of a field (which I agree is a sane assumption), yes, you\u0027re right.\n\nI\u0027m a bit rusty with proto-foo. What do you think is reasonable here, pairing the enum field up with a bool to indicate that it\u0027s valid? Not sure how many cases we\u0027ll want here, so not sure about breaking it into distinct oneof-s.",
+      "parentUuid": "cbc03892_ae445c3a",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 26
+      },
+      "revId": "e3a7dfb427742a42e6db3eb9f2101ae62d888fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
