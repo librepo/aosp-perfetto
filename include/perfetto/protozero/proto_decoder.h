@@ -40,7 +40,7 @@ namespace protozero {
 // (see proto_decoder_fuzzer.cc).
 // This class serves also as a building block for TypedProtoDecoder, used when
 // the schema is known at compile time.
-class ProtoDecoder {
+class PERFETTO_EXPORT ProtoDecoder {
  public:
   // Creates a ProtoDecoder using the given |buffer| with size |length| bytes.
   ProtoDecoder(const void* buffer, size_t length)
@@ -98,7 +98,7 @@ class ProtoDecoder {
 // We start the iteration @ fields_[num_fields], which is the start of the
 // repeated fields storage, proceed until the end and lastly jump @ fields_[id].
 template <typename T>
-class RepeatedFieldIterator {
+class PERFETTO_EXPORT RepeatedFieldIterator {
  public:
   RepeatedFieldIterator(uint32_t field_id,
                         const Field* begin,
@@ -166,7 +166,7 @@ class RepeatedFieldIterator {
 // Assumes little endianness, and that the input buffers are well formed -
 // containing an exact multiple of encoded elements.
 template <proto_utils::ProtoWireType wire_type, typename CppType>
-class PackedRepeatedFieldIterator {
+class PERFETTO_EXPORT PackedRepeatedFieldIterator {
  public:
   PackedRepeatedFieldIterator(const uint8_t* data_begin,
                               size_t size,
@@ -273,7 +273,7 @@ class PackedRepeatedFieldIterator {
 // [ field 0 (invalid) ] [ fields 1 .. N ] [ repeated fields ]
 //                                        ^                  ^
 //                                        num_fields_        size_
-class TypedProtoDecoderBase : public ProtoDecoder {
+class PERFETTO_EXPORT TypedProtoDecoderBase : public ProtoDecoder {
  public:
   // If the field |id| is known at compile time, prefer the templated
   // specialization at<kFieldNumber>().
@@ -374,7 +374,7 @@ class TypedProtoDecoderBase : public ProtoDecoder {
 // Template class instantiated by the auto-generated decoder classes declared in
 // xxx.pbzero.h files.
 template <int MAX_FIELD_ID, bool HAS_NONPACKED_REPEATED_FIELDS>
-class TypedProtoDecoder : public TypedProtoDecoderBase {
+class PERFETTO_EXPORT TypedProtoDecoder : public TypedProtoDecoderBase {
  public:
   TypedProtoDecoder(const uint8_t* buffer, size_t length)
       : TypedProtoDecoderBase(on_stack_storage_,
