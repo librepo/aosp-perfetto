@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b39ace9_91898b2f",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-18T15:24:56Z",
+      "side": 1,
+      "message": "don\u0027t think you need these for template classes (they should be inline methods only). same below for PackedRepeatedFieldIterator and TypedProtoDecoder",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 21
+      },
+      "revId": "bcdaa01001d3da35de5fb1eca8d183fe080d727c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
