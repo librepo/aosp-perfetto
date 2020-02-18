@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43fe27f2_b5f3eb7a",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-18T16:48:39Z",
+      "side": 1,
+      "message": "it\u0027s really \"on the current thread by the current data source\"  (the writer is in DataSourceInstanceThreadLocalState)",
+      "range": {
+        "startLine": 191,
+        "startChar": 51,
+        "endLine": 191,
+        "endChar": 63
+      },
+      "revId": "89b7f51cc4f41556ae931888476ec5f1d8ae044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
