@@ -232,15 +232,17 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
       // size of the last packet in |cur_chunk_|. The service will record
       // statistics about packets with kPacketSizeDropPacket size.
       PERFETTO_DCHECK(cur_packet_->is_finalized());
-      PERFETTO_DCHECK(cur_chunk_.is_valid());
 
-      // |last_packet_size_field_| should point within |cur_chunk_|'s payload.
-      PERFETTO_DCHECK(last_packet_size_field_ >= cur_chunk_.payload_begin() &&
-                      last_packet_size_field_ + kMessageLengthFieldSize <=
-                          cur_chunk_.end());
+      // We may not have a valid chunk if we failed to acquire the first chunk.
+      if (cur_chunk_.is_valid()) {
+        // |last_packet_size_field_| should point within |cur_chunk_|'s payload.
+        PERFETTO_DCHECK(last_packet_size_field_ >= cur_chunk_.payload_begin() &&
+                        last_packet_size_field_ + kMessageLengthFieldSize <=
+                            cur_chunk_.end());
 
-      WriteRedundantVarInt(SharedMemoryABI::kPacketSizeDropPacket,
-                           last_packet_size_field_);
+        WriteRedundantVarInt(SharedMemoryABI::kPacketSizeDropPacket,
+                             last_packet_size_field_);
+      }
     }
 
     if (cur_chunk_.is_valid()) {
