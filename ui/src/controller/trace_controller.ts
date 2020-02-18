@@ -49,8 +49,8 @@ import {
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state/common';
 
-import {AggregationController} from './aggregation_controller';
 import {Child, Children, Controller} from './controller';
+import {CpuAggregationController} from './cpu_aggregation_controller';
 import {globals} from './globals';
 import {
   HeapProfileController,
@@ -155,7 +155,7 @@ export class TraceController extends Controller<States> {
         childControllers.push(
             Child('heapProfile', HeapProfileController, heapProfileArgs));
         childControllers.push(
-            Child('aggregation', AggregationController, {engine}));
+            Child('aggregation', CpuAggregationController, {engine}));
         childControllers.push(Child('search', SearchController, {
           engine,
           app: globals,
@@ -662,8 +662,12 @@ export class TraceController extends Controller<States> {
           config: {pidForColor, upid, utid},
         });
 
-        const name =
-            this.getTrackName(utid, processName, pid, threadName, tid, upid);
+        const name = upid === null ?
+            `${threadName} ${tid}` :
+            `${
+                processName === null && heapUpids.has(upid) ?
+                    'Heap Profile for' :
+                    processName} ${pid}`;
         addTrackGroupActions.push(Actions.addTrackGroup({
           engineId: this.engineId,
           summaryTrackId,
@@ -925,20 +929,5 @@ export class TraceController extends Controller<States> {
       msg,
       timestamp: Date.now() / 1000,
     }));
-  }
-
-  private getTrackName(
-      utid: number, processName: string|null, pid: number|null,
-      threadName: string|null, tid: number|null, upid: number|null) {
-    if (upid !== null && processName !== null && pid !== null) {
-      return `${processName} ${pid}`;
-    } else if (upid !== null && pid !== null) {
-      return `Process ${pid}`;
-    } else if (threadName !== null && tid !== null) {
-      return `${threadName} ${tid}`;
-    } else if (tid !== null) {
-      return `Thread ${tid}`;
-    }
-    return `utid: ${utid}`;
   }
 }
