@@ -61,6 +61,9 @@ class Rpc {
   std::vector<uint8_t> RawQuery(const uint8_t* args, size_t len);
   void RestoreInitialTables();
   std::string GetCurrentTraceName();
+  util::Status ComputeMetric(const uint8_t* data,
+                             size_t len,
+                             std::vector<uint8_t>* metrics_proto);
 
  private:
   void MaybePrintProgress();

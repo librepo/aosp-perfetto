@@ -222,5 +222,19 @@ void Rpc::RestoreInitialTables() {
     trace_processor_->RestoreInitialTables();
 }
 
+util::Status Rpc::ComputeMetric(const uint8_t* data,
+                                size_t len,
+                                std::vector<uint8_t>* metrics_proto) {
+  if (!trace_processor_)
+    return util::ErrStatus("Null trace processor instance");
+
+  protos::pbzero::ComputeMetricArgs::Decoder args(data, len);
+  std::vector<std::string> metric_names;
+  for (auto it = args.metric_names(); it; ++it) {
+    metric_names.emplace_back(it->as_std_string());
+  }
+  return trace_processor_->ComputeMetric(metric_names, metrics_proto);
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

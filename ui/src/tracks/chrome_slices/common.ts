@@ -16,9 +16,17 @@ import {TrackData} from '../../common/track_data';
 
 export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
 
+export enum TrackType {
+  STATIC,
+  ANNOTATION,
+}
+
 export interface Config {
   maxDepth: number;
-  trackId: number;
+  type: TrackType;
+  trackId: number|undefined;
+  annotationTrackTable: string|undefined;
+  annotationTrackName: string|undefined;
 }
 
 export interface Data extends TrackData {

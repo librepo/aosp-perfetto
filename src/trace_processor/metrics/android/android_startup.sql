@@ -202,6 +202,14 @@ SELECT
   ) as startup
 FROM launches;
 
+CREATE VIEW android_startup_annotations AS
+SELECT
+  l.ts as ts,
+  l.dur as dur,
+  'Android App Startups' as track_name,
+  l.package as slice_name
+FROM launches l;
+
 CREATE VIEW android_startup_output AS
 SELECT
   AndroidStartupMetric(
