@@ -22,6 +22,30 @@
       "revId": "483eadd3786469a5c1172194f9d554bb6e75bb92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98faad6_fa8d2b15",
+        "filename": "include/perfetto/ext/base/metatrace_events.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-18T13:36:11Z",
+      "side": 1,
+      "message": "I was thinking that we\u0027ll chew through the tags too eagerly if we make them so fine-grained.\n\nWe can still use producer_name as part of the metatrace data source config, so I thought it reasonable to introduce a generic producer category, WDYT?",
+      "parentUuid": "bcf62e22_0bb45106",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "483eadd3786469a5c1172194f9d554bb6e75bb92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
