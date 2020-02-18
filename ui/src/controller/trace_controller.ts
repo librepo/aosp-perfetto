@@ -38,7 +38,7 @@ import {
 } from '../common/wasm_engine_proxy';
 import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
 import {ANDROID_LOGS_TRACK_KIND} from '../tracks/android_log/common';
-import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
+import {SLICE_TRACK_KIND, TrackType} from '../tracks/chrome_slices/common';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq/common';
 import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices/common';
 import {GPU_FREQ_TRACK_KIND} from '../tracks/gpu_freq/common';
@@ -495,7 +495,7 @@ export class TraceController extends Controller<States> {
         kind: SLICE_TRACK_KIND,
         name: `${name}`,
         trackGroup: SCROLLING_TRACK_GROUP,
-        config: {maxDepth, trackId},
+        config: {maxDepth, type: TrackType.STATIC, trackId},
       });
     }
 
@@ -743,6 +743,7 @@ export class TraceController extends Controller<States> {
           trackGroup: pUuid,
           config: {
             maxDepth: threadTrack.maxDepth,
+            type: TrackType.STATIC,
             trackId: threadTrack.trackId
           },
         });
@@ -760,8 +761,41 @@ export class TraceController extends Controller<States> {
       });
     }
 
+    const annotationTracks = await this.listAnnotationTracks();
+    tracksToAdd.push(...annotationTracks);
+
     addTrackGroupActions.push(Actions.addTracks({tracks: tracksToAdd}));
     globals.dispatchMultiple(addTrackGroupActions);
+  }
+
+  private async listAnnotationTracks(): Promise<AddTrackArgs[]> {
+    // We don't care about the actual result of metric here as we are just
+    // interested in the annotation tracks.
+    const engine = assertExists<Engine>(this.engine);
+    await engine.computeMetric(['android_startup']);
+
+    const annotationTrackRows = await engine.query(`
+          SELECT DISTINCT track_name
+          FROM android_startup_annotations`);
+
+    const annotationTracks: AddTrackArgs[] = [];
+    for (let i = 0; i < annotationTrackRows.numRecords; i++) {
+      const trackName = annotationTrackRows.columns[0].stringValues![i];
+      annotationTracks.push({
+        engineId: this.engineId,
+        kind: SLICE_TRACK_KIND,
+        name: trackName,
+        trackGroup: SCROLLING_TRACK_GROUP,
+        config: {
+          maxDepth: 0,
+          type: TrackType.ANNOTATION,
+          annotationTrackTable: 'android_startup_annotations',
+          annotationTrackName: trackName,
+        },
+      });
+    }  // for (record ...)
+
+    return annotationTracks;
   }
 
   private async listThreads() {

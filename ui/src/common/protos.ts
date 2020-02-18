@@ -47,6 +47,11 @@ import IRawQueryArgs = protos.perfetto.trace_processor.protos.IRawQueryArgs;
 import RawQueryArgs = protos.perfetto.trace_processor.protos.RawQueryArgs;
 import RawQueryResult = protos.perfetto.trace_processor.protos.RawQueryResult;
 import StatusResult = protos.perfetto.trace_processor.protos.StatusResult;
+import ComputeMetricArgs =
+    protos.perfetto.trace_processor.protos.ComputeMetricArgs;
+
+// Metrics protos.
+import TraceMetrics = protos.perfetto.protos.TraceMetrics;
 
 // TODO(hjd): Maybe these should go in their own file.
 export interface Row { [key: string]: number|string; }
@@ -207,6 +212,7 @@ export {
   BufferConfig,
   ChromeConfig,
   ConsumerPort,
+  ComputeMetricArgs,
   ContinuousDumpConfig,
   DataSourceConfig,
   FtraceConfig,
@@ -225,5 +231,6 @@ export {
   StatCounters,
   SysStatsConfig,
   TraceConfig,
+  TraceMetrics,
   VmstatCounters,
 };
