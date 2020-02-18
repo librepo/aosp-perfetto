@@ -56,7 +56,7 @@ void ListenAndRespond(const std::string& name, base::UnixTaskRunner** tr) {
     lock.unlock();
   });
 
-  FakeProducer producer(name);
+  FakeProducer producer(name, &task_runner);
   producer.Connect(GetProducerSocket(), &task_runner, [] {}, [] {});
   task_runner.Run();
 
