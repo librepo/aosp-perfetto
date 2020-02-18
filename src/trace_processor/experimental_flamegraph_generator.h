@@ -35,7 +35,7 @@ class ExperimentalFlamegraphGenerator
     std::string profile_type;
   };
 
-  ExperimentalFlamegraphGenerator(TraceProcessorContext* context);
+  explicit ExperimentalFlamegraphGenerator(TraceProcessorContext* context);
   virtual ~ExperimentalFlamegraphGenerator() override;
 
   Table::Schema CreateSchema() override;
@@ -47,7 +47,7 @@ class ExperimentalFlamegraphGenerator
 
  private:
   std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> table_;
-  TraceProcessorContext* context_;
+  TraceProcessorContext* context_ = nullptr;
 };
 
 }  // namespace trace_processor
