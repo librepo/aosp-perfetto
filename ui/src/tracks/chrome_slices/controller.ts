@@ -19,7 +19,7 @@ import {
   trackControllerRegistry,
 } from '../../controller/track_controller';
 
-import {Config, Data, SLICE_TRACK_KIND} from './common';
+import {Config, Data, SLICE_TRACK_KIND, TrackType} from './common';
 
 class ChromeSliceTrackController extends TrackController<Config, Data> {
   static readonly kind = SLICE_TRACK_KIND;
@@ -36,11 +36,30 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       await this.query(
           `create virtual table ${this.tableName('window')} using window;`);
 
+      if (this.config.type === TrackType.STATIC) {
+        await this.query(`
+          create view ${this.tableName('source')} as
+          select id as slice_id, ts, dur, depth, name
+          from slice
+          where track_id = ${this.config.trackId}`);
+      } else {
+        await this.query(`
+          create view ${this.tableName('source')} as
+          select 
+            -1 as slice_id,
+            ts,
+            dur,
+            0 as depth,
+            slice_name as name
+          from ${this.config.annotationTrackTable}
+          where track_name = '${this.config.annotationTrackName}'`);
+      }
+
       await this.query(
           `create view ${this.tableName('small')} as ` +
-          `select ts,dur,depth,name,slice_id from slice ` +
-          `where track_id = ${this.config.trackId} ` +
-          `and dur < ${minNs} ` +
+          `select ts,dur,depth,name,slice_id ` +
+          `from ${this.tableName('source')} ` +
+          `where dur < ${minNs} ` +
           `order by ts;`);
 
       await this.query(`create virtual table ${this.tableName('span')} using
@@ -63,16 +82,16 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
 
     await this.query(
         `create view ${this.tableName('small')} as ` +
-        `select ts,dur,depth,name,slice_id from slice ` +
-        `where track_id = ${this.config.trackId} ` +
-        `and dur < ${minNs} ` +
+        `select ts,dur,depth,name,slice_id ` +
+        `from ${this.tableName('source')} ` +
+        `where dur < ${minNs} ` +
         `order by ts `);
 
     await this.query(
         `create view ${this.tableName('big')} as ` +
-        `select ts,dur,depth,name,slice_id from slice ` +
-        `where track_id = ${this.config.trackId} ` +
-        `and ts >= ${startNs} - dur ` +
+        `select ts,dur,depth,name,slice_id ` +
+        `from ${this.tableName('source')} ` +
+        `where ts >= ${startNs} - dur ` +
         `and ts <= ${endNs} ` +
         `and dur >= ${minNs} ` +
         `order by ts `);

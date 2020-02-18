@@ -760,8 +760,40 @@ export class TraceController extends Controller<States> {
       });
     }
 
+    const annotationTracks = await this.listAnnotationTracks();
+    tracksToAdd.push(...annotationTracks);
+
     addTrackGroupActions.push(Actions.addTracks({tracks: tracksToAdd}));
     globals.dispatchMultiple(addTrackGroupActions);
+  }
+
+  private async listAnnotationTracks(): Promise<AddTrackArgs[]> {
+    // We don't care about the actual result of metric here as we are just
+    // interested in the annotation tracks.
+    const engine = assertExists<Engine>(this.engine);
+    await engine.computeMetric(['android_startup']);
+
+    const annotationTrackRows = await engine.query(`
+          SELECT DISTINCT track_name
+          FROM android_startup_annotations`);
+
+    const annotationTracks: AddTrackArgs[] = [];
+    for (let i = 0; i < annotationTrackRows.numRecords; i++) {
+      const trackName = annotationTrackRows.columns[0].stringValues![i];
+      annotationTracks.push({
+        engineId: this.engineId,
+        kind: SLICE_TRACK_KIND,
+        name: trackName,
+        trackGroup: SCROLLING_TRACK_GROUP,
+        config: {
+          maxDepth: 0,
+          annotationTrackTable: 'android_startup_annotations',
+          annotationTrackName: trackName,
+        },
+      });
+    }  // for (record ...)
+
+    return annotationTracks;
   }
 
   private async listThreads() {
