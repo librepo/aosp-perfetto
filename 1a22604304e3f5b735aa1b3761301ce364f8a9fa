@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0565cae2_9630e700",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-18T09:21:01Z",
+      "side": 1,
+      "message": "ids",
+      "range": {
+        "startLine": 1382,
+        "startChar": 50,
+        "endLine": 1382,
+        "endChar": 56
+      },
+      "revId": "1a22604304e3f5b735aa1b3761301ce364f8a9fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
