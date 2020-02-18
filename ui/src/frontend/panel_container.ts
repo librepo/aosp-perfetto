@@ -113,7 +113,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
         globals.frontendLocalState.areaY.end === undefined) {
       return;
     }
-
+    if (this.panelPositions.length === 0) return;
     // Only get panels from the current panel container if the selection began
     // in this container.
     const panelContainerTop = this.panelPositions[0].y;
