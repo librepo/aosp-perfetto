@@ -22,6 +22,30 @@
       "revId": "bcdaa01001d3da35de5fb1eca8d183fe080d727c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2f3e252_e196df33",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-18T15:41:56Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "7b39ace9_91898b2f",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 21
+      },
+      "revId": "bcdaa01001d3da35de5fb1eca8d183fe080d727c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
