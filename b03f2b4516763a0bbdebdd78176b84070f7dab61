@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37c7335a_5aa3e9e8",
+        "filename": "include/perfetto/ext/tracing/ipc/producer_ipc_client.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-18T09:53:29Z",
+      "side": 1,
+      "message": "For the \u003d nullptr, I actually need the definition (the unique_ptr needs sizeof for some reason). It\u0027s the same for SharedMemory actually, but that header was drawn in already via tracing_service.h. Removed the fwd decl for that one, too, and added an include.",
+      "parentUuid": "71be02c8_5ac65e1e",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "b03f2b4516763a0bbdebdd78176b84070f7dab61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7ba258e_ffc75bfc",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b03f2b4516763a0bbdebdd78176b84070f7dab61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3b7a95_d6633d3b",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-18T09:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ba258e_ffc75bfc",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 252,
+        "endChar": 24
+      },
+      "revId": "b03f2b4516763a0bbdebdd78176b84070f7dab61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "abdd167e_907f2391",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-18T09:53:29Z",
+      "side": 1,
+      "message": "uuh, this comment moved here, and I think I might have copied\u0026pasted this originally from a comment of yours on aosp/1218420 😄 So this was probably your MBP keyboard :P Good catch!",
+      "parentUuid": "75a00ba6_d6febf8e",
+      "range": {
+        "startLine": 86,
+        "startChar": 46,
+        "endLine": 86,
+        "endChar": 48
+      },
+      "revId": "b03f2b4516763a0bbdebdd78176b84070f7dab61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddc4b4d8_143d7635",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "b03f2b4516763a0bbdebdd78176b84070f7dab61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cfd7ce7_315a7221",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-18T09:53:29Z",
+      "side": 1,
+      "message": "added a comment - we write once during startup and then once when registering.",
+      "parentUuid": "ddc4b4d8_143d7635",
+      "range": {
+        "startLine": 727,
+        "startChar": 28,
+        "endLine": 727,
+        "endChar": 30
+      },
+      "revId": "b03f2b4516763a0bbdebdd78176b84070f7dab61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
