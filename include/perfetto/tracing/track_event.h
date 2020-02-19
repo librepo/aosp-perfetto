@@ -225,8 +225,11 @@ constexpr bool IsDynamicCategory(const ::perfetto::DynamicCategory&) {
       category, name, ::perfetto::protos::pbzero::TrackEvent::TYPE_INSTANT, \
       ##__VA_ARGS__)
 
-// TODO(skyostil): Add arguments.
-// TODO(skyostil): Add async events.
+// Efficiently determine if the given static or dynamic trace category or
+// category group is enabled for tracing.
+#define TRACE_EVENT_CATEGORY_ENABLED(category) \
+  PERFETTO_INTERNAL_CATEGORY_ENABLED(category)
+
 // TODO(skyostil): Add flow events.
 // TODO(skyostil): Add counters.
 
