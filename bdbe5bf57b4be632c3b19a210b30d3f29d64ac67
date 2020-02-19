@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5a9f5533_0d19bb8b",
+        "filename": "src/android_internal/atrace_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T23:02:23Z",
+      "side": 1,
+      "message": "\u003e is this called in multiple thread? if so, need a mutex,\n\nNo, traced_probes (and really almost all perfetto service code) is single threaded.\n\n\u003e  Is thsi thus, it is better to drop the sp\u003c\u003e\n\nI don\u0027t think it\u0027s just a matter of removing the sp\u003c\u003e, the issue is that this is a leaky global, because the functions below reference it later on.\n\nMaybe the best pattern is to have an explicit Destroy() method, given that we do a bunch of calls to the hal only at startup, and then never call it again.\n\nI don\u0027t want to do one call per method invocation, because we do them back to back, and I don\u0027t trust the logic that spins the lazy hal up and down to not hit races.",
+      "parentUuid": "b9aa1902_637f9369",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e984a7e0_12d46926",
         "filename": "src/android_internal/atrace_hal.h",
         "patchSetId": 6
