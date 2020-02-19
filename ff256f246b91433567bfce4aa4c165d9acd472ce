@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e8141024_a4923698",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-19T13:48:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e7c5ab2d_dde35e13",
+      "range": {
+        "startLine": 338,
+        "startChar": 28,
+        "endLine": 338,
+        "endChar": 43
+      },
+      "revId": "ff256f246b91433567bfce4aa4c165d9acd472ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6bfd426_275946ea",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
         "patchSetId": 10
