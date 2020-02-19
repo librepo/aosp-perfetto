@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5a5b2a2_af921abd",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T07:29:11Z",
+      "side": 1,
+      "message": "can this be *err_pipe.wr ?\nTBH I don\u0027t know what to expect heer. Will it dupe the STDERR re-duped above?\n*err_pipe.wr seems more clear / unambiguous\n\nAlso just for the sake of being super-ssafe, can we do this only when output !\u003d nullptr?",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "136eb20c_fb737917",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T07:29:11Z",
+      "side": 1,
+      "message": "can you use just a nested StringSplitter(\u0027 \u0027) (see string_splitter.h it\u0027ss supported)\nFrom the test looks slike should do what you want (skip all spaces before and after)\n\nLike \nfor (base::StringSplitter line(x, \u0027\\n\u0027); line.Next();) {\n  base::StringSplitter tok(\u0026line, \u0027 \u0027);\n  const char* key \u003d tok.Next() ? tok.cur_token() : \"\";\n  const char* sep \u003d tok.Next() ? tok.cur_token() : \"\";\n  if (strcmp(sep, \"-\") \u003d\u003d 0) {\n    push_back(key)\n  }  \n}",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23783a7_de66cefe",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T07:29:11Z",
+      "side": 1,
+      "message": "is this a fallback? I thought we were supposed to call the hal?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cec1fab_f46fe2c5",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T07:29:11Z",
+      "side": 1,
+      "message": "namespaace vendor_tracepoints (or wrap in a static class?)",
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d97f28e_37b204a4",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T07:29:11Z",
+      "side": 1,
+      "message": "some comments?",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
