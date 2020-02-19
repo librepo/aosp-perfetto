@@ -30,15 +30,9 @@ class AtraceHalWrapper {
   AtraceHalWrapper();
   ~AtraceHalWrapper();
 
-  struct TracingVendorCategory {
-    // The name identifying the category.
-    std::string name;
-
-    // A longer description of the category.
-    std::string description;
-  };
-
-  std::vector<TracingVendorCategory> GetAvailableCategories();
+  std::vector<std::string> ListCategories();
+  bool EnableCategories(const std::vector<std::string>& categories);
+  bool DisableAllCategories();
 
  private:
   struct DynamicLibLoader;
