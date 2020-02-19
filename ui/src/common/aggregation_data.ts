@@ -14,7 +14,7 @@
 
 export interface Column {
   title: string;
-  kind: 'PROCESS'|'THREAD'|'TIMESTAMP'|'NUMBER';
+  kind: 'PROCESS'|'THREAD'|'TIMESTAMP'|'STRING'|'DEFAULT';
   data: Uint16Array|Uint32Array|Float64Array|string[];
 }
 

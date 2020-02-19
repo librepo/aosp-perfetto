@@ -12,13 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {AggregateData} from '../common/aggregation_data';
-import {Engine} from '../common/engine';
-import {TimestampedAreaSelection} from '../common/state';
-import {toNs} from '../common/time';
+import {AggregateData} from '../../common/aggregation_data';
+import {Engine} from '../../common/engine';
+import {TimestampedAreaSelection} from '../../common/state';
+import {toNs} from '../../common/time';
+import {globals} from '../globals';
 
 import {AggregationController} from './aggregation_controller';
-import {globals} from './globals';
 
 
 export class CpuAggregationController extends AggregationController {
@@ -70,7 +70,7 @@ export class CpuAggregationController extends AggregationController {
             },
             {
               title: 'Occurrences',
-              kind: 'NUMBER',
+              kind: 'DEFAULT',
               data: new Uint16Array(numRows)
             }
           ],
