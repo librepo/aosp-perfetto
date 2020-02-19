@@ -24,6 +24,10 @@
 #include <atomic>
 #include <utility>
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#define ssize_t long long
+#endif
+
 namespace perfetto {
 class DynamicCategory;
 
