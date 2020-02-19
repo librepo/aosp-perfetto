@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "b9aa1902_637f9369",
+        "filename": "src/android_internal/atrace_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2020-02-19T22:32:44Z",
+      "side": 1,
+      "message": "the rationale is we should free memory for things user don\u0027t use.",
+      "parentUuid": "15840be6_8a40a624",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e984a7e0_12d46926",
         "filename": "src/android_internal/atrace_hal.h",
         "patchSetId": 6
