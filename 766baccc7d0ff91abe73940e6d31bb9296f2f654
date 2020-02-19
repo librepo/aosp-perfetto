@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed9e69a9_46bd5151",
+        "filename": "test/cts/AndroidTest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-19T14:31:53Z",
+      "side": 1,
+      "message": "yeah, lazy makes sense eventually",
+      "parentUuid": "65bb8a1c_3b756f43",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 77
+      },
+      "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c998b359_02bbecc0",
         "filename": "test/cts/test_apps/jni/target.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23680fa7_da2d1142",
+        "filename": "test/cts/test_apps/jni/target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-19T14:31:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c998b359_02bbecc0",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "60698651_a89db3a7",
+        "filename": "test/cts/traced_perf_test_cts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-19T14:31:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2613c388_d5903979",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 8
+      },
+      "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa25758a_7400de60",
         "filename": "test/cts/utils.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f70054_1f4adaaa",
+        "filename": "test/cts/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-19T14:31:53Z",
+      "side": 1,
+      "message": "aha, so that\u0027s what I was looking for, thanks. Still requires the self-exclusion though (didn\u0027t seem needed for the above function though, weird).",
+      "parentUuid": "aa25758a_7400de60",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 63
+      },
+      "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
