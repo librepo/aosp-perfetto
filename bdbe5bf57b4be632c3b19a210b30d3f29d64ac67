@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e984a7e0_12d46926",
+        "filename": "src/android_internal/atrace_hal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T22:04:57Z",
+      "side": 1,
+      "message": "shouldn\u0027t these be swapped, like the one above, so it\u0027s array and size, not the opposite?",
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f04030_85c80733",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T22:04:57Z",
+      "side": 1,
+      "message": "can you call one ctor from the other, instead to having to maintain two?",
+      "range": {
+        "startLine": 428,
+        "startChar": 6,
+        "endLine": 432,
+        "endChar": 38
+      },
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58697ed_190f554d",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T22:04:57Z",
+      "side": 1,
+      "message": "// Vendors can provide a set of extra ftrace categories to be enabled when a specific atrace category is used (e.g. \"gfx\" -\u003e [\"my_hw/my_custom_event\", \"my_hw/my_special_gpu\"]). Merge them with the other set of categories.",
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20dd66e9_4575d44e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T22:04:57Z",
+      "side": 1,
+      "message": "isn\u0027t this redundant? uses_vendor can be true only when request.atrace_categories is non-empty.\nbut then RequiresAtrace returns true",
+      "range": {
+        "startLine": 473,
+        "startChar": 33,
+        "endLine": 473,
+        "endChar": 44
+      },
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c7e0b64_d76e67fc",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T22:04:57Z",
+      "side": 1,
+      "message": "do we actually need two ctors? feels the only other usage of FtraceConfigMuxer is a test, where we could just pass {} ?",
+      "range": {
+        "startLine": 146,
+        "startChar": 10,
+        "endLine": 146,
+        "endChar": 27
+      },
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
