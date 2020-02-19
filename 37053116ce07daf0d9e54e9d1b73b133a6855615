@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aea83eb0_165883a8",
+        "filename": "src/tracing/api_benchmark.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T23:05:26Z",
+      "side": 1,
+      "message": "benchmark::ClobberMemory()\nhere and elsewhere (seems to force the compiler to not optimize/defer writes)",
+      "revId": "37053116ce07daf0d9e54e9d1b73b133a6855615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
