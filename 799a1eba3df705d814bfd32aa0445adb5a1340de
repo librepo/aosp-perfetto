@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d07d427_d28f47a8",
+        "filename": "src/trace_processor/analysis/describe_slice.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "Decided to remove statusor entirely - we already have precedent for returning status + out parameter.",
+      "parentUuid": "c6106302_d6adc6ce",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac57eb46_bfb820a0",
         "filename": "src/trace_processor/sqlite/sqlite_table.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-17T20:09:04Z",
       "side": 1,
       "message": "i\u0027m still a bit confused by this, when should we return SQLITE_CONSTRAINT then?\nthe fact that this sneakily turns innto SQLITE_ok seems quite subtle andd prone to cause headaches in future, but don\u0027t know if there\u0027s a better way tbh.",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4faa1f62_c0034a2a",
+        "filename": "src/trace_processor/sqlite/sqlite_table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "The documentation does not match what actually happens in practice. According to the docs, returning SQLITE_CONSTRAINT just prevents this query plan from being chosen (i.e. we don\u0027t want the query planner to loop over this table in a join). However, in practice it causes the entire query to error out (i.e. even though looping over the other table would work).\n\nThe conversion from SQLITE_CONSTRAINT -\u003e OK should be transparent here as xFilter always ensures that |kInvalidConstraintsInBestIndexNum| would cause SQLITE_CONSTRAINT to be issued later.",
+      "parentUuid": "ac57eb46_bfb820a0",
       "range": {
         "startLine": 96,
         "startChar": 13,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f8475d64_460bd8f2",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "I think \"in\" is correct?",
+      "parentUuid": "78aebf2d_015ef3f3",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 261,
+        "endChar": 11
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8fe191b1_07a66174",
         "filename": "src/trace_processor/sqlite/sqlite_table.h",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1035eeb7_10613204",
+        "filename": "src/trace_processor/sqlite/sqlite_table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fe191b1_07a66174",
+      "range": {
+        "startLine": 343,
+        "startChar": 23,
+        "endLine": 343,
+        "endChar": 52
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5a7fe2d6_b28fcd66",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d8bc78_caae1009",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96c39154_7c078069",
         "filename": "src/trace_processor/sqlite_dynamic_tables.h",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdee35f6_4f5877b1",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c39154_7c078069",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "f85e9c25_82a054a2",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d384d7d_c01920d4",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 24
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e32b7a3_2183a2f8",
         "filename": "src/trace_processor/sqlite_dynamic_tables.h",
         "patchSetId": 9
@@ -183,6 +351,30 @@
       "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f3ba89_cf94067c",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "It just needs one virtual function to be defined in a cc file - as long as there\u0027s one, the rest are OK to be inline.\n\nAnyway moved them all out of line.",
+      "parentUuid": "2e32b7a3_2183a2f8",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "2773e6ad_aaab18f1",
+        "filename": "src/trace_processor/sqlite_dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5744dba2_c815ab44",
+      "range": {
+        "startLine": 132,
+        "startChar": 23,
+        "endLine": 132,
+        "endChar": 25
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5230924f_bcf69ce1",
         "filename": "src/trace_processor/tables/dynamic_tables.h",
         "patchSetId": 9
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "d5aa2b92_dabe51a0",
+        "filename": "src/trace_processor/tables/dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5230924f_bcf69ce1",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e6f78c_ba785f4a",
         "filename": "src/trace_processor/tables/dynamic_tables.h",
         "patchSetId": 9
@@ -252,6 +492,30 @@
       "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864e2b64_6ddc9f9f",
+        "filename": "src/trace_processor/tables/dynamic_tables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-19T13:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e6f78c_ba785f4a",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "799a1eba3df705d814bfd32aa0445adb5a1340de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
