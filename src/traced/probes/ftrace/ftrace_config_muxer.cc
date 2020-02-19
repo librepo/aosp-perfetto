@@ -152,17 +152,19 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
         events.insert(GroupAndName("mdss", "mdp_sspp_change"));
         events.insert(GroupAndName("mdss", "mdp_sspp_set"));
         AddEventGroup(table, "mali_systrace", &events);
-        AddEventGroup(table, "sde", &events);
-        events.insert(GroupAndName("sde", "tracing_mark_write"));
-        events.insert(GroupAndName("sde", "sde_perf_update_bus"));
-        events.insert(GroupAndName("sde", "sde_perf_set_qos_luts"));
-        events.insert(GroupAndName("sde", "sde_perf_set_ot"));
-        events.insert(GroupAndName("sde", "sde_perf_set_danger_luts"));
-        events.insert(GroupAndName("sde", "sde_perf_crtc_update"));
-        events.insert(GroupAndName("sde", "sde_perf_calc_crtc"));
-        events.insert(GroupAndName("sde", "sde_evtlog"));
-        events.insert(GroupAndName("sde", "sde_encoder_underrun"));
-        events.insert(GroupAndName("sde", "sde_cmd_release_bw"));
+
+        // We don't this and co anymore.
+        // AddEventGroup(table, "sde", &events);
+        // events.insert(GroupAndName("sde", "tracing_mark_write"));
+        // events.insert(GroupAndName("sde", "sde_perf_update_bus"));
+        // events.insert(GroupAndName("sde", "sde_perf_set_qos_luts"));
+        // events.insert(GroupAndName("sde", "sde_perf_set_ot"));
+        // events.insert(GroupAndName("sde", "sde_perf_set_danger_luts"));
+        // events.insert(GroupAndName("sde", "sde_perf_crtc_update"));
+        // events.insert(GroupAndName("sde", "sde_perf_calc_crtc"));
+        // events.insert(GroupAndName("sde", "sde_evtlog"));
+        // events.insert(GroupAndName("sde", "sde_encoder_underrun"));
+        // events.insert(GroupAndName("sde", "sde_cmd_release_bw"));
         continue;
       }
 
@@ -420,6 +422,15 @@ size_t ComputeCpuBufferSizeInPages(size_t requested_buffer_size_kb) {
 FtraceConfigMuxer::FtraceConfigMuxer(FtraceProcfs* ftrace,
                                      ProtoTranslationTable* table)
     : ftrace_(ftrace), table_(table), current_state_(), ds_configs_() {}
+FtraceConfigMuxer::FtraceConfigMuxer(
+    FtraceProcfs* ftrace,
+    ProtoTranslationTable* table,
+    std::map<std::string, std::vector<GroupAndName>> vendor_events)
+    : ftrace_(ftrace),
+      table_(table),
+      current_state_(),
+      ds_configs_(),
+      vendor_events_(vendor_events) {}
 FtraceConfigMuxer::~FtraceConfigMuxer() = default;
 
 FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
@@ -450,7 +461,17 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
 
   std::set<GroupAndName> events = GetFtraceEvents(request, table_);
 
-  if (RequiresAtrace(request))
+  bool uses_vendor = false;
+  for (const std::string& category : request.atrace_categories()) {
+    if (vendor_events_.count(category)) {
+      uses_vendor = true;
+      for (const GroupAndName& event : vendor_events_[category]) {
+        events.insert(event);
+      }
+    }
+  }
+
+  if (RequiresAtrace(request) || uses_vendor)
     UpdateAtrace(request);
 
   for (const auto& group_and_name : events) {

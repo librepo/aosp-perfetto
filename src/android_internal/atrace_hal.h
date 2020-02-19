@@ -42,7 +42,12 @@ extern "C" {
 // These functions are not thread safe unless specified otherwise.
 
 bool __attribute__((visibility("default")))
-GetCategories(TracingVendorCategory*, size_t* size_of_arr);
+ListCategories(TracingVendorCategory*, size_t* size_of_arr);
+
+bool __attribute__((visibility("default")))
+EnableCategories(size_t categories_count, const char** categories);
+
+bool __attribute__((visibility("default"))) DisableAllCategories();
 
 }  // extern "C"
 
