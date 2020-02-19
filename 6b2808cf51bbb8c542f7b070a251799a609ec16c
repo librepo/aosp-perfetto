@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1799d75_6d8a5ed0",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-19T17:57:12Z",
+      "side": 1,
+      "message": "It\u0027s not an error, just LOG",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "6b2808cf51bbb8c542f7b070a251799a609ec16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
