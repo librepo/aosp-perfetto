@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export interface AggregateCpuData {
+export interface Column {
+  title: string;
+  kind: 'PROCESS'|'THREAD'|'TIMESTAMP'|'NUMBER';
+  data: Uint16Array|Uint32Array|Float64Array|string[];
+}
+
+export interface AggregateData {
+  columns: Column[];
+  pid?: Uint32Array;
+  tid?: Uint32Array;
   strings: string[];
-  procNameId: Uint16Array;
-  pid: Uint32Array;
-  threadNameId: Uint16Array;
-  tid: Uint32Array;
-  totalDur: Float64Array;
-  occurrences: Uint16Array;
 }
