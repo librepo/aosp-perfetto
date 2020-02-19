@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89860f58_e4d6fb40",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-19T17:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a5b2a2_af921abd",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "136eb20c_fb737917",
         "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb41023_3c4883b1",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-19T17:56:10Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "136eb20c_fb737917",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ca6db1ff_804ad30c",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-19T17:56:10Z",
+      "side": 1,
+      "message": "removed the async parts",
+      "parentUuid": "a23783a7_de66cefe",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cec1fab_f46fe2c5",
         "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
         "patchSetId": 1
@@ -85,6 +157,24 @@
       "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aac5216_a53b7bad",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-19T17:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cec1fab_f46fe2c5",
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +198,30 @@
       "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "984a83ca_a6eadd84",
+        "filename": "src/traced/probes/ftrace/discover_vendor_tracepoints.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-19T17:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d97f28e_37b204a4",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "5a1c2c7963d40b0fa05da580624121136c45ef94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
