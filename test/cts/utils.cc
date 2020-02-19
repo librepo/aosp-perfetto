@@ -48,10 +48,7 @@ bool IsDebuggableBuild() {
   char buf[PROP_VALUE_MAX + 1] = {};
   int ret = __system_property_get("ro.debuggable", buf);
   PERFETTO_CHECK(ret >= 0);
-  std::string debuggable(buf);
-  if (debuggable == "1")
-    return true;
-  return false;
+  return std::string(buf) == "1";
 }
 
 // note: cannot use gtest macros due to return type
@@ -65,6 +62,33 @@ bool IsAppRunning(const std::string& name) {
   if (exit_status == 1)
     return false;
   PERFETTO_FATAL("unexpected exit status from system(pgrep): %d", exit_status);
+}
+
+// TODO(rsavitski): rewrite this once the perf daemon supports cmdline filtering
+// by itself.
+int PidForProcessName(const std::string& name) {
+  // There is no convenient utility to execute a shell command and recover its
+  // output, so abuse a system property as the desired output is very short.
+  char sysprop_name[] = "debug.perfetto.cts.pid";
+  // quirk: need to exclude ourselves from the result as the pgrep's cmdline
+  // matches itself in this case.
+  std::string cmd = std::string("setprop ") + sysprop_name + " $(pgrep -f " +
+                    name + " | grep -v $$)";
+  int retcode = system(cmd.c_str());
+  PERFETTO_CHECK(retcode >= 0);
+  int exit_status = WEXITSTATUS(retcode);
+  if (exit_status != 0)
+    return -1;
+
+  char buf[PROP_VALUE_MAX + 1] = {};
+  int ret = __system_property_get(sysprop_name, buf);
+  PERFETTO_CHECK(ret >= 0);
+
+  char* endptr = nullptr;
+  int pid = static_cast<int>(strtol(buf, &endptr, 10));
+  if (*endptr != '\0')
+    return -1;
+  return pid;
 }
 
 void WaitForProcess(const std::string& process,
