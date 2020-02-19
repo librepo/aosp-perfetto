@@ -20,13 +20,19 @@ import {globals} from './globals';
 import {Panel} from './panel';
 
 export interface AggregationPanelAttrs {
-  kind: 'CPU';
+  kind: 'CPU'|'THREADSTATE';
 }
 
 export class AggregationPanel extends Panel<AggregationPanelAttrs> {
-  view() {
-    // In the future we will get different data based on the kind.
-    const data = globals.aggregateCpuData;
+  view({attrs}: m.CVnode<AggregationPanelAttrs>) {
+    let data = undefined;
+    if (attrs.kind === 'CPU') {
+      data = globals.aggregateCpuData;
+    } else if (attrs.kind === 'THREADSTATE') {
+      data = globals.aggregateThreadStateData;
+    }
+    if (data === undefined) return;
+
     return m(
         '.details-panel',
         m('.details-panel-heading.aggregation',
@@ -58,6 +64,10 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
             break;
           case 'TIMESTAMP':
             row.push(m('td', `${data.columns[j].data[i] as number / 1000000}`));
+            break;
+          case 'STRING':
+            row.push(
+                m('td', `${data.strings[data.columns[j].data[i] as number]}`));
             break;
           default:
             row.push(m('td', `${data.columns[j].data[i]}`));
