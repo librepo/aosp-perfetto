@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "f606fede_f713238d",
+        "filename": "src/android_internal/atrace_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2020-02-19T22:29:21Z",
+      "side": 1,
+      "message": "nit: order",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15840be6_8a40a624",
+        "filename": "src/android_internal/atrace_hal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2020-02-19T22:29:21Z",
+      "side": 1,
+      "message": "is this called in multiple thread? if so, need a mutex,\n\nalso atrace is a lazy HAL, so we don\u0027t want to keep in in memory. Is thsi thus, it is better to drop the sp\u003c\u003e, also reconnect when necessary.\nsee go/lazy-hals",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "bdbe5bf57b4be632c3b19a210b30d3f29d64ac67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e984a7e0_12d46926",
         "filename": "src/android_internal/atrace_hal.h",
         "patchSetId": 6
