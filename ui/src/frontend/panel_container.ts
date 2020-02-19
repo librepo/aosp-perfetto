@@ -110,7 +110,8 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
          this.prevAreaSelection.lastUpdate >= selection.lastUpdate) ||
         area === undefined ||
         globals.frontendLocalState.areaY.start === undefined ||
-        globals.frontendLocalState.areaY.end === undefined) {
+        globals.frontendLocalState.areaY.end === undefined ||
+        this.panelPositions.length === 0) {
       return;
     }
     if (this.panelPositions.length === 0) return;

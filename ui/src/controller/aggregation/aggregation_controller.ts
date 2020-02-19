@@ -12,11 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Engine} from '../common/engine';
-import {TimestampedAreaSelection} from '../common/state';
+import {Engine} from '../../common/engine';
+import {TimestampedAreaSelection} from '../../common/state';
 
-import {Controller} from './controller';
-import {globals} from './globals';
+import {Controller} from '../controller';
+import {globals} from '../globals';
 
 export interface AggregationControllerArgs {
   engine: Engine;
