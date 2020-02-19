@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65bb8a1c_3b756f43",
+        "filename": "test/cts/AndroidTest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-19T13:46:32Z",
+      "side": 1,
+      "message": "side note: do we also want lazy start for traced_perf?",
+      "range": {
+        "startLine": 37,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 77
+      },
+      "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c998b359_02bbecc0",
+        "filename": "test/cts/test_apps/jni/target.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-19T13:46:32Z",
+      "side": 1,
+      "message": "unsigned just to avoid the UB of wrapping?",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2613c388_d5903979",
+        "filename": "test/cts/traced_perf_test_cts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-19T13:46:32Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 8
+      },
+      "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa25758a_7400de60",
+        "filename": "test/cts/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-19T13:46:32Z",
+      "side": 1,
+      "message": "What about popen? http://man7.org/linux/man-pages/man3/popen.3.html",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 63
+      },
+      "revId": "766baccc7d0ff91abe73940e6d31bb9296f2f654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
