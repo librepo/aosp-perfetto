@@ -269,6 +269,32 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
   sequence_state_.erase(seq_id);
 }
 
+std::vector<HeapGraphTracker::FocusedState>
+HeapGraphTracker::ComputeFocusedState(
+    const HeapGraphWalker::PathFromRoot& path) {
+  std::vector<FocusedState> focused(path.nodes.size());
+  for (size_t i = 1; i < path.nodes.size(); ++i) {
+    const auto& node = path.nodes[i];
+    size_t parent_id = node.parent_id;
+    if (context_->storage->GetString(StringId::Raw(node.class_name)) ==
+        "dalvik.system.DexFile") {
+      focused[i] = FocusedState::kFocused;
+      size_t current = parent_id;
+      // Color all parent nodes
+      while (parent_id > 0 && focused[parent_id] == FocusedState::kNotFocused) {
+        focused[parent_id] = FocusedState::kParentOfFocused;
+        current = path.nodes[current].parent_id;
+      }
+    } else if (focused[parent_id] == FocusedState::kFocused ||
+               focused[parent_id] == FocusedState::kChildOfFocused) {
+      focused[i] = FocusedState::kChildOfFocused;
+    } else {
+      focused[i] = FocusedState::kNotFocused;
+    }
+  }
+  return focused;
+}
+
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
                                   const UniquePid current_upid) {
@@ -281,6 +307,7 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
           context_->storage->mutable_string_pool(), nullptr));
 
   HeapGraphWalker::PathFromRoot init_path = it->second.FindPathsFromRoot();
+  std::vector<FocusedState> is_focused = ComputeFocusedState(init_path);
   auto profile_type = context_->storage->InternString("graph");
   auto java_mapping = context_->storage->InternString("JAVA");
 
@@ -288,6 +315,9 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
   std::vector<int32_t> node_to_cumulative_count(init_path.nodes.size());
   // i > 0 is to skip the artifical root node.
   for (size_t i = init_path.nodes.size() - 1; i > 0; --i) {
+    if (is_focused[i] == FocusedState::kNotFocused) {
+      continue;
+    }
     const HeapGraphWalker::PathFromRoot::Node& node = init_path.nodes[i];
 
     node_to_cumulative_size[i] += node.size;
@@ -299,6 +329,9 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
   std::vector<FlamegraphId> node_to_id(init_path.nodes.size());
   // i = 1 is to skip the artifical root node.
   for (size_t i = 1; i < init_path.nodes.size(); ++i) {
+    if (is_focused[i] == FocusedState::kNotFocused) {
+      continue;
+    }
     const HeapGraphWalker::PathFromRoot::Node& node = init_path.nodes[i];
     PERFETTO_CHECK(node.parent_id < i);
     base::Optional<FlamegraphId> parent_id;

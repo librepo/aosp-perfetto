@@ -132,9 +132,18 @@ class HeapGraphTracker : public HeapGraphWalker::Delegate, public Destructible {
     base::Optional<uint64_t> prev_index;
     HeapGraphWalker walker;
   };
+  enum class FocusedState {
+    kNotFocused,
+    kFocused,
+    kParentOfFocused,
+    kChildOfFocused
+  };
 
   SequenceState& GetOrCreateSequence(uint32_t seq_id);
   bool SetPidAndTimestamp(SequenceState* seq, UniquePid upid, int64_t ts);
+
+  std::vector<FocusedState> ComputeFocusedState(
+      const HeapGraphWalker::PathFromRoot& path);
 
   TraceProcessorContext* const context_;
   std::map<uint32_t, SequenceState> sequence_state_;
