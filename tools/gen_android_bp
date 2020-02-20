@@ -63,6 +63,7 @@ default_targets = [
     '//src/traced/service:traced',
     '//test/cts:perfetto_cts_deps',
     '//test/cts:perfetto_cts_jni_deps',
+    '//test:perfetto_gtest_logcat_printer',
 ]
 
 # Host targets
@@ -184,6 +185,7 @@ additional_args = {
 def enable_gtest_and_gmock(module):
   module.static_libs.add('libgmock')
   module.static_libs.add('libgtest')
+  module.static_libs.add('perfetto_gtest_logcat_printer')
 
 
 def enable_protobuf_full(module):
