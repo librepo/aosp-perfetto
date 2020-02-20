@@ -70,6 +70,30 @@
       "revId": "dbf9d7858d53f4590151aaceda77ce7dfed07fce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42ca5b1_0f2404d9",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-20T23:49:27Z",
+      "side": 1,
+      "message": "Ahhh and of course I forgot to account for launch_id. One more time:\nSELECT slice.ts - l.ts\nFROM launch_main_threads l\nJOIN thread_track USING (utid)\nJOIN slice ON (\n  slice.track_id \u003d thread_track.id\n  AND slice.ts BETWEEN l.ts AND l.ts + l.dur)\nWHERE launch_id \u003d launches.id AND slice.name \u003d \u0027PostFork\u0027",
+      "parentUuid": "b6fd11bd_4065c503",
+      "range": {
+        "startLine": 128,
+        "startChar": 15,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "dbf9d7858d53f4590151aaceda77ce7dfed07fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
