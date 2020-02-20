@@ -163,7 +163,9 @@ if (perfetto_root_path != "//") {
   }
 }
 
-group("gtest_and_gmock") {
+# Don't depend on this, use "gtest_and_gmock". This exists only to split the
+# cyclic deps between test:gtest_logcat_printer and gtest.
+group("gtest_and_gmock_internal_deps") {
   testonly = true
 
   if (perfetto_root_path == "//") {
@@ -177,6 +179,18 @@ group("gtest_and_gmock") {
       "//testing/gmock",
       "//testing/gtest",
     ]
+  }
+  visibility = [
+    ":gtest_and_gmock",
+    "../test:gtest_logcat_printer",
+  ]
+}
+
+group("gtest_and_gmock") {
+  testonly = true
+  public_deps = [ ":gtest_and_gmock_internal_deps" ]
+  if (is_android) {
+    deps = [ "../test:gtest_logcat_printer" ]
   }
 }
 
