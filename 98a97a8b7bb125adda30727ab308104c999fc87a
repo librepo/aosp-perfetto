@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05e37ddf_cb88d5a3",
+        "filename": "src/android_internal/atrace_hal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-20T22:45:31Z",
+      "side": 1,
+      "message": "for the future, g_atraceHal.clear(), but looking at the code, this works anyways",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "98a97a8b7bb125adda30727ab308104c999fc87a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
