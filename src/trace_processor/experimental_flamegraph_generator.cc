@@ -60,6 +60,113 @@ ExperimentalFlamegraphGenerator::InputValues GetInputValues(
   return ExperimentalFlamegraphGenerator::InputValues{ts, upid, profile_type};
 }
 
+enum class FocusedState {
+  kNotFocused,
+  kFocused,
+  kParentOfFocused,
+  kChildOfFocused
+};
+
+using tables::ExperimentalFlamegraphNodesTable;
+std::vector<FocusedState> ComputeFocusedState(
+    const ExperimentalFlamegraphNodesTable& table,
+    const std::string& focus_str) {
+  // Each row corresponds to a node in the flame chart tree with its parent ptr.
+  // Root trees (no parents) will have a null parent ptr.
+  std::vector<FocusedState> focused(table.row_count());
+
+  for (uint32_t i = 0; i < table.row_count(); ++i) {
+    auto parent_id = table.parent_id()[i];
+    // This is a necessary condition for the coloring algorithm correct impl
+    // (all descendants come after the parent).
+    PERFETTO_DCHECK(!parent_id.has_value() || parent_id.value().value < i);
+
+    if (table.name().GetString(i).ToStdString() == focus_str) {
+      // Mark as focused
+      focused[i] = FocusedState::kFocused;
+      auto current = parent_id;
+      // Mark all parent nodes as focused as a sideeffect
+      while (current.has_value()) {
+        auto current_idx = *table.id().IndexOf(*current);
+        if (focused[current_idx] != FocusedState::kNotFocused) {
+          // We have already visited these nodes, skip
+          break;
+        }
+        focused[current_idx] = FocusedState::kParentOfFocused;
+        current = table.parent_id()[current_idx];
+      }
+    } else if (parent_id.has_value() &&
+               (focused[*table.id().IndexOf(*parent_id)] ==
+                    FocusedState::kFocused ||
+                focused[*table.id().IndexOf(*parent_id)] ==
+                    FocusedState::kChildOfFocused)) {
+      // Focus cascades downwards.
+      focused[i] = FocusedState::kChildOfFocused;
+    } else {
+      focused[i] = FocusedState::kNotFocused;
+    }
+  }
+  return focused;
+}
+
+std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> FocusTable(
+    TraceStorage* storage,
+    std::unique_ptr<ExperimentalFlamegraphNodesTable> in,
+    const std::string& focus_str) {
+  if (in->row_count() == 0 || focus_str.empty()) {
+    return in;
+  }
+  std::vector<FocusedState> focused_state =
+      ComputeFocusedState(*in.get(), focus_str);
+  std::unique_ptr<ExperimentalFlamegraphNodesTable> tbl(
+      new tables::ExperimentalFlamegraphNodesTable(
+          storage->mutable_string_pool(), nullptr));
+
+  std::vector<int64_t> node_to_cumulative_size(in->row_count());
+  std::vector<int64_t> node_to_cumulative_count(in->row_count());
+  for (uint32_t i = in->row_count() - 1; i > 0; --i) {
+    if (focused_state[i] == FocusedState::kNotFocused) {
+      continue;
+    }
+    node_to_cumulative_size[i] += in->size()[i];
+    node_to_cumulative_count[i] += in->count()[i];
+
+    auto parent_idx = in->id().IndexOf(*in->parent_id()[i]);
+    if (parent_idx.has_value()) {
+      node_to_cumulative_size[*parent_idx] += node_to_cumulative_size[i];
+      node_to_cumulative_count[*parent_idx] += node_to_cumulative_count[i];
+    }
+  }
+
+  std::vector<ExperimentalFlamegraphNodesTable::Id> node_to_id(in->row_count());
+  for (uint32_t i = 0; i < in->row_count(); ++i) {
+    if (focused_state[i] == FocusedState::kNotFocused) {
+      continue;
+    }
+
+    tables::ExperimentalFlamegraphNodesTable::Row alloc_row{};
+    // We must reparent the rows as every insertion will get its own identifier.
+    auto original_parent_id = in->parent_id()[i];
+    if (original_parent_id.has_value()) {
+      auto original_idx = *in->id().IndexOf(*original_parent_id);
+      alloc_row.parent_id = node_to_id[original_idx];
+    }
+
+    alloc_row.ts = in->ts()[i];
+    alloc_row.upid = in->upid()[i];
+    alloc_row.profile_type = in->profile_type()[i];
+    alloc_row.depth = in->depth()[i];
+    alloc_row.name = in->name()[i];
+    alloc_row.map_name = in->map_name()[i];
+
+    alloc_row.count = in->count()[i];
+    alloc_row.size = in->size()[i];
+    alloc_row.cumulative_count = node_to_cumulative_count[i];
+    alloc_row.cumulative_size = node_to_cumulative_size[i];
+    node_to_id[i] = tbl->Insert(alloc_row).id;
+  }
+  return tbl;
+}
 }  // namespace
 
 ExperimentalFlamegraphGenerator::ExperimentalFlamegraphGenerator(
@@ -112,6 +219,8 @@ Table* ExperimentalFlamegraphGenerator::ComputeTable(
     table_ =
         BuildNativeFlamegraph(context_->storage.get(), values.upid, values.ts);
   }
+  table_ = FocusTable(context_->storage.get(), std::move(table_),
+                      "dalvik.system.DexFile");
   return table_.get();
 }
 
