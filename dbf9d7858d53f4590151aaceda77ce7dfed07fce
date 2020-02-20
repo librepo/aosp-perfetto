@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fde5740_74111a6f",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-20T23:38:19Z",
+      "side": 1,
+      "message": "Here and below: I don\u0027t think this is quite correct. This is just computing the difference between the launch duration (i.e. the time taken for the full startup) and the start timestamp of the startup - this is meaningless and will usually just be a large negative number.\n\nWhat you actually want I think is this:\nSELECT slice.ts - launches.ts\nFROM launches\nJOIN launch_processes ON (launches.id \u003d launch_processes.launch_id)\nJOIN thread ON (launch_processes.upid \u003d thread.upid)\nJOIN thread_track USING (utid)\nJOIN slice ON (\n  slice.track_id \u003d thread_track.id\n  AND slice.ts BETWEEN launches.ts AND launches.ts + launches.dur)\nWHERE slice.name \u003d \u0027PostFork\u0027\n\nChanging them last WHERE clause to \u0027ActivityThreadMain\u0027 and \u0027bindApplication\u0027 below as appropriate.\n\nThis is a bit long-winded but gets the difference between time from the start of the launch (launches.ts) and the start of the \u0027PostFork\u0027 slice (slice.ts) which is what you want I think. The intermediate joins are just boilerplate and could probably be factored out into a view but I think given it\u0027s just these three for now, it\u0027s fine.",
+      "range": {
+        "startLine": 128,
+        "startChar": 15,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "dbf9d7858d53f4590151aaceda77ce7dfed07fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
