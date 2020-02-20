@@ -22,6 +22,30 @@
       "revId": "a8ee4015cd9cf8ac0ea5125c0787023df38580ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c65ee759_c8938aff",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-20T15:07:33Z",
+      "side": 1,
+      "message": "Hm, yeah I\u0027m confused now too. I think instead what I see is: first chunk is acquired correctly from SMB, then a flush happens, which clears the chunk away but leaves last_packet_size_field_ set. The next time we emit, a new chunk is acquired but we\u0027re out of SMB space, so we end up here. Updated the test \u0026 fixed this another way. Also verified that test fails without the fix 😊 PTAL.",
+      "parentUuid": "1f93c64e_a42a347f",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 79
+      },
+      "revId": "a8ee4015cd9cf8ac0ea5125c0787023df38580ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
