@@ -22,6 +22,30 @@
       "revId": "cbbe4801371e4485228e4860da06f3631238235d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "487acdea_ff5dd9dd",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-20T13:29:49Z",
+      "side": 1,
+      "message": "yes: chrome (or v8 or bazel), where we don\u0027t want even try to build this.",
+      "parentUuid": "ed026635_35b10dd3",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 75
+      },
+      "revId": "cbbe4801371e4485228e4860da06f3631238235d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
