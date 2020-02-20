@@ -182,7 +182,13 @@ TEST_F(ArgsTableUtilsTest, BasicSingleLayerProto) {
       ArgSetId(arg_set_id_), "field_string",
       Variadic::String(*context_.storage->string_pool().GetId("FizzBuzz"))));
   // TODO(nuskos): Repeated fields aren't currently supported correctly.
-  EXPECT_TRUE(HasArg(ArgSetId(arg_set_id_), "repeated_int32",
+  EXPECT_TRUE(
+      HasArg(ArgSetId(arg_set_id_), "repeated_int32[0]", Variadic::Integer(1)));
+  EXPECT_TRUE(HasArg(ArgSetId(arg_set_id_), "repeated_int32[1]",
+                     Variadic::Integer(-1)));
+  EXPECT_TRUE(HasArg(ArgSetId(arg_set_id_), "repeated_int32[2]",
+                     Variadic::Integer(100)));
+  EXPECT_TRUE(HasArg(ArgSetId(arg_set_id_), "repeated_int32[3]",
                      Variadic::Integer(2000000)));
 }
 

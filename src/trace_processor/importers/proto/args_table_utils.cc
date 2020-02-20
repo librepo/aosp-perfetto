@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/proto/args_table_utils.h"
+#include <sstream>
 
 #include "protos/perfetto/common/descriptor.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
@@ -59,6 +60,10 @@ util::Status ProtoToArgsTable::InternProtoIntoArgsTableInternal(
   }
   auto proto_descriptor = pool_.descriptors()[*opt_proto_descriptor_idx];
 
+  // For repeated fields, contains mapping from field descriptor index to
+  // current count of how many fields have been serialized with this field.
+  std::map<size_t, int> repeated_field_index;
+
   // Parse this message field by field until there are no bytes left.
   protozero::ProtoDecoder decoder(cb.data, cb.size);
   for (auto field = decoder.ReadField(); field.valid();
@@ -73,10 +78,24 @@ util::Status ProtoToArgsTable::InternProtoIntoArgsTableInternal(
     const auto& field_descriptor =
         proto_descriptor.fields()[*opt_field_descriptor_idx];
 
+    std::stringstream prefix_part;
+    prefix_part << field_descriptor.name();
+    if (field_descriptor.is_repeated()) {
+      if (repeated_field_index.find(*opt_field_descriptor_idx) ==
+          repeated_field_index.end()) {
+        prefix_part << "[0]";
+        repeated_field_index[*opt_field_descriptor_idx] = 1;
+      } else {
+        prefix_part << "[" << repeated_field_index[*opt_field_descriptor_idx]
+                    << "]";
+        repeated_field_index[*opt_field_descriptor_idx]++;
+      }
+    }
+
     // In the args table we build up message1.message2.field1 as the column
     // name. This will append the ".field1" suffix to |prefix| and then remove
     // it when it goes out of scope.
-    ScopedStringAppender scoped_prefix(field_descriptor.name(), prefix);
+    ScopedStringAppender scoped_prefix(prefix_part.str(), prefix);
 
     // If we have an override parser then use that instead and move onto the
     // next loop.
