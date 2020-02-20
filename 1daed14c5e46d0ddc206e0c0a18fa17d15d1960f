@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d48bb5dd_43cdbcff",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-20T17:01:10Z",
+      "side": 1,
+      "message": "Perfetto doesn\u0027t use streams (due to binary size), can we build this string some other way? \n\n\nPerhaps wrap it in a function that computes the size and does one reserve and then just calls append repeatedly?",
+      "revId": "1daed14c5e46d0ddc206e0c0a18fa17d15d1960f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af984ad0_62d943ed",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-20T17:01:10Z",
+      "side": 1,
+      "message": "Remove comment.",
+      "revId": "1daed14c5e46d0ddc206e0c0a18fa17d15d1960f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d3ee4f_4dd84ff9",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-20T17:01:10Z",
+      "side": 1,
+      "message": "Should we add a new HasArg (or an override) that checks the value of the key and not just the flat_key?",
+      "revId": "1daed14c5e46d0ddc206e0c0a18fa17d15d1960f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
