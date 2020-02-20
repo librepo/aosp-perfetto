@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9784df4_e7fd24f3",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-20T13:19:27Z",
+      "side": 1,
+      "message": "nit: UNLIKELY isn\u0027t that useful with debug-only stuff since the compiler does only very little optimization.",
+      "range": {
+        "startLine": 885,
+        "startChar": 8,
+        "endLine": 885,
+        "endChar": 25
+      },
+      "revId": "a50d73b130995da6d965c6dad667d664abe7c648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6627f14b_f9f3b237",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-02-20T13:19:27Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 6
+      },
+      "revId": "a50d73b130995da6d965c6dad667d664abe7c648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
