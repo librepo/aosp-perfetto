@@ -41,10 +41,15 @@ ExperimentalFlamegraphGenerator::InputValues GetInputValues(
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::profile_type) &&
            c.op == FilterOp::kEq;
   };
+  auto focus_str_fn = [](const Constraint& c) {
+    return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::focus_str) &&
+           c.op == FilterOp::kEq;
+  };
 
   auto ts_it = std::find_if(cs.begin(), cs.end(), ts_fn);
   auto upid_it = std::find_if(cs.begin(), cs.end(), upid_fn);
   auto profile_type_it = std::find_if(cs.begin(), cs.end(), profile_type_fn);
+  auto focus_str_it = std::find_if(cs.begin(), cs.end(), focus_str_fn);
 
   // We should always have valid iterators here because BestIndex should only
   // allow the constraint set to be chosen when we have an equality constraint
@@ -56,10 +61,121 @@ ExperimentalFlamegraphGenerator::InputValues GetInputValues(
   int64_t ts = ts_it->value.AsLong();
   UniquePid upid = static_cast<UniquePid>(upid_it->value.AsLong());
   std::string profile_type = profile_type_it->value.AsString();
-
-  return ExperimentalFlamegraphGenerator::InputValues{ts, upid, profile_type};
+  std::string focus_str =
+      focus_str_it != cs.end() ? focus_str_it->value.AsString() : "";
+  return ExperimentalFlamegraphGenerator::InputValues{ts, upid, profile_type,
+                                                      focus_str};
 }
 
+enum class FocusedState {
+  kNotFocused,
+  kFocused,
+  kParentOfFocused,
+  kChildOfFocused
+};
+
+using tables::ExperimentalFlamegraphNodesTable;
+std::vector<FocusedState> ComputeFocusedState(
+    const ExperimentalFlamegraphNodesTable& table,
+    const std::string& focus_str) {
+  // Each row corresponds to a node in the flame chart tree with its parent ptr.
+  // Root trees (no parents) will have a null parent ptr.
+  std::vector<FocusedState> focused(table.row_count());
+
+  for (uint32_t i = 0; i < table.row_count(); ++i) {
+    auto parent_id = table.parent_id()[i];
+    // This is a necessary condition for the coloring algorithm correct impl
+    // (all descendants come after the parent).
+    PERFETTO_DCHECK(!parent_id.has_value() || parent_id.value().value < i);
+
+    if (table.name().GetString(i).ToStdString() == focus_str) {
+      // Mark as focused
+      focused[i] = FocusedState::kFocused;
+      auto current = parent_id;
+      // Mark all parent nodes as focused as a sideeffect
+      while (current.has_value()) {
+        auto current_idx = *table.id().IndexOf(*current);
+        if (focused[current_idx] != FocusedState::kNotFocused) {
+          // We have already visited these nodes, skip
+          break;
+        }
+        focused[current_idx] = FocusedState::kParentOfFocused;
+        current = table.parent_id()[current_idx];
+      }
+    } else if (parent_id.has_value() &&
+               (focused[*table.id().IndexOf(*parent_id)] ==
+                    FocusedState::kFocused ||
+                focused[*table.id().IndexOf(*parent_id)] ==
+                    FocusedState::kChildOfFocused)) {
+      // Focus cascades downwards.
+      focused[i] = FocusedState::kChildOfFocused;
+    } else {
+      focused[i] = FocusedState::kNotFocused;
+    }
+  }
+  return focused;
+}
+
+std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> FocusTable(
+    TraceStorage* storage,
+    std::unique_ptr<ExperimentalFlamegraphNodesTable> in,
+    const std::string& focus_str) {
+  if (in->row_count() == 0 || focus_str.empty()) {
+    return in;
+  }
+  std::vector<FocusedState> focused_state =
+      ComputeFocusedState(*in.get(), focus_str);
+  std::unique_ptr<ExperimentalFlamegraphNodesTable> tbl(
+      new tables::ExperimentalFlamegraphNodesTable(
+          storage->mutable_string_pool(), nullptr));
+
+  std::vector<int64_t> node_to_cumulative_size(in->row_count());
+  std::vector<int64_t> node_to_cumulative_count(in->row_count());
+  for (int64_t idx = in->row_count() - 1; idx >= 0; --idx) {
+    auto i = static_cast<uint32_t>(idx);
+    if (focused_state[i] == FocusedState::kNotFocused) {
+      continue;
+    }
+    node_to_cumulative_size[i] += in->size()[i];
+    node_to_cumulative_count[i] += in->count()[i];
+
+    auto parent_id = in->parent_id()[i];
+    if (parent_id.has_value()) {
+      auto parent_idx = *in->id().IndexOf(*parent_id);
+      node_to_cumulative_size[parent_idx] += node_to_cumulative_size[i];
+      node_to_cumulative_count[parent_idx] += node_to_cumulative_count[i];
+    }
+  }
+
+  std::vector<ExperimentalFlamegraphNodesTable::Id> node_to_id(in->row_count());
+  for (uint32_t i = 0; i < in->row_count(); ++i) {
+    if (focused_state[i] == FocusedState::kNotFocused) {
+      continue;
+    }
+
+    tables::ExperimentalFlamegraphNodesTable::Row alloc_row{};
+    // We must reparent the rows as every insertion will get its own identifier.
+    auto original_parent_id = in->parent_id()[i];
+    if (original_parent_id.has_value()) {
+      auto original_idx = *in->id().IndexOf(*original_parent_id);
+      alloc_row.parent_id = node_to_id[original_idx];
+    }
+
+    alloc_row.ts = in->ts()[i];
+    alloc_row.upid = in->upid()[i];
+    alloc_row.profile_type = in->profile_type()[i];
+    alloc_row.depth = in->depth()[i];
+    alloc_row.name = in->name()[i];
+    alloc_row.map_name = in->map_name()[i];
+
+    alloc_row.count = in->count()[i];
+    alloc_row.size = in->size()[i];
+    alloc_row.cumulative_count = node_to_cumulative_count[i];
+    alloc_row.cumulative_size = node_to_cumulative_size[i];
+    node_to_id[i] = tbl->Insert(alloc_row).id;
+  }
+  return tbl;
+}
 }  // namespace
 
 ExperimentalFlamegraphGenerator::ExperimentalFlamegraphGenerator(
@@ -111,6 +227,14 @@ Table* ExperimentalFlamegraphGenerator::ComputeTable(
   if (values.profile_type == "native") {
     table_ =
         BuildNativeFlamegraph(context_->storage.get(), values.upid, values.ts);
+  }
+  table_ =
+      FocusTable(context_->storage.get(), std::move(table_), values.focus_str);
+
+  auto focus_id =
+      context_->storage->InternString(base::StringView(values.focus_str));
+  for (uint32_t i = 0; i < table_->row_count(); ++i) {
+    table_->mutable_focus_str()->Set(i, focus_id);
   }
   return table_.get();
 }
