@@ -105,6 +105,10 @@ class Globals {
     strings: [],
     columns: [],
   };
+  private _aggregateThreadStateData: AggregateData = {
+    strings: [],
+    columns: [],
+  };
   private _currentSearchResults: CurrentSearchResults = {
     sliceIds: new Float64Array(0),
     tsStarts: new Float64Array(0),
@@ -202,6 +206,14 @@ class Globals {
     this._aggregateCpuData = value;
   }
 
+  get aggregateThreadStateData(): AggregateData {
+    return assertExists(this._aggregateThreadStateData);
+  }
+
+  set aggregateThreadStateData(value: AggregateData) {
+    this._aggregateThreadStateData = value;
+  }
+
   get heapProfileDetails() {
     return assertExists(this._heapProfileDetails);
   }
@@ -284,6 +296,10 @@ class Globals {
       totalResults: 0,
     };
     this._aggregateCpuData = {
+      strings: [],
+      columns: [],
+    };
+    this._aggregateThreadStateData = {
       strings: [],
       columns: [],
     };

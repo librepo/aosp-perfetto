@@ -21,7 +21,7 @@ import * as m from 'mithril';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {forwardRemoteCalls} from '../base/remote';
 import {Actions} from '../common/actions';
-import {AggregateData} from '../common/aggregation_data';
+import {AggregateData, AggregationKinds} from '../common/aggregation_data';
 import {
   LogBoundsKey,
   LogEntriesKey,
@@ -175,8 +175,17 @@ class FrontendApi {
     this.redraw();
   }
 
-  publishAggregateData(args: AggregateData) {
-    globals.aggregateCpuData = args;
+  publishAggregateData(args: {data: AggregateData, kind: AggregationKinds}) {
+    switch (args.kind) {
+      case 'CPU':
+        globals.aggregateCpuData = args.data;
+        break;
+      case 'THREADSTATE':
+        globals.aggregateThreadStateData = args.data;
+        break;
+      default:
+        return;
+    }
     this.redraw();
   }
 
