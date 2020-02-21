@@ -22,6 +22,10 @@ import {
   AddTrackArgs,
   DeferredAction,
 } from '../common/actions';
+import {
+  CPU_AGGREGATE_KIND,
+  THREAD_AGGREGATE_KIND
+} from '../common/aggregation_data';
 import {Engine} from '../common/engine';
 import {HttpRpcEngine} from '../common/http_rpc_engine';
 import {NUM, NUM_NULL, rawQueryToRows, STR_NULL} from '../common/protos';
@@ -49,8 +53,13 @@ import {
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state/common';
 
+import {
+  CpuAggregationController
+} from './aggregation/cpu_aggregation_controller';
+import {
+  ThreadAggregationController
+} from './aggregation/thread_aggregation_controller';
 import {Child, Children, Controller} from './controller';
-import {CpuAggregationController} from './cpu_aggregation_controller';
 import {globals} from './globals';
 import {
   HeapProfileController,
@@ -154,8 +163,14 @@ export class TraceController extends Controller<States> {
         const heapProfileArgs: HeapProfileControllerArgs = {engine};
         childControllers.push(
             Child('heapProfile', HeapProfileController, heapProfileArgs));
-        childControllers.push(
-            Child('aggregation', CpuAggregationController, {engine}));
+        childControllers.push(Child(
+            'cpu_aggregation',
+            CpuAggregationController,
+            {engine, kind: CPU_AGGREGATE_KIND}));
+        childControllers.push(Child(
+            'thread_aggregation',
+            ThreadAggregationController,
+            {engine, kind: THREAD_AGGREGATE_KIND}));
         childControllers.push(Child('search', SearchController, {
           engine,
           app: globals,

@@ -14,19 +14,20 @@
 
 import * as m from 'mithril';
 
-import {AggregateData} from '../common/aggregation_data';
+import {AggregateData, AggregationKinds} from '../common/aggregation_data';
 
 import {globals} from './globals';
 import {Panel} from './panel';
 
 export interface AggregationPanelAttrs {
-  kind: 'CPU';
+  kind: AggregationKinds;
 }
 
 export class AggregationPanel extends Panel<AggregationPanelAttrs> {
-  view() {
-    // In the future we will get different data based on the kind.
-    const data = globals.aggregateCpuData;
+  view({attrs}: m.CVnode<AggregationPanelAttrs>) {
+    if (!globals.aggregateDataStore.has(attrs.kind)) return;
+    const data = globals.aggregateDataStore.get(attrs.kind)!;
+
     return m(
         '.details-panel',
         m('.details-panel-heading.aggregation',

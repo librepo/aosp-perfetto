@@ -35,3 +35,7 @@ export interface AggregateData {
   // For string interning.
   strings: string[];
 }
+
+export const CPU_AGGREGATE_KIND = 'CPU';
+export const THREAD_AGGREGATE_KIND = 'THREADSTATE';
+export type AggregationKinds = 'CPU'|'THREADSTATE';

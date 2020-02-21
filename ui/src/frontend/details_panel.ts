@@ -13,6 +13,11 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {
+  AggregationKinds,
+  CPU_AGGREGATE_KIND,
+  THREAD_AGGREGATE_KIND
+} from '../common/aggregation_data';
 
 import {LogExists, LogExistsKey} from '../common/logs';
 
@@ -48,13 +53,20 @@ function hasLogs(): boolean {
   return data && data.exists;
 }
 
+function hasAggregateData(kind: AggregationKinds): boolean {
+  return globals.aggregateDataStore.has(kind) &&
+      globals.aggregateDataStore.get(kind)!.columns.length > 0 &&
+      globals.aggregateDataStore.get(kind)!.columns[0].data.length > 0;
+}
+
 interface DragHandleAttrs {
   height: number;
   resize: (height: number) => void;
   tabs: Tab[];
 }
 
-export type Tab = 'current_selection'|'cpu_slices'|'android_logs';
+export type Tab =
+    'current_selection'|'cpu_slices'|'android_logs'|'thread_state_aggregation';
 
 class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   private dragStartHeight = 0;
@@ -68,7 +80,8 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   private tabNames = new Map<Tab, string>([
     ['current_selection', 'Current Selection'],
     ['cpu_slices', 'CPU Slices'],
-    ['android_logs', 'Android Logs']
+    ['android_logs', 'Android Logs'],
+    ['thread_state_aggregation', 'Thread States']
   ]);
 
 
@@ -213,9 +226,14 @@ export class DetailsPanel implements m.ClassComponent {
       detailsPanels.set('android_logs', m(LogPanel, {}));
     }
 
-    if (globals.aggregateCpuData.columns.length > 0 &&
-        globals.aggregateCpuData.columns[0].data.length > 0) {
-      detailsPanels.set('cpu_slices', m(AggregationPanel, {kind: 'CPU'}));
+    if (hasAggregateData(CPU_AGGREGATE_KIND)) {
+      detailsPanels.set(
+          'cpu_slices', m(AggregationPanel, {kind: CPU_AGGREGATE_KIND}));
+    }
+    if (hasAggregateData(THREAD_AGGREGATE_KIND)) {
+      detailsPanels.set(
+          'thread_state_aggregation',
+          m(AggregationPanel, {kind: THREAD_AGGREGATE_KIND}));
     }
 
     const wasShowing = this.showDetailsPanel;
@@ -225,7 +243,8 @@ export class DetailsPanel implements m.ClassComponent {
       this.detailsHeight = DEFAULT_DETAILS_HEIGHT_PX;
     }
 
-    const panel = globals.frontendLocalState.currentTab ?
+    const panel = globals.frontendLocalState.currentTab &&
+            detailsPanels.has(globals.frontendLocalState.currentTab) ?
         detailsPanels.get(globals.frontendLocalState.currentTab) :
         detailsPanels.values().next().value;
     const panels = panel ? [panel] : [];
