@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2c496be_a9066f32",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-02-21T15:13:32Z",
+      "side": 1,
+      "message": "Added todo to not block this. Is std::regex_match allowed (afaict it can throw)?",
+      "parentUuid": "e3b9fd8a_32844f31",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "ea1425171ac630f981a6f1045aa2fd2498a9170a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28b9cce8_9a8fabb2",
         "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "ea1425171ac630f981a6f1045aa2fd2498a9170a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9a2cea_5d78385d",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-02-21T15:13:32Z",
+      "side": 1,
+      "message": "it was done in the focus method :) but added it here as well",
+      "parentUuid": "28b9cce8_9a8fabb2",
+      "revId": "ea1425171ac630f981a6f1045aa2fd2498a9170a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
