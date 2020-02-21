@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "b9aa0264_2aa6a212",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23aea297_5303c444",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b6db659_a02722ae",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4255e982_b21c63ac",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48e98a54_243622a0",
         "filename": "ui/src/common/aggregation_data.ts",
         "patchSetId": 5
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9516ccc3_3af3aab6",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48e98a54_243622a0",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "688322d1_333f7966",
         "filename": "ui/src/common/aggregation_data.ts",
         "patchSetId": 5
@@ -85,6 +157,24 @@
       "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ff872c_26d6d827",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:39Z",
+      "side": 1,
+      "message": "It is for string interning, added a comment and remove the string[] type from Column.data",
+      "parentUuid": "688322d1_333f7966",
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "35c0e62f_8ef9e903",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b4b355_d6286c5f",
+      "range": {
+        "startLine": 57,
+        "startChar": 58,
+        "endLine": 57,
+        "endChar": 67
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "657c01cb_f13b8fbf",
         "filename": "ui/src/frontend/aggregation_panel.ts",
         "patchSetId": 5
@@ -181,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "6ee0d0d4_e8dfb6b7",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "657c01cb_f13b8fbf",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbd4afb8_6de8687b",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 5
@@ -192,6 +330,30 @@
       "writtenOn": "2020-02-21T10:51:12Z",
       "side": 1,
       "message": "Is the kind needed now?",
+      "range": {
+        "startLine": 217,
+        "startChar": 58,
+        "endLine": 217,
+        "endChar": 71
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec1c2b6_f6ff100a",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:39Z",
+      "side": 1,
+      "message": "Yeah sorry this was forward planning, but I\u0027ll just leave it because it will be necessary very soon.",
+      "parentUuid": "bbd4afb8_6de8687b",
       "range": {
         "startLine": 217,
         "startChar": 58,
