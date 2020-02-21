@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35de926c_71aca807",
+        "filename": "ui/src/controller/cpu_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33817bb5_8581ca56",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "a26d3ddde3b39ee2fdca864936f6dda0e8899f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85fa4047_d6f2a244",
         "filename": "ui/src/controller/cpu_aggregation_controller.ts",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "131bc9a9_995e562e",
+        "filename": "ui/src/controller/cpu_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85fa4047_d6f2a244",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "a26d3ddde3b39ee2fdca864936f6dda0e8899f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52853f57_5bf82e91",
         "filename": "ui/src/controller/cpu_aggregation_controller.ts",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "a26d3ddde3b39ee2fdca864936f6dda0e8899f1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef58a53_a30b3d70",
+        "filename": "ui/src/controller/cpu_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-02-21T16:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52853f57_5bf82e91",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "a26d3ddde3b39ee2fdca864936f6dda0e8899f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
