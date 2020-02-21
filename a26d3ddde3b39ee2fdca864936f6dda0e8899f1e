@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33817bb5_8581ca56",
+        "filename": "ui/src/controller/cpu_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:56:07Z",
+      "side": 1,
+      "message": "since this is async you can await this.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "a26d3ddde3b39ee2fdca864936f6dda0e8899f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85fa4047_d6f2a244",
+        "filename": "ui/src/controller/cpu_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:56:07Z",
+      "side": 1,
+      "message": "Rather than publishing directly maybe the base class can publish? That means we don\u0027t have to use globals here and there will only be one place to change later",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "a26d3ddde3b39ee2fdca864936f6dda0e8899f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52853f57_5bf82e91",
+        "filename": "ui/src/controller/cpu_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:56:07Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "a26d3ddde3b39ee2fdca864936f6dda0e8899f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
