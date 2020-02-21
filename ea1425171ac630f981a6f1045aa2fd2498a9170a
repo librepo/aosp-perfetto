@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b9fd8a_32844f31",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-21T14:52:12Z",
+      "side": 1,
+      "message": "fine as a TODO: I think this should be a regexp",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "ea1425171ac630f981a6f1045aa2fd2498a9170a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b9cce8_9a8fabb2",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-21T14:52:12Z",
+      "side": 1,
+      "message": "if (!values.focus_str.empty())",
+      "revId": "ea1425171ac630f981a6f1045aa2fd2498a9170a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
