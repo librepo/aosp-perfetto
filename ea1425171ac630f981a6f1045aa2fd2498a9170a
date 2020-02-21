@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "64bc2263_a117dd31",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-21T16:06:49Z",
+      "side": 1,
+      "message": "There\u0027s also \u003cregex.h\u003e which does not throw.",
+      "parentUuid": "b2c496be_a9066f32",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "ea1425171ac630f981a6f1045aa2fd2498a9170a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28b9cce8_9a8fabb2",
         "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
         "patchSetId": 6
