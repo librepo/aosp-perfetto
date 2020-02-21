@@ -54,7 +54,8 @@ interface DragHandleAttrs {
   tabs: Tab[];
 }
 
-export type Tab = 'current_selection'|'cpu_slices'|'android_logs';
+export type Tab =
+    'current_selection'|'cpu_slices'|'android_logs'|'thread_state_aggregation';
 
 class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   private dragStartHeight = 0;
@@ -68,7 +69,8 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   private tabNames = new Map<Tab, string>([
     ['current_selection', 'Current Selection'],
     ['cpu_slices', 'CPU Slices'],
-    ['android_logs', 'Android Logs']
+    ['android_logs', 'Android Logs'],
+    ['thread_state_aggregation', 'Thread States']
   ]);
 
 
@@ -217,6 +219,12 @@ export class DetailsPanel implements m.ClassComponent {
         globals.aggregateCpuData.columns[0].data.length > 0) {
       detailsPanels.set('cpu_slices', m(AggregationPanel, {kind: 'CPU'}));
     }
+    if (globals.aggregateThreadStateData.columns.length > 0 &&
+        globals.aggregateThreadStateData.columns[0].data.length > 0) {
+      detailsPanels.set(
+          'thread_state_aggregation',
+          m(AggregationPanel, {kind: 'THREADSTATE'}));
+    }
 
     const wasShowing = this.showDetailsPanel;
     this.showDetailsPanel = detailsPanels.size > 0;
@@ -225,7 +233,8 @@ export class DetailsPanel implements m.ClassComponent {
       this.detailsHeight = DEFAULT_DETAILS_HEIGHT_PX;
     }
 
-    const panel = globals.frontendLocalState.currentTab ?
+    const panel = globals.frontendLocalState.currentTab &&
+            detailsPanels.has(globals.frontendLocalState.currentTab) ?
         detailsPanels.get(globals.frontendLocalState.currentTab) :
         detailsPanels.values().next().value;
     const panels = panel ? [panel] : [];
