@@ -34,6 +34,24 @@
       "revId": "0aed572d6f0198cbb1e54d375518ceb988456e60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4849b5a_18b39677",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-21T14:01:58Z",
+      "side": 1,
+      "message": "Ah missed that good point 😊",
+      "parentUuid": "af0824d0_7fefb74d",
+      "revId": "0aed572d6f0198cbb1e54d375518ceb988456e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
