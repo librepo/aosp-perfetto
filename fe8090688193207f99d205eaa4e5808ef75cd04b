@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be9ddd6d_4279fa62",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T11:07:04Z",
+      "side": 1,
+      "message": "What does default mean? It should probably at least define the expected type (number vs. string)",
+      "range": {
+        "startLine": 17,
+        "startChar": 49,
+        "endLine": 17,
+        "endChar": 56
+      },
+      "revId": "fe8090688193207f99d205eaa4e5808ef75cd04b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460dda3c_0751f5fe",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T11:07:04Z",
+      "side": 1,
+      "message": "Could we rely on the kind rather than making this part of the id?",
+      "range": {
+        "startLine": 745,
+        "startChar": 15,
+        "endLine": 745,
+        "endChar": 27
+      },
+      "revId": "fe8090688193207f99d205eaa4e5808ef75cd04b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4ceb0a_7ff549cc",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T11:07:04Z",
+      "side": 1,
+      "message": "nit: double new line",
+      "revId": "fe8090688193207f99d205eaa4e5808ef75cd04b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e613231_5bb38837",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T11:07:04Z",
+      "side": 1,
+      "message": "It would be nice if we minimized the number of places we had to add code when we add a new aggregation, could this be like the tracks where there is just one publish track data method?",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 3
+      },
+      "revId": "fe8090688193207f99d205eaa4e5808ef75cd04b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
