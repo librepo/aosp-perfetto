@@ -16,6 +16,24 @@
       "revId": "0aed572d6f0198cbb1e54d375518ceb988456e60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0824d0_7fefb74d",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-21T13:51:56Z",
+      "side": 1,
+      "message": "This is going to be always true because the code is under `if (args.key()[it.row()] \u003d\u003d key_id)` condition",
+      "parentUuid": "1641f955_216c14d8",
+      "revId": "0aed572d6f0198cbb1e54d375518ceb988456e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
