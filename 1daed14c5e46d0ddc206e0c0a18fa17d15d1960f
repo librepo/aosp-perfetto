@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8cdd2300_0989042e",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-21T13:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d48bb5dd_43cdbcff",
+      "revId": "1daed14c5e46d0ddc206e0c0a18fa17d15d1960f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af984ad0_62d943ed",
         "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a1191b83_4f0b5fcb",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-21T13:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af984ad0_62d943ed",
+      "revId": "1daed14c5e46d0ddc206e0c0a18fa17d15d1960f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9d3ee4f_4dd84ff9",
         "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "1daed14c5e46d0ddc206e0c0a18fa17d15d1960f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a56bb522_9a59b483",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-21T13:09:49Z",
+      "side": 1,
+      "message": "Yeah it turned out that flat_key was incorrectly set to be equal to key in this code, so testing that was useful, thanks! I\u0027ve modified the code to keep two prefixes: one for key and one for flat_key",
+      "parentUuid": "f9d3ee4f_4dd84ff9",
+      "revId": "1daed14c5e46d0ddc206e0c0a18fa17d15d1960f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
