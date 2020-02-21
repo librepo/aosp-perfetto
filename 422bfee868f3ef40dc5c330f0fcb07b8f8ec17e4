@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4255e982_b21c63ac",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:51:12Z",
+      "side": 1,
+      "message": "nit: maybe TIMESTAMP_NS as most of the time we pass seconds to the frontend",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23aea297_5303c444",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:51:12Z",
+      "side": 1,
+      "message": "Are these pid/tid or process name/thread name?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e98a54_243622a0",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:51:12Z",
+      "side": 1,
+      "message": "I wasn\u0027t quite clear what the purpose of these was just reading this file, they might need some comments.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "688322d1_333f7966",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:51:12Z",
+      "side": 1,
+      "message": "What is strings for? It looks like it is for string interning but then there is also a string[] type in Column.data",
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e78830_aecbe46d",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:51:12Z",
+      "side": 1,
+      "message": "Could you move this code up one level to avoid this? Then we avoid needing globals here.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b4b355_d6286c5f",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:51:12Z",
+      "side": 1,
+      "message": "Would be great to avoid these casts, I guess it is because data[i] could be an array of strings, I think we can reflect this requirement (process columns must be numbers) in the type system.",
+      "range": {
+        "startLine": 57,
+        "startChar": 58,
+        "endLine": 57,
+        "endChar": 67
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657c01cb_f13b8fbf",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:51:12Z",
+      "side": 1,
+      "message": "Could the common code:\n\nrow.push(m(\u0027td\u0027, ...));\n\nbe extracted?\n\nMaybe we could move the switch statement into it\u0027s own function that returns an element",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd4afb8_6de8687b",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-21T10:51:12Z",
+      "side": 1,
+      "message": "Is the kind needed now?",
+      "range": {
+        "startLine": 217,
+        "startChar": 58,
+        "endLine": 217,
+        "endChar": 71
+      },
+      "revId": "422bfee868f3ef40dc5c330f0fcb07b8f8ec17e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
