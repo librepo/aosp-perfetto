@@ -94,6 +94,30 @@
       "revId": "dbf9d7858d53f4590151aaceda77ce7dfed07fce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bb7b3d_edb1d175",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2020-02-22T00:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d42ca5b1_0f2404d9",
+      "range": {
+        "startLine": 128,
+        "startChar": 15,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "dbf9d7858d53f4590151aaceda77ce7dfed07fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
