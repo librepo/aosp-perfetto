@@ -22,6 +22,29 @@
       "revId": "765b6cdc8dc14706520bd53221ed7a4b43f88aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124a2373_260afe6c",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-24T11:30:56Z",
+      "side": 1,
+      "message": "make this non-copyable by deleting copy ctor and asisgnment.\nIt\u0027s very easy otherwise to accidentally copy this class and if you do bad things will happen",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "765b6cdc8dc14706520bd53221ed7a4b43f88aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
