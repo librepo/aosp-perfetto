@@ -76,6 +76,7 @@ export class HeapProfileDetailsPanel extends
             }
           },
           m('.details-panel-heading.heap-profile',
+            {onclick: (e: MouseEvent) => e.stopPropagation()},
             [
               m('div.options',
                 [
@@ -86,6 +87,14 @@ export class HeapProfileDetailsPanel extends
                 [
                   m('div.time',
                     `Snapshot time: ${timeToCode(heapDumpInfo.ts)}`),
+                  m('input[type=text][placeholder=Focus]', {
+                    oninput: (e: Event) => {
+                      const target = (e.target as HTMLInputElement);
+                      globals.dispatch(Actions.changeFocusHeapProfileFlamegraph(
+                          {focusRegex: target.value}));
+                      e.stopPropagation();
+                    },
+                  }),
                   m('button.download',
                     {
                       onclick: () => {
