@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e3be214_d813cf53",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-02-24T11:40:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2db2e5_9ca6fa0e",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "765b6cdc8dc14706520bd53221ed7a4b43f88aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "124a2373_260afe6c",
         "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "765b6cdc8dc14706520bd53221ed7a4b43f88aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "875f6ad3_2a90326f",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-02-24T11:40:02Z",
+      "side": 1,
+      "message": "Yeah we\u0027d double free (in my defence this was in an anon namespace :)). Fixed",
+      "parentUuid": "d23a9377_0518795c",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "765b6cdc8dc14706520bd53221ed7a4b43f88aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
