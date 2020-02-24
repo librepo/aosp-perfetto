@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "938ff146_18a4394f",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-24T21:25:47Z",
+      "side": 1,
+      "message": "Have to use a perfetto_check here due to gtest macros only working with void-return funcs.\n\nOverall approach LGTM, feel free to submit once the compilation is fixed.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "892d8a8896ee2540a98627dda807f9c8053e944b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
