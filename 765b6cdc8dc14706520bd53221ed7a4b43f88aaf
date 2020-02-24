@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d2db2e5_9ca6fa0e",
+        "filename": "src/trace_processor/experimental_flamegraph_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-24T11:04:55Z",
+      "side": 1,
+      "message": "nit: For technical correctness, maybe CHECK for ret !\u003d REG_ENOSYS?\n\nOn successful completion, the regexec() function returns 0. Otherwise it returns REG_NOMATCH to indicate no match, or REG_ENOSYS to indicate that the function is not supported.\n\nhttps://pubs.opengroup.org/onlinepubs/7908799/xsh/regexec.html",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "765b6cdc8dc14706520bd53221ed7a4b43f88aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
