@@ -22,6 +22,30 @@
       "revId": "892d8a8896ee2540a98627dda807f9c8053e944b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19057700_f1840acd",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-25T13:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938ff146_18a4394f",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "892d8a8896ee2540a98627dda807f9c8053e944b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
