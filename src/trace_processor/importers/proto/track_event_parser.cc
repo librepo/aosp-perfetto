@@ -48,6 +48,7 @@
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
+#include "track_event.descriptor.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -694,7 +695,8 @@ void TrackEventParser::ParseTrackEvent(
       ParseChromeHistogramSample(event.chrome_histogram_sample(), inserter);
     }
     if (event.has_chrome_latency_info()) {
-      ParseChromeLatencyInfo(event.chrome_latency_info(), inserter);
+      ParseChromeLatencyInfo(event.chrome_latency_info(), sequence_state,
+                             inserter);
     }
 
     if (legacy_passthrough_utid) {
@@ -1371,26 +1373,15 @@ void TrackEventParser::ParseChromeKeyedService(
 
 void TrackEventParser::ParseChromeLatencyInfo(
     protozero::ConstBytes chrome_latency_info,
+    PacketSequenceStateGeneration* sequence_state,
     ArgsTracker::BoundInserter* inserter) {
-  protos::pbzero::ChromeLatencyInfo::Decoder event(chrome_latency_info.data,
-                                                   chrome_latency_info.size);
-
-  if (event.has_trace_id()) {
-    inserter->AddArg(chrome_latency_info_trace_id_key_id_,
-                     Variadic::Integer(event.trace_id()));
-  }
-  if (event.has_step()) {
-    size_t step_index = static_cast<size_t>(event.step());
-    if (step_index >= chrome_latency_info_step_ids_.size())
-      step_index = 0;
-    inserter->AddArg(
-        chrome_latency_info_step_key_id_,
-        Variadic::String(chrome_latency_info_step_ids_[step_index]));
-  }
-  if (event.has_frame_tree_node_id()) {
-    inserter->AddArg(chrome_latency_info_frame_tree_node_id_key_id_,
-                     Variadic::Integer(event.frame_tree_node_id()));
-  }
+  ProtoToArgsTable helper(sequence_state, context_,
+                          /* starting_prefix = */ "latency_info", 64);
+  auto status = helper.AddProtoFileDescriptor(kTrackEventDescriptor.data(),
+                                              kTrackEventDescriptor.size());
+  PERFETTO_DCHECK(status.ok());
+  helper.InternProtoIntoArgsTable(
+      chrome_latency_info, ".perfetto.protos.ChromeLatencyInfo", inserter);
 }
 
 void TrackEventParser::ParseChromeHistogramSample(
