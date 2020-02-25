@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d69ed5d_7dac79c3",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-25T11:44:14Z",
+      "side": 1,
+      "message": "optional: You could also use BoundInserter\u0027s IncrementArrayEntryIndex() and GetNextArrayEntryIndex() for this. This is fine as well though 😊",
+      "range": {
+        "startLine": 69,
+        "startChar": 34,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "c10e8af96cf2a03627444d78e94e37cb846a3f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
