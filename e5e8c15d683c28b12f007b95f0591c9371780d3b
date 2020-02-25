@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f2cfa25_02ba1bef",
+        "filename": "protos/perfetto/metrics/android/java_heap_histogram.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-25T12:05:52Z",
+      "side": 1,
+      "message": "clarify that this means \u003e1 dumps?",
+      "range": {
+        "startLine": 33,
+        "startChar": 51,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "e5e8c15d683c28b12f007b95f0591c9371780d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8282a37_02f2dce6",
+        "filename": "src/trace_processor/metrics/android/java_heap_histogram.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-25T12:05:52Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "e5e8c15d683c28b12f007b95f0591c9371780d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ced680e_d1a61394",
+        "filename": "src/trace_processor/metrics/android/java_heap_histogram.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-25T12:05:52Z",
+      "side": 1,
+      "message": "should this be IFNULL? Do we ever set an empty deobfuscated name that is empty? If we do, then we probably shouldn\u0027t in the first place",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 73
+      },
+      "revId": "e5e8c15d683c28b12f007b95f0591c9371780d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f69f2b_744c0d75",
+        "filename": "src/trace_processor/metrics/android/java_heap_histogram.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-25T12:05:52Z",
+      "side": 1,
+      "message": "Why do we want to add up multiple dumps?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "e5e8c15d683c28b12f007b95f0591c9371780d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
