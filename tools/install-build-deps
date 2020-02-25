@@ -193,7 +193,7 @@ TEST_DEPS_ANDROID = [
 ]
 
 # This variable is updated by tools/roll-catapult-trace-viewer.
-CATAPULT_SHA1 = '424c420ca02fc12b080b889b5c2cafa1745299c5'
+CATAPULT_SHA1 = '13aa62a205773fb12d2c3ff87482e123c4965ce4'
 
 TYPEFACES_SHA1 = '4fb455de506f8a2859dc5264b8448c2559b08ab8'
 
