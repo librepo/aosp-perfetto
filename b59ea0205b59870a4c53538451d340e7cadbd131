@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77a05deb_09e35ce3",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-25T17:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05eef41a_3409f4c6",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3981b0af_9d3198b4",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-25T16:32:27Z",
       "side": 1,
       "message": "Is this one subsumed by track_event.descriptor.h, too? If so, can we remove this one?",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734e06fe_ae9d03df",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-25T17:20:52Z",
+      "side": 1,
+      "message": "I assume that you propose to use \"kTrackEventDescriptor\" instead? This probably should be fine, but it might take a bit longer to parse the descriptor IIUC",
+      "parentUuid": "3981b0af_9d3198b4",
       "range": {
         "startLine": 29,
         "startChar": 46,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "419f2902_c8c21f33",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-25T17:20:52Z",
+      "side": 1,
+      "message": "Looks like I can just remove this one since it has a default value",
+      "parentUuid": "af18db24_2d5cc775",
+      "range": {
+        "startLine": 1379,
+        "startChar": 65,
+        "endLine": 1379,
+        "endChar": 66
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fac6b6d2_9240e798",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "122f8d9f_0009dfbc",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-25T17:20:52Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "fac6b6d2_9240e798",
+      "range": {
+        "startLine": 1380,
+        "startChar": 23,
+        "endLine": 1380,
+        "endChar": 45
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
