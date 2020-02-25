@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2181713_df65873a",
+        "filename": "protos/perfetto/metrics/android/display_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-25T23:50:10Z",
+      "side": 1,
+      "message": "can you expand a bit on what is  \"same frame\" ?",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "06d75b01416b1840694aeb5dd4a9a4d6744caaba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c04e86_9dc848c4",
+        "filename": "protos/perfetto/metrics/android/display_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-25T23:50:10Z",
+      "side": 1,
+      "message": "maybe AndroidDisplayMetrics (as it\u0027s still under pereftto.protos package)",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "06d75b01416b1840694aeb5dd4a9a4d6744caaba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "240becb8_a6abe0e0",
+        "filename": "protos/perfetto/metrics/android/display_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-25T23:50:10Z",
+      "side": 1,
+      "message": "nit: stray tab, use whitespace for indentation\nhttps://developers.google.com/protocol-buffers/docs/style\n\n(git cl presubmit / git cl format should have fixed this)",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "06d75b01416b1840694aeb5dd4a9a4d6744caaba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94decb56_0db98867",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-25T23:50:10Z",
+      "side": 1,
+      "message": "nit: stray trailing whitespace",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 48
+      },
+      "revId": "06d75b01416b1840694aeb5dd4a9a4d6744caaba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c247ce_b4848b0e",
+        "filename": "src/trace_processor/metrics/android/display_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-25T23:50:10Z",
+      "side": 1,
+      "message": "nit: missing copyright header (see other .sql files)",
+      "revId": "06d75b01416b1840694aeb5dd4a9a4d6744caaba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a914c2de_7b2d87b4",
+        "filename": "src/trace_processor/metrics/android/display_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-02-25T23:50:10Z",
+      "side": 1,
+      "message": "nit: stray trailing whitespace",
+      "revId": "06d75b01416b1840694aeb5dd4a9a4d6744caaba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
