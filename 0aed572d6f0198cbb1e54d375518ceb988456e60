@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "104b334c_1a6350b6",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-02-25T10:48:53Z",
+      "side": 1,
+      "message": "Classic old school C++.",
+      "parentUuid": "af8eeb51_f3f9e366",
+      "range": {
+        "startLine": 86,
+        "startChar": 41,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "0aed572d6f0198cbb1e54d375518ceb988456e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1641f955_216c14d8",
         "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
         "patchSetId": 2
