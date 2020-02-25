@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05eef41a_3409f4c6",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-25T16:32:27Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026, now that we\u0027re no longer moving 😊",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3981b0af_9d3198b4",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-25T16:32:27Z",
+      "side": 1,
+      "message": "Is this one subsumed by track_event.descriptor.h, too? If so, can we remove this one?",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af18db24_2d5cc775",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-25T16:32:27Z",
+      "side": 1,
+      "message": "nit: make this a constant or /* \u003cargname\u003e \u003d */",
+      "range": {
+        "startLine": 1379,
+        "startChar": 65,
+        "endLine": 1379,
+        "endChar": 66
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac6b6d2_9240e798",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-25T16:32:27Z",
+      "side": 1,
+      "message": "At some point we gotta make this faster, given that this currently seems to parse the descriptor again every time we see an event with a scheduler state or latency info arg.\n\nMaybe we can:\n1) Make starting_prefix an argument to InternProtoIntoArgsTable() instead.\n2) Make helper a member variable \u0026 init it in the constructor.\n3) Use it here and for cc scheduler state parsing.\n\nHappy as a TODO too.",
+      "range": {
+        "startLine": 1380,
+        "startChar": 23,
+        "endLine": 1380,
+        "endChar": 45
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
