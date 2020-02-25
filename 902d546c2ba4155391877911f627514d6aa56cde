@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b551b92_b181db7e",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-25T15:10:25Z",
+      "side": 1,
+      "message": "optional: consider snprintf to make the linebreaking less clumsy :P",
+      "range": {
+        "startLine": 312,
+        "startChar": 17,
+        "endLine": 312,
+        "endChar": 24
+      },
+      "revId": "902d546c2ba4155391877911f627514d6aa56cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7c5b5f_79283a28",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-25T15:10:25Z",
+      "side": 1,
+      "message": "optional: could\u0027ve also used stat(), and not had to deal with closing the resource.",
+      "range": {
+        "startLine": 314,
+        "startChar": 13,
+        "endLine": 314,
+        "endChar": 20
+      },
+      "revId": "902d546c2ba4155391877911f627514d6aa56cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
