@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f68485fd_051606e2",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-25T10:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d58392ba_917a99f5",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "0aed572d6f0198cbb1e54d375518ceb988456e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3324836_dc785027",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "0aed572d6f0198cbb1e54d375518ceb988456e60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8eeb51_f3f9e366",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-02-25T10:39:15Z",
+      "side": 1,
+      "message": "Oh so square brackets silently initialize the value when the key is missing, not sure if that\u0027s neat or confusing.\nChanged the code though.",
+      "parentUuid": "e3324836_dc785027",
+      "range": {
+        "startLine": 86,
+        "startChar": 41,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "0aed572d6f0198cbb1e54d375518ceb988456e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
