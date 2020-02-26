@@ -24,18 +24,47 @@
 
 #include <unwindstack/Regs.h>
 
+#include "perfetto/base/flat_set.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "src/profiling/perf/regs_parsing.h"
 
 #include "protos/perfetto/config/profiling/perf_event_config.pbzero.h"
 
-namespace {
-constexpr uint64_t kDefaultSamplingFrequency = 100;  // Hz
-}
-
 namespace perfetto {
 namespace profiling {
+
+// Parsed whitelist/blacklist for filtering samples.
+// An empty whitelist set means that all targets are allowed.
+struct TargetFilter {
+  base::FlatSet<std::string> cmdlines;
+  base::FlatSet<std::string> exclude_cmdlines;
+  base::FlatSet<pid_t> pids;
+  base::FlatSet<pid_t> exclude_pids;
+};
+
+namespace {
+constexpr uint64_t kDefaultSamplingFrequency = 100;  // Hz
+
+TargetFilter ParseTargetFilter(
+    const protos::pbzero::PerfEventConfig::Decoder& cfg) {
+  TargetFilter filter;
+  for (auto it = cfg.target_cmdline(); it; ++it) {
+    filter.cmdlines.insert((*it).ToStdString());
+  }
+  for (auto it = cfg.exclude_cmdline(); it; ++it) {
+    filter.exclude_cmdlines.insert((*it).ToStdString());
+  }
+  for (auto it = cfg.target_pid(); it; ++it) {
+    filter.pids.insert(*it);
+  }
+  for (auto it = cfg.exclude_pid(); it; ++it) {
+    filter.exclude_pids.insert(*it);
+  }
+  return filter;
+}
+
+}  // namespace
 
 // Describes a single profiling configuration. Bridges the gap between the data
 // source config proto, and the raw "perf_event_attr" structs to pass to the
@@ -46,7 +75,7 @@ class EventConfig {
     protos::pbzero::PerfEventConfig::Decoder pb_config(
         ds_config.perf_event_config_raw());
 
-    return EventConfig(pb_config);
+    return EventConfig(pb_config, ParseTargetFilter(pb_config));
   }
 
   uint32_t target_all_cpus() const { return target_all_cpus_; }
@@ -56,10 +85,14 @@ class EventConfig {
     return const_cast<perf_event_attr*>(&perf_event_attr_);
   }
 
+  const TargetFilter& filter() const { return target_filter_; }
+
  private:
-  EventConfig(const protos::pbzero::PerfEventConfig::Decoder& cfg)
+  EventConfig(const protos::pbzero::PerfEventConfig::Decoder& cfg,
+              TargetFilter target_filter)
       : target_all_cpus_(cfg.all_cpus()),
-        ring_buffer_pages_(cfg.ring_buffer_pages()) {
+        ring_buffer_pages_(cfg.ring_buffer_pages()),
+        target_filter_(std::move(target_filter)) {
     auto& pe = perf_event_attr_;
     pe.size = sizeof(perf_event_attr);
 
@@ -97,6 +130,9 @@ class EventConfig {
   // counters, we'll need to vary the .type & .config fields per
   // perf_event_open.
   perf_event_attr perf_event_attr_ = {};
+
+  // Parsed whitelist/blacklist for filtering samples.
+  const TargetFilter target_filter_;
 };
 
 }  // namespace profiling
