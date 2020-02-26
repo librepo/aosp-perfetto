@@ -22,6 +22,30 @@
       "revId": "20ccb771ac4801f9d28e8f3b4e02dcab82012fb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce05d80a_ed97c925",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-26T18:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407a3908_76f673c9",
+      "range": {
+        "startLine": 181,
+        "startChar": 30,
+        "endLine": 181,
+        "endChar": 53
+      },
+      "revId": "20ccb771ac4801f9d28e8f3b4e02dcab82012fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
