@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "407a3908_76f673c9",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-26T18:24:22Z",
+      "side": 1,
+      "message": "nit: _JSON",
+      "range": {
+        "startLine": 181,
+        "startChar": 30,
+        "endLine": 181,
+        "endChar": 53
+      },
+      "revId": "20ccb771ac4801f9d28e8f3b4e02dcab82012fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

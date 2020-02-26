@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85abf295_a3af968c",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-26T18:24:22Z",
+      "side": 0,
+      "message": "should this become PERFETTO_TP_JSON? (same other files)\n\nOr did you find some clever way of making bazel work? (in which case, can we remove the include / \"For bazel build\" comment too?)",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
