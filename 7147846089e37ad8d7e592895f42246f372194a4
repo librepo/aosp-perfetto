@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db6db210_5d57a6a5",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-26T14:50:17Z",
+      "side": 1,
+      "message": "optional: move this into a ResetGlobalElfCache or similar function?",
+      "range": {
+        "startLine": 735,
+        "startChar": 49,
+        "endLine": 737,
+        "endChar": 46
+      },
+      "revId": "7147846089e37ad8d7e592895f42246f372194a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
