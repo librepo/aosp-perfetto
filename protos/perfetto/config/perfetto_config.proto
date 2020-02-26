@@ -1318,6 +1318,9 @@ message JavaHprofConfig {
 
   // Dump at a predefined interval.
   optional ContinuousDumpConfig continuous_dump_config = 3;
+
+  // Compress data before writing to traced.
+  optional bool compress_in_producer = 4;
 }
 
 // End of protos/perfetto/config/profiling/java_hprof_config.proto

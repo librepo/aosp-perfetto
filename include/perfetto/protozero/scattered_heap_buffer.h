@@ -140,6 +140,8 @@ class HeapBuffered {
 
   bool empty() const { return shb_.slices().empty(); }
 
+  const ScatteredStreamWriter& writer() const { return writer_; }
+
   std::vector<uint8_t> SerializeAsArray() {
     msg_.Finalize();
     return shb_.StitchSlices();
