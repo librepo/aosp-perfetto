@@ -345,7 +345,7 @@ class PerfettoCmdlineTest : public ::testing::Test {
 #endif
 
 // TODO(b/73453011): reenable on more platforms (including standalone Android).
-TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceProducer)) {
+TEST_F(PerfettoTest, TreeHuggerOnly(DISABLED_TestFtraceProducer)) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
@@ -391,7 +391,7 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceProducer)) {
 }
 
 // TODO(b/73453011): reenable on more platforms (including standalone Android).
-TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceFlush)) {
+TEST_F(PerfettoTest, TreeHuggerOnly(DISABLED_TestFtraceFlush)) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
