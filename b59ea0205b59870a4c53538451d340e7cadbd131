@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7c3a4b39_2a4f3709",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-27T13:36:14Z",
+      "side": 1,
+      "message": "Yup, exactly. I think we should tackle the descriptor parsing time eventually by reusing the same ProtoToArgsTable instance as mentioned in your TODO 😊\n\nProbably fine to regress the parsing time by using the larger descriptor for now. If we can use the same single descriptor, we can reduce the binary size overhead a little (otherwise AFAIU we\u0027d have the descriptor for the scheduler state in the binary twice).",
+      "parentUuid": "734e06fe_ae9d03df",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "b59ea0205b59870a4c53538451d340e7cadbd131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af18db24_2d5cc775",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
