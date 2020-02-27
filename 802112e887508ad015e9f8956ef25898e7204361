@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7debc12_8f4db707",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-27T16:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9fe618_03ac9b29",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "802112e887508ad015e9f8956ef25898e7204361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c0f6e67_33a34395",
         "filename": "src/traced/probes/ftrace/ftrace_procfs_integrationtest.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "802112e887508ad015e9f8956ef25898e7204361",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9f8987_82bfeefc",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-02-27T16:54:43Z",
+      "side": 1,
+      "message": "Thanks, removed this line as it didn\u0027t test anything not covered by previous tests.",
+      "parentUuid": "9c0f6e67_33a34395",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 52
+      },
+      "revId": "802112e887508ad015e9f8956ef25898e7204361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
