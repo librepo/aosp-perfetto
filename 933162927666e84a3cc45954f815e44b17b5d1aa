@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33e04775_6ae952fc",
+        "filename": "src/trace_processor/importers/systrace/systrace_line.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad87101_12f4dff2",
+        "filename": "src/trace_processor/importers/systrace/systrace_line.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "#include \u003cinttypes.h\u003e",
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ad3191_8891f28a",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87483f13_d0e00b1f",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "nit: cpuidle_name_id_ to match the string?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "224a7038_15ceb271",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "!line.tgid_str.empty()",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48bf62f_8309cec1",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "should we have a stat for parsing errors?",
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b31b5ec_cd18cdef",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "should we assume that there are only two elements? if so, maybe just unroll this loop?\n\nbase::StringSplitter inner(ss.cur_token(), \u0027\u003d\u0027); inner.Next();\nif (!inner.Next()) {\n  log error\n  continue / return error\n}\nstd::string key \u003d inner.cur_token();\nif (!inner.Next()) {\n  log error\n  continue / return error\n}\nstd::string value \u003d inner.cur_token();",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440201d5_cf5ac859",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "for all accesses to args: should we check if that key is actually present?",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0a0bfb_9955da00",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "this should also check if prev_state is valid",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 59
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cd7323_6303f600",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915557d6_06289011",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "This does not seem to be used in this file?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2190e71c_3a9248bb",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "include status.h",
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59da3616_2d231994",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16969244_4fee6f21",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b85b7dce_4d28b093",
+        "filename": "src/trace_processor/importers/systrace/systrace_trace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-02-27T13:29:09Z",
+      "side": 1,
+      "message": "this shouldn\u0027t change I think",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
