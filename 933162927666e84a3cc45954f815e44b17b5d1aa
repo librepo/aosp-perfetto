@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c74b9daa_f58124c2",
+        "filename": "src/trace_processor/importers/systrace/systrace_line.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33e04775_6ae952fc",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ad87101_12f4dff2",
         "filename": "src/trace_processor/importers/systrace/systrace_line.h",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7778632e_132909f0",
+        "filename": "src/trace_processor/importers/systrace/systrace_line.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad87101_12f4dff2",
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "cf3f5b8d_d7c2e363",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26ad3191_8891f28a",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87483f13_d0e00b1f",
         "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
         "patchSetId": 4
@@ -85,6 +151,30 @@
       "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41b84a1_ff737335",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87483f13_d0e00b1f",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "0cd30612_961eb3f7",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "224a7038_15ceb271",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48bf62f_8309cec1",
         "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
         "patchSetId": 4
@@ -125,6 +239,24 @@
       "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f729295_40dfc77e",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "That should have been handled in the tokenizer.",
+      "parentUuid": "e48bf62f_8309cec1",
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "6f7313a3_d42b1a83",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b31b5ec_cd18cdef",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "440201d5_cf5ac859",
         "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
         "patchSetId": 4
@@ -171,6 +327,30 @@
       "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3097d880_35842d97",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "440201d5_cf5ac859",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "18bfeae5_6babbb1b",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df0a0bfb_9955da00",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 59
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65cd7323_6303f600",
         "filename": "src/trace_processor/importers/systrace/systrace_line_parser.h",
         "patchSetId": 4
@@ -217,6 +421,30 @@
       "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13c71e2c_c80d3986",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cd7323_6303f600",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "b155d9ab_fe06134b",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "915557d6_06289011",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2190e71c_3a9248bb",
         "filename": "src/trace_processor/importers/systrace/systrace_line_parser.h",
         "patchSetId": 4
@@ -257,6 +509,24 @@
       "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ad7a72_c19c3066",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2190e71c_3a9248bb",
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -283,6 +553,30 @@
     },
     {
       "key": {
+        "uuid": "fd38ecc7_3e7f0d6c",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59da3616_2d231994",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16969244_4fee6f21",
         "filename": "src/trace_processor/importers/systrace/systrace_line_tokenizer.h",
         "patchSetId": 4
@@ -306,6 +600,30 @@
     },
     {
       "key": {
+        "uuid": "d2d14aee_828c6fd3",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16969244_4fee6f21",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b85b7dce_4d28b093",
         "filename": "src/trace_processor/importers/systrace/systrace_trace_parser.h",
         "patchSetId": 4
@@ -326,6 +644,30 @@
       "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bafa1f7_f01b5d2f",
+        "filename": "src/trace_processor/importers/systrace/systrace_trace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-27T13:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85b7dce_4d28b093",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "933162927666e84a3cc45954f815e44b17b5d1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
