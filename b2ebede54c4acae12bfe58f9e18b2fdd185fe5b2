@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af16cd4a_74653a74",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-28T14:26:07Z",
+      "side": 1,
+      "message": "nit: we use UNSPECIFIED everywhere else 😊\n\nanother suggestion: wdyt about naming these all COMPONENT_.. rather than .._COMPONENT? I know it\u0027s not how this is done in the corresponding chromium enum, but that seems more aligned with proto best practices / how we handle enums elsewhere. i.e. these would become:\n\nCOMPONENT_UNKNOWN\nCOMPONENT_INPUT_EVENT_LATENCY_BEGIN_RHW\n..\nCOMPONENT_DISPLAY_COMPOSITOR_RECEIVED_FRAME\n..",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "b2ebede54c4acae12bfe58f9e18b2fdd185fe5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a40da5b6_15d6f06e",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-02-28T14:26:07Z",
+      "side": 1,
+      "message": "// Nanosecond timestamp in CLOCK_MONOTONIC domain.\noptional uint64 time_ns \u003d 2;\n\nTo align with how we encode time elsewhere in the protos. Looks like they want ns resolution here but couldn\u0027t do that in JSON .. Which might mean that we have to special-case this field during JSON conversion in export_json.cc somehow, not sure.",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "b2ebede54c4acae12bfe58f9e18b2fdd185fe5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
