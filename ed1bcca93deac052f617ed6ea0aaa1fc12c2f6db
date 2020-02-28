@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0741048d_f8f7a1eb",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c456c3a1_ba71dea3",
+      "range": {
+        "startLine": 101,
+        "startChar": 26,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "ed1bcca93deac052f617ed6ea0aaa1fc12c2f6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f15d761a_9e076f8d",
         "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ed1bcca93deac052f617ed6ea0aaa1fc12c2f6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "404df3a7_5146f83e",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f15d761a_9e076f8d",
+      "range": {
+        "startLine": 296,
+        "startChar": 30,
+        "endLine": 296,
+        "endChar": 38
+      },
+      "revId": "ed1bcca93deac052f617ed6ea0aaa1fc12c2f6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "973c0557_d7a0c181",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7af30e1_b9fd2a59",
+      "range": {
+        "startLine": 325,
+        "startChar": 30,
+        "endLine": 325,
+        "endChar": 38
+      },
+      "revId": "ed1bcca93deac052f617ed6ea0aaa1fc12c2f6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acbd835_8e24f923",
         "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2020-02-28T10:51:03Z",
       "side": 1,
       "message": "I think Json::Values are themselves movable and own the underlying ptr so you may not need a unique ptr here.\n\nEdit: ah I see you have to pass to PushJsonValue below. Maybe we should change ttp to just hold the Value at some point rather than the double indirection.",
+      "range": {
+        "startLine": 343,
+        "startChar": 7,
+        "endLine": 343,
+        "endChar": 24
+      },
+      "revId": "ed1bcca93deac052f617ed6ea0aaa1fc12c2f6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68c90a8f_a1d4b342",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-28T16:08:18Z",
+      "side": 1,
+      "message": "Potentially but the main problem is the size of Json::Value - we need it to not be too big otherwise it\u0027ll case a blow up in the size of ttp. We need to investigate to see if this is reasonable.",
+      "parentUuid": "6acbd835_8e24f923",
       "range": {
         "startLine": 343,
         "startChar": 7,
@@ -114,6 +210,30 @@
       "revId": "ed1bcca93deac052f617ed6ea0aaa1fc12c2f6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e526524_b5e3f399",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-02-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ce15db_a080e9c4",
+      "range": {
+        "startLine": 139,
+        "startChar": 54,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "revId": "ed1bcca93deac052f617ed6ea0aaa1fc12c2f6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
