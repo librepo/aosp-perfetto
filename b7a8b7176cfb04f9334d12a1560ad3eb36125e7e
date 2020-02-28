@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bf1bb45b_104f943f",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-28T14:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18df6d05_90a4ea7b",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "b7a8b7176cfb04f9334d12a1560ad3eb36125e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b0146b2_f9b17f99",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 3
