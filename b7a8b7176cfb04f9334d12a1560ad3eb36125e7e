@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "188a7064_32560fb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-28T13:44:45Z",
+      "side": 1,
+      "message": "Done, but fwiw copypasting the cmdline into the config is almost guaranteed to not work since the parsed arguments are usually separated by nullbytes in the /proc/pid/cmdline form.",
+      "parentUuid": "0bc0f945_27723b55",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "b7a8b7176cfb04f9334d12a1560ad3eb36125e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bd2113f_56d0c817",
         "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "b7a8b7176cfb04f9334d12a1560ad3eb36125e7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc8da15_37a0964c",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-28T13:44:45Z",
+      "side": 1,
+      "message": "The comment is referring to the repeated field. In that empty whitelist \u003d\u003e no whitelist (instead of allow-nothing).",
+      "parentUuid": "0bd2113f_56d0c817",
+      "range": {
+        "startLine": 38,
+        "startChar": 41,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "b7a8b7176cfb04f9334d12a1560ad3eb36125e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "32a0f38b_ed816bc9",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-28T13:44:45Z",
+      "side": 1,
+      "message": "FlatSet (being a set) specifically has at most one match, so count() is a shortcut for less iterator-comparison noise. See its impl:\n\n  size_t count(T value) const { return find(value) \u003d\u003d entries_.end() ? 0 : 1; }",
+      "parentUuid": "3b0146b2_f9b17f99",
+      "range": {
+        "startLine": 120,
+        "startChar": 61,
+        "endLine": 120,
+        "endChar": 66
+      },
+      "revId": "b7a8b7176cfb04f9334d12a1560ad3eb36125e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34146d7e_f901108a",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 3
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "faa66d4a_2314eeb4",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-28T13:44:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34146d7e_f901108a",
+      "range": {
+        "startLine": 121,
+        "startChar": 41,
+        "endLine": 121,
+        "endChar": 46
+      },
+      "revId": "b7a8b7176cfb04f9334d12a1560ad3eb36125e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "417e1442_f52fc6e9",
         "filename": "src/profiling/perf/perf_producer.h",
         "patchSetId": 3
@@ -137,6 +233,30 @@
       "revId": "b7a8b7176cfb04f9334d12a1560ad3eb36125e7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20adc390_9966524a",
+        "filename": "src/profiling/perf/perf_producer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-02-28T13:44:45Z",
+      "side": 1,
+      "message": "Noted, will keep it as-is for now, as the next patch is likely to reshuffle some of this.",
+      "parentUuid": "417e1442_f52fc6e9",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 17
+      },
+      "revId": "b7a8b7176cfb04f9334d12a1560ad3eb36125e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
