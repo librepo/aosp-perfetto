@@ -61,6 +61,14 @@ packet {
     type: 3
     chrome_latency_info {
       trace_id: 7
+      component_info {
+        component_type: 3
+        time: 12.01
+      }
+      component_info {
+        time: 9283.10
+      }
+      is_coalesced: true
     }
   }
 }
