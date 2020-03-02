@@ -298,6 +298,8 @@ message AndroidStartupMetric {
   // activity manager to the first frame drawn.
   // All times and durations in nanoseconds (ns).
   message ToFirstFrame {
+    reserved 12;
+
     optional int64 dur_ns = 1;
     optional TaskStateBreakdown main_thread_by_task_state = 2;
 
@@ -322,10 +324,6 @@ message AndroidStartupMetric {
 
     // The actual duration of the process start (based on the zygote slice).
     optional Slice time_during_start_process = 11;
-
-    // The ratio between the cpu time of the activity process
-    // to all other processes in the system.
-    optional double other_process_to_activity_cpu_ratio = 12;
 
     optional uint32 to_post_fork = 13;
     optional uint32 to_activity_thread_main = 14;
