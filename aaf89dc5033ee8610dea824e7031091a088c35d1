@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "1e298736_0b6b860c",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-02T11:15:10Z",
+      "side": 1,
+      "message": "What happens though if you provide a TrackDescriptor name and then use a BuiltinCounterType?",
+      "parentUuid": "86f43668_89d0a568",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a491790_53ae7005",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 5
@@ -105,6 +129,30 @@
       "writtenOn": "2020-03-02T11:07:03Z",
       "side": 1,
       "message": "Instead of, or in addition to this, should we add a unit enum? Distinguishing time vs. bytes for instance seems very useful. Catapult\u0027s unit definition is here, but we don\u0027t have to match it exactly: https://cs.chromium.org/chromium/src/third_party/catapult/tracing/tracing/proto/histogram.proto?type\u003dcs\u0026q\u003dcatapult+unit\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d15",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a9b082_1721e26f",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-02T11:15:10Z",
+      "side": 1,
+      "message": "Yeah I was thinking about this too. Maybe we can add this in the future though.\n\nHow would you provide the unit in the client lib instrumentation?",
+      "parentUuid": "9480b87d_b3611de4",
       "range": {
         "startLine": 70,
         "startChar": 11,
@@ -197,6 +245,30 @@
       "writtenOn": "2020-03-02T10:57:44Z",
       "side": 1,
       "message": "Hmm not a huge fan of this. it\u0027s an extra layer and it\u0027s not clear how/when to emit this.\n\n\ninstead of doing this, can we:\n\nOption 1)\nadd a bool field in TrackEvent, next to \noptional int64 counter_value \u003d 30;\nlike\n\n// If the counter has been created as incremental, setting this to true\n// |counter_value| is interpreted as the full value, rather than an\n// increment. If the counter is not incremental, this value is ignored.\noptional bool reset_incremental_counter \u003d 31;\n\n\nOption 2)\noptional int64 incremental_counter_value \u003d 30;\noptional int64 absolute_counter_value \u003d 31;\n\n\n(I prefer a bit more Option 2 TBH)",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55bbc616_bce5a219",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-02T11:15:10Z",
+      "side": 1,
+      "message": "Hm.. I don\u0027t like 2) in particular, because it\u0027d mean two additional fields for the extra_counter_* fields.\n\nNot sure about 1). It\u0027d mean that you\u0027d have to emit a TYPE_COUNTER event for thread time etc before you can use it in the extra_counter_* fields, right? I dunno if that\u0027s really simpler than having a separate delta reference message.\n\nBy putting the reference value into a separate message, delta encoding is similar to ClockSnapshots and covers both counter_value and extra_counter_* fields.",
+      "parentUuid": "802ccffa_27479e17",
       "range": {
         "startLine": 85,
         "startChar": 3,
