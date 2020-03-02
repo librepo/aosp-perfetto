@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40d39b3f_b101039f",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-02T10:57:44Z",
+      "side": 1,
+      "message": "I\u0027d make it more explicit that this is a very special case, otherwise feel like you are saying \"either do A or B, it\u0027s the same\". I\u0027d phrase this something like:\n\nIn some special cases, counter values can piggy-back on slice track-events (e.g. to measure thread-time of slices), via the |extra_counter_track_uuids| and |extra_counter_values| fields.",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 77
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d083608_57f03dcc",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-02T10:57:44Z",
+      "side": 1,
+      "message": "BuiltinCounterType ?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a491790_53ae7005",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-02T10:57:44Z",
+      "side": 1,
+      "message": "int64. Not a huge deal, but avoids casts down the road  due to value being an int and multiplier being uint",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802ccffa_27479e17",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-02T10:57:44Z",
+      "side": 1,
+      "message": "Hmm not a huge fan of this. it\u0027s an extra layer and it\u0027s not clear how/when to emit this.\n\n\ninstead of doing this, can we:\n\nOption 1)\nadd a bool field in TrackEvent, next to \noptional int64 counter_value \u003d 30;\nlike\n\n// If the counter has been created as incremental, setting this to true\n// |counter_value| is interpreted as the full value, rather than an\n// increment. If the counter is not incremental, this value is ignored.\noptional bool reset_incremental_counter \u003d 31;\n\n\nOption 2)\noptional int64 incremental_counter_value \u003d 30;\noptional int64 absolute_counter_value \u003d 31;\n\n\n(I prefer a bit more Option 2 TBH)",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a485a272_71c45e13",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-02T10:57:44Z",
+      "side": 1,
+      "message": "that are sampled at the same times when slices start/end",
+      "range": {
+        "startLine": 154,
+        "startChar": 41,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a689f819_d3ce9f48",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-02T10:57:44Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be repeated?",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 10
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
