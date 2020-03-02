@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b3127213_fee78ca2",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-02T18:34:48Z",
+      "side": 1,
+      "message": "Added a sentence to the first relevant field\u0027s (target_pid) comment. Is this better?",
+      "parentUuid": "45d37d66_344e05fb",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2878d2cf_707af1af",
         "filename": "src/profiling/perf/event_config.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f110d31e_43180886",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-02T18:34:48Z",
+      "side": 1,
+      "message": "Reworked the string copying to be more explicit. Note that we explicitly want a null-terminated string to pass to the normalizer.\n(FTR, I was technically using |c_str()| incorrectly, as indicated by having to const_cast away the constness)",
+      "parentUuid": "2878d2cf_707af1af",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d25f57f9_3a26a5c1",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-02T18:34:48Z",
+      "side": 1,
+      "message": "This was to explicitly include the null-terminator. Reworked now, see above.",
+      "parentUuid": "da8cf9ab_2f081d68",
+      "range": {
+        "startLine": 56,
+        "startChar": 48,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fa83950_b2b5c234",
         "filename": "src/profiling/perf/event_config.h",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "814ab7a5_b3c4fa71",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-02T18:34:48Z",
+      "side": 1,
+      "message": "Valid point. Now rejecting the whole config if a string cannot be normalized. I think that makes more sense in the end. (Though at the time of writing, all strings should pass normalization).",
+      "parentUuid": "6fa83950_b2b5c234",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eee2a36_7c93c627",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2020-03-02T15:24:03Z",
       "side": 1,
       "message": "Can the cmdline change? Thinking of zygote specifically where maybe the first samples we see from it will before specialization.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 55
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870f5295_aaedd7b9",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-02T18:34:48Z",
+      "side": 1,
+      "message": "TL;DR: right now we don\u0027t handle changing cmdlines, but I\u0027m considering doing that in a later patch.\n\nAs of this patch, the verdict for a given PID is final for the lifetime of the data source. So yes, we can miss out on changing cmdlines. I think this is acceptable for now.\n\nFor Zygote/USAP cases on Android, we can special-case specific cmdlines statically (or make the list config-driven, though that feels like slightly overcomplicating things), s.t. if we hit that cmdline, we keep the PID-resolution state as if we\u0027ve never seen it (so that we keep re-evaluating the filter for that PID).",
+      "parentUuid": "9eee2a36_7c93c627",
       "range": {
         "startLine": 358,
         "startChar": 0,
