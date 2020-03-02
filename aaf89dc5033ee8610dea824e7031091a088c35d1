@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8bf5f0c4_06c1e7ca",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-02T11:41:20Z",
+      "side": 1,
+      "message": "1) Don\u0027t do that 😊\n\n2) The name you give should still take priority. IIRC we do something similar with process and thread names.",
+      "parentUuid": "1e298736_0b6b860c",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a491790_53ae7005",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 5
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "Yeah I was thinking about this too. Maybe we can add this in the future though.\n\nHow would you provide the unit in the client lib instrumentation?",
       "parentUuid": "9480b87d_b3611de4",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e80f4ff_127cff03",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-02T11:41:20Z",
+      "side": 1,
+      "message": "Can be a future addition too.\n\nThis would just be a field you set in the CounterDescriptor in your callback. Each individual trace counter just needs to provide the value and the track uuid. Legacy trace points would remain unitless as they are today.",
+      "parentUuid": "b6a9b082_1721e26f",
       "range": {
         "startLine": 70,
         "startChar": 11,
