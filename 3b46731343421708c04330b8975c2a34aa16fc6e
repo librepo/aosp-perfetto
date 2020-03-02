@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d37d66_344e05fb",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T15:24:03Z",
+      "side": 1,
+      "message": "This could maybe do with an overall comment on the order in which they are applied (e.g. if you set both target_cmdline and target_pid you must match both to be sampled, blacklist overrides whitelist etc)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2878d2cf_707af1af",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T15:24:03Z",
+      "side": 1,
+      "message": "I might have used vector\u003cchar\u003e to avoid the const_cast but this works to if you prefer it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da8cf9ab_2f081d68",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T15:24:03Z",
+      "side": 1,
+      "message": "Is this correct? I think this includes the null terminator in the size which seems unusual.",
+      "range": {
+        "startLine": 56,
+        "startChar": 48,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa83950_b2b5c234",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T15:24:03Z",
+      "side": 1,
+      "message": "If we put one thing in the whitelist and it fails to normalize we\u0027ll end up  sampling everything when perhaps it would be better to sample nothing. I can imagine this causing a bug if we ever change the normalization logic and send a config tested on a new device to old phones.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eee2a36_7c93c627",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T15:24:03Z",
+      "side": 1,
+      "message": "Can the cmdline change? Thinking of zygote specifically where maybe the first samples we see from it will before specialization.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 55
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
