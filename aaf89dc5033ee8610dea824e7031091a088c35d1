@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "86f43668_89d0a568",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-02T11:07:03Z",
+      "side": 1,
+      "message": "We probably shouldn\u0027t duplicate the |name| field here since it becomes a bit unclear which one takes priority and when.",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a491790_53ae7005",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 5
@@ -64,6 +87,98 @@
         "startChar": 11,
         "endLine": 70,
         "endChar": 17
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9480b87d_b3611de4",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-02T11:07:03Z",
+      "side": 1,
+      "message": "Instead of, or in addition to this, should we add a unit enum? Distinguishing time vs. bytes for instance seems very useful. Catapult\u0027s unit definition is here, but we don\u0027t have to match it exactly: https://cs.chromium.org/chromium/src/third_party/catapult/tracing/tracing/proto/histogram.proto?type\u003dcs\u0026q\u003dcatapult+unit\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d15",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a38bf0_2d3004f7",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-02T11:07:03Z",
+      "side": 1,
+      "message": "typo: ClockSnapshot",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3bcd897_ade0e58a",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-02T11:07:03Z",
+      "side": 1,
+      "message": "naming nit: How about CounterDeltaBase (or CounterDeltaReference) to avoid confusing this with incremental state?\n\nAlso, did you mean to add this as a field to another message? I couldn\u0027t find it.",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "220e4bc5_d5f6dd77",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-02T11:07:03Z",
+      "side": 1,
+      "message": "I assume this includes already includes the current TracePacket too?",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 46
       },
       "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -133,6 +248,29 @@
         "startChar": 2,
         "endLine": 171,
         "endChar": 10
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e0d8c08_704b6b30",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-02T11:07:03Z",
+      "side": 1,
+      "message": "Extra sounds fine to me, but just to offer an alternative from a similar thing we had earlier: counter_bundle_{track_uuids,values}",
+      "range": {
+        "startLine": 171,
+        "startChar": 18,
+        "endLine": 171,
+        "endChar": 23
       },
       "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
