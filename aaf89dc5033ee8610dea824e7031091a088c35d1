@@ -353,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "4a72f0cf_0a2ccacd",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-02T11:59:36Z",
+      "side": 1,
+      "message": "If we are saying extra_ fields only support delta encoding (which would probably work), should non-extra counter_value only supports absolute encoding?\n\nI\u0027m not sure if that\u0027s good or bad yet. What if we wanted to snapshot some counters that are \"global\", i.e. not thread-associated (e.g. per-cpu counters?) on each begin/end? Would we just not support that via extra_ fields, and instead you have to emit extra TYPE_COUNTER events?",
+      "parentUuid": "ea3b2581_5461bb3b",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a485a272_71c45e13",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 5
