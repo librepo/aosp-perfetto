@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ada6b155_790f6954",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T11:24:24Z",
+      "side": 1,
+      "message": "nit: maybe a note saying\n// Deprecated was other_process_to_activity_cpu_ratio",
+      "revId": "d57e6595bcfc2d3813483bf79fcded1cc459cb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
