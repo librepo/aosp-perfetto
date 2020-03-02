@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d4603a35_c14bc146",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4453,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-02T10:40:30Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "873cd635_9ff71c72",
+      "range": {
+        "startLine": 4453,
+        "startChar": 18,
+        "endLine": 4453,
+        "endChar": 32
+      },
+      "revId": "d4053f8b67ebf9a106bea2cb603e3d444e1c0853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f8552b8_2a5318a3",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "d4053f8b67ebf9a106bea2cb603e3d444e1c0853",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bbbf52a_41948a1a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4455,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-02T10:40:30Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "3ee8e5aa_7cdc863d",
+      "range": {
+        "startLine": 4455,
+        "startChar": 5,
+        "endLine": 4455,
+        "endChar": 8
+      },
+      "revId": "d4053f8b67ebf9a106bea2cb603e3d444e1c0853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
