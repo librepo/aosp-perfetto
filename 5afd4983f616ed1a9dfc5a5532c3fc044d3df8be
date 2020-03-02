@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de5eca57_4cafec10",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T17:37:09Z",
+      "side": 1,
+      "message": "This might be more obviously correct if a method like ReadJsonString was extracted, I\u0027m finding it a hit hard to reason about the mixture of in and out of string state.",
+      "range": {
+        "startLine": 99,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "5afd4983f616ed1a9dfc5a5532c3fc044d3df8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9feb2e32_97d35134",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T17:37:09Z",
+      "side": 1,
+      "message": "I think isspace includes newlines which can\u0027t appear in keys",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "5afd4983f616ed1a9dfc5a5532c3fc044d3df8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14943a87_e924e653",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T17:37:09Z",
+      "side": 1,
+      "message": "Think this can leave things like \u0027\\\\\u0027 and \u0027\\n\u0027 in the key (which I think are possible according to JSON https://www.json.org/json-en.html), probably we should either probably escape these or surface an error and be explict that we only support a subset of json.",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 17
+      },
+      "revId": "5afd4983f616ed1a9dfc5a5532c3fc044d3df8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1298cfe9_ebafc575",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T17:37:09Z",
+      "side": 1,
+      "message": "It sounds like this would accept strings like:\n\n:::::::::\"foo\"",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "5afd4983f616ed1a9dfc5a5532c3fc044d3df8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d78480_c11bc52e",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-02T17:37:09Z",
+      "side": 1,
+      "message": "Should we un-escaped the escaped chars before passing to the tokenizer?",
+      "range": {
+        "startLine": 311,
+        "startChar": 18,
+        "endLine": 311,
+        "endChar": 28
+      },
+      "revId": "5afd4983f616ed1a9dfc5a5532c3fc044d3df8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
