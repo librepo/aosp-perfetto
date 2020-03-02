@@ -281,6 +281,30 @@
     },
     {
       "key": {
+        "uuid": "ea3b2581_5461bb3b",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-02T11:39:09Z",
+      "side": 1,
+      "message": "In which occasions you\u0027ll want to use the \"absolute\" time for the extra_counter fields?\nThat part is still not clear to me.I though you wanted to do that only when we invalidate the interning state.",
+      "parentUuid": "55bbc616_bce5a219",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a485a272_71c45e13",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 5
