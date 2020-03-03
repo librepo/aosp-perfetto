@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1e65c7_2cbc18aa",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T14:50:15Z",
+      "side": 1,
+      "message": "nit: add a new line before",
+      "revId": "98417241613bb4ccc479e40a8d34cd358486864e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
