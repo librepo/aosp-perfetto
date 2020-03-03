@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37d971da_4dab7a3c",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T13:24:52Z",
+      "side": 1,
+      "message": "It could, but then once someone decides to use kilo-bytes or mega-bytes or milliseconds.. we\u0027d have to update trace processor or UI. Whereas this way, we can just support a single enum for each \"type\" of value. Does that make sense?",
+      "parentUuid": "41bdc4fe_a8ecb268",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "23807a3f4027ed5d2ac0331751f9aa7cdd91edfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a394e6b_bd3a2a4b",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 7
