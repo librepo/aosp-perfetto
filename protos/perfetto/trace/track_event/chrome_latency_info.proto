@@ -34,4 +34,34 @@ message ChromeLatencyInfo {
 
   optional Step step = 2;
   optional int32 frame_tree_node_id = 3;
+
+  // This enum is a copy of LatencyComponentType enum in Chrome, located in
+  // ui/latency/latency_info.h, modulo added UNKNOWN value per protobuf
+  // practices.
+  enum LatencyComponentType {
+    INPUT_EVENT_LATENCY_UNSPECIFIED = 0;
+    INPUT_EVENT_LATENCY_BEGIN_RWH_COMPONENT = 1;
+    INPUT_EVENT_LATENCY_SCROLL_UPDATE_ORIGINAL_COMPONENT = 2;
+    INPUT_EVENT_LATENCY_FIRST_SCROLL_UPDATE_ORIGINAL_COMPONENT = 3;
+    INPUT_EVENT_LATENCY_ORIGINAL_COMPONENT = 4;
+    INPUT_EVENT_LATENCY_UI_COMPONENT = 5;
+    INPUT_EVENT_LATENCY_RENDERER_MAIN_COMPONENT = 6;
+    INPUT_EVENT_LATENCY_RENDERING_SCHEDULED_MAIN_COMPONENT = 7;
+    INPUT_EVENT_LATENCY_RENDERING_SCHEDULED_IMPL_COMPONENT = 8;
+    INPUT_EVENT_LATENCY_SCROLL_UPDATE_LAST_EVENT_COMPONENT = 9;
+    INPUT_EVENT_LATENCY_ACK_RWH_COMPONENT = 10;
+    INPUT_EVENT_LATENCY_RENDERER_SWAP_COMPONENT = 11;
+    DISPLAY_COMPOSITOR_RECEIVED_FRAME_COMPONENT = 12;
+    INPUT_EVENT_GPU_SWAP_BUFFER_COMPONENT = 13;
+    INPUT_EVENT_LATENCY_FRAME_SWAP_COMPONENT = 14;
+  }
+  message ComponentInfo {
+    optional LatencyComponentType component_type = 1;
+
+    // Nanosecond timestamp in CLOCK_MONOTONIC domain
+    optional uint64 time_ns = 2;
+  };
+
+  repeated ComponentInfo component_info = 4;
+  optional bool is_coalesced = 5;
 }
