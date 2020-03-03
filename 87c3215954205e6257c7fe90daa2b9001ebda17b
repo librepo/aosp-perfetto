@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001802485",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1248055?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "1beae024_27be0a6c",
+          "description": "Change to \"ui/src/controller/aggregation/cpu_aggregation_controller.ts\"",
+          "replacements": [
+            {
+              "path": "ui/src/controller/aggregation/cpu_aggregation_controller.ts",
+              "range": {
+                "startLine": 108,
+                "startChar": 19,
+                "endLine": 108,
+                "endChar": 29
+              },
+              "replacement": "occurrences"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "43022d43_345043b1",
+        "filename": "ui/src/controller/aggregation/cpu_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-03T16:19:32Z",
+      "side": 1,
+      "message": "Common typo found: \"occurences\" -- should it be \"occurrences\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "87c3215954205e6257c7fe90daa2b9001ebda17b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
