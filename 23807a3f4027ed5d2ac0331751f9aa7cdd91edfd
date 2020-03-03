@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb46c624_11154177",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:39:27Z",
+      "side": 1,
+      "message": "\"Only supported for counters that are emitted on a single packet sequence\". And yes, TP should enforce that 😊",
+      "parentUuid": "8a394e6b_bd3a2a4b",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 79,
+        "endChar": 69
+      },
+      "revId": "23807a3f4027ed5d2ac0331751f9aa7cdd91edfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25e1a323_f79c8f47",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-03T11:30:10Z",
       "side": 1,
       "message": "I think this means the client library has to maintain a per-thread reference value for thread CPU time. I *think* that\u0027s fine, but let\u0027s fine tune this if it turns out to be too onerous.",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "23807a3f4027ed5d2ac0331751f9aa7cdd91edfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac3c1c1b_3415d98d",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:39:27Z",
+      "side": 1,
+      "message": "That\u0027s what we do in Chrome [1]. And I think the client lib also does this for regular packet timestamps already right?\n\n[1] https://cs.chromium.org/chromium/src/services/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.h?q\u003dthreadlocaleventsink\u0026ss\u003dchromium\u0026l\u003d167",
+      "parentUuid": "25e1a323_f79c8f47",
       "range": {
         "startLine": 83,
         "startChar": 16,
