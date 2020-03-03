@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a64edb70_2b374d5d",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T13:38:08Z",
+      "side": 1,
+      "message": "I think we could also use similar macros with concatenation and still use prefixes here 😊\n\n#define CASE_TYPE(t) case ui::t ## _COMPONENT:\\\n    return perfetto::pbzero::ChromeLatencyInfo::COMPONENT_ ## t\n\nQuick test: https://godbolt.org/z/MqaLYD\n\n[1] https://developers.google.com/protocol-buffers/docs/style#enums",
+      "parentUuid": "ff01d0cd_e4275e62",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "b2ebede54c4acae12bfe58f9e18b2fdd185fe5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a40da5b6_15d6f06e",
         "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
         "patchSetId": 4
