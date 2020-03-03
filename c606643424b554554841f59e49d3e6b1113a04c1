@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001800158",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1198425?revision\u003d6",
+      "fixSuggestions": [
+        {
+          "fixId": "3d1de674_3c88b4a0",
+          "description": "Change to \"protos/perfetto/trace/perfetto_trace.proto\"",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/perfetto_trace.proto",
+              "range": {
+                "startLine": 4312,
+                "startChar": 63,
+                "endLine": 4312,
+                "endChar": 69
+              },
+              "replacement": "library"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b4aae37a_1bd3a20d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 4312,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-03T11:10:54Z",
+      "side": 1,
+      "message": "Common typo found: \"libary\" -- should it be \"library\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 4312,
+        "startChar": 63,
+        "endLine": 4312,
+        "endChar": 69
+      },
+      "revId": "c606643424b554554841f59e49d3e6b1113a04c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001800158",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1198425?revision\u003d6",
+      "fixSuggestions": [
+        {
+          "fixId": "d35845fc_cb14098c",
+          "description": "Change to \"protos/perfetto/trace/track_event/counter_descriptor.proto\"",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+              "range": {
+                "startLine": 59,
+                "startChar": 63,
+                "endLine": 59,
+                "endChar": 69
+              },
+              "replacement": "library"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6ef04234_be3edced",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-03T11:10:54Z",
+      "side": 1,
+      "message": "Common typo found: \"libary\" -- should it be \"library\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 59,
+        "startChar": 63,
+        "endLine": 59,
+        "endChar": 69
+      },
+      "revId": "c606643424b554554841f59e49d3e6b1113a04c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
