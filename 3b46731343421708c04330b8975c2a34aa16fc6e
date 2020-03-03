@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fdf7e086_4c73bd18",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-03T10:14:55Z",
+      "side": 1,
+      "message": "Thanks! lgtm",
+      "parentUuid": "b3127213_fee78ca2",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2878d2cf_707af1af",
         "filename": "src/profiling/perf/event_config.h",
         "patchSetId": 6
@@ -234,6 +258,30 @@
       "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c794cd6_8e6d5aea",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-03T10:14:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "870f5295_aaedd7b9",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 55
+      },
+      "revId": "3b46731343421708c04330b8975c2a34aa16fc6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
