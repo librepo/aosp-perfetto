@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd8370ba_ee7c2562",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Reworded",
+      "parentUuid": "40d39b3f_b101039f",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 77
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d083608_57f03dcc",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f743ddb8_8e7f82ab",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Done. Also merged UserCounter into CounterDescriptor.",
+      "parentUuid": "6d083608_57f03dcc",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +164,30 @@
       "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808fcfef_2fe87c5b",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Alright.",
+      "parentUuid": "8bf5f0c4_06c1e7ca",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -213,6 +285,54 @@
     },
     {
       "key": {
+        "uuid": "aea455fb_01303ead",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Added a unit enum.",
+      "parentUuid": "9e80f4ff_127cff03",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3aacc01_0eac8884",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a491790_53ae7005",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68a38bf0_2d3004f7",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 5
@@ -233,6 +353,30 @@
       "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea6ebb83_2869e910",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68a38bf0_2d3004f7",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -259,6 +403,30 @@
     },
     {
       "key": {
+        "uuid": "1194a969_fbf5faed",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3bcd897_ade0e58a",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "220e4bc5_d5f6dd77",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 5
@@ -279,6 +447,30 @@
       "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081fe555_ea80263e",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "220e4bc5_d5f6dd77",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -377,6 +569,30 @@
     },
     {
       "key": {
+        "uuid": "ef0b8c56_493ee280",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Discussed offline: Delta encoding is now only supported for counters that are only emitted on a single packet sequence (e.g. thread time). Clearing incremental state implicitly resets these counters to 0, thus the first value afterwards is implicitly an absolute value.",
+      "parentUuid": "4a72f0cf_0a2ccacd",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a485a272_71c45e13",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 5
@@ -397,6 +613,30 @@
       "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12659f98_603d5631",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a485a272_71c45e13",
+      "range": {
+        "startLine": 154,
+        "startChar": 41,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -443,6 +683,54 @@
       "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "386d629b_232ca89e",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "indeed... 😊",
+      "parentUuid": "a689f819_d3ce9f48",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 10
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38088251_f49aab5d",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-03T11:13:56Z",
+      "side": 1,
+      "message": "Keeping extra if nobody objects (since this separates these fields a bit more from TYPE_COUNTER/counter_value).",
+      "parentUuid": "7e0d8c08_704b6b30",
+      "range": {
+        "startLine": 171,
+        "startChar": 18,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "aaf89dc5033ee8610dea824e7031091a088c35d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
