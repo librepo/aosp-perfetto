@@ -93,6 +93,30 @@
       "revId": "23807a3f4027ed5d2ac0331751f9aa7cdd91edfd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88258312_9c3c421a",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-03T11:58:37Z",
+      "side": 1,
+      "message": "Actually no -- we don\u0027t do delta timestamps there yet. Patches welcome :)",
+      "parentUuid": "ac3c1c1b_3415d98d",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "23807a3f4027ed5d2ac0331751f9aa7cdd91edfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
