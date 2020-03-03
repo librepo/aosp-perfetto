@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export type Column =
-    (StringColumn|TimestampColumn|NumberColumn)&{title: string};
+export type Column = (StringColumn|TimestampColumn|NumberColumn)&
+    {title: string, sortBy?: string};
 
 export interface StringColumn {
   kind: 'STRING';

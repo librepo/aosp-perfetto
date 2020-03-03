@@ -63,7 +63,9 @@ class Globals implements App {
   }
 
   private runControllers() {
-    if (this._runningControllers) throw new Error('Re-entrant call detected');
+    if (this._runningControllers) {
+      throw new Error('Re-entrant call detected');
+    }
 
     // Run controllers locally until all state machines reach quiescence.
     let runAgain = false;
