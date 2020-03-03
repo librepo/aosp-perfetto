@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff01d0cd_e4275e62",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-03-03T13:22:21Z",
+      "side": 1,
+      "message": "Changed to UNSPECIFIED. Re: naming of the rest of the values - this will make it easier to convert them from Chrome enum (currently Chrome code uses preprocessor macro to convert enum to string, we can use the similar approach if enum values are named exactly the same: https://source.chromium.org/chromium/chromium/src/+/master:ui/latency/latency_info.cc;l\u003d24?q\u003dGetComponentName%20f:latency_info.cc\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F).",
+      "parentUuid": "af16cd4a_74653a74",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "b2ebede54c4acae12bfe58f9e18b2fdd185fe5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a40da5b6_15d6f06e",
         "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "b2ebede54c4acae12bfe58f9e18b2fdd185fe5b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1d87c5_0d3e96ec",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-03-03T13:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a40da5b6_15d6f06e",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "b2ebede54c4acae12bfe58f9e18b2fdd185fe5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
