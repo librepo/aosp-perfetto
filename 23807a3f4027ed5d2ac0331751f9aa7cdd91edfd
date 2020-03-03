@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "41bdc4fe_a8ecb268",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-03T12:17:49Z",
+      "side": 1,
+      "message": "can this just be UNIT_TIME_US then? Doesn\u0027t feels like we need two knobs for that.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "23807a3f4027ed5d2ac0331751f9aa7cdd91edfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a394e6b_bd3a2a4b",
         "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
         "patchSetId": 7
