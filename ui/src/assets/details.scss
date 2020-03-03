@@ -60,7 +60,6 @@
 
     i.material-icons {
       font-size: 24px;
-      vertical-align: middle;
       margin-right: 5px;
       margin-top: 1px;
       &:hover{
@@ -104,6 +103,17 @@
       padding: 0 10px;
       th {
         font-weight: 500;
+      }
+    }
+    &.aggregation {
+      th {
+        cursor: pointer;
+        .material-icons {
+          background-color: unset;
+          margin-left: 2px;
+          border: unset;
+          font-size: 18px;
+        }
       }
     }
     h2 {
@@ -151,7 +161,6 @@
         .material-icons {
           font-size: 15px;
           margin-right: 3px;
-          vertical-align: middle;
         }
       }
       .title {

@@ -12,11 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Actions} from '../../common/actions';
 import {AggregateData} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
 import {TimestampedAreaSelection} from '../../common/state';
 import {toNs} from '../../common/time';
+import {globals} from '../globals';
+
 import {AggregationController} from './aggregation_controller';
+
+const DEFAULT_SORTING = 'total_dur';
+const DEFAULT_DIRECTION = 'DESC';
 
 export class CpuAggregationController extends AggregationController {
   async onAreaSelectionChange(
@@ -30,6 +36,17 @@ export class CpuAggregationController extends AggregationController {
     const selectedCpuTracks =
         cpusInTrace.filter(x => area.tracks.includes((x + 1).toString()));
 
+    const aggregatePreference = globals.state.aggregatePreferences[this.kind];
+    let sortBy = DEFAULT_SORTING;
+    let direction = DEFAULT_DIRECTION;
+    if (aggregatePreference === undefined) {
+      globals.dispatch(Actions.updateAggregatePreferences(
+          {id: this.kind, column: DEFAULT_SORTING}));
+    } else {
+      sortBy = aggregatePreference.sorting.column;
+      direction = aggregatePreference.sorting.direction;
+    }
+
     const query =
         `SELECT process.name, pid, thread.name, tid, sum(dur) AS total_dur,
       sum(dur)/count(1) as avg_dur,
@@ -41,28 +58,55 @@ export class CpuAggregationController extends AggregationController {
       state = "Running" AND
       thread_state.ts + thread_state.dur > ${toNs(area.startSec)} AND
       thread_state.ts < ${toNs(area.endSec)}
-      GROUP BY utid ORDER BY total_dur DESC`;
+      GROUP BY utid ORDER BY ${sortBy} ${direction}`;
 
     const result = await engine.query(query);
 
     const numRows = +result.numRecords;
     const aggregateData: AggregateData = {
       columns: [
-        {title: 'Process', kind: 'STRING', data: new Uint16Array(numRows)},
-        {title: 'PID', kind: 'NUMBER', data: new Uint16Array(numRows)},
-        {title: 'Thread', kind: 'STRING', data: new Uint16Array(numRows)},
-        {title: 'TID', kind: 'NUMBER', data: new Uint16Array(numRows)},
+        {
+          title: 'Process',
+          kind: 'STRING',
+          data: new Uint16Array(numRows),
+          sortBy: 'process.name'
+        },
+        {
+          title: 'PID',
+          kind: 'NUMBER',
+          data: new Uint16Array(numRows),
+          sortBy: 'pid'
+        },
+        {
+          title: 'Thread',
+          kind: 'STRING',
+          data: new Uint16Array(numRows),
+          sortBy: 'thread.name'
+        },
+        {
+          title: 'TID',
+          kind: 'NUMBER',
+          data: new Uint16Array(numRows),
+          sortBy: 'tid'
+        },
         {
           title: 'Wall duration (ms)',
           kind: 'TIMESTAMP_NS',
-          data: new Float64Array(numRows)
+          data: new Float64Array(numRows),
+          sortBy: 'total_dur'
         },
         {
           title: 'Avg Wall duration (ms)',
           kind: 'TIMESTAMP_NS',
-          data: new Float64Array(numRows)
+          data: new Float64Array(numRows),
+          sortBy: 'avg_dur'
         },
-        {title: 'Occurrences', kind: 'NUMBER', data: new Uint16Array(numRows)}
+        {
+          title: 'Occurrences',
+          kind: 'NUMBER',
+          data: new Uint16Array(numRows),
+          sortBy: 'occurences'
+        }
       ],
       strings: [],
     };

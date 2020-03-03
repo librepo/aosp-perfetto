@@ -18,7 +18,7 @@ import {assertExists} from '../base/logging';
 import {
   Area,
   CallsiteInfo,
-  HeapProfileFlamegraphViewingOption
+  HeapProfileFlamegraphViewingOption,
 } from '../common/state';
 import {ConvertTrace, ConvertTraceToPprof} from '../controller/trace_converter';
 
@@ -186,6 +186,27 @@ export const StateActions = {
       ...args,
       tracks: [],
     };
+  },
+
+  updateAggregatePreferences(
+      state: StateDraft, args: {id: string, column: string}) {
+    if (state.aggregatePreferences[args.id] &&
+        state.aggregatePreferences[args.id].sorting.column === args.column) {
+      // Toggle the direction if the column is currently sorted.
+      const direction =
+          state.aggregatePreferences[args.id].sorting.direction === 'DESC' ?
+          'ASC' :
+          'DESC';
+      state.aggregatePreferences[args.id] = {
+        id: args.id,
+        sorting: {column: args.column, direction}
+      };
+    } else {
+      state.aggregatePreferences[args.id] = {
+        id: args.id,
+        sorting: {column: args.column, direction: 'DESC'}
+      };
+    }
   },
 
   setVisibleTracks(state: StateDraft, args: {tracks: string[]}) {

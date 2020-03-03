@@ -14,11 +14,15 @@
 
 import * as m from 'mithril';
 
-import {AggregateData} from '../common/aggregation_data';
+import {Actions} from '../common/actions';
+import {AggregateData, Column} from '../common/aggregation_data';
+
+import {globals} from './globals';
 import {Panel} from './panel';
 
 export interface AggregationPanelAttrs {
   data: AggregateData;
+  kind: string;
 }
 
 export class AggregationPanel extends Panel<AggregationPanelAttrs> {
@@ -27,11 +31,34 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
         '.details-panel',
         m('.details-panel-heading.aggregation',
           m('table',
-            m('tr', attrs.data.columns.map(col => (m('th', col.title)))))),
+            m('tr',
+              attrs.data.columns.map(
+                  col => this.formatColumnHeading(col, attrs.kind))))),
         m(
             '.details-table.aggregation',
             m('table', this.getRows(attrs.data)),
             ));
+  }
+
+  formatColumnHeading(col: Column, id: string) {
+    const pref = globals.state.aggregatePreferences[id];
+    let sortIcon = '';
+    if (pref && pref.sorting.column === col.sortBy) {
+      sortIcon = pref.sorting.direction === 'DESC' ? 'arrow_drop_down' :
+                                                     'arrow_drop_up';
+    }
+    return m(
+        'th',
+        {
+          onclick: () => {
+            if (col.sortBy !== undefined) {
+              globals.dispatch(
+                  Actions.updateAggregatePreferences({id, column: col.sortBy}));
+            }
+          }
+        },
+        col.title,
+        m('i.material-icons', sortIcon));
   }
 
   getRows(data: AggregateData) {
