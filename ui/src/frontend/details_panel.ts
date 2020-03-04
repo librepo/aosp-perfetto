@@ -217,7 +217,7 @@ export class DetailsPanel implements m.ClassComponent {
 
     for (const [key, value] of globals.aggregateDataStore.entries()) {
       if (value.columns.length > 0 && value.columns[0].data.length > 0) {
-        detailsPanels.set(key, m(AggregationPanel, {data: value}));
+        detailsPanels.set(key, m(AggregationPanel, {kind: key, data: value}));
       }
     }
 

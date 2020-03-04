@@ -14,10 +14,8 @@
 
 
 import {AggregateData} from '../../common/aggregation_data';
-
 import {Engine} from '../../common/engine';
-import {TimestampedAreaSelection} from '../../common/state';
-
+import {Sorting, TimestampedAreaSelection} from '../../common/state';
 import {Controller} from '../controller';
 import {globals} from '../globals';
 
@@ -27,7 +25,9 @@ export interface AggregationControllerArgs {
 }
 
 export abstract class AggregationController extends Controller<'main'> {
+  readonly kind: string;
   private previousArea: TimestampedAreaSelection = {lastUpdate: 0};
+  private previousSorting?: Sorting;
   private requestingData = false;
   private queuedRequest = false;
 
@@ -38,19 +38,32 @@ export abstract class AggregationController extends Controller<'main'> {
 
   constructor(private args: AggregationControllerArgs) {
     super('main');
+    this.kind = this.args.kind;
   }
 
   run() {
     const selectedArea = globals.state.frontendLocalState.selectedArea;
-    if (this.previousArea &&
-        this.previousArea.lastUpdate >= selectedArea.lastUpdate) {
+    const aggregatePreferences =
+        globals.state.aggregatePreferences[this.args.kind];
+    // If the area and the sorting are the same as previous, no need to fetch
+    // new data.
+    if ((this.previousArea &&
+         this.previousArea.lastUpdate >= selectedArea.lastUpdate) &&
+        (aggregatePreferences && this.previousSorting &&
+         this.previousSorting.column === aggregatePreferences.sorting.column &&
+         this.previousSorting.direction ===
+             aggregatePreferences.sorting.direction)) {
       return;
     }
+
     if (this.requestingData) {
       this.queuedRequest = true;
     } else {
       this.requestingData = true;
       Object.assign(this.previousArea, selectedArea);
+      if (aggregatePreferences !== undefined) {
+        this.previousSorting = {...aggregatePreferences.sorting};
+      }
       this.onAreaSelectionChange(this.args.engine, selectedArea)
           .then(
               data => globals.publish(
