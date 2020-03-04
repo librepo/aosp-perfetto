@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "250d9ab2_0dfd3ff1",
+        "filename": "ui/src/common/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-04T16:04:10Z",
+      "side": 1,
+      "message": "The legacy UI said Block but I agree blocking makes more sense",
+      "parentUuid": "0c9304c3_bab42edf",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "df737f19c396c61e91c499f7cd852e9d789ed1ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc87dd40_7121e9f0",
         "filename": "ui/src/frontend/colorizer.ts",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "df737f19c396c61e91c499f7cd852e9d789ed1ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eda68e8_6d94d50f",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-04T16:04:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc87dd40_7121e9f0",
+      "revId": "df737f19c396c61e91c499f7cd852e9d789ed1ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
