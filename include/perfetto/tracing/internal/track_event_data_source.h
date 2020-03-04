@@ -406,6 +406,11 @@ class TrackEventDataSource
     TrackRegistry::Get()->EraseTrack(track);
   }
 
+  // Returns the current trace timestamp in nanoseconds. Note the returned
+  // timebase may vary depending on the platform, but will always match the
+  // timestamps recorded by track events.
+  static uint64_t GetTraceTimeNs() { return TrackEventInternal::GetTimeNs(); }
+
  private:
   // Each category has its own enabled/disabled state, stored in the category
   // registry.

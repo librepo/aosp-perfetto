@@ -696,7 +696,7 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   bool begin_found = false;
   bool end_found = false;
   bool process_descriptor_found = false;
-  auto now = perfetto::test::GetTraceTimeNs();
+  auto now = perfetto::TrackEvent::GetTraceTimeNs();
   uint32_t sequence_id = 0;
   int32_t cur_pid = perfetto::test::GetCurrentProcessId();
   for (const auto& packet : trace.packet()) {
