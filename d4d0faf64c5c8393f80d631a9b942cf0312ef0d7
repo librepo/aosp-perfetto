@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38a11613_16d86b15",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "Do we have any columns which can\u0027t be sorted currently?",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5c641e_b70e91a7",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "These are sometimes tri-state (no sorting, desc, asc) so you can get back to the initial state by keeping clicking.",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 11
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b398d7b_459855e4",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "I think the you could use \u003d\u003d\u003d here if you didn\u0027t take a copy below.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67dcc743_884f6143",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "What is the {...obj} expansion for? I\u0027ve seen it to take a copy but that doesn\u0027t seem needed here.",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a531e12_6e93ba05",
+        "filename": "ui/src/controller/aggregation/cpu_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "The two subclasses duplicate a lot of code, maybe we should consider pulling up the common bits to the superclass. I\u0027m imagining implementing column reordering or multi column sort or the yellow aggregation bar from Windows trace tool - it would be nice if we could share all that code. Maybe each subclass could just be:\n\n- I have these columns (Title, Kind, sqlite column name)\n- Here\u0027s a method that creates a view with those columns\n\nThen the superclass can use this view and the column definitions to implement sorting/ordering/etc",
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6615d61f_7c076646",
+        "filename": "ui/src/controller/aggregation/cpu_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "nit: naming for this seems a little odd, maybe this should be columnName/columnId or something. I suspect we\u0027ll end up using this when (e.g.) we reorder col or implement within table aggregation",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8dfa8c_f9d7751c",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "Can we expose this to the subclasses some other way (passed into this function or as a getter on the superclass.)",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 78
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe62853e_8172e14d",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "Can we avoid this? Would be nice to avoid dispatching actions from the controller where possible.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fc7cf9_e77f06d4",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T18:01:02Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by this, doesn\u0027t this mean you can\u0027t sort by columns that aren\u0027t already sorted?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
