@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3403617e_3e798256",
+        "filename": "tools/java_heap_dump",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T12:01:22Z",
+      "side": 1,
+      "message": "nit: s/CFG_IDENT/CFG_INDENT",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "6e7a683250b433a27faff67b9c01a79b9117248e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5015fa9_f64282c3",
+        "filename": "tools/java_heap_dump",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-04T12:01:22Z",
+      "side": 1,
+      "message": "So it will just always take 20s and we hope that is enough but not too long? (Not that have better ideas particularly).",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "6e7a683250b433a27faff67b9c01a79b9117248e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
