@@ -25,7 +25,6 @@
 #include "perfetto/tracing/track_event_interned_data_index.h"
 #include "protos/perfetto/common/data_source_descriptor.gen.h"
 #include "protos/perfetto/common/track_event_descriptor.pbzero.h"
-#include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/trace_packet_defaults.pbzero.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
@@ -89,15 +88,6 @@ struct InternedDebugAnnotationName
     name->set_name(value);
   }
 };
-
-constexpr protos::pbzero::ClockSnapshot::Clock::BuiltinClocks GetClockType() {
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX) && \
-    !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-  return protos::pbzero::ClockSnapshot::Clock::BOOTTIME;
-#else
-  return protos::pbzero::ClockSnapshot::Clock::MONOTONIC;
-#endif
-}
 
 enum class MatchType { kExact, kPattern };
 
