@@ -520,6 +520,30 @@
     },
     {
       "key": {
+        "uuid": "1ca6cde5_801ac195",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-03-05T15:35:51Z",
+      "side": 1,
+      "message": "Not for cc_scheduler_state, we already broke the format when we went from json -\u003e typed proto. No one complained so I think we\u0027re free to break it again.",
+      "parentUuid": "03c76bdb_244d0b0e",
+      "range": {
+        "startLine": 1327,
+        "startChar": 21,
+        "endLine": 1327,
+        "endChar": 22
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6cce4e5_a3cb1e56",
         "filename": "src/trace_processor/importers/proto/track_event_parser.h",
         "patchSetId": 2
