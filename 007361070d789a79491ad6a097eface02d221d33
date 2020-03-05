@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7648f865_ab365e12",
+        "filename": "src/trace_processor/metrics/android/java_heap_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-05T14:15:59Z",
+      "side": 1,
+      "message": "I worry this will end up being quite slow. I\u0027m not sure how big these tables are though so maybe it\u0027s ok.",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 84
+      },
+      "revId": "007361070d789a79491ad6a097eface02d221d33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
