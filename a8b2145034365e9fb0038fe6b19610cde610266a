@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4a6f88f_a32c3dfd",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-05T17:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eced41d_1b67d6aa",
+      "range": {
+        "startLine": 66,
+        "startChar": 52,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "a8b2145034365e9fb0038fe6b19610cde610266a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb0037ca_5e6e7d97",
         "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f5332a88_138c4f40",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-05T17:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb0037ca_5e6e7d97",
+      "range": {
+        "startLine": 379,
+        "startChar": 37,
+        "endLine": 379,
+        "endChar": 38
+      },
+      "revId": "a8b2145034365e9fb0038fe6b19610cde610266a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55010bd5_f9c26365",
         "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "a8b2145034365e9fb0038fe6b19610cde610266a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c036333_dd187ad8",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-05T17:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55010bd5_f9c26365",
+      "range": {
+        "startLine": 411,
+        "startChar": 37,
+        "endLine": 411,
+        "endChar": 38
+      },
+      "revId": "a8b2145034365e9fb0038fe6b19610cde610266a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
