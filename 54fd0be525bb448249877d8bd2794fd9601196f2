@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "12b33907_c4681831",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T15:48:03Z",
+      "side": 1,
+      "message": "FWIW, as far as I can tell, \"str.assign(other)\" has the pretty much the same effect as \"str \u003d other\", too 😊",
+      "parentUuid": "9c79374e_2c3228a4",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ea5fb4a_9c7ea55b",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 2
@@ -556,6 +580,30 @@
       "side": 1,
       "message": "sg, added a prefix",
       "parentUuid": "1ca6cde5_801ac195",
+      "range": {
+        "startLine": 1327,
+        "startChar": 21,
+        "endLine": 1327,
+        "endChar": 22
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f209c41_3377d219",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T15:48:03Z",
+      "side": 1,
+      "message": "Yup, having the prefix make sense to me as we\u0027ll want to make this more generic in the future - e.g. have a whitelist (or blacklist?) of all args fields and just send them all through InternProtoToArgsTable(.., field_name) 😊",
+      "parentUuid": "f90a756b_6d7a7fba",
       "range": {
         "startLine": 1327,
         "startChar": 21,
