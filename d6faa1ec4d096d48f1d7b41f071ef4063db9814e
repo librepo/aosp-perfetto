@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a0df694_595ba909",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-05T20:08:56Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 236,
+        "startChar": 27,
+        "endLine": 236,
+        "endChar": 36
+      },
+      "revId": "d6faa1ec4d096d48f1d7b41f071ef4063db9814e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
