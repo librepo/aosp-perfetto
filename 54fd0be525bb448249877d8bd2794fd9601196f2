@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63798410_7a1c7ee8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T14:23:12Z",
+      "side": 1,
+      "message": "nit: mind explaining for posterity why we do this? (e.g. parsing descriptors only once rather than per event)",
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c57c670_72cfbb2f",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T14:23:12Z",
+      "side": 1,
+      "message": "I\u0027m curious, did you find documentation that .replace() is more efficient than .assign() or simple assignment operator (\u003d)? Couldn\u0027t really find info about which of these operations would affect the capacity if any.",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea5fb4a_9c7ea55b",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T14:23:12Z",
+      "side": 1,
+      "message": "nit: update comment 😊",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bdf050e_7412580a",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T14:23:12Z",
+      "side": 1,
+      "message": "nit: remove now that we support repeated fields 😊",
+      "range": {
+        "startLine": 134,
+        "startChar": 40,
+        "endLine": 134,
+        "endChar": 55
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa72f5d_c70dbd24",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T14:23:12Z",
+      "side": 1,
+      "message": "nit: key_prefix",
+      "range": {
+        "startLine": 140,
+        "startChar": 25,
+        "endLine": 140,
+        "endChar": 31
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae54f59_adee354d",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T14:23:12Z",
+      "side": 1,
+      "message": "I wonder if this should really be \"cc_scheduler_state\", given that we prefix other args as well",
+      "range": {
+        "startLine": 1327,
+        "startChar": 21,
+        "endLine": 1327,
+        "endChar": 22
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6cce4e5_a3cb1e56",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-05T14:23:12Z",
+      "side": 1,
+      "message": "nit: proto_to_args_ or args_converter_ or something like that?",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 26
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
