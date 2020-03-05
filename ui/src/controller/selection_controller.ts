@@ -74,10 +74,6 @@ export class SelectionController extends Controller<'main'> {
     } else if (selectedKind === 'SLICE') {
       this.sliceDetails(selectedId as number);
     } else if (selectedKind === 'CHROME_SLICE') {
-      if (selectedId === -1) {
-        globals.publish('SliceDetails', {ts: 0, name: 'Summarized slice'});
-        return;
-      }
       const sqlQuery = `SELECT ts, dur, name, cat, arg_set_id FROM slices
       WHERE slice_id = ${selectedId}`;
       this.args.engine.query(sqlQuery).then(result => {
@@ -116,6 +112,7 @@ export class SelectionController extends Controller<'main'> {
   }
 
   async sliceDetails(id: number) {
+    if (id === undefined) return;
     const sqlQuery = `SELECT ts, dur, priority, end_state, utid, cpu FROM sched
     WHERE id = ${id}`;
     this.args.engine.query(sqlQuery).then(result => {
