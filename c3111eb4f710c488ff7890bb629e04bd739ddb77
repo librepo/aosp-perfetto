@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0007644_8c43c0f2",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-05T18:54:39Z",
+      "side": 1,
+      "message": "nit: you can use perfetto::base::ignore_result.",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 13
+      },
+      "revId": "c3111eb4f710c488ff7890bb629e04bd739ddb77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
