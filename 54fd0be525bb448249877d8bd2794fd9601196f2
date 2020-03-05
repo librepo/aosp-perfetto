@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "5b8b48df_c6ad3b80",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-03-05T14:51:39Z",
+      "side": 1,
+      "message": "replace copies form element 0 to |key_prefix_.length()| but length() !\u003d to capacity but rather its equal to size() (which is the more idiomatic function). and I don\u0027t see anywhere else in this code that initializes key_prefix_ I think this code is just trying to copy them right?\n\nSeems better to just key_prefix_.assign, or even better if I\u0027m correct and this is the first use of them we should just copy them.",
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ea5fb4a_9c7ea55b",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 2
@@ -58,6 +75,29 @@
         "startChar": 5,
         "endLine": 106,
         "endChar": 17
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c4d5db_d0ec5eec",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-03-05T14:51:39Z",
+      "side": 1,
+      "message": "Maybe explain what the expected value of |prefix| should be?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 18
       },
       "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -111,6 +151,52 @@
     },
     {
       "key": {
+        "uuid": "2148f972_01605a1c",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-03-05T14:51:39Z",
+      "side": 1,
+      "message": "nit: /* prefix \u003d */ \"\"",
+      "range": {
+        "startLine": 140,
+        "startChar": 45,
+        "endLine": 140,
+        "endChar": 47
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b501e5c3_181ce61e",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-03-05T14:51:39Z",
+      "side": 1,
+      "message": "same here and below\n\n/* prefix \u003d */ \"\"",
+      "range": {
+        "startLine": 216,
+        "startChar": 44,
+        "endLine": 216,
+        "endChar": 47
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ae54f59_adee354d",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
@@ -122,6 +208,30 @@
       "writtenOn": "2020-03-05T14:23:12Z",
       "side": 1,
       "message": "I wonder if this should really be \"cc_scheduler_state\", given that we prefix other args as well",
+      "range": {
+        "startLine": 1327,
+        "startChar": 21,
+        "endLine": 1327,
+        "endChar": 22
+      },
+      "revId": "54fd0be525bb448249877d8bd2794fd9601196f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67668ee9_1cafd888",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-03-05T14:51:39Z",
+      "side": 1,
+      "message": "We should be consistent whichever we choose, but I don\u0027t think it matters which one.",
+      "parentUuid": "7ae54f59_adee354d",
       "range": {
         "startLine": 1327,
         "startChar": 21,
