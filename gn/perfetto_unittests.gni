@@ -18,9 +18,6 @@ perfetto_unittests_targets = [
   "gn:default_deps",
   "gn:gtest_main",
   "src/base:unittests",
-  "src/protozero:unittests",
-  "src/tracing/core:unittests",
-  "src/profiling:unittests",
 ]
 
 if (enable_perfetto_ipc) {
@@ -54,17 +51,6 @@ if (enable_perfetto_platform_services) {
     "src/traced/probes/ftrace:unittests",
     "src/traced/probes/ftrace/kallsyms:unittests",
     "src/traced/service:unittests",
-  ]
-}
-
-if (enable_perfetto_heapprofd || enable_perfetto_traced_perf) {
-  perfetto_unittests_targets += [ "src/profiling/common:unittests" ]
-}
-
-if (enable_perfetto_heapprofd) {
-  perfetto_unittests_targets += [
-    "src/profiling/memory:unittests",
-    "src/profiling/memory:ring_buffer_unittests",
   ]
 }
 

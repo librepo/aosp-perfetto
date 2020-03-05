@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_EXT_BASE_THREAD_TASK_RUNNER_H_
 
 #include <functional>
+#include <memory>
 #include <thread>
 
 #include "perfetto/ext/base/unix_task_runner.h"
@@ -25,49 +26,87 @@
 namespace perfetto {
 namespace base {
 
-// A UnixTaskRunner backed by a dedicated task thread. Shuts down the runner and
-// joins the thread upon destruction. Can be moved to transfer ownership.
-//
-// Guarantees that:
-// * the UnixTaskRunner will be constructed and destructed on the task thread.
-// * the task thread will live for the lifetime of the UnixTaskRunner.
-//
-class ThreadTaskRunner {
+// Primary thread constructs (& initializes) the object on the heap, then hands
+// over the ownership to TTR's constructor. The PostTask of the initializer
+// makes sure that the newly-spawned task thread sees the fully-constructed
+// object. The task thread is responsible for freeing the pointer (and therefore
+// destructing the object).
+template <typename T>
+class ThreadTaskRunnerWithState {
  public:
-  static ThreadTaskRunner CreateAndStart(const std::string& name = "") {
-    return ThreadTaskRunner(name);
+  static ThreadTaskRunnerWithState CreateAndStart(
+      std::unique_ptr<T> state_to_adopt) {
+    return ThreadTaskRunnerWithState<T>(std::move(state_to_adopt));
   }
 
-  ThreadTaskRunner(const ThreadTaskRunner&) = delete;
-  ThreadTaskRunner& operator=(const ThreadTaskRunner&) = delete;
+  ThreadTaskRunnerWithState(std::unique_ptr<T> state_to_adopt) {
+    std::mutex init_lock;
+    std::condition_variable init_cv;
 
-  ThreadTaskRunner(ThreadTaskRunner&&) noexcept;
-  ThreadTaskRunner& operator=(ThreadTaskRunner&&);
-  ~ThreadTaskRunner();
+    T* raw_state = state_to_adopt.release();
 
-  // Executes the given function on the task runner thread and blocks the caller
-  // thread until the function has run.
-  void PostTaskAndWaitForTesting(std::function<void()>);
+    std::function<void(UnixTaskRunner*)> initializer =
+        [this, raw_state, &init_lock, &init_cv](UnixTaskRunner* task_runner) {
+          std::lock_guard<std::mutex> lock(init_lock);
+          task_runner_ = task_runner;
+          owned_state_ = raw_state;
+          // Notify while still holding the lock, as init_cv ceases to exist as
+          // soon as the main thread observes a non-null task_runner_, and it
+          // can wake up spuriously (i.e. before the notify if we had unlocked
+          // before notifying).
+          init_cv.notify_one();
+        };
 
-  // Can be called from another thread to get the CPU time of the thread the
-  // task-runner is executing on.
-  uint64_t GetThreadCPUTimeNsForTesting();
+    thread_ = std::thread(&ThreadTaskRunnerWithState<T>::RunTaskThread, this,
+                          std::move(initializer));
 
-  // Returns a pointer to the UnixTaskRunner, which is valid for the lifetime of
-  // this ThreadTaskRunner object (unless this object is moved-from, in which
-  // case the pointer remains valid for the lifetime of the new owning
-  // ThreadTaskRunner).
-  //
-  // Warning: do not call Quit() on the returned runner pointer, the termination
-  // should be handled exclusively by this class' destructor.
+    std::unique_lock<std::mutex> lock(init_lock);
+    init_cv.wait(lock, [this] { return !!task_runner_; });
+  }
+
+  ThreadTaskRunnerWithState(const ThreadTaskRunnerWithState&) = delete;
+  ThreadTaskRunnerWithState& operator=(const ThreadTaskRunnerWithState&) =
+      delete;
+
+  ThreadTaskRunnerWithState(ThreadTaskRunnerWithState&& other) noexcept
+      : thread_(std::move(other.thread_)), task_runner_(other.task_runner_) {
+    other.task_runner_ = nullptr;
+  }
+
+  ThreadTaskRunnerWithState& operator=(ThreadTaskRunnerWithState&& other) {
+    this->~ThreadTaskRunnerWithState();
+    new (this) ThreadTaskRunnerWithState(std::move(other));
+    return *this;
+  }
+
+  ~ThreadTaskRunnerWithState() {
+    if (task_runner_) {
+      PERFETTO_CHECK(!task_runner_->QuitCalled());
+      task_runner_->Quit();
+
+      PERFETTO_DCHECK(thread_.joinable());
+    }
+    if (thread_.joinable())
+      thread_.join();
+  }
+
   UnixTaskRunner* get() const { return task_runner_; }
 
+  T* state() { return owned_state_; }
+
  private:
-  explicit ThreadTaskRunner(const std::string& name);
-  void RunTaskThread(std::function<void(UnixTaskRunner*)> initializer);
+  void RunTaskThread(std::function<void(UnixTaskRunner*)> initializer) {
+    UnixTaskRunner task_runner;
+    task_runner.PostTask(std::bind(std::move(initializer), &task_runner));
+    task_runner.Run();
+
+    // Destruct the object on the task thread.
+    if (owned_state_)
+      delete owned_state_;
+  }
 
   std::thread thread_;
-  std::string name_;
+  T* owned_state_ = nullptr;
   UnixTaskRunner* task_runner_ = nullptr;
 };
 
