@@ -22,6 +22,30 @@
       "revId": "007361070d789a79491ad6a097eface02d221d33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5dbd446_16fc6a12",
+        "filename": "src/trace_processor/metrics/android/java_heap_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-05T14:32:01Z",
+      "side": 1,
+      "message": "We only pull the memory metrics once currently (single snapshot) so it should be fine. If we need to optimize, we can always do so later",
+      "parentUuid": "7648f865_ab365e12",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 84
+      },
+      "revId": "007361070d789a79491ad6a097eface02d221d33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
