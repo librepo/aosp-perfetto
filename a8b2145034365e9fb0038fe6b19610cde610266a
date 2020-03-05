@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eced41d_1b67d6aa",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-05T15:04:40Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 66,
+        "startChar": 52,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "a8b2145034365e9fb0038fe6b19610cde610266a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0037ca_5e6e7d97",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-05T15:04:40Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 379,
+        "startChar": 37,
+        "endLine": 379,
+        "endChar": 38
+      },
+      "revId": "a8b2145034365e9fb0038fe6b19610cde610266a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55010bd5_f9c26365",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-05T15:04:40Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 411,
+        "startChar": 37,
+        "endLine": 411,
+        "endChar": 38
+      },
+      "revId": "a8b2145034365e9fb0038fe6b19610cde610266a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
