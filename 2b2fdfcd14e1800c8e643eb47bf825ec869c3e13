@@ -22,6 +22,30 @@
       "revId": "2b2fdfcd14e1800c8e643eb47bf825ec869c3e13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "360ee03f_95b7bac9",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-06T16:00:43Z",
+      "side": 1,
+      "message": "Well, the main thread is constructing the UnwindingWorker, even though it\u0027s expected that all of the steady-state operations on that object will be scoped to the task thread. Hence why I\u0027m saying that it\u0027s the \"wrong\" thread. Does that make sense? Or should I rephrase the comment?\n\nThe constructing thread isn\u0027t particularly important imo, but it could be relevant if there were threadlocals/threadcheckers involved.",
+      "parentUuid": "d786f036_88090bd2",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 71
+      },
+      "revId": "2b2fdfcd14e1800c8e643eb47bf825ec869c3e13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
