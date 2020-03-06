@@ -22,6 +22,30 @@
       "revId": "d6faa1ec4d096d48f1d7b41f071ef4063db9814e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c39731_6009d1ed",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-06T12:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0df694_595ba909",
+      "range": {
+        "startLine": 236,
+        "startChar": 27,
+        "endLine": 236,
+        "endChar": 36
+      },
+      "revId": "d6faa1ec4d096d48f1d7b41f071ef4063db9814e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
