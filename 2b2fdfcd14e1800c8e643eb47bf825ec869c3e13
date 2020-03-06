@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d786f036_88090bd2",
+        "filename": "src/profiling/memory/unwinding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-06T01:55:23Z",
+      "side": 1,
+      "message": "I am not sure of the value of this comment. How is it the \"wrong\" thread?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 71
+      },
+      "revId": "2b2fdfcd14e1800c8e643eb47bf825ec869c3e13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
