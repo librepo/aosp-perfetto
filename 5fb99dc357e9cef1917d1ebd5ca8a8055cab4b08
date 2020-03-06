@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d35c8a9f_b94ea589",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-06T23:13:06Z",
+      "side": 1,
+      "message": "optional: operator bool() const { return valid; }",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a43bee9_8c9a4755",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-06T23:13:06Z",
+      "side": 1,
+      "message": "Why does this not return a T* and the client writes into that?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce270cb5_b1ad8c2a",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-06T23:13:06Z",
+      "side": 1,
+      "message": "Make this EndRead and take the ReadView?",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
