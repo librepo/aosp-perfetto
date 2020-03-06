@@ -7506,6 +7506,9 @@ cc_binary_host {
     "src/trace_processor/proto_to_json.cc",
     "src/trace_processor/trace_processor_shell.cc",
   ],
+  shared_libs: [
+    "regex-re2",
+  ],
   static_libs: [
     "libprotoc",
     "libsqlite",
@@ -7624,6 +7627,7 @@ cc_binary_host {
   ],
   shared_libs: [
     "libprotobuf-cpp-full",
+    "regex-re2",
   ],
   static_libs: [
     "libsqlite",

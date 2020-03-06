@@ -246,6 +246,7 @@ source_set("storage_full") {
   ]
   public_deps = [ ":storage_minimal" ]
   deps = [
+    "../../gn:re2",
     "../../include/perfetto/ext/base:base",
     "../../include/perfetto/ext/traced:sys_stats_counters",
     "../../protos/perfetto/common:zero",
