@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68db2b1d_6d07864c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-06T18:35:02Z",
+      "side": 1,
+      "message": "Feels like this should only have three cases if I understand it correctly:\n\n// no sort OR wrong column -\u003e DESC\n// DESC -\u003e ASC\n// ASC -\u003e no column",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 25
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82092512_ac9a0fd3",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-06T18:35:02Z",
+      "side": 1,
+      "message": "nit: I think extracting state.aggregatePreferences[args.id] might help a lot for readability in this code, e.g.:\n\nconst prefs \u003d state.aggregatePreferences[args.id];\nif (!prefs) {\n  state.aggregatePreferences[args.id] \u003d {...};\n  return;\n}\n\nif (!prefs.sorting || ...) {\n}",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 44
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75174499_03292ae0",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-06T18:35:02Z",
+      "side": 1,
+      "message": "Making these cases flat might help readability of this: e.g.\n\n// No sorting -\u003e DESC\nif (!prefs.sorting || prefs.sorting.column !\u003d column) {\n  // ...\n  return;\n}\n\n// DESC -\u003e ASC\nif (prefs.sorting.direction \u003d\u003d \u0027DESC\u0027) {\n  prefs.sorting \u003d {\n    // ... \n  };\n  return;\n}\n\n// ...\n\nI think this will also let you get rid of some of the !s",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 5
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff8de00_2339f470",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-06T18:35:02Z",
+      "side": 1,
+      "message": "This is nice but it is possible for the column ids and the Column method below to go out of sync, it would be better if this was impossible.\n\nMaybe we could do something between this and what you had before.\nSomething like where there is a method like:\n\ngetColumnDefitions(): ColumnDef[] {\n  return [\n    {\n      title: \u0027Process\u0027,\n      kind: \u0027STRING\u0027,\n      columnConstructor: Uint16Array,\n      columnId: \u0027process_name\u0027,\n    },\n    // ...\n  ];\n}\n\nThen in the super class there could be a method like:\n\ncolumnFromColumnDef(def: ColumnDef, numRows: number): Column {\n  return {\n    title: def.title,\n    // ...\n    data: new def.columnConstructor(numRows)\n  };\n}\n\nThis has the benefits of subclasses having to implement one less method and it would be impossible for the ids to get out of sync.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23048a66_6b4d89c8",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-06T18:35:02Z",
+      "side": 1,
+      "message": "nit: camelcase for this",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 8
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
