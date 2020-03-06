@@ -22,6 +22,30 @@
       "revId": "b6ae43dc5c3822e60471549868dd395f66046088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f773659e_c36aaf1f",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-06T14:52:08Z",
+      "side": 1,
+      "message": "If we\u0027re reconnecting, we\u0027ll be destroying and recreating the |Unwinder| instance (and therefore moving unwindstack operations across threads), so we need to synchronize on a mutex that isn\u0027t tied to a specific unwinder instance.",
+      "parentUuid": "afec3aa2_692260d7",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 45
+      },
+      "revId": "b6ae43dc5c3822e60471549868dd395f66046088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
