@@ -80,6 +80,7 @@ if (enable_perfetto_trace_processor) {
   }
 }
 
-if (perfetto_build_standalone || perfetto_build_with_android) {
+if (perfetto_build_standalone || perfetto_build_with_android ||
+    build_with_chromium) {
   perfetto_unittests_targets += [ "test:re2_unittests" ]
 }
