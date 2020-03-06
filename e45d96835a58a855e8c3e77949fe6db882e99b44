@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "238b34cc_2476f576",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-06T12:19:54Z",
+      "side": 1,
+      "message": "I think we should return util::Status here so that the parent code can handle how to deal with errors (and we can avoid DLOGs everywhere below).",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "e45d96835a58a855e8c3e77949fe6db882e99b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1e69ae_515c33f1",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-06T12:19:54Z",
+      "side": 1,
+      "message": "Should we have an #else branch here returning an error when we don\u0027t have JSON support?",
+      "range": {
+        "startLine": 840,
+        "startChar": 79,
+        "endLine": 849,
+        "endChar": 47
+      },
+      "revId": "e45d96835a58a855e8c3e77949fe6db882e99b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d34c377_f871d851",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-06T12:19:54Z",
+      "side": 1,
+      "message": "Can we just make this a class in the anonymous namespace of the cc file. It doesn\u0027t look like we need any private access from the class.",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "e45d96835a58a855e8c3e77949fe6db882e99b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
