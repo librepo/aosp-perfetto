@@ -43,7 +43,7 @@ using testing::UnorderedElementsAre;
 // TODO(b/150675975) Re-enable these tests.
 #define ANDROID_ONLY_TEST(x) DISABLED_##x
 #else
-#define ANDROID_ONLY_TEST(x) DISABLED_##x
+#define ANDROID_ONLY_TEST(x) x
 #endif
 
 namespace perfetto {
