@@ -23,6 +23,7 @@ mac/
 ndk/
 nodejs/
 protobuf/
+re2/
 sqlite/
 sqlite_src/
 test_data/

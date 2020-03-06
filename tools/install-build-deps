@@ -155,6 +155,11 @@ BUILD_DEPS_HOST = [
     ('buildtools/linenoise',
      'https://fuchsia.googlesource.com/third_party/linenoise.git',
      'c894b9e59f02203dbe4e2be657572cf88c4230c3', 'all'),
+
+    # re2
+    ('buildtools/re2',
+     'https://code.googlesource.com/re2.git',
+     '793b4e85e9af51ffa85485551a1088ad97fbc3ff', 'all'),
 ]
 
 # Dependencies required to build Android code.
