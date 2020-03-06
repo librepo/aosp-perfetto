@@ -307,10 +307,15 @@ void ConsumerIPCClientImpl::ObserveEvents(uint32_t enabled_event_types) {
   }
 
   protos::gen::ObserveEventsRequest req;
-  if (enabled_event_types & ObservableEventType::kDataSourceInstances) {
-    req.add_events_to_observe(
-        protos::gen::ObservableEvents::TYPE_DATA_SOURCES_INSTANCES);
+
+  PERFETTO_DCHECK((enabled_event_types & (1u << 32)) == 0);
+  enabled_event_types &= ~(1u << 32);
+  for (uint32_t event_id = 1; event_id <= enabled_event_types; event_id <<= 1) {
+    if (enabled_event_types & event_id) {
+      req.add_events_to_observe(static_cast<ObservableEvents::Type>(event_id));
+    }
   }
+
   ipc::Deferred<protos::gen::ObserveEventsResponse> async_response;
   // The IPC layer guarantees that callbacks are destroyed after this object
   // is destroyed (by virtue of destroying the |consumer_port_|). In turn the
