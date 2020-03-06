@@ -188,6 +188,35 @@ export const StateActions = {
     };
   },
 
+  updateAggregateSorting(
+      state: StateDraft, args: {id: string, column: string}) {
+    if (!state.aggregatePreferences[args.id]) {
+      state.aggregatePreferences[args.id] = {
+        id: args.id,
+        sorting: {column: args.column, direction: 'DESC'}
+      };
+    } else if (
+        !state.aggregatePreferences[args.id].sorting ||
+        state.aggregatePreferences[args.id].sorting!.column !== args.column) {
+      // No sorting set for current column.
+      state.aggregatePreferences[args.id].sorting = {
+        column: args.column,
+        direction: 'DESC'
+      };
+    } else {
+      // Toggle the direction if the column is currently sorted.
+      if (state.aggregatePreferences[args.id].sorting!.direction === 'DESC') {
+        state.aggregatePreferences[args.id].sorting = {
+          column: args.column,
+          direction: 'ASC'
+        };
+      } else {
+        // If direction is currently 'ASC' toggle to no sorting.
+        state.aggregatePreferences[args.id].sorting = undefined;
+      }
+    }
+  },
+
   setVisibleTracks(state: StateDraft, args: {tracks: string[]}) {
     state.visibleTracks = args.tracks;
   },
