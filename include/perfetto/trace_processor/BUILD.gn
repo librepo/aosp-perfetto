@@ -32,5 +32,6 @@ source_set("basic_types") {
   sources = [
     "basic_types.h",
     "status.h",
+    "status_macros.h",
   ]
 }
