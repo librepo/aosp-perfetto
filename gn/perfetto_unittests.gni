@@ -79,3 +79,7 @@ if (enable_perfetto_trace_processor) {
     perfetto_unittests_targets += [ "src/trace_processor/metrics:unittests" ]
   }
 }
+
+if (perfetto_build_standalone) {
+  perfetto_unittests_targets += [ "test:re2_unittests" ]
+}
