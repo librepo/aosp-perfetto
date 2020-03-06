@@ -197,17 +197,11 @@ class ConsumerEndpoint {
   // Will call OnTraceStats().
   virtual void GetTraceStats() = 0;
 
-  enum ObservableEventType : uint32_t {
-    kNone = 0,
-    kDataSourceInstances = 1 << 0
-  };
-
   // Start or stop observing events of selected types. |enabled_event_types|
   // specifies the types of events to observe in a bitmask (see
-  // ObservableEventType enum). To disable observing, pass
-  // ObservableEventType::kNone. Will call OnObservableEvents() repeatedly
-  // whenever an event of an enabled ObservableEventType occurs.
-  //
+  // ObservableEvents::Type). To disable observing, pass 0.
+  // Will call OnObservableEvents() repeatedly whenever an event of an enabled
+  // ObservableEventType occurs.
   // TODO(eseckler): Extend this to support producers & data sources.
   virtual void ObserveEvents(uint32_t enabled_event_types) = 0;
 
