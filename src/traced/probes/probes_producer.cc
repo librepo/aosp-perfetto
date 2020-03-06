@@ -95,6 +95,7 @@ void ProbesProducer::OnConnect() {
   {
     DataSourceDescriptor desc;
     desc.set_name(kFtraceSourceName);
+    desc.set_will_notify_on_start(true);
     endpoint_->RegisterDataSource(desc);
   }
 
@@ -228,6 +229,8 @@ void ProbesProducer::StartDataSource(DataSourceInstanceID instance_id,
   }
   data_source->started = true;
   data_source->Start();
+  if (data_source->notify_on_start)
+    endpoint_->NotifyDataSourceStarted(instance_id);
 }
 
 std::unique_ptr<ProbesDataSource> ProbesProducer::CreateFtraceDataSource(
@@ -344,10 +347,11 @@ void ProbesProducer::StopDataSource(DataSourceInstanceID id) {
 
   // MetatraceDataSource special case: re-flush and ack the stop (to record the
   // flushes of other data sources).
-  if (data_source->type == ProbesDataSource::Type::kMetaTrace) {
+  if (data_source->type == ProbesDataSource::Type::kMetaTrace)
     data_source->Flush(FlushRequestID{0}, [] {});
+
+  if (data_source->notify_on_stop)
     endpoint_->NotifyDataSourceStopped(id);
-  }
 
   TracingSessionID session_id = data_source->tracing_session_id;
   auto range = session_data_sources_.equal_range(session_id);

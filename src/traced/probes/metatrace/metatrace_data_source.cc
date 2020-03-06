@@ -35,7 +35,10 @@ const char* MetatraceDataSource::kDataSourceName =
 MetatraceDataSource::MetatraceDataSource(base::TaskRunner* task_runner,
                                          TracingSessionID session_id,
                                          std::unique_ptr<TraceWriter> writer)
-    : ProbesDataSource(session_id, Type::kMetaTrace),
+    : ProbesDataSource(session_id,
+                       Type::kMetaTrace,
+                       /*notify_on_start_=*/false,
+                       /*notify_on_stop_=*/true),
       task_runner_(task_runner),
       trace_writer_(std::move(writer)) {}
 

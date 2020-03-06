@@ -21,6 +21,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
+#include "perfetto/tracing/core/forward_decls.h"
 
 namespace perfetto {
 
@@ -39,7 +40,10 @@ class ProbesDataSource {
     kMetaTrace
   };
 
-  ProbesDataSource(TracingSessionID, Type);
+  ProbesDataSource(TracingSessionID,
+                   Type,
+                   bool notify_on_start_ = false,
+                   bool notify_on_stop_ = false);
   virtual ~ProbesDataSource();
 
   virtual void Start() = 0;
@@ -55,6 +59,9 @@ class ProbesDataSource {
 
   const TracingSessionID tracing_session_id;
   const Type type;
+  const bool notify_on_start = false;
+  const bool notify_on_stop = false;
+
   bool started = false;  // Set by probes_producer.cc.
 
  private:

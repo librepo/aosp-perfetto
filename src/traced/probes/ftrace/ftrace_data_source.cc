@@ -30,7 +30,9 @@ FtraceDataSource::FtraceDataSource(
     TracingSessionID session_id,
     const FtraceConfig& config,
     std::unique_ptr<TraceWriter> writer)
-    : ProbesDataSource(session_id, Type::kFtrace),
+    : ProbesDataSource(session_id,
+                       Type::kFtrace,
+                       /*notify_on_start_=*/true),
       config_(config),
       writer_(std::move(writer)),
       controller_weak_(std::move(controller_weak)) {}

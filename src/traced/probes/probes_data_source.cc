@@ -18,8 +18,15 @@
 
 namespace perfetto {
 
-ProbesDataSource::ProbesDataSource(TracingSessionID session_id, Type t)
-    : tracing_session_id(session_id), type(t) {}
+ProbesDataSource::ProbesDataSource(TracingSessionID session_id,
+                                   Type t,
+                                   bool notify_on_start_,
+                                   bool notify_on_stop_)
+    : tracing_session_id(session_id),
+      type(t),
+      notify_on_start(notify_on_start_),
+      notify_on_stop(notify_on_stop_) {}
+
 ProbesDataSource::~ProbesDataSource() = default;
 
 }  // namespace perfetto
