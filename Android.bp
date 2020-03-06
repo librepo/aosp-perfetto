@@ -6970,6 +6970,14 @@ filegroup {
   ],
 }
 
+// GN: //test:re2_unittests
+filegroup {
+  name: "perfetto_test_re2_unittests",
+  srcs: [
+    "test/re2_unittest.cc",
+  ],
+}
+
 // GN: //test:test_helper
 filegroup {
   name: "perfetto_test_test_helper",
@@ -7300,6 +7308,7 @@ cc_test {
     ":perfetto_src_tracing_ipc_unittests",
     ":perfetto_src_tracing_test_test_support",
     ":perfetto_src_tracing_test_tracing_integration_test",
+    ":perfetto_test_re2_unittests",
     ":perfetto_tools_sanitizers_unittests_sanitizers_unittests",
   ],
   shared_libs: [
@@ -7309,6 +7318,7 @@ cc_test {
     "libprotobuf-cpp-lite",
     "libunwindstack",
     "libz",
+    "regex-re2",
   ],
   static_libs: [
     "libgmock",
