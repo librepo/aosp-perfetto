@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "394add10_eb39de36",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "Not currently... so maybe it is simpler to assume they can all be sorted for now.",
+      "parentUuid": "38a11613_16d86b15",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a5c641e_b70e91a7",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4cf97fb_cb5bd1fe",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "Makes sense. I haven\u0027t added a no sorting state here though, instead the sorting state is deleted. I think it is clearer to only have one sorting object for each aggregation table.",
+      "parentUuid": "0a5c641e_b70e91a7",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 11
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dc0f31b4_dac3a927",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b398d7b_459855e4",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67dcc743_884f6143",
         "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "19ec6ea8_0452851e",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67dcc743_884f6143",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a531e12_6e93ba05",
         "filename": "ui/src/controller/aggregation/cpu_aggregation_controller.ts",
         "patchSetId": 3
@@ -108,6 +204,24 @@
       "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda82f26_470ca96c",
+        "filename": "ui/src/controller/aggregation/cpu_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a531e12_6e93ba05",
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "6d892290_3abbc8fa",
+        "filename": "ui/src/controller/aggregation/cpu_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6615d61f_7c076646",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d8dfa8c_f9d7751c",
         "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
         "patchSetId": 3
@@ -154,6 +292,30 @@
       "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf63986_31b08cd2",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8dfa8c_f9d7751c",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 78
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "e9004dad_864ffa95",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe62853e_8172e14d",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4fc7cf9_e77f06d4",
         "filename": "ui/src/frontend/aggregation_panel.ts",
         "patchSetId": 3
@@ -200,6 +386,30 @@
       "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2384364_8f17c9e0",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-06T13:53:23Z",
+      "side": 1,
+      "message": "No, this was meaning that if the column doesn\u0027t specify a sortBy value then it can\u0027t be sorted. But as noted above, let\u0027s just assume every column can be for now.",
+      "parentUuid": "e4fc7cf9_e77f06d4",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "d4d0faf64c5c8393f80d631a9b942cf0312ef0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
