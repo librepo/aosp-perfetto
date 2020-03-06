@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09822a05_928a8b59",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-06T15:57:56Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "238b34cc_2476f576",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "e45d96835a58a855e8c3e77949fe6db882e99b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c1e69ae_515c33f1",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "acdd3a67_d8f12b6c",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-06T15:57:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2c1e69ae_515c33f1",
+      "range": {
+        "startLine": 840,
+        "startChar": 79,
+        "endLine": 849,
+        "endChar": 47
+      },
+      "revId": "e45d96835a58a855e8c3e77949fe6db882e99b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d34c377_f871d851",
         "filename": "src/trace_processor/importers/proto/track_event_parser.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "e45d96835a58a855e8c3e77949fe6db882e99b44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4bf2bb_0a2738af",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-06T15:57:56Z",
+      "side": 1,
+      "message": "I need the private access into TrackEventParser from inside EventImporter though (for the various StringId fields primarily) 😊",
+      "parentUuid": "0d34c377_f871d851",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "e45d96835a58a855e8c3e77949fe6db882e99b44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
