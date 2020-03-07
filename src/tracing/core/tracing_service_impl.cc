@@ -2657,6 +2657,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::ObserveEvents(
     uint32_t enabled_event_types) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   enabled_observable_event_types_ = enabled_event_types;
+  PERFETTO_DLOG("ObserveEvents(%x) called", enabled_observable_event_types_);
   TracingSession* session = service_->GetTracingSession(tracing_session_id_);
   if (!session)
     return;
