@@ -42,6 +42,7 @@
 #include "perfetto/ext/base/uuid.h"
 #include "perfetto/ext/traced/traced.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
+#include "perfetto/ext/tracing/core/observable_events.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 #include "perfetto/protozero/proto_utils.h"
@@ -133,6 +134,30 @@ bool IsUserBuild() {
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 }
 
+void Daemonize() {
+  pid_t pid;
+  switch (pid = fork()) {
+    case -1:
+      PERFETTO_FATAL("fork");
+    case 0: {
+      PERFETTO_CHECK(setsid() != -1);
+      base::ignore_result(chdir("/"));
+      base::ScopedFile null = base::OpenFile("/dev/null", O_RDONLY);
+      PERFETTO_CHECK(null);
+      PERFETTO_CHECK(dup2(*null, STDIN_FILENO) != -1);
+      PERFETTO_CHECK(dup2(*null, STDOUT_FILENO) != -1);
+      PERFETTO_CHECK(dup2(*null, STDERR_FILENO) != -1);
+      // Do not accidentally close stdin/stdout/stderr.
+      if (*null <= 2)
+        null.release();
+      break;
+    }
+    default:
+      printf("%d\n", pid);
+      exit(0);
+  }
+}
+
 }  // namespace
 
 const char* kStateDir = "/data/misc/perfetto-traces";
@@ -160,6 +185,8 @@ Usage: %s
                              human-readable text.
   --query-raw              : Like --query, but prints raw proto-encoded bytes
                              of tracing_service_state.proto.
+  --wait-start             : Can be used only with --background. Waits that all
+                             data sources have started before daemonizing.
   --help           -h
 
 
@@ -207,6 +234,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
     OPT_STOP,
     OPT_QUERY,
     OPT_QUERY_RAW,
+    OPT_WAIT_START,
   };
   static const struct option long_options[] = {
       {"help", no_argument, nullptr, 'h'},
@@ -232,12 +260,12 @@ int PerfettoCmd::Main(int argc, char** argv) {
       {"app", required_argument, nullptr, OPT_ATRACE_APP},
       {"query", no_argument, nullptr, OPT_QUERY},
       {"query-raw", no_argument, nullptr, OPT_QUERY_RAW},
+      {"wait-start", no_argument, nullptr, OPT_WAIT_START},
       {nullptr, 0, nullptr, 0}};
 
   int option_index = 0;
   std::string config_file_name;
   std::string trace_config_raw;
-  bool background = false;
   bool ignore_guardrails = false;
   bool parse_as_pbtxt = false;
   TraceConfig::StatsdMetadata statsd_metadata;
@@ -283,7 +311,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
     }
 
     if (option == 'd') {
-      background = true;
+      background_ = true;
       continue;
     }
     if (option == 't') {
@@ -402,6 +430,11 @@ int PerfettoCmd::Main(int argc, char** argv) {
       continue;
     }
 
+    if (option == OPT_WAIT_START) {
+      wait_start_ = true;
+      continue;
+    }
+
     return PrintUsage(argv[0]);
   }
 
@@ -410,7 +443,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
     config_options.categories.push_back(argv[i]);
   }
 
-  if (query_service_ && (is_detach() || is_attach() || background)) {
+  if (query_service_ && (is_detach() || is_attach() || background_)) {
     PERFETTO_ELOG("--query cannot be combined with any other argument");
     return 1;
   }
@@ -420,13 +453,18 @@ int PerfettoCmd::Main(int argc, char** argv) {
     return 1;
   }
 
-  if (is_detach() && background) {
+  if (is_detach() && background_) {
     PERFETTO_ELOG("--detach and --background are mutually exclusive");
     return 1;
   }
 
   if (stop_trace_once_attached_ && !is_attach()) {
     PERFETTO_ELOG("--stop is supported only in combination with --attach");
+    return 1;
+  }
+
+  if (wait_start_ && !background_) {
+    PERFETTO_ELOG("--wait-start can be used only with --background");
     return 1;
   }
 
@@ -547,29 +585,9 @@ int PerfettoCmd::Main(int argc, char** argv) {
       packet_writer_ = CreateFilePacketWriter(trace_out_stream_.get());
   }
 
-  if (background) {
-    pid_t pid;
-    switch (pid = fork()) {
-      case -1:
-        PERFETTO_FATAL("fork");
-      case 0: {
-        PERFETTO_CHECK(setsid() != -1);
-        base::ignore_result(chdir("/"));
-        base::ScopedFile null = base::OpenFile("/dev/null", O_RDONLY);
-        PERFETTO_CHECK(null);
-        PERFETTO_CHECK(dup2(*null, STDIN_FILENO) != -1);
-        PERFETTO_CHECK(dup2(*null, STDOUT_FILENO) != -1);
-        PERFETTO_CHECK(dup2(*null, STDERR_FILENO) != -1);
-        // Do not accidentally close stdin/stdout/stderr.
-        if (*null <= 2)
-          null.release();
-        break;
-      }
-      default:
-        printf("%d\n", pid);
-        exit(0);
-    }
-  }
+  // If |wait_start| == true, Daemonize() is called in OnObservableEvents().
+  if (background_ && !wait_start_)
+    Daemonize();
 
   // If we are just activating triggers then we don't need to rate limit,
   // connect as a consumer or run the trace. So bail out after processing all
@@ -693,6 +711,11 @@ void PerfettoCmd::OnConnect() {
   base::ScopedFile optional_fd;
   if (trace_config_->write_into_file())
     optional_fd.reset(dup(fileno(*trace_out_stream_)));
+
+  if (wait_start_) {
+    consumer_endpoint_->ObserveEvents(
+        ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED);
+  }
 
   consumer_endpoint_->EnableTracing(*trace_config_, std::move(optional_fd));
 
@@ -920,7 +943,14 @@ void PerfettoCmd::PrintServiceState(bool success,
 }
 
 void PerfettoCmd::OnObservableEvents(
-    const ObservableEvents& /*observable_events*/) {}
+    const ObservableEvents& observable_events) {
+  if (observable_events.all_data_sources_started()) {
+    PERFETTO_DCHECK(wait_start_);
+    PERFETTO_DCHECK(background_);
+    if (background_)
+      Daemonize();
+  }
+}
 
 void PerfettoCmd::LogUploadEvent(PerfettoStatsdAtom atom) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)

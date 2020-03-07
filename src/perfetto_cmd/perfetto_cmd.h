@@ -104,6 +104,8 @@ class PerfettoCmd : public Consumer {
   bool redetach_once_attached_ = false;
   bool query_service_ = false;
   bool query_service_output_raw_ = false;
+  bool background_ = false;
+  bool wait_start_ = false;
   std::string uuid_;
 
   // How long we expect to trace for or 0 if the trace is indefinite.
