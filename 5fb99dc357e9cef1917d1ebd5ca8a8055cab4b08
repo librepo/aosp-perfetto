@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "c789c07a_fc92fa23",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-07T00:31:01Z",
+      "side": 1,
+      "message": "i bet one beer that this templated thing is only ever going to see one specialization of T\n(read: why this is templated?)",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39bb1c16_0d96b0cf",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-07T00:31:01Z",
+      "side": 1,
+      "message": "% is more readable and will do the right thing as long as this is unsigned (which is)",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a43bee9_8c9a4755",
         "filename": "src/profiling/perf/unwind_queue.h",
         "patchSetId": 3
@@ -48,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "dd75de0a_8c82b895",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-07T00:31:01Z",
+      "side": 1,
+      "message": "I\u0027d add 2 thread checkers, one for read and one for write, to make sure we always begin/end on the same thread",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce270cb5_b1ad8c2a",
         "filename": "src/profiling/perf/unwind_queue.h",
         "patchSetId": 3
@@ -64,6 +133,29 @@
         "startChar": 7,
         "endLine": 81,
         "endChar": 28
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd369e3_923da83b",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-07T00:31:01Z",
+      "side": 1,
+      "message": "if these are 32-bit bad things will happen when it wraps.\nat some point the write pos will wrap to 0, andd the read will stay at 0xfffff.., so all the (wr - rd) logic will be broken.\n\nJust use uint64? 64 never wraps (or better, it does in some hundreds years)",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 22
       },
       "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
