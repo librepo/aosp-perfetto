@@ -1,0 +1,406 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01193476_ec50946e",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "Is there some type that would reasonably describe this so we can shahre it between UnwindEntry and CompletedSample? SampleMetadata?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7e7faa6_d0c0a06f",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "As in comment below: shouldn\u0027t this be true? Doesn\u0027t `pending` more closely capture what this means?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebaf2fd8_62222fc8",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "+ size?",
+      "range": {
+        "startLine": 341,
+        "startChar": 29,
+        "endLine": 341,
+        "endChar": 34
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7ff7b82_bd035fed",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "I think this comment adds no value over the method name",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 53
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d8fa9c1_212c8656",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "PERFETTO_CHECK(process_state \u003d\u003d kResolved)?",
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef12860_201793a3",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "call this PostDescriptorLookupTimeout to patch the method name?",
+      "range": {
+        "startLine": 448,
+        "startChar": 23,
+        "endLine": 448,
+        "endChar": 56
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c8b0bc_0589c055",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "Does this actually matter in the case of the ScopedFile? It shouldn\u0027t matter which thread this gets destroyed on, as it\u0027s just a call to close(2).",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e40691e1_73dfa5d9",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be set to UnwindingMetadata{ScopedFile(), ScopedFile()} at this point anyway? Where would those FDs come from? Can we expire after Adopting? What does that mean?",
+      "range": {
+        "startLine": 115,
+        "startChar": 53,
+        "endLine": 117,
+        "endChar": 64
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4adc16_09735c2c",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "const? AFAICT we only check the status",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 19
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22613f7_38fe7b37",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "Why can\u0027t we call FinishDataSourceStop inline here? That would save us from having to create a separate set.",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 36
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae37268_c210ad58",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "Consider switch / case because that will fail to compile on non-exhaustive enumeration if we ever add new states",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 28
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb3baa2_4be6633d",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "How does this work? I think valid should be initialized to true in the UnwindEntry ctor (I do not see it being set to true anywhere). Consider renaming it to `pending` as that is more what it is used for here.\n\nAlso consistent with `pending_sample_sources` as a name.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 20
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002d093c_ed925f73",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "I would have some duality between the names of UnwindEntry and this.\n\nPendingSample / CompletedSample\nPendingUnwindSample / CompletedUnwindSample\nPendingUnwind / CompletedUnwind\nUnwindEntry / UnwoundEntry\n\nyou get the idea. I quite like \"PendingUnwind / CompletedUnwind\".",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 17
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0941889_37ace2fd",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "If we pull this out into a separate struct, this would be a bit neater.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 33
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90728828_4697985a",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "nit: working is a bit of a weird name IMO. original_regs?",
+      "range": {
+        "startLine": 273,
+        "startChar": 7,
+        "endLine": 273,
+        "endChar": 19
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bab4c1d_0e29cc94",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "TODO: rate limit this",
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdf94f02_9630ba50",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "Use StringifyLibUnwindstackError?",
+      "range": {
+        "startLine": 311,
+        "startChar": 47,
+        "endLine": 311,
+        "endChar": 56
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af63bba_725af443",
+        "filename": "src/profiling/perf/unwinding.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-07T08:24:54Z",
+      "side": 1,
+      "message": "unix_task_runner",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
