@@ -93,13 +93,6 @@ UnwindingMetadata::UnwindingMetadata(base::ScopedFile maps_fd,
                                      base::ScopedFile mem_fd)
     : fd_maps(std::move(maps_fd)),
       fd_mem(std::make_shared<FDMemory>(std::move(mem_fd)))
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-      ,
-      jit_debug(std::unique_ptr<unwindstack::JitDebug>(
-          new unwindstack::JitDebug(fd_mem))),
-      dex_files(std::unique_ptr<unwindstack::DexFiles>(
-          new unwindstack::DexFiles(fd_mem)))
-#endif
 {
   if (!fd_maps.Parse())
     PERFETTO_DLOG("Failed initial maps parse");
@@ -109,12 +102,6 @@ void UnwindingMetadata::ReparseMaps() {
   reparses++;
   fd_maps.Reset();
   fd_maps.Parse();
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-  jit_debug =
-      std::unique_ptr<unwindstack::JitDebug>(new unwindstack::JitDebug(fd_mem));
-  dex_files =
-      std::unique_ptr<unwindstack::DexFiles>(new unwindstack::DexFiles(fd_mem));
-#endif
 }
 
 FrameData UnwindingMetadata::AnnotateFrame(unwindstack::FrameData frame) {

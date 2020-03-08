@@ -25,10 +25,6 @@
 
 #include <unwindstack/Maps.h>
 #include <unwindstack/Unwinder.h>
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-#include <unwindstack/DexFiles.h>
-#include <unwindstack/JitDebug.h>
-#endif
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
@@ -119,10 +115,6 @@ struct UnwindingMetadata {
   std::shared_ptr<unwindstack::Memory> fd_mem;
   uint64_t reparses = 0;
   base::TimeMillis last_maps_reparse_time{0};
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-  std::unique_ptr<unwindstack::JitDebug> jit_debug;
-  std::unique_ptr<unwindstack::DexFiles> dex_files;
-#endif
 };
 
 std::string StringifyLibUnwindstackError(unwindstack::ErrorCode);
