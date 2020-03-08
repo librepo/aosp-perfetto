@@ -70,6 +70,30 @@
       "revId": "b6ae43dc5c3822e60471549868dd395f66046088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32650e4a_50b6e8c4",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T19:17:40Z",
+      "side": 1,
+      "message": "That\u0027s exactly what the comment is trying to say? \"but we might be moving unwinding across threads if we\u0027re recreating |Unwinder| instances\".\n\nKeeping as is, do tell if there\u0027s specific parts of the phrasing that are lacking.",
+      "parentUuid": "2321cb80_28cf39dd",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 45
+      },
+      "revId": "b6ae43dc5c3822e60471549868dd395f66046088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
