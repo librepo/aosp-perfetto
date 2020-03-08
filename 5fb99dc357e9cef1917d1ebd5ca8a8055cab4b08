@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85d3448d_42246eb8",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:40:50Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep this as a pure struct for simplicity. Otherwise the operator is equivalent to the bool.",
+      "parentUuid": "d35c8a9f_b94ea589",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c789c07a_fc92fa23",
         "filename": "src/profiling/perf/unwind_queue.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e0cee7a8_c30a60ab",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:40:50Z",
+      "side": 1,
+      "message": "Per the description, I think the implementation is general, but I\u0027m keeping a specific name until we do factor this out, if at all.\n\nI\u0027d also argue that it\u0027s conceptually simpler the separate the Queue implementation from the concrete type that we\u0027re using for its entries atm (i.e. it\u0027s actually easier to reason about this code as it doesn\u0027t rely on any properties of UnwindingEntry).\n\nThe templatedness doesn\u0027t proliferate into any signatures, and stays confined to a single instantiation.",
+      "parentUuid": "c789c07a_fc92fa23",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39bb1c16_0d96b0cf",
         "filename": "src/profiling/perf/unwind_queue.h",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "115cb855_0b0d0b01",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:40:50Z",
+      "side": 1,
+      "message": "Done. Was a leftover from an earlier iteration, where the size was chosen at runtime.",
+      "parentUuid": "39bb1c16_0d96b0cf",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "8761607f_71208612",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:40:50Z",
+      "side": 1,
+      "message": "A bit excessive at this point in time imo. Will add them if/once we reuse this class in more than 1 write / read path.",
+      "parentUuid": "dd75de0a_8c82b895",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e90bbe27_74596382",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:40:50Z",
+      "side": 1,
+      "message": "It\u0027d be weird to have the writer side operate on pointers, while the reader side operates on indices (and has to go through |at()|).\nTherefore I\u0027m using incides here to force the writer to also go through |at()|.",
+      "parentUuid": "4a43bee9_8c9a4755",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce270cb5_b1ad8c2a",
         "filename": "src/profiling/perf/unwind_queue.h",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d1d0cd2e_c185d56c",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:40:50Z",
+      "side": 1,
+      "message": "The reader doesn\u0027t have to consume all of the entries it observed in BeginRead, so it\u0027s not necessarily ReadView.write_pos that we\u0027ll be calling this with.",
+      "parentUuid": "ce270cb5_b1ad8c2a",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fd369e3_923da83b",
         "filename": "src/profiling/perf/unwind_queue.h",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92885962_6751458d",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:40:50Z",
+      "side": 1,
+      "message": "Don\u0027t think 32 bits would\u0027ve wrapped in practice, but agreed that it\u0027s easier to rule that possiblity out at 64 bits. Done.",
+      "parentUuid": "6fd369e3_923da83b",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "5fb99dc357e9cef1917d1ebd5ca8a8055cab4b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
