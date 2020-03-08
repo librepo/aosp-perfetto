@@ -593,10 +593,6 @@ PerfProducer::CompletedSample PerfProducer::UnwindSample(
                                  working_regs.get(), overlay_memory);
 
   for (int attempt = 0; attempt < 2; attempt++) {
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-    unwinder.SetJitDebug(unwind_state.jit_debug.get(), working_regs->Arch());
-    unwinder.SetDexFiles(unwind_state.dex_files.get(), working_regs->Arch());
-#endif
     unwinder.Unwind(/*initial_map_names_to_skip=*/nullptr,
                     /*map_suffixes_to_ignore=*/nullptr);
     error_code = unwinder.LastErrorCode();
@@ -606,6 +602,7 @@ PerfProducer::CompletedSample PerfProducer::UnwindSample(
     // Otherwise, reparse the maps, and possibly retry the unwind.
     PERFETTO_DLOG("Reparsing maps");
     unwind_state.ReparseMaps();
+    unwinder.ResetJitDebug(working_regs->Arch());  // Reparse JIT data.
   }
 
   PERFETTO_DLOG("Frames from unwindstack:");
