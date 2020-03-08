@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b15edb7a_b03b970f",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "I\u0027ve considered it before (as you mention below, the copying between the two structs is a bit brittle). At the time the structs were defined in different classes, so there wasn\u0027t a good place to define the common fields at.\n\nRevisiting it: I\u0027m still erring on the side of keeping the two structs partially duplicated, as it makes it easier to read their declarations. If we had a third replication, then I\u0027d definitely argue for factoring the common fields out, but am not as convinced at two.",
+      "parentUuid": "01193476_ec50946e",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7e7faa6_d0c0a06f",
         "filename": "src/profiling/perf/common_types.h",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-07T08:24:54Z",
       "side": 1,
       "message": "As in comment below: shouldn\u0027t this be true? Doesn\u0027t `pending` more closely capture what this means?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "876be67d_f5e061d7",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "My line of thinking is:\n\"Is the queue entry valid?\"\n* yes -\u003e it represents a pending sample.\n* no -\u003e the queue slot (and the rest of the struct) is considered invalid (empty), and doesn\u0027t conceptually represent a sample.\n\nI can see it being synonymous with \"pending\" (which has the benefit of using similar naming for states as the rest of the unwinder), but at the same time I don\u0027t want to imply that \"pending \u003d\u003d false\" represents a valid sample. In other words, conceptually, the opposite here is \"not a sample\", not \"a sample that isn\u0027t pending\". (even if there\u0027s no distinction functionally in this case)\n\nHow strongly do you feel about this? I\u0027m not sure if I\u0027m too tied to my interpretation of \"queue slot validity\" at this point. Your perspective is likely more objective.",
+      "parentUuid": "b7e7faa6_d0c0a06f",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "da6c0efa_ae5d95ba",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebaf2fd8_62222fc8",
+      "range": {
+        "startLine": 341,
+        "startChar": 29,
+        "endLine": 341,
+        "endChar": 34
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7ff7b82_bd035fed",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "330c0c3d_f25deb4f",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "The three other logical blocks have one-liner comments, so it\u0027s mostly about separating this from the other commented blocks (otherwise it might get a bit lost at a glance).",
+      "parentUuid": "d7ff7b82_bd035fed",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 53
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d8fa9c1_212c8656",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 7
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "05dfdb7b_d211f45f",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d8fa9c1_212c8656",
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cef12860_201793a3",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 7
@@ -122,6 +236,30 @@
       "writtenOn": "2020-03-07T08:24:54Z",
       "side": 1,
       "message": "call this PostDescriptorLookupTimeout to patch the method name?",
+      "range": {
+        "startLine": 448,
+        "startChar": 23,
+        "endLine": 448,
+        "endChar": 56
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb55ef1_69140d91",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "Unwinder is more consistent in having the verb as the first word in method names (and posting prepends \"Post\"). If anything, it\u0027s probably better to rename this to [Pos]EvaluateDescriptorLookupTimeout. \nWDYT, too wordy? And/or is trying to keep the first word as a verb excessive?",
+      "parentUuid": "cef12860_201793a3",
       "range": {
         "startLine": 448,
         "startChar": 23,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "e99f39cd_c5f6caa2",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "it matters that if the posting thread is the one destroying the shared ScopedFile instance, it observes the effects on it being moved-from in the task thread (i.e. that it sees the fd being rewritten to -1, as otherwise it might still close the valid fd).\n\nIn this particular case, we could perhaps use dup() in the task thread, but it should be not necessary (due to the shared_ptr comment).",
+      "parentUuid": "f0c8b0bc_0589c055",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e40691e1_73dfa5d9",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -177,6 +339,30 @@
       "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "791dccb0_eedb2955",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "you\u0027re right, it must be exactly kResolving at this stage. I was being too conservative with what kind of sequences might be supplied by the main thread.",
+      "parentUuid": "e40691e1_73dfa5d9",
+      "range": {
+        "startLine": 115,
+        "startChar": 53,
+        "endLine": 117,
+        "endChar": 64
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "1428d44f_0617b1ff",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c4adc16_09735c2c",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 19
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f22613f7_38fe7b37",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -214,6 +424,30 @@
       "writtenOn": "2020-03-07T08:24:54Z",
       "side": 1,
       "message": "Why can\u0027t we call FinishDataSourceStop inline here? That would save us from having to create a separate set.",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 36
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8465e5f1_f7addcdb",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "See comment: \"(after completing the loop, to avoid invalidating the iterator)\".\nOtherwise we\u0027d erase the map entry we\u0027re currently pointing at with the loop\u0027s iterator.",
+      "parentUuid": "f22613f7_38fe7b37",
       "range": {
         "startLine": 159,
         "startChar": 6,
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "f4d2716b_b77fc1d0",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "Exhaustiveness is nice, but in this case:\n* switch inside a loop is slightly more quirky to read (\"continue\" refers to the loop, \"break\" refers to the switch, and I can see having to add breaks to please some compiler/linter).\n* last I tried, auto-formatting gets misled around anything other than \"break\" ending a case (following comments get indented).\n* in this case, it should be hard to forget to change the function when modifying the status enum.",
+      "parentUuid": "dae37268_c210ad58",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 28
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bb3baa2_4be6633d",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -260,6 +518,30 @@
       "writtenOn": "2020-03-07T08:24:54Z",
       "side": 1,
       "message": "How does this work? I think valid should be initialized to true in the UnwindEntry ctor (I do not see it being set to true anywhere). Consider renaming it to `pending` as that is more what it is used for here.\n\nAlso consistent with `pending_sample_sources` as a name.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 20
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc6d378_2b85b312",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "We have a read view of the queue, so [0, N] queue slots. Each observed (i.e. previously written) slot might either be:\n* valid - not processed yet, at this point in the function it means the proc-fds were still pending (as we have just unwound all the ready samples).\n* invalid - meaning we\u0027ve processed and tombstoned the entry (possibly out of order).\n\nso an example queue at this stage would be:\n[0: tombstone] [1: valid] [2: tombstone] [3: tombstone] [4: valid] ...\nread_pos \u003d\u003d 0\nwrite_pos \u003d\u003d 5\n\nThe interpretation is that we\u0027ve just processed entries {0, 2, 3}, while {1, 4} are left pending.\n\nThis loop looks for the prefix of invalid entries, as we can now release those slots back to the ring queue. In the example scenario, it\u0027s just slot 0 that we release.\n---\n\nUnwindEntry\u0027s non-default constructor (i.e. the one used to emplace samples into the queue) does set valid to true.\n---\n\n\"pending\" vs \"valid\": please see the struct comment thread.",
+      "parentUuid": "6bb3baa2_4be6633d",
       "range": {
         "startLine": 236,
         "startChar": 0,
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "6e25e23e_a16d6fe4",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "ParsedSample is named as such because it is the type returned from the kernel buffer parser. \nThe Unwinder operates on UnwindingEntry. So the latter embedding ParsedSample demonstrates the link between the two, but ParsedSample is not inherently tied to unwinding otherwise.\n\nCompletedSample is named to represent a \"ready for serialization\" sample.\n\nLooking forward, I can see applications of perf_event_open (and this producer) without stack sampling (think timestamped counter mode). The unwinding stage will become optional at that point, so I\u0027m hesitant in naming either of the types in terms of unwinding.",
+      "parentUuid": "002d093c_ed925f73",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 17
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0941889_37ace2fd",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "ddd02803_20c90542",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "Agreed, but see the comment thread in common_types.h.",
+      "parentUuid": "b0941889_37ace2fd",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 33
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90728828_4697985a",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -329,6 +659,30 @@
       "writtenOn": "2020-03-07T08:24:54Z",
       "side": 1,
       "message": "nit: working is a bit of a weird name IMO. original_regs?",
+      "range": {
+        "startLine": 273,
+        "startChar": 7,
+        "endLine": 273,
+        "endChar": 19
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2f4b95_d378b08f",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "I meant this as \"working copy of the registers\", as it\u0027s the instance that gets clobbered during unwinding (original_regs would imply that it\u0027s the backup copy).\n\nHow about \"scratch_regs\"?",
+      "parentUuid": "90728828_4697985a",
       "range": {
         "startLine": 273,
         "startChar": 7,
@@ -358,6 +712,24 @@
     },
     {
       "key": {
+        "uuid": "87cf1087_39f89f56",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "7bab4c1d_0e29cc94",
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdf94f02_9630ba50",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -381,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "2eab1292_4a1762f5",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "eventually (didn\u0027t deem it worth adding a TODO for), outside the scope of this CL though.",
+      "parentUuid": "cdf94f02_9630ba50",
+      "range": {
+        "startLine": 311,
+        "startChar": 47,
+        "endLine": 311,
+        "endChar": 56
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af63bba_725af443",
         "filename": "src/profiling/perf/unwinding.h",
         "patchSetId": 7
@@ -401,6 +797,30 @@
       "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd5097f_5d45e5c0",
+        "filename": "src/profiling/perf/unwinding.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-08T22:41:37Z",
+      "side": 1,
+      "message": "Done, thanks for the attention to details.",
+      "parentUuid": "9af63bba_725af443",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
