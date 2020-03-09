@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b89f81_79726a1c",
+        "filename": "ui/src/tracks/thread_state/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-09T19:38:50Z",
+      "side": 1,
+      "message": "You don\u0027t need the double min min/sum sum I think; You should be able to get away with just the outer layer and not do over (partition by grouping)",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 68,
+        "endChar": 77
+      },
+      "revId": "cd902aae3b9aeac5f07b3a5b76bf101543680046",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
