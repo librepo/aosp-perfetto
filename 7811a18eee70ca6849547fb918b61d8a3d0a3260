@@ -225,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "7f07e0d5_e26e6e37",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-09T12:29:55Z",
+      "side": 1,
+      "message": "err, kResolving is also valid. Either due to the state proper, or the drop-through of kInitial. I\u0027ve put kInitial branch last to highlight the drop-through.",
+      "parentUuid": "05dfdb7b_d211f45f",
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cef12860_201793a3",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 7
