@@ -103,6 +103,7 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
       unknown_event_name_id_(context->storage->InternString("unknown_event")),
       no_layer_name_name_id_(context->storage->InternString("no_layer_name")),
       layer_name_key_id_(context->storage->InternString("layer_name")),
+      frame_number_key_id_(context->storage->InternString("frame_number")),
       event_type_name_ids_{
           {context->storage->InternString(
                "unspecified_event") /* UNSPECIFIED */,
@@ -129,6 +130,9 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
       present_frame_layer_name_(
           base::StringWriter(present_frame_layer_,
                              sizeof(present_frame_layer_))),
+      present_frame_number_writer_(
+          base::StringWriter(present_frame_number_,
+                             sizeof(present_frame_number_))),
       gpu_log_track_name_id_(context_->storage->InternString("GPU Log")),
       gpu_log_scope_id_(context_->storage->InternString("gpu_log")),
       tag_id_(context_->storage->InternString("tag")),
@@ -520,15 +524,23 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
       // Layer name is added as args while finishing the slice
       present_frame_layer_name_.AppendLiteral(", ");
       present_frame_layer_name_.AppendString(event.layer_name());
+
+      present_frame_number_writer_.AppendLiteral(", ");
+      present_frame_number_writer_.AppendUnsignedInt(event.frame_number());
     } else {
 
       if (previous_timestamp_ != 0) {
         StringId present_frame_layer_name_id = context_->storage->InternString(
             present_frame_layer_name_.GetStringView());
-        auto args_callback = [this, present_frame_layer_name_id](
+        StringId present_frame_number_id = context_->storage->InternString(
+            present_frame_number_writer_.GetStringView());
+        auto args_callback = [this, present_frame_layer_name_id,
+             present_frame_number_id](
                                  ArgsTracker::BoundInserter* inserter) {
           inserter->AddArg(layer_name_key_id_,
                            Variadic::String(present_frame_layer_name_id));
+          inserter->AddArg(frame_number_key_id_,
+                           Variadic::String(present_frame_number_id));
         };
         // End the current slice that's being tracked.
         const auto opt_slice_id = context_->slice_tracker->EndGpu(
@@ -553,6 +565,7 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
       present_frame_name_.AppendUnsignedInt(buffer_id);
       previous_timestamp_ = timestamp;
       present_frame_layer_name_.AppendString(event.layer_name());
+      present_frame_number_writer_.AppendUnsignedInt(event.frame_number());
       present_event_name_id_ =
           context_->storage->InternString(present_frame_name_.GetStringView());
 
