@@ -22,6 +22,30 @@
       "revId": "95f126da184ea1050e7644910521fde3008e7fcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de53713_9659d715",
+        "filename": "src/profiling/perf/unwind_queue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-09T14:32:27Z",
+      "side": 1,
+      "message": "For cheap \"position\" wrapping, as for powers of two it can be simplified to an AND with a mask.\nShouldn\u0027t be a big deal in practice, but also not an excessive constraint. In other words, \"why not\".",
+      "parentUuid": "d398f00a_ed0a17e0",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "95f126da184ea1050e7644910521fde3008e7fcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
