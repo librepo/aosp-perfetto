@@ -881,6 +881,30 @@
     },
     {
       "key": {
+        "uuid": "39ad85fa_dbbd9945",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-09T18:33:45Z",
+      "side": 1,
+      "message": "This is the copy that is given over to the unwinder:\n unwindstack::Unwinder unwinder(kUnwindingMaxFrames, \u0026unwind_state-\u003efd_maps,\n                                 working_regs.get(), overlay_memory);\n\nPerhaps we interpret the word \"backup\" differently? I meant that as: |sample.regs| is the master copy that isn\u0027t modified (\u003d\u003e acts as a backup to the working copy).\n\nChanged to \"regs_copy\", which is hopefully less ambiguous.",
+      "parentUuid": "e476ed16_c796230d",
+      "range": {
+        "startLine": 273,
+        "startChar": 7,
+        "endLine": 273,
+        "endChar": 19
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bab4c1d_0e29cc94",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
