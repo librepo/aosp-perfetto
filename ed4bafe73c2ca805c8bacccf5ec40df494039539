@@ -22,6 +22,30 @@
       "revId": "ed4bafe73c2ca805c8bacccf5ec40df494039539",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21759cea_35f045ee",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-09T09:23:22Z",
+      "side": 1,
+      "message": "no, was to avoid a while(true) loop if the consumer passes a 0x80000000 (in which case even_id will never be \u003e enabled_event_types).\nBut just realized I can rewrite this better with a simple 0-to-32 loop.",
+      "parentUuid": "fd23b09c_e56019d3",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 37
+      },
+      "revId": "ed4bafe73c2ca805c8bacccf5ec40df494039539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
