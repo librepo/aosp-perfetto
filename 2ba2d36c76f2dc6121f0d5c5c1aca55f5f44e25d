@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdc07e2f_a02c52d0",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-09T19:29:12Z",
+      "side": 1,
+      "message": "This dcheck is not useful as operator* of Optional already does exactly this.",
+      "range": {
+        "startLine": 485,
+        "startChar": 70,
+        "endLine": 486,
+        "endChar": 32
+      },
+      "revId": "2ba2d36c76f2dc6121f0d5c5c1aca55f5f44e25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d08e09b_e4146d1e",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-09T19:29:12Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 490,
+        "startChar": 22,
+        "endLine": 490,
+        "endChar": 33
+      },
+      "revId": "2ba2d36c76f2dc6121f0d5c5c1aca55f5f44e25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73bcc130_12d9043e",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-09T19:29:12Z",
+      "side": 1,
+      "message": "What\u0027s the max number of tracks and packet sequences we expect to have? This is an O(n) operation and if the number of tracks is large and we get multiple incrementalstatecleared messages, we could end up with an O(nm) situation here.",
+      "range": {
+        "startLine": 640,
+        "startChar": 75,
+        "endLine": 650,
+        "endChar": 3
+      },
+      "revId": "2ba2d36c76f2dc6121f0d5c5c1aca55f5f44e25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
