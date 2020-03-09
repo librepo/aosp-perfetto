@@ -46,6 +46,30 @@
       "revId": "ed4bafe73c2ca805c8bacccf5ec40df494039539",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7884ad1_4d52ad32",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-09T09:36:06Z",
+      "side": 1,
+      "message": "Ah, yeah that seems simpler 😊",
+      "parentUuid": "21759cea_35f045ee",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 37
+      },
+      "revId": "ed4bafe73c2ca805c8bacccf5ec40df494039539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
