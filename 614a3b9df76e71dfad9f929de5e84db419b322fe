@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c08e1cb4_106f73f0",
+        "filename": "src/traced/probes/probes_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-09T23:21:05Z",
+      "side": 1,
+      "message": "optional: I\u0027d word this more strongly, e.g. \"Descriptor instances must have static lifetime\".\n\nThe pointer comparisons rely on static lifetime, so might as well say that it\u0027s required.",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "614a3b9df76e71dfad9f929de5e84db419b322fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ecba58c_7eb095c9",
+        "filename": "src/traced/probes/probes_data_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-09T23:21:05Z",
+      "side": 1,
+      "message": "nit: 1\u003c\u003c0 if the other flags aren\u0027t coming back.",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 39
+      },
+      "revId": "614a3b9df76e71dfad9f929de5e84db419b322fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a04264_7b50a45e",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-09T23:21:05Z",
+      "side": 1,
+      "message": "This changes the behaviour for all sources, right (contrary to the patch description)? Perhaps make it clear that this change cannot be merged without the follow-up patch.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "614a3b9df76e71dfad9f929de5e84db419b322fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
