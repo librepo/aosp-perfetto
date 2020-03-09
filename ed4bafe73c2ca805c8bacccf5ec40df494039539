@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd23b09c_e56019d3",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-09T08:05:29Z",
+      "side": 1,
+      "message": "is this to keep enums compatible with int32?",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 37
+      },
+      "revId": "ed4bafe73c2ca805c8bacccf5ec40df494039539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
