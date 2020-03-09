@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a9a0e335_5817a4d7",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-09T16:22:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b15edb7a_b03b970f",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e7faa6_d0c0a06f",
         "filename": "src/profiling/perf/common_types.h",
         "patchSetId": 7
@@ -93,6 +117,30 @@
       "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a8d5ee_9cc5e376",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-09T16:22:12Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly. Also I missed the valid(true) in the non-default ctor.",
+      "parentUuid": "876be67d_f5e061d7",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -290,6 +338,30 @@
     },
     {
       "key": {
+        "uuid": "822b0e4b_d7e06af9",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-09T16:22:12Z",
+      "side": 1,
+      "message": "Either way (or current state) is fine, was more a nit.",
+      "parentUuid": "0cb55ef1_69140d91",
+      "range": {
+        "startLine": 448,
+        "startChar": 23,
+        "endLine": 448,
+        "endChar": 56
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0c8b0bc_0589c055",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -478,6 +550,30 @@
     },
     {
       "key": {
+        "uuid": "c794301e_fbec7bb7",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-09T16:22:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8465e5f1_f7addcdb",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 36
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae37268_c210ad58",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -572,6 +668,30 @@
     },
     {
       "key": {
+        "uuid": "91c193c0_93b5ad98",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-09T16:22:12Z",
+      "side": 1,
+      "message": "Ack. I missed the valid(true) in the non-default ctor, so I thought this isn\u0027t set to true anywhere.",
+      "parentUuid": "dfc6d378_2b85b312",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 20
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "002d093c_ed925f73",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -616,6 +736,30 @@
       "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83af1ed2_11af76da",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-09T16:22:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e25e23e_a16d6fe4",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 17
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -701,6 +845,30 @@
       "side": 1,
       "message": "I meant this as \"working copy of the registers\", as it\u0027s the instance that gets clobbered during unwinding (original_regs would imply that it\u0027s the backup copy).\n\nHow about \"scratch_regs\"?",
       "parentUuid": "90728828_4697985a",
+      "range": {
+        "startLine": 273,
+        "startChar": 7,
+        "endLine": 273,
+        "endChar": 19
+      },
+      "revId": "7811a18eee70ca6849547fb918b61d8a3d0a3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e476ed16_c796230d",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-09T16:22:12Z",
+      "side": 1,
+      "message": "it *is* a backup copy though, right?\n\nre: scratch: i prefer working to that\n\nI don\u0027t feel strongly about this",
+      "parentUuid": "da2f4b95_d378b08f",
       "range": {
         "startLine": 273,
         "startChar": 7,

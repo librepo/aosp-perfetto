@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd0cb6cf_76199905",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-09T16:22:12Z",
+      "side": 1,
+      "message": "nit: \u003d default?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 70
+      },
+      "revId": "97b9e1df552d3207b6befaef44ef0a2a3fa67ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
