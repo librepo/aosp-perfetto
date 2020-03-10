@@ -293,10 +293,6 @@ void HeapprofdProducer::OnTracingSetup() {}
 void HeapprofdProducer::SetupDataSource(DataSourceInstanceID id,
                                         const DataSourceConfig& ds_config) {
   PERFETTO_DLOG("Setting up data source.");
-  if (mode_ == HeapprofdMode::kChild && ds_config.enable_extra_guardrails()) {
-    PERFETTO_ELOG("enable_extra_guardrails is not supported on user.");
-    return;
-  }
 
   HeapprofdConfig heapprofd_config;
   heapprofd_config.ParseFromString(ds_config.heapprofd_config_raw());
@@ -356,6 +352,7 @@ void HeapprofdProducer::SetupDataSource(DataSourceInstanceID id,
   cli_config.block_client = heapprofd_config.block_client();
   cli_config.block_client_timeout_us =
       heapprofd_config.block_client_timeout_us();
+  cli_config.enable_extra_guardrails = ds_config.enable_extra_guardrails();
   data_source.config = heapprofd_config;
   data_source.normalized_cmdlines = std::move(normalized_cmdlines);
   data_source.stop_timeout_ms = ds_config.stop_timeout_ms();
