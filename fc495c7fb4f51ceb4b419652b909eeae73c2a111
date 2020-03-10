@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63ce6bb9_85728b27",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-10T12:43:13Z",
+      "side": 1,
+      "message": "I\u0027m mildly against this flag. perfetto_cmd is the API to Perfetto for many users, and this is an option that isn\u0027t obviously useful for anything (but adds yet another flag for the user to consider). \n\nIs this flag going to be doing something more (useful) in the future?\n\nOtherwise, we could consider a \"--verbose\" or \"--debug\" flag that\u0027s more obviously for internal use. If that flag is on, we can log all observable events (and any other interesting state transitions).",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 77
+      },
+      "revId": "fc495c7fb4f51ceb4b419652b909eeae73c2a111",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
