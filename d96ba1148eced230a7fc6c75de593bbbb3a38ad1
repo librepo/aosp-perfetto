@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8c69ddd_8e178663",
+        "filename": "ui/src/tracks/thread_state/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-10T14:17:05Z",
+      "side": 1,
+      "message": "nit: I think the style is that types should be TitleCase",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "d96ba1148eced230a7fc6c75de593bbbb3a38ad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03424ad_c708e3be",
+        "filename": "ui/src/tracks/thread_state/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-10T14:17:05Z",
+      "side": 1,
+      "message": "nit: think this is now only used on the UI side and could live there",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "d96ba1148eced230a7fc6c75de593bbbb3a38ad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "831602c9_bd8e63e7",
+        "filename": "ui/src/tracks/thread_state/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-10T14:17:05Z",
+      "side": 1,
+      "message": "the idiom:\nif (x not in myMap) {\n  myMap[x] \u003d [];\n}\nmyMap[x].push(foo);\n\nThough usual in most languages requires a lot of casts (with !) in TS as you discovered, I normally try and instead do something like in [1] instead to get best value out of the type system.\n\n[1]: http://www.typescriptlang.org/play/index.html#code/FAYw9gdgzgLgBAWzgXjhApgdzgWQIYAOAPLAE4CWEA5gDRoCuCARuqQNoC6AfABQCUAbmDAAZvQggY5SGjCkEeADYAxOQBk81KABUAFnhgBBUugByYGNqg8IALgbNWfOAG9gcD3HIi4PAIQIAHRU6DA8AOQiYGDhfM5unomIgVChEVExdJyC7p4AvrkeQSFhkdGxgQT0ULo2OQWi4pLSEHAsMDCsqqRWNvYQjCyk8YVwiqFwAB5QKMkl6eU5id6+0yNJU1CV1bUQS-lw6IqprqNFKWllmXBsEBz7HgUNYhJSMkow3b12DkPrnuN4NNZsVLhlYkJlj5-GtThsPMDUJxIfCgqlSuC6GsUY9RtNtjU6ji4AB6ElwQKUxBydBwcAAE1p1UoVE2FMpwDyQA",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 77
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db398fc8_025f5c14",
+        "filename": "ui/src/tracks/thread_state/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-10T14:17:05Z",
+      "side": 1,
+      "message": "This kind of code I normally try to write like:\n\nconst currentPercent \u003d breakdownMap.get(state);\nif (currentPercent \u003d\u003d\u003d undefined) {\n  breakdownMap.set(state, percent);\n} else {\n  breakdownMap.set(state, percent+currentPercent);\n}\n\nMoving the get to the outside, that normally lets you avoid a whole bunch of !s",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 123,
+        "endChar": 9
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d916d2_28d13752",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-10T14:17:05Z",
+      "side": 1,
+      "message": "You can avoid the ! with a pattern like:\n\nconst breakdown \u003d data.summarisedStateBreakdowns.get(i);\nif (breakdown) {\n  colorSummarizedSlice(breakdown, rectStart, rectEnd); \n}\n\nIt\u0027s a little awkward but this way the type system will prevent errors\nlike accidentally refactoring the body of the if so it\u0027s not covered condition any more.",
+      "range": {
+        "startLine": 81,
+        "startChar": 51,
+        "endLine": 81,
+        "endChar": 52
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b02ceb3_02606446",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-10T14:17:05Z",
+      "side": 1,
+      "message": "dito here for the !",
+      "range": {
+        "startLine": 139,
+        "startChar": 49,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f350eeb_1586e81c",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-10T14:17:05Z",
+      "side": 1,
+      "message": "This one could be a top level function I think",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 5
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
