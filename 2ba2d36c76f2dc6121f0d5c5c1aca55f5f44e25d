@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7862acb4_cb2975ae",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-10T17:57:21Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "fdc07e2f_a02c52d0",
+      "range": {
+        "startLine": 485,
+        "startChar": 70,
+        "endLine": 486,
+        "endChar": 32
+      },
+      "revId": "2ba2d36c76f2dc6121f0d5c5c1aca55f5f44e25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d08e09b_e4146d1e",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8e0c6bc1_eb8469a8",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-10T17:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d08e09b_e4146d1e",
+      "range": {
+        "startLine": 490,
+        "startChar": 22,
+        "endLine": 490,
+        "endChar": 33
+      },
+      "revId": "2ba2d36c76f2dc6121f0d5c5c1aca55f5f44e25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73bcc130_12d9043e",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "2ba2d36c76f2dc6121f0d5c5c1aca55f5f44e25d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7986fd8b_c21826dd",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-10T17:57:21Z",
+      "side": 1,
+      "message": "True. That said, incremental state clearing happens something like every second or so, and I\u0027d expect there to be O(thousands) tracks at O(hundreds) packet sequences. So you\u0027d have to loop over thousands of tracks ~100 times per trace second. Maybe that\u0027s fine for now, but could be improved upon in the future?\n\nAdded a TODO.",
+      "parentUuid": "73bcc130_12d9043e",
+      "range": {
+        "startLine": 640,
+        "startChar": 75,
+        "endLine": 650,
+        "endChar": 3
+      },
+      "revId": "2ba2d36c76f2dc6121f0d5c5c1aca55f5f44e25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
