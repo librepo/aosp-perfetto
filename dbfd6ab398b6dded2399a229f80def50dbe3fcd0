@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "046c33cf_d8a0cdb2",
+        "filename": "ui/src/tracks/thread_state/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T14:42:06Z",
+      "side": 1,
+      "message": "I knew there had to be a better way! This is much nicer, thank you 😊",
+      "parentUuid": "831602c9_bd8e63e7",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 77
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db398fc8_025f5c14",
         "filename": "ui/src/tracks/thread_state/controller.ts",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2487d1_dcf99c25",
+        "filename": "ui/src/tracks/thread_state/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T14:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db398fc8_025f5c14",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 123,
+        "endChar": 9
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f570f55_6f5fef0e",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T14:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0d916d2_28d13752",
+      "range": {
+        "startLine": 81,
+        "startChar": 51,
+        "endLine": 81,
+        "endChar": 52
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b02ceb3_02606446",
         "filename": "ui/src/tracks/thread_state/frontend.ts",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d0b3dd60_b4370983",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T14:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b02ceb3_02606446",
+      "range": {
+        "startLine": 139,
+        "startChar": 49,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f350eeb_1586e81c",
         "filename": "ui/src/tracks/thread_state/frontend.ts",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c151b22_cc668d6e",
+        "filename": "ui/src/tracks/thread_state/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T14:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f350eeb_1586e81c",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 5
+      },
+      "revId": "dbfd6ab398b6dded2399a229f80def50dbe3fcd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
