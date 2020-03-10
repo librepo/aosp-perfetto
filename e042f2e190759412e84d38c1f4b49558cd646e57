@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e6ae146c_ef640b15",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T17:22:43Z",
+      "side": 1,
+      "message": "You\u0027re right, the only difference was that I had an extra case for when there was no preferences set at all. Tidied it up.",
+      "parentUuid": "68db2b1d_6d07864c",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 25
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82092512_ac9a0fd3",
         "filename": "ui/src/common/actions.ts",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8d49c5_a74f970e",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T17:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82092512_ac9a0fd3",
+      "range": {
+        "startLine": 199,
+        "startChar": 9,
+        "endLine": 199,
+        "endChar": 44
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "24cea180_97809803",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T17:22:43Z",
+      "side": 1,
+      "message": "I didn\u0027t make it flat but I did remove some of the nesting and all the !s. Let me know if it still isn\u0027t readable.",
+      "parentUuid": "75174499_03292ae0",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 5
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ff8de00_2339f470",
         "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "17cee614_b955a59c",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T17:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff8de00_2339f470",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23048a66_6b4d89c8",
         "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21fae996_74f85d0d",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-10T17:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23048a66_6b4d89c8",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 8
+      },
+      "revId": "e042f2e190759412e84d38c1f4b49558cd646e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
