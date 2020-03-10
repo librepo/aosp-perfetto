@@ -22,6 +22,30 @@
       "revId": "fc495c7fb4f51ceb4b419652b909eeae73c2a111",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2020b008_b9e7ac5e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-10T12:54:10Z",
+      "side": 1,
+      "message": "Fair enough. I was trying to do b/141917389, but tbh I am still not 100% sure how I\u0027d implement perfetto-wrap. Let me try that and come back on this cl.",
+      "parentUuid": "63ce6bb9_85728b27",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 77
+      },
+      "revId": "fc495c7fb4f51ceb4b419652b909eeae73c2a111",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
