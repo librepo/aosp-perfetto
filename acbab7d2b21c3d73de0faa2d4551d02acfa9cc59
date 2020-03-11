@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10044465_8fbdf830",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-11T15:25:03Z",
+      "side": 1,
+      "message": "Done for the constant. I\u0027m of the opinion that frequency does have an obvious default (so it\u0027s not as prone to confusion as with durations).",
+      "parentUuid": "78da30a7_d81e694f",
+      "range": {
+        "startLine": 35,
+        "startChar": 61,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa68c206_e31628c4",
         "filename": "src/profiling/perf/event_config.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c5cad439_802e2be8",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-11T15:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa68c206_e31628c4",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52bed852_99b7a4e4",
         "filename": "src/profiling/perf/event_config.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-11T14:48:48Z",
       "side": 1,
       "message": "Why do you choose to disable rather than skip? Is this because this is include / exclude rather than only include?\n\nWould be good to make this consistent between heapprofd and traced_perf.",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c7d06ca_878f562d",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-11T15:25:03Z",
+      "side": 1,
+      "message": "Did I understand correctly that you\u0027re talking about rejecting the full config vs just skipping the invalid cmdlines?\n* since this is part of the config validation, I think it\u0027s fine to reject the config outright instead of trying to gracefully degrade (more obvious that the config won\u0027t work as expected).\n* there can be surprising edge cases, e.g. if there\u0027s only one whitelist entry, and it gets skipped -\u003e you fall back to effectively profiling everything.\n* it should be hard to fail validation in practice (pretty much just overly long strings?)",
+      "parentUuid": "52bed852_99b7a4e4",
       "range": {
         "startLine": 57,
         "startChar": 29,
@@ -91,6 +163,30 @@
       "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565fa59a_7ba07fae",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-11T15:25:03Z",
+      "side": 1,
+      "message": "Done. Suggestions on alternative phrasings welcome.",
+      "parentUuid": "a194e927_70144853",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
