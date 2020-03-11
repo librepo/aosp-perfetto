@@ -100,6 +100,8 @@ source_set("storage_minimal") {
     "importers/ftrace/ftrace_module.h",
     "importers/fuchsia/fuchsia_record.h",
     "importers/fuchsia/fuchsia_trace_utils.h",
+    "importers/gzip/gzip_utils.cc",
+    "importers/gzip/gzip_utils.h",
     "importers/ninja/ninja_log_parser.cc",
     "importers/ninja/ninja_log_parser.h",
     "importers/proto/args_table_utils.cc",
@@ -273,8 +275,8 @@ source_set("storage_full") {
   }
   if (enable_perfetto_zlib) {
     sources += [
-      "gzip_trace_parser.cc",
-      "gzip_trace_parser.h",
+      "importers/gzip/gzip_trace_parser.cc",
+      "importers/gzip/gzip_trace_parser.h",
     ]
     deps += [ "../../gn:zlib" ]
   }

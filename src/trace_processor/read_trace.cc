@@ -17,7 +17,14 @@
 #include "perfetto/trace_processor/read_trace.h"
 
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/utils.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/trace_processor.h"
+
+#include "src/trace_processor/importers/gzip/gzip_utils.h"
+
+#include "protos/perfetto/trace/trace.pbzero.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
@@ -119,6 +126,55 @@ util::Status ReadTrace(
     progress_callback(file_size);
   return util::OkStatus();
 }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
+util::Status DecompressTrace(const uint8_t* data,
+                             size_t size,
+                             std::vector<uint8_t>* output) {
+  protos::pbzero::Trace::Decoder decoder(data, size);
+  protozero::HeapBuffered<protos::pbzero::Trace> trace;
+  GzipDecompressor decompressor;
+  for (auto it = decoder.packet(); it; ++it) {
+    protos::pbzero::TracePacket::Decoder packet(*it);
+    auto* out_packet = trace->add_packet();
+    for (auto field = packet.ReadField(); field.valid();
+         field = packet.ReadField()) {
+      if (field.id() !=
+          protos::pbzero::TracePacket::kCompressedPacketsFieldNumber) {
+        out_packet->AppendBytes(field.id(), field.data(), field.size());
+        continue;
+      }
+
+      // Make sure that to reset the stream between the gzip streams.
+      auto bytes = field.as_bytes();
+      decompressor.Reset();
+      decompressor.SetInput(bytes.data, bytes.size);
+
+      using ResultCode = GzipDecompressor::ResultCode;
+      uint8_t out[4096];
+      for (;;) {
+        auto res = decompressor.Decompress(out, base::ArraySize(out));
+        auto ret = res.ret;
+        if (ret == ResultCode::kError || ret == ResultCode::kNoProgress ||
+            ret == ResultCode::kNeedsMoreInput) {
+          return util::ErrStatus("Failed while decompressing stream");
+        }
+        if (ret == ResultCode::kEof)
+          break;
+        out_packet->AppendRawProtoBytes(reinterpret_cast<char*>(out),
+                                        res.bytes_written);
+      }
+    }
+  }
+  *output = trace.SerializeAsArray();
+  return util::OkStatus();
+}
+#else
+util::Status DecompressTrace(const uint8_t*, size_t, std::vector<uint8_t>*) {
+  return util::ErrStatus(
+      "Cannot decompress trace in build where zlib is disabled");
+}
+#endif
 
 }  // namespace trace_processor
 }  // namespace perfetto
