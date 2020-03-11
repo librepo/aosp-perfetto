@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8cc01d5_955efb97",
+        "filename": "src/trace_processor/importers/gzip/gzip_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-11T19:44:05Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a3ab3a_4c2fc88f",
+        "filename": "src/trace_processor/importers/gzip/gzip_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-11T19:44:05Z",
+      "side": 1,
+      "message": "This is nice, I wonder if we can use this to remove a bunch of the\n#if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)\nwhich are all over the codebase, like GzipDecompressor gives back a null implementation or has a method like static bool can_decompress() or something. (Just an idea feel free to ignore this comment).",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da436e58_6caa294c",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-11T19:44:05Z",
+      "side": 1,
+      "message": "Wow, I forgot how many copies we do here, one day we should look to see where we spend time when importing compressed traces and see if it\u0027s worth optimising this.",
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "624d7e1b_271437f8",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-11T19:44:05Z",
+      "side": 1,
+      "message": "There is one more impl of decompression in trace_to_text text, don\u0027t know if you wanted to address that one at the same time: http://google3/third_party/perfetto/tools/trace_to_text/trace_to_text.cc?l\u003d83\u0026rcl\u003d290280278",
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c61af8f_8a63a6ac",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-11T19:44:05Z",
+      "side": 1,
+      "message": "I don\u0027t know that you the need the heapbuffered writer currently, it seems like there are two cases:\n\n1. Input packet is not compressed:\n- Append input packet to output as is\n2. Input packet is compressed:\n- Decompress packet and append decompressed data directly\n\nNeither of those seem to get a lot of value out of using the pbzero writer (which will involve an extra copy).",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 55
+      },
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
