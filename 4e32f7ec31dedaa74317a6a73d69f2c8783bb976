@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001914908",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1254588?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "627dddd3_c98c6439",
+          "description": "Change to \"include/perfetto/ext/base/subprocess.h\"",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/base/subprocess.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 43,
+                "endLine": 46,
+                "endChar": 51
+              },
+              "replacement": "process"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "fa799f44_3dda2b4d",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-11T00:06:09Z",
+      "side": 1,
+      "message": "Common typo found: \"processs\" -- should it be \"process\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "4e32f7ec31dedaa74317a6a73d69f2c8783bb976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001914908",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1254588?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "47ca14d4_164bd7c9",
+          "description": "Change to \"src/base/subprocess.cc\"",
+          "replacements": [
+            {
+              "path": "src/base/subprocess.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 15,
+                "endLine": 83,
+                "endChar": 22
+              },
+              "replacement": "the"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0ba07153_a5966d9f",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-11T00:06:09Z",
+      "side": 1,
+      "message": "Common typo found: \"the the\" -- should it be \"the\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 22
+      },
+      "revId": "4e32f7ec31dedaa74317a6a73d69f2c8783bb976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
