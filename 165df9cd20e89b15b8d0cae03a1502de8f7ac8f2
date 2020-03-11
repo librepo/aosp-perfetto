@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58f538e9_4a44bc50",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-11T16:47:04Z",
+      "side": 1,
+      "message": "I think I\u0027ll cover that in the \"how to record a trace\" section.",
+      "parentUuid": "d8bb83d1_b68c40d2",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "165df9cd20e89b15b8d0cae03a1502de8f7ac8f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9569aed3_5a877c1b",
         "filename": "docs/app-instrumentation.md",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "165df9cd20e89b15b8d0cae03a1502de8f7ac8f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32fb7320_8f77f932",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-11T16:47:04Z",
+      "side": 1,
+      "message": "More pressure for us to implement them 😊\n\n(Sure, I\u0027ll add a note in my next patch.)",
+      "parentUuid": "9569aed3_5a877c1b",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "165df9cd20e89b15b8d0cae03a1502de8f7ac8f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
