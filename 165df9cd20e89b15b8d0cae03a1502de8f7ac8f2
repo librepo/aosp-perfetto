@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8bb83d1_b68c40d2",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-11T16:37:05Z",
+      "side": 1,
+      "message": "may be worth linking to how to enable traced on a non-google \u003e\u003dpie phone",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "165df9cd20e89b15b8d0cae03a1502de8f7ac8f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9569aed3_5a877c1b",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-11T16:37:05Z",
+      "side": 1,
+      "message": "should we mention that these aren\u0027t supported yet?",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "165df9cd20e89b15b8d0cae03a1502de8f7ac8f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
