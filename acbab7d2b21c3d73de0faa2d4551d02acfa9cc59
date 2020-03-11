@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78da30a7_d81e694f",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-11T14:48:48Z",
+      "side": 1,
+      "message": "Put types into the variable name? \n\nkDefaultSamplingFrequencyHz?",
+      "range": {
+        "startLine": 35,
+        "startChar": 61,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa68c206_e31628c4",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-11T14:48:48Z",
+      "side": 1,
+      "message": "static_assert that this is a power of two?",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bed852_99b7a4e4",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-11T14:48:48Z",
+      "side": 1,
+      "message": "Why do you choose to disable rather than skip? Is this because this is include / exclude rather than only include?\n\nWould be good to make this consistent between heapprofd and traced_perf.",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a194e927_70144853",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-11T14:48:48Z",
+      "side": 1,
+      "message": "Validate sounds like this does not change config_value, which it does when it gets the default.",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
