@@ -21,7 +21,8 @@
 #include <unistd.h>
 
 #include "perfetto/base/build_config.h"
-#include "perfetto/ext/base/pipe.h"
+#include "perfetto/ext/base/pipe.h"  // TODO maybe delete
+#include "perfetto/ext/base/subprocess.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/profiling/memory/heapprofd_producer.h"
@@ -126,19 +127,13 @@ void __attribute__((noreturn)) ContinuousMalloc(size_t bytes) {
   }
 }
 
-pid_t ForkContinuousMalloc(size_t bytes) {
+base::Subprocess ForkContinuousMalloc(size_t bytes) {
   // Make sure forked process does not get reparented to init.
   setsid();
-  pid_t pid = fork();
-  switch (pid) {
-    case -1:
-      PERFETTO_FATAL("Failed to fork.");
-    case 0:
-      ContinuousMalloc(bytes);
-    default:
-      break;
-  }
-  return pid;
+  base::Subprocess proc;
+  proc.entrypoint = [bytes] { ContinuousMalloc(bytes); };
+  proc.Start();
+  return proc;
 }
 
 void __attribute__((constructor)) RunContinuousMalloc() {
@@ -309,22 +304,11 @@ class HeapprofdEndToEnd : public ::testing::TestWithParam<bool> {
   }
 };
 
-void KillAssertRunning(pid_t pid) {
-  char buf[128];
-  PERFETTO_CHECK(snprintf(buf, sizeof(buf), "/proc/%" PRIdMAX,
-                          static_cast<intmax_t>(pid)) > 0);
-  // Assert /proc/<pid> exists.
-  struct stat unused;
-  PERFETTO_CHECK(stat(buf, &unused) == 0);
-  int wstatus;
-  PERFETTO_CHECK(kill(pid, SIGKILL) == 0);
-  PERFETTO_CHECK(PERFETTO_EINTR(waitpid(pid, &wstatus, 0)) == pid);
-}
-
 TEST_P(HeapprofdEndToEnd, Smoke) {
   constexpr size_t kAllocSize = 1024;
 
-  pid_t pid = ForkContinuousMalloc(kAllocSize);
+  base::Subprocess child = ForkContinuousMalloc(kAllocSize);
+  const auto pid = child.pid();
 
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(10 * 1024);
@@ -350,15 +334,17 @@ TEST_P(HeapprofdEndToEnd, Smoke) {
   ValidateOnlyPID(helper.get(), static_cast<uint64_t>(pid));
   ValidateSampleSizes(helper.get(), static_cast<uint64_t>(pid), kAllocSize);
 
-  KillAssertRunning(pid);
+  child->KillAndWaitForTermination();
 }
 
 TEST_P(HeapprofdEndToEnd, TwoProcesses) {
   constexpr size_t kAllocSize = 1024;
   constexpr size_t kAllocSize2 = 7;
 
-  pid_t pid = ForkContinuousMalloc(kAllocSize);
-  pid_t pid2 = ForkContinuousMalloc(kAllocSize2);
+  base::Subprocess child = ForkContinuousMalloc(kAllocSize);
+  base::Subprocess child2 = ForkContinuousMalloc(kAllocSize2);
+  const auto pid = child.pid();
+  const auto pid2 = child2.pid();
 
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(10 * 1024);
@@ -383,14 +369,15 @@ TEST_P(HeapprofdEndToEnd, TwoProcesses) {
   ValidateHasSamples(helper.get(), static_cast<uint64_t>(pid2));
   ValidateSampleSizes(helper.get(), static_cast<uint64_t>(pid2), kAllocSize2);
 
-  KillAssertRunning(pid);
-  KillAssertRunning(pid2);
+  child->KillAndWaitForTermination();
+  child2->KillAndWaitForTermination();
 }
 
 TEST_P(HeapprofdEndToEnd, FinalFlush) {
   constexpr size_t kAllocSize = 1024;
 
-  pid_t pid = ForkContinuousMalloc(kAllocSize);
+  base::Subprocess child = ForkContinuousMalloc(kAllocSize);
+  const auto pid = child.pid();
 
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(10 * 1024);
@@ -413,7 +400,7 @@ TEST_P(HeapprofdEndToEnd, FinalFlush) {
   ValidateOnlyPID(helper.get(), static_cast<uint64_t>(pid));
   ValidateSampleSizes(helper.get(), static_cast<uint64_t>(pid), kAllocSize);
 
-  KillAssertRunning(pid);
+  child->KillAndWaitForTermination();
 }
 
 TEST_P(HeapprofdEndToEnd, NativeStartup) {
@@ -442,32 +429,20 @@ TEST_P(HeapprofdEndToEnd, NativeStartup) {
   // has received the trace config.
   sleep(1);
 
-  // Make sure the forked process does not get reparented to init.
-  setsid();
-  pid_t pid = fork();
-  switch (pid) {
-    case -1:
-      PERFETTO_FATAL("Failed to fork.");
-    case 0: {
-      const char* envp[] = {"HEAPPROFD_TESTING_RUN_MALLOC=1", nullptr};
-      int null = open("/dev/null", O_RDWR);
-      dup2(null, STDIN_FILENO);
-      dup2(null, STDOUT_FILENO);
-      dup2(null, STDERR_FILENO);
-      PERFETTO_CHECK(execle("/proc/self/exe", "heapprofd_continuous_malloc",
-                            nullptr, envp) == 0);
-      break;
-    }
-    default:
-      break;
-  }
+  base::Subprocess child("/proc/self/exe", {"heapprofd_continuous_malloc"});
+  child.stdout_mode = base::Subprocess::kDevNull;
+  child.stderr_mode = base::Subprocess::kDevNull;
+  child.env.push_back("HEAPPROFD_TESTING_RUN_MALLOC=1");
+
+  setsid();  // Make sure the forked process does not get reparented to init.
+  child.Start();
 
   helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
 
   helper->ReadData();
   helper->WaitForReadData(0, kWaitForReadDataTimeoutMs);
 
-  KillAssertRunning(pid);
+  child.KillAndWaitForTermination();
 
   const auto& packets = helper->trace();
   ASSERT_GT(packets.size(), 0u);
@@ -522,32 +497,19 @@ TEST_P(HeapprofdEndToEnd, NativeStartupDenormalizedCmdline) {
   // has received the trace config.
   sleep(1);
 
-  // Make sure the forked process does not get reparented to init.
-  setsid();
-  pid_t pid = fork();
-  switch (pid) {
-    case -1:
-      PERFETTO_FATAL("Failed to fork.");
-    case 0: {
-      const char* envp[] = {"HEAPPROFD_TESTING_RUN_MALLOC=1", nullptr};
-      int null = open("/dev/null", O_RDWR);
-      dup2(null, STDIN_FILENO);
-      dup2(null, STDOUT_FILENO);
-      dup2(null, STDERR_FILENO);
-      PERFETTO_CHECK(execle("/proc/self/exe", "heapprofd_continuous_malloc",
-                            nullptr, envp) == 0);
-      break;
-    }
-    default:
-      break;
-  }
+  base::Subprocess child("/proc/self/exe", {"heapprofd_continuous_malloc"});
+  child.stdout_mode = base::Subprocess::kDevNull;
+  child.stderr_mode = base::Subprocess::kDevNull;
+  child.env.push_back("HEAPPROFD_TESTING_RUN_MALLOC=1");
+  setsid();  // Make sure the forked process does not get reparented to init.
+  child.Start();
 
   helper->WaitForTracingDisabled(kTracingDisabledTimeoutMs);
 
   helper->ReadData();
   helper->WaitForReadData(0, kWaitForReadDataTimeoutMs);
 
-  KillAssertRunning(pid);
+  child.KillAndWaitForTermination();
 
   const auto& packets = helper->trace();
   ASSERT_GT(packets.size(), 0u);
@@ -623,7 +585,7 @@ TEST_P(HeapprofdEndToEnd, DiscoverByName) {
   helper->ReadData();
   helper->WaitForReadData(0, kWaitForReadDataTimeoutMs);
 
-  KillAssertRunning(pid);
+  child->KillAndWaitForTermination();
 
   const auto& packets = helper->trace();
   ASSERT_GT(packets.size(), 0u);
@@ -699,7 +661,7 @@ TEST_P(HeapprofdEndToEnd, DiscoverByNameDenormalizedCmdline) {
   helper->ReadData();
   helper->WaitForReadData(0, kWaitForReadDataTimeoutMs);
 
-  KillAssertRunning(pid);
+  child->KillAndWaitForTermination();
 
   const auto& packets = helper->trace();
   ASSERT_GT(packets.size(), 0u);
@@ -806,13 +768,14 @@ TEST_P(HeapprofdEndToEnd, ReInit) {
   ValidateSampleSizes(helper.get(), static_cast<uint64_t>(pid),
                       kSecondIterationBytes);
 
-  KillAssertRunning(pid);
+  child->KillAndWaitForTermination();
 }
 
 TEST_P(HeapprofdEndToEnd, ConcurrentSession) {
   constexpr size_t kAllocSize = 1024;
 
-  pid_t pid = ForkContinuousMalloc(kAllocSize);
+  base::Subprocess child = ForkContinuousMalloc(kAllocSize);
+  const auto pid = child.pid();
 
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(10 * 1024);
@@ -856,7 +819,7 @@ TEST_P(HeapprofdEndToEnd, ConcurrentSession) {
   ValidateRejectedConcurrent(helper_concurrent.get(),
                              static_cast<uint64_t>(pid), true);
 
-  KillAssertRunning(pid);
+  child->KillAndWaitForTermination();
 }
 
 TEST_P(HeapprofdEndToEnd, NativeProfilingActiveAtProcessExit) {
