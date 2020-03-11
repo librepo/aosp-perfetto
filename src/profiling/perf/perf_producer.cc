@@ -148,7 +148,7 @@ PerfProducer::PerfProducer(ProcDescriptorGetter* proc_fd_getter,
                            base::TaskRunner* task_runner)
     : task_runner_(task_runner),
       proc_fd_getter_(proc_fd_getter),
-      unwinding_worker_(this),
+      unwinding_worker_(Unwinder::GetFactory(this)),
       weak_factory_(this) {
   proc_fd_getter->SetDelegate(this);
 }

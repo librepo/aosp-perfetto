@@ -229,7 +229,7 @@ class PerfProducer : public Producer,
   std::map<DataSourceInstanceID, DataSourceState> data_sources_;
 
   // Unwinding stage, running on a dedicated thread.
-  UnwinderHandle unwinding_worker_;
+  ThreadTaskRunner2<Unwinder> unwinding_worker_;
 
   base::WeakPtrFactory<PerfProducer> weak_factory_;  // keep last
 };

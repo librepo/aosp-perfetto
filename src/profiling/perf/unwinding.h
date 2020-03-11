@@ -71,8 +71,6 @@ namespace profiling {
 // unwinder->serialization handoff (which isn't very latency-sensitive).
 class Unwinder {
  public:
-  friend class UnwinderHandle;
-
   // Callbacks from the unwinder to the primary producer thread.
   class Delegate {
    public:
@@ -85,8 +83,19 @@ class Unwinder {
     virtual ~Delegate();
   };
 
+  // For construction on ThreadTaskRunner2.
+  // TODO: reference return type as ThreadTaskRunner2<Unwinder>::FactoryT?
+  static std::function<std::unique_ptr<Unwinder>(base::UnixTaskRunner*)>
+  GetFactory(Delegate* delegate) {
+    // runs on the task thread:
+    return [delegate](base::UnixTaskRunner* task_runner) {
+      return std::unique_ptr<Unwinder>(new Unwinder(delegate, task_runner));
+    };
+  }
+
   ~Unwinder() { PERFETTO_DCHECK_THREAD(thread_checker_); }
 
+  // public post API:
   void PostStartDataSource(DataSourceInstanceID ds_id);
   void PostAdoptProcDescriptors(DataSourceInstanceID ds_id,
                                 pid_t pid,
@@ -96,6 +105,7 @@ class Unwinder {
   void PostProcessQueue();
   void PostInitiateDataSourceStop(DataSourceInstanceID ds_id);
 
+  // public getter to a threadsafe structure:
   UnwindQueue<UnwindEntry, kUnwindQueueCapacity>& unwind_queue() {
     return unwind_queue_;
   }
@@ -123,7 +133,6 @@ class Unwinder {
     std::map<pid_t, ProcessState> process_states;
   };
 
-  // Must be instantiated via the |UnwinderHandle|.
   Unwinder(Delegate* delegate, base::UnixTaskRunner* task_runner);
 
   // Marks the data source as valid and active at the unwinding stage.
@@ -169,37 +178,39 @@ class Unwinder {
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };
 
-// Owning resource handle for an |Unwinder| with a dedicated task thread.
-// Ensures that the |Unwinder| is constructed and destructed on the task thread.
-// TODO(rsavitski): update base::ThreadTaskRunner to allow for this pattern of
-// owned state, and consolidate.
-class UnwinderHandle {
+// Resource handle to a thread with a bound task runner and an instance of T.
+template <typename T>
+class ThreadTaskRunner2 {
  public:
-  UnwinderHandle(Unwinder::Delegate* delegate) {
+  using InitializerT = std::function<void(base::UnixTaskRunner*, T*)>;
+  using FactoryT = std::function<std::unique_ptr<T>(base::UnixTaskRunner*)>;
+
+  ThreadTaskRunner2(FactoryT factory) {
     std::mutex init_lock;
     std::condition_variable init_cv;
 
-    std::function<void(base::UnixTaskRunner*, Unwinder*)> initializer =
-        [this, &init_lock, &init_cv](base::UnixTaskRunner* task_runner,
-                                     Unwinder* unwinder) {
-          std::lock_guard<std::mutex> lock(init_lock);
-          task_runner_ = task_runner;
-          unwinder_ = unwinder;
-          // Notify while still holding the lock, as init_cv ceases to exist as
-          // soon as the main thread observes a non-null task_runner_, and it
-          // can wake up spuriously (i.e. before the notify if we had unlocked
-          // before notifying).
-          init_cv.notify_one();
-        };
+    InitializerT initializer = [this, &init_lock, &init_cv](
+                                   base::UnixTaskRunner* task_runner,
+                                   T* owned_state) {
+      std::lock_guard<std::mutex> lock(init_lock);
+      task_runner_ = task_runner;
+      owned_state_ = owned_state;
+      // Notify while still holding the lock, as init_cv ceases to exist as
+      // soon as the main thread observes a non-null task_runner_, and it
+      // can wake up spuriously (i.e. before the notify if we had unlocked
+      // before notifying).
+      init_cv.notify_one();
+    };
 
-    thread_ = std::thread(&UnwinderHandle::RunTaskThread, this,
-                          std::move(initializer), delegate);
+    thread_ = std::thread(&ThreadTaskRunner2::RunTaskThread, this,
+                          std::move(initializer), std::move(factory));
+    //                    ^ TODO: these moves are NOP on c++11 afaiu
 
     std::unique_lock<std::mutex> lock(init_lock);
-    init_cv.wait(lock, [this] { return !!task_runner_ && !!unwinder_; });
+    init_cv.wait(lock, [this] { return !!task_runner_ && !!owned_state_; });
   }
 
-  ~UnwinderHandle() {
+  ~ThreadTaskRunner2() {
     if (task_runner_) {
       PERFETTO_CHECK(!task_runner_->QuitCalled());
       task_runner_->Quit();
@@ -210,22 +221,26 @@ class UnwinderHandle {
       thread_.join();
   }
 
-  Unwinder* operator->() { return unwinder_; }
+  T* operator->() { return owned_state_; }
 
  private:
-  void RunTaskThread(
-      std::function<void(base::UnixTaskRunner*, Unwinder*)> initializer,
-      Unwinder::Delegate* delegate) {
+  void RunTaskThread(InitializerT initializer, FactoryT factory) {
     base::UnixTaskRunner task_runner;
-    Unwinder unwinder(delegate, &task_runner);
+    std::unique_ptr<T> owned_state = factory(&task_runner);
     task_runner.PostTask(
-        std::bind(std::move(initializer), &task_runner, &unwinder));
+        std::bind(std::move(initializer), &task_runner, owned_state.get()));
     task_runner.Run();
+
+    // Control flow continues once the task_runner has quit (due to the TTR's
+    // destructor). Which will now destroy the owned_state and the unix task
+    // runner.
+    // task_runner might hold onto tasks that were enqueued but not run, which
+    // will also be destroyed here.
   }
 
   std::thread thread_;
   base::UnixTaskRunner* task_runner_ = nullptr;
-  Unwinder* unwinder_ = nullptr;
+  T* owned_state_ = nullptr;
 };
 
 }  // namespace profiling
