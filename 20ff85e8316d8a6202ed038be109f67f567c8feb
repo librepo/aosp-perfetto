@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc3236ae_944a3900",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-12T13:01:09Z",
+      "side": 1,
+      "message": "So I\u0027ve realised this is a bit tricky as technically it is undefined what the order of evaluation of arguments to a function is.",
+      "range": {
+        "startLine": 122,
+        "startChar": 27,
+        "endLine": 124,
+        "endChar": 37
+      },
+      "revId": "20ff85e8316d8a6202ed038be109f67f567c8feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
