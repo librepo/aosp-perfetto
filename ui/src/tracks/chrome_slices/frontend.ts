@@ -20,7 +20,7 @@ import {globals} from '../../frontend/globals';
 import {Track} from '../../frontend/track';
 import {trackRegistry} from '../../frontend/track_registry';
 
-import {Config, Data, SLICE_TRACK_KIND} from './common';
+import {Config, Data, NamePercent, SLICE_TRACK_KIND} from './common';
 
 const SLICE_HEIGHT = 18;
 const TRACK_PADDING = 4;
@@ -87,15 +87,24 @@ export class ChromeSliceTrack extends Track<Config, Data> {
         continue;
       }
       const rectXStart = Math.max(timeScale.timeToPx(tStart), 0);
-      const rectXEnd = Math.min(timeScale.timeToPx(tEnd), pxEnd);
-      const rectWidth = rectXEnd - rectXStart;
+      let rectXEnd = Math.min(timeScale.timeToPx(tEnd), pxEnd);
+      let rectWidth = rectXEnd - rectXStart;
+      // All slices should be at least 1px.
+      if (rectWidth < 1) {
+        rectWidth = 1;
+        rectXEnd = rectXStart + 1;
+      }
       const rectYStart = TRACK_PADDING + depth * SLICE_HEIGHT;
-
-      const hovered = titleId === this.hoveredTitleId;
       const name = title.replace(/( )?\d+/g, '');
-      const hue = title === 'Busy' ? 88 : hash(name);
+      const hue = hash(name);
       const saturation = 50;
-      ctx.fillStyle = `hsl(${hue}, ${saturation}%, ${hovered ? 30 : 65}%)`;
+      const hovered = titleId === this.hoveredTitleId;
+      const breakdown = data.summarisedSliceBreakdowns.get(i);
+      if (breakdown) {
+        colorSummarizedSlice(breakdown, rectXStart, rectXEnd, hovered);
+      } else {
+        ctx.fillStyle = `hsl(${hue}, ${saturation}%, ${hovered ? 30 : 65}%)`;
+      }
       ctx.fillRect(rectXStart, rectYStart, rectWidth, SLICE_HEIGHT);
 
       // Selected case
@@ -120,6 +129,26 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       ctx.fillText(displayText, rectXCenter, rectYStart + SLICE_HEIGHT / 2);
     }
     drawRectOnSelected();
+
+    // Make a gradient ordered most common to least common slices within the
+    // summarized slice.
+    function colorSummarizedSlice(
+        breakdownMap: NamePercent,
+        rectStart: number,
+        rectEnd: number,
+        hovered: boolean) {
+      const gradient = ctx.createLinearGradient(
+          rectStart, SLICE_HEIGHT, rectEnd, SLICE_HEIGHT);
+      const sorted =
+          new Map([...breakdownMap.entries()].sort((a, b) => b[1] - a[1]));
+      let colorStop = 0;
+      for (const [color, value] of sorted.entries()) {
+        const colorString = `hsl(${color}, 50%, ${hovered ? 30 : 65}%)`;
+        colorStop = Math.min(1, colorStop + value);
+        gradient.addColorStop(colorStop, colorString);
+      }
+      ctx.fillStyle = gradient;
+    }
   }
 
   getSliceIndex({x, y}: {x: number, y: number}): number|void {

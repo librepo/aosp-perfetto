@@ -29,4 +29,7 @@ export interface Data extends TrackData {
   ends: Float64Array;
   depths: Uint16Array;
   titles: Uint16Array;      // Index in |strings|.
+  summarisedSliceBreakdowns: Map<number, NamePercent>;
 }
+
+export type NamePercent = Map<string, number>;

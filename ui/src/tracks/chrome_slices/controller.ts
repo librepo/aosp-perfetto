@@ -36,12 +36,11 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       await this.query(
           `create virtual table ${this.tableName('window')} using window;`);
 
-      await this.query(
-          `create view ${this.tableName('small')} as ` +
-          `select ts,dur,depth,name,slice_id from slice ` +
-          `where track_id = ${this.config.trackId} ` +
-          `and dur < ${minNs} ` +
-          `order by ts;`);
+      await this.query(`create view ${this.tableName('small')} as
+        select ts dur, depth, name, slice_id from slice
+        where track_id = ${this.config.trackId}
+        and dur < ${minNs}
+        order by ts;`);
 
       await this.query(`create virtual table ${this.tableName('span')} using
       span_join(${this.tableName('small')} PARTITIONED depth,
@@ -61,52 +60,61 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
     await this.query(`drop view if exists ${this.tableName('big')}`);
     await this.query(`drop view if exists ${this.tableName('summary')}`);
 
-    await this.query(
-        `create view ${this.tableName('small')} as ` +
-        `select ts,dur,depth,name,slice_id from slice ` +
-        `where track_id = ${this.config.trackId} ` +
-        `and dur < ${minNs} ` +
-        `order by ts `);
+    await this.query(`create view ${this.tableName('small')} as
+      select ts, dur, depth, name, slice_id from slice
+      where track_id = ${this.config.trackId}
+      and dur < ${minNs}
+      order by ts`);
 
-    await this.query(
-        `create view ${this.tableName('big')} as ` +
-        `select ts,dur,depth,name,slice_id from slice ` +
-        `where track_id = ${this.config.trackId} ` +
-        `and ts >= ${startNs} - dur ` +
-        `and ts <= ${endNs} ` +
-        `and dur >= ${minNs} ` +
-        `order by ts `);
+    await this.query(`create view ${this.tableName('big')} as
+      select ts, dur, depth, name, slice_id, 1.0 as percent,
+      -1 as grouping from slice
+      where track_id = ${this.config.trackId}
+      and ts >= ${startNs} - dur
+      and ts <= ${endNs}
+      and dur >= ${minNs}
+      order by ts `);
 
-    // So that busy slices never overlap, we use the start of the bucket
-    // as the ts, even though min(ts) would technically be more accurate.
     await this.query(`create view ${this.tableName('summary')} as select
-      (quantum_ts * ${minNs} + ${startNs}) as ts,
-      ${minNs} as dur,
+      min(min(ts)) over (partition by depth, quantum_ts) as ts,
+      sum(sum(dur)) over (partition by depth, quantum_ts) as dur,
       depth,
-      'Busy' as name,
-      -1 as slice_id
+      name,
+      slice_id,
+      (sum(dur) * 1.0)/(sum(sum(dur)) over
+      (partition by depth,quantum_ts)) as percent,
+      quantum_ts as grouping
       from ${this.tableName('span')}
-      group by depth, quantum_ts
+      group by depth, quantum_ts, name
       order by ts;`);
 
-    const query = `select * from ${this.tableName('summary')} UNION ` +
-        `select * from ${this.tableName('big')} order by ts limit ${LIMIT}`;
+    // Since there are more rows than slices we will output, check the number of
+    // distinct groupings to find the number of slices.
+    const totalSlicesQuery = `select (
+      (select count(1) from ${this.tableName('big')}) +
+      (select count(1) from (select distinct grouping, depth
+      from ${this.tableName('summary')})))`;
+    const totalSlices = (await this.engine.queryOneRow(totalSlicesQuery))[0];
 
-    const rawResult = await this.query(query);
+    const query = `select * from ${this.tableName('summary')} UNION
+      select * from ${this.tableName('big')} order by ts, grouping limit ${
+        LIMIT}`;
+    const result = await this.query(query);
 
-    const numRows = +rawResult.numRecords;
+    const numRows = +result.numRecords;
 
     const slices: Data = {
       start,
       end,
       resolution,
-      length: numRows,
+      length: totalSlices,
       strings: [],
-      sliceIds: new Float64Array(numRows),
-      starts: new Float64Array(numRows),
-      ends: new Float64Array(numRows),
-      depths: new Uint16Array(numRows),
-      titles: new Uint16Array(numRows),
+      sliceIds: new Float64Array(totalSlices),
+      starts: new Float64Array(totalSlices),
+      ends: new Float64Array(totalSlices),
+      depths: new Uint16Array(totalSlices),
+      titles: new Uint16Array(totalSlices),
+      summarisedSliceBreakdowns: new Map(),
     };
 
     const stringIndexes = new Map<string, number>();
@@ -119,14 +127,49 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       return idx;
     }
 
+    let outIndex = 0;
     for (let row = 0; row < numRows; row++) {
-      const cols = rawResult.columns;
-      const startSec = fromNs(+cols[0].longValues![row]);
-      slices.starts[row] = startSec;
-      slices.ends[row] = startSec + fromNs(+cols[1].longValues![row]);
-      slices.depths[row] = +cols[2].longValues![row];
-      slices.titles[row] = internString(cols[3].stringValues![row]);
-      slices.sliceIds[row] = +cols[4].longValues![row];
+      const cols = result.columns;
+      const start = +cols[0].longValues![row];
+      const dur = +cols[1].longValues![row];
+      const depth = +cols[2].longValues![row];
+      const name = cols[3].stringValues![row];
+      const percent = +(cols[5].doubleValues![row].toFixed(2));
+      const grouping = +cols[6].longValues![row];
+
+      // If it is a summarized slice, store the slice percentage breakdown.
+      if (percent !== 1) {
+        let breakdownMap = slices.summarisedSliceBreakdowns.get(outIndex);
+        if (!breakdownMap) {
+          breakdownMap = new Map();
+          slices.summarisedSliceBreakdowns.set(outIndex, breakdownMap);
+        }
+
+        const currentPercent = breakdownMap.get(name);
+        if (currentPercent === undefined) {
+          breakdownMap.set(name, percent);
+        } else {
+          breakdownMap.set(name, currentPercent + percent);
+        }
+      }
+
+      const nextGrouping =
+          row + 1 < numRows ? +cols[6].longValues![row + 1] : -1;
+      const nextDepth = row + 1 < numRows ? +cols[2].longValues![row + 1] : -1;
+      // If the next grouping or next depth is different then we have reached
+      // the end of this slice.
+      if (grouping === -1 || grouping !== nextGrouping || depth !== nextDepth) {
+        const numStates = slices.summarisedSliceBreakdowns.get(outIndex) ?
+            slices.summarisedSliceBreakdowns.get(outIndex)!.entries.length :
+            1;
+        slices.starts[outIndex] = fromNs(start);
+        slices.ends[outIndex] = fromNs(start + dur);
+        slices.titles[outIndex] =
+            internString(numStates === 1 ? name : 'Various slices');
+        slices.depths[outIndex] = depth;
+        slices.sliceIds[outIndex] = +cols[4].longValues![row];
+        outIndex++;
+      }
     }
     return slices;
   }
