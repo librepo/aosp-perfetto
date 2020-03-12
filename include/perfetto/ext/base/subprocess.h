@@ -52,6 +52,7 @@ class Subprocess {
     std::function<void()> entrypoint;
     std::vector<std::string> args;
     std::vector<std::string> env;
+    std::vector<int> preserve_fds;
     std::string input;
     OutputMode stdout_mode = kInherit;
     OutputMode stderr_mode = kInherit;

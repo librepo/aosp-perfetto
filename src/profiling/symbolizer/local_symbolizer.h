@@ -49,34 +49,6 @@ class LocalBinaryFinder {
   std::map<std::string, base::Optional<std::string>> cache_;
 };
 
-class Subprocess {
- public:
-  Subprocess(const std::string& file, std::vector<std::string> args);
-
-  ~Subprocess();
-
-  int read_fd() { return output_pipe_.rd.get(); }
-  int write_fd() { return input_pipe_.wr.get(); }
-
- private:
-  base::Pipe input_pipe_;
-  base::Pipe output_pipe_;
-
-  pid_t pid_ = -1;
-};
-
-class LLVMSymbolizerProcess {
- public:
-  LLVMSymbolizerProcess();
-
-  std::vector<SymbolizedFrame> Symbolize(const std::string& binary,
-                                         uint64_t address);
-
- private:
-  Subprocess subprocess_;
-  FILE* read_file_;
-};
-
 class LocalSymbolizer : public Symbolizer {
  public:
   LocalSymbolizer(std::vector<std::string> roots) : finder_(std::move(roots)) {}
@@ -89,7 +61,6 @@ class LocalSymbolizer : public Symbolizer {
   ~LocalSymbolizer() override;
 
  private:
-  LLVMSymbolizerProcess llvm_symbolizer_;
   LocalBinaryFinder finder_;
 };
 

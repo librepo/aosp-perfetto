@@ -204,6 +204,20 @@ TEST(SubprocessTest, Entrypoint) {
   EXPECT_EQ(p.output(), "pong\n");
 }
 
+
+TEST(SubprocessTest, EntrypointAndExec) {
+  Subprocess p;
+  p.args.input = "ping\n";
+  p.args.stdout_mode = Subprocess::kPipe;
+  p.args.entrypoint = [] {
+  };
+  // TODO
+  EXPECT_FALSE(p.Call());
+  EXPECT_EQ(p.returncode(), 42);
+  EXPECT_EQ(p.output(), "pong\n");
+}
+
+
 }  // namespace
 }  // namespace base
 }  // namespace perfetto

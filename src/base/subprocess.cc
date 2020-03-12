@@ -109,10 +109,13 @@ void __attribute__((noreturn)) ChildProcess(ChildProcessArgs* args) {
 
   // Close stdin/out + any file descriptor that we might have mistakenly
   // not marked as FD_CLOEXEC.
-  for (int i = 0; i < 128; i++) {
+  const auto& preserve_fds = args->create_args.preserve_fds;
+  for (int i = 0; i < 512; i++) {
     if (i != STDIN_FILENO && i != STDERR_FILENO && i != STDOUT_FILENO &&
-        i != parent_stderr)
+        i != parent_stderr &&
+        !std::count(preserve_fds.begin(), preserve_fds.end(), i)) {
       close(i);
+    }
   }
 
   // Clears O_CLOEXEC from stdin/out/err. These are the only FDs that we want
@@ -121,11 +124,14 @@ void __attribute__((noreturn)) ChildProcess(ChildProcessArgs* args) {
   set_fd_close_on_exec(STDOUT_FILENO, false);
   set_fd_close_on_exec(STDERR_FILENO, false);
 
-  // If the caller specified a std::function, run that instead of exec-ing.
-  if (args->create_args.entrypoint) {
+  // If the caller specified a std::function entrypoint, run that first.
+  if (args->create_args.entrypoint)
     std::move(args->create_args.entrypoint)();
+
+  // If the caller specified only an entrypoint, without any args, exit now.
+  // Otherwise proceed with the exec() below.
+  if (args->create_args.args.empty())
     _exit(0);
-  }
 
   // If |args[0]| is a path use execv() (which takes a path), othewise use
   // exevp(), which uses the shell and follows PATH.
@@ -205,13 +211,17 @@ void Subprocess::Start() {
   // using a SIGCHLD handler, but anecdotally signal handlers introduce more
   // problems than what they solve.
   exit_status_pipe_ = base::Pipe::Create(base::Pipe::kRdNonBlock);
-  waitpid_thread_ = std::thread([this] {
+
+  // Both ends of the pipe are closed after the thread.join().
+  int pid = pid_;
+  int exit_status_pipe_wr = *exit_status_pipe_.wr;
+  waitpid_thread_ = std::thread([pid, exit_status_pipe_wr] {
     int pid_stat = -1;
-    int wait_res = PERFETTO_EINTR(waitpid(pid_, &pid_stat, 0));
+    int wait_res = PERFETTO_EINTR(waitpid(pid, &pid_stat, 0));
     PERFETTO_CHECK(wait_res == pid_);
     base::ignore_result(PERFETTO_EINTR(
-        write(*exit_status_pipe_.wr, &pid_stat, sizeof(pid_stat))));
-    exit_status_pipe_.wr.reset();
+        write(exit_status_pipe_wr, &pid_stat, sizeof(pid_stat))));
+    PERFETTO_CHECK(PERFETTO_EINTR(close(exit_status_pipe_wr)) == 0);
   });
 }
 
@@ -252,12 +262,12 @@ bool Subprocess::PollInternal(int poll_timeout_ms) {
   if (num_fds == 0)
     return false;
 
-  // PERFETTO_DLOG("Subprocess poll(): nfd=%zu s=%d i=%d, o=%d, timeout=%d",
-  //               num_fds, *exit_status_pipe_.rd, *stdin_pipe_.wr,
-  //               *stdouterr_pipe_.rd, poll_timeout_ms);  // DNS
-  // auto nfds = static_cast<nfds_t>(num_fds);
+  PERFETTO_DLOG("Subprocess poll(): nfd=%zu s=%d i=%d, o=%d, timeout=%d",
+                num_fds, *exit_status_pipe_.rd, *stdin_pipe_.wr,
+                *stdouterr_pipe_.rd, poll_timeout_ms);  // DNS
+  auto nfds = static_cast<nfds_t>(num_fds);
   int poll_res = PERFETTO_EINTR(poll(fds, nfds, poll_timeout_ms));
-  // PERFETTO_DLOG("poll: %d", poll_res);  // DNS
+  PERFETTO_DLOG("poll: %d", poll_res);  // DNS
   PERFETTO_CHECK(poll_res >= 0);
 
   TryReadStdoutAndErr();
@@ -328,6 +338,7 @@ void Subprocess::TryReadExitStatus() {
   }
   waitpid_thread_.join();
   exit_status_pipe_.rd.reset();
+  exit_status_pipe_.wr.reset();
 
   if (WIFEXITED(pid_stat)) {
     returncode_ = WEXITSTATUS(pid_stat);
