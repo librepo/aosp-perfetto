@@ -120,8 +120,8 @@ class Column {
                table,
                col_idx_in_table,
                row_map_idx,
-               std::move(storage),
-               storage.get()) {}
+               storage.get(),
+               std::move(storage)) {}
 
   template <typename T>
   Column(const char* name,
@@ -136,8 +136,8 @@ class Column {
                table,
                col_idx_in_table,
                row_map_idx,
-               nullptr,
-               storage) {}
+               storage,
+               nullptr) {}
 
   // Create a Column has the same name and is backed by the same data as
   // |column| but is associated to a different table.
@@ -422,8 +422,8 @@ class Column {
          Table* table,
          uint32_t col_idx_in_table,
          uint32_t row_map_idx,
-         std::unique_ptr<SparseVectorBase> owned_sparse_vector,
-         SparseVectorBase* sparse_vector);
+         SparseVectorBase* sparse_vector,
+         std::unique_ptr<SparseVectorBase> owned_sparse_vector);
 
   Column(const Column&) = delete;
   Column& operator=(const Column&) = delete;
