@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ae1d7fee_c9b813b5",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-12T17:54:00Z",
+      "side": 1,
+      "message": "2. on that list is what i was talking about, makes sense.\n\nWe should probably use the same logic in heapprofd.",
+      "parentUuid": "9c7d06ca_878f562d",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "acbab7d2b21c3d73de0faa2d4551d02acfa9cc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a194e927_70144853",
         "filename": "src/profiling/perf/event_config.cc",
         "patchSetId": 5
