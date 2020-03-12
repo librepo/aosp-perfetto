@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001950175",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1254588?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "a28d79aa_812df7f6",
+          "description": "Change to \"include/perfetto/ext/base/subprocess.h\"",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/base/subprocess.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 31,
+                "endLine": 70,
+                "endChar": 41
+              },
+              "replacement": "successful"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "30409c39_5b50369b",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-12T23:21:57Z",
+      "side": 1,
+      "message": "Common typo found: \"succesfull\" -- should it be \"successful\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "4f64bf1c5614d1d6fde42c643193f20c6f268b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
