@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "591c4d09_d606011a",
+        "filename": "src/trace_processor/importers/gzip/gzip_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-12T17:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cc01d5_955efb97",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0a3ab3a_4c2fc88f",
         "filename": "src/trace_processor/importers/gzip/gzip_utils.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "15d3617b_56135b8f",
+        "filename": "src/trace_processor/importers/gzip/gzip_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-12T17:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a3ab3a_4c2fc88f",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da436e58_6caa294c",
         "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
         "patchSetId": 1
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "8431ce03_6b57f5c7",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-12T17:02:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "da436e58_6caa294c",
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "624d7e1b_271437f8",
         "filename": "src/trace_processor/read_trace.cc",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2020-03-11T19:44:05Z",
       "side": 1,
       "message": "There is one more impl of decompression in trace_to_text text, don\u0027t know if you wanted to address that one at the same time: http://google3/third_party/perfetto/tools/trace_to_text/trace_to_text.cc?l\u003d83\u0026rcl\u003d290280278",
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c4d52e4_d5217b6d",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-12T17:02:38Z",
+      "side": 1,
+      "message": "Unfortunately as that class is outside of trace_processor, it can\u0027t use GzipDecompressor. We\u0027d need to make ReadDecompressedTrace have a streaming interface for it to work correctly.",
+      "parentUuid": "624d7e1b_271437f8",
       "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -102,6 +186,30 @@
       "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52dd4ba6_f5c47205",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-12T17:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c61af8f_8a63a6ac",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 55
+      },
+      "revId": "a0e623a01bb9444af3d2c74c6f50acc2d7ec775c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
