@@ -64,6 +64,7 @@ def load_trace_to_text(platform):
 
   url = TRACE_TO_TEXT_BASE_URL + file_name
   urllib.urlretrieve(url, local_file)
+  print(url)
   if not check_hash(local_file, sha_value):
     os.remove(local_file)
     raise ValueError("Invalid signature.")
