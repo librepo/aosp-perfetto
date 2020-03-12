@@ -32,6 +32,10 @@ util::Status PERFETTO_EXPORT ReadTrace(
     const char* filename,
     const std::function<void(uint64_t parsed_size)>& progress_callback = {});
 
+util::Status PERFETTO_EXPORT DecompressTrace(const uint8_t* data,
+                                             size_t size,
+                                             std::vector<uint8_t>* output);
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
