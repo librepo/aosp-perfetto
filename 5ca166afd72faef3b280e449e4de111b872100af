@@ -16,6 +16,24 @@
       "revId": "5ca166afd72faef3b280e449e4de111b872100af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e9c26f8_8a2828c7",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T19:43:02Z",
+      "side": 0,
+      "message": "SG really, not in a rush to refactor this.",
+      "parentUuid": "dbcebf8c_f1c04148",
+      "revId": "5ca166afd72faef3b280e449e4de111b872100af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
