@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbcebf8c_f1c04148",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-13T19:38:44Z",
+      "side": 0,
+      "message": "What do you think about reverting those for the time being? I\u0027m pretty swamped right now and would like to take a proper look at this (especially as I think Android Studio might rely on this soon).\n\nThis does not currently cause any problems and the change would be for consistency\u0027s sake, so I\u0027d rather not drop other stuff I am working on to figure this out.\n\nWe always have llvm-symbolizer drain stdin before writing another line, so the buffer deadlock does not seem like a problem in practice.",
+      "revId": "5ca166afd72faef3b280e449e4de111b872100af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
