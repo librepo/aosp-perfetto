@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4634c5d_1f022790",
+        "filename": "ui/src/tracks/chrome_slices/common.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-13T18:15:53Z",
+      "side": 1,
+      "message": "nit: My random cl comments might need to be cleaned up before enshrined into the git history forever XD",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "e9c0c5eb173d4f502e93a9639f32a5146f40739d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
