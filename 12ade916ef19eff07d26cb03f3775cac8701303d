@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001961789",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1258378?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "14d75997_c241b412",
+          "description": "Change to \"ui/src/controller/trace_controller.ts\"",
+          "replacements": [
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 978,
+                "startChar": 10,
+                "endLine": 978,
+                "endChar": 16
+              },
+              "replacement": "Unknown"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "cddadd3b_b9c2b67c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-13T15:27:58Z",
+      "side": 1,
+      "message": "Common typo found: \"Unkown\" -- should it be \"Unknown\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 978,
+        "startChar": 10,
+        "endLine": 978,
+        "endChar": 16
+      },
+      "revId": "12ade916ef19eff07d26cb03f3775cac8701303d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
