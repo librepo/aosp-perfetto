@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8069530_cd1c0004",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "\u003e 1) this doesn\u0027t work as advertised: only Call() can cause this state transition (and that in general looks weird).\n\nOh right I changed that later. Updating the comment.\n\n\u003e 2) Should kTimedOut even exist as written if it\u0027s currently meaning the \"status of the process\"? Call and Wait both return their own bools at this patch set.\n\nThe thing is: after i SIGKILL due to timeout, I need to choose a state. The only alternative would kKilledBySignal. TBH not too attached to this state, would be fine for me given that there\u0027s the boolean.\nSwitched to that.",
+      "parentUuid": "6e7d9630_39552290",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 73
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5afdb32_e654ce27",
         "filename": "include/perfetto/ext/base/subprocess.h",
         "patchSetId": 14
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e2242043_1d2ce237",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5afdb32_e654ce27",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5255df42_ddcdb732",
         "filename": "include/perfetto/ext/base/subprocess.h",
         "patchSetId": 14
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-13T20:00:19Z",
       "side": 1,
       "message": "From the perspective of the user of this class, this is more of a \"kBuffered\", as they can only recover a vector\u003cchar\u003e of the output. The fact that this is backed by pipes is an implementation detail.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a79b301_dc2a9523",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Fair. I was mostly thinking to python\u0027s subprocess::PIPE when I did this (but there it gives also control of the pipe, agreed).",
+      "parentUuid": "5255df42_ddcdb732",
       "range": {
         "startLine": 93,
         "startChar": 4,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1b7b9b36_3167feb7",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccc10a3_022272f9",
+      "range": {
+        "startLine": 100,
+        "startChar": 29,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9593a07a_f141855b",
         "filename": "include/perfetto/ext/base/subprocess.h",
         "patchSetId": 14
@@ -105,6 +201,30 @@
       "writtenOn": "2020-03-13T20:00:19Z",
       "side": 1,
       "message": "either mark both noexcept, or neither?",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 38
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b61dbac_82c02100",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "this is the pattern we used anywhere else. Don\u0027t ask my too much why, we inherited from chromium. \nI know it all boils down to the fact that if a class that is both copyable and movable is used in a  std::vector, std::Vector will prefer the copy assignment rather than move unless it\u0027s noexcept.",
+      "parentUuid": "9593a07a_f141855b",
       "range": {
         "startLine": 133,
         "startChar": 2,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "4c2bb953_35eac322",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "hmm not sure I agree with this.\nIf you have a Subprocess class with a Wait() method, what do you expect that to do?\nany subprocess class I\u0027ve seen has a \"wait\" method: (python,  google3, ava.lang.Process)",
+      "parentUuid": "3a4255e0_952db8b8",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 11
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a09811a_5600aa36",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -151,6 +295,30 @@
       "writtenOn": "2020-03-13T20:00:19Z",
       "side": 1,
       "message": "resolved?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e710530_7a012575",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Yes. Done.",
+      "parentUuid": "4a09811a_5600aa36",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "11dc5339_cd572955",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "fair enough, removed.",
+      "parentUuid": "a9b11190_3aeb6473",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cab0da1c_df38c5d8",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "17987859_57724d05",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cab0da1c_df38c5d8",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 11
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb93ba45_859b8893",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -220,6 +436,30 @@
       "writtenOn": "2020-03-13T20:00:19Z",
       "side": 1,
       "message": "optional: these two blocks could be trivially deduped, but fine to keep copypasted as well.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a7829b_d0f135d0",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "tbh the amount of boilerplate to dedupe them it\u0027s imho not worth it.",
+      "parentUuid": "eb93ba45_859b8893",
       "range": {
         "startLine": 86,
         "startChar": 1,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "4c467d03_6ede453d",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "yeah it\u0027s really habits from chrome\u0027s times.\nDreaming for a time where std::functions are movable.Removed.",
+      "parentUuid": "cac53fb6_da6642e1",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1369502b_7c4bf835",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -266,6 +530,30 @@
       "writtenOn": "2020-03-13T20:00:19Z",
       "side": 1,
       "message": "this is very awkward to read, as it\u0027s trying to reverse the above ternary back to the initial condition (args-\u003eenv.empty()).\n\nHow about:\n  if (strchr(args-\u003ecmd, \u0027/\u0027)) {\n    char** env \u003d args-\u003eenv.empty() ? environ : args-\u003eenv.data();\n    execve(args-\u003ecmd, args-\u003eargv.data(), env);\n  } else {\n    // There is no execvpe() on Mac.\n    if (!args-\u003eenv.empty())\n      die(\"A full path is required for |cmd| when setting |env|\");\n    execvp(args-\u003ecmd, args-\u003eargv.data());\n  }",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4218ecfc_b77f610d",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "1369502b_7c4bf835",
       "range": {
         "startLine": 147,
         "startChar": 8,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "defc8ae5_b5504c9e",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43cb4148_daeb9bff",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b1996e9_94166824",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "50600af4_b57b8eb6",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1996e9_94166824",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3214c21d_fa2e8f46",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -335,6 +671,30 @@
       "writtenOn": "2020-03-13T20:00:19Z",
       "side": 1,
       "message": "is this supposed to say \"AND the process has exited\"?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 31
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd009f8_bee058d0",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Hmm what I mean is: break the loop only after \"all dat ahas been drained\" AND \"process exited\".\nReworded.",
+      "parentUuid": "3214c21d_fa2e8f46",
       "range": {
         "startLine": 293,
         "startChar": 0,
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "86b98311_21abdc94",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ab2b7f_99ae2eb7",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 11
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54b95433_f1b9d35d",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "ce9f5502_51afca0d",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "no particular reason other than the outer Wait() loop will try again anyways",
+      "parentUuid": "54b95433_f1b9d35d",
+      "range": {
+        "startLine": 338,
+        "startChar": 39,
+        "endLine": 338,
+        "endChar": 53
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14874a2f_c6455b32",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -404,6 +812,30 @@
       "writtenOn": "2020-03-13T20:00:19Z",
       "side": 1,
       "message": "why do we prefer to give up instead of retrying here?",
+      "range": {
+        "startLine": 370,
+        "startChar": 41,
+        "endLine": 370,
+        "endChar": 55
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feeb635f_57eb1ed7",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T21:56:51Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "14874a2f_c6455b32",
       "range": {
         "startLine": 370,
         "startChar": 41,
