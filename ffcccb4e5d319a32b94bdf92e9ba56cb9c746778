@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6caf4995_487aba08",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T22:57:45Z",
+      "side": 1,
+      "message": "True, done.",
+      "parentUuid": "28478b2e_55e9f815",
+      "range": {
+        "startLine": 1962,
+        "startChar": 13,
+        "endLine": 1962,
+        "endChar": 25
+      },
+      "revId": "ffcccb4e5d319a32b94bdf92e9ba56cb9c746778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b970b7b0_c5e3dfa7",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-10T13:02:31Z",
       "side": 1,
       "message": "Do we also need to trigger MaybeNotifyAllDataSourcesStarted() here? Everything could\u0027ve started before the consumer started observing.",
+      "range": {
+        "startLine": 2671,
+        "startChar": 2,
+        "endLine": 2671,
+        "endChar": 3
+      },
+      "revId": "ffcccb4e5d319a32b94bdf92e9ba56cb9c746778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882c499c_e2c8a38d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-13T22:57:45Z",
+      "side": 1,
+      "message": "Good Q, not sure what the right behavior should be.\nRight now it has the same problem of window.onload.\nI think I like it more you way, so you can get notified even if you ask late.\nAlso that\u0027s consistent wit the behavior of the other observable.",
+      "parentUuid": "b970b7b0_c5e3dfa7",
       "range": {
         "startLine": 2671,
         "startChar": 2,
