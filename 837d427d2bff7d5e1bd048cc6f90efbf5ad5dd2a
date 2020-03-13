@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001960313",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1254588?revision\u003d13",
+      "fixSuggestions": [
+        {
+          "fixId": "3cf757e0_deb94304",
+          "description": "Change to \"include/perfetto/ext/base/subprocess.h\"",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/base/subprocess.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 31,
+                "endLine": 49,
+                "endChar": 39
+              },
+              "replacement": "process"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "685abf50_80d3a555",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-13T13:05:28Z",
+      "side": 1,
+      "message": "Common typo found: \"processs\" -- should it be \"process\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "837d427d2bff7d5e1bd048cc6f90efbf5ad5dd2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
