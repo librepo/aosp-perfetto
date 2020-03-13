@@ -24,9 +24,22 @@ export interface Config {
 export interface Data extends TrackData {
   // Slices are stored in a columnar fashion. All fields have the same length.
   strings: string[];
+  // These arrays are length N where N is the number of slices.
   sliceIds: Float64Array;
   starts: Float64Array;
   ends: Float64Array;
   depths: Uint16Array;
-  titles: Uint16Array;      // Index in |strings|.
+  titles: Uint16Array;  // Index into strings.
+
+  // Start offset into into summary columns or -1 if not summarised.
+  summarizedOffset: Int16Array;
+  // Number of summary data points for this slice.
+  summarizedSize: Uint16Array;
+
+  // These arrays are length S where S is number of groups * the items in
+  // each group.
+  summaryNameId: Uint16Array;    // Index into strings for the breakdown part.
+  summaryPercent: Float64Array;  // Percent for given breakdown part.
+  // Each group is sorted by percent so this doesn't need to be done
+  // on the front end each time.
 }
