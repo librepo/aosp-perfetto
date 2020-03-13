@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d949f64_12890b32",
+        "filename": "docs/recording-traces.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-13T14:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d906bd0_6d6df916",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "ba731006a489342d283f93eb7218656a18e58d2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37208ca4_e38fbb78",
         "filename": "docs/recording-traces.md",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "ba731006a489342d283f93eb7218656a18e58d2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c9cf23_cda6c660",
+        "filename": "docs/recording-traces.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-13T14:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37208ca4_e38fbb78",
+      "revId": "ba731006a489342d283f93eb7218656a18e58d2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
