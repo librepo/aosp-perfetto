@@ -460,10 +460,10 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   if (gzip_utils::IsGzipSupported())
     context_.gzip_trace_parser.reset(new GzipTraceParser(&context_));
 
-#if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
-  context_.json_trace_tokenizer.reset(new JsonTraceTokenizer(&context_));
-  context_.json_trace_parser.reset(new JsonTraceParser(&context_));
-#endif
+  if (json_utils::IsJsonSupported()) {
+    context_.json_trace_tokenizer.reset(new JsonTraceTokenizer(&context_));
+    context_.json_trace_parser.reset(new JsonTraceParser(&context_));
+  }
 
   RegisterAdditionalModules(&context_);
 

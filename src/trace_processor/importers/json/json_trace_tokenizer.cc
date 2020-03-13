@@ -25,8 +25,8 @@
 
 #include "perfetto/ext/base/string_utils.h"
 
-#include "src/trace_processor/importers/json/json_trace_utils.h"
 #include "src/trace_processor/importers/json/json_tracker.h"
+#include "src/trace_processor/importers/json/json_utils.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/trace_sorter.h"
@@ -284,10 +284,10 @@ util::Status JsonTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
   // correctly if it is at the beginning of the file.
   const base::StringView view(buf, size);
   if (view.find("\"displayTimeUnit\":\"ns\"") != base::StringView::npos) {
-    json_tracker->SetTimeUnit(json::TimeUnit::kNs);
+    json_tracker->SetTimeUnit(json_utils::TimeUnit::kNs);
   } else if (view.find("\"displayTimeUnit\":\"ms\"") !=
              base::StringView::npos) {
-    json_tracker->SetTimeUnit(json::TimeUnit::kMs);
+    json_tracker->SetTimeUnit(json_utils::TimeUnit::kMs);
   }
 
   if (offset_ == 0) {
