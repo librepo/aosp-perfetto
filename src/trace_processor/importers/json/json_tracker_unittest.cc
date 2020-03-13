@@ -26,7 +26,7 @@ namespace {
 
 TEST(JsonTrackerTest, Ns) {
   JsonTracker tracker(nullptr);
-  tracker.SetTimeUnit(json::TimeUnit::kNs);
+  tracker.SetTimeUnit(json_utils::TimeUnit::kNs);
   ASSERT_EQ(tracker.CoerceToTs(Json::Value(42)).value_or(-1), 42);
 }
 

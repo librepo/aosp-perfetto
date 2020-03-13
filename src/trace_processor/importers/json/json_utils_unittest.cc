@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/importers/json/json_trace_utils.h"
+#include "src/trace_processor/importers/json/json_utils.h"
 
 #include <json/value.h>
 
@@ -22,7 +22,7 @@
 
 namespace perfetto {
 namespace trace_processor {
-namespace json {
+namespace json_utils {
 namespace {
 
 TEST(JsonTraceUtilsTest, CoerceToUint32) {
@@ -55,6 +55,6 @@ TEST(JsonTraceUtilsTest, CoerceToTs) {
 }
 
 }  // namespace
-}  // namespace json
+}  // namespace json_utils
 }  // namespace trace_processor
 }  // namespace perfetto

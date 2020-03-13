@@ -18,7 +18,7 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_JSON_JSON_TRACKER_H_
 
 #include "src/trace_processor/destructible.h"
-#include "src/trace_processor/importers/json/json_trace_utils.h"
+#include "src/trace_processor/importers/json/json_utils.h"
 #include "src/trace_processor/trace_processor_context.h"
 
 namespace Json {
@@ -42,14 +42,14 @@ class JsonTracker : public Destructible {
     return static_cast<JsonTracker*>(context->json_tracker.get());
   }
 
-  void SetTimeUnit(json::TimeUnit time_unit) { time_unit_ = time_unit; }
+  void SetTimeUnit(json_utils::TimeUnit time_unit) { time_unit_ = time_unit; }
 
   base::Optional<int64_t> CoerceToTs(const Json::Value& value) {
-    return json::CoerceToTs(time_unit_, value);
+    return json_utils::CoerceToTs(time_unit_, value);
   }
 
  private:
-  json::TimeUnit time_unit_ = json::TimeUnit::kUs;
+  json_utils::TimeUnit time_unit_ = json_utils::TimeUnit::kUs;
 };
 
 }  // namespace trace_processor
