@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f180de86_9517bde4",
+        "filename": "ui/src/tracks/chrome_slices/common.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-13T14:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09cd237_fab4006c",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "68b7526551f5d20fa25ac9e599dbc3fa8fa5bbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79af23f5_123f361c",
         "filename": "ui/src/tracks/chrome_slices/controller.ts",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "68b7526551f5d20fa25ac9e599dbc3fa8fa5bbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa52e7be_dcbf84e7",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-13T14:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79af23f5_123f361c",
+      "revId": "68b7526551f5d20fa25ac9e599dbc3fa8fa5bbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "68b7526551f5d20fa25ac9e599dbc3fa8fa5bbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288e0ee4_16d559f7",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-13T14:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174a135c_2262ad53",
+      "range": {
+        "startLine": 168,
+        "startChar": 50,
+        "endLine": 168,
+        "endChar": 66
+      },
+      "revId": "68b7526551f5d20fa25ac9e599dbc3fa8fa5bbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
