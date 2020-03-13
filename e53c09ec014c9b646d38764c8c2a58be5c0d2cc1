@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e7d9630_39552290",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "1) this doesn\u0027t work as advertised: only Call() can cause this state transition (and that in general looks weird).\n2) Should kTimedOut even exist as written if it\u0027s currently meaning the \"status of the process\"? Call and Wait both return their own bools at this patch set.",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 73
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5afdb32_e654ce27",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "kKilledBySignal? Otherwise this might suggest that the process is in the state of \"being signalled\".",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5255df42_ddcdb732",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "From the perspective of the user of this class, this is more of a \"kBuffered\", as they can only recover a vector\u003cchar\u003e of the output. The fact that this is backed by pipes is an implementation detail.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccc10a3_022272f9",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "\"exec_argv\" / \"exec_cmd\" / other, I think this is quite ambiguous wrt \"entrypoint\" atm (especially at the callsites).",
+      "range": {
+        "startLine": 100,
+        "startChar": 29,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9593a07a_f141855b",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "either mark both noexcept, or neither?",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 38
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4255e0_952db8b8",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "naming: \"WaitForCompletion\" / \"WaitForTermination\" or similar? Otherwise, it\u0027c unclear as to who\u0027s being asked to wait on what.",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 11
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a09811a_5600aa36",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "resolved?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b11190_3aeb6473",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "naming: \"exec_binary\" or similar? It\u0027s weird that Subprocess::Args has \"cmd\", but it\u0027s different to this \"cmd\".\n\nSeparately, the comment hurts more than it helps - on my first reading, I thought it was trying to say that |cmd| becomes argv[0].",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab0da1c_df38c5d8",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "nit: unnecessary parens",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 11
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb93ba45_859b8893",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "optional: these two blocks could be trivially deduped, but fine to keep copypasted as well.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac53fb6_da6642e1",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "nit: I believe this move does nothing (surely std::function\u0027s operator() isn\u0027t overloaded on rvaluedness?).",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1369502b_7c4bf835",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "this is very awkward to read, as it\u0027s trying to reverse the above ternary back to the initial condition (args-\u003eenv.empty()).\n\nHow about:\n  if (strchr(args-\u003ecmd, \u0027/\u0027)) {\n    char** env \u003d args-\u003eenv.empty() ? environ : args-\u003eenv.data();\n    execve(args-\u003ecmd, args-\u003eargv.data(), env);\n  } else {\n    // There is no execvpe() on Mac.\n    if (!args-\u003eenv.empty())\n      die(\"A full path is required for |cmd| when setting |env|\");\n    execvp(args-\u003ecmd, args-\u003eargv.data());\n  }",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43cb4148_daeb9bff",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "suggestion (or a ternary for argv0, followed by an indexed 1..sz loop):\n\n  if (!args.cmd.empty()) {\n    proc_args.cmd \u003d args.cmd[0].c_str();\n    \n    for (const std::string\u0026 arg : args.cmd)\n      proc_args.argv.push_back(const_cast\u003cchar*\u003e(arg.c_str()));\n    proc_args.argv.push_back(nullptr);\n\n    if (!args.argv0_override.empty())\n      proc_args.argv[0] \u003d const_cast\u003cchar*\u003e(args.argv0_override.c_str());\n  }",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1996e9_94166824",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "nit: PERFETTO_FATAL?",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3214c21d_fa2e8f46",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "is this supposed to say \"AND the process has exited\"?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 31
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6ab2b7f_99ae2eb7",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "KillAndWaitForTermination not applicable?",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 11
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b95433_f1b9d35d",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "why do we prefer to give up instead of retry on this read?",
+      "range": {
+        "startLine": 338,
+        "startChar": 39,
+        "endLine": 338,
+        "endChar": 53
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14874a2f_c6455b32",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-13T20:00:19Z",
+      "side": 1,
+      "message": "why do we prefer to give up instead of retrying here?",
+      "range": {
+        "startLine": 370,
+        "startChar": 41,
+        "endLine": 370,
+        "endChar": 55
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
