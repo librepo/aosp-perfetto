@@ -24,6 +24,7 @@
 
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/subprocess.h"
 #include "perfetto/ext/base/utils.h"
 
 #include <elf.h>
@@ -38,27 +39,6 @@ namespace perfetto {
 namespace profiling {
 
 namespace {
-
-std::vector<std::string> GetLines(FILE* f) {
-  std::vector<std::string> lines;
-  size_t n = 0;
-  char* line = nullptr;
-  ssize_t rd = 0;
-  do {
-    rd = getline(&line, &n, f);
-    // Do not read empty line that terminates the output.
-    if (rd > 1) {
-      // Remove newline character.
-      PERFETTO_DCHECK(line[rd - 1] == '\n');
-      line[rd - 1] = '\0';
-      lines.emplace_back(line);
-    }
-    free(line);
-    line = nullptr;
-    n = 0;
-  } while (rd > 1);
-  return lines;
-}
 
 struct Elf32 {
   using Ehdr = Elf32_Ehdr;
@@ -156,20 +136,6 @@ class ScopedMmap {
   size_t length_;
   void* ptr_;
 };
-
-bool ParseLine(std::string line, std::string* file_name, uint32_t* line_no) {
-  base::StringSplitter sp(std::move(line), ':');
-  if (!sp.Next())
-    return false;
-  *file_name = sp.cur_token();
-  if (!sp.Next())
-    return false;
-  char* endptr;
-  auto parsed_line_no = strtoll(sp.cur_token(), &endptr, 10);
-  if (parsed_line_no >= 0)
-    *line_no = static_cast<uint32_t>(parsed_line_no);
-  return *endptr == '\0' && parsed_line_no >= 0;
-}
 
 std::string SplitBuildID(const std::string& hex_build_id) {
   if (hex_build_id.size() < 3) {
@@ -313,78 +279,6 @@ base::Optional<std::string> LocalBinaryFinder::FindBinaryInRoot(
   return base::nullopt;
 }
 
-Subprocess::Subprocess(const std::string& file, std::vector<std::string> args)
-    : input_pipe_(base::Pipe::Create(base::Pipe::kBothBlock)),
-      output_pipe_(base::Pipe::Create(base::Pipe::kBothBlock)) {
-  std::vector<char*> c_str_args(args.size() + 1, nullptr);
-  for (std::string& arg : args)
-    c_str_args.push_back(&(arg[0]));
-
-  if ((pid_ = fork()) == 0) {
-    // Child
-    PERFETTO_CHECK(dup2(*input_pipe_.rd, STDIN_FILENO) != -1);
-    PERFETTO_CHECK(dup2(*output_pipe_.wr, STDOUT_FILENO) != -1);
-    input_pipe_.wr.reset();
-    output_pipe_.rd.reset();
-    if (execvp(file.c_str(), &(c_str_args[0])) == -1)
-      PERFETTO_FATAL("Failed to exec %s", file.c_str());
-  }
-  PERFETTO_CHECK(pid_ != -1);
-  input_pipe_.rd.reset();
-  output_pipe_.wr.reset();
-}
-
-Subprocess::~Subprocess() {
-  if (pid_ != -1) {
-    kill(pid_, SIGKILL);
-    int wstatus;
-    PERFETTO_EINTR(waitpid(pid_, &wstatus, 0));
-  }
-}
-
-LLVMSymbolizerProcess::LLVMSymbolizerProcess()
-    : subprocess_("llvm-symbolizer", {"llvm-symbolizer"}),
-      read_file_(fdopen(subprocess_.read_fd(), "r")) {}
-
-std::vector<SymbolizedFrame> LLVMSymbolizerProcess::Symbolize(
-    const std::string& binary,
-    uint64_t address) {
-  std::vector<SymbolizedFrame> result;
-
-  if (PERFETTO_EINTR(dprintf(subprocess_.write_fd(), "%s 0x%" PRIx64 "\n",
-                             binary.c_str(), address)) < 0) {
-    PERFETTO_ELOG("Failed to write to llvm-symbolizer.");
-    return result;
-  }
-  auto lines = GetLines(read_file_);
-  // llvm-symbolizer writes out records in the form of
-  // Foo(Bar*)
-  // foo.cc:123
-  // This is why we should always get a multiple of two number of lines.
-  PERFETTO_DCHECK(lines.size() % 2 == 0);
-  result.resize(lines.size() / 2);
-  for (size_t i = 0; i < lines.size(); ++i) {
-    SymbolizedFrame& cur = result[i / 2];
-    if (i % 2 == 0) {
-      cur.function_name = lines[i];
-    } else {
-      if (!ParseLine(lines[i], &cur.file_name, &cur.line)) {
-        PERFETTO_ELOG("Failed to parse llvm-symbolizer line: %s",
-                      lines[i].c_str());
-        cur.file_name = "";
-        cur.line = 0;
-      }
-    }
-  }
-
-  for (auto it = result.begin(); it != result.end();) {
-    if (it->function_name == "??")
-      it = result.erase(it);
-    else
-      ++it;
-  }
-  return result;
-}
 std::vector<std::vector<SymbolizedFrame>> LocalSymbolizer::Symbolize(
     const std::string& mapping_name,
     const std::string& build_id,
@@ -393,11 +287,76 @@ std::vector<std::vector<SymbolizedFrame>> LocalSymbolizer::Symbolize(
       finder_.FindBinary(mapping_name, build_id);
   if (!binary)
     return {};
-  std::vector<std::vector<SymbolizedFrame>> result;
-  result.reserve(addresses.size());
-  for (uint64_t address : addresses)
-    result.emplace_back(llvm_symbolizer_.Symbolize(*binary, address));
-  return result;
+
+  base::Subprocess symbolizer({"llvm-symbolizer"});
+  symbolizer.args.stdout_mode = base::Subprocess::kBuffer;
+  // Prepare stdin batch.
+  for (uint64_t address : addresses) {
+    char addr[32];
+    snprintf(addr, sizeof(addr), " 0x%" PRIx64 "\n", address);
+    symbolizer.args.input += *binary + addr;
+  }
+  if (!symbolizer.Call())
+    PERFETTO_ELOG("llvm-symbolizer failed (%d)", symbolizer.returncode());
+
+  // Process symbolizer output. Emit one vector for each address.
+  std::vector<std::vector<SymbolizedFrame>> results;
+
+  bool start_new_addr = true;
+  bool line_is_function_name = true;
+
+  std::string output = std::move(symbolizer.output());
+
+  for (size_t cur = 0; cur < output.size();) {
+    size_t eol = output.find('\n', cur);
+    if (eol == std::string::npos)
+      break;
+    std::string line = output.substr(cur, eol - cur);
+    cur = eol + 1;
+    // llvm-symbolizer writes out records in the form of
+    // FirstSymbol()
+    // one.cc:123
+    // FirstSymbolInlined()
+    // one.h:123
+    // (\n)
+    // SecondSymbol()
+    // second_symbol.cc:123
+    if (line == "") {
+      // \n marker that denotes end of symbols for the address.
+      start_new_addr = true;
+      line_is_function_name = true;
+      continue;
+    }
+
+    // Create a new vector<SymbolizedFrame> for the current address.
+    if (start_new_addr) {
+      start_new_addr = false;
+      results.emplace_back();
+    }
+    std::vector<SymbolizedFrame>& syms_for_cur_addr = results.back();
+    if (line_is_function_name) {
+      line_is_function_name = false;
+      syms_for_cur_addr.emplace_back();
+      syms_for_cur_addr.back().function_name = std::move(line);
+    } else {
+      line_is_function_name = true;
+      base::StringSplitter tokens(line, ':');
+      SymbolizedFrame& cur_sym = syms_for_cur_addr.back();
+      if (tokens.Next())
+        cur_sym.file_name = tokens.cur_token();
+      if (tokens.Next()) {
+        auto line_optional = base::CStringToUInt32(tokens.cur_token());
+        cur_sym.line = line_optional ? *line_optional : 0;
+        if (!line_optional) {
+          PERFETTO_ELOG("Failed to parse llvm-symbolizer line %s",
+                        line.c_str());
+        }
+      }
+      if (cur_sym.function_name == "??")
+        syms_for_cur_addr.pop_back();
+    }
+  }  // for (lines)
+  return results;
 }
 
 LocalSymbolizer::~LocalSymbolizer() = default;
