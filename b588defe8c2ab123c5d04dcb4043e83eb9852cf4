@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001971423",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1258385?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "5c2e033d_a1ca7cce",
+          "description": "Change to \"protos/perfetto/ipc/consumer_port.proto\"",
+          "replacements": [
+            {
+              "path": "protos/perfetto/ipc/consumer_port.proto",
+              "range": {
+                "startLine": 112,
+                "startChar": 22,
+                "endLine": 112,
+                "endChar": 33
+              },
+              "replacement": "compatibility"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ff3d3728_1c47af60",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-14T00:50:03Z",
+      "side": 1,
+      "message": "Common typo found: \"compability\" -- should it be \"compatibility\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 33
+      },
+      "revId": "b588defe8c2ab123c5d04dcb4043e83eb9852cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001971423",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1258385?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "f14e4bce_4181957d",
+          "description": "Change to \"src/tracing/ipc/consumer/consumer_ipc_client_impl.cc\"",
+          "replacements": [
+            {
+              "path": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+              "range": {
+                "startLine": 367,
+                "startChar": 58,
+                "endLine": 367,
+                "endChar": 65
+              },
+              "replacement": "version"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "45a35323_0be8de1e",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-14T00:50:03Z",
+      "side": 1,
+      "message": "Common typo found: \"verison\" -- should it be \"version\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 367,
+        "startChar": 58,
+        "endLine": 367,
+        "endChar": 65
+      },
+      "revId": "b588defe8c2ab123c5d04dcb4043e83eb9852cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
