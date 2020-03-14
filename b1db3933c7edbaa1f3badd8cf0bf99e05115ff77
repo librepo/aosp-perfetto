@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad38d11a_230c898d",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T01:48:10Z",
+      "side": 1,
+      "message": "This pattern could be a bit surprising to the caller. Imagine you set kDevNull, but then asynchronous writes show up in your stderr.\nAt the same time, I think the only realistic failures here are the execs. Maybe I would consider not logging at all (just exiting).",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "b1db3933c7edbaa1f3badd8cf0bf99e05115ff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4a2acc_46ec15b9",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T01:48:10Z",
+      "side": 1,
+      "message": "It\u0027s a little bit subtle how this ends up working in kInherit/kDevNull (reliant on the child process to close it as part of the generic close-nonretained-fds loop). Consider clarifying that the unconditional pipe is not an oversight in a comment.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 64
+      },
+      "revId": "b1db3933c7edbaa1f3badd8cf0bf99e05115ff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d611c0_8dd70ea5",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T01:48:10Z",
+      "side": 1,
+      "message": "nit: waitpid",
+      "range": {
+        "startLine": 217,
+        "startChar": 50,
+        "endLine": 217,
+        "endChar": 56
+      },
+      "revId": "b1db3933c7edbaa1f3badd8cf0bf99e05115ff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b036118_4e34b2d0",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T01:48:10Z",
+      "side": 1,
+      "message": "I believe this should be removed. Looks like it was intended to be a comment on |Wait|, but that one already has an up-to-date comment in the header.\n\nIf this is specifically about poll(-1 / 0 / \u003e0), then please change the arg name, and reword the \"-1\" case, as I can\u0027t follow the \"no timeout\" clause.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 64
+      },
+      "revId": "b1db3933c7edbaa1f3badd8cf0bf99e05115ff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8dcc879_ba7c0fb6",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T01:48:10Z",
+      "side": 1,
+      "message": "PERFETTO_FATAL otherwise for completeness?",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 3
+      },
+      "revId": "b1db3933c7edbaa1f3badd8cf0bf99e05115ff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec16c9ea_7df01fac",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T01:48:10Z",
+      "side": 1,
+      "message": "optional: could inline at this point (1 usage immediately below)",
+      "range": {
+        "startLine": 399,
+        "startChar": 5,
+        "endLine": 399,
+        "endChar": 31
+      },
+      "revId": "b1db3933c7edbaa1f3badd8cf0bf99e05115ff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
