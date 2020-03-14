@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bb532c2_a38c4e85",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T02:40:11Z",
+      "side": 1,
+      "message": "non-actionable: this is a slight change in behaviour (no longer asserting that the child is still alive at this point), but that\u0027s fine for these tests. In other words, fine to keep as is.",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 36
+      },
+      "revId": "7cbdad96c4eefa2f9ad46a2f21e08ab2300cad63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1ac73b3_ecbc9d2f",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T02:40:11Z",
+      "side": 1,
+      "message": "\"We can\u0027t run the subprocess too early\"? The fork itself is not the subject here.",
+      "range": {
+        "startLine": 135,
+        "startChar": 10,
+        "endLine": 135,
+        "endChar": 36
+      },
+      "revId": "7cbdad96c4eefa2f9ad46a2f21e08ab2300cad63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9082fc1_40f5d3b2",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T02:40:11Z",
+      "side": 1,
+      "message": "would be less awkward with an indefinite loop + break?",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 33
+      },
+      "revId": "7cbdad96c4eefa2f9ad46a2f21e08ab2300cad63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8644ba9_c6be96d0",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-14T02:40:11Z",
+      "side": 1,
+      "message": "PERFETTO_EINTR around close",
+      "range": {
+        "startLine": 152,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 26
+      },
+      "revId": "7cbdad96c4eefa2f9ad46a2f21e08ab2300cad63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
