@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30773a7f_eaef9cd9",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-16T14:51:01Z",
+      "side": 1,
+      "message": "I think this part of the test is actually important: this should always fails if the target crashes.",
+      "parentUuid": "1bb532c2_a38c4e85",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 36
+      },
+      "revId": "7cbdad96c4eefa2f9ad46a2f21e08ab2300cad63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1ac73b3_ecbc9d2f",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 11
