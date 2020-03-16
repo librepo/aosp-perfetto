@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b974ea0d_9572f53f",
+        "filename": "src/profiling/perf/event_config_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-16T14:49:21Z",
+      "side": 1,
+      "message": "nit kTimeoutMs \u003d 300?",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 12
+      },
+      "revId": "36c65511f689298ae46dee5b6e56e6ccda32d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
