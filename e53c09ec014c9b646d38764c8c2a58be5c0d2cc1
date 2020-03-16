@@ -309,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "d3100421_fa8559b3",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-16T16:27:43Z",
+      "side": 1,
+      "message": "What I was trying to say is that \"noexcept only on ctor and not operator\u003d\" is what I saw in chromium (andd that I think we\u0027ve been using consistently in our codebase):\nhttps://cs.chromium.org/search/?q\u003d%26%26.*noexcept;%5Cn.*operator+f:base+pcre:yes\u0026p\u003d1\u0026sq\u003dpackage:chromium\u0026type\u003dcs\n\nAlso IIRC I\u0027ve seen  noexcept on operator\u003d fails on some compiler (something something doesn\u0027t match the implicit operator signature)",
+      "parentUuid": "654e3a47_add6386e",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 38
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a4255e0_952db8b8",
         "filename": "include/perfetto/ext/base/subprocess.h",
         "patchSetId": 14
@@ -947,6 +971,30 @@
     },
     {
       "key": {
+        "uuid": "496a6295_6d30198d",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-16T16:27:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e47566_049d18b5",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 31
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ab2b7f_99ae2eb7",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 14
@@ -1077,6 +1125,30 @@
       "side": 1,
       "message": "it\u0027s slightly easier to reason locally than about the other poll loop, but not insisting.",
       "parentUuid": "ce9f5502_51afca0d",
+      "range": {
+        "startLine": 338,
+        "startChar": 39,
+        "endLine": 338,
+        "endChar": 53
+      },
+      "revId": "e53c09ec014c9b646d38764c8c2a58be5c0d2cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99dee98_e33d23d8",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-16T16:27:43Z",
+      "side": 1,
+      "message": "ok changed to PERFETTO_EINTR",
+      "parentUuid": "804c0b6d_908197bc",
       "range": {
         "startLine": 338,
         "startChar": 39,
