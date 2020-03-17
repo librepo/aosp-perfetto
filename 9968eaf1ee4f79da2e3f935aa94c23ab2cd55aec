@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea8a0b8a_f2a82a33",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-17T20:06:04Z",
+      "side": 1,
+      "message": "fair enough, also i remembered I can just use base::OpenFile in scopedfile.h",
+      "parentUuid": "755cff57_65ce13dd",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 1
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "292a4b6a_d6d4326a",
         "filename": "src/base/test/utils.cc",
         "patchSetId": 16
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-17T15:23:06Z",
       "side": 1,
       "message": "I\u0027m not familiar with _NSGetExecutablePath, but the manpage suggests it returns a path inclusive of the filename? Do you also need to do the equivalent of dirname() here?\n\n(I presume you\u0027ve tested that it works on the macbook, but maybe it\u0027s hitting the fallback path in the caller?)",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c92a87e_0bc01ec2",
+        "filename": "src/base/test/utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-17T20:06:04Z",
+      "side": 1,
+      "message": "err... as usually happens  I reshuffled several things and broke this in spectacular ways.\nFixed now, thanks for catching this.",
+      "parentUuid": "292a4b6a_d6d4326a",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b4ddc5a4_74f06316",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-17T20:06:04Z",
+      "side": 1,
+      "message": "No, it just didn\u0027t match my waitpid search because this is \"waitid\"",
+      "parentUuid": "e4bc835b_2a4aec22",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 848,
+        "endChar": 75
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3286517e_fd32a750",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 16
@@ -82,6 +154,30 @@
       "writtenOn": "2020-03-17T15:23:06Z",
       "side": 1,
       "message": "this doesn\u0027t have to be retained, since it\u0027s only used in the entrypoint (and actually should be already closed at the time of exec), right?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 58
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb46078_42ca88a0",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-17T20:06:04Z",
+      "side": 1,
+      "message": "I had to change Subprocess (See later patchsets in parent cls).\nThe fds need to be closed before the entrypoint, otherwise the forked pipes + wait-for-signalling cause the test to hang. what happens is the following:\n- the tests pre-forks all the process needed, to avoid forking later after threads are created\n- two processes (perfetto and trigger_perfetto) are created\n- the 2nd process ends up getting a copy of the 1st stdin pipe\n- the 1st process invocation never sees the stdin EOF and hangs, stalling the test.",
+      "parentUuid": "3286517e_fd32a750",
       "range": {
         "startLine": 150,
         "startChar": 0,
