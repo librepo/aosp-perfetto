@@ -99,5 +99,14 @@ bool FlushFile(int fd) {
 #endif
 }
 
+bool FileExists(const std::string& path) {
+  FILE* f = fopen(path.c_str(), "r");
+  if (f) {
+    fclose(f);
+    return true;
+  }
+  return false;
+}
+
 }  // namespace base
 }  // namespace perfetto
