@@ -187,6 +187,30 @@
       "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee31726_6df6bb3e",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-17T20:52:10Z",
+      "side": 1,
+      "message": "got it, thanks for the explanation.",
+      "parentUuid": "2eb46078_42ca88a0",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 58
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
