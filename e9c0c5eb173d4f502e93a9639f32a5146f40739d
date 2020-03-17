@@ -22,6 +22,30 @@
       "revId": "e9c0c5eb173d4f502e93a9639f32a5146f40739d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4101bf_aed11431",
+        "filename": "ui/src/tracks/chrome_slices/common.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-17T22:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4634c5d_1f022790",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "e9c0c5eb173d4f502e93a9639f32a5146f40739d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
