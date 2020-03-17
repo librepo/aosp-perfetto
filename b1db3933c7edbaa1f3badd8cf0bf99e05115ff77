@@ -46,6 +46,30 @@
       "revId": "b1db3933c7edbaa1f3badd8cf0bf99e05115ff77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07afdeeb_f9d23dd3",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-17T15:23:06Z",
+      "side": 0,
+      "message": "(spoke directly, most comments I had pending here were resolved)\n\nThere\u0027s still, I believe, value to add \"exit if the parent has already died\" statement after the prctl, to avoid the cases where the parent dies before the child has prctl\u0027d.",
+      "parentUuid": "90def9bc_1a887163",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 11
+      },
+      "revId": "b1db3933c7edbaa1f3badd8cf0bf99e05115ff77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

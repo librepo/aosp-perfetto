@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "755cff57_65ce13dd",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-17T15:23:06Z",
+      "side": 1,
+      "message": "Somewhat against this being in base.\n\nThis primitive is useful in very rare circumstances - where you want to check that a file is openable for reading, but NOT act on it. Otherwise, you\u0027re opening yourself to TOCTTOU issues (and presumably you need to handle the open() failing anyway).\n\nAlso, with an appropriate ScopedResource use, this is effectively wrapping ~2 lines of code.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 1
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292a4b6a_d6d4326a",
+        "filename": "src/base/test/utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-17T15:23:06Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with _NSGetExecutablePath, but the manpage suggests it returns a path inclusive of the filename? Do you also need to do the equivalent of dirname() here?\n\n(I presume you\u0027ve tested that it works on the macbook, but maybe it\u0027s hitting the fallback path in the caller?)",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4bc835b_2a4aec22",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-17T15:23:06Z",
+      "side": 1,
+      "message": "was this kept as-is on purpose?",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 848,
+        "endChar": 75
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3286517e_fd32a750",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-17T15:23:06Z",
+      "side": 1,
+      "message": "this doesn\u0027t have to be retained, since it\u0027s only used in the entrypoint (and actually should be already closed at the time of exec), right?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 58
+      },
+      "revId": "9968eaf1ee4f79da2e3f935aa94c23ab2cd55aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
