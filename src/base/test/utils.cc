@@ -27,12 +27,14 @@
     PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
 #include <limits.h>
 #include <unistd.h>
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
+#include <mach-o/dyld.h>
 #endif
 
 namespace perfetto {
 namespace base {
 
-std::string GetTestDataPath(const std::string& path) {
+std::string GetCurExecutableDir() {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
@@ -43,15 +45,25 @@ std::string GetTestDataPath(const std::string& path) {
   buf[bytes] = 0;
   std::string self_path = std::string(buf);
   // Cut binary name.
-  self_path = self_path.substr(0, self_path.find_last_of("/"));
+  return self_path.substr(0, self_path.find_last_of("/"));
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_MACOSX)
+  char buf[PATH_MAX];
+  uint32_t size = sizeof(buf);
+  PERFETTO_CHECK(_NSGetExecutablePath(buf, &size) == 0);
+  return std::string(buf);
+#endif
+  PERFETTO_FATAL(
+      "GetCurExecutableDir() not implemented on the current platform");
+}
+
+std::string GetTestDataPath(const std::string& path) {
+  std::string self_path = GetCurExecutableDir();
   std::string full_path = self_path + "/../../" + path;
   if (access(full_path.c_str(), F_OK) == 0)
     return full_path;
   full_path = self_path + "/" + path;
   if (access(full_path.c_str(), F_OK) == 0)
     return full_path;
-#endif
-  // TODO(hjd): Implement on MacOS/Windows
   // Fall back to relative to root dir.
   return path;
 }
