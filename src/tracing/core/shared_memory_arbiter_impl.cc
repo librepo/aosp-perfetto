@@ -19,7 +19,6 @@
 #include <algorithm>
 #include <limits>
 #include <utility>
-
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
@@ -250,10 +249,10 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
     MaybeUnboundBufferID target_buffer,
     PatchList* patch_list) {
   // Note: chunk will be invalid if the call came from SendPatches().
-  base::TaskRunner* task_runner_to_post_callback_on = nullptr;
+  base::TaskRunner* task_runner_to_post_delayed_callback_on = nullptr;
   base::WeakPtr<SharedMemoryArbiterImpl> weak_this;
   {
-    std::lock_guard<std::mutex> scoped_lock(lock_);
+    std::unique_lock<std::mutex> scoped_lock(lock_);
 
     if (!commit_data_req_) {
       commit_data_req_.reset(new CommitDataRequest());
@@ -262,7 +261,7 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       // aren't, we'll flush when |fully_bound_| is updated.
       if (fully_bound_) {
         weak_this = weak_ptr_factory_.GetWeakPtr();
-        task_runner_to_post_callback_on = task_runner_;
+        task_runner_to_post_delayed_callback_on = task_runner_;
       }
     }
 
@@ -309,15 +308,34 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
         patch_list->front().chunk_id == last_chunk_id) {
       last_chunk_req->set_has_more_patches(true);
     }
+
+    // If the buffer is filling up, we don't want to wait for the next delayed
+    // flush to happen. So post a flush for immediate execution.
+    if (fully_bound_ && bytes_pending_commit_ >= shmem_abi_.size() / 2) {
+      weak_this = weak_ptr_factory_.GetWeakPtr();
+      // We shouldn't post tasks while locked.
+      scoped_lock.unlock();
+
+      task_runner_->PostTask([weak_this] {
+        if (weak_this) {
+          weak_this->FlushPendingCommitDataRequests();
+        }
+      });
+      return;
+    }
   }  // scoped_lock(lock_)
 
-  // We shouldn't post tasks while locked. |task_runner_to_post_callback_on|
-  // remains valid after unlocking, because |task_runner_| is never reset.
-  if (task_runner_to_post_callback_on) {
-    task_runner_to_post_callback_on->PostTask([weak_this] {
-      if (weak_this)
-        weak_this->FlushPendingCommitDataRequests();
-    });
+  // We shouldn't post tasks while locked.
+  // |task_runner_to_post_delayed_callback_on| remains valid after unlocking,
+  // because |task_runner_| is never reset.
+  if (task_runner_to_post_delayed_callback_on) {
+    task_runner_to_post_delayed_callback_on->PostDelayedTask(
+        [weak_this] {
+          if (weak_this) {
+            weak_this->FlushPendingCommitDataRequests();
+          }
+        },
+        1000);
   }
 }
 
