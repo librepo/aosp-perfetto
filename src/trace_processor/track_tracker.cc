@@ -306,8 +306,12 @@ base::Optional<TrackId> TrackTracker::GetDescriptorTrack(uint64_t uuid) {
   auto it = resolved_descriptor_tracks_.find(uuid);
   if (it == resolved_descriptor_tracks_.end()) {
     auto reservation_it = reserved_descriptor_tracks_.find(uuid);
-    if (reservation_it == reserved_descriptor_tracks_.end())
-      return base::nullopt;
+    if (reservation_it == reserved_descriptor_tracks_.end()) {
+      tables::TrackTable::Row row;
+      auto id = context_->storage->mutable_track_table()->Insert(row).id;
+      resolved_descriptor_tracks_[uuid] = id;
+      return id;
+    }
     TrackId track_id = ResolveDescriptorTrack(uuid, reservation_it->second);
     resolved_descriptor_tracks_[uuid] = track_id;
     return track_id;
