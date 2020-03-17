@@ -282,29 +282,29 @@ class TrackEventParser::EventImporter {
       base::Optional<TrackId> opt_track_id =
           track_tracker->GetDescriptorTrack(track_uuid_);
       if (!opt_track_id) {
-        return util::ErrStatus("TrackEvent with unknown track_uuid %" PRIu64,
-                               track_uuid_);
-      }
-      track_id_ = *opt_track_id;
-
-      auto thread_track_row =
-          storage_->thread_track_table().id().IndexOf(track_id_);
-      if (thread_track_row) {
-        utid_ = storage_->thread_track_table().utid()[*thread_track_row];
-        upid_ = storage_->thread_table().upid()[*utid_];
+        track_id_ = track_tracker->GetOrCreateDefaultDescriptorTrack();
       } else {
-        auto process_track_row =
-            storage_->process_track_table().id().IndexOf(track_id_);
-        if (process_track_row) {
-          upid_ = storage_->process_track_table().upid()[*process_track_row];
-          if (sequence_state_->state()->pid_and_tid_valid()) {
-            uint32_t pid =
-                static_cast<uint32_t>(sequence_state_->state()->pid());
-            uint32_t tid =
-                static_cast<uint32_t>(sequence_state_->state()->tid());
-            UniqueTid utid_candidate = procs->UpdateThread(tid, pid);
-            if (storage_->thread_table().upid()[utid_candidate] == upid_)
-              legacy_passthrough_utid_ = utid_candidate;
+        track_id_ = *opt_track_id;
+
+        auto thread_track_row =
+            storage_->thread_track_table().id().IndexOf(track_id_);
+        if (thread_track_row) {
+          utid_ = storage_->thread_track_table().utid()[*thread_track_row];
+          upid_ = storage_->thread_table().upid()[*utid_];
+        } else {
+          auto process_track_row =
+              storage_->process_track_table().id().IndexOf(track_id_);
+          if (process_track_row) {
+            upid_ = storage_->process_track_table().upid()[*process_track_row];
+            if (sequence_state_->state()->pid_and_tid_valid()) {
+              uint32_t pid =
+                  static_cast<uint32_t>(sequence_state_->state()->pid());
+              uint32_t tid =
+                  static_cast<uint32_t>(sequence_state_->state()->tid());
+              UniqueTid utid_candidate = procs->UpdateThread(tid, pid);
+              if (storage_->thread_table().upid()[utid_candidate] == upid_)
+                legacy_passthrough_utid_ = utid_candidate;
+            }
           }
         }
       }
