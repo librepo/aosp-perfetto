@@ -26,6 +26,7 @@
 namespace perfetto {
 namespace base {
 
+bool FileExists(const std::string& path);
 bool ReadFileDescriptor(int fd, std::string* out);
 bool ReadFileStream(FILE* f, std::string* out);
 bool ReadFile(const std::string& path, std::string* out);
