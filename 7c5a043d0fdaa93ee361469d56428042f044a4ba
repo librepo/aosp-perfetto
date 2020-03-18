@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "22df2ce1_7e229b00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-18T17:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac54089_150418d7",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "7c5a043d0fdaa93ee361469d56428042f044a4ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f324014_7b0e1472",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7c5a043d0fdaa93ee361469d56428042f044a4ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d115247_694c5650",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-18T17:02:06Z",
+      "side": 1,
+      "message": "Agreed that having a \"metatrace_value\" consruct would be useful. But given the context (internal debugging purposes), imo it\u0027s not a big deal to abuse the counters for now. If this does start to profilerate, we can refactor.",
+      "parentUuid": "0f324014_7b0e1472",
+      "range": {
+        "startLine": 234,
+        "startChar": 6,
+        "endLine": 234,
+        "endChar": 32
+      },
+      "revId": "7c5a043d0fdaa93ee361469d56428042f044a4ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
