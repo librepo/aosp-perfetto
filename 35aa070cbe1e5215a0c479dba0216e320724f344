@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5f343df_aa5a4c1a",
+        "filename": "src/base/test/utils.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-18T08:05:46Z",
+      "side": 1,
+      "message": "nit: \u0027\\0\u0027?",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "35aa070cbe1e5215a0c479dba0216e320724f344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33eb8fe3_31062f59",
+        "filename": "src/base/test/utils.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-18T08:05:46Z",
+      "side": 1,
+      "message": "optional: std::string(buf, size) instead of null-terminating to make it a C-string?",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "35aa070cbe1e5215a0c479dba0216e320724f344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a72ad05_d26aaef3",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-18T08:05:46Z",
+      "side": 1,
+      "message": "nit: constexpr bool kUseSystemBinaries?",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "35aa070cbe1e5215a0c479dba0216e320724f344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08e4df0_d7a4b090",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-18T08:05:46Z",
+      "side": 1,
+      "message": "nit: why not use access(2)?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 63
+      },
+      "revId": "35aa070cbe1e5215a0c479dba0216e320724f344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
