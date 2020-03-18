@@ -282,10 +282,11 @@ class TrackEventParser::EventImporter {
       base::Optional<TrackId> opt_track_id =
           track_tracker->GetDescriptorTrack(track_uuid_);
       if (!opt_track_id) {
-        return util::ErrStatus("TrackEvent with unknown track_uuid %" PRIu64,
-                               track_uuid_);
+        track_id_ = track_tracker->CreateGlobalTrack(track_uuid_,
+                                                     ParseTrackEventName());
+      } else {
+        track_id_ = *opt_track_id;
       }
-      track_id_ = *opt_track_id;
 
       auto thread_track_row =
           storage_->thread_track_table().id().IndexOf(track_id_);
