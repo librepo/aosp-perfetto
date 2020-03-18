@@ -22,6 +22,30 @@
       "revId": "ed5282f6161cbed4148b53038fd2d89a4085ba9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47ccdaa_f1a7b870",
+        "filename": "src/profiling/perf/unwinding.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-03-18T16:52:00Z",
+      "side": 1,
+      "message": "This is a header, where anonymous namespaces are discouraged (it gets weird due to textual inclusion, as you can actually collide on the anonymous namespace contents).\n\nI could\u0027ve moved this all the way into the class, but this seems good enough (can refactor further if we do want to stop leaking it into the overall profiling scope).",
+      "parentUuid": "f92560a4_5f512918",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "ed5282f6161cbed4148b53038fd2d89a4085ba9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
