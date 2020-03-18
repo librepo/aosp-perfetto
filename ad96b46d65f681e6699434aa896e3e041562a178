@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c5d10e6_1da4dcb0",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-18T17:18:56Z",
+      "side": 1,
+      "message": "Can this just become:\n\nif (!opt_track_id) {\n  PERFETTO_DLOG(\"Unknown track %\" PRIu64 \", falling back to a global track\", track_uuid_);\n  track_tracker-\u003eReserveDescriptorChildTrack(track_uuid_, /*parent_uuid\u003d*/0);\n  opt_track_id \u003d track_tracker-\u003eGetDescriptorTrack(track_uuid_);\n}\ntrack_id_ \u003d *opt_track_id;\n..\nif (thread_track_row) {\n} else {\n  ..\n  if (process_track_row) {\n    ..\n  } else {\n    // Thread and process tracks receive their default name from the thread/process.\n    // Other tracks may get their name from the first event on the track\n    // if the name wasn\u0027t provided in the TrackDescriptor.\n    auto tracks \u003d ..;\n    auto track_index \u003d *tracks-\u003eid().IndexOf(track_id_);\n    if (!tracks-\u003ename()[track_index])\n      tracks-\u003emutable_name()-\u003eSet(track_index, name_id_);\n  }\n}\n\nThen, you don\u0027t need to introduce a new method in TrackTracker, and we also set the name for other tracks that have a TrackDescriptor, but no name in descriptor.",
+      "range": {
+        "startLine": 284,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 7
+      },
+      "revId": "ad96b46d65f681e6699434aa896e3e041562a178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fc1f2ba_a59e88d7",
+        "filename": "src/trace_processor/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-18T17:18:56Z",
+      "side": 1,
+      "message": "don\u0027t you need to insert into |resolved_descriptor_tracks_| here too? (doesn\u0027t matter if you can avoid CreateGlobalTrack() entirely :))",
+      "revId": "ad96b46d65f681e6699434aa896e3e041562a178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
