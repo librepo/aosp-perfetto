@@ -179,6 +179,9 @@ class TrackTracker {
   // the sequence identified by |packet_sequence_id|.
   void OnIncrementalStateCleared(uint32_t packet_sequence_id);
 
+  tables::TrackTable::Id CreateGlobalTrack(uint64_t uuid,
+                                           base::StringView name);
+
  private:
   struct GpuTrackTuple {
     StringId track_name;
