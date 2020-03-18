@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dac54089_150418d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-18T08:09:35Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "7c5a043d0fdaa93ee361469d56428042f044a4ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f324014_7b0e1472",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-18T08:09:35Z",
+      "side": 1,
+      "message": "not actionable in this: should we have a way to express PERFETTO_METATRACE_VALUE, so this does not proliferate?\n\nmaybe add a TODO with a tracking bugs to all abuses of  PERFETTO_METATRACE_COUNTER as values?",
+      "range": {
+        "startLine": 234,
+        "startChar": 6,
+        "endLine": 234,
+        "endChar": 32
+      },
+      "revId": "7c5a043d0fdaa93ee361469d56428042f044a4ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
