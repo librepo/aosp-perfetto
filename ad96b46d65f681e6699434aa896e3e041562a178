@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "625b2c7f_daef84ab",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-18T17:25:21Z",
+      "side": 1,
+      "message": "To make the tracks show up under the right process in the old UI, we need something like this for the \"not-a-thread-or-process-track\" case too. i.e. the code above would become:\n\nif (thread_track_row) {\n} else {\n  ..\n  if (process_track_row) {\n    ..\n  } else {\n    // Thread and process tracks receive their default name from the thread/process.\n    // Other tracks may get their name from the first event on the track\n    // if the name wasn\u0027t provided in the TrackDescriptor.\n    auto tracks \u003d ..;\n    auto track_index \u003d *tracks-\u003eid().IndexOf(track_id_);\n    if (!tracks-\u003ename()[track_index])\n      tracks-\u003emutable_name()-\u003eSet(track_index, name_id_);\n\n    if (sequence_state_-\u003estate()-\u003epid_and_tid_valid()) {\n       uint32_t pid \u003d\n           static_cast\u003cuint32_t\u003e(sequence_state_-\u003estate()-\u003epid());\n       uint32_t tid \u003d\n           static_cast\u003cuint32_t\u003e(sequence_state_-\u003estate()-\u003etid());\n       legacy_passthrough_utid_ \u003d procs-\u003eUpdateThread(tid, pid);\n    }\n  }\n}",
+      "range": {
+        "startLine": 301,
+        "startChar": 10,
+        "endLine": 309,
+        "endChar": 11
+      },
+      "revId": "ad96b46d65f681e6699434aa896e3e041562a178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fc1f2ba_a59e88d7",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 4
