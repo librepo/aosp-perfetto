@@ -315,6 +315,15 @@ base::Optional<TrackId> TrackTracker::GetDescriptorTrack(uint64_t uuid) {
   return it->second;
 }
 
+tables::TrackTable::Id TrackTracker::CreateGlobalTrack(uint64_t uuid,
+                                                       StringId name) {
+  DescriptorTrackReservation reservation;
+  auto track_id = ResolveDescriptorTrack(uuid, reservation);
+  auto* tracks = context_->storage->mutable_track_table();
+  tracks->mutable_name()->Set(*tracks->id().IndexOf(track_id), name);
+  return track_id;
+}
+
 TrackId TrackTracker::ResolveDescriptorTrack(
     uint64_t uuid,
     const DescriptorTrackReservation& reservation) {
