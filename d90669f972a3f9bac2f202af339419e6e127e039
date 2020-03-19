@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002031120",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1260805?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "fe31a535_81f3cebf",
+          "description": "Change to \"protos/perfetto/trace/perfetto_trace.proto\"",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/perfetto_trace.proto",
+              "range": {
+                "startLine": 3138,
+                "startChar": 70,
+                "endLine": 3138,
+                "endChar": 80
+              },
+              "replacement": "available"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e271d98a_6076cb10",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 3138,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-19T13:42:16Z",
+      "side": 1,
+      "message": "Common typo found: \"availabile\" -- should it be \"available\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3138,
+        "startChar": 70,
+        "endLine": 3138,
+        "endChar": 80
+      },
+      "revId": "d90669f972a3f9bac2f202af339419e6e127e039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002031120",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1260805?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "f8362150_7a06d64c",
+          "description": "Change to \"protos/perfetto/trace/profiling/heap_graph.proto\"",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/profiling/heap_graph.proto",
+              "range": {
+                "startLine": 120,
+                "startChar": 70,
+                "endLine": 120,
+                "endChar": 80
+              },
+              "replacement": "available"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6ea60149_b2bf9a10",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-19T13:42:16Z",
+      "side": 1,
+      "message": "Common typo found: \"availabile\" -- should it be \"available\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 120,
+        "startChar": 70,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "d90669f972a3f9bac2f202af339419e6e127e039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
