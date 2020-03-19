@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0915c8e3_39814df8",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-19T16:23:14Z",
+      "side": 1,
+      "message": "What I would say here is more something along the lines of:\nIn some rare circumstances TrackEvents are not flexible enough. E.g. doesn\u0027t fit in the notion of a track, or need strongly typed schema to minimize the size of each event.\n\nAlso I\u0027d make it very clear that unlike TrackEvent, thiis requires custom support in trace processor",
+      "range": {
+        "startLine": 340,
+        "startChar": 21,
+        "endLine": 343,
+        "endChar": 26
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8194f68_fe1741a8",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-19T16:23:14Z",
+      "side": 1,
+      "message": "clarify that one instance will be created per tracing session (Typically one, unless concurrent tracing)",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 61
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14571055_27c46046",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-19T16:23:14Z",
+      "side": 1,
+      "message": "::perfetto::base::GetBootTimeNs() ?",
+      "range": {
+        "startLine": 400,
+        "startChar": 24,
+        "endLine": 400,
+        "endChar": 26
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b39fe339_37f077f9",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-19T16:23:14Z",
+      "side": 1,
+      "message": "woa, nice!",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 13
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de542ee_a98f667a",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-19T16:23:14Z",
+      "side": 1,
+      "message": "how about something like: in almost all cases a Track will correspond to a visual track in the UI like this [picture]",
+      "range": {
+        "startLine": 439,
+        "startChar": 18,
+        "endLine": 439,
+        "endChar": 20
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
