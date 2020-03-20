@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "b47fce51_8afc609f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-03-20T13:37:30Z",
+      "side": 1,
+      "message": "I\u0027ve got this implemented in the latest patch set, and it does not seem to work - the tracks aren\u0027t attached to browser processor in Perfetto UI and are completely missing from legacy UI for some reason",
+      "parentUuid": "625b2c7f_daef84ab",
+      "range": {
+        "startLine": 301,
+        "startChar": 10,
+        "endLine": 309,
+        "endChar": 11
+      },
+      "revId": "ad96b46d65f681e6699434aa896e3e041562a178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fc1f2ba_a59e88d7",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 4
