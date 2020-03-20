@@ -597,6 +597,31 @@ bool IsBlankLine(char* buffer) {
   return true;
 }
 
+bool IsCommentLine(char* buffer) {
+  return strlen(buffer) >= 2 && buffer[0] == '-' && buffer[1] == '-';
+}
+
+bool HasEndOfQueryDelimiter(char* buffer) {
+  size_t buf_size = strlen(buffer);
+  if (buf_size == 0)
+    return false;
+
+  if (buffer[buf_size - 1] == ';')
+    return true;
+
+  if (buf_size == 1)
+    return false;
+
+  if (buffer[buf_size - 2] == ';' && buffer[buf_size - 1] == '\n')
+    return true;
+
+  if (buf_size == 2)
+    return false;
+
+  return buffer[buf_size - 3] == ';' && buffer[buf_size - 2] == '\r' &&
+         buffer[buf_size - 1] == '\n';
+}
+
 bool LoadQueries(FILE* input, std::vector<std::string>* output) {
   char buffer[4096];
   while (!feof(input) && !ferror(input)) {
@@ -604,9 +629,16 @@ bool LoadQueries(FILE* input, std::vector<std::string>* output) {
     while (fgets(buffer, sizeof(buffer), input)) {
       if (IsBlankLine(buffer))
         break;
+
+      if (IsCommentLine(buffer))
+        continue;
+
       sql_query.append(buffer);
+
+      if (HasEndOfQueryDelimiter(buffer))
+        break;
     }
-    if (sql_query.back() == '\n')
+    if (!sql_query.empty() && sql_query.back() == '\n')
       sql_query.resize(sql_query.size() - 1);
 
     // If we have a new line at the end of the file or an extra new line
