@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c6fdcc_ba858279",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-20T18:23:59Z",
+      "side": 1,
+      "message": "+const? (same below)",
+      "range": {
+        "startLine": 600,
+        "startChar": 19,
+        "endLine": 600,
+        "endChar": 23
+      },
+      "revId": "e34728b9c067cc923c8b6c15aee2c272bcf3e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "302d8644_18818c79",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-20T18:23:59Z",
+      "side": 1,
+      "message": "imho this becomes more readable if you accept the temp conversion to std::String and use string_utils.h\u0027s StartsWith / EndsWith",
+      "range": {
+        "startLine": 605,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 0
+      },
+      "revId": "e34728b9c067cc923c8b6c15aee2c272bcf3e33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
