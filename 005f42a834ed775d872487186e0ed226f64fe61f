@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92f8ebca_514efcd1",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:33:45Z",
+      "side": 0,
+      "message": "Please don\u0027t remove this separator.",
+      "revId": "005f42a834ed775d872487186e0ed226f64fe61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

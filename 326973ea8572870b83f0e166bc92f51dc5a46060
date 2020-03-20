@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47544853_dc85d526",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:33:45Z",
+      "side": 1,
+      "message": "nit: Avoid links to google-only pages. Maybe this could go on drive somewhere?",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6bc8f7_ec4653aa",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:33:45Z",
+      "side": 1,
+      "message": "Please make this a named constant and also add a comment explaining what it does and how it was determined (as you had in the commit message).",
+      "range": {
+        "startLine": 338,
+        "startChar": 8,
+        "endLine": 338,
+        "endChar": 12
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151146ef_0f676ff1",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:33:45Z",
+      "side": 1,
+      "message": "Instead of doing the explicit flush here, did you try doing it in ~SharedMemoryArbiterImpl? That would remove the need to do the same here.",
+      "range": {
+        "startLine": 1363,
+        "startChar": 24,
+        "endLine": 1363,
+        "endChar": 29
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
