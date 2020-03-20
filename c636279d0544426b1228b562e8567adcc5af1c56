@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98e451b0_b5eb5394",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:03:50Z",
+      "side": 1,
+      "message": "Good point -- done. (Although as an anecdote, for my own use cases I ended up using a custom tool instead of trace processor since the data was pretty custom, e.g., re-rendering captured display lists).",
+      "parentUuid": "0915c8e3_39814df8",
+      "range": {
+        "startLine": 340,
+        "startChar": 21,
+        "endLine": 343,
+        "endChar": 26
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8194f68_fe1741a8",
         "filename": "docs/app-instrumentation.md",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32181207_c10ba612",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8194f68_fe1741a8",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 61
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "299d9d0b_f28107ea",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:03:50Z",
+      "side": 1,
+      "message": "Good point -- although we want to use perfetto::TrackEvent::GetTraceTimeNs() since boot time isn\u0027t available everywhere.",
+      "parentUuid": "14571055_27c46046",
+      "range": {
+        "startLine": 400,
+        "startChar": 24,
+        "endLine": 400,
+        "endChar": 26
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b39fe339_37f077f9",
         "filename": "docs/app-instrumentation.md",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e82668f1_11d9b711",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:03:50Z",
+      "side": 1,
+      "message": "Thanks :) Not really sure though why the Pixel is faster than my desktop :P",
+      "parentUuid": "b39fe339_37f077f9",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 13
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0de542ee_a98f667a",
         "filename": "docs/app-instrumentation.md",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9161ae23_9aeedafe",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-20T14:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0de542ee_a98f667a",
+      "range": {
+        "startLine": 439,
+        "startChar": 18,
+        "endLine": 439,
+        "endChar": 20
+      },
+      "revId": "c636279d0544426b1228b562e8567adcc5af1c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
