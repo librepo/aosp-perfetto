@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2280fe75_aa7abb64",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-03-20T14:27:30Z",
+      "side": 1,
+      "message": "Oh, I\u0027ve checked out previous version and it has the same problem when cherry-picked now, so maybe the problem is not with passthrough utid; I\u0027ll continue looking into it",
+      "parentUuid": "b47fce51_8afc609f",
+      "range": {
+        "startLine": 301,
+        "startChar": 10,
+        "endLine": 309,
+        "endChar": 11
+      },
+      "revId": "ad96b46d65f681e6699434aa896e3e041562a178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fc1f2ba_a59e88d7",
         "filename": "src/trace_processor/track_tracker.cc",
         "patchSetId": 4
