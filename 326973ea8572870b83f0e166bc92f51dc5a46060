@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "8fbe441a_6de7c742",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-03-21T00:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b6bc8f7_ec4653aa",
+      "range": {
+        "startLine": 338,
+        "startChar": 8,
+        "endLine": 338,
+        "endChar": 12
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "151146ef_0f676ff1",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2020-03-20T14:33:45Z",
       "side": 1,
       "message": "Instead of doing the explicit flush here, did you try doing it in ~SharedMemoryArbiterImpl? That would remove the need to do the same here.",
+      "range": {
+        "startLine": 1363,
+        "startChar": 24,
+        "endLine": 1363,
+        "endChar": 29
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71505004_38143e52",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-03-21T00:40:27Z",
+      "side": 1,
+      "message": "If I understand correctly, SharedMemoryArbiterImpl is managed by an implementation of the TracingService::ProducerEndpoint, which is destroyed at the end of the lifetime of a producer. And in the case of this test, each producer is managed by TracingMuxerImpl::RegisteredBackend and has static lifetime. So ~SharedMemoryArbiterImpl (and hence Flush) would be called at termination and not when the flush is needed in this test.\n\nAlso, ~TraceWriterImpl will be called before the producer is destroyed, and hence before ~SharedMemoryArbiterImpl. And, as you pointed out, ~TraceWriterImpl already calls flush.",
+      "parentUuid": "151146ef_0f676ff1",
       "range": {
         "startLine": 1363,
         "startChar": 24,
