@@ -116,6 +116,30 @@
       "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67595ea2_fd816216",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-03-21T04:16:39Z",
+      "side": 1,
+      "message": "*termination\u003d\u003dprogram termination",
+      "parentUuid": "71505004_38143e52",
+      "range": {
+        "startLine": 1363,
+        "startChar": 24,
+        "endLine": 1363,
+        "endChar": 29
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
