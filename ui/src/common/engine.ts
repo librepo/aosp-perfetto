@@ -89,7 +89,9 @@ export abstract class Engine {
   async queryOneRow(query: string): Promise<number[]> {
     const result = await this.query(query);
     const res: number[] = [];
-    result.columns.map(c => res.push(+c.longValues![0]));
+    if (result.columns.length > 0 && result.columns[0].longValues!.length > 0) {
+      result.columns.map(c => res.push(+c.longValues![0]));
+    }
     return res;
   }
 
