@@ -140,6 +140,30 @@
       "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ac9f94_5e4501eb",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-23T12:27:12Z",
+      "side": 1,
+      "message": "On further reflection, you\u0027re absolutely right: SharedMemoryArbiterImpl lives on too long to be used for this. Another option would be to call DestroyStoppedTraceWritersForCurrentThread() when stopping tracing to make TraceWriterImpl get deleted sooner, causing the flush to happen.\n\nOn a related note, one issue with the flushing logic in ~TraceWriterImpl is that it only flushes the callbacks if the trace writer has a valid chunk. I think we want to flush the callbacks regardless of this.",
+      "parentUuid": "67595ea2_fd816216",
+      "range": {
+        "startLine": 1363,
+        "startChar": 24,
+        "endLine": 1363,
+        "endChar": 29
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
