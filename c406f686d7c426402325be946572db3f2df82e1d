@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f22ecd0_a7a5040c",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-03-23T16:02:30Z",
+      "side": 1,
+      "message": "Thanks for raising, Eric! I did consider this, but the performance, with or without ensuring a single pending flush, was very similar (at least when testing on the previously-mentioned load). At the same time, the code to ensure a single pending flush adds some complexity. But perhaps it makes sense to ensure this, as it makes the behaviour more predictable. Sami mentioned he would also prefer that. What do you think?",
+      "parentUuid": "37c4c391_1968df85",
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64e2b2b4_b0ae2719",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "c406f686d7c426402325be946572db3f2df82e1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8108cc17_3ec00b22",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-03-23T16:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e2b2b4_b0ae2719",
+      "range": {
+        "startLine": 332,
+        "startChar": 6,
+        "endLine": 332,
+        "endChar": 18
+      },
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "ee31a309_bf91c298",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-03-23T16:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90944554_8bacf513",
+      "range": {
+        "startLine": 333,
+        "startChar": 23,
+        "endLine": 333,
+        "endChar": 24
+      },
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eff701b_e1e7fbc1",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 4
@@ -85,6 +151,30 @@
       "revId": "c406f686d7c426402325be946572db3f2df82e1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb46cbf_568ace74",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-03-23T16:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eff701b_e1e7fbc1",
+      "range": {
+        "startLine": 347,
+        "startChar": 25,
+        "endLine": 347,
+        "endChar": 26
+      },
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
