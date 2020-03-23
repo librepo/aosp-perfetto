@@ -13,10 +13,11 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {Row} from 'src/common/protos';
 
 import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
-import {TimeSpan} from '../common/time';
+import {fromNs, TimeSpan} from '../common/time';
 
 import {copyToClipboard} from './clipboard';
 import {TRACK_SHELL_WIDTH} from './css_constants';
@@ -28,6 +29,10 @@ import {createPage} from './pages';
 import {PanAndZoomHandler} from './pan_and_zoom_handler';
 import {Panel} from './panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
+import {
+  horizontalScrollAndZoomToRange,
+  verticalScrollToTrack
+} from './scroll_helper';
 import {TickmarkPanel} from './tickmark_panel';
 import {TimeAxisPanel} from './time_axis_panel';
 import {computeZoom} from './time_scale';
@@ -40,6 +45,38 @@ import {VideoPanel} from './video_panel';
 const SIDEBAR_WIDTH = 256;
 
 class QueryTable extends Panel {
+  static columnsContainsSliceLocation(columns: string[]) {
+    const requiredColumns = ['ts', 'dur', 'track_id'];
+    for (const col of requiredColumns) {
+      if (!columns.includes(col)) return false;
+    }
+    return true;
+  }
+
+  static rowOnClickHandler(event: Event, row: Row) {
+    // If the click bubbles up to the pan and zoom handler that will deselect
+    // the slice.
+    event.stopPropagation();
+    const sliceStart = fromNs(row.ts as number);
+    const sliceDur = fromNs(row.dur as number);
+    const sliceEnd = sliceStart + sliceDur;
+    const trackId = row.track_id as number;
+
+    if (row.slice_id !== undefined) {
+      const sliceId = row.slice_id as number;
+      for (const [uiTrackId, trackState] of Object.entries(
+               globals.state.tracks)) {
+        const config = trackState.config as {trackId: number};
+        if (config.trackId === trackId) {
+          globals.makeSelection(
+              Actions.selectChromeSlice({id: sliceId, trackId: uiTrackId}));
+          verticalScrollToTrack(uiTrackId, true);
+          horizontalScrollAndZoomToRange(sliceStart, sliceEnd);
+        }
+      }
+    }
+  }
+
   view() {
     const resp = globals.queryResults.get('command') as QueryResponse;
     if (resp === undefined) {
@@ -50,49 +87,60 @@ class QueryTable extends Panel {
       cols.push(m('td', col));
     }
     const header = m('tr', cols);
+    const containsSliceLocation =
+        QueryTable.columnsContainsSliceLocation(resp.columns);
 
     const rows = [];
     for (let i = 0; i < resp.rows.length; i++) {
       const cells = [];
+      const row = resp.rows[i];
       for (const col of resp.columns) {
-        cells.push(m('td', resp.rows[i][col]));
+        cells.push(m('td', row[col]));
       }
-      rows.push(m('tr', cells));
+      const maybeOnClick = containsSliceLocation ?
+          (e: Event) => QueryTable.rowOnClickHandler(e, row) :
+          null;
+      rows.push(m('tr', {onclick: maybeOnClick}, cells));
     }
+
     return m(
         'div',
-        m('header.overview',
-          `Query result - ${Math.round(resp.durationMs)} ms`,
-          m('span.code', resp.query),
-          resp.error ? null :
-                       m('button.query-ctrl',
-                         {
-                           onclick: () => {
-                             const lines: string[][] = [];
-                             lines.push(resp.columns);
-                             for (const row of resp.rows) {
-                               const line = [];
-                               for (const col of resp.columns) {
-                                 line.push(row[col].toString());
-                               }
-                               lines.push(line);
-                             }
-                             copyToClipboard(
-                                 lines.map(line => line.join('\t')).join('\n'));
-                           },
-                         },
-                         'Copy as .tsv'),
-          m('button.query-ctrl',
-            {
-              onclick: () => {
-                globals.queryResults.delete('command');
-                globals.rafScheduler.scheduleFullRedraw();
-              }
-            },
-            'Close'), ),
-        resp.error ?
-            m('.query-error', `SQL error: ${resp.error}`) :
-            m('table.query-table', m('thead', header), m('tbody', rows)));
+        m(
+            'header.overview',
+            `Query result - ${Math.round(resp.durationMs)} ms`,
+            m('span.code', resp.query),
+            resp.error ?
+                null :
+                m('button.query-ctrl',
+                  {
+                    onclick: () => {
+                      const lines: string[][] = [];
+                      lines.push(resp.columns);
+                      for (const row of resp.rows) {
+                        const line = [];
+                        for (const col of resp.columns) {
+                          line.push(row[col].toString());
+                        }
+                        lines.push(line);
+                      }
+                      copyToClipboard(
+                          lines.map(line => line.join('\t')).join('\n'));
+                    },
+                  },
+                  'Copy as .tsv'),
+            m('button.query-ctrl',
+              {
+                onclick: () => {
+                  globals.queryResults.delete('command');
+                  globals.rafScheduler.scheduleFullRedraw();
+                }
+              },
+              'Close'),
+            ),
+        resp.error ? m('.query-error', `SQL error: ${resp.error}`) :
+                     m('table.query-table',
+                       m('thead', header),
+                       m('tbody', {'clickable': containsSliceLocation}, rows)));
   }
 
   renderCanvas() {}

@@ -263,6 +263,9 @@ button.close {
             background-color: hsl(214, 22%, 90%);
         }
     }
+    tbody[clickable] tr {
+        cursor: pointer;
+    }
 }
 
 .query-error {
