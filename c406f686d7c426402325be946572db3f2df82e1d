@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37c4c391_1968df85",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-23T11:53:30Z",
+      "side": 1,
+      "message": "Let\u0027s also mention our strategy for the previously scheduled delayed flush. Regarding that:\n\nRight now, we don\u0027t cancel it. Is that OK? Assuming we are in this situation, i.e.\n\n t \u003d 0s    delayed flush scheduled for t \u003d 1s.\n t \u003d 0.1s  immediate flush occurs, clearing |commit_data_req_|\n t \u003d 0.1s  new |commit_data_req_| is created, and another delayed flush scheduled for t \u003d 1.1s\n\nNow we have two pending flushes scheduled. Can/should we avoid that somehow?",
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e2b2b4_b0ae2719",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-23T11:53:30Z",
+      "side": 1,
+      "message": "nit: you\u0027re now unlocked and accessing task_runner_ without a lock. Either add a comment saying that it\u0027s safe to access it because it\u0027s never reset after being bound, or save it into a local var under lock 😊",
+      "range": {
+        "startLine": 332,
+        "startChar": 6,
+        "endLine": 332,
+        "endChar": 18
+      },
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90944554_8bacf513",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-23T11:53:30Z",
+      "side": 1,
+      "message": "nit: no need for {} for single line ifs.",
+      "range": {
+        "startLine": 333,
+        "startChar": 23,
+        "endLine": 333,
+        "endChar": 24
+      },
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eff701b_e1e7fbc1",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-23T11:53:30Z",
+      "side": 1,
+      "message": "nit: no need for {} for single line ifs.",
+      "range": {
+        "startLine": 347,
+        "startChar": 25,
+        "endLine": 347,
+        "endChar": 26
+      },
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
