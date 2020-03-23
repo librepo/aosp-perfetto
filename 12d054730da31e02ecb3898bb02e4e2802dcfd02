@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a744c7b_fb6eacf7",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-03-23T16:12:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure why the formatter is weird like this :(",
+      "revId": "12d054730da31e02ecb3898bb02e4e2802dcfd02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
