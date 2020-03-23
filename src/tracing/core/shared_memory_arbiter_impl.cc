@@ -250,10 +250,22 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
     MaybeUnboundBufferID target_buffer,
     PatchList* patch_list) {
   // Note: chunk will be invalid if the call came from SendPatches().
-  base::TaskRunner* task_runner_to_post_callback_on = nullptr;
+
+  // We do not want to flush |commit_data_req_| on every update, as this results
+  // in unnecessary communication overhead with the tracing service. Instead,
+  // updates to |commit_data_req_| are accummulated during a delay period. When
+  // the delay period ends, the |commid_data_req_| is flushed. On the first
+  // update after the last flush, another delayed flush is scheduled. The delay
+  // period of 1 second was determined by load testing, using the script at
+  // https://chromium-review.googlesource.com/c/chromium/src/+/1835498. The
+  // effects of various delays on the run-time overhead of tracing in Chrome
+  // can be seen at https://screenshot.googleplex.com/KgsJshNCFKq. See commit
+  // 2fc0474d9 and crbug.com/1029298 for more context.
+  static const unsigned kFlushDelayIntervalMs = 1000;
+  base::TaskRunner* task_runner_to_post_delayed_callback_on = nullptr;
   base::WeakPtr<SharedMemoryArbiterImpl> weak_this;
   {
-    std::lock_guard<std::mutex> scoped_lock(lock_);
+    std::unique_lock<std::mutex> scoped_lock(lock_);
 
     if (!commit_data_req_) {
       commit_data_req_.reset(new CommitDataRequest());
@@ -262,7 +274,7 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       // aren't, we'll flush when |fully_bound_| is updated.
       if (fully_bound_) {
         weak_this = weak_ptr_factory_.GetWeakPtr();
-        task_runner_to_post_callback_on = task_runner_;
+        task_runner_to_post_delayed_callback_on = task_runner_;
       }
     }
 
@@ -309,15 +321,34 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
         patch_list->front().chunk_id == last_chunk_id) {
       last_chunk_req->set_has_more_patches(true);
     }
+
+    // If the buffer is filling up, we don't want to wait for the next delayed
+    // flush to happen. So post a flush for immediate execution.
+    if (fully_bound_ && bytes_pending_commit_ >= shmem_abi_.size() / 2) {
+      weak_this = weak_ptr_factory_.GetWeakPtr();
+      // We shouldn't post tasks while locked.
+      scoped_lock.unlock();
+
+      // |task_runner_| remains valid after unlocking, because it is never
+      // reset.
+      task_runner_->PostTask([weak_this] {
+        if (weak_this)
+          weak_this->FlushPendingCommitDataRequests();
+      });
+      return;
+    }
   }  // scoped_lock(lock_)
 
-  // We shouldn't post tasks while locked. |task_runner_to_post_callback_on|
-  // remains valid after unlocking, because |task_runner_| is never reset.
-  if (task_runner_to_post_callback_on) {
-    task_runner_to_post_callback_on->PostTask([weak_this] {
-      if (weak_this)
-        weak_this->FlushPendingCommitDataRequests();
-    });
+  // We shouldn't post tasks while locked.
+  // |task_runner_to_post_delayed_callback_on| remains valid after unlocking,
+  // because |task_runner_| is never reset.
+  if (task_runner_to_post_delayed_callback_on) {
+    task_runner_to_post_delayed_callback_on->PostDelayedTask(
+        [weak_this] {
+          if (weak_this)
+            weak_this->FlushPendingCommitDataRequests();
+        },
+        kFlushDelayIntervalMs);
   }
 }
 

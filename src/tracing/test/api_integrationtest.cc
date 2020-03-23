@@ -1360,6 +1360,8 @@ TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterning) {
   });
   TRACE_EVENT_END("foo");
 
+  perfetto::TrackEvent::Flush();
+
   tracing_session->get()->StopBlocking();
   auto log_messages = ReadLogMessagesFromTrace(tracing_session->get());
   EXPECT_THAT(log_messages,
