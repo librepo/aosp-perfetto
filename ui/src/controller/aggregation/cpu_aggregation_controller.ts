@@ -16,6 +16,8 @@ import {ColumnDef} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
 import {Sorting, TimestampedAreaSelection} from '../../common/state';
 import {toNs} from '../../common/time';
+import {Config, CPU_SLICE_TRACK_KIND} from '../../tracks/cpu_slices/common';
+import {globals} from '../globals';
 
 import {AggregationController} from './aggregation_controller';
 
@@ -27,9 +29,14 @@ export class CpuAggregationController extends AggregationController {
     const area = selectedArea.area;
     if (area === undefined) return false;
 
-    const cpusInTrace = await engine.getCpus();
-    const selectedCpuTracks =
-        cpusInTrace.filter(x => area.tracks.includes((x + 1).toString()));
+    const selectedCpuTracks = [];
+    for (const trackId of area.tracks) {
+      const track = globals.state.tracks[trackId];
+      // Track will be undefined for track groups.
+      if (track !== undefined && track.kind === CPU_SLICE_TRACK_KIND) {
+        selectedCpuTracks.push((track.config as Config).cpu);
+      }
+    }
     if (selectedCpuTracks.length === 0) return false;
 
     const query = `create view ${this.kind} as
