@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1aa954f5_ab8eace2",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-23T16:34:03Z",
+      "side": 1,
+      "message": "Yup, I think preventing multiple queued flushes is probably easier to reason about. It could be as simple as having a counter member variable in the arbiter that you increment under lock each time you post a FlushPendingCommitDataRequests() task, capturing that counter value into the lambda and skipping the flush if the current value of the member variable differs from the captured value.",
+      "parentUuid": "3f22ecd0_a7a5040c",
+      "revId": "c406f686d7c426402325be946572db3f2df82e1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64e2b2b4_b0ae2719",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 4
