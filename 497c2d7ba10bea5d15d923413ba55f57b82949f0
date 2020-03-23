@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a11fc283_9ab34a65",
+        "filename": "src/profiling/memory/parse_smaps.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-23T16:55:01Z",
+      "side": 1,
+      "message": "Should this not always be the case? In other words could we do, if (!last_token_begin) return false; ?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "497c2d7ba10bea5d15d923413ba55f57b82949f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
