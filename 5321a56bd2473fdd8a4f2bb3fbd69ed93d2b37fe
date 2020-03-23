@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecb5fd63_547c4d3e",
+        "filename": "src/profiling/memory/parse_smaps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-23T11:02:46Z",
+      "side": 1,
+      "message": "Can we extract the line-by-line reading (e.g. ReadLines(int fd, std::function\u003cbool(const char*)\u003e cb))?\nAlso, should we roll our own line-by-line vs using something such as getline?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "5321a56bd2473fdd8a4f2bb3fbd69ed93d2b37fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cac5b9d_5b4aa8ae",
+        "filename": "src/profiling/memory/parse_smaps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-23T11:02:46Z",
+      "side": 1,
+      "message": "Unless I\u0027m misreading this we are doing one memmove per line. Given a 1kB buffer and the average line size that will result in many moves. I think we should only move the leftover after the last line parsed?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "5321a56bd2473fdd8a4f2bb3fbd69ed93d2b37fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "090f3cfc_76ce7e54",
+        "filename": "src/profiling/memory/parse_smaps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-23T11:02:46Z",
+      "side": 1,
+      "message": "Does it matter to the caller (do we expect them to check?). There\u0027s a similar case in the rd \u003d\u003d 0 (either handle it in both or in neither)",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "5321a56bd2473fdd8a4f2bb3fbd69ed93d2b37fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2575f31_b85ad9a2",
+        "filename": "src/profiling/memory/parse_smaps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-23T11:02:46Z",
+      "side": 1,
+      "message": "typo? (extra h)",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "5321a56bd2473fdd8a4f2bb3fbd69ed93d2b37fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b687083_e7ec1db5",
+        "filename": "src/profiling/memory/parse_smaps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-23T11:02:46Z",
+      "side": 1,
+      "message": "Would it be simpler (for callers) return the char* to the token or nullptr?",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "5321a56bd2473fdd8a4f2bb3fbd69ed93d2b37fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13770a21_920ade57",
+        "filename": "src/profiling/memory/parse_smaps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-23T11:02:46Z",
+      "side": 1,
+      "message": "can we just check the last character or empty (and handle empty just as the eof case)?",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "5321a56bd2473fdd8a4f2bb3fbd69ed93d2b37fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd6534f_d86ba9ec",
+        "filename": "src/profiling/memory/parse_smaps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-23T11:02:46Z",
+      "side": 1,
+      "message": "given the input string is null terminated and this is the last token do we need this arg?",
+      "range": {
+        "startLine": 134,
+        "startChar": 10,
+        "endLine": 134,
+        "endChar": 59
+      },
+      "revId": "5321a56bd2473fdd8a4f2bb3fbd69ed93d2b37fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
