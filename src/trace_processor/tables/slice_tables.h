@@ -78,6 +78,15 @@ PERFETTO_TP_TABLE(PERFETTO_TP_SCHED_SLICE_TABLE_DEF);
 
 PERFETTO_TP_TABLE(PERFETTO_TP_GPU_SLICES_DEF);
 
+#define PERFETTO_TP_DESCRIBE_SLICE_TABLE(NAME, PARENT, C) \
+  NAME(DescribeSliceTable, "describe_slice")              \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                       \
+  C(uint32_t, slice_id, Column::Flag::kHidden)            \
+  C(StringPool::Id, description)                          \
+  C(StringPool::Id, doc_link)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_DESCRIBE_SLICE_TABLE);
+
 }  // namespace tables
 }  // namespace trace_processor
 }  // namespace perfetto
