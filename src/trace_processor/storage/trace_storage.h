@@ -551,6 +551,22 @@ class TraceStorage {
     return &vulkan_memory_allocations_table_;
   }
 
+  const tables::FrameEventsTable& frame_events_table() const {
+    return frame_events_table_;
+  }
+
+  tables::FrameEventsTable* mutable_frame_events_table() {
+    return &frame_events_table_;
+  }
+
+  const tables::FrameStatsTable& frame_stats_table() const {
+    return frame_stats_table_;
+  }
+
+  tables::FrameStatsTable* mutable_frame_stats_table() {
+    return &frame_stats_table_;
+  }
+
   const StringPool& string_pool() const { return string_pool_; }
   StringPool* mutable_string_pool() { return &string_pool_; }
 
@@ -749,6 +765,9 @@ class TraceStorage {
 
   tables::VulkanMemoryAllocationsTable vulkan_memory_allocations_table_{
       &string_pool_, nullptr};
+
+  tables::FrameEventsTable frame_events_table_{&string_pool_, &slice_table_};
+  tables::FrameStatsTable frame_stats_table_{&string_pool_, nullptr};
 
   // The below array allow us to map between enums and their string
   // representations.
