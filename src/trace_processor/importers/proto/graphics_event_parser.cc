@@ -40,6 +40,8 @@
 namespace perfetto {
 namespace trace_processor {
 
+using GraphicsFrameEvent = protos::pbzero::GraphicsFrameEvent;
+
 namespace {
 
 // https://www.khronos.org/registry/vulkan/specs/1.1-extensions/man/html/VkObjectType.html
@@ -124,11 +126,14 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
            context->storage->InternString("Detach") /* DETACH */,
            context->storage->InternString("Attach") /* ATTACH */,
            context->storage->InternString("Cancel") /* CANCEL */}},
-      present_frame_name_(
-          base::StringWriter(present_frame_, sizeof(present_frame_))),
+      present_frame_name_(base::StringWriter(present_frame_buffer_,
+                                             sizeof(present_frame_buffer_))),
       present_frame_layer_name_(
-          base::StringWriter(present_frame_layer_,
-                             sizeof(present_frame_layer_))),
+          base::StringWriter(present_frame_layer_buffer_,
+                             sizeof(present_frame_layer_buffer_))),
+      present_frame_numbers_(
+          base::StringWriter(present_frame_numbers_buffer_,
+                             sizeof(present_frame_numbers_buffer_))),
       gpu_log_track_name_id_(context_->storage->InternString("GPU Log")),
       gpu_log_scope_id_(context_->storage->InternString("gpu_log")),
       tag_id_(context_->storage->InternString("tag")),
@@ -439,6 +444,7 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
     const auto type = static_cast<size_t>(event.type());
     if (type < event_type_name_ids_.size()) {
       event_name_id = event_type_name_ids_[type];
+      frame_stats_map_[event.buffer_id()][type] = timestamp;
     } else {
       context_->storage->IncrementStats(
           stats::graphics_frame_event_parser_errors);
@@ -480,22 +486,43 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
   TrackId track_id = context_->track_tracker->InternGpuTrack(track);
 
   {
-    auto scoped_callback =
-        [this, layer_name_id](ArgsTracker::BoundInserter* inserter) {
-          inserter->AddArg(layer_name_key_id_, Variadic::String(layer_name_id));
-        };
+    auto empty_callback = [](...) {};
+    char frame_number_buffer[256];
+    base::StringWriter frame_numbers(frame_number_buffer,
+                                     sizeof(frame_number_buffer));
+    frame_numbers.AppendUnsignedInt(frame_number);
 
-    tables::GpuSliceTable::Row row;
+    tables::FrameEventsTable::Row row;
     row.ts = timestamp;
     row.track_id = track_id;
     row.name = event_name_id;
     row.dur = duration;
-    row.frame_id = frame_number;
-    context_->slice_tracker->ScopedGpu(row, scoped_callback);
+    row.frame_numbers =
+        context_->storage->InternString(frame_numbers.GetStringView());
+    row.layer_names = layer_name_id;
+    context_->slice_tracker->ScopedFrameEvent(row, empty_callback);
   }
 
   /* Displayed Frame track */
-  if (event.type() == protos::pbzero::GraphicsFrameEvent::PRESENT_FENCE) {
+  if (event.type() == GraphicsFrameEvent::PRESENT_FENCE) {
+    // Insert the frame stats for the buffer that was presented
+    auto acquire_ts =
+        frame_stats_map_[event.buffer_id()][GraphicsFrameEvent::ACQUIRE_FENCE];
+    auto queue_ts =
+        frame_stats_map_[event.buffer_id()][GraphicsFrameEvent::QUEUE];
+    auto latch_ts =
+        frame_stats_map_[event.buffer_id()][GraphicsFrameEvent::LATCH];
+    tables::FrameStatsTable::Row stats_row;
+    stats_row.frame_id = frame_number;
+    stats_row.layer_name = layer_name_id;
+    // AcquireFence can signal before Queue sometimes, so have 0 as a bound.
+    stats_row.gpu_time =
+        std::max(acquire_ts - queue_ts, static_cast<int64_t>(0));
+    stats_row.latch_delay = latch_ts - acquire_ts;
+    stats_row.composition_time = timestamp - latch_ts;
+    auto stats_row_id =
+        context_->storage->mutable_frame_stats_table()->Insert(stats_row);
+
     if (previous_timestamp_ == 0) {
       const StringId present_track_name_id =
           context_->storage->InternString("Displayed Frame");
@@ -517,51 +544,74 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
       present_frame_name_.AppendLiteral(", ");
       present_frame_name_.AppendUnsignedInt(buffer_id);
 
-      // Layer name is added as args while finishing the slice
+      // Append Layer names
       present_frame_layer_name_.AppendLiteral(", ");
       present_frame_layer_name_.AppendString(event.layer_name());
+
+      // Append Frame numbers
+      present_frame_numbers_.AppendLiteral(", ");
+      present_frame_numbers_.AppendUnsignedInt(frame_number);
+
+      // Add the current stats row to the list of stats that go with this frame
+      frame_stats_idx_.push_back(stats_row_id.row);
     } else {
 
       if (previous_timestamp_ != 0) {
         StringId present_frame_layer_name_id = context_->storage->InternString(
             present_frame_layer_name_.GetStringView());
-        auto args_callback = [this, present_frame_layer_name_id](
-                                 ArgsTracker::BoundInserter* inserter) {
-          inserter->AddArg(layer_name_key_id_,
-                           Variadic::String(present_frame_layer_name_id));
-        };
+        auto empty_callback = [](...) {};
         // End the current slice that's being tracked.
-        const auto opt_slice_id = context_->slice_tracker->EndGpu(
-            timestamp, present_track_id_, args_callback);
+        const auto opt_slice_id = context_->slice_tracker->EndFrameEvent(
+            timestamp, present_track_id_, empty_callback);
 
         if (opt_slice_id) {
           // The slice could have had additional buffers in it, so we need to
-          // update the name.
-          auto* slice_table = context_->storage->mutable_slice_table();
+          // update the table.
+          auto* frame_events_table =
+              context_->storage->mutable_frame_events_table();
 
-          uint32_t row_idx = *slice_table->id().IndexOf(*opt_slice_id);
+          uint32_t row_idx = *frame_events_table->id().IndexOf(*opt_slice_id);
           StringId frame_name_id = context_->storage->InternString(
               present_frame_name_.GetStringView());
-          slice_table->mutable_name()->Set(row_idx, frame_name_id);
-        }
+          frame_events_table->mutable_name()->Set(row_idx, frame_name_id);
 
+          StringId present_frame_numbers_id = context_->storage
+              ->InternString(present_frame_numbers_.GetStringView());
+          frame_events_table->mutable_frame_numbers()
+              ->Set(row_idx, present_frame_numbers_id);
+          frame_events_table->mutable_layer_names()
+              ->Set(row_idx, present_frame_layer_name_id);
+
+          // Set the slice_id for the frame_stats rows under this displayed
+          // frame
+          auto *slice_table = context_->storage->mutable_slice_table();
+          uint32_t slice_idx = *slice_table->id().IndexOf(*opt_slice_id);
+          std::for_each(frame_stats_idx_.begin(), frame_stats_idx_.end(),
+              [this, slice_idx](const uint32_t row) {
+                context_->storage->mutable_frame_stats_table()
+                    ->mutable_slice_id()->Set(row, slice_idx);
+          });
+        }
         present_frame_layer_name_.reset();
         present_frame_name_.reset();
+        present_frame_numbers_.reset();
+        frame_stats_idx_.clear();
       }
 
       // Start a new slice
       present_frame_name_.AppendUnsignedInt(buffer_id);
       previous_timestamp_ = timestamp;
       present_frame_layer_name_.AppendString(event.layer_name());
+      present_frame_numbers_.AppendUnsignedInt(frame_number);
       present_event_name_id_ =
           context_->storage->InternString(present_frame_name_.GetStringView());
+      frame_stats_idx_.push_back(stats_row_id.row);
 
-      tables::GpuSliceTable::Row row;
+      tables::FrameEventsTable::Row row;
       row.ts = timestamp;
       row.track_id = present_track_id_;
       row.name = present_event_name_id_;
-      row.frame_id = frame_number;
-      context_->slice_tracker->BeginGpu(row);
+      context_->slice_tracker->BeginFrameEvent(row);
     }
   }
 }

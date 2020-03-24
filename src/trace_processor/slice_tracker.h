@@ -46,6 +46,9 @@ class SliceTracker {
   void BeginGpu(tables::GpuSliceTable::Row row,
                 SetArgsCallback args_callback = SetArgsCallback());
 
+  void BeginFrameEvent(tables::FrameEventsTable::Row row,
+                SetArgsCallback args_callback = SetArgsCallback());
+
   // virtual for testing
   virtual base::Optional<uint32_t> Scoped(
       int64_t timestamp,
@@ -56,6 +59,9 @@ class SliceTracker {
       SetArgsCallback args_callback = SetArgsCallback());
 
   void ScopedGpu(const tables::GpuSliceTable::Row& row,
+                 SetArgsCallback args_callback = SetArgsCallback());
+
+  void ScopedFrameEvent(const tables::FrameEventsTable::Row& row,
                  SetArgsCallback args_callback = SetArgsCallback());
 
   // virtual for testing
@@ -69,6 +75,11 @@ class SliceTracker {
   // TODO(lalitm): eventually this method should become End and End should
   // be renamed EndChrome.
   base::Optional<SliceId> EndGpu(
+      int64_t ts,
+      TrackId track_id,
+      SetArgsCallback args_callback = SetArgsCallback());
+
+  base::Optional<SliceId> EndFrameEvent(
       int64_t ts,
       TrackId track_id,
       SetArgsCallback args_callback = SetArgsCallback());
