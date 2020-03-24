@@ -23,13 +23,16 @@
 namespace perfetto {
 namespace {
 
-constexpr const char kHeapprofdDataSourceName[] = "android.heapprofd";
-constexpr const char kLazyHeapprofdPropertyName[] = "traced.lazy.heapprofd";
+constexpr char kHeapprofdDataSourceName[] = "android.heapprofd";
+constexpr char kTracedPerfDataSourceName[] = "linux.perf";
+constexpr char kLazyHeapprofdPropertyName[] = "traced.lazy.heapprofd";
+constexpr char kLazyTracedPerfPropertyName[] = "traced.lazy.traced_perf";
 
 using ::testing::_;
-using ::testing::InSequence;
 using ::testing::InvokeWithoutArgs;
+using ::testing::Mock;
 using ::testing::Return;
+using ::testing::StrictMock;
 
 class MockBuiltinProducer : public BuiltinProducer {
  public:
@@ -45,11 +48,30 @@ TEST(BuiltinProducerTest, LazyHeapprofdSimple) {
   cfg.set_name(kHeapprofdDataSourceName);
   base::TestTaskRunner task_runner;
   auto done = task_runner.CreateCheckpoint("done");
-  MockBuiltinProducer p(&task_runner);
-  InSequence s;
+  StrictMock<MockBuiltinProducer> p(&task_runner);
+  testing::InSequence s;
   EXPECT_CALL(p, SetAndroidProperty(kLazyHeapprofdPropertyName, "1"))
       .WillOnce(Return(true));
   EXPECT_CALL(p, SetAndroidProperty(kLazyHeapprofdPropertyName, "0"))
+      .WillOnce(InvokeWithoutArgs([&done]() {
+        done();
+        return true;
+      }));
+  p.SetupDataSource(1, cfg);
+  p.StopDataSource(1);
+  task_runner.RunUntilCheckpoint("done");
+}
+
+TEST(BuiltinProducerTest, LazyTracedPerfSimple) {
+  DataSourceConfig cfg;
+  cfg.set_name(kTracedPerfDataSourceName);
+  base::TestTaskRunner task_runner;
+  auto done = task_runner.CreateCheckpoint("done");
+  StrictMock<MockBuiltinProducer> p(&task_runner);
+  testing::InSequence s;
+  EXPECT_CALL(p, SetAndroidProperty(kLazyTracedPerfPropertyName, "1"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(p, SetAndroidProperty(kLazyTracedPerfPropertyName, "0"))
       .WillOnce(InvokeWithoutArgs([&done]() {
         done();
         return true;
@@ -64,8 +86,8 @@ TEST(BuiltinProducerTest, LazyHeapprofdRefCount) {
   cfg.set_name(kHeapprofdDataSourceName);
   base::TestTaskRunner task_runner;
   auto done = task_runner.CreateCheckpoint("done");
-  MockBuiltinProducer p(&task_runner);
-  InSequence s;
+  StrictMock<MockBuiltinProducer> p(&task_runner);
+  testing::InSequence s;
   EXPECT_CALL(p, SetAndroidProperty(kLazyHeapprofdPropertyName, "1"))
       .WillRepeatedly(Return(true));
   p.SetupDataSource(1, cfg);
@@ -86,8 +108,8 @@ TEST(BuiltinProducerTest, LazyHeapprofdNoFlap) {
   cfg.set_name(kHeapprofdDataSourceName);
   base::TestTaskRunner task_runner;
   auto done = task_runner.CreateCheckpoint("done");
-  MockBuiltinProducer p(&task_runner);
-  InSequence s;
+  StrictMock<MockBuiltinProducer> p(&task_runner);
+  testing::InSequence s;
   EXPECT_CALL(p, SetAndroidProperty(kLazyHeapprofdPropertyName, "1"))
       .WillRepeatedly(Return(true));
   p.SetupDataSource(1, cfg);
@@ -101,6 +123,41 @@ TEST(BuiltinProducerTest, LazyHeapprofdNoFlap) {
         return true;
       }));
   task_runner.RunUntilCheckpoint("done");
+}
+
+TEST(BuiltinProducerTest, LazyRefCountsIndependent) {
+  DataSourceConfig cfg_perf;
+  cfg_perf.set_name(kTracedPerfDataSourceName);
+  DataSourceConfig cfg_heap;
+  cfg_heap.set_name(kHeapprofdDataSourceName);
+
+  base::TestTaskRunner task_runner;
+  StrictMock<MockBuiltinProducer> p(&task_runner);
+  testing::InSequence s;
+
+  // start one instance of both types of sources
+  EXPECT_CALL(p, SetAndroidProperty(kLazyHeapprofdPropertyName, "1"))
+      .WillOnce(Return(true));
+  EXPECT_CALL(p, SetAndroidProperty(kLazyTracedPerfPropertyName, "1"))
+      .WillOnce(Return(true));
+  p.SetupDataSource(1, cfg_heap);
+  p.SetupDataSource(2, cfg_perf);
+  task_runner.RunUntilIdle();
+  Mock::VerifyAndClearExpectations(&p);
+
+  // stop heapprofd source
+  EXPECT_CALL(p, SetAndroidProperty(kLazyHeapprofdPropertyName, "0"))
+      .WillOnce(Return(true));
+  p.StopDataSource(1);
+  task_runner.RunUntilIdle();
+  Mock::VerifyAndClearExpectations(&p);
+
+  // stop traced_perf source
+  EXPECT_CALL(p, SetAndroidProperty(kLazyTracedPerfPropertyName, "0"))
+      .WillOnce(Return(true));
+  p.StopDataSource(2);
+  task_runner.RunUntilIdle();
+  Mock::VerifyAndClearExpectations(&p);
 }
 
 }  // namespace
