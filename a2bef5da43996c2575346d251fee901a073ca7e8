@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb90cb8b_bc4a9374",
+        "filename": "ui/src/controller/aggregation/cpu_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-24T17:16:05Z",
+      "side": 1,
+      "message": "nit: maybe selectedCpus, they aren\u0027t the trackIds which is what I guess caused this bug.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "a2bef5da43996c2575346d251fee901a073ca7e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
