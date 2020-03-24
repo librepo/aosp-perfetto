@@ -33,6 +33,7 @@ export abstract class TrackController<Config = {},
   private data?: TrackData;
   private requestingData = false;
   private queuedRequest = false;
+  private extendedRange?: TraceTime;
 
   constructor(args: TrackControllerArgs) {
     super('main');
@@ -103,32 +104,56 @@ export abstract class TrackController<Config = {},
         globals.state.frontendLocalState.visibleState.resolution;
   }
 
+  requestExtraData(length: number, startSec: number, endSec: number): boolean {
+    return length < 3000 &&
+        !(startSec <= globals.state.traceTime.startSec &&
+          endSec >= globals.state.traceTime.endSec);
+  }
+
   run() {
     const visibleState = globals.state.frontendLocalState.visibleState;
-    if (visibleState === undefined || visibleState.resolution === undefined ||
-        visibleState.resolution === Infinity) {
+
+    if (visibleState === undefined || visibleState.resolution === Infinity) {
       return;
     }
-    const dur = visibleState.endSec - visibleState.startSec;
-    if (globals.state.visibleTracks.includes(this.trackId) &&
-        this.shouldRequestData(visibleState)) {
+    if (globals.state.visibleTracks.includes(this.trackId)) {
+      const newRequest = this.shouldRequestData(visibleState);
+      if (!newRequest && !this.extendedRange) return;
       if (this.requestingData) {
         this.queuedRequest = true;
       } else {
         this.requestingData = true;
-        this.onBoundsChange(
-                visibleState.startSec - dur,
-                visibleState.endSec + dur,
-                visibleState.resolution)
+        const dur = visibleState.endSec - visibleState.startSec;
+        let startTime = Math.max(
+            globals.state.traceTime.startSec, visibleState.startSec - dur);
+        let endTime =
+            Math.min(globals.state.traceTime.endSec, visibleState.endSec + dur);
+        // If there is no new request then we must need to extend the range.
+        if (!newRequest && this.extendedRange) {
+          startTime = this.extendedRange.startSec;
+          endTime = this.extendedRange.endSec;
+        }
+        this.extendedRange = undefined;
+        this.onBoundsChange(startTime, endTime, visibleState.resolution)
             .then(data => {
               this.publish(data);
+              if (this.requestExtraData(data.length, data.start, data.end)) {
+                const dataDur = data.end - data.start;
+                this.extendedRange = {
+                  startSec: Math.max(
+                      globals.state.traceTime.startSec,
+                      data.start - dataDur / 2),
+                  endSec: Math.min(
+                      globals.state.traceTime.endSec, data.end + dataDur / 2)
+                };
+              }
             })
             .catch(error => {
               console.error(error);
             })
             .finally(() => {
               this.requestingData = false;
-              if (this.queuedRequest) {
+              if (this.queuedRequest || this.extendedRange) {
                 this.queuedRequest = false;
                 this.run();
               }
