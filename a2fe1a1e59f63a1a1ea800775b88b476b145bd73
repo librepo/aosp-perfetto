@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a16adef_ed1a377a",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-24T23:41:28Z",
+      "side": 1,
+      "message": "Hmm now that I\u0027ve changed it a bit, what do you think? I think it follows the structure you suggested below even though they are still separate.\nThe other option I considered was returning the new start and end time from the shouldRequestData method and just keeping all the complexity there.",
+      "parentUuid": "3c2a7347_0cc7e01b",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "a2fe1a1e59f63a1a1ea800775b88b476b145bd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65ffac9e_f08fe3d2",
         "filename": "ui/src/controller/track_controller.ts",
         "patchSetId": 1
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "9af7d1f9_e267b695",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-24T23:41:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff56c3d0_d477ebf0",
+      "range": {
+        "startLine": 107,
+        "startChar": 19,
+        "endLine": 107,
+        "endChar": 25
+      },
+      "revId": "a2fe1a1e59f63a1a1ea800775b88b476b145bd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4845e700_0287035a",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-24T23:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65ffac9e_f08fe3d2",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 18
+      },
+      "revId": "a2fe1a1e59f63a1a1ea800775b88b476b145bd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fb6c143_f2957a14",
         "filename": "ui/src/controller/track_controller.ts",
         "patchSetId": 1
@@ -85,6 +157,24 @@
       "revId": "a2fe1a1e59f63a1a1ea800775b88b476b145bd73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479ac4c8_7eb9d628",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-24T23:41:28Z",
+      "side": 1,
+      "message": "I agree, that simplifies it a lot.",
+      "parentUuid": "1fb6c143_f2957a14",
+      "revId": "a2fe1a1e59f63a1a1ea800775b88b476b145bd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "a34f6b3d_57d519ae",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-24T23:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf6393fa_12d06c56",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 18
+      },
+      "revId": "a2fe1a1e59f63a1a1ea800775b88b476b145bd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "487f65c2_f4d4fa38",
         "filename": "ui/src/controller/track_controller.ts",
         "patchSetId": 1
@@ -131,6 +245,30 @@
       "revId": "a2fe1a1e59f63a1a1ea800775b88b476b145bd73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5bbc1b_d1747b63",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-03-24T23:41:28Z",
+      "side": 1,
+      "message": "Yeah that makes sense.",
+      "parentUuid": "487f65c2_f4d4fa38",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 43
+      },
+      "revId": "a2fe1a1e59f63a1a1ea800775b88b476b145bd73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
