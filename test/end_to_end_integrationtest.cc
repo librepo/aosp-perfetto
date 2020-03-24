@@ -250,14 +250,7 @@ class PerfettoCmdlineTest : public ::testing::Test {
 #define TEST_PRODUCER_SOCK_NAME ::perfetto::GetProducerSocket()
 #endif
 
-#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-#define TreeHuggerOnly(x) x
-#else
-#define TreeHuggerOnly(x) DISABLED_##x
-#endif
-
-// TODO(b/73453011): reenable on more platforms (including standalone Android).
-TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceProducer)) {
+TEST_F(PerfettoTest, TestFtraceProduce) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
@@ -302,8 +295,7 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceProducer)) {
   }
 }
 
-// TODO(b/73453011): reenable on more platforms (including standalone Android).
-TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceFlush)) {
+TEST_F(PerfettoTest, TestFtraceFlush) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
@@ -361,8 +353,7 @@ TEST_F(PerfettoTest, TreeHuggerOnly(TestFtraceFlush)) {
   ASSERT_EQ(marker_found, 1);
 }
 
-// TODO(b/73453011): reenable on more platforms (including standalone Android).
-TEST_F(PerfettoTest, TreeHuggerOnly(TestBatteryTracing)) {
+TEST_F(PerfettoTest, TestBatteryTracing) {
   base::TestTaskRunner task_runner;
 
   TestHelper helper(&task_runner);
