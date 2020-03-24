@@ -374,6 +374,7 @@ filegroup(
     srcs = [
         "include/perfetto/ext/tracing/ipc/consumer_ipc_client.h",
         "include/perfetto/ext/tracing/ipc/default_socket.h",
+        "include/perfetto/ext/tracing/ipc/posix_shared_memory.h",
         "include/perfetto/ext/tracing/ipc/producer_ipc_client.h",
         "include/perfetto/ext/tracing/ipc/service_ipc_host.h",
     ],
@@ -1264,7 +1265,6 @@ filegroup(
         "src/tracing/ipc/memfd.cc",
         "src/tracing/ipc/memfd.h",
         "src/tracing/ipc/posix_shared_memory.cc",
-        "src/tracing/ipc/posix_shared_memory.h",
     ],
 )
 

@@ -23,11 +23,11 @@
 #include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/ext/tracing/ipc/consumer_ipc_client.h"
+#include "perfetto/ext/tracing/ipc/posix_shared_memory.h"
 #include "perfetto/ext/tracing/ipc/service_ipc_host.h"
 #include "perfetto/tracing/core/trace_config.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/traced/probes/probes_producer.h"
-#include "src/tracing/ipc/posix_shared_memory.h"
 #include "test/fake_producer.h"
 
 #include "protos/perfetto/trace/trace_packet.gen.h"

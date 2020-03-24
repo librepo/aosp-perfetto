@@ -31,7 +31,6 @@ source_set("common") {
     "memfd.cc",
     "memfd.h",
     "posix_shared_memory.cc",
-    "posix_shared_memory.h",
   ]
   deps = [
     "../../../gn:default_deps",

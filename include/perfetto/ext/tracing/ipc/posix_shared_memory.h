@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACING_IPC_POSIX_SHARED_MEMORY_H_
-#define SRC_TRACING_IPC_POSIX_SHARED_MEMORY_H_
+#ifndef INCLUDE_PERFETTO_EXT_TRACING_IPC_POSIX_SHARED_MEMORY_H_
+#define INCLUDE_PERFETTO_EXT_TRACING_IPC_POSIX_SHARED_MEMORY_H_
 
 #include <stddef.h>
 
@@ -70,4 +70,4 @@ class PosixSharedMemory : public SharedMemory {
 
 }  // namespace perfetto
 
-#endif  // SRC_TRACING_IPC_POSIX_SHARED_MEMORY_H_
+#endif  // INCLUDE_PERFETTO_EXT_TRACING_IPC_POSIX_SHARED_MEMORY_H_

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/tracing/ipc/posix_shared_memory.h"
+#include "perfetto/ext/tracing/ipc/posix_shared_memory.h"
 
 #include <fcntl.h>
 #include <stdint.h>
