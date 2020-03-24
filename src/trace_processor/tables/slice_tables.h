@@ -78,6 +78,23 @@ PERFETTO_TP_TABLE(PERFETTO_TP_SCHED_SLICE_TABLE_DEF);
 
 PERFETTO_TP_TABLE(PERFETTO_TP_GPU_SLICES_DEF);
 
+#define PERFETTO_TP_GRAPHICS_FRAME_SLICES_DEF(NAME, PARENT, C) \
+  NAME(GraphicsFrameSliceTable, "frame_slice")                 \
+  PARENT(PERFETTO_TP_SLICE_TABLE_DEF, C)                       \
+  C(StringPool::Id, frame_numbers)                             \
+  C(StringPool::Id, layer_names)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_GRAPHICS_FRAME_SLICES_DEF);
+
+#define PERFETTO_TP_FRAME_STATS_DEF(NAME, PARENT, C) \
+  NAME(GraphicsFrameStatsTable, "frame_stats")       \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                  \
+  C(uint32_t, slice_id)                              \
+  C(int64_t, gpu_time)                               \
+  C(int64_t, latch_delay)                            \
+  C(int64_t, composition_time)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_FRAME_STATS_DEF);
 }  // namespace tables
 }  // namespace trace_processor
 }  // namespace perfetto
