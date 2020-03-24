@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "47a70768_f8027505",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-24T17:05:09Z",
+      "side": 1,
+      "message": "Based on this it seems slice_id is a requirement rather than optional? The commit comment implies if that if slice_id is present it will be selected but here it seems we have to have it for anything to happen.",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "12d054730da31e02ecb3898bb02e4e2802dcfd02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c195095_b1fc2f58",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-24T17:05:09Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we should make a Row component, It seems we might end up extending this concept a bunch (maybe we should handle slice ids, or if we only have a time stamp we could still scroll horizontally). What do you think?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 57
+      },
+      "revId": "12d054730da31e02ecb3898bb02e4e2802dcfd02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a744c7b_fb6eacf7",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 1
@@ -16,6 +62,24 @@
       "revId": "12d054730da31e02ecb3898bb02e4e2802dcfd02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "567c4161_08e99b26",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-24T17:05:09Z",
+      "side": 1,
+      "message": "yeah :/ We should revisit the formatter one of these days.",
+      "parentUuid": "2a744c7b_fb6eacf7",
+      "revId": "12d054730da31e02ecb3898bb02e4e2802dcfd02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
