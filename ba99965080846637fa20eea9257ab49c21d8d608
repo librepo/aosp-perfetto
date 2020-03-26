@@ -22,6 +22,30 @@
       "revId": "ba99965080846637fa20eea9257ab49c21d8d608",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d2a4c7_751146b7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-26T09:47:35Z",
+      "side": 1,
+      "message": "1. Each regex in the list is different so I don\u0027t think we can -- unless you meant precompiling the regexes at config parsing time? IMO the overhead shouldn\u0027t be big enough that we should bother.\n\n2. Good idea, done. Also changed the other existing use of std::regex.",
+      "parentUuid": "a2f40730_375f1ea8",
+      "range": {
+        "startLine": 200,
+        "startChar": 51,
+        "endLine": 200,
+        "endChar": 68
+      },
+      "revId": "ba99965080846637fa20eea9257ab49c21d8d608",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
