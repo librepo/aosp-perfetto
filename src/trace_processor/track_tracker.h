@@ -162,7 +162,8 @@ class TrackTracker {
   TrackId CreateGpuCounterTrack(StringId name,
                                 uint32_t gpu_id,
                                 StringId description = StringId::Null(),
-                                StringId unit = StringId::Null());
+                                StringId unit = StringId::Null(),
+                                uint32_t group_id = 0);
 
   // Converts the given counter value to an absolute value in the unit of the
   // counter, applying incremental delta encoding or unit multipliers as
