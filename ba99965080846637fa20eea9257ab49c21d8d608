@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2f40730_375f1ea8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-26T09:19:51Z",
+      "side": 1,
+      "message": "should we:\n1. hoist this outside the loop.\n2. Use std::regex::extended in the ctor? I guess everybody would expect those.",
+      "range": {
+        "startLine": 200,
+        "startChar": 51,
+        "endLine": 200,
+        "endChar": 68
+      },
+      "revId": "ba99965080846637fa20eea9257ab49c21d8d608",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
