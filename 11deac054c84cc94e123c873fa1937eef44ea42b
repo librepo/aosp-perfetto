@@ -16,6 +16,24 @@
       "revId": "11deac054c84cc94e123c873fa1937eef44ea42b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2496055e_e5c54cd5",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-26T11:48:26Z",
+      "side": 1,
+      "message": "IMO it also makes sense to keep producer_name_filter around. With that, you don\u0027t have to deal with regex-escaping if you just want an exact match.",
+      "parentUuid": "453563f9_9c2b1398",
+      "revId": "11deac054c84cc94e123c873fa1937eef44ea42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
