@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046ef3b5_0dfcbdae",
+        "filename": "src/trace_processor/metrics/android/display_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-26T23:00:04Z",
+      "side": 1,
+      "message": "nit: whitepsace",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "53214834c0acadf446c0a46417d6bef5a2c653be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
