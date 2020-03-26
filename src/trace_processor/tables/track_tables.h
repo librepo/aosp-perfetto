@@ -100,7 +100,8 @@ PERFETTO_TP_TABLE(PERFETTO_TP_SOFTIRQ_COUNTER_TRACK_DEF);
 #define PERFETTO_TP_GPU_COUNTER_TRACK_DEF(NAME, PARENT, C) \
   NAME(GpuCounterTrackTable, "gpu_counter_track")          \
   PARENT(PERFETTO_TP_COUNTER_TRACK_DEF, C)                 \
-  C(uint32_t, gpu_id)
+  C(uint32_t, gpu_id)                                      \
+  C(uint32_t, group_id)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_GPU_COUNTER_TRACK_DEF);
 
