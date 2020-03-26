@@ -589,11 +589,13 @@ TrackId TrackTracker::InternGpuCounterTrack(StringId name, uint32_t gpu_id) {
 TrackId TrackTracker::CreateGpuCounterTrack(StringId name,
                                             uint32_t gpu_id,
                                             StringId description,
-                                            StringId unit) {
+                                            StringId unit,
+                                            uint32_t group_id) {
   tables::GpuCounterTrackTable::Row row(name);
   row.gpu_id = gpu_id;
   row.description = description;
   row.unit = unit;
+  row.group_id = group_id;
 
   return context_->storage->mutable_gpu_counter_track_table()->Insert(row).id;
 }
