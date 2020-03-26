@@ -18,7 +18,8 @@ export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
 
 export interface Config {
   maxDepth: number;
-  trackId: number;
+  namespace: string|undefined;
+  trackId: number|undefined;
 }
 
 export interface Data extends TrackData {

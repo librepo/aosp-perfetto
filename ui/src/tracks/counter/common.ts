@@ -31,6 +31,7 @@ export interface Config {
   minimumValue?: number;
   startTs?: number;
   endTs?: number;
-  trackId: number;
+  namespace: string|undefined;
+  trackId: number|undefined;
   scale?: 'DEFAULT'|'RELATIVE';
 }
