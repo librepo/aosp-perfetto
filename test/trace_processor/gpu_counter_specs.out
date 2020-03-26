@@ -1,0 +1,4 @@
+"name","description","unit","group_id","group_name","group_description","predefined_group"
+"Vertex / Second","Number of vertices per second","25/22",0,"[NULL]","[NULL]","[NULL]"
+"Fragment / Second","Number of fragments per second","26/22",1,"fragment","fragment counters",5
+"Triangle Acceleration","Number of triangles per ms-ms","27/21:21",2,"vertex","vertex counters",4
