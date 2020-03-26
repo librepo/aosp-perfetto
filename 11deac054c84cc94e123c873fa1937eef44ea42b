@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "453563f9_9c2b1398",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-03-26T11:41:47Z",
+      "side": 1,
+      "message": "Should we add a comment deprecating producer_name_filter? so maybe we can remove it in future? Seems strange to have two fields where one is just a super set of possible expressions.",
+      "revId": "11deac054c84cc94e123c873fa1937eef44ea42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
