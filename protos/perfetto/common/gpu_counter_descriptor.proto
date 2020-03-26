@@ -34,6 +34,7 @@ message GpuCounterDescriptor {
     repeated MeasureUnit numerator_units = 7;
     repeated MeasureUnit denominator_units = 8;
     optional bool select_by_default = 9;
+    optional uint32 group_id = 10;
   }
   repeated GpuCounterSpec specs = 1;
 
@@ -65,6 +66,66 @@ message GpuCounterDescriptor {
   // optional.  The producer supports counter sampling by instrumenting the
   // command buffer.
   optional bool supports_instrumented_sampling = 5;
+
+  // Logical groups for a counter.  This is used in the UI to present the
+  // related counters together.
+  message GpuCounterGroup {
+    // A list of standard counter groups.  A standard group has a default
+    // name and description.
+    enum PredefinedGroup {
+      // Non standard group that does not match other predefined groups.
+      NON_STANDARD = 0;
+
+      // Name: Shader
+      // Description: Counters related to shader execution.
+      SHADER = 1;
+
+      // Name: Bandwidth
+      // Description: Counters related to memory bandwidth.
+      BANDWIDTH = 2;
+
+      // Name: Primitive
+      // Description: Counters related to primitives.
+      PRIMITIVE = 3;
+
+      // Name: Vertex
+      // Description: Counters related to vertex.
+      VERTEX = 4;
+
+      // Name: Fragment
+      // Description: Counters related to fragments.
+      FRAGMENT = 5;
+
+      // Name: Texture Cache
+      // Description: Counters related to texture cache.
+      TEXTURE_CACHE = 6;
+
+      // Name: Texture Fetch
+      // Description: Counters related to texture fetch.
+      TEXTURE_FETCH = 7;
+
+      // Name: Preemption
+      // Description: Counters related to preemptions.
+      PREEMPTION = 8;
+    }
+
+    // required. Unique ID for the counter group.
+    optional uint32 group_id = 1;
+
+    // optional.  An enum to indicate this is one of the standard groups
+    // that has already been predefined.
+    optional PredefinedGroup predefined_group = 2;
+
+    // optional. Name of group.  Must be set for a NON_STANDARD group.
+    // Can be used to override the default name for a standard group.
+    optional string name = 3;
+
+    // optional. Description for the group.  Must be set for a
+    // NON_STANDARD group.  Can be used to override the default
+    // description for a standard group.
+    optional string description = 4;
+  }
+  repeated GpuCounterGroup groups = 6;
 
   // next id: 41
   enum MeasureUnit {

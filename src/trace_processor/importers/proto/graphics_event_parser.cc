@@ -191,8 +191,9 @@ void GraphicsEventParser::ParseGpuCounterEvent(int64_t ts, ConstBytes blob) {
 
       auto name_id = context_->storage->InternString(name);
       auto desc_id = context_->storage->InternString(desc);
+      auto group_id = spec.group_id();
       auto track_id = context_->track_tracker->CreateGpuCounterTrack(
-          name_id, 0 /* gpu_id */, desc_id, unit_id);
+          name_id, 0 /* gpu_id */, desc_id, unit_id, group_id);
       gpu_counter_track_ids_.emplace(counter_id, track_id);
     } else {
       // Either counter spec was repeated or it came after counter data.
@@ -200,6 +201,15 @@ void GraphicsEventParser::ParseGpuCounterEvent(int64_t ts, ConstBytes blob) {
                     counter_id, name.ToStdString().c_str());
       context_->storage->IncrementStats(stats::gpu_counters_invalid_spec);
     }
+  }
+  for (auto it = descriptor.groups(); it; ++it) {
+    protos::pbzero::GpuCounterDescriptor_GpuCounterGroup::Decoder group(*it);
+    tables::GpuCounterGroupTable::Row row;
+    row.group_id = group.group_id();
+    row.name = context_->storage->InternString(group.name());
+    row.description = context_->storage->InternString(group.description());
+    row.predefined_group = group.predefined_group();
+    context_->storage->mutable_gpu_counter_group_table()->Insert(row);
   }
 
   for (auto it = event.counters(); it; ++it) {
