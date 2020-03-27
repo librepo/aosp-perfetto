@@ -255,6 +255,7 @@ UniquePid ProcessTracker::SetProcessMetadata(uint32_t pid,
 void ProcessTracker::SetProcessUid(UniquePid upid, uint32_t uid) {
   auto* process_table = context_->storage->mutable_process_table();
   process_table->mutable_uid()->Set(upid, uid);
+  process_table->mutable_android_appid()->Set(upid, uid % 100000);
 }
 
 void ProcessTracker::SetProcessNameIfUnset(UniquePid upid,
