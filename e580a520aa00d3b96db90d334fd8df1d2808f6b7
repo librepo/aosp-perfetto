@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fad5ba40_c21aae58",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-27T13:13:14Z",
+      "side": 1,
+      "message": "Chatted with Sami, and we figured having just one mechanism to clear away these chunks would be simpler. It also seems like the service-based approach is the simpler of the two (fewer changes to SMA).\n\nSo: We now just associate the reservation with an invalid target buffer, send the commits to the service. The service won\u0027t copy the chunks anywhere (since the target buffer is invalid) but still release them as free.",
+      "parentUuid": "2769e703_efe189c5",
+      "range": {
+        "startLine": 132,
+        "startChar": 47,
+        "endLine": 132,
+        "endChar": 75
+      },
+      "revId": "e580a520aa00d3b96db90d334fd8df1d2808f6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "133a9558_f8d892e6",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e580a520aa00d3b96db90d334fd8df1d2808f6b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7de07a_35be0a00",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-27T13:13:14Z",
+      "side": 1,
+      "message": "Oh, I discovered this here and fixing in a separate patch also: https://android-review.googlesource.com/c/platform/external/perfetto/+/1270619",
+      "parentUuid": "133a9558_f8d892e6",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 32
+      },
+      "revId": "e580a520aa00d3b96db90d334fd8df1d2808f6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
