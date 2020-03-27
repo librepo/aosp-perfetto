@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82ad08ab_9f8e73a1",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-27T09:23:24Z",
+      "side": 1,
+      "message": "Can we make this:\n\n            if (legacy_utid) {\n              auto tid_and_pid \u003d UtidToPidAndTid(*legacy_utid);\n              event[\"pid\"] \u003d Json::Int(tid_and_pid.first);\n              event[\"tid\"] \u003d Json::Int(tid_and_pid.second);\n            }\n\n            // Some legacy importers don\u0027t understand \"id2\" fields, so we use\n            // the \"usually\" global \"id\" field instead. This works as long as\n            // the event phase is not in {\u0027N\u0027, \u0027D\u0027, \u0027O\u0027, \u0027(\u0027, \u0027)\u0027}, see\n            // \"LOCAL_ID_PHASES\" in catapult.\n            event[\"id\"] \u003d PrintUint64(track_id.value);",
+      "range": {
+        "startLine": 913,
+        "startChar": 12,
+        "endLine": 924,
+        "endChar": 13
+      },
+      "revId": "d2cbab3d451abd370af1e9eee68bd38c049a588c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a2d55df_c0843661",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-27T09:23:24Z",
+      "side": 1,
+      "message": "nit: no need for {} for ifs with single-line condition \u0026 body 😊",
+      "range": {
+        "startLine": 315,
+        "startChar": 30,
+        "endLine": 315,
+        "endChar": 31
+      },
+      "revId": "d2cbab3d451abd370af1e9eee68bd38c049a588c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
