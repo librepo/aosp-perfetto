@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2769e703_efe189c5",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-27T12:27:54Z",
+      "side": 1,
+      "message": "this imho adds a bit of cofnusion, can\u0027t tell what \"resolved to a garbage buffer\" means",
+      "range": {
+        "startLine": 132,
+        "startChar": 47,
+        "endLine": 132,
+        "endChar": 75
+      },
+      "revId": "e580a520aa00d3b96db90d334fd8df1d2808f6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "133a9558_f8d892e6",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-03-27T12:27:54Z",
+      "side": 1,
+      "message": "how come out of curiosity? (not that I think the order matters, but I am curious if it does and this was necessary in some raare case.)",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 32
+      },
+      "revId": "e580a520aa00d3b96db90d334fd8df1d2808f6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
