@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025e28a4_458b9e11",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-27T13:18:35Z",
+      "side": 1,
+      "message": "nit: {}",
+      "range": {
+        "startLine": 482,
+        "startChar": 10,
+        "endLine": 482,
+        "endChar": 19
+      },
+      "revId": "24b8ecd9ffec5430d877efd5e17456968af75549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459a8ac3_896de8c4",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-27T13:18:35Z",
+      "side": 1,
+      "message": "For extra paranoia, static_assert that this is falsy.",
+      "range": {
+        "startLine": 173,
+        "startChar": 28,
+        "endLine": 173,
+        "endChar": 44
+      },
+      "revId": "24b8ecd9ffec5430d877efd5e17456968af75549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd7e7a9_4c941817",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-27T13:18:35Z",
+      "side": 1,
+      "message": "optional nit: Could be a struct too",
+      "range": {
+        "startLine": 253,
+        "startChar": 33,
+        "endLine": 253,
+        "endChar": 42
+      },
+      "revId": "24b8ecd9ffec5430d877efd5e17456968af75549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
