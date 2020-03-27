@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b0a1552_c0a03a90",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-27T13:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025e28a4_458b9e11",
+      "range": {
+        "startLine": 482,
+        "startChar": 10,
+        "endLine": 482,
+        "endChar": 19
+      },
+      "revId": "24b8ecd9ffec5430d877efd5e17456968af75549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "459a8ac3_896de8c4",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8f43de38_1cd33ebd",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-27T13:55:04Z",
+      "side": 1,
+      "message": "Replaced any conditions with explicit \u003d\u003d/!\u003d kInvalidBufferId instead.",
+      "parentUuid": "459a8ac3_896de8c4",
+      "range": {
+        "startLine": 173,
+        "startChar": 28,
+        "endLine": 173,
+        "endChar": 44
+      },
+      "revId": "24b8ecd9ffec5430d877efd5e17456968af75549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fd7e7a9_4c941817",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "24b8ecd9ffec5430d877efd5e17456968af75549",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70588cb0_cb4e6bb0",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-03-27T13:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd7e7a9_4c941817",
+      "range": {
+        "startLine": 253,
+        "startChar": 33,
+        "endLine": 253,
+        "endChar": 42
+      },
+      "revId": "24b8ecd9ffec5430d877efd5e17456968af75549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
