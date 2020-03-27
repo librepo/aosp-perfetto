@@ -101,6 +101,14 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   virtual void BindStartupTargetBuffer(uint16_t target_buffer_reservation_id,
                                        BufferID target_buffer_id) = 0;
 
+  // Clear away any buffered commits for the given target buffer reservation
+  // from the SMB and treat the reservation as resolved to a garbage buffer for
+  // any future commits. The producer can call this, for example, if connection
+  // to the tracing service failed or the session was stopped concurrently
+  // before the connection was established.
+  virtual void AbortStartupTracingForReservation(
+      uint16_t target_buffer_reservation_id) = 0;
+
   // Notifies the service that all data for the given FlushRequestID has been
   // committed in the shared memory buffer. Should only be called while bound.
   virtual void NotifyFlushComplete(FlushRequestID) = 0;
