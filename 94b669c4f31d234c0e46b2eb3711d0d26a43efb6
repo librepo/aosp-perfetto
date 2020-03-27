@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a35a717_0250a548",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-03-27T18:25:24Z",
+      "side": 1,
+      "message": "Add the comment on what this magic is (it was on the original sql)?",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 66
+      },
+      "revId": "94b669c4f31d234c0e46b2eb3711d0d26a43efb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
