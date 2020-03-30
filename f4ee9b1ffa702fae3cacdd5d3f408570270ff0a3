@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04b81524_1d64191c",
+        "filename": "src/trace_processor/metrics/android/android_ion.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-30T15:54:44Z",
+      "side": 1,
+      "message": "super-nit: AS is sometimes capitalised and sometimes not in this file",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "f4ee9b1ffa702fae3cacdd5d3f408570270ff0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe822a87_4d55c010",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-30T15:54:44Z",
+      "side": 1,
+      "message": "It seems like this ignores the status value?",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 14
+      },
+      "revId": "f4ee9b1ffa702fae3cacdd5d3f408570270ff0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab66550_b4952727",
+        "filename": "src/trace_processor/rpc/rpc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-30T15:54:44Z",
+      "side": 1,
+      "message": "This seems like it should have the same signature as RawQuery? Maybe the proto ComputeMetric should wrap the metrics proto so it can report error messages.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "f4ee9b1ffa702fae3cacdd5d3f408570270ff0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58b4380_d3b25058",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-30T15:54:44Z",
+      "side": 1,
+      "message": "Prefer:\n\n  for (const x of xs) {\n    ys.push(x);\n  }\n\nwhere the the size of xs is unbounded to avoid running out of stack.",
+      "range": {
+        "startLine": 781,
+        "startChar": 21,
+        "endLine": 781,
+        "endChar": 40
+      },
+      "revId": "f4ee9b1ffa702fae3cacdd5d3f408570270ff0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c55d350_be9eded4",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-30T15:54:44Z",
+      "side": 1,
+      "message": "Are these used by the tracks? If so I think you need to ensure this method is run even when loading from permalink. If not maybe we should delete these tables at the end of the method.",
+      "range": {
+        "startLine": 791,
+        "startChar": 19,
+        "endLine": 791,
+        "endChar": 43
+      },
+      "revId": "f4ee9b1ffa702fae3cacdd5d3f408570270ff0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ac02c7_ad768542",
+        "filename": "ui/src/tracks/chrome_slices/common.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-30T15:54:44Z",
+      "side": 1,
+      "message": "This can be written:\n\n  namespace?: string\n\nBut maybe this should not be optional and just be set to \"\" if there is no namespace.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "f4ee9b1ffa702fae3cacdd5d3f408570270ff0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ac0e16_b394f088",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-30T15:54:44Z",
+      "side": 1,
+      "message": "I\u0027m confused by this, is _slice a valid table name?",
+      "range": {
+        "startLine": 35,
+        "startChar": 48,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "f4ee9b1ffa702fae3cacdd5d3f408570270ff0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b69f8ebd_bc3b3a8a",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-03-30T15:54:44Z",
+      "side": 1,
+      "message": "maybe this should be a function:\n\n`${this.namespace(\"slice\")}`\n\nThat way if we change the logic here (e.g. _ changing to .) we\u0027ll only have to change one place.",
+      "range": {
+        "startLine": 35,
+        "startChar": 23,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "f4ee9b1ffa702fae3cacdd5d3f408570270ff0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
