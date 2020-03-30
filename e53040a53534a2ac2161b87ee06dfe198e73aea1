@@ -1,0 +1,224 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002181462",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1271663?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "5376b162_e8d5ff84",
+          "description": "Change to \"src/trace_processor/importers/ftrace/binder_tracker.cc\"",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+              "range": {
+                "startLine": 72,
+                "startChar": 15,
+                "endLine": 72,
+                "endChar": 22
+              },
+              "replacement": "RECEIVE"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "07846ccf_0955a196",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-30T07:58:14Z",
+      "side": 1,
+      "message": "Common typo found: \"RECIEVE\" -- should it be \"RECEIVE\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "e53040a53534a2ac2161b87ee06dfe198e73aea1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002181462",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1271663?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "3c05e90e_c932fb4f",
+          "description": "Change to \"src/trace_processor/importers/ftrace/binder_tracker.cc\"",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 26,
+                "endLine": 91,
+                "endChar": 33
+              },
+              "replacement": "receive"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "be62b7a9_bfdc6fb3",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-30T07:58:14Z",
+      "side": 1,
+      "message": "Common typo found: \"recieve\" -- should it be \"receive\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "e53040a53534a2ac2161b87ee06dfe198e73aea1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002181462",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1271663?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "f172a953_6dd7b97f",
+          "description": "Change to \"src/trace_processor/importers/ftrace/binder_tracker.cc\"",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 23,
+                "endLine": 152,
+                "endChar": 31
+              },
+              "replacement": "received"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e577ef06_b25d4574",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-30T07:58:14Z",
+      "side": 1,
+      "message": "Common typo found: \"recieved\" -- should it be \"received\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "e53040a53534a2ac2161b87ee06dfe198e73aea1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002181462",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1271663?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "bf5058b1_d4b0cedc",
+          "description": "Change to \"src/trace_processor/importers/ftrace/binder_tracker.cc\"",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+              "range": {
+                "startLine": 162,
+                "startChar": 49,
+                "endLine": 162,
+                "endChar": 56
+              },
+              "replacement": "receive"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b4a200b4_ec90f6f0",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-30T07:58:14Z",
+      "side": 1,
+      "message": "Common typo found: \"recieve\" -- should it be \"receive\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 162,
+        "startChar": 49,
+        "endLine": 162,
+        "endChar": 56
+      },
+      "revId": "e53040a53534a2ac2161b87ee06dfe198e73aea1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002181462",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1271663?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "edafb688_b844becf",
+          "description": "Change to \"src/trace_processor/importers/ftrace/binder_tracker.cc\"",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+              "range": {
+                "startLine": 171,
+                "startChar": 44,
+                "endLine": 171,
+                "endChar": 52
+              },
+              "replacement": "received"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6c62c3ea_08cdc139",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-30T07:58:14Z",
+      "side": 1,
+      "message": "Common typo found: \"recieved\" -- should it be \"received\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 171,
+        "startChar": 44,
+        "endLine": 171,
+        "endChar": 52
+      },
+      "revId": "e53040a53534a2ac2161b87ee06dfe198e73aea1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
