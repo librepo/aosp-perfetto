@@ -777,8 +777,154 @@ export class TraceController extends Controller<States> {
       });
     }
 
+    const annotationTracks = await this.listAnnotationTracks();
+    for (const t of annotationTracks) {
+      tracksToAdd.push(t);
+    }
+
     addTrackGroupActions.push(Actions.addTracks({tracks: tracksToAdd}));
     globals.dispatchMultiple(addTrackGroupActions);
+  }
+
+  private async listAnnotationTracks(): Promise<AddTrackArgs[]> {
+    const engine = assertExists<Engine>(this.engine);
+
+    await engine.query(`
+      CREATE TABLE annotation_counter_track(
+        id INTEGER PRIMARY KEY,
+        name STRING,
+        __metric_name STRING
+      );
+    `);
+    await engine.query(`
+      CREATE TABLE annotation_counter(
+        id BIG INT,
+        track_id INT,
+        ts BIG INT,
+        value DOUBLE,
+        PRIMARY KEY (track_id, ts)
+      ) WITHOUT ROWID;
+    `);
+
+    await engine.query(`
+      CREATE TABLE annotation_slice_track(
+        id INTEGER PRIMARY KEY,
+        name STRING,
+        __metric_name STRING
+      );
+    `);
+    await engine.query(`
+      CREATE TABLE annotation_slice(
+        id BIG INT,
+        track_id INT,
+        ts BIG INT,
+        dur BIG INT,
+        depth INT,
+        name STRING,
+        PRIMARY KEY (track_id, ts)
+      ) WITHOUT ROWID;
+    `);
+
+    for (const metric of ['android_startup', 'android_ion']) {
+      // We don't care about the actual result of metric here as we are just
+      // interested in the annotation tracks.
+      const engine = assertExists<Engine>(this.engine);
+      await engine.computeMetric([metric]);
+
+      const result = await engine.query(`
+        SELECT * FROM ${metric}_annotations LIMIT 1`);
+
+      const hasSliceName =
+          result.columnDescriptors.some(x => x.name === 'slice_name');
+      const hasDur = result.columnDescriptors.some(x => x.name === 'dur');
+
+      if (hasSliceName && hasDur) {
+        await engine.query(`
+          INSERT INTO annotation_slice_track(name, __metric_name)
+          SELECT DISTINCT track_name, '${metric}' as metric_name
+          FROM ${metric}_annotations
+          WHERE track_type = 'slice'
+        `);
+        await engine.query(`
+          INSERT INTO annotation_slice(id, track_id, ts, dur, depth, name)
+          SELECT
+            -1 as id,
+            t.id AS track_id,
+            ts,
+            dur,
+            0 AS depth,
+            slice_name AS name
+          FROM ${metric}_annotations a
+          JOIN annotation_slice_track t
+          ON a.track_name = t.name AND t.__metric_name = '${metric}'
+          ORDER BY t.id, ts
+        `);
+      }
+
+      const hasValue = result.columnDescriptors.some(x => x.name === 'value');
+      if (hasValue) {
+        await engine.query(`
+          INSERT INTO annotation_counter_track(name, __metric_name)
+          SELECT DISTINCT track_name, '${metric}' as metric_name
+          FROM ${metric}_annotations
+          WHERE track_type = 'counter'
+        `);
+        await engine.query(`
+          INSERT INTO annotation_counter(id, track_id, ts, value)
+          SELECT
+            -1 as id,
+            t.id AS track_id,
+            ts,
+            value
+          FROM ${metric}_annotations a
+          JOIN annotation_counter_track t
+          ON a.track_name = t.name AND t.__metric_name = '${metric}'
+          ORDER BY t.id, ts
+        `);
+      }
+    }
+
+    const annotationTracks: AddTrackArgs[] = [];
+    const annotationSliceRows = await engine.query(`
+      SELECT id, name FROM annotation_slice_track`);
+    for (let i = 0; i < annotationSliceRows.numRecords; i++) {
+      const id = annotationSliceRows.columns[0].longValues![i];
+      const name = annotationSliceRows.columns[1].stringValues![i];
+      annotationTracks.push({
+        engineId: this.engineId,
+        kind: SLICE_TRACK_KIND,
+        name,
+        trackGroup: SCROLLING_TRACK_GROUP,
+        config: {
+          maxDepth: 0,
+          namespace: 'annotation',
+          trackId: id,
+        },
+      });
+    }
+
+    const annotationCounterRows = await engine.query(`
+      SELECT id, name FROM annotation_counter_track`);
+    for (let i = 0; i < annotationCounterRows.numRecords; i++) {
+      const id = annotationCounterRows.columns[0].longValues![i];
+      const name = annotationCounterRows.columns[1].stringValues![i];
+      annotationTracks.push({
+        engineId: this.engineId,
+        kind: 'CounterTrack',
+        name,
+        trackGroup: SCROLLING_TRACK_GROUP,
+        config: {
+          name,
+          namespace: 'annotation',
+          trackId: id,
+        }
+      });
+    }
+
+    await engine.query(`DROP VIEW annotation_counter_track`);
+    await engine.query(`DROP VIEW annotation_slice_track`);
+
+    return annotationTracks;
   }
 
   private async listThreads() {

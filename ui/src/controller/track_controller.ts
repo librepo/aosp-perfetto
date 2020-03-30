@@ -54,6 +54,13 @@ export abstract class TrackController<Config = {},
     return this.trackState.config as Config;
   }
 
+  namespace(tableName: string): string {
+    const namespace = (this.config as unknown as {namespace: string}).namespace;
+    return namespace === undefined || namespace === '' ?
+        tableName :
+        `${namespace}_${tableName}`;
+  }
+
   publish(data: Data): void {
     this.data = data;
     globals.publish('TrackData', {id: this.trackId, data});
