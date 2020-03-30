@@ -47,9 +47,10 @@ void PollRunState(bool desired_run_state,
 
 bool IsDebuggableBuild() {
   char buf[PROP_VALUE_MAX + 1] = {};
-  int ret = __system_property_get("ro.debuggable", buf);
+  int ret = __system_property_get("ro.build.type", buf);
   PERFETTO_CHECK(ret >= 0);
-  return std::string(buf) == "1";
+  const std::string buf_str(buf);
+  return buf_str == "eng" || buf_str == "userdebug";
 }
 
 // note: cannot use gtest macros due to return type
