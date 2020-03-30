@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab1d10b_518ba743",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-03-30T13:04:13Z",
+      "side": 1,
+      "message": "Remove before landing :)",
+      "range": {
+        "startLine": 1245,
+        "startChar": 4,
+        "endLine": 1245,
+        "endChar": 11
+      },
+      "revId": "5cc38e58d7c26ec3c46ee14cbcbde0b0ee9dc47c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
