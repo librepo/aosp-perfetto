@@ -18,6 +18,8 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_BINDER_TRACKER_H_
 
 #include <stdint.h>
+#include <map>
+#include <set>
 
 #include "src/trace_processor/storage/trace_storage.h"
 
@@ -31,15 +33,29 @@ class BinderTracker {
   explicit BinderTracker(TraceProcessorContext*);
   virtual ~BinderTracker();
 
-  void Transaction(int64_t timestamp, uint32_t pid);
+  void Transaction(int64_t timestamp,
+                   uint32_t tid,
+                   uint32_t dest_tgid,
+                   uint32_t dest_tid,
+                   boolean_t is_reply,
+                   uint32_t flags);
   void Locked(int64_t timestamp, uint32_t pid);
-  void Lock(int64_t timestamp, uint32_t pid);
+  void Lock(int64_t timestamp, uint32_t dest_pid);
   void Unlock(int64_t timestamp, uint32_t pid);
   void TransactionReceived(int64_t timestamp, uint32_t pid);
-  void TransactionAllocBuf(int64_t timestamp, uint32_t pid);
+  void TransactionAllocBuf(int64_t timestamp, uint32_t pid, uint64_t data_size, uint64_t offsets_size);
 
  private:
   TraceProcessorContext* const context_;
+  std::map<UniqueTid, UniqueTid> waiting_;
+  std::set<UniqueTid> attemptLock_;
+  std::set<UniqueTid> lockAcquired_;
+
+  const StringId binder_category_id_;
+  const StringId lock_waiting_id_;
+  const StringId lock_held_id_;
+
+   
 };
 
 }  // namespace trace_processor

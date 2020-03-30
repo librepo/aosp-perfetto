@@ -315,27 +315,27 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         break;
       }
       case FtraceEvent::kBinderTransactionFieldNumber: {
-        binder_tracker_.Transaction(ts, pid);
+        ParseBinderTransaction(ts, pid, data);
         break;
       }
       case FtraceEvent::kBinderTransactionReceivedFieldNumber: {
-        binder_tracker_.TransactionReceived(ts, pid);
+        ParseBinderTransactionReceived(ts, pid, data);
         break;
       }
       case FtraceEvent::kBinderTransactionAllocBufFieldNumber: {
-        binder_tracker_.TransactionAllocBuf(ts, pid);
+        ParseBinderTransactionAllocBuf(ts, pid, data);
         break;
       }
       case FtraceEvent::kBinderLockFieldNumber: {
-        binder_tracker_.Lock(ts, pid);
+        ParseBinderLock(ts, pid, data);
         break;
       }
       case FtraceEvent::kBinderUnlockFieldNumber: {
-        binder_tracker_.Unlock(ts, pid);
+        ParseBinderUnlock(ts, pid, data);
         break;
       }
       case FtraceEvent::kBinderLockedFieldNumber: {
-        binder_tracker_.Locked(ts, pid);
+        ParseBinderLocked(ts, pid, data);
         break;
       }
       case FtraceEvent::kSdeTracingMarkWriteFieldNumber: {
@@ -747,6 +747,58 @@ void FtraceParser::ParseTaskRename(ConstBytes blob) {
   StringId comm = context_->storage->InternString(evt.newcomm());
   context_->process_tracker->UpdateThreadName(tid, comm);
   context_->process_tracker->UpdateProcessNameFromThreadName(tid, comm);
+}
+
+void FtraceParser::ParseBinderTransaction(int64_t timestamp,
+                                          uint32_t pid,
+                                          ConstBytes blob) {
+  protos::pbzero::BinderTransactionFtraceEvent::Decoder evt(blob.data,
+                                                            blob.size);
+  uint32_t dest_tgid = static_cast<uint32_t>(evt.to_proc());
+  uint32_t dest_tid = static_cast<uint32_t>(evt.to_thread());
+  boolean_t is_reply = static_cast<int32_t>(evt.reply()) == 1;
+  uint32_t flags = static_cast<int32_t>(evt.flags()) == 1;
+  binder_tracker_.Transaction(timestamp, pid, dest_tgid, dest_tid, is_reply, flags);
+}
+
+void FtraceParser::ParseBinderTransactionReceived(int64_t timestamp,
+                                                  uint32_t pid,
+                                                  ConstBytes blob) {
+  protos::pbzero::BinderTransactionReceivedFtraceEvent::Decoder evt(blob.data,
+                                                                    blob.size);
+  binder_tracker_.TransactionReceived(timestamp, pid);
+}
+
+void FtraceParser::ParseBinderTransactionAllocBuf(int64_t timestamp,
+                                                  uint32_t pid,
+                                                  ConstBytes blob) {
+  protos::pbzero::BinderTransactionAllocBufFtraceEvent::Decoder evt(blob.data,
+                                                                    blob.size);
+  uint64_t data_size = static_cast<uint64_t>(evt.data_size());
+  uint64_t offsets_size = static_cast<uint64_t>(evt.offsets_size());
+
+  binder_tracker_.TransactionAllocBuf(timestamp, pid, data_size, offsets_size);
+}
+
+void FtraceParser::ParseBinderLocked(int64_t timestamp,
+                                     uint32_t pid,
+                                     ConstBytes blob) {
+  protos::pbzero::BinderLockedFtraceEvent::Decoder evt(blob.data, blob.size);
+  binder_tracker_.Locked(timestamp, pid);
+}
+
+void FtraceParser::ParseBinderLock(int64_t timestamp,
+                                   uint32_t pid,
+                                   ConstBytes blob) {
+  protos::pbzero::BinderLockFtraceEvent::Decoder evt(blob.data, blob.size);
+  binder_tracker_.Lock(timestamp, pid);
+}
+
+void FtraceParser::ParseBinderUnlock(int64_t timestamp,
+                                     uint32_t pid,
+                                     ConstBytes blob) {
+  protos::pbzero::BinderUnlockFtraceEvent::Decoder evt(blob.data, blob.size);
+  binder_tracker_.Unlock(timestamp, pid);
 }
 
 }  // namespace trace_processor
