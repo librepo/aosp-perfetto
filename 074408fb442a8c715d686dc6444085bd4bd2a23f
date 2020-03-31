@@ -117,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "d87a9cb2_cc62e951",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-03-31T17:43:47Z",
+      "side": 1,
+      "message": "The name is misleading.  It\u0027s the closest thing we have to GPU time before we have GPU data, but it\u0027s not really the GPU time.  I am not sure if there is a more appropriate name than something like queue_to_acquire_time.",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e35db0b6_cf4f47e7",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -133,6 +156,52 @@
         "startChar": 40,
         "endLine": 520,
         "endChar": 63
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50994d43_05e27696",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-03-31T17:43:47Z",
+      "side": 1,
+      "message": "I don\u0027t mind this name as much as the others, but I am not sure people will know what this mean without reading the code.  latch_delay can be interpreted as acquire-to-latch time or queue-to-latch time.",
+      "range": {
+        "startLine": 521,
+        "startChar": 14,
+        "endLine": 521,
+        "endChar": 25
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c111fda_daae5d64",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-03-31T17:43:47Z",
+      "side": 1,
+      "message": "Similar to the gpu_time, this is also misleading.  I think of composition time as the time when HWC is working or the time for client composition, but this include the idle time waiting for vsync.",
+      "range": {
+        "startLine": 522,
+        "startChar": 14,
+        "endLine": 522,
+        "endChar": 30
       },
       "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -255,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "98c7d363_5df52cf5",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-03-31T17:43:47Z",
+      "side": 1,
+      "message": "Agreed, but name it something like SfFrameSlice, SurfaceFlingerFrameSlice or maybe GraphicsFrameSlice.  It\u0027s not a GPU event.",
+      "parentUuid": "46ffae9f_dc649ae3",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 36
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "103c850d_f187a248",
         "filename": "src/trace_processor/tables/slice_tables.h",
         "patchSetId": 6
@@ -312,6 +405,30 @@
       "writtenOn": "2020-03-31T12:41:17Z",
       "side": 1,
       "message": "You don\u0027t need both the frame_id and the slice_id - they are both always going to be the same number.",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24257a68_a0f7c86a",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-03-31T17:43:47Z",
+      "side": 1,
+      "message": "They are not the same.  Maybe we should probably rename frame_id as frame_num?  I am not sure what slice_id is.  Is it the present slices that contribute to the frame stats?",
+      "parentUuid": "f1306ffc_4c1d24b1",
       "range": {
         "startLine": 94,
         "startChar": 14,
