@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f83dd094_bf519cda",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "nit: I\u0027d scope this using to just the function where it\u0027s used rather than for the entire file.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 62
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "461edbbd_ff2e2737",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "nit: here and below, you don\u0027t need to specify base::StringWriter - just the arguments will still intialize the variables correctly",
+      "range": {
+        "startLine": 129,
+        "startChar": 26,
+        "endLine": 129,
+        "endChar": 44
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e8ec31_f941e3b5",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary. The function declaration already makes the args callback optional.",
+      "range": {
+        "startLine": 488,
+        "startChar": 3,
+        "endLine": 489,
+        "endChar": 37
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4cf2108_b37f4ce7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "nit: base::ArraySize",
+      "range": {
+        "startLine": 492,
+        "startChar": 37,
+        "endLine": 492,
+        "endChar": 43
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "940dda6c_d1406139",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "Is it possible that any of these events were missing? If so, you\u0027d get 0 because of default initialization. Maybe something to check against?",
+      "range": {
+        "startLine": 508,
+        "startChar": 63,
+        "endLine": 514,
+        "endChar": 71
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35db0b6_cf4f47e7",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "nit: don\u0027t think the static cast is necessary here",
+      "range": {
+        "startLine": 520,
+        "startChar": 40,
+        "endLine": 520,
+        "endChar": 63
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d34b31a_9bef9231",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 561,
+        "startChar": 55,
+        "endLine": 562,
+        "endChar": 41
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cdec360_e88ee3fc",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "nit: * should be beside auto not next to variable",
+      "range": {
+        "startLine": 587,
+        "startChar": 14,
+        "endLine": 587,
+        "endChar": 16
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9fe65f_e2a50a8b",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "PRefer to use a simple for loop that for_each. imo for loops are neater and you don\u0027t need to work with iterators.",
+      "range": {
+        "startLine": 588,
+        "startChar": 73,
+        "endLine": 593,
+        "endChar": 13
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f635a57_afc20dbc",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "optional: Given that the complexity of this class is growing quite a bit since when it was first written, it may make sense to pull out all the frame tracking logic and put it into a GraphicsFrameTracker or similar.\n\nFor example, tt seems like grouping\npresent_frame_layer_name_ present_frame_name_, present_frame_numbers_, frame_stats_idx_\nwould be beneficial for the reader to follow as they are basically all touched at the same time.\n\nThis is just a suggestion so your choice if you want to do this or not.",
+      "range": {
+        "startLine": 98,
+        "startChar": 48,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ffae9f_dc649ae3",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "The name of this should be GpuFrameSlice or similar. Event has a special meaning inside trace processor and making this table a child of slice is really confusing if it\u0027s called event.",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 36
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "103c850d_f187a248",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "Wait I\u0027m confused about something now. If there\u0027s a one frame event -\u003e many stats relationship here, we do we need frame_numbers and layer_names? Surely you can just put the frame_number on the frame_stats table and then recover that using an SQL join when you need it?",
+      "range": {
+        "startLine": 85,
+        "startChar": 20,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b750103_9f166873",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "I\u0027d add a comment for this two tables indicating the relationship between them (i.e. a 1 frame slice -\u003e many frame stats.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 55
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1306ffc_4c1d24b1",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-03-31T12:41:17Z",
+      "side": 1,
+      "message": "You don\u0027t need both the frame_id and the slice_id - they are both always going to be the same number.",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
