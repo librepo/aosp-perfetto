@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc27b5f5_00baf279",
+        "filename": "src/trace_processor/tables/macros_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-03-31T13:40:15Z",
+      "side": 1,
+      "message": "should this be override?",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "a15de1431d34437700eea227f0b6cb0cd18130f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
