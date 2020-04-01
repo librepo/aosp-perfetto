@@ -52,6 +52,10 @@ void FindPidsForCmdlines(const std::vector<std::string>& cmdlines,
                          std::set<pid_t>* pids);
 bool GetCmdlineForPID(pid_t pid, std::string* name);
 
+// Filters the list of pids (in-place), keeping only the
+// entries satisfying the minimum size criteria.
+void FilterPidsByAnonMemory(uint32_t min_size_kb, std::set<pid_t>* pids);
+
 }  // namespace profiling
 }  // namespace perfetto
 
