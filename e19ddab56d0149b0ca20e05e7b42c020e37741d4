@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e061a13_cd8d0b76",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-01T14:08:25Z",
+      "side": 1,
+      "message": "non-actionable: a bit of a misnomer now, but not a big deal.",
+      "range": {
+        "startLine": 225,
+        "startChar": 51,
+        "endLine": 225,
+        "endChar": 60
+      },
+      "revId": "e19ddab56d0149b0ca20e05e7b42c020e37741d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bedf140d_c658e3a0",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-01T14:08:25Z",
+      "side": 1,
+      "message": "optional nit: \"non-debug\" might be more informative in general imo.",
+      "range": {
+        "startLine": 237,
+        "startChar": 62,
+        "endLine": 237,
+        "endChar": 66
+      },
+      "revId": "e19ddab56d0149b0ca20e05e7b42c020e37741d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9e75de_9d254562",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-01T14:08:25Z",
+      "side": 1,
+      "message": "optional nit: I\u0027d have kept the \"Should\" prefix, otherwise this reads a bit like \"if we have failed to forcefully fork...\".",
+      "range": {
+        "startLine": 393,
+        "startChar": 7,
+        "endLine": 393,
+        "endChar": 29
+      },
+      "revId": "e19ddab56d0149b0ca20e05e7b42c020e37741d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
