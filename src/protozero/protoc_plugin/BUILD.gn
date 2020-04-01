@@ -23,6 +23,7 @@ perfetto_host_executable("protozero_plugin") {
     "../../../gn:protoc_lib",
     "../../../src/base",
   ]
+  defines = [ "GOOGLE_PROTOBUF_NO_RTTI" ]
 }
 
 # The plugin that generates standalone C++ objects from protos (xxx.gen.h).
@@ -35,4 +36,5 @@ perfetto_host_executable("cppgen_plugin") {
     "../../../gn:protoc_lib",
     "../../../src/base",
   ]
+  defines = [ "GOOGLE_PROTOBUF_NO_RTTI" ]
 }
