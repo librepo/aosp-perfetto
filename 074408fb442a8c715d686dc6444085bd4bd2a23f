@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "5efaf370_f041eeef",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T19:48:57Z",
+      "side": 1,
+      "message": "Just synced with Charlie and looks like some cases, the release is happening after queue. One thing we can do here is to get max(release, queue) and then subtract it from acquire to get the GPU time. If GPU time is confusing, we can rename it to \"Wait for GPU\" instead. If we have just the queue to acquire, it is not going to be helpful at all for Charlie\u0027s case and we might need to add another release to acquire, which is not going to be useful for any other case. Getting the actual GPU time is not easy and we can show that this is an approximation and that it can include pre-emption time as well, while hovering or some other way in the UI.",
+      "parentUuid": "c0c9ba12_915746a2",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e35db0b6_cf4f47e7",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -402,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "63f3e669_e8b061b0",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T19:48:57Z",
+      "side": 1,
+      "message": "I don\u0027t think queue to latch is any form of a phase. But, we can clarify this by adding a description column to the stats shown in the UI.",
+      "parentUuid": "50994d43_05e27696",
+      "range": {
+        "startLine": 521,
+        "startChar": 14,
+        "endLine": 521,
+        "endChar": 25
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c111fda_daae5d64",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -413,6 +461,30 @@
       "writtenOn": "2020-03-31T17:43:47Z",
       "side": 1,
       "message": "Similar to the gpu_time, this is also misleading.  I think of composition time as the time when HWC is working or the time for client composition, but this include the idle time waiting for vsync.",
+      "range": {
+        "startLine": 522,
+        "startChar": 14,
+        "endLine": 522,
+        "endChar": 30
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139e88fb_53860462",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T19:48:57Z",
+      "side": 1,
+      "message": "How about renaming it to Composition Phase? We can get rid of showing it as time since its not accurate, but in a sense, the wait period is also part of the phase.",
+      "parentUuid": "1c111fda_daae5d64",
       "range": {
         "startLine": 522,
         "startChar": 14,
