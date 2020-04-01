@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e6b37d72_99dcf203",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f83dd094_bf519cda",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 62
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "461edbbd_ff2e2737",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb381d5_07ec3d71",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "461edbbd_ff2e2737",
+      "range": {
+        "startLine": 129,
+        "startChar": 26,
+        "endLine": 129,
+        "endChar": 44
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bdf5e1b8_40474d04",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e8ec31_f941e3b5",
+      "range": {
+        "startLine": 488,
+        "startChar": 3,
+        "endLine": 489,
+        "endChar": 37
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4cf2108_b37f4ce7",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be102422_799545ed",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4cf2108_b37f4ce7",
+      "range": {
+        "startLine": 492,
+        "startChar": 37,
+        "endLine": 492,
+        "endChar": 43
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "170227c8_86476173",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "It can happen only at the very beginning and at the very end where the timing might cut off some events from the producer. But in general, none of the events should be missing. The very first and the very last slice will be problematic anyway since there is missing information. I think it should be fine.",
+      "parentUuid": "940dda6c_d1406139",
+      "range": {
+        "startLine": 508,
+        "startChar": 63,
+        "endLine": 514,
+        "endChar": 71
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d87a9cb2_cc62e951",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "54899991_7331a13c",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "The reason for a different name from the events is to simplify it. Many people have no idea what the events represent. In a sense, these names represent phases. The frame was waiting on the GPU for this long. Not necessarily that the GPU was working on this frame for the entire duration, but what the GPU was doing during that time can be seen with renderstages.",
+      "parentUuid": "d87a9cb2_cc62e951",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e35db0b6_cf4f47e7",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -151,6 +295,30 @@
       "writtenOn": "2020-03-31T12:41:17Z",
       "side": 1,
       "message": "nit: don\u0027t think the static cast is necessary here",
+      "range": {
+        "startLine": 520,
+        "startChar": 40,
+        "endLine": 520,
+        "endChar": 63
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9fba867_08f77e16",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Without the cast, it was failing compilation since the 0 was getting implicitly casted to int. It was weird though.",
+      "parentUuid": "e35db0b6_cf4f47e7",
       "range": {
         "startLine": 520,
         "startChar": 40,
@@ -232,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "ea97056a_618af962",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d34b31a_9bef9231",
+      "range": {
+        "startLine": 561,
+        "startChar": 55,
+        "endLine": 562,
+        "endChar": 41
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cdec360_e88ee3fc",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -252,6 +444,30 @@
       "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afc095cf_f6ba26b3",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cdec360_e88ee3fc",
+      "range": {
+        "startLine": 587,
+        "startChar": 14,
+        "endLine": 587,
+        "endChar": 16
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "f2ebcc70_5f715b6f",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9fe65f_e2a50a8b",
+      "range": {
+        "startLine": 588,
+        "startChar": 73,
+        "endLine": 593,
+        "endChar": 13
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f635a57_afc20dbc",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
         "patchSetId": 6
@@ -289,6 +529,30 @@
       "writtenOn": "2020-03-31T12:41:17Z",
       "side": 1,
       "message": "optional: Given that the complexity of this class is growing quite a bit since when it was first written, it may make sense to pull out all the frame tracking logic and put it into a GraphicsFrameTracker or similar.\n\nFor example, tt seems like grouping\npresent_frame_layer_name_ present_frame_name_, present_frame_numbers_, frame_stats_idx_\nwould be beneficial for the reader to follow as they are basically all touched at the same time.\n\nThis is just a suggestion so your choice if you want to do this or not.",
+      "range": {
+        "startLine": 98,
+        "startChar": 48,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def12e3f_43af0c4a",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "I like your idea. But how about having that as a clean-up after merging this? I have changes in AGI that depend on this CL to work, which is why I prefer not to wait on this too much.",
+      "parentUuid": "5f635a57_afc20dbc",
       "range": {
         "startLine": 98,
         "startChar": 48,
@@ -348,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "9c7921e3_847937bc",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98c7d363_5df52cf5",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 36
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "103c850d_f187a248",
         "filename": "src/trace_processor/tables/slice_tables.h",
         "patchSetId": 6
@@ -371,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "91b361d6_3932b97e",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Yes I think the frame_numbers and layer_names can be removed from the stats table and later obtained by doing a join. I think I was trying to simplify the query when doing this. Will move it.",
+      "parentUuid": "103c850d_f187a248",
+      "range": {
+        "startLine": 85,
+        "startChar": 20,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b750103_9f166873",
         "filename": "src/trace_processor/tables/slice_tables.h",
         "patchSetId": 6
@@ -391,6 +703,30 @@
       "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff14459_eae9453c",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b750103_9f166873",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 55
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -429,6 +765,30 @@
       "side": 1,
       "message": "They are not the same.  Maybe we should probably rename frame_id as frame_num?  I am not sure what slice_id is.  Is it the present slices that contribute to the frame stats?",
       "parentUuid": "f1306ffc_4c1d24b1",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657051c1_e643b2dd",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-01T00:51:41Z",
+      "side": 1,
+      "message": "As Raymond said, they are not the same. The slice_id here is the slice_id from frame_events table which defines the relation between them.",
+      "parentUuid": "24257a68_a0f7c86a",
       "range": {
         "startLine": 94,
         "startChar": 14,
