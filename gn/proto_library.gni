@@ -14,6 +14,11 @@
 
 import("perfetto.gni")
 
+if (perfetto_use_system_protobuf) {
+  print("using sys proto")
+}
+
+
 # This gni file defines rules for proto generation. There are various types of
 # proto targets that can be defined in our codebase:
 # "lite" targets: these use the standard libprotobuf library. They are used
