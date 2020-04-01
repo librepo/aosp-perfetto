@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e30271de_d3bf9947",
+        "filename": "src/profiling/common/callstack_trie.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-01T19:40:08Z",
+      "side": 1,
+      "message": "we already iterate over the libunwindstack frames when adding build IDs, one option would be to reverse the order there (not necessarily better, just saying).",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "fa2dd874eca2fe1c0eeecfd7749d5848f34c410f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f20dab2_0e4a4bea",
+        "filename": "src/profiling/common/callstack_trie.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-01T19:40:08Z",
+      "side": 1,
+      "message": "This comment needs to be updated",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 76
+      },
+      "revId": "fa2dd874eca2fe1c0eeecfd7749d5848f34c410f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
