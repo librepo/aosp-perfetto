@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "c0c9ba12_915746a2",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-04-01T17:44:24Z",
+      "side": 1,
+      "message": "The issue is that people will interpret it incorrectly.  queue_to_acquire_time may not mean anything to some people.  For those people, they will either look it up or ignore it.  And I am not saying I like that name either, it\u0027s just that it\u0027s correct enough to be acceptable.\n\nGPU time means something else to most people.  You can argue this is still related to GPU and I would somewhat agree with you.  But for most other people didn\u0027t read the code, they will interpret it differently.  The fact that they can look at the render stages may actually make it worse, because they can see that we can get the actual GPU time and assume this GPU time is calculated by summing the render stages.\n\nIn fact, even members of the GPU team will not know what this means exactly without reading the code.  For example, Charlie found that for certain apps, the release-to-acquire time is closer to the actual GPU time, and he has been using release-to-acquire instead of queue-to-acquire in the cases that he wasn\u0027t able to get render stages.\n\nIf we have actual slices corresponding to these timing in the buffer track, then maybe we can afford to be a little less accurate if we make it obvious this is the same as the duration of specific slices.",
+      "parentUuid": "54899991_7331a13c",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e35db0b6_cf4f47e7",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
