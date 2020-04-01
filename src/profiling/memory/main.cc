@@ -23,6 +23,8 @@
 #include <getopt.h>
 #include <signal.h>
 
+#include <unwindstack/Elf.h>
+
 #include "perfetto/ext/base/event_fd.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/unix_socket.h"
@@ -113,9 +115,11 @@ int HeapprofdMain(int argc, char** argv) {
     return 0;
   }
 
+  unwindstack::Elf::SetCachingEnabled(true);
+
   // If |target_pid| is given, we're supposed to be operating as a private
-  // heapprofd for that process. Note that we might not be a direct child due to
-  // reparenting.
+  // heapprofd for that process. Note that we might not be a direct child
+  // due to reparenting.
   bool tpid_set = target_pid != base::kInvalidPid;
   bool tcmd_set = !target_cmdline.empty();
   bool fds_set = !!inherited_sock_fd;
