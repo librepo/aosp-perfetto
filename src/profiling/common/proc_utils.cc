@@ -32,14 +32,49 @@ bool GetProcFile(pid_t pid, const char* file, char* filename_buf, size_t size) {
   ssize_t written = snprintf(filename_buf, size, "/proc/%d/%s", pid, file);
   if (written < 0 || static_cast<size_t>(written) >= size) {
     if (written < 0)
-      PERFETTO_ELOG("Failed to concatenate cmdline file.");
+      PERFETTO_ELOG("Failed to concatenate proc file.");
     else
-      PERFETTO_ELOG("Overflow when concatenating cmdline file.");
+      PERFETTO_ELOG("Overflow when concatenating proc file.");
     return false;
   }
   return true;
 }
 
+base::Optional<uint32_t> ParseProcStatusSize(const std::string& status,
+                                             const std::string& key) {
+  auto entry_idx = status.find(key);
+  if (entry_idx == std::string::npos)
+    return {};
+  entry_idx = status.find_first_not_of(" \t", entry_idx + key.size());
+  if (entry_idx == std::string::npos)
+    return {};
+  int32_t val = atoi(status.c_str() + entry_idx);
+  if (val < 0) {
+    PERFETTO_ELOG("Unexpected value reading %s", key);
+    return {};
+  }
+  return static_cast<uint32_t>(val);
+}
+
+bool ShouldFilterPid(uint32_t min_size_kb, pid_t pid) {
+  std::string path = "/proc/" + std::to_string(pid) + "/status";
+  std::string status;
+  if (!base::ReadFile(path, &status)) {
+    PERFETTO_ELOG("Failed to read %s", path.c_str());
+    return true;
+  }
+  auto anon_rss = ParseProcStatusSize(status, "RssAnon:");
+  auto swap = ParseProcStatusSize(status, "VmSwap:");
+  if (anon_rss.has_value() && swap.has_value()) {
+    uint32_t anon_kb = anon_rss.value() + swap.value();
+    if (anon_kb < min_size_kb) {
+      PERFETTO_DLOG("Removing pid %d from profiled set (anon: %d kB)", pid,
+                    anon_kb);
+      return true;
+    }
+  }
+  return false;
+}
 }  // namespace
 
 base::Optional<std::vector<std::string>> NormalizeCmdlines(
@@ -136,6 +171,16 @@ void FindPidsForCmdlines(const std::vector<std::string>& cmdlines,
         pids->emplace(static_cast<pid_t>(pid));
     }
   });
+}
+
+void FilterPidsByAnonMemory(uint32_t min_size_kb, std::set<pid_t>* pids) {
+  for (auto it = pids->begin(); it != pids->end();) {
+    if (ShouldFilterPid(min_size_kb, *it)) {
+      it = pids->erase(it);
+    } else {
+      ++it;
+    }
+  }
 }
 
 }  // namespace profiling
