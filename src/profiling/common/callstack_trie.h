@@ -147,7 +147,7 @@ class GlobalCallstackTrie {
   static void IncrementNode(Node* node);
   static void DecrementNode(Node* node);
 
-  std::vector<Interned<Frame>> BuildCallstack(const Node* node) const;
+  std::vector<Interned<Frame>> BuildInverseCallstack(const Node* node) const;
 
   // Purges all interned callstacks (and the associated internings), without
   // restarting any interning sequences. Incompatible with external refcounting
