@@ -24,6 +24,11 @@
 
 namespace perfetto {
 namespace trace_processor {
+namespace {
+// kthreadd is the parent process for all kernel threads and always has
+// pid == 2 on Linux and Android.
+const uint32_t kKthreaddPid = 2;
+}  // namespace
 
 SystraceParser::SystraceParser(TraceProcessorContext* ctx)
     : context_(ctx), lmk_id_(ctx->storage->InternString("mem.lmk")) {}
@@ -81,11 +86,11 @@ void SystraceParser::ParseSdeTracingMarkWrite(int64_t ts,
                                               char trace_type,
                                               bool trace_begin,
                                               base::StringView trace_name,
-                                              uint32_t tgid,
+                                              uint32_t,
                                               int64_t value) {
   systrace_utils::SystraceTracePoint point{};
   point.name = trace_name;
-  point.tgid = tgid;
+  point.tgid = kKthreaddPid;
   point.value = value;
   // Some versions of this trace point fill trace_type with one of (B/E/C),
   // others use the trace_begin boolean and only support begin/end events:
