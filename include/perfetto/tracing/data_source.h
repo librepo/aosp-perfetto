@@ -45,6 +45,13 @@
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
+// PERFETTO_USER_EXPORT is used to mark symbols in Perfetto's headers (typically
+// templates) that are defined by the user outside of Perfetto and should be
+// made visible outside the current module. (e.g., in Chrome's component build).
+#if !defined(PERFETTO_USER_EXPORT)
+#define PERFETTO_USER_EXPORT PERFETTO_EXPORT
+#endif
+
 namespace perfetto {
 namespace internal {
 class TracingMuxerImpl;
@@ -451,11 +458,6 @@ class DataSource : public DataSourceBase {
   static thread_local internal::DataSourceThreadLocalState* tls_state_;
 };
 
-template <typename T, typename D>
-internal::DataSourceStaticState DataSource<T, D>::static_state_;
-template <typename T, typename D>
-thread_local internal::DataSourceThreadLocalState* DataSource<T, D>::tls_state_;
-
 }  // namespace perfetto
 
 // If placed at the end of a macro declaration, eats the semicolon at the end of
@@ -469,9 +471,16 @@ thread_local internal::DataSourceThreadLocalState* DataSource<T, D>::tls_state_;
 #define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(...) \
   PERFETTO_INTERNAL_SWALLOW_SEMICOLON()
 
-// Not needed -- only here for backwards compatibility.
-// TODO(skyostil): Remove this macro.
-#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(...) \
+// This macro must be used once for each data source in one translation unit to
+// allocate static storage for the data source's static state.
+#define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(...)            \
+  template <>                                                      \
+  PERFETTO_USER_EXPORT perfetto::internal::DataSourceStaticState   \
+      perfetto::DataSource<__VA_ARGS__>::static_state_{};          \
+  template <>                                                      \
+  PERFETTO_USER_EXPORT thread_local perfetto::internal::           \
+      DataSourceThreadLocalState*                                  \
+          perfetto::DataSource<__VA_ARGS__>::tls_state_ = nullptr; \
   PERFETTO_INTERNAL_SWALLOW_SEMICOLON()
 
 #endif  // INCLUDE_PERFETTO_TRACING_DATA_SOURCE_H_
