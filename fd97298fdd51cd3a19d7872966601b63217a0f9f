@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3a394054_8f91fb82",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-02T14:53:03Z",
+      "side": 1,
+      "message": "I guessed that, what I am saying is:\n1. you are adding a very simple function that, even if goes unused, doesn\u0027t seem a big deal to maintain. It\u0027s really just a phread_setname wrapper, which will stay around for centuries.\n2. The mental cost of having to deal with 2 thread_utils is imho higher (and I can see us adding stuff to the wrong one by accident)\n\nI am not saying my option is more correct, I am just saying it\u0027s just more pragmatic",
+      "parentUuid": "9e4213d5_3399e69c",
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af0c47be_e910a590",
         "filename": "include/perfetto/ext/base/thread_utils.h",
         "patchSetId": 7
@@ -131,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "df52a976_00bd4b9f",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-02T14:53:03Z",
+      "side": 1,
+      "message": "Imho given that there is no actual need right now, i\u0027d just collappse. I think it\u0027s more liikely that somebody will end up calling SetThreadName without looking too close into this file, and they will break the mac build, and then I will have to fix it.\nI would not even bother with the Maybe in the name.\n(instead I\u0027d call it +Current, SetCurrentThreadName)",
+      "parentUuid": "a4d591d2_684d1236",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b8117e5_0209c6c1",
         "filename": "include/perfetto/ext/base/thread_utils.h",
         "patchSetId": 7
@@ -166,6 +208,30 @@
       "side": 1,
       "message": "No, it measures the string and returns ERANGE if it\u0027s \u003e\u003d16 chars. I\u0027d prefer to sanitize ourselves regardless (this is more readable than having to crack open pthread_setname_np/prctl manpages).",
       "parentUuid": "0b8117e5_0209c6c1",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e08381f9_a2876784",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-02T14:53:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0b675e0_f89a6028",
       "range": {
         "startLine": 42,
         "startChar": 1,
