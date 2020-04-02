@@ -26,6 +26,8 @@
 
 #include <string>
 
+#include "perfetto/base/logging.h"
+
 namespace perfetto {
 namespace android_internal {
 
@@ -55,9 +57,13 @@ bool StartIncidentReport(const char* dest_pkg,
               android::String16("incident")));
 
   if (!service) {
+    PERFETTO_ELOG("Failed to find incident service.");
     return false;
   }
   android::binder::Status s = service->reportIncident(incidentReport);
+  if (!s.isOk()) {
+    PERFETTO_ELOG("ReportIncident failed: %s", s.ToString8().c_str());
+  }
   return s.isOk();
 }
 
