@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af0c47be_e910a590",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-02T09:53:51Z",
+      "side": 1,
+      "message": "nit: newline before also I think you may need string.h for strncpy",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faa52c1b_494d4f91",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-02T09:53:51Z",
+      "side": 1,
+      "message": "You are my hero.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 64
+      },
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
