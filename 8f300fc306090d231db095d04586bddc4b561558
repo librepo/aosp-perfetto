@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "473b7317_54ad1b0c",
+        "filename": "src/profiling/common/proc_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-02T11:52:41Z",
+      "side": 1,
+      "message": "Actually it has different semantics. It expects null termination, whereas in this case this will not be the end of the string",
+      "parentUuid": "e3b843f6_8bf826de",
+      "range": {
+        "startLine": 51,
+        "startChar": 16,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "8f300fc306090d231db095d04586bddc4b561558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76d18ceb_2d834280",
         "filename": "src/profiling/common/proc_utils.cc",
         "patchSetId": 5
