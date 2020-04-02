@@ -356,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "ac4bd0ae_48bb1aa2",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-02T18:17:40Z",
+      "side": 1,
+      "message": "Done. Renamed.",
+      "parentUuid": "c9adffde_0981a959",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e35db0b6_cf4f47e7",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -498,6 +522,30 @@
     },
     {
       "key": {
+        "uuid": "16d6d741_613abb3d",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-02T18:17:40Z",
+      "side": 1,
+      "message": "Renamed the data to be what they are. I agree with what you said, we can show the UI with whatever approximation/explanation we want.",
+      "parentUuid": "c3c51c19_392113c0",
+      "range": {
+        "startLine": 521,
+        "startChar": 14,
+        "endLine": 521,
+        "endChar": 25
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c111fda_daae5d64",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -566,6 +614,30 @@
       "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f5ffaa_5ff7a5be",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-04-02T18:17:40Z",
+      "side": 1,
+      "message": "Done. Renamed.",
+      "parentUuid": "21269827_4c6c7aae",
+      "range": {
+        "startLine": 522,
+        "startChar": 14,
+        "endLine": 522,
+        "endChar": 30
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
