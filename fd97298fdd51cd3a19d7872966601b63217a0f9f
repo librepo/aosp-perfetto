@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e4213d5_3399e69c",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-02T14:17:29Z",
+      "side": 1,
+      "message": "So the existing file is in include/base, which is both part of the public API, as well as has stricter stability guarantees.\nOn the other hand, imo:\n* this util shouldn\u0027t be useful to embedders, only for our internal implementation.\n* we only support a subset of the platforms, while I\u0027d expect the base/ header to handle as many as possible.\n* I can see us tweaking/removing this, which is an another argument for being under /ext.",
+      "parentUuid": "3f6a9430_587f2d1f",
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af0c47be_e910a590",
         "filename": "include/perfetto/ext/base/thread_utils.h",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "50a74bb0_6c55d194",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-02T14:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af0c47be_e910a590",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26969b32_ec36ba5d",
         "filename": "include/perfetto/ext/base/thread_utils.h",
         "patchSetId": 7
@@ -53,6 +95,30 @@
       "writtenOn": "2020-04-02T10:41:15Z",
       "side": 1,
       "message": "the split between Set aand MaybeSet seems overkill, given that then you are always going to call MaybeSet.\nJust merge them together?",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d591d2_684d1236",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-02T14:17:29Z",
+      "side": 1,
+      "message": "Original intent was that if the code in question knows it\u0027s only compiled on platforms that have this, it can call the (conditionally-implemented) SetThreadName.\nOn a smaller scale, this header is a bit obfuscated by the #ifdefs, so there\u0027s a split where one function is the core logic, and the other is the platform-dependent presence vs discard.\n\nHow strongly do you feel about it?",
+      "parentUuid": "26969b32_ec36ba5d",
       "range": {
         "startLine": 41,
         "startChar": 12,
@@ -85,6 +151,30 @@
       "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b675e0_f89a6028",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-02T14:17:29Z",
+      "side": 1,
+      "message": "No, it measures the string and returns ERANGE if it\u0027s \u003e\u003d16 chars. I\u0027d prefer to sanitize ourselves regardless (this is more readable than having to crack open pthread_setname_np/prctl manpages).",
+      "parentUuid": "0b8117e5_0209c6c1",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
