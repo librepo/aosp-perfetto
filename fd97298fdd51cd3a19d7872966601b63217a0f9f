@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9a20269d_8e64e434",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-02T16:12:01Z",
+      "side": 1,
+      "message": "My primary concern is that: some embedder starts to depend on this function because \"it\u0027s there and part of the stable headers\".\n\nI don\u0027t think we should be lazy about ext/ vs non-ext/ separation, if we\u0027ve decided to draw a boundary, we should expect \"similar in purpose but split into two files\" headers. Which is the route I\u0027m taking here.\n\nAm I misunderstanding how set in stone non-ext/ is supposed to be?",
+      "parentUuid": "3a394054_8f91fb82",
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af0c47be_e910a590",
         "filename": "include/perfetto/ext/base/thread_utils.h",
         "patchSetId": 7
