@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "c9adffde_0981a959",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-04-02T17:17:59Z",
+      "side": 1,
+      "message": "\u003e One thing we can do here is to get max(release, queue) and then subtract it from acquire to get the GPU time.\n\nNo, you sometimes get an approximation of the GPU time in specific scenarios. \nWe shouldn\u0027t do max(release, queue) because we don\u0027t know what the scenario is. Sometimes, the queue to acquire is the better approximation.  Sometimes, neither of them is a good approximation.\n\n\u003e we can rename it to \"Wait for GPU\" instead\n\"Wait for GPU\" is fine in the UI if and only if UI explain it well.  But notice this is only clear if there is UI for it. The column name here does not have to be the same as what\u0027s shown in the UI.  It\u0027d still preferable for the column name to be named queue_to_acquire so other developers will know what the column means without the reading the code.\n\n\u003e it is not going to be helpful at all for Charlie\u0027s case\nThere is an argument to be made that we should show both queue_to_acquire and release_to_acquire, but I wouldn\u0027t push for that in this CL.  It\u0027s completely dependent on the scenario which is more useful.  Imagine if you had named it GPU time.  Charlie would have made the wrong analysis if he trusted the name.  If it\u0027s named queue_to_acquire, then it\u0027s Charlie\u0027s responsibility to decide whether that is a good approximation of the GPU time for his scenario.\n\n\u003e Getting the actual GPU time is not easy and we can show that this is an approximation\nThat\u0027s my point.  It\u0027s not the GPU time and therefore, it should not be named as such.",
+      "parentUuid": "5efaf370_f041eeef",
+      "range": {
+        "startLine": 519,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 22
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e35db0b6_cf4f47e7",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -450,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "c3c51c19_392113c0",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-04-02T17:17:59Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think queue to latch is any form of a phase\nA phase is whatever we defined.  acquire-to-latch is not a phase either unless we define it as such.  queue-to-latch is sometimes more useful to the developers because that is correlated to the latency.  We can\u0027t possible show every combination of timing, so I am not advocating to change to queue-to-latch.  But there is no need to introduce ambiguity when there is no good reason to do so.\n\n\u003e we can clarify this by adding a description column to the stats shown in the UI.\nThis actually supports renaming it to acquire-to-latch.  This way, it would be clear to perfetto/agi developers what the field mean and still have a user friendly name for consumers.",
+      "parentUuid": "63f3e669_e8b061b0",
+      "range": {
+        "startLine": 521,
+        "startChar": 14,
+        "endLine": 521,
+        "endChar": 25
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c111fda_daae5d64",
         "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
         "patchSetId": 6
@@ -485,6 +533,30 @@
       "side": 1,
       "message": "How about renaming it to Composition Phase? We can get rid of showing it as time since its not accurate, but in a sense, the wait period is also part of the phase.",
       "parentUuid": "1c111fda_daae5d64",
+      "range": {
+        "startLine": 522,
+        "startChar": 14,
+        "endLine": 522,
+        "endChar": 30
+      },
+      "revId": "074408fb442a8c715d686dc6444085bd4bd2a23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21269827_4c6c7aae",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-04-02T17:17:59Z",
+      "side": 1,
+      "message": "\"Composition Phase\" is not really a thing at the moment.  None of the phases we have in those docs are well defined and it\u0027s really not obvious what composition phase really means.  We can make it into a thing if we show a slice like that in AGI, but we haven\u0027t done that yet.",
+      "parentUuid": "139e88fb_53860462",
       "range": {
         "startLine": 522,
         "startChar": 14,
