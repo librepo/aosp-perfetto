@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aba9452_b9ea9bfe",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3488,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-03T14:23:33Z",
+      "side": 1,
+      "message": "You may want to track the permission bits also, I vaguely remember using them in the past when doing some Chrome memory stuff: https://docs.google.com/document/d/1gF3JVf10J0xr2u13gNKWW63tMTMBrGG_aLzgS0XfdhE/edit#heading\u003dh.wyplom32bg2p",
+      "range": {
+        "startLine": 3488,
+        "startChar": 18,
+        "endLine": 3488,
+        "endChar": 22
+      },
+      "revId": "6958f36d8f0423e6029b4b720e61cacc071ff667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45fc263b_6a85ce2c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 3496,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-03T14:23:33Z",
+      "side": 1,
+      "message": "how many of these will there be? If 1000s and 1000s it might be worth making this SOA but I guess don\u0027t bother otherwise",
+      "range": {
+        "startLine": 3496,
+        "startChar": 0,
+        "endLine": 3496,
+        "endChar": 34
+      },
+      "revId": "6958f36d8f0423e6029b4b720e61cacc071ff667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
