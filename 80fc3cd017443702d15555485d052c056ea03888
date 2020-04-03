@@ -22,6 +22,30 @@
       "revId": "80fc3cd017443702d15555485d052c056ea03888",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f967a4_c14fca67",
+        "filename": "src/ipc/protoc_plugin/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1124848
+      },
+      "writtenOn": "2020-04-03T21:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf238b1_f8780b65",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "80fc3cd017443702d15555485d052c056ea03888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
