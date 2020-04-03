@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d77f440_9fc979c7",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:41:33Z",
+      "side": 1,
+      "message": "imho not necessary doesn\u0027t add too much. this TODO could be pasted in any proto we have :)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "a18b534a3a48115abe1400e9035d146322c3f568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca97d4bb_c3d2df7d",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:41:33Z",
+      "side": 1,
+      "message": "I\u0027d separately keep a `int cpu_seen` count and add a DCHECK(cpu_index \u003d\u003d std::to_string(cpu_seen)). Soo if any day some kernel dumps cpus out of order we can tell.",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "a18b534a3a48115abe1400e9035d146322c3f568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83bf13e1_49ae6545",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:41:33Z",
+      "side": 1,
+      "message": "I\u0027d be paranoid and do:\nbase::StripSuffix(StripChars(splits[0], \"\\t\", \" \"), \" \");",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 26
+      },
+      "revId": "a18b534a3a48115abe1400e9035d146322c3f568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d23b1bf_b09cf5b5",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:41:33Z",
+      "side": 1,
+      "message": "splitprefix?",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "a18b534a3a48115abe1400e9035d146322c3f568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed6c13f_81ff3c46",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:41:33Z",
+      "side": 1,
+      "message": "given that we are not going to write anything else I\u0027d call\n\nwriter_-\u003eFlush();\n\nso this doesn\u0027t wait the final flush to commit (can make a difference if you use a DISCARD buffer and smoething else fills it before you get t flush here)",
+      "revId": "a18b534a3a48115abe1400e9035d146322c3f568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
