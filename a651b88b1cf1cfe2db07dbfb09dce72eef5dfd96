@@ -1,0 +1,394 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a1794f6_0e425a7a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 3722,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "can you add your proto to tools/gen_merged_protos?\nIf you do that it won\u0027t disappear from the merged proto here.\n(sry historical reasons, we should whitelist all protos)",
+      "range": {
+        "startLine": 3722,
+        "startChar": 0,
+        "endLine": 3722,
+        "endChar": 31
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6532a63b_ea437ec1",
+        "filename": "protos/perfetto/trace/system_info/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "nit 2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b357f6_d3602e3b",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "nit 2020",
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70597659_950a27d7",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "add some comments? Like:\n// Retrieves cpu information from /proc/cpuinfo and /sys/.... frequencies",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e46cb1e7_c030df39",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "The Processor: line in /proc/cpuinfo",
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a38301e_6678a53f",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "from /sys/...scaling",
+      "range": {
+        "startLine": 23,
+        "startChar": 34,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c1e994_2c6fbd12",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "you need to appen yours here",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5382e352_e69efad4",
+        "filename": "src/traced/probes/system_info/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "nit 2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b009bbf2_83cbc047",
+        "filename": "src/traced/probes/system_info/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "not sure where you got these?\n\nin my mind:\n\n  deps \u003d [\n    \"..:data_source\",\n    \"../../../../gn:default_deps\",\n    \"../../../../include/perfetto/ext/traced\",\n    \"../../../../protos/perfetto/trace:zero\",\n    \"../../../../protos/perfetto/trace/system_info:zero\",\n    \"../../../base\",\n  ]",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b2ab10e_b8026e66",
+        "filename": "src/traced/probes/system_info/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "also\n     \"../../../../gn:default_deps\",\n\n(doesn\u0027t make a difference but if missing can have subtle effects in other projects)",
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc5a18c_6a1452e8",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992643a4_c43d3e72",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "hmm here you are assuming that Processor: is the first line, I\u0027d be a bit more conservative.\nHere if the cpuinfo is:\n\"\"\"\nFoo: bar\nProcessor: arm\n\"\"\"\nhere you return bar instead of arm.\n\nI\u0027d do something like\n\nstatic const char kKey[] \u003d \"Processor:\";\nauto pos \u003d proc_cpu_info.find(kKey);\nif (pos \u003d\u003d npos) return \"unknown\";\nreturn cpuinfo.substr(pos+strlen(kKey)+ 1) .... \\n",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 59
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13d94bb_5e3bac69",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "might be helpful to have a comment that shows how cpuinfo looks like on arm and intel (Without the full flags and useless stuff, like with ... in the middle)",
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f75c80f5_0695b768",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "honestly the way I\u0027d structure this is:\n- Iterate line by line.\n- Split key/value by \":\", trimming trailiing space on the former and leading on the latter (see StripPrefix/Suffix in string_utils.h) \n- When you see a Processor: you update \"last_processor\"\n- When you see a \"processor:\" you start accumulating stuff for the current processor\n- When you see a \"\\n\\n\" you know that the processor section ended and add the accumulated variables to the \"cpu_info\" packet (and reset them)\n\nimho a single loop is easier to follow and update. I wouldn\u0027t splpit the dedicated GetDefaultProcessor",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489753c1_e07fb689",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "imho a bit cleaner if you pass the |cpu| packet as an arg and that takes care of filling it.\nI\u0027d make ReadCpuFrequencies a anonymous namespace function.\nInstead, for tests, I\u0027d mock at the ReadFile level.\nI\u0027d create a virtual std::string ReadFile(string) function, so at the test level you can just re-direct the file reads and leave the rest unmocked.\n\nIt\u0027s more future-proof as I think we\u0027ll add more and more to this (e.g. intel support and the like)",
+      "range": {
+        "startLine": 68,
+        "startChar": 66,
+        "endLine": 68,
+        "endChar": 67
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5175fdd1_3159dee1",
+        "filename": "src/traced/probes/system_info/system_info_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f63a3b0b_8a751c90",
+        "filename": "src/traced/probes/system_info/system_info_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4984e03b_4767bdc6",
+        "filename": "src/traced/probes/system_info/system_info_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T08:52:16Z",
+      "side": 1,
+      "message": "I\u0027d just MOCK here the ReadFile call, more future proof",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 57
+      },
+      "revId": "a651b88b1cf1cfe2db07dbfb09dce72eef5dfd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
