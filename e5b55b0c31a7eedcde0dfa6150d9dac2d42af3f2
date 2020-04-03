@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50571900_3b645ee3",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-03T16:09:30Z",
+      "side": 1,
+      "message": "I think I\u0027m being dense: does this work reloading from a permalink?\n\nIt seems like the tables below: annotation_counter \u0026 annotation_slice are used in tracks but only created if we execute this listTracks which isn\u0027t called for reloading from permalinks (see line 283)",
+      "range": {
+        "startLine": 789,
+        "startChar": 0,
+        "endLine": 789,
+        "endChar": 64
+      },
+      "revId": "e5b55b0c31a7eedcde0dfa6150d9dac2d42af3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f315bd66_1af50958",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-03T16:09:30Z",
+      "side": 1,
+      "message": "Rather than this cast we should either put namespace?: string as a member on this.trackState or do something like https://www.typescriptlang.org/play/#code/JYOwLgpgTgZghgYwgAgMIHsQ2Ac2QbwCgBfQwsATwAcUMtcB1YMACwDk4BbCAZysRQBeNJmx4AZAWQguvfkgBcyHmCig8xANxkYAVxAIwwTMgSjcACTg8O3PgIAUZ+jiV0xASiXOxyYDxEXJlZbOQECQmQo5CgIMF0oEGQAchk7eQhkvySfXG1SQj0DIxM0sKQAFTgAIwAbCAcwGvrQpRU1EBwAGlNzV0DPNtV1COi-GGQnPqsbWXskKZcPD1Gx6Nj4xN6XADoy+ZQAamQmuohQ7THiZAhanhQiNfW4hKTTltlL6NJiIA",
+      "range": {
+        "startLine": 58,
+        "startChar": 22,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "e5b55b0c31a7eedcde0dfa6150d9dac2d42af3f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
