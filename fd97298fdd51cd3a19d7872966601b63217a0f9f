@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "e6debc30_191ce9b5",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-03T17:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a20269d_8e64e434",
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af0c47be_e910a590",
         "filename": "include/perfetto/ext/base/thread_utils.h",
         "patchSetId": 7
@@ -188,6 +206,30 @@
       "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3e28a5_e63f77ce",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-03T17:45:20Z",
+      "side": 1,
+      "message": "Imo \"current\" is implied from the signature.\n\nDone on the collapsing.",
+      "parentUuid": "df52a976_00bd4b9f",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "fd97298fdd51cd3a19d7872966601b63217a0f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
