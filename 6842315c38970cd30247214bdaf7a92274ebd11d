@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9acf2f2d_43268236",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T16:28:33Z",
+      "side": 1,
+      "message": "you need to change this as well.\nThis is the thing that will propagate NORTTI and the like.\n\nThe way I\u0027d do this is:\n\n1. Move config(\"protobuf_gen_config\") from buildtools/BUILD.gn to gn/BUILD.gn\n2. make the  \"-isystem\", rebase_path(\"protobuf/src\", root_build_dir) conditional to if (!use_system_protobuf)\n3. Use that here.",
+      "range": {
+        "startLine": 237,
+        "startChar": 11,
+        "endLine": 237,
+        "endChar": 41
+      },
+      "revId": "6842315c38970cd30247214bdaf7a92274ebd11d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac64a72_2147d01a",
+        "filename": "src/ipc/protoc_plugin/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T16:28:33Z",
+      "side": 1,
+      "message": "this is the wrong place, it won\u0027t propagate down to the generate taargets.\nSee my comment on protobuf_gen_config, the right thing to do is to move that",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "6842315c38970cd30247214bdaf7a92274ebd11d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fea1e07_10103c54",
+        "filename": "src/protozero/protoc_plugin/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T16:28:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "6842315c38970cd30247214bdaf7a92274ebd11d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc3c88a_769e58ea",
+        "filename": "src/protozero/protoc_plugin/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T16:28:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "6842315c38970cd30247214bdaf7a92274ebd11d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
