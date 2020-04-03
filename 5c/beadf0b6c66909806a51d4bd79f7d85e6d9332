@@ -1,0 +1,10 @@
+Autosubmit+1: Primiano Tucci <primiano@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Joel Fernandes <joelaf@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 03 Apr 2020 23:46:51 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1277469
+Project: platform/external/perfetto
+Branch: refs/heads/master
