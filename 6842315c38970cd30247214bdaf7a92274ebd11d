@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "7adccf35_4edd6fea",
+        "filename": "src/ipc/protoc_plugin/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1124848
+      },
+      "writtenOn": "2020-04-03T16:35:58Z",
+      "side": 1,
+      "message": "Huh, what do you mean? If I delete the line above, the build fails. So it is propagating.",
+      "parentUuid": "2ac64a72_2147d01a",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "6842315c38970cd30247214bdaf7a92274ebd11d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fea1e07_10103c54",
         "filename": "src/protozero/protoc_plugin/BUILD.gn",
         "patchSetId": 7
