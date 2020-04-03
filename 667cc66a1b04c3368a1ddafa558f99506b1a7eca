@@ -111,6 +111,23 @@
     },
     {
       "key": {
+        "uuid": "d12b8b63_8efd0c88",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:56:25Z",
+      "side": 1,
+      "message": "you are missing an\n\nimport(\"../perfetto.gni\")\n\nthat\u0027s why CI is failiing",
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30bac5f7_0f8c16fa",
         "filename": "gn/standalone/proto_library.gni",
         "patchSetId": 5
