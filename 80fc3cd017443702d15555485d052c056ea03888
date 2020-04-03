@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdf238b1_f8780b65",
+        "filename": "src/ipc/protoc_plugin/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T20:13:11Z",
+      "side": 1,
+      "message": "hmm this doesn\u0027t seem right here. Maybe something needs to be done at the perfetto_host_executable level. this seems the wrong place to do this.\n\nI see the problem, the problem is that in perfetto_host_executable, which has a dual path for target and host.\n\nThe right thing to do is to remove the \n\n      forward_variables_from(invoker, \"*\")\n\nand forward all but configs, and instead merge the |configs|, something like:\n\n\nif (defined(invoker.configs))\n  configs +\u003d invoker.configs\nforward_variables_from(invoker, \"*\", [\"configs\"])",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "80fc3cd017443702d15555485d052c056ea03888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
