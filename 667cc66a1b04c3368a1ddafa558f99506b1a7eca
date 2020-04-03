@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3a28116_895ca412",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:53:01Z",
+      "side": 1,
+      "message": "this is not the right place.\nthis should be propagated only to prootobuf targets and their dependents, not to all pefetto sources.",
+      "range": {
+        "startLine": 123,
+        "startChar": 42,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7041d5d0_9a7ab393",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:53:01Z",
+      "side": 1,
+      "message": "I\u0027d split this into\n\nconfig(\"system_protoc\") {  (because this is for the compile library)\n  libs \u003d [\"protoc\"] \n}\nand config(\"system_protbuf\") {\n  libs \u003d [\"protobuf\"] \n}\n\nand then\n\n1. Add both to \"protoc_lib\"\n2. Add only system_protobuf to \"prototuf_full\" and \"protobuf_lite\" below",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 23
+      },
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdd4e710_015aecdc",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:53:01Z",
+      "side": 1,
+      "message": "ah realized just now this makes more sense wrapped within the other if, i.e.\n\nif (current \u003d host) {\n  if (use_system) {\n     public_configs \u003d [ \":system_protobuf\" ]\n  }  else { \n     public_deps \u003d [ \"${perfetto_protobuf_target_prefix}:protoc_lib\" ]\n  }\n}",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 10
+      },
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8aaf7ac_2e0b70ae",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:53:01Z",
+      "side": 1,
+      "message": "for consistency I\u0027d add the same if(system) here and aadd a public_configs \u003d [\":system_protobuf\"]",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 1
+      },
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bb38e69_ec26e9b1",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:53:01Z",
+      "side": 1,
+      "message": "Add a comment:\n\n# Used by CrOS system builds. Uses the system version of protobuf\n# from /usr/include instead of the hermetic one.",
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30bac5f7_0f8c16fa",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T14:53:01Z",
+      "side": 1,
+      "message": "does it work if you just add \"protoc\" without /usr/bin?\nMight be a bit better as I expect this can change (e.g. /usr/local/bin)\nDon\u0027t worry if it dooesn\u0027t",
+      "range": {
+        "startLine": 131,
+        "startChar": 29,
+        "endLine": 131,
+        "endChar": 38
+      },
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
