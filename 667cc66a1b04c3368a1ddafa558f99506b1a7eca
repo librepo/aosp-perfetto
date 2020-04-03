@@ -111,6 +111,24 @@
     },
     {
       "key": {
+        "uuid": "33775325_0c4257c3",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1124848
+      },
+      "writtenOn": "2020-04-03T15:43:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4bb38e69_ec26e9b1",
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d12b8b63_8efd0c88",
         "filename": "gn/standalone/proto_library.gni",
         "patchSetId": 5
@@ -122,6 +140,24 @@
       "writtenOn": "2020-04-03T14:56:25Z",
       "side": 1,
       "message": "you are missing an\n\nimport(\"../perfetto.gni\")\n\nthat\u0027s why CI is failiing",
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad889d6d_663e659d",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124848
+      },
+      "writtenOn": "2020-04-03T15:43:54Z",
+      "side": 1,
+      "message": "Weird, because it builds fine for me locally.",
+      "parentUuid": "d12b8b63_8efd0c88",
       "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
