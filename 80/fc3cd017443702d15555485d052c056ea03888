@@ -1,0 +1,13 @@
+Verified+1: Joel Fernandes <joelaf@google.com>
+Open-Source-Licensing+2: Joel Fernandes <joelaf@google.com>
+Lint+2: Joel Fernandes <joelaf@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Autosubmit+1: Joel Fernandes <joelaf@google.com>
+Submitted-by: Joel Fernandes <joelaf@google.com>
+Submitted-at: Fri, 03 Apr 2020 21:42:02 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1278253
+Project: platform/external/perfetto
+Branch: refs/heads/master
