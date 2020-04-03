@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "de1fb797_bcb22c61",
+        "filename": "src/ipc/protoc_plugin/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-03T16:38:07Z",
+      "side": 1,
+      "message": "This should be propagated down to all generated pb.cc files as well (in reality, only the \"lite\" and \"full\" which deppend on libprotobuf)\nOrthogonally, you are now introducing another 4 places where this define is passed, which is harder to maintain. We can keep everything in one place as it was before. See my pevious comment",
+      "parentUuid": "7adccf35_4edd6fea",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "6842315c38970cd30247214bdaf7a92274ebd11d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fea1e07_10103c54",
         "filename": "src/protozero/protoc_plugin/BUILD.gn",
         "patchSetId": 7
