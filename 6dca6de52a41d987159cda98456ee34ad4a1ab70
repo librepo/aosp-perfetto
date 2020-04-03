@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de622fcb_cacb1a02",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 5972,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-03T13:49:12Z",
+      "side": 1,
+      "message": "nit: missing \u0027*\u0027?",
+      "range": {
+        "startLine": 5972,
+        "startChar": 4,
+        "endLine": 5972,
+        "endChar": 5
+      },
+      "revId": "6dca6de52a41d987159cda98456ee34ad4a1ab70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
