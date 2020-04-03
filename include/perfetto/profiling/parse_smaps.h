@@ -18,8 +18,8 @@
 // which should not depend on any Perfetto compilation units other than the
 // client API.
 
-#ifndef SRC_PROFILING_MEMORY_PARSE_SMAPS_H_
-#define SRC_PROFILING_MEMORY_PARSE_SMAPS_H_
+#ifndef INCLUDE_PERFETTO_PROFILING_PARSE_SMAPS_H_
+#define INCLUDE_PERFETTO_PROFILING_PARSE_SMAPS_H_
 
 #include <string>
 
@@ -121,4 +121,4 @@ static bool ParseSmapsLine(char* line,
 }  // namespace profiling
 }  // namespace perfetto
 
-#endif  // SRC_PROFILING_MEMORY_PARSE_SMAPS_H_
+#endif  // INCLUDE_PERFETTO_PROFILING_PARSE_SMAPS_H_
