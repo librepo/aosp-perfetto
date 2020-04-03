@@ -184,6 +184,30 @@
       "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd806115_80a54bdc",
+        "filename": "gn/standalone/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1124848
+      },
+      "writtenOn": "2020-04-03T15:46:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30bac5f7_0f8c16fa",
+      "range": {
+        "startLine": 131,
+        "startChar": 29,
+        "endLine": 131,
+        "endChar": 38
+      },
+      "revId": "667cc66a1b04c3368a1ddafa558f99506b1a7eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
