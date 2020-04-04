@@ -56,4 +56,7 @@ message ProcessStatsConfig {
   // |proc_stats_poll_ms|. Non-multiples will be rounded down to the nearest
   // multiple.
   optional uint32 proc_stats_cache_ttl_ms = 6;
+
+  // Whether to record /proc/tid/time_in_state.
+  optional bool record_thread_time_in_state = 7;
 }
