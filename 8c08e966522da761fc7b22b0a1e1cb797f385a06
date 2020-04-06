@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002307624",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1278952?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "1e451e64_63837582",
+          "description": "Change to \"src/traced/probes/ps/process_stats_data_source_unittest.cc\"",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ps/process_stats_data_source_unittest.cc",
+              "range": {
+                "startLine": 552,
+                "startChar": 5,
+                "endLine": 552,
+                "endChar": 10
+              },
+              "replacement": "Third"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f6e9d3b9_3c2a9f28",
+        "filename": "src/traced/probes/ps/process_stats_data_source_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-06T15:17:54Z",
+      "side": 1,
+      "message": "Common typo found: \"Thrid\" -- should it be \"Third\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 552,
+        "startChar": 5,
+        "endLine": 552,
+        "endChar": 10
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
