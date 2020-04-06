@@ -769,10 +769,13 @@ class JsonExporter {
       const Json::Value* track_args = nullptr;
       bool legacy_chrome_track = false;
       bool is_child_track = false;
+      bool is_descriptor_track = false;
       if (track_args_id) {
         track_args = &args_builder_.GetArgs(*track_args_id);
         legacy_chrome_track = (*track_args)["source"].asString() == "chrome";
         is_child_track = track_args->isMember("parent_track_id");
+        is_descriptor_track =
+            (*track_args)["source"].asString() == "descriptor";
       }
 
       const auto& thread_track = storage_->thread_track_table();
@@ -856,7 +859,7 @@ class JsonExporter {
           }
         }
         writer_.WriteCommonEvent(event);
-      } else if (is_child_track ||
+      } else if (is_descriptor_track ||
                  (legacy_chrome_track && track_args->isMember("source_id"))) {
         // Async event slice.
         auto opt_process_row = process_track.id().IndexOf(TrackId{track_id});
@@ -908,6 +911,12 @@ class JsonExporter {
                                       : exported_pid);
             event["id2"]["local"] = PrintUint64(track_id.value);
           } else {
+            if (legacy_utid) {
+              auto tid_and_pid = UtidToPidAndTid(*legacy_utid);
+              event["pid"] = Json::Int(tid_and_pid.first);
+              event["tid"] = Json::Int(tid_and_pid.second);
+            }
+
             // Some legacy importers don't understand "id2" fields, so we use
             // the "usually" global "id" field instead. This works as long as
             // the event phase is not in {'N', 'D', 'O', '(', ')'}, see
