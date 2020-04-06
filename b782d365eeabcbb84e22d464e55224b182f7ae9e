@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a0f3830_bf1a05e6",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-06T17:26:52Z",
+      "side": 1,
+      "message": "This would have to revert back to is_child_track.",
+      "range": {
+        "startLine": 862,
+        "startChar": 17,
+        "endLine": 862,
+        "endChar": 36
+      },
+      "revId": "b782d365eeabcbb84e22d464e55224b182f7ae9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef9298c_1dbc84bb",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-06T17:26:52Z",
+      "side": 1,
+      "message": "nit: pid_and_tid (so we don\u0027t confuse the order below :))",
+      "range": {
+        "startLine": 915,
+        "startChar": 19,
+        "endLine": 915,
+        "endChar": 30
+      },
+      "revId": "b782d365eeabcbb84e22d464e55224b182f7ae9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c982bc1_ff9cce86",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-06T17:26:52Z",
+      "side": 1,
+      "message": "nit: name_id_ (no need to parse it twice)",
+      "range": {
+        "startLine": 320,
+        "startChar": 56,
+        "endLine": 320,
+        "endChar": 77
+      },
+      "revId": "b782d365eeabcbb84e22d464e55224b182f7ae9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
