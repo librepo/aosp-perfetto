@@ -70,6 +70,30 @@
       "revId": "063ed397f22a0d539e9cd645a72055c275258afa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3fc1f1_805e055d",
+        "filename": "test/gtest_and_gmock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-06T11:32:54Z",
+      "side": 1,
+      "message": "It\u0027s implemented as:\n\n    bool MatchAndExplain(T value,\n                         MatchResultListener* listener) const override {\n      const FloatingPoint\u003cFloatType\u003e actual(value), expected(expected_);\n\n      // Compares NaNs first, if nan_eq_nan_ is true.\n      if (actual.is_nan() || expected.is_nan()) {\n        if (actual.is_nan() \u0026\u0026 expected.is_nan()) {\n          return nan_eq_nan_;\n        }\n        // One is nan; the other is not nan.\n        return false;\n      }\n      if (HasMaxAbsError()) {\n        // We perform an equality check so that inf will match inf, regardless\n        // of error bounds.  If the result of value - expected_ would result in\n        // overflow or if either value is inf, the default result is infinity,\n        // which should only match if max_abs_error_ is also infinity.\n        if (value \u003d\u003d expected_) {\n          return true;\n        }\n\n        const FloatType diff \u003d value - expected_;\n        if (fabs(diff) \u003c\u003d max_abs_error_) {\n          return true;\n        }\n\n        if (listener-\u003eIsInterested()) {\n          *listener \u003c\u003c \"which is \" \u003c\u003c diff \u003c\u003c \" from \" \u003c\u003c expected_;\n        }\n        return false;\n      } else {\n        return actual.AlmostEquals(expected);\n      }\n    }\n\nSee the \"We perform an equality check\" comment :P",
+      "parentUuid": "fb965b32_a9b660d0",
+      "range": {
+        "startLine": 33,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "063ed397f22a0d539e9cd645a72055c275258afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
