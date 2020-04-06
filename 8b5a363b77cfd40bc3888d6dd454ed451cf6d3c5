@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002305227",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1279118?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "64eed749_2f25c2ba",
+          "description": "Change to \"include/perfetto/tracing/track.h\"",
+          "replacements": [
+            {
+              "path": "include/perfetto/tracing/track.h",
+              "range": {
+                "startLine": 87,
+                "startChar": 5,
+                "endLine": 87,
+                "endChar": 13
+              },
+              "replacement": "Construct"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0e401911_5c369d45",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-06T13:53:41Z",
+      "side": 1,
+      "message": "Common typo found: \"Contruct\" -- should it be \"Construct\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "8b5a363b77cfd40bc3888d6dd454ed451cf6d3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
