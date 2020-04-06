@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002304823",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1279115?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "5f775bff_28e90ff7",
+          "description": "Change to \"src/trace_processor/importers/systrace/systrace_parser.cc\"",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/systrace/systrace_parser.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 71,
+                "endLine": 95,
+                "endChar": 79
+              },
+              "replacement": "associate"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6a95bc1b_9b126adf",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-06T13:19:58Z",
+      "side": 1,
+      "message": "Common typo found: \"assocate\" -- should it be \"associate\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 95,
+        "startChar": 71,
+        "endLine": 95,
+        "endChar": 79
+      },
+      "revId": "133a6f69ec91922a494c205958c705acf68ed8db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
