@@ -46,6 +46,30 @@
       "revId": "e13ceff1f185c6f5a10c577f7557aeca51fac39b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e555f93_f321e8a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-06T08:17:31Z",
+      "side": 1,
+      "message": "er, yeah, was \"protobuf\" :) thanks",
+      "parentUuid": "0d273ef9_5a9fcecb",
+      "range": {
+        "startLine": 15,
+        "startChar": 62,
+        "endLine": 15,
+        "endChar": 70
+      },
+      "revId": "e13ceff1f185c6f5a10c577f7557aeca51fac39b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
