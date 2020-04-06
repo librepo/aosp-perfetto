@@ -27,6 +27,7 @@
 #include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/tracing/core/data_source_config.h"
 
 #include "protos/perfetto/config/process_stats/process_stats_config.pbzero.h"
@@ -81,6 +82,12 @@ inline uint32_t ToU32(const char* str) {
   return static_cast<uint32_t>(strtol(str, nullptr, 10));
 }
 
+uint32_t CpuAndFrequencyToIndex(uint32_t cpu, uint32_t frequency) {
+  // TODO(b/153092449): Extract code to compute the index based on CpuInfo and
+  // share it with system_info data source.
+  return frequency + cpu;
+}
+
 }  // namespace
 
 // static
@@ -102,6 +109,8 @@ ProcessStatsDataSource::ProcessStatsDataSource(
   ProcessStatsConfig::Decoder cfg(ds_config.process_stats_config_raw());
   record_thread_names_ = cfg.record_thread_names();
   dump_all_procs_on_start_ = cfg.scan_all_processes_on_start();
+  record_thread_time_in_state_ = cfg.record_thread_time_in_state();
+
   enable_on_demand_dumps_ = true;
   for (auto quirk = cfg.quirks(); quirk; ++quirk) {
     if (*quirk == ProcessStatsConfig::DISABLE_ON_DEMAND)
@@ -285,6 +294,13 @@ std::string ProcessStatsDataSource::ReadProcPidFile(int32_t pid,
   return contents;
 }
 
+base::ScopedDir ProcessStatsDataSource::OpenProcTaskDir(int32_t pid) {
+  char task_path[255];
+  sprintf(task_path, "/proc/%d/task", pid);
+  base::ScopedDir task_dir(opendir(task_path));
+  return task_dir;
+}
+
 std::string ProcessStatsDataSource::ReadProcStatusEntry(const std::string& buf,
                                                         const char* key) {
   auto begin = buf.find(key);
@@ -371,6 +387,7 @@ void ProcessStatsDataSource::Tick(
   if (++thiz.cache_ticks_ == thiz.process_stats_cache_ttl_ticks_) {
     thiz.cache_ticks_ = 0;
     thiz.process_stats_cache_.clear();
+    thiz.thread_time_in_state_cache_.clear();
   }
 }
 
@@ -413,6 +430,16 @@ void ProcessStatsDataSource::WriteAllProcessStats() {
       if (counter != cached.oom_score_adj) {
         GetOrCreateStatsProcess(pid)->set_oom_score_adj(counter);
         cached.oom_score_adj = counter;
+      }
+    }
+
+    if (record_thread_time_in_state_) {
+      base::ScopedDir task_dir = OpenProcTaskDir(pid);
+      if (!task_dir)
+        continue;
+
+      while (int32_t tid = ReadNextNumericDir(*task_dir)) {
+        WriteThreadStats(pid, tid);
       }
     }
 
@@ -536,6 +563,38 @@ bool ProcessStatsDataSource::WriteMemCounters(int32_t pid,
   return proc_status_has_mem_counters;
 }
 
+void ProcessStatsDataSource::WriteThreadStats(int32_t pid, int32_t tid) {
+  std::string time_in_state = ReadProcPidFile(tid, "time_in_state");
+  protos::pbzero::ProcessStats_Thread* thread = nullptr;
+  auto& cache = thread_time_in_state_cache_[tid];
+  std::unordered_map<uint32_t, uint64_t> previous(cache.begin(), cache.end());
+  cache.clear();
+  base::StringSplitter entries(time_in_state, '\n');
+  uint32_t last_cpu = 0;
+  while (entries.Next()) {
+    std::string line(entries.cur_token());
+    if (base::StartsWith(line, "cpu")) {
+      last_cpu = base::StringToUInt32(line.substr(3)).value();
+      continue;
+    }
+    base::StringSplitter key_value(&entries, ' ');
+    key_value.Next();
+    uint32_t frequency = ToU32(key_value.cur_token());
+    key_value.Next();
+    uint64_t time = base::CStringToUInt64(key_value.cur_token()).value();
+    uint32_t frequency_index = CpuAndFrequencyToIndex(last_cpu, frequency);
+    cache.push_back(std::make_pair(frequency_index, time));
+    if (time != previous[frequency_index]) {
+      if (thread == nullptr) {
+        thread = GetOrCreateStatsProcess(pid)->add_threads();
+        thread->set_tid(tid);
+      }
+      thread->add_cpu_frequency_index(frequency_index);
+      thread->add_cpu_frequency_time_delta(time);
+    }
+  }
+}
+
 uint64_t ProcessStatsDataSource::CacheProcFsScanStartTimestamp() {
   if (!cur_procfs_scan_start_timestamp_)
     cur_procfs_scan_start_timestamp_ =
@@ -550,6 +609,7 @@ void ProcessStatsDataSource::ClearIncrementalState() {
 
   cache_ticks_ = 0;
   process_stats_cache_.clear();
+  thread_time_in_state_cache_.clear();
 
   // Set the relevant flag in the next packet.
   did_clear_incremental_state_ = true;
