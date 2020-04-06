@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a409f18_94b54dfd",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-06T14:12:10Z",
+      "side": 1,
+      "message": "Mind adding something like \"Beware: The globally unique |id| should be chosen carefully to avoid accidental clashes with track identifiers emitted by other producers.\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 51
+      },
+      "revId": "1038fbbd46a1f02ac6d4229b0d389ab477ae31d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
