@@ -22,6 +22,30 @@
       "revId": "063ed397f22a0d539e9cd645a72055c275258afa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a153583_6d680734",
+        "filename": "test/gtest_and_gmock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-06T11:19:14Z",
+      "side": 1,
+      "message": "The gmock matchers for floating-point values fail otherwise.\n\ne.g. EXPECT_CALL(*event_, PushCounter(1005000, testing::DoubleEq(2003000), thread_time_track));\n\nAFAIU, the testing::DoubleEq() makes this code behave properly (I also tried testing::DoubleNear), but still triggers Wfloat-equal warnings. It\u0027s sad. But I didn\u0027t see a way around it. You? 😊\n\nIn file included from ../../src/trace_processor/importers/proto/proto_trace_parser_unittest.cc:37:\nIn file included from ../../test/gtest_and_gmock.h:41:\nIn file included from ../../buildtools/googletest/googlemock/include/gmock/gmock.h:61:\nIn file included from ../../buildtools/googletest/googlemock/include/gmock/gmock-function-mocker.h:39:\nIn file included from ../../buildtools/googletest/googlemock/include/gmock/gmock-generated-function-mockers.h:47:\nIn file included from ../../buildtools/googletest/googlemock/include/gmock/gmock-spec-builders.h:75:\n../../buildtools/googletest/googlemock/include/gmock/gmock-matchers.h:1407:19: error: comparing floating point with \u003d\u003d or !\u003d is unsafe [-Werror,-Wfloat-equal]\n        if (value \u003d\u003d expected_) {\n            ~~~~~ ^  ~~~~~~~~~\n../../buildtools/googletest/googlemock/include/gmock/gmock-matchers.h:1385:5: note: in instantiation of member function \u0027testing::internal::FloatingEqMatcher\u003cdouble\u003e::Impl\u003cdouble\u003e::MatchAndExplain\u0027 requested here\n    Impl(FloatType expected, bool nan_eq_nan, FloatType max_abs_error)\n    ^\n../../buildtools/googletest/googlemock/include/gmock/gmock-matchers.h:1487:13: note: in instantiation of member function \u0027testing::internal::FloatingEqMatcher\u003cdouble\u003e::Impl\u003cdouble\u003e::Impl\u0027 requested here\n        new Impl\u003cFloatType\u003e(expected_, nan_eq_nan_, max_abs_error_));\n            ^\n../../src/trace_processor/importers/proto/proto_trace_parser_unittest.cc:799:45: note: in instantiation of member function \u0027testing::internal::FloatingEqMatcher\u003cdouble\u003e::operator Matcher\u0027 requested here\n  EXPECT_CALL(*event_, PushCounter(1005000, testing::DoubleEq(2003000),",
+      "parentUuid": "6967c41c_323fd154",
+      "range": {
+        "startLine": 33,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "063ed397f22a0d539e9cd645a72055c275258afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
