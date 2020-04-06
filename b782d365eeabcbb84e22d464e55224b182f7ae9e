@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a981cf72_998c8972",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-04-06T17:57:43Z",
+      "side": 1,
+      "message": "Tried is_child_track and it seems to be working indeed",
+      "parentUuid": "9a0f3830_bf1a05e6",
+      "range": {
+        "startLine": 862,
+        "startChar": 17,
+        "endLine": 862,
+        "endChar": 36
+      },
+      "revId": "b782d365eeabcbb84e22d464e55224b182f7ae9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ef9298c_1dbc84bb",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f7e1e848_420cc6b3",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-04-06T17:57:43Z",
+      "side": 1,
+      "message": "Oh, that\u0027s what I get for not copy-pasting the code",
+      "parentUuid": "5ef9298c_1dbc84bb",
+      "range": {
+        "startLine": 915,
+        "startChar": 19,
+        "endLine": 915,
+        "endChar": 30
+      },
+      "revId": "b782d365eeabcbb84e22d464e55224b182f7ae9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c982bc1_ff9cce86",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "b782d365eeabcbb84e22d464e55224b182f7ae9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba56a1c_150cbab2",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-04-06T17:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c982bc1_ff9cce86",
+      "range": {
+        "startLine": 320,
+        "startChar": 56,
+        "endLine": 320,
+        "endChar": 77
+      },
+      "revId": "b782d365eeabcbb84e22d464e55224b182f7ae9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
