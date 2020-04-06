@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6967c41c_323fd154",
+        "filename": "test/gtest_and_gmock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-06T11:06:52Z",
+      "side": 1,
+      "message": "Why do we need this? In the past, we\u0027ve got away with this by using std::equal_to\u003cdouble\u003e. Also not sure why this is necessary given the other changes in the CL.",
+      "range": {
+        "startLine": 33,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "063ed397f22a0d539e9cd645a72055c275258afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
