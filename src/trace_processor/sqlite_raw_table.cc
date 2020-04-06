@@ -234,7 +234,10 @@ void ArgsSerializer::SerializeArgs() {
   } else if (event_name_ == "binder_transaction") {
     using BT = protos::pbzero::BinderTransactionFtraceEvent;
     writer_->AppendString(" transaction=");
-    WriteValueForField(BT::kDebugIdFieldNumber);
+    WriteValueForField(BT::kDebugIdFieldNumber, [this](const Variadic& value) {
+      PERFETTO_DCHECK(value.type == Variadic::Type::kInt);
+      writer_->AppendUnsignedInt(static_cast<uint64_t>(value.int_value));
+    });
 
     writer_->AppendString(" dest_node=");
     WriteValueForField(BT::kTargetNodeFieldNumber);
@@ -263,14 +266,21 @@ void ArgsSerializer::SerializeArgs() {
   } else if (event_name_ == "binder_transaction_alloc_buf") {
     using BTAB = protos::pbzero::BinderTransactionAllocBufFtraceEvent;
     writer_->AppendString(" transaction=");
-    WriteValueForField(BTAB::kDebugIdFieldNumber);
+    WriteValueForField(
+        BTAB::kDebugIdFieldNumber, [this](const Variadic& value) {
+          PERFETTO_DCHECK(value.type == Variadic::Type::kInt);
+          writer_->AppendUnsignedInt(static_cast<uint64_t>(value.int_value));
+        });
     WriteArgForField(BTAB::kDataSizeFieldNumber);
     WriteArgForField(BTAB::kOffsetsSizeFieldNumber);
     return;
   } else if (event_name_ == "binder_transaction_received") {
     using BTR = protos::pbzero::BinderTransactionReceivedFtraceEvent;
     writer_->AppendString(" transaction=");
-    WriteValueForField(BTR::kDebugIdFieldNumber);
+    WriteValueForField(BTR::kDebugIdFieldNumber, [this](const Variadic& value) {
+      PERFETTO_DCHECK(value.type == Variadic::Type::kInt);
+      writer_->AppendUnsignedInt(static_cast<uint64_t>(value.int_value));
+    });
     return;
   } else if (event_name_ == "mm_filemap_add_to_page_cache") {
     using MFA = protos::pbzero::MmFilemapAddToPageCacheFtraceEvent;
