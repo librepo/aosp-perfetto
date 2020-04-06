@@ -60,7 +60,7 @@ class GraphicsEventParser {
   explicit GraphicsEventParser(TraceProcessorContext*);
 
   void ParseGpuCounterEvent(int64_t ts, ConstBytes);
-  void ParseGpuRenderStageEvent(int64_t ts, ConstBytes);
+  void ParseGpuRenderStageEvent(int64_t ts, PacketSequenceStateGeneration*, ConstBytes);
   void ParseGraphicsFrameEvent(int64_t timestamp, ConstBytes);
   void ParseGpuLog(int64_t ts, ConstBytes);
 
@@ -72,6 +72,7 @@ class GraphicsEventParser {
 
  private:
   const StringId GetFullStageName(
+      PacketSequenceStateGeneration* sequence_state,
       const protos::pbzero::GpuRenderStageEvent_Decoder& event) const;
   void InsertGpuTrack(
       const protos::pbzero::
