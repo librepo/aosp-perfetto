@@ -84,6 +84,9 @@ struct PERFETTO_EXPORT Track {
   explicit operator bool() const { return uuid; }
   void Serialize(protos::pbzero::TrackDescriptor*) const;
 
+  // Construct a global track with identifier |id|.
+  static Track Global(uint64_t id) { return Track(id, Track()); }
+
  protected:
   static Track MakeThreadTrack(base::PlatformThreadId tid_) {
     return Track(static_cast<uint64_t>(tid_), MakeProcessTrack());
