@@ -237,14 +237,17 @@ void HeapGraphModule::ParseDeobfuscationMapping(protozero::ConstBytes blob) {
             *obfuscated_class_name_id,
             context_->storage->InternString(
                 base::StringView(cls.deobfuscated_name())));
+
         for (int64_t row : *cls_objects) {
           const StringPool::Id obfuscated_type_name =
-              context_->storage->mutable_heap_graph_object_table()
-                  ->type_name()[static_cast<uint32_t>(row)];
-          context_->storage->mutable_heap_graph_object_table()
-              ->mutable_deobfuscated_type_name()
-              ->Set(static_cast<uint32_t>(row),
-                    heap_graph_tracker->MaybeDeobfuscate(obfuscated_type_name));
+              context_->storage->heap_graph_class_table()
+                  .name()[static_cast<uint32_t>(row)];
+          StringPool::Id deobfuscated_type_name =
+              heap_graph_tracker->MaybeDeobfuscate(obfuscated_type_name);
+          PERFETTO_CHECK(deobfuscated_type_name != StringPool::Id::Raw(0));
+          context_->storage->mutable_heap_graph_class_table()
+              ->mutable_deobfuscated_name()
+              ->Set(static_cast<uint32_t>(row), deobfuscated_type_name);
         }
       } else {
         PERFETTO_DLOG("Class %s not found",
