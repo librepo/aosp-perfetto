@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a632f4b_baad22b9",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-07T17:58:03Z",
+      "side": 1,
+      "message": "So discovered a bit of an issue with the ExtendWithColumn API when I tried to do something like:\n\nauto t \u003d table.ExtendWithColumn(a, b, c).ExtendWithColumn(d, e, f);\n\nWhich is actually a use-after-free since the {a,b,c} column ends up being freed when we do the second ExtendWithColumn (you have no idea how long it took me to consider running ASAN 😭).\n\nNot sure what the best alternative is, we could do this (but then we also have to expose Copy()) or we could write ExtendWithColumn*s* which took multiple columns or make the owned columns refcounted in the end, not sure what you think is best.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "cc9b47b449fac2d0701e3123f4ccd344db593e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c143efe_9e81932d",
+        "filename": "src/trace_processor/experimental_async_merge.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-07T17:58:03Z",
+      "side": 1,
+      "message": "Should I do anything different here?",
+      "revId": "cc9b47b449fac2d0701e3123f4ccd344db593e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e867bc31_3fd2bc93",
+        "filename": "src/trace_processor/experimental_async_merge.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-07T17:58:03Z",
+      "side": 1,
+      "message": "Should I enforce there is a Eq constraint on filter_track_ids?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "cc9b47b449fac2d0701e3123f4ccd344db593e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f902e3_90bb27bc",
+        "filename": "src/trace_processor/experimental_async_merge.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-07T17:58:03Z",
+      "side": 1,
+      "message": "I dislike this name, probably going to rename to:\n\nExperimentalSliceLayoutGenerator\n\nto fit in better with experimental_flamegraph_generator and experimental_counter_dur_generator.",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "cc9b47b449fac2d0701e3123f4ccd344db593e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
