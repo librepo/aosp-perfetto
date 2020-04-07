@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3425ab99_ad3766e0",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T16:42:57Z",
+      "side": 1,
+      "message": "I\u0027d drop Max from the name because otherwise i\u0027d expect this to cap the trace_config\u0027s value, which is not the caase.\nBut also,given this is a minor naming thing, if this ends up being the only comment on the CL, ignore it. not worth another patchset.",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "a3129970c7a965a468db6d055de605e5156353dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

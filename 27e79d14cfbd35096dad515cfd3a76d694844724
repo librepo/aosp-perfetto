@@ -248,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "e51b6570_fc41c34e",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T16:42:57Z",
+      "side": 1,
+      "message": "uh this seems a bitover-complicating. also you are now generating a rnd number on every iteration, which overkill.\nWhat I meant was: https://stackoverflow.com/a/158865, i.e.: at each while() iteration just evict a random entry",
+      "parentUuid": "b3eb1e32_a95743b7",
+      "range": {
+        "startLine": 463,
+        "startChar": 3,
+        "endLine": 465,
+        "endChar": 80
+      },
+      "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd5532bb_fae458b9",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 5
