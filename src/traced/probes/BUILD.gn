@@ -89,6 +89,7 @@ perfetto_unittest_source_set("unittests") {
     "../../../gn:gtest_and_gmock",
     "../../tracing/test:test_support",
     "android_log:unittests",
+    "common:unittests",
     "filesystem:unittests",
     "packages_list:unittests",
     "ps:unittests",

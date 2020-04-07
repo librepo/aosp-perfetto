@@ -105,16 +105,27 @@ Hardware	: Qualcomm Technologies, Inc SDM670
 
 )";
 
-const char kMockCpuFrequenciesAndroidLittleCore[] = R"(
-300000 576000 748800 998400 1209600 1324800 1516800 1612800 1708800 )";
+class TestCpuFreqInfo : public CpuFreqInfo {
+  bool initialized = false;
 
-const char kMockCpuFrequenciesAndroidBigCore[] = R"(
-300000 652800 825600 979200 1132800 1363200 1536000 1747200 1843200 1996800 )";
+  void Initialize() override { initialized = true; }
+
+  std::vector<uint32_t> GetFreqs(uint32_t cpu) override {
+    if (!initialized)
+      return {};
+    if (cpu < 6)
+      return {1, 2, 3};
+    return {10, 20, 30};
+  }
+};
 
 class TestSystemInfoDataSource : public SystemInfoDataSource {
  public:
   TestSystemInfoDataSource(std::unique_ptr<TraceWriter> writer)
-      : SystemInfoDataSource(/* session_id */ 0, std::move(writer)) {}
+      : SystemInfoDataSource(
+            /* session_id */ 0,
+            std::move(writer),
+            std::unique_ptr<CpuFreqInfo>(new TestCpuFreqInfo())) {}
 
   MOCK_METHOD1(ReadFile, std::string(std::string));
 };
@@ -137,18 +148,6 @@ TEST_F(SystemInfoDataSourceTest, CpuInfoAndroid) {
   auto data_source = GetSystemInfoDataSource();
   EXPECT_CALL(*data_source, ReadFile("/proc/cpuinfo"))
       .WillOnce(Return(kMockCpuInfoAndroid));
-  auto cpu_freq_path = [](uint32_t cpu) {
-    return "/sys/devices/system/cpu/cpu" + std::to_string(cpu) +
-           "/cpufreq/scaling_available_frequencies";
-  };
-  EXPECT_CALL(*data_source, ReadFile(AnyOf(cpu_freq_path(0), cpu_freq_path(1),
-                                           cpu_freq_path(2), cpu_freq_path(3),
-                                           cpu_freq_path(4), cpu_freq_path(5))))
-      .Times(6)
-      .WillRepeatedly(Return(kMockCpuFrequenciesAndroidLittleCore));
-  EXPECT_CALL(*data_source, ReadFile(AnyOf(cpu_freq_path(6), cpu_freq_path(7))))
-      .Times(2)
-      .WillRepeatedly(Return(kMockCpuFrequenciesAndroidBigCore));
   data_source->Start();
 
   protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
@@ -158,16 +157,12 @@ TEST_F(SystemInfoDataSourceTest, CpuInfoAndroid) {
   for (size_t i = 0; i < 6; i++) {
     auto cpu = cpu_info.cpus()[i];
     ASSERT_EQ(cpu.processor(), "AArch64 Processor rev 13 (aarch64)");
-    ASSERT_THAT(cpu.frequencies(),
-                ElementsAre(300000, 576000, 748800, 998400, 1209600, 1324800,
-                            1516800, 1612800, 1708800));
+    ASSERT_THAT(cpu.frequencies(), ElementsAre(1, 2, 3));
   }
   for (size_t i = 6; i < 8; i++) {
     auto cpu = cpu_info.cpus()[i];
     ASSERT_EQ(cpu.processor(), "AArch64 Processor rev 13 (aarch64)");
-    ASSERT_THAT(cpu.frequencies(),
-                ElementsAre(300000, 652800, 825600, 979200, 1132800, 1363200,
-                            1536000, 1747200, 1843200, 1996800));
+    ASSERT_THAT(cpu.frequencies(), ElementsAre(10, 20, 30));
   }
 }
 

@@ -23,6 +23,7 @@ source_set("system_info") {
     "../../../../protos/perfetto/trace:zero",
     "../../../../protos/perfetto/trace/system_info:zero",
     "../../../base",
+    "../common",
   ]
   sources = [
     "system_info_data_source.cc",

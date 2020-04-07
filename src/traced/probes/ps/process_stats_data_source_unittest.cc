@@ -41,13 +41,30 @@ using ::testing::Truly;
 namespace perfetto {
 namespace {
 
+class TestCpuFreqInfo : public CpuFreqInfo {
+  bool initialized = false;
+
+  void Initialize() override { initialized = true; }
+
+  uint32_t GetCpuFreqIndex(uint32_t cpu, uint32_t freq) {
+    if (!initialized)
+      return 0;
+    return freq + cpu;
+  }
+};
+
 class TestProcessStatsDataSource : public ProcessStatsDataSource {
  public:
   TestProcessStatsDataSource(base::TaskRunner* task_runner,
                              TracingSessionID id,
                              std::unique_ptr<TraceWriter> writer,
                              const DataSourceConfig& config)
-      : ProcessStatsDataSource(task_runner, id, std::move(writer), config) {}
+      : ProcessStatsDataSource(
+            task_runner,
+            id,
+            std::move(writer),
+            config,
+            std::unique_ptr<CpuFreqInfo>(new TestCpuFreqInfo())) {}
 
   MOCK_METHOD0(OpenProcDir, base::ScopedDir());
   MOCK_METHOD2(ReadProcPidFile, std::string(int32_t pid, const std::string&));

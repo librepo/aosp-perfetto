@@ -24,6 +24,7 @@ source_set("ps") {
     "../../../../protos/perfetto/trace:zero",
     "../../../../protos/perfetto/trace/ps:zero",
     "../../../base",
+    "../common",
   ]
   sources = [
     "process_stats_data_source.cc",
