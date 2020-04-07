@@ -383,29 +383,49 @@ export class TraceController extends Controller<States> {
     }
 
 
-    const upidToProcessTracks = new Map();
+    const groupedAsyncTracks =
+        new Map<string, {trackIds: number[], upid: number, name: string}>();
     const rawProcessTracks = await engine.query(`
       select
         process_track.id as track_id,
         process_track.upid,
-        process_track.name,
-        max(slice.depth) as max_depth
+        process_track.name
       from process_track
       join slice on slice.track_id = process_track.id
       group by process_track.id
     `);
     for (let i = 0; i < rawProcessTracks.numRecords; i++) {
-      const trackId = rawProcessTracks.columns[0].longValues![i];
-      const upid = rawProcessTracks.columns[1].longValues![i];
+      const trackId = +rawProcessTracks.columns[0].longValues![i];
+      const upid = +rawProcessTracks.columns[1].longValues![i];
       const name = rawProcessTracks.columns[2].stringValues![i];
-      const maxDepth = rawProcessTracks.columns[3].longValues![i];
+      const key = `${upid}_${name}`;
+      console.log(key, trackId);
+      const group = groupedAsyncTracks.get(key);
+      if (group) {
+        group.trackIds.push(trackId);
+      } else {
+        groupedAsyncTracks.set(key, {trackIds: [trackId], upid, name});
+      }
+    }
+
+    const upidToProcessTracks = new Map();
+    for (const group of groupedAsyncTracks.values()) {
+      const upid = group.upid;
+      const trackIds = group.trackIds;
+      const name = group.name;
+
+      const r = await engine.query(
+          `select max(layout_depth) from experimental_async_merge
+        where filter_track_ids = "${trackIds.join(',')}"`);
+      const maxDepth = r.columns[0].longValues![0];
+
       const track = {
         engineId: this.engineId,
         kind: 'AsyncSliceTrack',
         name,
         config: {
-          trackId,
           maxDepth,
+          trackIds,
         },
       };
 

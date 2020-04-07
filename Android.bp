@@ -6424,6 +6424,7 @@ filegroup {
 filegroup {
   name: "perfetto_src_trace_processor_lib",
   srcs: [
+    "src/trace_processor/experimental_async_merge.cc",
     "src/trace_processor/experimental_counter_dur_generator.cc",
     "src/trace_processor/experimental_flamegraph_generator.cc",
     "src/trace_processor/read_trace.cc",
@@ -6606,6 +6607,7 @@ filegroup {
   srcs: [
     "src/trace_processor/clock_tracker_unittest.cc",
     "src/trace_processor/event_tracker_unittest.cc",
+    "src/trace_processor/experimental_async_merge_unittest.cc",
     "src/trace_processor/experimental_counter_dur_generator_unittest.cc",
     "src/trace_processor/forwarding_trace_parser_unittest.cc",
     "src/trace_processor/ftrace_utils_unittest.cc",

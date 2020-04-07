@@ -856,6 +856,8 @@ filegroup(
 filegroup(
     name = "src_trace_processor_lib",
     srcs = [
+        "src/trace_processor/experimental_async_merge.cc",
+        "src/trace_processor/experimental_async_merge.h",
         "src/trace_processor/experimental_counter_dur_generator.cc",
         "src/trace_processor/experimental_counter_dur_generator.h",
         "src/trace_processor/experimental_flamegraph_generator.cc",

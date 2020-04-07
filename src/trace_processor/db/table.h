@@ -163,6 +163,18 @@ class Table {
     return ret;
   }
 
+  template <typename T>
+  void InsertOwnedColumn(const char* name,
+                         std::unique_ptr<SparseVector<T>> sv,
+                         uint32_t flags) {
+    PERFETTO_DCHECK(sv->size() == row_count_);
+    uint32_t size = sv->size();
+    uint32_t row_map_count = static_cast<uint32_t>(row_maps_.size());
+    columns_.push_back(Column::WithOwnedStorage(
+        name, std::move(sv), flags, this, GetColumnCount(), row_map_count));
+    row_maps_.emplace_back(RowMap(0, size));
+  }
+
   // Returns the column at index |idx| in the Table.
   const Column& GetColumn(uint32_t idx) const { return columns_[idx]; }
 
@@ -187,6 +199,8 @@ class Table {
   uint32_t row_count() const { return row_count_; }
   const std::vector<RowMap>& row_maps() const { return row_maps_; }
 
+  Table Copy() const;
+
  protected:
   Table(StringPool* pool, const Table* parent);
 
@@ -199,7 +213,6 @@ class Table {
  private:
   friend class Column;
 
-  Table Copy() const;
   Table CopyExceptRowMaps() const;
 };
 
