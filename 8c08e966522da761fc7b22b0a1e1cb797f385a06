@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7061a934_b4a39ded",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "my intuition is that given thata these are ticks, their value is going to be small-ish (\u003c2 bytes) most of the time. I\u0027d probabaly not report deltas as thta makes the code harder to deal with and reason about.\n\nAlso what\u0027s the time unit here? If these are ticks they should be normalized to ms, I think HZ is not constant across devices",
+      "range": {
+        "startLine": 3501,
+        "startChar": 38,
+        "endLine": 3501,
+        "endChar": 44
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "776cbe4b_61f598ef",
+        "filename": "protos/perfetto/trace/ps/process_stats.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "micro nit: I\u0027d probably s/frequency/freq/ so the code that sets/reads this doesn\u0027t get awfully long.",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2508ec41_213f9ceb",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "return base::ScopedDir(opendir(task_path)) ?",
+      "range": {
+        "startLine": 300,
+        "startChar": 2,
+        "endLine": 301,
+        "endChar": 18
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b806b5_1b3a7324",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "if (auto task_dir \u003d OpenProcTaskDir(pid)) {\n while(...)\n   ..\n}\n\nIMHO a bit more compact and readable",
+      "range": {
+        "startLine": 437,
+        "startChar": 6,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488aca77_d4ab1842",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "instead I\u0027d do:\nauto previous \u003d std::move(cache);\n\n- it will have the same effect\n- save one line\n- save lot of copies and re-allocations, as it will bulk-move the whole map",
+      "range": {
+        "startLine": 570,
+        "startChar": 2,
+        "endLine": 571,
+        "endChar": 16
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc468fda_70c85950",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "add a comment that gives an examle of the format for time_in_state",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 52
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1fd88cf_892241a3",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "std::move(time_in_state),\nunless you need to keep the original around",
+      "range": {
+        "startLine": 572,
+        "startChar": 31,
+        "endLine": 572,
+        "endChar": 44
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9482b507_bb704fbb",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "if (!Next) continue;  (or signal some error)\notherwise a malformed line would haave a nullptr cur_token and crash in ToU32",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 21
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec45d3e_fdd5f758",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 21
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "822a06ee_c82f7b14",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "same here (if the optional is not set because parse fails)",
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91262e0a_47bfafac",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "i am not sure how the cache stuff works?\nIn my mind  this cache should be \n\nKey: std::tuple\u003cuint32/*tid*/, uint32_t index\u003e\nvalue: last time\n\nI\u0027d just make a flat map insteadd of a map of a vector of a map, which is a nightmare both in terms of code spewed and memory allocations.\n\nI\u0027d also add a bound to make sure it doesn\u0027t degenerates. Something as easy as (in the epilogue)\nwhile (cache.size() \u003e 1000)\n  cache.erase(rand() % cache.size())\n\n(I made up the 1000 number, see on a real device what\u0027s a reasonable bound)",
+      "range": {
+        "startLine": 586,
+        "startChar": 0,
+        "endLine": 586,
+        "endChar": 59
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3683793_6f29266c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be time - previous?",
+      "range": {
+        "startLine": 593,
+        "startChar": 43,
+        "endLine": 593,
+        "endChar": 47
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a3a3a8_265cb192",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T09:50:17Z",
+      "side": 1,
+      "message": "I\u0027d consider making this a struct, so the code becomes a bit more readable (both in the header and in the .cc), instead of doing .back().first etc",
+      "range": {
+        "startLine": 157,
+        "startChar": 42,
+        "endLine": 157,
+        "endChar": 71
+      },
+      "revId": "8c08e966522da761fc7b22b0a1e1cb797f385a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
