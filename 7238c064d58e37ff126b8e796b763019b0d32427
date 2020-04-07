@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90a7f273_bb7a32a8",
+        "filename": "src/trace_processor/analysis/describe_slice.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-07T17:49:45Z",
+      "side": 1,
+      "message": "This is only pulled in when SQLite is enabled so this won\u0027t bloat Chrome\u0027s binary size.",
+      "parentUuid": "d54028b2_334c2817",
+      "revId": "7238c064d58e37ff126b8e796b763019b0d32427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2584ddb0_879cb3b8",
         "filename": "src/trace_processor/analysis/describe_slice.h",
         "patchSetId": 19
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "aa544c90_86476c4f",
+        "filename": "src/trace_processor/analysis/describe_slice.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-07T17:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2584ddb0_879cb3b8",
+      "revId": "7238c064d58e37ff126b8e796b763019b0d32427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e01edda9_cd0f76bb",
         "filename": "src/trace_processor/describe_slice_generator.h",
         "patchSetId": 19
@@ -50,6 +86,24 @@
       "revId": "7238c064d58e37ff126b8e796b763019b0d32427",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c638daa_028288f5",
+        "filename": "src/trace_processor/describe_slice_generator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-07T17:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e01edda9_cd0f76bb",
+      "revId": "7238c064d58e37ff126b8e796b763019b0d32427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
