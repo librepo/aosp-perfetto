@@ -46,6 +46,30 @@
       "revId": "3b13db544626b44068c8f0c35319deceb63bcaf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2208dd5c_41e9967b",
+        "filename": "tools/ftrace_proto_gen/event_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:42:35Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "616a9eb7_36fb7916",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 15
+      },
+      "revId": "3b13db544626b44068c8f0c35319deceb63bcaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
