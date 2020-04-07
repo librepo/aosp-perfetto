@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bc26151_93a5ea67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "typo? \"as\"?",
+      "range": {
+        "startLine": 9,
+        "startChar": 45,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c2e20ca_5e8bb908",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "add a comment as this will 100% faaill at least once because of \"cpufreq\" folder",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6a4ab2_86caf8cd",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "here I\u0027d return simply a pair \u003cconst uint32_t*\u003e (begin and end), from the flat vector",
+      "range": {
+        "startLine": 67,
+        "startChar": 35,
+        "endLine": 67,
+        "endChar": 43
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4072bc0_50ef5499",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "PLOG -\u003e DLOG\nseems excessive for a production log (FYI P in PLOG stands for Platform... it appends errno, not sure it would vbe useful here anyways)",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29c2a17b_8ade9500",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "and this becomes easier because the index is allready stored in the 2nd vector and you don\u0027t need to add up.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ebfe3dd_9dcbbda9",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "these 3 don\u0027t seem to need to be virtual, you are just mocking OpenCupFir and Readfile, right?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc5ac49c_5821fe5b",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "imho if you stucture this as\n1. a flaat vector\u003cuint32_t\u003e of all freqs, for all cpus, back to back (cpu0f0, cpu0f1, ...cpu1f0, cpu1f1,...)\n2. a flat vector\u003csize_t\u003e of indexes into the above (one per cpu)\n\nthen everything in the .cc fiile becomes more efficient (see comments there)",
+      "range": {
+        "startLine": 42,
+        "startChar": 37,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c062078f_193e37a6",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "it\u0027s a bit of a weird pattern, the fact that you take a constructed-but-not-iniitialized object in the ctor and the Initiallize() here.\nCan we make it easier/clearer? something somewhere seems overkill",
+      "range": {
+        "startLine": 141,
+        "startChar": 18,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ea52bf7_dfdc1315",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "do you really need this default arg? are you going to call it both with and without?\nIf you are going to call it with, I doubt that you want  unique_ptr here, how are you going to share the same inistance in two places?\n\nIf this is just for injecting the testing inistance, maybe just make the ctor virtual so you can override it? makes this class easier to reason about",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 76
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812b7c42_ad630d17",
+        "filename": "src/traced/probes/system_info/system_info_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T23:01:00Z",
+      "side": 1,
+      "message": "what\u0027s the use of this?",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
