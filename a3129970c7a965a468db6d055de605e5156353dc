@@ -22,6 +22,30 @@
       "revId": "a3129970c7a965a468db6d055de605e5156353dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af86a5a_a34db99c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-07T16:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3425ab99_ad3766e0",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "a3129970c7a965a468db6d055de605e5156353dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
