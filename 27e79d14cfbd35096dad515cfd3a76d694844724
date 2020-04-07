@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "fb8b6974_4c6cf226",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-07T16:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d42317_90e36c9c",
+      "range": {
+        "startLine": 56,
+        "startChar": 13,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98aaa48d_813dd414",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 5
@@ -62,6 +86,24 @@
       "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f073a45a_ba4dad44",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-07T16:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98aaa48d_813dd414",
+      "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "3aee1ea4_ce0251e6",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-07T16:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d466dc_4eb0aa12",
+      "range": {
+        "startLine": 458,
+        "startChar": 4,
+        "endLine": 460,
+        "endChar": 47
+      },
+      "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80fb7ded_21fda7a7",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 5
@@ -111,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "ad43f522_2e6f41f6",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-07T16:26:14Z",
+      "side": 1,
+      "message": "It does not because it is not random access.",
+      "parentUuid": "80fb7ded_21fda7a7",
+      "range": {
+        "startLine": 461,
+        "startChar": 24,
+        "endLine": 462,
+        "endChar": 78
+      },
+      "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e60f7a2_f5c8825f",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 5
@@ -131,6 +221,30 @@
       "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3eb1e32_a95743b7",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-07T16:26:14Z",
+      "side": 1,
+      "message": "I didn\u0027t find a nice way to pick a random entry in the map. Instead I iterate over the map and drop keys with certain probability (expected_size/total_size). That\u0027s similar to what https://en.cppreference.com/w/cpp/algorithm/sample would do but not as efficient (i.e. it may require more than a single iteration over the map, but no copies are created).",
+      "parentUuid": "7e60f7a2_f5c8825f",
+      "range": {
+        "startLine": 463,
+        "startChar": 3,
+        "endLine": 465,
+        "endChar": 80
+      },
+      "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +314,54 @@
       "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe4c71a_88705b4f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-07T16:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7f8c9c0_7ff35bfc",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00b6346f_ab20efcb",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-07T16:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d56850_ff54982c",
+      "range": {
+        "startLine": 159,
+        "startChar": 21,
+        "endLine": 159,
+        "endChar": 38
+      },
+      "revId": "27e79d14cfbd35096dad515cfd3a76d694844724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
