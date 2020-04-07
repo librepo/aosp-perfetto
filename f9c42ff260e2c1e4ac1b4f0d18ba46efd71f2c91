@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002327527",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/728946?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "2405c77a_ff1514c1",
+          "description": "Change to \"src/trace_processor/string_pool_unittest.cc\"",
+          "replacements": [
+            {
+              "path": "src/trace_processor/string_pool_unittest.cc",
+              "range": {
+                "startLine": 50,
+                "startChar": 31,
+                "endLine": 50,
+                "endChar": 37
+              },
+              "replacement": "should"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f76760be_ae55f0ea",
+        "filename": "src/trace_processor/string_pool_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-07T11:11:04Z",
+      "side": 1,
+      "message": "Common typo found: \"shouln\" -- should it be \"should\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 50,
+        "startChar": 31,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "f9c42ff260e2c1e4ac1b4f0d18ba46efd71f2c91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
