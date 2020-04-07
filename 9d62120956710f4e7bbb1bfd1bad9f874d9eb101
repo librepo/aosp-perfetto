@@ -1,0 +1,740 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e1d9549_77b356f7",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "allow to enrich a trace with extra annotations synthesized during the import stage",
+      "range": {
+        "startLine": 4,
+        "startChar": 32,
+        "endLine": 4,
+        "endChar": 64
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea3aeb1b_a0b1d0fb",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "[trace processor](trace-processor.md)",
+      "range": {
+        "startLine": 3,
+        "startChar": 67,
+        "endLine": 4,
+        "endChar": 9
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223af104_c119569b",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "this seems to repeat what\u0027s down below, I\u0027d keep only the 1st level bullet points and add links to the headers below, and kill the 2nd level bullet points because they describe what\u0027s it\u0027s going to be re-described below",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3aad9e3_61f17a19",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "a screenshot for each of this section would be nice (even it\u0027s not final). A screenshot speaks more than a thousand words",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2569d49b_dc45fc9b",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "Attach a human-readable description to a trace slice.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 65
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ceb46f0_955adb98",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "put this in a quoted ``` block ``` ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 55,
+        "endLine": 31,
+        "endChar": 119
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c17572_6263b7c2",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "link to the code?",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 35,
+        "endChar": 78
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301559ad_8795d2bf",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "s/i.e. //",
+      "range": {
+        "startLine": 81,
+        "startChar": 55,
+        "endLine": 81,
+        "endChar": 60
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35832e52_1e3d20fc",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "the UI tracks",
+      "range": {
+        "startLine": 82,
+        "startChar": 70,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c976dd_7e9d665b",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "computation/subsystem (trying to slowly fix the \"platform\" wording as we discussed offline in the past)",
+      "range": {
+        "startLine": 96,
+        "startChar": 57,
+        "endLine": 96,
+        "endChar": 65
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e223835e_4c12269a",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "s/by inspecting//",
+      "range": {
+        "startLine": 98,
+        "startChar": 63,
+        "endLine": 98,
+        "endChar": 77
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739cac95_00ecc4f1",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "Often the SQL-based metrics often need to create higher-level abstractions from raw slices as intermediate artifacts.",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 39
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51912a1f_76b62db8",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "s/, we can see that/",
+      "range": {
+        "startLine": 99,
+        "startChar": 18,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61cf63b_a5333c77",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "link",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "432e5224_85136652",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "link",
+      "range": {
+        "startLine": 99,
+        "startChar": 58,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f11a309_e173bcf5",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "imho I\u0027d kill this, clear enough.",
+      "range": {
+        "startLine": 103,
+        "startChar": 61,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d8db62_34eed38e",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "remove parens",
+      "range": {
+        "startLine": 108,
+        "startChar": 41,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d8239c_01e852f0",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "depend on metrics",
+      "range": {
+        "startLine": 110,
+        "startChar": 37,
+        "endLine": 110,
+        "endChar": 45
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef115be_0c2f0b57",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "link to metrics.md",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63cc26fd_472ddf12",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "missing links in the footer?",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba4719a_a921f0c6",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "missing link?\nditto \"platform\"",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 47
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbeefe4_9af29c80",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "kill this, the link to metrics.md in the previous paragtraaph should be enough",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 12
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94550127_0df9f130",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "benchmarks",
+      "range": {
+        "startLine": 124,
+        "startChar": 68,
+        "endLine": 124,
+        "endChar": 75
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4772513c_37736d3a",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "(the trailing `_annotations` suffix in the table name is important)",
+      "range": {
+        "startLine": 128,
+        "startChar": 47,
+        "endLine": 128,
+        "endChar": 48
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11983bed_6b5fe4ef",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "the \"or absent\" imho adds more confusion. Just say NULL?",
+      "range": {
+        "startLine": 139,
+        "startChar": 54,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce6762d_fb5f2746",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "counters",
+      "range": {
+        "startLine": 141,
+        "startChar": 42,
+        "endLine": 141,
+        "endChar": 49
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b048bc7b_164a1e97",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "Nested slices within the same track are not supported",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 39
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "accd53e7_d6f34502",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "+created",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 20
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d7c6191_0ac635e5",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "-\u003e are not supported (I\u0027d make them in the passive form)",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 8
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ff9302_a57bd21e",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "Using annotations as a Trace Processor embedder",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 55
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1e667d_4ed23bb7",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 162,
+        "startChar": 39,
+        "endLine": 162,
+        "endChar": 47
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8412b15_1ffedd3d",
+        "filename": "docs/analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:21:26Z",
+      "side": 1,
+      "message": "this is because the trace processor storage is append-only",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 189,
+        "endChar": 59
+      },
+      "revId": "9d62120956710f4e7bbb1bfd1bad9f874d9eb101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
