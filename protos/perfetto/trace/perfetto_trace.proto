@@ -2303,6 +2303,7 @@ message FtraceEvent {
     ZeroFtraceEvent zero = 331;
     GpuFrequencyFtraceEvent gpu_frequency = 332;
     // removed field with id 333
+    // removed field with id 334
   }
 }
 
