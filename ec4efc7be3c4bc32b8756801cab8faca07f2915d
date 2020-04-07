@@ -22,6 +22,30 @@
       "revId": "ec4efc7be3c4bc32b8756801cab8faca07f2915d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41aac357_0802f3a3",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T16:48:07Z",
+      "side": 1,
+      "message": "blah no.\nOn the good news, I\u0027m about to fix all this nonsense once for all.",
+      "parentUuid": "b961967e_9ba05f9d",
+      "range": {
+        "startLine": 3767,
+        "startChar": 7,
+        "endLine": 3767,
+        "endChar": 14
+      },
+      "revId": "ec4efc7be3c4bc32b8756801cab8faca07f2915d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
