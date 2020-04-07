@@ -18,7 +18,7 @@ import {
   RawQueryArgs,
   RawQueryResult
 } from './protos';
-import {TimeSpan} from './time';
+
 
 export interface LoadingTracker {
   beginLoading(): void;
@@ -154,11 +154,5 @@ export abstract class Engine {
   async getNumberOfProcesses(): Promise<number> {
     const result = await this.query('select count(*) from process;');
     return +result.columns[0].longValues![0];
-  }
-
-  async getTraceTimeBounds(): Promise<TimeSpan> {
-    const query = `select start_ts, end_ts from trace_bounds`;
-    const res = (await this.queryOneRow(query));
-    return new TimeSpan(res[0] / 1e9, res[1] / 1e9);
   }
 }
