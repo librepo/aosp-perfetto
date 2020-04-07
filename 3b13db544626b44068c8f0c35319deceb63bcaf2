@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faca7b63_99efa099",
+        "filename": "tools/ftrace_proto_gen/event_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-07T18:21:22Z",
+      "side": 0,
+      "message": "Was this one on purpose?",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 15
+      },
+      "revId": "3b13db544626b44068c8f0c35319deceb63bcaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
