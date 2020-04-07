@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002327539",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/912683?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "8a78651c_9952a03d",
+          "description": "Change to \"src/tracing/inproc/inproc_producer_impl.h\"",
+          "replacements": [
+            {
+              "path": "src/tracing/inproc/inproc_producer_impl.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 19,
+                "endLine": 100,
+                "endChar": 26
+              },
+              "replacement": "its"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ea57d210_48efb0ac",
+        "filename": "src/tracing/inproc/inproc_producer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-07T11:11:45Z",
+      "side": 1,
+      "message": "Common typo found: \"the its\" -- should it be \"its\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "revId": "b9b8af96f2ac6c11974033d4f4d634ae6f0f0c08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
