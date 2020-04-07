@@ -22,6 +22,30 @@
       "revId": "3b13db544626b44068c8f0c35319deceb63bcaf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "616a9eb7_36fb7916",
+        "filename": "tools/ftrace_proto_gen/event_whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T18:25:00Z",
+      "side": 0,
+      "message": "No, rebase conflict I suppose. Well spotted",
+      "parentUuid": "faca7b63_99efa099",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 15
+      },
+      "revId": "3b13db544626b44068c8f0c35319deceb63bcaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
