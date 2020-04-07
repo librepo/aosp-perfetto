@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002333187",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1280496?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "167a40bd_9f220f25",
+          "description": "Change to \"protos/perfetto/trace/perfetto_trace.proto\"",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/perfetto_trace.proto",
+              "range": {
+                "startLine": 4571,
+                "startChar": 64,
+                "endLine": 4571,
+                "endChar": 70
+              },
+              "replacement": "single"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4de16efd_7329433e",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 4571,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-07T17:55:14Z",
+      "side": 1,
+      "message": "Common typo found: \"signle\" -- should it be \"single\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 4571,
+        "startChar": 64,
+        "endLine": 4571,
+        "endChar": 70
+      },
+      "revId": "7eac270916b972d7db21fb8fb11bef5576a8a69a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002333187",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1280496?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "b7ae57f9_1e4a6e74",
+          "description": "Change to \"protos/perfetto/trace/perfetto_trace.proto\"",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/perfetto_trace.proto",
+              "range": {
+                "startLine": 6269,
+                "startChar": 5,
+                "endLine": 6269,
+                "endChar": 13
+              },
+              "replacement": "Arbitrary"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d31fda96_c78c8eda",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 6269,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-07T17:55:14Z",
+      "side": 1,
+      "message": "Common typo found: \"Arbitary\" -- should it be \"Arbitrary\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 6269,
+        "startChar": 5,
+        "endLine": 6269,
+        "endChar": 13
+      },
+      "revId": "7eac270916b972d7db21fb8fb11bef5576a8a69a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
