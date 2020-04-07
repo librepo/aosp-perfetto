@@ -27,6 +27,7 @@ export class TimeAxisPanel extends Panel {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    const traceTime = globals.state.traceTime;
     const timeScale = globals.frontendLocalState.timeScale;
     const range = globals.frontendLocalState.visibleWindowTime;
     ctx.fillStyle = '#999';
@@ -35,12 +36,11 @@ export class TimeAxisPanel extends Panel {
     ctx.font = '12px Roboto Condensed';
 
     ctx.textAlign = 'right';
-    const offsetTime =
-        timeToString(range.start - globals.state.traceTime.startSec);
+    const offsetTime = timeToString(range.start - traceTime.startSec);
     ctx.fillText(offsetTime, TRACK_SHELL_WIDTH - 6, 11);
 
     ctx.textAlign = 'left';
-    const startTime = timeToString(globals.state.traceTime.startSec);
+    const startTime = timeToString(traceTime.startSec);
     ctx.fillText(startTime + ' +', 6, 11);
 
     // Draw time axis.
@@ -49,6 +49,7 @@ export class TimeAxisPanel extends Panel {
       ctx.fillRect(x, 0, 1, size.height);
       ctx.fillText('+' + timeToString(time - range.start), x + 5, 10);
     }
+
 
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
   }

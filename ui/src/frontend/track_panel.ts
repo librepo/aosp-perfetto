@@ -281,10 +281,39 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     }
   }
 
+  grayOutAreaBeforeAllDataSourcesStarted(
+      ctx: CanvasRenderingContext2D, size: PanelSize) {
+    // If the trace has a TracingServiceEvent.all_data_sources_started marker,
+    // gray out the area before the marker. In that time range not all data
+    // sources were started and the trace and tracks will be inconsistent.
+    const traceTime = globals.state.traceTime;
+    const localState = globals.frontendLocalState;
+    if (!(traceTime.allDataSourcesStartedSec > traceTime.startSec)) {
+      return;
+    }
+    let px = localState.timeScale.timeToPx(traceTime.allDataSourcesStartedSec);
+    if (px <= 0) return;
+    px = Math.ceil(px);
+    ctx.save();  // For the stroke and fill style.
+    ctx.fillStyle = 'rgba(100, 100, 100, 0.2)';
+    ctx.fillRect(TRACK_SHELL_WIDTH, 0, px - 1, size.height);
+    ctx.setLineDash([2, 2]);
+    drawVerticalLineAtTime(
+        ctx,
+        localState.timeScale,
+        traceTime.allDataSourcesStartedSec,
+        size.height,
+        '#999');
+    ctx.restore();
+  }
+
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    const localState = globals.frontendLocalState;
+
     ctx.save();
 
     this.highlightIfTrackSelected(ctx, size);
+    this.grayOutAreaBeforeAllDataSourcesStarted(ctx, size);
 
     drawGridLines(
         ctx,
@@ -299,7 +328,6 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
     ctx.restore();
 
-    const localState = globals.frontendLocalState;
     // Draw vertical line when hovering on the notes panel.
     if (localState.hoveredNoteTimestamp !== -1) {
       drawVerticalLineAtTime(
