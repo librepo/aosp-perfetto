@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d54028b2_334c2817",
+        "filename": "src/trace_processor/analysis/describe_slice.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:58:38Z",
+      "side": 1,
+      "message": "Is this file a module? Can chrome avoid pulling these?\nOne thought is that this file will grow in size because of all the strings, would be nice to think to that upfront (fine if in a separate cl)",
+      "revId": "7238c064d58e37ff126b8e796b763019b0d32427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2584ddb0_879cb3b8",
+        "filename": "src/trace_processor/analysis/describe_slice.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:58:38Z",
+      "side": 1,
+      "message": "comment / link to /docs/analysis.md",
+      "revId": "7238c064d58e37ff126b8e796b763019b0d32427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01edda9_cd0f76bb",
+        "filename": "src/trace_processor/describe_slice_generator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-07T10:58:38Z",
+      "side": 1,
+      "message": "// Dynamic table for implementing the describe_slice table. See /docs/analysis.md",
+      "revId": "7238c064d58e37ff126b8e796b763019b0d32427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
