@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65fcd27a_3e6e9fd7",
+        "filename": "include/perfetto/tracing/debug_annotation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-08T08:19:22Z",
+      "side": 1,
+      "message": "Good point -- forgot about signed/unsigned enums. Added overloads for both.",
+      "parentUuid": "37997d1f_5444b558",
+      "range": {
+        "startLine": 82,
+        "startChar": 33,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "c170e847d5ab579b0426ca482feb65760446c01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b112b681_9db4e94a",
         "filename": "include/perfetto/tracing/debug_annotation.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "c170e847d5ab579b0426ca482feb65760446c01b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebedd21_4d7ef0cc",
+        "filename": "include/perfetto/tracing/debug_annotation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-08T08:19:22Z",
+      "side": 1,
+      "message": "Yes -- std::is_integral\u003cbool\u003e returns true, and the non-templated function isn\u0027t selected over that one :\\",
+      "parentUuid": "b112b681_9db4e94a",
+      "range": {
+        "startLine": 100,
+        "startChar": 44,
+        "endLine": 100,
+        "endChar": 48
+      },
+      "revId": "c170e847d5ab579b0426ca482feb65760446c01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
