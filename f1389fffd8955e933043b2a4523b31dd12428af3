@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6c03cc1_644ca8f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bc26151_93a5ea67",
+      "range": {
+        "startLine": 9,
+        "startChar": 45,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c2e20ca_5e8bb908",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbdab29_264c0682",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c2e20ca_5e8bb908",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3862a988_3cabd120",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6a4ab2_86caf8cd",
+      "range": {
+        "startLine": 67,
+        "startChar": 35,
+        "endLine": 67,
+        "endChar": 43
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4072bc0_50ef5499",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62216a1a_eb9b3249",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4072bc0_50ef5499",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7536b32a_4feec726",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29c2a17b_8ade9500",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ebfe3dd_9dcbbda9",
         "filename": "src/traced/probes/common/cpu_freq_info.h",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb0228d2_cbd82dd9",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ebfe3dd_9dcbbda9",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fc446d72_b4f920f6",
+        "filename": "src/traced/probes/common/cpu_freq_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc5ac49c_5821fe5b",
+      "range": {
+        "startLine": 42,
+        "startChar": 37,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c062078f_193e37a6",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 1
@@ -183,6 +351,30 @@
       "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63557d21_0eeeba91",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c062078f_193e37a6",
+      "range": {
+        "startLine": 141,
+        "startChar": 18,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "fc79933e_fe2b1df3",
+        "filename": "src/traced/probes/ps/process_stats_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "After the chat with you, Hector and Ioannis, I changed the testing approach completely.\n\nThere is a CpuFreqInfoForTesting class that creates the required structure of directories and files in a temp directory. This class provides an instance of CpuFreqInfo reading from that temp directory. Thanks to this all virtual methods are gone.",
+      "parentUuid": "5ea52bf7_dfdc1315",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 76
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "812b7c42_ad630d17",
         "filename": "src/traced/probes/system_info/system_info_data_source_unittest.cc",
         "patchSetId": 1
@@ -229,6 +445,30 @@
       "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78a40f8b_df9edb75",
+        "filename": "src/traced/probes/system_info/system_info_data_source_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-08T15:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "812b7c42_ad630d17",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "f1389fffd8955e933043b2a4523b31dd12428af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
