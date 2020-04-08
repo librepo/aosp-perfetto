@@ -22,6 +22,30 @@
       "revId": "c98edc42336fbf508cec873654b7e13ee2866bc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a96893ed_99106cbc",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-08T12:25:16Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cbff8c3d_9962b94d",
+      "range": {
+        "startLine": 231,
+        "startChar": 18,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "c98edc42336fbf508cec873654b7e13ee2866bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
