@@ -36,18 +36,24 @@ void DbTableMaybeUpdateMinMax(const TypedColumn<int64_t>& ts_col,
 
   SqlValue col_min = *ts_col.Min();
   SqlValue col_max = *ts_col.Max();
-  int64_t last_dur = 0;
-  if (dur_col) {
-    PERFETTO_CHECK(ts_col.IsSorted());
-    PERFETTO_CHECK(dur_col->row_map().size() == ts_col.row_map().size());
-    last_dur = dur_col->Get(ts_col.row_map().size() - 1).long_value;
-  }
 
   PERFETTO_DCHECK(col_min.type == SqlValue::Type::kLong);
   PERFETTO_DCHECK(col_max.type == SqlValue::Type::kLong);
 
-  *min_value = std::min(*min_value, col_min.long_value);
-  *max_value = std::max(*max_value, col_max.long_value + last_dur);
+  int64_t min = col_min.long_value;
+  int64_t max = col_max.long_value;
+
+  if (dur_col) {
+    PERFETTO_CHECK(ts_col.IsSorted());
+    PERFETTO_CHECK(dur_col->row_map().size() == ts_col.row_map().size());
+    for (uint32_t i = 0; i < dur_col->row_map().size(); i++) {
+      max =
+          std::max(ts_col.Get(i).long_value + dur_col->Get(i).long_value, max);
+    }
+  }
+
+  *min_value = std::min(*min_value, min);
+  *max_value = std::max(*max_value, max);
 }
 
 std::vector<NullTermStringView> CreateRefTypeStringMap() {
