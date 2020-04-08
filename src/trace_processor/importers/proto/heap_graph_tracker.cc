@@ -16,8 +16,49 @@
 
 #include "src/trace_processor/importers/proto/heap_graph_tracker.h"
 
+#include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
+
 namespace perfetto {
 namespace trace_processor {
+
+namespace {
+base::Optional<base::StringView> PackageFromApp(base::StringView location) {
+  location = location.substr(base::StringView("/data/app/").size());
+  size_t slash = location.find('/');
+  if (slash == std::string::npos) {
+    return base::nullopt;
+  }
+  size_t second_slash = location.find('/', slash + 1);
+  if (second_slash == std::string::npos) {
+    return base::nullopt;
+  }
+  location = location.substr(slash + 1, second_slash - slash);
+  size_t minus = location.find('-');
+  if (minus == std::string::npos) {
+    return base::nullopt;
+  }
+  return location.substr(0, minus);
+}
+}  // namespace
+
+base::Optional<std::string> PackageFromLocation(base::StringView location) {
+  base::StringView data_app("/data/app/");
+  base::StringView test("TEST:");
+  if (location.substr(0, data_app.size()) == data_app) {
+    auto package = PackageFromApp(location);
+    if (!package) {
+      return base::nullopt;
+    }
+    return package->ToStdString();
+  }
+  // Pass through packages that start with TEST: verbatim to make writing
+  // tests easier.
+  if (location.substr(0, test.size()) == test) {
+    return location.ToStdString();
+  }
+  return base::nullopt;
+}
 
 base::Optional<base::StringView> GetStaticClassTypeName(base::StringView type) {
   static const base::StringView kJavaClassTemplate("java.lang.Class<");
@@ -213,8 +254,17 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
     type_id_to_row[id] = row;
     base::StringView normalized_type =
         NormalizeTypeName(context_->storage->GetString(interned_type.name));
-    class_to_rows_[context_->storage->InternString(normalized_type)]
-        .emplace_back(row);
+    if (location_name) {
+      base::Optional<std::string> package_name =
+          PackageFromLocation(context_->storage->GetString(*location_name));
+      if (package_name) {
+        class_to_rows_[std::make_pair(
+                           context_->storage->InternString(
+                               base::StringView(*package_name)),
+                           context_->storage->InternString(normalized_type))]
+            .emplace_back(row);
+      }
+    }
   }
 
   for (const SourceObject& obj : sequence_state.current_objects) {
