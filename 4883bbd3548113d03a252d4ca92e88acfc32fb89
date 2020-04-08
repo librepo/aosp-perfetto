@@ -22,6 +22,30 @@
       "revId": "4883bbd3548113d03a252d4ca92e88acfc32fb89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee89619_b8b02122",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-08T10:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6bfac4_87b2ed25",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "4883bbd3548113d03a252d4ca92e88acfc32fb89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
