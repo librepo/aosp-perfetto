@@ -205,6 +205,23 @@ bool NameMatchesFilter(const std::string& name,
   return filter_matches || filter_regex_matches;
 }
 
+// Used when write_into_file == true and file_path is not empty.
+base::ScopedFile CreateTraceFile(const std::string& path) {
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  static const char kBase[] = "/data/misc/perfetto-traces/";
+  if (!base::StartsWith(path, kBase) || path.rfind('/') != strlen(kBase)) {
+    PERFETTO_ELOG("Invalid file_path %s. On Android it must be within %s.",
+                  path.c_str(), kBase);
+    return base::ScopedFile();
+  }
+#endif
+  // O_CREAT | O_EXCL will fail if the file exists already.
+  auto fd = base::OpenFile(path, O_RDWR | O_CREAT | O_EXCL, 0644);
+  if (!fd)
+    PERFETTO_PLOG("Failed to create %s", path.c_str());
+  return fd;
+}
+
 }  // namespace
 
 // These constants instead are defined in the header because are used by tests.
@@ -584,11 +601,20 @@ bool TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
            .first->second;
 
   if (cfg.write_into_file()) {
-    if (!fd) {
+    if (!fd && cfg.file_path().empty()) {
       PERFETTO_ELOG(
-          "The TraceConfig had write_into_file==true but no fd was passed");
+          "The TraceConfig had write_into_file==true but neither a fd was "
+          "passed, not file_path was populated");
       tracing_sessions_.erase(tsid);
       return false;
+    }
+    if (!cfg.file_path().empty()) {
+      PERFETTO_DCHECK(!fd);
+      fd = CreateTraceFile(cfg.file_path());
+      if (!fd) {
+        tracing_sessions_.erase(tsid);
+        return false;
+      }
     }
     tracing_session->write_into_file = std::move(fd);
     uint32_t write_period_ms = cfg.file_write_period_ms();
