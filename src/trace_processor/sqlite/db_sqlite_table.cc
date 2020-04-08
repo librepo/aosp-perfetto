@@ -84,7 +84,8 @@ SqlValue SqliteValueToSqlValue(sqlite3_value* sqlite_val) {
 }  // namespace
 
 DbSqliteTable::DbSqliteTable(sqlite3*, Context context)
-    : cache_(context.cache),
+    : stats_tracker_(context.stats_tracker),
+      cache_(context.cache),
       schema_(std::move(context.schema)),
       computation_(context.computation),
       static_table_(context.static_table),
@@ -92,16 +93,19 @@ DbSqliteTable::DbSqliteTable(sqlite3*, Context context)
 DbSqliteTable::~DbSqliteTable() = default;
 
 void DbSqliteTable::RegisterTable(sqlite3* db,
+                                  DbTableStatsTracker* stats_tracker,
                                   QueryCache* cache,
                                   Table::Schema schema,
                                   const Table* table,
                                   const std::string& name) {
-  Context context{cache, schema, TableComputation::kStatic, table, nullptr};
+  Context context{stats_tracker, cache,  schema, TableComputation::kStatic,
+                  table,         nullptr};
   SqliteTable::Register<DbSqliteTable, Context>(db, std::move(context), name);
 }
 
 void DbSqliteTable::RegisterTable(
     sqlite3* db,
+    DbTableStatsTracker* stats_tracker,
     QueryCache* cache,
     std::unique_ptr<DynamicTableGenerator> generator) {
   Table::Schema schema = generator->CreateSchema();
@@ -112,8 +116,9 @@ void DbSqliteTable::RegisterTable(
   util::Status status = generator->ValidateConstraints({});
   bool requires_args = !status.ok();
 
-  Context context{cache, std::move(schema), TableComputation::kDynamic, nullptr,
-                  std::move(generator)};
+  Context context{stats_tracker,     cache,
+                  std::move(schema), TableComputation::kDynamic,
+                  nullptr,           std::move(generator)};
   SqliteTable::Register<DbSqliteTable, Context>(db, std::move(context), name,
                                                 false, requires_args);
 }
@@ -387,6 +392,7 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
   // Clear out the iterator before filtering to ensure the destructor is run
   // before the table's destructor.
   iterator_ = base::nullopt;
+  db_table_ = base::nullopt;
 
   // We reuse this vector to reduce memory allocations on nested subqueries.
   constraints_.resize(qc.constraints().size());
@@ -436,6 +442,10 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       break;
   }
 
+  // Start measuring the performance of the query from this point.
+  auto _ = db_sqlite_table_->stats_tracker_->ScopedQuery(
+      db_sqlite_table_->name(), SourceTable(), constraints_, orders_);
+
   // Attempt to filter into a RowMap first - we'll figure out whether to apply
   // this to the table or we should use the RowMap directly. Also, if we are
   // going to sort on the RowMap, it makes sense that we optimize for lookup
@@ -443,7 +453,7 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
   RowMap::OptimizeFor optimize_for = orders_.empty()
                                          ? RowMap::OptimizeFor::kMemory
                                          : RowMap::OptimizeFor::kLookupSpeed;
-  RowMap filter_map = SourceTable()->FilterToRowMap(constraints_, optimize_for);
+  RowMap filter_map = SourceTable().FilterToRowMap(constraints_, optimize_for);
 
   // If we have no order by constraints and it's cheap for us to use the
   // RowMap, just use the RowMap directoy.
@@ -465,11 +475,19 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
   } else {
     mode_ = Mode::kTable;
 
-    db_table_ = SourceTable()->Apply(std::move(filter_map));
-    if (!orders_.empty())
-      db_table_ = db_table_->Sort(orders_);
-
-    iterator_ = db_table_->IterateRows();
+    if (filter_map.size() == SourceTable().row_count()) {
+      if (orders_.empty()) {
+        iterator_ = SourceTable().IterateRows();
+      } else {
+        db_table_ = SourceTable().Sort(orders_);
+        iterator_ = db_table_->IterateRows();
+      }
+    } else {
+      db_table_ = SourceTable().Apply(std::move(filter_map));
+      if (!orders_.empty())
+        db_table_ = db_table_->Sort(orders_);
+      iterator_ = db_table_->IterateRows();
+    }
 
     eof_ = !*iterator_;
   }
@@ -494,7 +512,7 @@ int DbSqliteTable::Cursor::Eof() {
 int DbSqliteTable::Cursor::Column(sqlite3_context* ctx, int raw_col) {
   uint32_t column = static_cast<uint32_t>(raw_col);
   SqlValue value = mode_ == Mode::kSingleRow
-                       ? SourceTable()->GetColumn(column).Get(*single_row_)
+                       ? SourceTable().GetColumn(column).Get(*single_row_)
                        : iterator_->Get(column);
   switch (value.type) {
     case SqlValue::Type::kLong:

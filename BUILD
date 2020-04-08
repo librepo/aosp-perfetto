@@ -809,6 +809,8 @@ filegroup(
 filegroup(
     name = "src_trace_processor_storage_storage",
     srcs = [
+        "src/trace_processor/storage/db_table_stats.cc",
+        "src/trace_processor/storage/db_table_stats.h",
         "src/trace_processor/storage/metadata.h",
         "src/trace_processor/storage/stats.h",
         "src/trace_processor/storage/trace_storage.cc",

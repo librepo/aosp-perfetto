@@ -46,6 +46,7 @@ class SystraceSerializer {
 class SqliteRawTable : public DbSqliteTable {
  public:
   struct Context {
+    DbTableStatsTracker* stats_tracker;
     QueryCache* cache;
     const TraceStorage* storage;
   };
@@ -53,7 +54,10 @@ class SqliteRawTable : public DbSqliteTable {
   SqliteRawTable(sqlite3*, Context);
   virtual ~SqliteRawTable();
 
-  static void RegisterTable(sqlite3* db, QueryCache*, const TraceStorage*);
+  static void RegisterTable(sqlite3* db,
+                            DbTableStatsTracker* stats_tracker,
+                            QueryCache*,
+                            const TraceStorage*);
 
  private:
   void ToSystrace(sqlite3_context* ctx, int argc, sqlite3_value** argv);

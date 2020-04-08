@@ -33,6 +33,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/string_pool.h"
+#include "src/trace_processor/storage/db_table_stats.h"
 #include "src/trace_processor/storage/metadata.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/tables/android_tables.h"
@@ -455,6 +456,11 @@ class TraceStorage {
   const SqlStats& sql_stats() const { return sql_stats_; }
   SqlStats* mutable_sql_stats() { return &sql_stats_; }
 
+  const DbTableStatsTable& db_table_stats() const {
+    return db_table_stats_table_;
+  }
+  DbTableStatsTable* mutable_db_table_stats() { return &db_table_stats_table_; }
+
   const tables::InstantTable& instant_table() const { return instant_table_; }
   tables::InstantTable* mutable_instant_table() { return &instant_table_; }
 
@@ -744,6 +750,9 @@ class TraceStorage {
   tables::CounterTable counter_table_{&string_pool_, nullptr};
 
   SqlStats sql_stats_;
+
+  // Contains stats about queries on db tables.
+  DbTableStatsTable db_table_stats_table_{&string_pool_, nullptr};
 
   // These are instantaneous events in the trace. They have no duration
   // and do not have a value that make sense to track over time.

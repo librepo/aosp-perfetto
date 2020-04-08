@@ -477,10 +477,12 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
 
   SetupMetrics(this, *db_, &sql_metrics_);
 
-  // Setup the query cache.
-  query_cache_.reset(new QueryCache());
+  TraceStorage* storage = context_.storage.get();
 
-  const TraceStorage* storage = context_.storage.get();
+  // Setup the query cache and stats tracker.
+  db_table_stats_tracker_.reset(new DbTableStatsTracker(
+      storage->mutable_string_pool(), storage->mutable_db_table_stats()));
+  query_cache_.reset(new QueryCache());
 
   SqlStatsTable::RegisterTable(*db_, storage);
   StatsTable::RegisterTable(*db_, storage);
@@ -490,8 +492,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   WindowOperatorTable::RegisterTable(*db_, storage);
 
   // New style tables but with some custom logic.
-  SqliteRawTable::RegisterTable(*db_, query_cache_.get(),
-                                context_.storage.get());
+  SqliteRawTable::RegisterTable(*db_, db_table_stats_tracker_.get(),
+                                query_cache_.get(), context_.storage.get());
 
   // Tables dynamically generated at query time.
   RegisterDynamicTable(std::unique_ptr<ExperimentalFlamegraphGenerator>(
@@ -545,6 +547,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->graphics_frame_stats_table());
 
   RegisterDbTable(storage->metadata_table());
+
+  RegisterDbTable(storage->db_table_stats());
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() {

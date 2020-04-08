@@ -20,6 +20,7 @@
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
+#include "src/trace_processor/storage/db_table_stats.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -93,10 +94,13 @@ class DbSqliteTable : public SqliteTable {
     // constraint set matches the requirements.
     void TryCacheCreateSortedTable(const QueryConstraints&, FilterHistory);
 
-    const Table* SourceTable() const {
+    const Table& SourceTable() const {
       // Try and use the sorted cache table (if it exists) to speed up the
       // sorting. Otherwise, just use the original table.
-      return sorted_cache_table_ ? &*sorted_cache_table_ : upstream_table_;
+      const Table* table =
+          sorted_cache_table_ ? &*sorted_cache_table_ : upstream_table_;
+      PERFETTO_DCHECK(table);
+      return *table;
     }
 
     Cursor(const Cursor&) = delete;
@@ -139,6 +143,7 @@ class DbSqliteTable : public SqliteTable {
     uint32_t rows;
   };
   struct Context {
+    DbTableStatsTracker* stats_tracker;
     QueryCache* cache;
     Table::Schema schema;
     TableComputation computation;
@@ -151,12 +156,14 @@ class DbSqliteTable : public SqliteTable {
   };
 
   static void RegisterTable(sqlite3* db,
+                            DbTableStatsTracker* stats_tracker,
                             QueryCache* cache,
                             Table::Schema schema,
                             const Table* table,
                             const std::string& name);
 
   static void RegisterTable(sqlite3* db,
+                            DbTableStatsTracker* stats_tracker,
                             QueryCache* cache,
                             std::unique_ptr<DynamicTableGenerator> generator);
 
@@ -187,6 +194,7 @@ class DbSqliteTable : public SqliteTable {
                                 const QueryConstraints& qc);
 
  private:
+  DbTableStatsTracker* stats_tracker_ = nullptr;
   QueryCache* cache_ = nullptr;
   Table::Schema schema_;
 

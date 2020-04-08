@@ -16,6 +16,8 @@ import("../../../gn/perfetto.gni")
 
 source_set("storage") {
   sources = [
+    "db_table_stats.cc",
+    "db_table_stats.h",
     "metadata.h",
     "stats.h",
     "trace_storage.cc",

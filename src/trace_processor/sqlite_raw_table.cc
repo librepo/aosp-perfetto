@@ -462,8 +462,8 @@ bool ArgsSerializer::ParseGfpFlags(Variadic value) {
 SqliteRawTable::SqliteRawTable(sqlite3* db, Context context)
     : DbSqliteTable(
           db,
-          {context.cache, tables::RawTable::Schema(), TableComputation::kStatic,
-           &context.storage->raw_table(), nullptr}),
+          {context.stats_tracker, context.cache, tables::RawTable::Schema(),
+           TableComputation::kStatic, &context.storage->raw_table(), nullptr}),
       serializer_(context.storage) {
   auto fn = [](sqlite3_context* ctx, int argc, sqlite3_value** argv) {
     auto* thiz = static_cast<SqliteRawTable*>(sqlite3_user_data(ctx));
@@ -477,10 +477,11 @@ SqliteRawTable::SqliteRawTable(sqlite3* db, Context context)
 SqliteRawTable::~SqliteRawTable() = default;
 
 void SqliteRawTable::RegisterTable(sqlite3* db,
+                                   DbTableStatsTracker* stats_tracker,
                                    QueryCache* cache,
                                    const TraceStorage* storage) {
-  SqliteTable::Register<SqliteRawTable, Context>(db, Context{cache, storage},
-                                                 "raw");
+  SqliteTable::Register<SqliteRawTable, Context>(
+      db, Context{stats_tracker, cache, storage}, "raw");
 }
 
 void SqliteRawTable::ToSystrace(sqlite3_context* ctx,
