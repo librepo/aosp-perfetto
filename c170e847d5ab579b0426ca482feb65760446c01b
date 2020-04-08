@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37997d1f_5444b558",
+        "filename": "include/perfetto/tracing/debug_annotation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-08T08:10:42Z",
+      "side": 1,
+      "message": "I wonder whether we should check what the underlying integer type of the enum is.. If it\u0027s unsigned, should we use set_uint_value() instead? Seems like std::underlying_type could help figure that out.",
+      "range": {
+        "startLine": 82,
+        "startChar": 33,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "c170e847d5ab579b0426ca482feb65760446c01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b112b681_9db4e94a",
+        "filename": "include/perfetto/tracing/debug_annotation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-08T08:10:42Z",
+      "side": 1,
+      "message": "Is there a reason we can\u0027t keep the bool overload a non-templated function?",
+      "range": {
+        "startLine": 100,
+        "startChar": 44,
+        "endLine": 100,
+        "endChar": 48
+      },
+      "revId": "c170e847d5ab579b0426ca482feb65760446c01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
