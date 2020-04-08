@@ -22,6 +22,30 @@
       "revId": "cfd933686f2d22726246a7406e62e5f23f26280f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8772d5_5beeb7e3",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-08T11:26:06Z",
+      "side": 1,
+      "message": "Realise that we already have this data (and more) below with package_name and the process metadata. Removing this and leaving only the value.",
+      "parentUuid": "d092a957_9e575442",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "cfd933686f2d22726246a7406e62e5f23f26280f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
