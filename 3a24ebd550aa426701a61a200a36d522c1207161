@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92e15997_bd0e3884",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-08T13:50:16Z",
+      "side": 1,
+      "message": "I\u0027d just deref directly. Optional has dchecks to make sure that has_value() is true.",
+      "range": {
+        "startLine": 241,
+        "startChar": 65,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "3a24ebd550aa426701a61a200a36d522c1207161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a784f79_89a5fc0c",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-08T13:50:16Z",
+      "side": 1,
+      "message": "As above with using return value",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 79
+      },
+      "revId": "3a24ebd550aa426701a61a200a36d522c1207161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
