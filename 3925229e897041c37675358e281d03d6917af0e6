@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb13c9cc_99a5e574",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-08T11:03:33Z",
+      "side": 1,
+      "message": "Sometime it\u0027s possible that we will have multiple packages packets (I believe it would happen when we restart and reemit). The old code deduplicated them - can we do the same?",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 60
+      },
+      "revId": "3925229e897041c37675358e281d03d6917af0e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
