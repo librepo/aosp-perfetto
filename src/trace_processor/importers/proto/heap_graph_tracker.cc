@@ -16,8 +16,43 @@
 
 #include "src/trace_processor/importers/proto/heap_graph_tracker.h"
 
+#include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
+
 namespace perfetto {
 namespace trace_processor {
+
+namespace {
+base::Optional<base::StringView> PackageFromApp(base::StringView location) {
+  location = location.substr(base::StringView("/data/app/").size());
+  size_t slash = location.find('/');
+  if (slash == std::string::npos) {
+    return base::nullopt;
+  }
+  size_t second_slash = location.find('/', slash + 1);
+  if (second_slash == std::string::npos) {
+    return base::nullopt;
+  }
+  location = location.substr(slash + 1, second_slash - slash);
+  size_t minus = location.find('-');
+  if (minus == std::string::npos) {
+    return base::nullopt;
+  }
+  return location.substr(0, minus);
+}
+}  // namespace
+
+base::Optional<std::string> PackageFromLocation(base::StringView location) {
+  base::StringView data_app("/data/app/");
+  if (location.substr(0, data_app.size()) == data_app) {
+    auto package = PackageFromApp(location);
+    if (!package) {
+      return base::nullopt;
+    }
+    return package->ToStdString();
+  }
+  return base::nullopt;
+}
 
 base::Optional<base::StringView> GetStaticClassTypeName(base::StringView type) {
   static const base::StringView kJavaClassTemplate("java.lang.Class<");
@@ -212,8 +247,30 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
     type_id_to_db[id] = id_and_row.id;
     base::StringView normalized_type =
         NormalizeTypeName(context_->storage->GetString(interned_type.name));
-    class_to_rows_[context_->storage->InternString(normalized_type)]
-        .emplace_back(id_and_row.id);
+    if (location_name) {
+      base::Optional<std::string> package_name =
+          PackageFromLocation(context_->storage->GetString(*location_name));
+      if (package_name) {
+        class_to_rows_[std::make_pair(
+                           context_->storage->InternString(
+                               base::StringView(*package_name)),
+                           context_->storage->InternString(normalized_type))]
+            .emplace_back(id_and_row.id);
+      }
+    } else {
+      // TODO(b/153552977): Remove this workaround.
+      // For profiles collected for old versions of perfetto_hprof, we do not
+      // have any location information. We store them using the nullopt
+      // location, and assume they are all part of the main APK.
+      //
+      // This is to keep ingestion of old profiles working (especially
+      // important for the UI).
+      PERFETTO_LOG("LEGACY");
+      class_to_rows_[std::make_pair(
+                         base::nullopt,
+                         context_->storage->InternString(normalized_type))]
+          .emplace_back(id_and_row.id);
+    }
   }
 
   for (const SourceObject& obj : sequence_state.current_objects) {
@@ -403,11 +460,13 @@ void HeapGraphTracker::NotifyEndOfFile() {
   }
 }
 
-StringPool::Id HeapGraphTracker::MaybeDeobfuscate(StringPool::Id id) {
+StringPool::Id HeapGraphTracker::MaybeDeobfuscate(
+    base::Optional<StringPool::Id> package_name,
+    StringPool::Id id) {
   base::StringView type_name = context_->storage->GetString(id);
   auto normalized_type = GetNormalizedType(type_name);
-  auto it = deobfuscation_mapping_.find(
-      context_->storage->InternString(normalized_type.name));
+  auto it = deobfuscation_mapping_.find(std::make_pair(
+      package_name, context_->storage->InternString(normalized_type.name)));
   if (it == deobfuscation_mapping_.end())
     return id;
 
@@ -419,9 +478,11 @@ StringPool::Id HeapGraphTracker::MaybeDeobfuscate(StringPool::Id id) {
 }
 
 void HeapGraphTracker::AddDeobfuscationMapping(
+    base::Optional<StringPool::Id> package_name,
     StringPool::Id obfuscated_name,
     StringPool::Id deobfuscated_name) {
-  deobfuscation_mapping_.emplace(obfuscated_name, deobfuscated_name);
+  deobfuscation_mapping_.emplace(std::make_pair(package_name, obfuscated_name),
+                                 deobfuscated_name);
 }
 
 }  // namespace trace_processor
