@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa2012b5_9cf3464a",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-08T11:12:07Z",
+      "side": 1,
+      "message": "Relying on whether the string is interned in the pool feels really wrong to decide whether to continue with deobfuscation. There are other reasons why a package name may end up in the string pool (e.g. process name if not truncated). I\u0027d prefer a more correct check here.",
+      "range": {
+        "startLine": 222,
+        "startChar": 28,
+        "endLine": 227,
+        "endChar": 3
+      },
+      "revId": "00603274c39416c0496ca130d1c2525c4c88e20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa57c083_d509f284",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-08T11:12:07Z",
+      "side": 1,
+      "message": "Maybe a comment on this string? I\u0027m not sure how this string is relevant?",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "00603274c39416c0496ca130d1c2525c4c88e20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
