@@ -124,6 +124,12 @@ export interface PermalinkConfig {
 export interface TraceTime {
   startSec: number;
   endSec: number;
+
+  // The point in time where all data sources acked the start. This can be 0
+  // if the trace was captured before aosp/1280494. It can also be > 0 but
+  // < |startSec|, if all data sources ACK before the first packet is recorded
+  // (which happens in most cases when traced_probes is the only producer).
+  allDataSourcesStartedSec: number;
 }
 
 export interface FrontendLocalState {
@@ -296,6 +302,7 @@ export interface State {
 export const defaultTraceTime = {
   startSec: 0,
   endSec: 10,
+  allDataSourcesStartedSec: 0,
 };
 
 export declare type RecordMode =

@@ -23,7 +23,7 @@ import {
 import {fromNs, TimeSpan, toNsCeil, toNsFloor} from '../common/time';
 
 import {Controller} from './controller';
-import {App} from './globals';
+import {App, globals} from './globals';
 
 async function updateLogBounds(
     engine: Engine, span: TimeSpan): Promise<LogBounds> {
@@ -46,9 +46,9 @@ async function updateLogBounds(
      select min(ts) from android_logs where ts > ${vizEndNs}`);
   const endNs = maxResult[0];
 
-  const trace = await engine.getTraceTimeBounds();
-  const startTs = startNs ? fromNs(startNs) : trace.start;
-  const endTs = endNs ? fromNs(endNs) : trace.end;
+  const traceTime = globals.state.traceTime;
+  const startTs = startNs ? fromNs(startNs) : traceTime.startSec;
+  const endTs = endNs ? fromNs(endNs) : traceTime.endSec;
   const firstRowTs = firstRowNs ? fromNs(firstRowNs) : endTs;
   const lastRowTs = lastRowNs ? fromNs(lastRowNs) : startTs;
   return {

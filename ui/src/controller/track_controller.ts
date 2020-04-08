@@ -15,7 +15,8 @@
 import {assertExists} from '../base/logging';
 import {Engine} from '../common/engine';
 import {Registry} from '../common/registry';
-import {TraceTime, TrackState} from '../common/state';
+import {TrackState} from '../common/state';
+import {TimeSpan} from '../common/time';
 import {LIMIT, TrackData} from '../common/track_data';
 
 import {Controller} from './controller';
@@ -96,7 +97,7 @@ export abstract class TrackController<
     return result;
   }
 
-  shouldRequestData(traceTime: TraceTime): boolean {
+  shouldRequestData(traceTime: TimeSpan): boolean {
     if (this.data === undefined) return true;
 
     // If at the limit only request more data if the view has moved.
@@ -105,14 +106,14 @@ export abstract class TrackController<
       // We request more data than the window, so add window duration to find
       // the previous window.
       const prevWindowStart =
-          this.data.start + (traceTime.startSec - traceTime.endSec);
-      return traceTime.startSec !== prevWindowStart;
+          this.data.start + (traceTime.start - traceTime.end);
+      return traceTime.start !== prevWindowStart;
     }
 
     // Otherwise request more data only when out of range of current data or
     // resolution has changed.
-    const inRange = traceTime.startSec >= this.data.start &&
-        traceTime.endSec <= this.data.end;
+    const inRange =
+        traceTime.start >= this.data.start && traceTime.end <= this.data.end;
     return !inRange ||
         this.data.resolution !==
         globals.state.frontendLocalState.visibleState.resolution;
@@ -124,16 +125,17 @@ export abstract class TrackController<
         visibleState.resolution === Infinity) {
       return;
     }
-    const dur = visibleState.endSec - visibleState.startSec;
+
+    const span = new TimeSpan(visibleState.startSec, visibleState.endSec);
     if (globals.state.visibleTracks.includes(this.trackId) &&
-        this.shouldRequestData(visibleState)) {
+        this.shouldRequestData(span)) {
       if (this.requestingData) {
         this.queuedRequest = true;
       } else {
         this.requestingData = true;
         this.onBoundsChange(
-                visibleState.startSec - dur,
-                visibleState.endSec + dur,
+                visibleState.startSec - span.duration,
+                visibleState.endSec + span.duration,
                 visibleState.resolution)
             .then(data => {
               this.publish(data);
