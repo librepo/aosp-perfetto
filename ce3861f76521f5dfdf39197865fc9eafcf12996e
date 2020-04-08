@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee2dc7ed_76d27595",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-08T12:27:08Z",
+      "side": 1,
+      "message": "I\u0027d just delegate the responsibility of inserting the package to the tracker rarher than having a ShouldInsertPackage function. It\u0027s counter intuitive that ShouldInsertPackage is a non-const method.",
+      "range": {
+        "startLine": 228,
+        "startChar": 63,
+        "endLine": 236,
+        "endChar": 52
+      },
+      "revId": "ce3861f76521f5dfdf39197865fc9eafcf12996e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
