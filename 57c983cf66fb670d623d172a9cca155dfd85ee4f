@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a9f0208_1becb706",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-08T14:09:15Z",
+      "side": 1,
+      "message": "Can we avoid this? We can just put /data/app/com.test.app or something everywhere?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 73
+      },
+      "revId": "57c983cf66fb670d623d172a9cca155dfd85ee4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b89e28c_c16e6cac",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-08T14:09:15Z",
+      "side": 1,
+      "message": "How can we handle absence of package name? We already have a corpus of traces this change won\u0027t be compatible with.\n\nShould we default to the cmdline?\nShould we log an error?\n\nA similar (but orthogonal) problem is how do we handle deobfuscation packets that do not have a package name?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 25
+      },
+      "revId": "57c983cf66fb670d623d172a9cca155dfd85ee4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
