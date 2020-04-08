@@ -220,6 +220,12 @@ void HeapGraphModule::ParseDeobfuscationMapping(protozero::ConstBytes blob) {
   auto* heap_graph_tracker = HeapGraphTracker::GetOrCreate(context_);
   protos::pbzero::DeobfuscationMapping::Decoder deobfuscation_mapping(
       blob.data, blob.size);
+  auto package_name_id = context_->storage->string_pool().GetId(
+      deobfuscation_mapping.package_name());
+  if (!package_name_id) {
+    return;
+  }
+
   for (auto class_it = deobfuscation_mapping.obfuscated_classes(); class_it;
        ++class_it) {
     protos::pbzero::ObfuscatedClass::Decoder cls(*class_it);
@@ -229,8 +235,8 @@ void HeapGraphModule::ParseDeobfuscationMapping(protozero::ConstBytes blob) {
       PERFETTO_DLOG("Class string %s not found",
                     cls.obfuscated_name().ToStdString().c_str());
     } else {
-      const std::vector<int64_t>* cls_objects =
-          heap_graph_tracker->RowsForType(*obfuscated_class_name_id);
+      const std::vector<int64_t>* cls_objects = heap_graph_tracker->RowsForType(
+          *package_name_id, *obfuscated_class_name_id);
 
       if (cls_objects) {
         heap_graph_tracker->AddDeobfuscationMapping(
