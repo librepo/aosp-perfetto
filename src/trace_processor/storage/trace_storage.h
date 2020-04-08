@@ -508,6 +508,13 @@ class TraceStorage {
     return &heap_profile_allocation_table_;
   }
 
+  const tables::PackagesListTable& packages_list_table() const {
+    return packages_list_table_;
+  }
+  tables::PackagesListTable* mutable_packages_list_table() {
+    return &packages_list_table_;
+  }
+
   const tables::CpuProfileStackSampleTable& cpu_profile_stack_sample_table()
       const {
     return cpu_profile_stack_sample_table_;
@@ -756,6 +763,7 @@ class TraceStorage {
       &string_pool_, nullptr};
   tables::CpuProfileStackSampleTable cpu_profile_stack_sample_table_{
       &string_pool_, nullptr};
+  tables::PackagesListTable packages_list_table_{&string_pool_, nullptr};
 
   // Symbol tables (mappings from frames to symbol names)
   tables::SymbolTable symbol_table_{&string_pool_, nullptr};

@@ -53,6 +53,7 @@ ExperimentalFlamegraphNodesTable::~ExperimentalFlamegraphNodesTable() = default;
 HeapGraphObjectTable::~HeapGraphObjectTable() = default;
 HeapGraphReferenceTable::~HeapGraphReferenceTable() = default;
 VulkanMemoryAllocationsTable::~VulkanMemoryAllocationsTable() = default;
+PackagesListTable::~PackagesListTable() = default;
 
 // slice_tables.h
 SliceTable::~SliceTable() = default;
