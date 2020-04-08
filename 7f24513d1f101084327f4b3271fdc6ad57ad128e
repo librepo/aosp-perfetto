@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002354267",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1282157?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "93464fb9_1e97ae92",
+          "description": "Change to \"src/tracing/core/tracing_service_impl_unittest.cc\"",
+          "replacements": [
+            {
+              "path": "src/tracing/core/tracing_service_impl_unittest.cc",
+              "range": {
+                "startLine": 1445,
+                "startChar": 36,
+                "endLine": 1445,
+                "endChar": 42
+              },
+              "replacement": "service"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9ac37dcb_7bc71e52",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-08T15:40:34Z",
+      "side": 1,
+      "message": "Common typo found: \"sevice\" -- should it be \"service\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1445,
+        "startChar": 36,
+        "endLine": 1445,
+        "endChar": 42
+      },
+      "revId": "7f24513d1f101084327f4b3271fdc6ad57ad128e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
