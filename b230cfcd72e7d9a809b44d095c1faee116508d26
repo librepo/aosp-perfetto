@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8663504_688e3087",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-08T16:57:52Z",
+      "side": 1,
+      "message": "Will the service only be allowed to write to /data/misc/perfetto-traces? IIRC the shell isn\u0027t allowed to delete files there, so I\u0027m not sure we\u0027d handle cleaning these up.",
+      "range": {
+        "startLine": 16,
+        "startChar": 27,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "b230cfcd72e7d9a809b44d095c1faee116508d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6009da_d2b4f8e7",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-08T16:57:52Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 143,
+        "startChar": 58,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "b230cfcd72e7d9a809b44d095c1faee116508d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a751ad_b1d0ba81",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-08T16:57:52Z",
+      "side": 1,
+      "message": "ditto (comma too?)",
+      "range": {
+        "startLine": 144,
+        "startChar": 48,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "b230cfcd72e7d9a809b44d095c1faee116508d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33fe98d5_a525dc9d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-08T16:57:52Z",
+      "side": 1,
+      "message": "s/file_path/output_path/",
+      "range": {
+        "startLine": 208,
+        "startChar": 41,
+        "endLine": 208,
+        "endChar": 50
+      },
+      "revId": "b230cfcd72e7d9a809b44d095c1faee116508d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
