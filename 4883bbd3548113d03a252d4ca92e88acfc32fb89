@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb6bfac4_87b2ed25",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-08T08:49:12Z",
+      "side": 1,
+      "message": "just return const_cast(this)-\u003eoperator-\u003e() ?\ndo we dont\u0027 have to maintain 2?\nsame below",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "4883bbd3548113d03a252d4ca92e88acfc32fb89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
