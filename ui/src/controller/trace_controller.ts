@@ -261,21 +261,26 @@ export class TraceController extends Controller<States> {
       await this.engine.restoreInitialTables();
     }
 
-    const traceTime = await this.engine.getTraceTimeBounds();
-    const traceTimeState = {
-      startSec: traceTime.start,
-      endSec: traceTime.end,
+
+    const query = `select tb.start_ts, tb.end_ts, m.int_value from ` +
+        `trace_bounds as tb left join metadata as m ` +
+        `where m.name = 'all_data_source_started_ns'`;
+    const res = (await this.engine.queryOneRow(query));
+    const traceTime = {
+      startSec: res[0] / 1e9,
+      endSec: res[1] / 1e9,
+      allDataSourcesStartedSec: res[2] / 1e9,
     };
     const actions: DeferredAction[] = [
-      Actions.setTraceTime(traceTimeState),
+      Actions.setTraceTime(traceTime),
       Actions.navigate({route: '/viewer'}),
     ];
 
     // We don't know the resolution at this point. However this will be
     // replaced in 50ms so a guess is fine.
-    const resolution = (traceTime.end - traceTime.start) / 1000;
+    const resolution = (traceTime.endSec - traceTime.startSec) / 1000;
     actions.push(Actions.setVisibleTraceTime(
-        {...traceTimeState, lastUpdate: Date.now() / 1000, resolution}));
+        {...traceTime, lastUpdate: Date.now() / 1000, resolution}));
 
     globals.dispatchMultiple(actions);
 
@@ -291,7 +296,8 @@ export class TraceController extends Controller<States> {
     }
 
     await this.listThreads();
-    await this.loadTimelineOverview(traceTime);
+    await this.loadTimelineOverview(
+        new TimeSpan(traceTime.startSec, traceTime.endSec));
     return engineMode;
   }
 
