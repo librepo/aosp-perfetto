@@ -39,6 +39,8 @@ struct NormalizedType {
   bool is_static_class;
   size_t number_of_arrays;
 };
+
+base::Optional<std::string> PackageFromLocation(base::StringView location);
 base::Optional<base::StringView> GetStaticClassTypeName(base::StringView type);
 size_t NumberOfArrays(base::StringView type);
 NormalizedType GetNormalizedType(base::StringView type);
@@ -105,8 +107,9 @@ class HeapGraphTracker : public HeapGraphWalker::Delegate, public Destructible {
                                StringPool::Id deobfuscated_name);
   StringPool::Id MaybeDeobfuscate(StringPool::Id);
 
-  const std::vector<int64_t>* RowsForType(StringPool::Id type_name) const {
-    auto it = class_to_rows_.find(type_name);
+  const std::vector<int64_t>* RowsForType(StringPool::Id package_name,
+                                          StringPool::Id type_name) const {
+    auto it = class_to_rows_.find(std::make_pair(package_name, type_name));
     if (it == class_to_rows_.end())
       return nullptr;
     return &it->second;
@@ -154,7 +157,8 @@ class HeapGraphTracker : public HeapGraphWalker::Delegate, public Destructible {
   std::map<uint32_t, SequenceState> sequence_state_;
   std::map<std::pair<UniquePid, int64_t /* ts */>, HeapGraphWalker> walkers_;
 
-  std::map<StringPool::Id, std::vector<int64_t>> class_to_rows_;
+  std::map<std::pair<StringPool::Id, StringPool::Id>, std::vector<int64_t>>
+      class_to_rows_;
   std::map<StringPool::Id, std::vector<int64_t>> field_to_rows_;
 
   std::map<StringPool::Id, StringPool::Id> deobfuscation_mapping_;
