@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "984f4871_103872c0",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-08T11:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26107e7d_14148ccc",
+      "range": {
+        "startLine": 222,
+        "startChar": 28,
+        "endLine": 227,
+        "endChar": 3
+      },
+      "revId": "00603274c39416c0496ca130d1c2525c4c88e20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa57c083_d509f284",
         "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
         "patchSetId": 1
