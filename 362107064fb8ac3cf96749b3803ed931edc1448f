@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "debf467b_cf9525b9",
+        "filename": "src/trace_processor/storage/trace_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T13:07:27Z",
+      "side": 1,
+      "message": "We recently added AsLong to SqlValue so you should be able to remove this + use AsLong below.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "362107064fb8ac3cf96749b3803ed931edc1448f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
