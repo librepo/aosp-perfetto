@@ -22,6 +22,30 @@
       "revId": "c577add353db48a034d53fc68eba9d6b30d7b993",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8deefa89_152f6118",
+        "filename": "test/trace_processor/smaps.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-09T11:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ea32e1_5e278a4e",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 8
+      },
+      "revId": "c577add353db48a034d53fc68eba9d6b30d7b993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
