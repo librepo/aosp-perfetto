@@ -30,6 +30,7 @@ namespace trace_processor {
 
 class ArgsTracker;
 class AndroidProbesTracker;
+class BinderTracker;
 class ChunkedTraceReader;
 class ClockTracker;
 class EventTracker;
@@ -74,6 +75,7 @@ class TraceProcessorContext {
   std::unique_ptr<HeapProfileTracker> heap_profile_tracker;
   std::unique_ptr<MetadataTracker> metadata_tracker;
   std::unique_ptr<PerfSampleTracker> perf_sample_tracker;
+  std::unique_ptr<BinderTracker> binder_tracker;
 
   // These fields are stored as pointers to Destructible objects rather than
   // their actual type (a subclass of Destructible), as the concrete subclass
