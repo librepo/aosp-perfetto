@@ -16,6 +16,8 @@ source_set("types") {
   sources = [
     "gfp_flags.cc",
     "gfp_flags.h",
+    "task_state.cc",
+    "task_state.h",
     "variadic.cc",
     "variadic.h",
   ]
