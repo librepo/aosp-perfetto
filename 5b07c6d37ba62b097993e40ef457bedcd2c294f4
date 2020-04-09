@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "fc4256cc_08f211b7",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T11:42:38Z",
+      "side": 1,
+      "message": "Can just do slices.category().GetString(i) and then can just do cat \u003d\u003d \"binder\" below.",
+      "range": {
+        "startLine": 733,
+        "startChar": 43,
+        "endLine": 733,
+        "endChar": 65
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8fae155_3921deb8",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T11:42:38Z",
+      "side": 1,
+      "message": "cat.c_str() \u003d\u003d nullptr.",
+      "range": {
+        "startLine": 734,
+        "startChar": 10,
+        "endLine": 734,
+        "endChar": 47
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7473649_ba33a459",
         "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "patchSetId": 3
@@ -94,6 +140,76 @@
     },
     {
       "key": {
+        "uuid": "a2df22d8_e8284b7f",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T11:42:38Z",
+      "side": 1,
+      "message": "Do these not need to be scoped per pid? I think you can have multiple concurrent binder threads locking",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946b1834_4d997340",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T11:42:38Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"recieved\" -- should it be \"received\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.\n\nPlease fix.",
+      "parentUuid": "2e5b1905_41f53705",
+      "range": {
+        "startLine": 214,
+        "startChar": 59,
+        "endLine": 214,
+        "endChar": 67
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3d444ff_b1fb2d2d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T11:42:38Z",
+      "side": 1,
+      "message": "As above with avoiding stringstream",
+      "range": {
+        "startLine": 763,
+        "startChar": 54,
+        "endLine": 765,
+        "endChar": 75
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37ce9147_50dd1951",
         "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
         "patchSetId": 3
@@ -117,6 +233,29 @@
     },
     {
       "key": {
+        "uuid": "c5686829_954732e0",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T11:42:38Z",
+      "side": 1,
+      "message": "nit: revert changes in this file?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 17
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d04770df_5f8457b1",
         "filename": "src/trace_processor/trace_processor_context.h",
         "patchSetId": 3
@@ -133,6 +272,53 @@
         "startChar": 0,
         "endLine": 78,
         "endChar": 48
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b4208b6_6663940f",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T11:42:38Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "d04770df_5f8457b1",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 48
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef58daa2_f2f9d59e",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-09T11:42:38Z",
+      "side": 1,
+      "message": "This should be moved with the sched tracker when you change the context.",
+      "range": {
+        "startLine": 47,
+        "startChar": 64,
+        "endLine": 48,
+        "endChar": 62
       },
       "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
