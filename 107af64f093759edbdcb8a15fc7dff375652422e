@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fcf7946_057809c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-09T13:34:44Z",
+      "side": 1,
+      "message": "Yes, I was pondering about a two-tier guardrail, something like a release-mem threshold and a higher just-give-up threshold, with a rate-limit on the lower one. Thought I don\u0027t think it improves upon a pure periodic clear sufficiently to be worth the extra complexity.\n\nThough I think an overall memory guardrail for field traces makes sense (like what Florian added to heapprofd recently), I\u0027m looking at this now (+ maybe a cpu% guardrail).",
+      "parentUuid": "e5876911_8014573d",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "107af64f093759edbdcb8a15fc7dff375652422e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9732abf9_bec150f0",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-09T11:47:03Z",
       "side": 1,
       "message": "How would we tune the period? Do we have a hit rate?",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 67
+      },
+      "revId": "107af64f093759edbdcb8a15fc7dff375652422e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab296bc1_bcef2624",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-09T13:34:44Z",
+      "side": 1,
+      "message": "What do you mean by \"hit rate\" in this context?\n\nIt\u0027ll have to be tuned for each specific config, starting with local worst-case estimates, and then tuned based on feedback from RSS counters in the field traces.",
+      "parentUuid": "9732abf9_bec150f0",
       "range": {
         "startLine": 413,
         "startChar": 0,
