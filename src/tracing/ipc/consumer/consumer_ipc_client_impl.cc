@@ -338,16 +338,65 @@ void ConsumerIPCClientImpl::QueryServiceState(
     return;
   }
 
+  const int req_id = ++last_pending_query_svc_req_id_;
+  pending_query_svc_reqs_.emplace_back();
+  pending_query_svc_reqs_.back().req_id = req_id;
+  pending_query_svc_reqs_.back().callback = std::move(callback);
+
   protos::gen::QueryServiceStateRequest req;
   ipc::Deferred<protos::gen::QueryServiceStateResponse> async_response;
+  auto weak_this = weak_ptr_factory_.GetWeakPtr();
   async_response.Bind(
-      [callback](
+      [req_id, weak_this](
           ipc::AsyncResult<protos::gen::QueryServiceStateResponse> response) {
-        if (!response)
-          callback(false, TracingServiceState());
-        callback(true, response->service_state());
+        if (weak_this)
+          weak_this->OnQueryServiceStateResponse(std::move(response), req_id);
       });
   consumer_port_.QueryServiceState(req, std::move(async_response));
+}
+
+void ConsumerIPCClientImpl::OnQueryServiceStateResponse(
+    ipc::AsyncResult<protos::gen::QueryServiceStateResponse> response,
+    int req_id) {
+
+  // Lookup the matching entry in pending_query_svc_reqs_.
+  auto req_it = pending_query_svc_reqs_.end();
+  for (auto it = pending_query_svc_reqs_.begin();
+       it != pending_query_svc_reqs_.end(); ++it) {
+    if (it->req_id == req_id) {
+      req_it = it;
+      break;
+    }
+  }
+
+  // TODO explain the chunking.
+
+  PERFETTO_CHECK(req_it !=
+                 pending_query_svc_reqs_.end());  // TODO reason on this.
+  auto callback = std::move(req_it->callback);
+
+  if (!response) {
+    pending_query_svc_reqs_.erase(req_it);
+    callback(false, TracingServiceState());
+    return;
+  }
+
+  std::vector<uint8_t>& partial_resp = req_it->partial_resp;
+  const std::string& part = response->service_state();
+  partial_resp.insert(partial_resp.end(), part.data(), part.data() + part.size());
+  if (response.has_more())
+    return;
+
+  protos::gen::TracingServiceState resp;
+  if (!resp.ParseFromArray(partial_resp.data(), partial_resp.size())) {
+    PERFETTO_ELOG("Failed to decode merged QueryServiceStateResponse");
+    pending_query_svc_reqs_.erase(req_it);
+    callback(false, TracingServiceState());
+    return;
+  }
+
+  pending_query_svc_reqs_.erase(req_it);
+  callback(true, resp);
 }
 
 void ConsumerIPCClientImpl::QueryCapabilities(

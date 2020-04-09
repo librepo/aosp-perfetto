@@ -230,7 +230,12 @@ message ObserveEventsResponse {
 message QueryServiceStateRequest {}
 
 message QueryServiceStateResponse {
-  optional TracingServiceState service_state = 1;
+  // In order to avoid hitting IPC message size limitations, the service will
+  // return >1 replies for each query, chunking the TracingServiceState. The
+  // receiver is expected to append all the chunks received and decode them
+  // as a TracingServiceState when all pieces are received (i.e. upon the last
+  // occurrence of the streamin reply, when the IPC's |has_more| == true).
+  optional bytes service_state = 1;
 }
 
 // Arguments for rpc QueryCapabilities.

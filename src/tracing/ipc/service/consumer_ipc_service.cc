@@ -206,13 +206,41 @@ void ConsumerIPCService::OnQueryServiceCallback(
     PendingQuerySvcResponses::iterator pending_response_it) {
   DeferredQueryServiceStateResponse response(std::move(*pending_response_it));
   pending_query_service_responses_.erase(pending_response_it);
-  if (success) {
+  if (!success) {
+    response.Reject();
+    return;
+  }
+
+  std::vector<uint8_t> response_chunk;
+  auto send_cur_chunk = [&response_chunk, &response] (bool has_more) {
     auto resp =
         ipc::AsyncResult<protos::gen::QueryServiceStateResponse>::Create();
-    *resp->mutable_service_state() = svc_state;
+    resp.set_has_more(has_more);
+    resp->set_service_state(response_chunk.data(), response_chunk.size());
+    response_chunk.clear();
     response.Resolve(std::move(resp));
-  } else {
-    response.Reject();
+  };
+
+  protos::gen::TracingServiceState svc_state_copy;
+  svc_state_copy = svc_state;  // Copy.
+  auto data_sources = std::move(*svc_state_copy.mutable_data_sources());
+  response_chunk = svc_state_copy.SerializeAsArray();
+
+  constexpr size_t kMaxMsgSize = ipc::kIPCBufferSize - 128;
+  for (const auto& data_source : data_sources) {
+    // TODO document need to make it whole.
+    protos::gen::TracingServiceState tmp;
+    tmp.mutable_data_sources()->emplace_back(std::move(data_source));
+    std::vector<uint8_t> chunk = tmp.SerializeAsArray();
+    if (response_chunk.size() + chunk.size() >= kMaxMsgSize) {
+      send_cur_chunk(/*has_more=*/ true);
+      response_chunk = std::move(chunk);
+    } else {
+      response_chunk.insert(response_chunk.end(), chunk.begin(), chunk.end());
+    }
+  }
+  if (!response_chunk.empty()) {
+    send_cur_chunk(/*has_more=*/ false);
   }
 }
 

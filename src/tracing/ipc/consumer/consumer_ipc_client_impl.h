@@ -19,6 +19,7 @@
 
 #include <stdint.h>
 
+#include <list>
 #include <vector>
 
 #include "perfetto/ext/base/scoped_file.h"
@@ -84,6 +85,9 @@ class ConsumerIPCClientImpl : public TracingService::ConsumerEndpoint,
       ipc::AsyncResult<protos::gen::ReadBuffersResponse>);
   void OnEnableTracingResponse(
       ipc::AsyncResult<protos::gen::EnableTracingResponse>);
+  void OnQueryServiceStateResponse(
+      ipc::AsyncResult<protos::gen::QueryServiceStateResponse>,
+      int req_id);
 
   // TODO(primiano): think to dtor order, do we rely on any specific sequence?
   Consumer* const consumer_;
@@ -96,6 +100,14 @@ class ConsumerIPCClientImpl : public TracingService::ConsumerEndpoint,
   protos::gen::ConsumerPortProxy consumer_port_;
 
   bool connected_ = false;
+
+  struct PendingOnQueryServiceRequest {
+    int req_id;
+    std::vector<uint8_t> partial_resp;
+    QueryServiceStateCallback callback;
+  };
+  std::list<PendingOnQueryServiceRequest> pending_query_svc_reqs_;
+  int last_pending_query_svc_req_id_ = 0;
 
   // When a packet is too big to fit into a ReadBuffersResponse IPC, the service
   // will chunk it into several IPCs, each containing few slices of the packet
