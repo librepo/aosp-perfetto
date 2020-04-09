@@ -18,6 +18,8 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_BINDER_TRACKER_H_
 
 #include <stdint.h>
+#include <map>
+#include <set>
 
 #include "src/trace_processor/storage/trace_storage.h"
 
@@ -31,15 +33,55 @@ class BinderTracker {
   explicit BinderTracker(TraceProcessorContext*);
   virtual ~BinderTracker();
 
-  void Transaction(int64_t timestamp, uint32_t pid);
+  void Transaction(int64_t timestamp,
+                   uint32_t tid,
+                   int32_t transaction_id,
+                   int32_t dest_node,
+                   int32_t dest_tgid,
+                   int32_t dest_tid,
+                   bool is_reply,
+                   uint32_t flags,
+                   StringId code);
   void Locked(int64_t timestamp, uint32_t pid);
-  void Lock(int64_t timestamp, uint32_t pid);
+  void Lock(int64_t timestamp, uint32_t dest_pid);
   void Unlock(int64_t timestamp, uint32_t pid);
-  void TransactionReceived(int64_t timestamp, uint32_t pid);
-  void TransactionAllocBuf(int64_t timestamp, uint32_t pid);
+  void TransactionReceived(int64_t timestamp,
+                           uint32_t tid,
+                           int32_t transaction_id);
+  void TransactionAllocBuf(int64_t timestamp,
+                           uint32_t pid,
+                           uint64_t data_size,
+                           uint64_t offsets_size);
 
  private:
   TraceProcessorContext* const context_;
+  std::set<int32_t> awaiting_rcv_for_reply_;
+
+  std::set<int32_t> transaction_await_rcv;
+  std::set<int32_t> awaiting_aysnc_rcv_;
+
+  int64_t attempt_lock_ts_;
+  int64_t lock_acquired_ts_;
+
+  const StringId binder_category_id_;
+  const StringId lock_waiting_id_;
+  const StringId lock_held_id_;
+  const StringId transaction_slice_id_;
+  const StringId transaction_async_id_;
+  const StringId reply_id_;
+  const StringId async_rcv_id_;
+  const StringId transaction_id_;
+  const StringId dest_node_;
+  const StringId dest_process_;
+  const StringId dest_thread_;
+  const StringId dest_name_;
+  const StringId is_reply_;
+  const StringId flags_;
+  const StringId code_;
+  const StringId calling_tid_;
+  const StringId calling_pid_;
+  const StringId data_size_;
+  const StringId offsets_size_;
 };
 
 }  // namespace trace_processor
