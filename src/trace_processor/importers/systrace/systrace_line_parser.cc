@@ -21,6 +21,7 @@
 #include "src/trace_processor/args_tracker.h"
 #include "src/trace_processor/event_tracker.h"
 #include "src/trace_processor/ftrace_utils.h"
+#include "src/trace_processor/importers/ftrace/binder_tracker.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
 #include "src/trace_processor/process_tracker.h"
@@ -42,6 +43,8 @@ SystraceLineParser::SystraceLineParser(TraceProcessorContext* ctx)
 
 util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
   context_->process_tracker->GetOrCreateThread(line.pid);
+  context_->process_tracker->UpdateThreadName(
+      line.pid, context_->storage->InternString(base::StringView(line.task)));
 
   if (!line.tgid_str.empty() && line.tgid_str != "-----") {
     base::Optional<uint32_t> tgid = base::StringToUInt32(line.tgid_str);
@@ -49,7 +52,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
       context_->process_tracker->UpdateThread(line.pid, tgid.value());
     }
   }
-
+  PERFETTO_LOG("%s", line.args_str.c_str());
   std::unordered_map<std::string, std::string> args;
   for (base::StringSplitter ss(line.args_str, ' '); ss.Next();) {
     std::string key;
@@ -112,6 +115,56 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     TrackId track = context_->track_tracker->InternCpuCounterTrack(
         cpuidle_name_id_, event_cpu.value());
     context_->event_tracker->PushCounter(line.ts, new_state.value(), track);
+  } else if (line.event_name == "binder_transaction") {
+    auto id = base::StringToInt32(args["transaction"]);
+    auto dest_node = base::StringToInt32(args["dest_node"]);
+    auto dest_tgid = base::StringToInt32(args["dest_proc"]);
+    auto dest_tid = base::StringToInt32(args["dest_thread"]);
+    auto is_reply = base::StringToInt32(args["reply"]).value() == 1;
+    auto flags_str = args["flags"];
+    char* end;
+    uint32_t flags = static_cast<uint32_t>(strtol(flags_str.c_str(), &end, 16));
+    StringId code = context_->storage->InternString(
+        base::StringView(args["code"] + " Java Layer Dependent"));
+    if (!dest_tgid.has_value()) {
+      return util::Status("Could not convert dest_tgid");
+    }
+    if (!dest_tid.has_value()) {
+      return util::Status("Could not convert dest_tid");
+    }
+    if (!id.has_value()) {
+      return util::Status("Could not convert transaction id");
+    }
+    if (!dest_node.has_value()) {
+      return util::Status("Could not covert dest node");
+    }
+    context_->binder_tracker->Transaction(
+        line.ts, line.pid, id.value(), dest_node.value(), dest_tgid.value(),
+        dest_tid.value(), is_reply, flags, code);
+  } else if (line.event_name == "binder_transaction_received") {
+    auto id = base::StringToInt32(args["transaction"]);
+    if (!id.has_value()) {
+      return util::Status("Could not convert transaction id");
+    }
+    context_->binder_tracker->TransactionReceived(line.ts, line.pid,
+                                                  id.value());
+  } else if (line.event_name == "binder_lock") {
+    context_->binder_tracker->Lock(line.ts, line.pid);
+  } else if (line.event_name == "binder_locked") {
+    context_->binder_tracker->Locked(line.ts, line.pid);
+  } else if (line.event_name == "binder_unlock") {
+    context_->binder_tracker->Unlock(line.ts, line.pid);
+  } else if (line.event_name == "binder_transaction_alloc_buf") {
+    auto data_size = base::StringToUInt64(args["data_size"]);
+    auto offsets_size = base::StringToUInt64(args["offsets_size"]);
+    if (!data_size.has_value()) {
+      return util::Status("Could not convert data size");
+    }
+    if (!offsets_size.has_value()) {
+      return util::Status("Could not convert offsets size");
+    }
+    context_->binder_tracker->TransactionAllocBuf(
+        line.ts, line.pid, data_size.value(), offsets_size.value());
   }
 
   return util::OkStatus();

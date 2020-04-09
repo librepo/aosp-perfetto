@@ -729,12 +729,15 @@ class JsonExporter {
       // Skip slices with empty category - these are ftrace/system slices that
       // were also imported into the raw table and will be exported from there
       // by trace_to_text.
-      if (slices.category()[i] == kNullStringId)
+      // TODO(b/153609716): Add a source column and use that instead.
+      auto cat = GetNonNullString(storage_, slices.category()[i]);
+      if (slices.category()[i] == kNullStringId ||
+          strncmp(cat, "binder", 6) == 0)
         continue;
 
       Json::Value event;
       event["ts"] = Json::Int64(slices.ts()[i] / 1000);
-      event["cat"] = GetNonNullString(storage_, slices.category()[i]);
+      event["cat"] = cat;
       event["name"] = GetNonNullString(storage_, slices.name()[i]);
       event["pid"] = 0;
       event["tid"] = 0;
