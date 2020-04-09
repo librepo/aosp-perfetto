@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7473649_ba33a459",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-09T10:27:16Z",
+      "side": 1,
+      "message": "See comment on stringstream below, would be great if we could not include this.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ccfdf58_e4c9f883",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-09T10:27:16Z",
+      "side": 1,
+      "message": "nit: B",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63dc9cba_e5c3ec37",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-09T10:27:16Z",
+      "side": 1,
+      "message": "I think Primiano likes to avoid the C++ streams API where possible as it inflates the binary size a lot, is is possible to use base::ToHex instead here? https://source.corp.google.com/android/external/perfetto/src/base/string_utils.cc;l\u003d118?q\u003dhex%20f:string_utils\u0026sq\u003dpackage:android%20f:external%2Fperfetto",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa5f0ca_2138dcea",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-09T10:27:16Z",
+      "side": 1,
+      "message": "Are these the slices which are very short just for attaching flow events in the catapult UI? If so this might need a comment \u0026 extracting into a constant otherwise it is a bit mysterious where the 10000 comes from.\n\nAlso in our case I\u0027m wondering if these could be instant (0 duration) slices, as that might fit in quite well.",
+      "range": {
+        "startLine": 143,
+        "startChar": 59,
+        "endLine": 143,
+        "endChar": 64
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ce9147_50dd1951",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-09T10:27:16Z",
+      "side": 1,
+      "message": "left-over:",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d04770df_5f8457b1",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-09T10:27:16Z",
+      "side": 1,
+      "message": "Maybe this should be with the systrace_parser/sched_tracker below as it\u0027s not needed by the Chrome build. I\u0027ll let Lalit make the final call though.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 48
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
