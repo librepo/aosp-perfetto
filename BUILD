@@ -839,6 +839,9 @@ filegroup(
     srcs = [
         "src/trace_processor/types/gfp_flags.cc",
         "src/trace_processor/types/gfp_flags.h",
+        "src/trace_processor/types/task_state.cc",
+        "src/trace_processor/types/task_state.h",
+        "src/trace_processor/types/trace_processor_context.h",
         "src/trace_processor/types/variadic.cc",
         "src/trace_processor/types/variadic.h",
     ],
@@ -891,7 +894,6 @@ filegroup(
     srcs = [
         "src/trace_processor/additional_modules.cc",
         "src/trace_processor/additional_modules.h",
-        "src/trace_processor/ftrace_utils.cc",
         "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "src/trace_processor/importers/ftrace/binder_tracker.h",
         "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
@@ -976,7 +978,6 @@ filegroup(
         "src/trace_processor/event_tracker.h",
         "src/trace_processor/forwarding_trace_parser.cc",
         "src/trace_processor/forwarding_trace_parser.h",
-        "src/trace_processor/ftrace_utils.h",
         "src/trace_processor/global_args_tracker.cc",
         "src/trace_processor/global_args_tracker.h",
         "src/trace_processor/heap_profile_tracker.cc",
@@ -1029,7 +1030,6 @@ filegroup(
         "src/trace_processor/trace_blob_view.h",
         "src/trace_processor/trace_parser.h",
         "src/trace_processor/trace_processor_context.cc",
-        "src/trace_processor/trace_processor_context.h",
         "src/trace_processor/trace_processor_storage.cc",
         "src/trace_processor/trace_processor_storage_impl.cc",
         "src/trace_processor/trace_processor_storage_impl.h",
