@@ -138,25 +138,26 @@ class QueryTable extends Panel {
             'header.overview',
             `Query result - ${Math.round(resp.durationMs)} ms`,
             m('span.code', resp.query),
-            resp.error ?
-                null :
-                m('button.query-ctrl',
-                  {
-                    onclick: () => {
-                      const lines: string[][] = [];
-                      lines.push(resp.columns);
-                      for (const row of resp.rows) {
-                        const line = [];
-                        for (const col of resp.columns) {
-                          line.push(row[col].toString());
-                        }
-                        lines.push(line);
-                      }
-                      copyToClipboard(
-                          lines.map(line => line.join('\t')).join('\n'));
-                    },
-                  },
-                  'Copy as .tsv'),
+            resp.error ? null :
+                         [
+                           m('button.query-ctrl',
+                             {
+                               onclick: () => {
+                                 copyToClipboard(convertToTsv(resp));
+                               },
+                             },
+                             'Copy as .tsv'),
+                           m('button.query-ctrl',
+                             {
+                               onclick: () => {
+                                 const date =
+                                     (new Date()).toISOString().split('T')[0];
+                                 downloadString(
+                                     convertToTsv(resp), `queries-${date}.tsv`);
+                               },
+                             },
+                             'Download as .tsv'),
+                         ],
             m('button.query-ctrl',
               {
                 onclick: () => {
@@ -174,6 +175,35 @@ class QueryTable extends Panel {
   renderCanvas() {}
 }
 
+function convertToTsv(response: QueryResponse): string {
+  const lines: string[][] = [];
+  lines.push(response.columns);
+  for (const row of response.rows) {
+    const line = [];
+    for (const col of response.columns) {
+      let s = row[col].toString();
+      s = s.replace(/\\/g, '\\');
+      s = s.replace(/\n/g, '\\n');
+      s = s.replace(/\r/g, '\\r');
+      s = s.replace(/\t/g, '\\t');
+      line.push(s);
+    }
+    lines.push(line);
+  }
+  return lines.map(line => line.join('\t')).join('\n');
+}
+
+function downloadString(s: string, fileName: string) {
+  const blob = new Blob([s], {type: 'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
 // Checks if the mousePos is within 3px of the start or end of the
 // current selected time range.
