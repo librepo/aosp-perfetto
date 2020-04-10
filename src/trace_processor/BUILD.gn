@@ -58,36 +58,6 @@ source_set("ftrace_descriptors") {
   ]
 }
 
-source_set("protozero_to_text") {
-  sources = [
-    "protozero_to_text.cc",
-    "protozero_to_text.h",
-  ]
-  deps = [
-    ":descriptors",
-    ":track_event_descriptor",
-    "../../gn:default_deps",
-    "../../protos/perfetto/common:zero",
-    "../../protos/perfetto/trace/track_event:zero",
-    "../base",
-    "../protozero",
-  ]
-}
-
-source_set("descriptors") {
-  sources = [
-    "descriptors.cc",
-    "descriptors.h",
-  ]
-  deps = [
-    "../../gn:default_deps",
-    "../../include/perfetto/trace_processor",
-    "../../protos/perfetto/common:zero",
-    "../base",
-    "../protozero",
-  ]
-}
-
 source_set("storage_minimal") {
   sources = [
     "chunked_trace_reader.h",
@@ -150,7 +120,6 @@ source_set("storage_minimal") {
     "importers/proto/track_event_tokenizer.h",
     "importers/syscalls/syscall_tracker.h",
     "importers/systrace/systrace_line.h",
-    "status_macros.h",
     "timestamped_trace_piece.h",
     "trace_blob_view.h",
     "trace_parser.h",
@@ -160,10 +129,10 @@ source_set("storage_minimal") {
     "trace_processor_storage_impl.h",
     "trace_sorter.cc",
     "trace_sorter.h",
+    "util/status_macros.h",
     "virtual_destructors.cc",
   ]
   deps = [
-    ":descriptors",
     ":track_event_descriptor",
     "../../gn:default_deps",
     "../base",
@@ -172,6 +141,7 @@ source_set("storage_minimal") {
     "storage",
     "tables",
     "types",
+    "util:descriptors",
   ]
   public_deps = [
     "../../include/perfetto/trace_processor:storage",
@@ -363,9 +333,9 @@ if (enable_perfetto_trace_processor_sqlite) {
       deps += [ "rpc:httpd" ]
     }
     sources = [
-      "proto_to_json.cc",
-      "proto_to_json.h",
       "trace_processor_shell.cc",
+      "util/proto_to_json.cc",
+      "util/proto_to_json.h",
     ]
   }
 }  # if (enable_perfetto_trace_processor_sqlite)
@@ -386,12 +356,9 @@ perfetto_unittest_source_set("unittests") {
     "importers/proto/proto_trace_parser_unittest.cc",
     "importers/syscalls/syscall_tracker_unittest.cc",
     "importers/systrace/systrace_parser_unittest.cc",
-    "protozero_to_text_unittests.cc",
     "trace_sorter_unittest.cc",
   ]
   deps = [
-    ":descriptors",
-    ":protozero_to_text",
     ":storage_full",
     "../../gn:default_deps",
     "../../gn:gtest_and_gmock",
@@ -416,6 +383,7 @@ perfetto_unittest_source_set("unittests") {
     "tables:unittests",
     "types",
     "types:unittests",
+    "util:unittests",
   ]
 
   if (enable_perfetto_trace_processor_sqlite) {
