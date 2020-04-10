@@ -21,7 +21,7 @@
 #include <unordered_map>
 
 #include "perfetto/ext/base/optional.h"
-#include "src/trace_processor/stack_profile_tracker.h"
+#include "src/trace_processor/importers/proto/stack_profile_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
