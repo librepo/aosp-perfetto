@@ -338,16 +338,47 @@ void ConsumerIPCClientImpl::QueryServiceState(
     return;
   }
 
+  auto it = pending_query_svc_reqs_.insert(pending_query_svc_reqs_.end(),
+                                           {std::move(callback), {}});
   protos::gen::QueryServiceStateRequest req;
   ipc::Deferred<protos::gen::QueryServiceStateResponse> async_response;
+  auto weak_this = weak_ptr_factory_.GetWeakPtr();
   async_response.Bind(
-      [callback](
-          ipc::AsyncResult<protos::gen::QueryServiceStateResponse> response) {
-        if (!response)
-          callback(false, TracingServiceState());
-        callback(true, response->service_state());
+      [weak_this,
+       it](ipc::AsyncResult<protos::gen::QueryServiceStateResponse> response) {
+        if (weak_this)
+          weak_this->OnQueryServiceStateResponse(std::move(response), it);
       });
   consumer_port_.QueryServiceState(req, std::move(async_response));
+}
+
+void ConsumerIPCClientImpl::OnQueryServiceStateResponse(
+    ipc::AsyncResult<protos::gen::QueryServiceStateResponse> response,
+    PendingQueryServiceRequests::iterator req_it) {
+  auto callback = std::move(req_it->callback);
+
+  if (!response) {
+    pending_query_svc_reqs_.erase(req_it);
+    callback(false, TracingServiceState());
+    return;
+  }
+
+  std::vector<uint8_t>& partial_resp = req_it->partial_resp;
+  std::vector<uint8_t> part = response->service_state().SerializeAsArray();
+  partial_resp.insert(partial_resp.end(), part.begin(), part.end());
+  if (response.has_more())
+    return;
+
+  protos::gen::TracingServiceState merged_tss;
+  if (!merged_tss.ParseFromArray(partial_resp.data(), partial_resp.size())) {
+    PERFETTO_ELOG("Failed to decode merged QueryServiceStateResponse");
+    pending_query_svc_reqs_.erase(req_it);
+    callback(false, TracingServiceState());
+    return;
+  }
+
+  pending_query_svc_reqs_.erase(req_it);
+  callback(true, std::move(merged_tss));
 }
 
 void ConsumerIPCClientImpl::QueryCapabilities(

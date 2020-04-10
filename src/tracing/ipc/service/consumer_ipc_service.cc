@@ -206,14 +206,62 @@ void ConsumerIPCService::OnQueryServiceCallback(
     PendingQuerySvcResponses::iterator pending_response_it) {
   DeferredQueryServiceStateResponse response(std::move(*pending_response_it));
   pending_query_service_responses_.erase(pending_response_it);
-  if (success) {
+  if (!success) {
+    response.Reject();
+    return;
+  }
+
+  // The TracingServiceState object might be too big to fit into a single IPC
+  // message because contains the DataSourceDescriptor of each registered data
+  // source. Here we split it in chunks to fit in the IPC limit, observing the
+  // following rule: each chunk must be invididually a valid TracingServiceState
+  // message; all the chunks concatenated together must form the original
+  // message. This is to deal with the legacy API that was just sending one
+  // whole message (and failing if too many data sources were registered, see
+  // b/153142114).
+  // The message is split as follows: we take the whole TracingServiceState,
+  // take out the data sources section (which is a top-level repeated field)
+  // and re-add them one-by-one. If in the process of adding here we overflow
+  // the IPC message size, we create a new chunk. This assumes that the rest
+  // of TracingServiceState fits in one IPC message and each DataSourceDescritor
+  // fits in the worst case in a dedicated message (which is true because
+  // otherwise the RegisterDataSource where the descritor is passed would fail).
+
+  std::vector<uint8_t> cur_chunk;
+
+  // Transmits the current chunk and starts a new one.
+  auto send_cur_chunk = [&cur_chunk, &response](bool has_more) {
     auto resp =
         ipc::AsyncResult<protos::gen::QueryServiceStateResponse>::Create();
-    *resp->mutable_service_state() = svc_state;
+    resp.set_has_more(has_more);
+    PERFETTO_CHECK(resp->mutable_service_state()->ParseFromArray(
+        cur_chunk.data(), cur_chunk.size()));
+    cur_chunk.clear();
     response.Resolve(std::move(resp));
-  } else {
-    response.Reject();
+  };
+
+  // Create a copy of the whole response and cut away the data_sources section.
+  protos::gen::TracingServiceState svc_state_copy = svc_state;
+  auto data_sources = std::move(*svc_state_copy.mutable_data_sources());
+  cur_chunk = svc_state_copy.SerializeAsArray();
+  // cur_chunk now contains TracingServiceState - data_sources.
+
+  // Now re-add them fitting within the IPC message limits (- some margin for
+  // the outer IPC frame).
+  constexpr size_t kMaxMsgSize = ipc::kIPCBufferSize - 128;
+  for (const auto& data_source : data_sources) {
+    protos::gen::TracingServiceState tmp;
+    tmp.mutable_data_sources()->emplace_back(std::move(data_source));
+    std::vector<uint8_t> chunk = tmp.SerializeAsArray();
+    if (cur_chunk.size() + chunk.size() >= kMaxMsgSize) {
+      send_cur_chunk(/*has_more=*/true);
+      cur_chunk = std::move(chunk);
+    } else {
+      cur_chunk.insert(cur_chunk.end(), chunk.begin(), chunk.end());
+    }
   }
+  if (!cur_chunk.empty())
+    send_cur_chunk(/*has_more=*/false);
 }
 
 // Called by the service in response to a service_endpoint->Flush() request.
