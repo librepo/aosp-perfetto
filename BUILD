@@ -681,6 +681,16 @@ filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/base:base
+filegroup(
+    name = "src_trace_processor_base_base",
+    srcs = [
+        "src/trace_processor/base/metatrace.cc",
+        "src/trace_processor/base/metatrace.h",
+        "src/trace_processor/base/metatrace_events.h",
+    ],
+)
+
 # GN target: //src/trace_processor/containers:containers
 filegroup(
     name = "src_trace_processor_containers_containers",
@@ -2375,6 +2385,7 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_perfetto_protos",
     srcs = [
         "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
+        "protos/perfetto/trace/perfetto/trace_processor_metatrace.proto",
         "protos/perfetto/trace/perfetto/tracing_service_event.proto",
     ],
     visibility = [
@@ -2828,6 +2839,7 @@ perfetto_cc_library(
         ":src_base_base",
         ":src_protozero_protozero",
         ":src_trace_processor_analysis_analysis",
+        ":src_trace_processor_base_base",
         ":src_trace_processor_containers_containers",
         ":src_trace_processor_db_lib",
         ":src_trace_processor_export_json",
@@ -2918,6 +2930,7 @@ perfetto_cc_binary(
         ":src_profiling_symbolizer_symbolizer",
         ":src_protozero_protozero",
         ":src_trace_processor_analysis_analysis",
+        ":src_trace_processor_base_base",
         ":src_trace_processor_containers_containers",
         ":src_trace_processor_db_lib",
         ":src_trace_processor_export_json",
@@ -3086,6 +3099,7 @@ perfetto_cc_binary(
         ":src_profiling_symbolizer_symbolizer",
         ":src_protozero_protozero",
         ":src_trace_processor_analysis_analysis",
+        ":src_trace_processor_base_base",
         ":src_trace_processor_containers_containers",
         ":src_trace_processor_db_lib",
         ":src_trace_processor_export_json",

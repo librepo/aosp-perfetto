@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #include <fcntl.h>
 #include <inttypes.h>
 #include <stdio.h>
@@ -31,15 +30,23 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/event_fd.h"
 #include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/read_trace.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/trace_processor/base/metatrace.h"
 #include "src/trace_processor/metrics/custom_options.descriptor.h"
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/util/proto_to_json.h"
+
+#include "protos/perfetto/trace/perfetto/trace_processor_metatrace.pbzero.h"
+#include "protos/perfetto/trace/trace.pbzero.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_HTTPD)
 #include "src/trace_processor/rpc/httpd.h"
@@ -510,6 +517,26 @@ void PrintShellUsage() {
       ".reset       Destroys all tables/view created by the user.\n");
 }
 
+int WriteMetatrace() {
+  protozero::HeapBuffered<protos::pbzero::Trace> trace;
+  for (auto it = metatrace::ReadRecords(); it; ++it) {
+    auto* packet = trace->add_packet();
+    packet->set_timestamp(it->timestamp_ns);
+
+    auto* metatrace = packet->set_trace_processor_metatrace();
+    metatrace->set_event_duration_ns(it->duration_ns);
+    metatrace->set_event_id(static_cast<uint32_t>(it->event_id));
+
+    std::vector<uint8_t> buffer = it->context.SerializeAsArray();
+    metatrace->AppendRawProtoBytes(buffer.data(), buffer.size());
+  }
+
+  auto serialized = trace.SerializeAsArray();
+  auto file = base::OpenFile("/tmp/test", O_CREAT | O_RDWR | O_SYNC);
+  return static_cast<int>(
+      base::WriteAll(*file, serialized.data(), serialized.size()));
+}
+
 int StartInteractiveShell(uint32_t column_width) {
   SetupLineEditor();
 
@@ -709,6 +736,7 @@ struct CommandLineOptions {
   bool enable_httpd = false;
   bool wide = false;
   bool force_full_sort = false;
+  bool metatrace = false;
 };
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
@@ -821,6 +849,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"perf-file", required_argument, nullptr, 'p'},
       {"query-file", required_argument, nullptr, 'q'},
       {"export", required_argument, nullptr, 'e'},
+      {"metatrace", no_argument, nullptr, 'm'},
       {"run-metrics", required_argument, nullptr, OPT_RUN_METRICS},
       {"metrics-output", required_argument, nullptr, OPT_METRICS_OUTPUT},
       {"full-sort", no_argument, nullptr, OPT_FORCE_FULL_SORT},
@@ -830,7 +859,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
   int option_index = 0;
   for (;;) {
     int option =
-        getopt_long(argc, argv, "hvWiDdp:q:e:", long_options, &option_index);
+        getopt_long(argc, argv, "hvWiDdmp:q:e:", long_options, &option_index);
 
     if (option == -1)
       break;  // EOF.
@@ -876,6 +905,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 
     if (option == 'e') {
       command_line_options.sqlite_file_path = optarg;
+      continue;
+    }
+
+    if (option == 'm') {
+      command_line_options.metatrace = true;
       continue;
     }
 
@@ -933,9 +967,7 @@ void ExtendPoolWithBinaryDescriptor(google::protobuf::DescriptorPool& pool,
   }
 }
 
-int TraceProcessorMain(int argc, char** argv) {
-  CommandLineOptions options = ParseCommandLineOptions(argc, argv);
-
+int TraceProcessorMain(const CommandLineOptions& options) {
   // Load the trace file into the trace processor.
   Config config;
   config.force_full_sort = options.force_full_sort;
@@ -996,7 +1028,13 @@ int TraceProcessorMain(int argc, char** argv) {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_HTTPD)
   if (options.enable_httpd) {
-    RunHttpRPCServer(std::move(tp));
+    base::Optional<int> event_fd;
+#if PERFETTO_HAS_SIGNAL_H()
+    static base::NoDestructor<base::EventFd> fd;
+    signal(SIGINT, [](int) { fd.ref().Notify(); });
+    event_fd = fd.ref().fd();
+#endif
+    RunHttpRPCServer(std::move(tp), event_fd);
     return 0;
   }
 #endif
@@ -1082,10 +1120,9 @@ int TraceProcessorMain(int argc, char** argv) {
     if (!LoadQueries(file.get(), &queries)) {
       return 1;
     }
-  }
-
-  if (!RunQueryAndPrintResult(queries, stdout)) {
-    return 1;
+    if (!RunQueryAndPrintResult(queries, stdout)) {
+      return 1;
+    }
   }
 
   if (!options.sqlite_file_path.empty()) {
@@ -1098,6 +1135,24 @@ int TraceProcessorMain(int argc, char** argv) {
   }
 
   return StartInteractiveShell(options.wide ? 40 : 20);
+}
+
+int TraceProcessorMain(int argc, char** argv) {
+  CommandLineOptions options = ParseCommandLineOptions(argc, argv);
+
+  // Enable metatracing as soon as possible.
+  if (options.metatrace) {
+    metatrace::Enable();
+  }
+
+  int res = TraceProcessorMain(options);
+  if (res)
+    return res;
+
+  if (options.metatrace) {
+    return WriteMetatrace();
+  }
+  return 0;
 }
 
 }  // namespace

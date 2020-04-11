@@ -13,9 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 
+#include "perfetto/ext/base/string_writer.h"
+#include "src/trace_processor/base/metatrace.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 
@@ -384,6 +385,11 @@ void DbSqliteTable::Cursor::TryCacheCreateSortedTable(
 int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
                                   sqlite3_value** argv,
                                   FilterHistory history) {
+  PERFETTO_TP_TRACE_CTX(metatrace::DB_TABLE_XFILTER,
+                        [this](metatrace::Context* ctx) {
+                          ctx->set_db_table_xfilter(db_sqlite_table_->name());
+                        });
+
   // Clear out the iterator before filtering to ensure the destructor is run
   // before the table's destructor.
   iterator_ = base::nullopt;
@@ -436,7 +442,77 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       break;
   }
 
-  // Attempt to filter into a RowMap first - we'll figure out whether to apply
+  PERFETTO_TP_TRACE_CTX(
+      metatrace::DB_TABLE_FILTER_AND_SORT, [this](metatrace::Context* ctx) {
+        const Table* source = SourceTable();
+        auto* db_ctx = ctx->set_db_table_filter_and_sort();
+        for (const auto& c : constraints_) {
+          auto* constraint = db_ctx->add_constraints();
+          constraint->set_column(source->GetColumn(c.col_idx).name());
+          switch (c.op) {
+            case FilterOp::kEq:
+              constraint->set_op("=");
+              break;
+            case FilterOp::kGe:
+              constraint->set_op(">=");
+              break;
+            case FilterOp::kGt:
+              constraint->set_op(">");
+              break;
+            case FilterOp::kLe:
+              constraint->set_op("<=");
+              break;
+            case FilterOp::kLt:
+              constraint->set_op("<");
+              break;
+            case FilterOp::kNe:
+              constraint->set_op("!=");
+              break;
+            case FilterOp::kIsNull:
+              constraint->set_op("IS");
+              break;
+            case FilterOp::kIsNotNull:
+              constraint->set_op("IS NOT");
+              break;
+          }
+
+          char buffer[64];
+          base::StringWriter writer(buffer, base::ArraySize(buffer));
+          switch (c.value.type) {
+            case SqlValue::kString:
+              constraint->set_value(c.value.AsString());
+              break;
+            case SqlValue::kBytes:
+              constraint->set_value("<bytes>");
+              break;
+            case SqlValue::kNull:
+              constraint->set_value("<null>");
+              break;
+            case SqlValue::kDouble: {
+              writer.AppendDouble(c.value.AsDouble());
+
+              auto str = writer.GetStringView();
+              constraint->set_value(str.data(), str.size());
+              break;
+            }
+            case SqlValue::kLong: {
+              writer.AppendInt(c.value.AsLong());
+
+              auto str = writer.GetStringView();
+              constraint->set_value(str.data(), str.size());
+              break;
+            }
+          }
+        }
+
+        for (const auto& o : orders_) {
+          auto* order_by = db_ctx->add_order_by();
+          order_by->set_column(source->GetColumn(o.col_idx).name());
+          order_by->set_desc(o.desc);
+        }
+      });
+
+  // Attempt to filter into a RowMap first - weall figure out whether to apply
   // this to the table or we should use the RowMap directly. Also, if we are
   // going to sort on the RowMap, it makes sense that we optimize for lookup
   // speed so our sorting is not super slow.

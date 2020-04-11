@@ -29,6 +29,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/base/uuid.h"
 #include "perfetto/trace_processor/status.h"
+#include "src/trace_processor/base/metatrace_events.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
@@ -54,6 +55,7 @@
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
+#include "protos/perfetto/trace/perfetto/trace_processor_metatrace.pbzero.h"
 #include "protos/perfetto/trace/perfetto/tracing_service_event.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_packet.pbzero.h"
@@ -141,6 +143,10 @@ void ProtoTraceParser::ParseTracePacketImpl(
 
   if (packet.has_perfetto_metatrace()) {
     ParseMetatraceEvent(ts, packet.perfetto_metatrace());
+  }
+
+  if (packet.has_trace_processor_metatrace()) {
+    ParseTraceProcessorMetatraceEvent(ts, packet.trace_processor_metatrace());
   }
 
   if (packet.has_trace_config()) {
@@ -517,7 +523,7 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
 
   if (event.has_event_id()) {
     auto eid = event.event_id();
-    if (eid < metatrace::EVENTS_MAX) {
+    if (eid < perfetto::metatrace::EVENTS_MAX) {
       name_id = context_->storage->InternString(metatrace::kEventNames[eid]);
     } else {
       sprintf(fallback, "Event %d", eid);
@@ -528,8 +534,9 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
                                     event.event_duration_ns());
   } else if (event.has_counter_id()) {
     auto cid = event.counter_id();
-    if (cid < metatrace::COUNTERS_MAX) {
-      name_id = context_->storage->InternString(metatrace::kCounterNames[cid]);
+    if (cid < perfetto::metatrace::COUNTERS_MAX) {
+      name_id = context_->storage->InternString(
+          perfetto::metatrace::kCounterNames[cid]);
     } else {
       sprintf(fallback, "Counter %d", cid);
       name_id = context_->storage->InternString(fallback);
@@ -541,6 +548,101 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
 
   if (event.has_overruns())
     context_->storage->IncrementStats(stats::metatrace_overruns);
+}
+
+void ProtoTraceParser::ParseTraceProcessorMetatraceEvent(int64_t ts,
+                                                         ConstBytes blob) {
+  using Metatrace = protos::pbzero::TraceProcessorMetatrace;
+  Metatrace::Decoder event(blob.data, blob.size);
+
+  if (event.event_id() >=
+      static_cast<uint32_t>(metatrace::EventId::EVENTS_MAX)) {
+    PERFETTO_ELOG("Invalid event id");
+    return;
+  }
+
+  StringId metatrace_id =
+      context_->storage->InternString("Trace Processor Metatrace");
+  TrackId id = context_->track_tracker->InternGlobalTrack(metatrace_id);
+
+  SliceTracker::SetArgsCallback fn;
+  switch (static_cast<metatrace::EventId>(event.event_id())) {
+    case metatrace::EventId::TP_QUERY:
+      fn = [this, &event](ArgsTracker::BoundInserter* inserter) {
+        StringId key = context_->storage->InternString("SQL");
+        StringId value = context_->storage->InternString(event.tp_query());
+        inserter->AddArg(key, Variadic::String(value));
+      };
+      break;
+    case metatrace::EventId::DB_TABLE_XFILTER:
+      fn = [this, &event](ArgsTracker::BoundInserter* inserter) {
+        StringId key = context_->storage->InternString("Table name");
+        StringId value =
+            context_->storage->InternString(event.db_table_xfilter());
+        inserter->AddArg(key, Variadic::String(value));
+      };
+      break;
+    case metatrace::EventId::DB_TABLE_FILTER_AND_SORT:
+      fn = [this, &event](ArgsTracker::BoundInserter* inserter) {
+        using Context = Metatrace::DbTableFilterAndSortContext;
+        Context::Decoder ctx(event.db_table_filter_and_sort());
+
+        char buffer[1024];
+        base::StringWriter writer(buffer, base::ArraySize(buffer));
+        bool first = true;
+        for (auto it = ctx.constraints(); it; ++it) {
+          Context::Constraint::Decoder constraint(*it);
+          if (!first) {
+            writer.AppendChar(',');
+          }
+          first = false;
+
+          writer.AppendString(constraint.column());
+          base::StringView op = constraint.op();
+          if (op == "IS" || op == "IS NOT") {
+            writer.AppendChar(' ');
+            writer.AppendString(op);
+            writer.AppendChar(' ');
+          } else {
+            writer.AppendString(op);
+          }
+          writer.AppendString(constraint.value());
+        }
+        StringId key = context_->storage->InternString("Constraints");
+        StringId value =
+            context_->storage->InternString(writer.GetStringView());
+        inserter->AddArg(key, Variadic::String(value));
+
+        writer.reset();
+
+        first = true;
+        for (auto it = ctx.order_by(); it; ++it) {
+          Context::OrderBy::Decoder ob(*it);
+          if (!first) {
+            writer.AppendChar(',');
+          }
+          first = false;
+
+          writer.AppendString(ob.column());
+          writer.AppendString(ob.desc() ? " desc" : "");
+        }
+        key = context_->storage->InternString("Order By");
+        value = context_->storage->InternString(writer.GetStringView());
+        inserter->AddArg(key, Variadic::String(value));
+      };
+      break;
+    case metatrace::EventId::SPAN_JOIN_XFILTER:
+    case metatrace::EventId::TP_QUERY_PREPARE:
+    case metatrace::EventId::TP_FIRST_NEXT:
+      break;
+    case metatrace::EventId::EVENTS_MAX:
+      PERFETTO_FATAL("Illegal event id");
+  }
+
+  StringId slice_name =
+      context_->storage->InternString(metatrace::kEventNames[event.event_id()]);
+  context_->slice_tracker->Scoped(ts, id, StringId::Null(), slice_name,
+                                  event.event_duration_ns(), fn);
 }
 
 void ProtoTraceParser::ParseTraceConfig(ConstBytes blob) {

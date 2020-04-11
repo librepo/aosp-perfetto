@@ -26,6 +26,7 @@
 #include "src/trace_processor/containers/sparse_vector.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/compare.h"
+#include "src/trace_processor/types/query.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -41,31 +42,6 @@ struct BaseId {
   bool operator<(const BaseId& o) const { return value < o.value; }
 
   uint32_t value;
-};
-
-// Represents the possible filter operations on a column.
-enum class FilterOp {
-  kEq,
-  kNe,
-  kGt,
-  kLt,
-  kGe,
-  kLe,
-  kIsNull,
-  kIsNotNull,
-};
-
-// Represents a constraint on a column.
-struct Constraint {
-  uint32_t col_idx;
-  FilterOp op;
-  SqlValue value;
-};
-
-// Represents an order by operation on a column.
-struct Order {
-  uint32_t col_idx;
-  bool desc;
 };
 
 // Represents a column which is to be joined on.

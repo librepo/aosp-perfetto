@@ -70,6 +70,7 @@ class ProtoTraceParser : public TraceParser {
   void ParseChromeBenchmarkMetadata(ConstBytes);
   void ParseChromeEvents(int64_t ts, ConstBytes);
   void ParseMetatraceEvent(int64_t ts, ConstBytes);
+  void ParseTraceProcessorMetatraceEvent(int64_t ts, ConstBytes);
   void ParseTraceConfig(ConstBytes);
   void ParseModuleSymbols(ConstBytes);
   void ParseTrigger(int64_t ts, ConstBytes);

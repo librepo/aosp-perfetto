@@ -1,0 +1,47 @@
+/*
+ * Copyright (C) 2020 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+// Used to trace the execution of the trace processor.
+message TraceProcessorMetatrace {
+  message DbTableFilterAndSortContext {
+    message Constraint {
+      optional string column = 1;
+      optional string op = 2;
+      optional string value = 3;
+    }
+    message OrderBy {
+      optional string column = 1;
+      optional bool desc = 2;
+    }
+    repeated Constraint constraints = 1;
+    repeated OrderBy order_by = 2;
+  }
+
+  // See src/trace_processor/base/metatrace_events.h for definitions.
+  optional uint32 event_id = 1;
+
+  optional uint32 event_duration_ns = 2;
+
+  oneof context {
+    string tp_query = 3;
+    string db_table_xfilter = 4;
+    DbTableFilterAndSortContext db_table_filter_and_sort = 5;
+  }
+}

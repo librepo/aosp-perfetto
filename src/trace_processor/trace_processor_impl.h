@@ -28,6 +28,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/trace_processor/base/metatrace.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
@@ -113,6 +114,7 @@ class TraceProcessor::IteratorImpl {
  public:
   IteratorImpl(TraceProcessorImpl* impl,
                sqlite3* db,
+               metatrace::ScopedEvent,
                ScopedStmt,
                uint32_t column_count,
                util::Status,
@@ -129,7 +131,10 @@ class TraceProcessor::IteratorImpl {
   bool Next() {
     // Delegate to the cc file to prevent trace_storage.h include in this
     // file.
+    base::Optional<metatrace::ScopedEvent> first_next_event;
     if (!called_next_) {
+      first_next_event =
+          metatrace::ScopedEvent::Create(metatrace::EventId::TP_FIRST_NEXT);
       RecordFirstNextInSqlStats();
       called_next_ = true;
     }
@@ -192,6 +197,7 @@ class TraceProcessor::IteratorImpl {
 
   TraceProcessorImpl* trace_processor_;
   sqlite3* db_ = nullptr;
+  metatrace::ScopedEvent query_event_;
   ScopedStmt stmt_;
   uint32_t column_count_ = 0;
   util::Status status_;
