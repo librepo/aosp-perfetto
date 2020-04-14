@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03802868_23478738",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-14T11:38:02Z",
+      "side": 1,
+      "message": "If this is to be used separately from the counters above, it should probably be its own proto:\n- the BatteryCounters is the full time series\n- This should maybe be called ScreenState or something like this",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "e713c501d6550786749934e99e4eab5e09839d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd273e34_54b54a09",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-14T11:38:02Z",
+      "side": 1,
+      "message": "What are the units for these? Suffix the names (_ns for example)?",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "e713c501d6550786749934e99e4eab5e09839d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf09784e_8132e39b",
+        "filename": "src/trace_processor/metrics/android/android_batt.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-14T11:38:02Z",
+      "side": 1,
+      "message": "SELECT end_ts FROM trace_bounds - but also consider just using https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/trace_processor/metrics/android/upid_span_view.sql which should do what you want altogether",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "e713c501d6550786749934e99e4eab5e09839d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
