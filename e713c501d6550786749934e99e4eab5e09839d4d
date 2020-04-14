@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "96277426_7423e9e7",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-04-14T13:09:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean. This is already its own proto. Or do you mean that it should be distinct from AndroidBatteryMetrics? I\u0027d struggle to come up with a good name for that.\n\nI\u0027d prefer not to rename it ScreenState since I intend to add a bunch more aggregates here (aggregate versions of the charge things, wakelocks, etc).",
+      "parentUuid": "03802868_23478738",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "e713c501d6550786749934e99e4eab5e09839d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd273e34_54b54a09",
         "filename": "protos/perfetto/metrics/android/batt_metric.proto",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7b55f64c_8d8e5e3f",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-04-14T13:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd273e34_54b54a09",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "e713c501d6550786749934e99e4eab5e09839d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf09784e_8132e39b",
         "filename": "src/trace_processor/metrics/android/android_batt.sql",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "e713c501d6550786749934e99e4eab5e09839d4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1fdb9f3_6109f1b8",
+        "filename": "src/trace_processor/metrics/android/android_batt.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-04-14T13:09:09Z",
+      "side": 1,
+      "message": "Ah nice; done.",
+      "parentUuid": "cf09784e_8132e39b",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "e713c501d6550786749934e99e4eab5e09839d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
