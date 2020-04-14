@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "365b2ca2_d54ee877",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4256cc_08f211b7",
+      "range": {
+        "startLine": 733,
+        "startChar": 43,
+        "endLine": 733,
+        "endChar": 65
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8fae155_3921deb8",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d2192e_1bb5ab90",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8fae155_3921deb8",
+      "range": {
+        "startLine": 734,
+        "startChar": 10,
+        "endLine": 734,
+        "endChar": 47
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "54673ca6_852659a6",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7473649_ba33a459",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ccfdf58_e4c9f883",
         "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd3fa8f_29f17767",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccfdf58_e4c9f883",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9ac6e318_fd9ead91",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "I couldn\u0027t use ToHex because it seems to be converting a string into the hex representation of each character... instead of the value of it as a number. I added a new function to do what I\u0027m trying to do.",
+      "parentUuid": "63dc9cba_e5c3ec37",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0aa5f0ca_2138dcea",
         "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "b5ab7b34_b57655bb",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "These are the async slices, which in the legacy UI were hardcoded to 0.30ms. I think you\u0027re right that they should be instant slices. Currently instant slices are drawn so small that you can\u0027t read or select them, though that will be fixed. I think I will leave this as is for now and add a TODO to change to 0 duration once instant slices are handled better. (Should be soon)",
+      "parentUuid": "0aa5f0ca_2138dcea",
+      "range": {
+        "startLine": 143,
+        "startChar": 59,
+        "endLine": 143,
+        "endChar": 64
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2df22d8_e8284b7f",
         "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2020-04-09T11:42:38Z",
       "side": 1,
       "message": "Do these not need to be scoped per pid? I think you can have multiple concurrent binder threads locking",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6940afc0_2468f8d0",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Yeah I wondered about this. The strange thing is that this is exactly how the legacy UI implemented it. I haven\u0027t actually managed to capture a trace with binder lock events in it yet, so I\u0027ll find/generate one of those and check what it looks like in both UIs.",
+      "parentUuid": "a2df22d8_e8284b7f",
       "range": {
         "startLine": 192,
         "startChar": 0,
@@ -187,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "0fdaa02d_f60c08bb",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "946b1834_4d997340",
+      "range": {
+        "startLine": 214,
+        "startChar": 59,
+        "endLine": 214,
+        "endChar": 67
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3d444ff_b1fb2d2d",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 3
@@ -207,6 +399,30 @@
       "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da7e4c4a_d7ecc7d3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d444ff_b1fb2d2d",
+      "range": {
+        "startLine": 763,
+        "startChar": 54,
+        "endLine": 765,
+        "endChar": 75
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "023888cd_6f2ecea1",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ce9147_50dd1951",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5686829_954732e0",
         "filename": "src/trace_processor/process_tracker.cc",
         "patchSetId": 3
@@ -253,6 +493,30 @@
       "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba641de_33d8af78",
+        "filename": "src/trace_processor/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5686829_954732e0",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 17
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -303,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "f8a97f12_fae9b2f8",
+        "filename": "src/trace_processor/trace_processor_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b4208b6_6663940f",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 48
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef58daa2_f2f9d59e",
         "filename": "src/trace_processor/trace_processor_storage_impl.cc",
         "patchSetId": 3
@@ -323,6 +611,30 @@
       "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79882228_ff22ae53",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-14T09:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef58daa2_f2f9d59e",
+      "range": {
+        "startLine": 47,
+        "startChar": 64,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
