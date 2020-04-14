@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d9573fe_d7938902",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-14T13:09:01Z",
+      "side": 1,
+      "message": "This is generally benign, so I don\u0027t think we need a stat.",
+      "parentUuid": "b819d87b_ff602498",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 248,
+        "endChar": 63
+      },
+      "revId": "38408924c583518f3a5bf014d81c89c516c744c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8791af7_473cf3d0",
         "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "38408924c583518f3a5bf014d81c89c516c744c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfacfc9_03ac64fb",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-14T13:09:01Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "b8791af7_473cf3d0",
+      "range": {
+        "startLine": 267,
+        "startChar": 36,
+        "endLine": 269,
+        "endChar": 65
+      },
+      "revId": "38408924c583518f3a5bf014d81c89c516c744c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
