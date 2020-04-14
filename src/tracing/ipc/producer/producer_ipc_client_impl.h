@@ -60,6 +60,7 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
       size_t shared_memory_size_hint_bytes = 0,
       size_t shared_memory_page_size_hint_bytes = 0,
       std::unique_ptr<SharedMemory> shm = nullptr,
+      uint32_t shm_arbiter_batch_commits_duration_ms = 0,
       std::unique_ptr<SharedMemoryArbiter> shm_arbiter = nullptr);
   ~ProducerIPCClientImpl() override;
 
@@ -118,6 +119,8 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
   std::string const name_;
   size_t shared_memory_page_size_hint_bytes_ = 0;
   size_t shared_memory_size_hint_bytes_ = 0;
+  // See |batch_commits_duration_ms| is SharedMemoryArbiter::CreateInstance.
+  const uint32_t shm_arbiter_batch_commits_duration_ms_;
   TracingService::ProducerSMBScrapingMode const smb_scraping_mode_;
   bool is_shmem_provided_by_producer_ = false;
   PERFETTO_THREAD_CHECKER(thread_checker_)

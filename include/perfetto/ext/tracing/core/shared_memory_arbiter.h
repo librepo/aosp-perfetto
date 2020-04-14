@@ -140,6 +140,12 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // committed in the shared memory buffer. Should only be called while bound.
   virtual void NotifyFlushComplete(FlushRequestID) = 0;
 
+  // Forces a synchronous commit of the completed packets, without waiting for
+  // the next task or for a batching period to end. Should only be called while
+  // bound.
+  virtual void FlushPendingCommitDataRequests(
+      std::function<void()> callback = {}) = 0;
+
   // Create a bound arbiter instance. Args:
   // |SharedMemory|: the shared memory buffer to use.
   // |page_size|: a multiple of 4KB that defines the granularity of tracing
@@ -148,13 +154,29 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // chunks and register trace writers.
   // |TaskRunner|: Task runner for perfetto's main thread, which executes the
   // OnPagesCompleteCallback and IPC calls to the |ProducerEndpoint|.
+  // |batch_commits_duration_ms|: The length of the period, during which commits
+  // by all trace writers are accummulated, before being sent to the service.
+  // When the period ends, all accummulated commits are flushed. On the first
+  // commit after the last flush, another delayed flush is scheduled to run in
+  // |batch_commits_duration_ms|. If an immediate flush happens (via
+  // FlushPendingCommitDataRequests()) while commits are being batched, the
+  // previously-scheduled delayed flush is cancelled.
+  //
+  // If |batch_commits_duration_ms| is non-zero, batched data that hasn't been
+  // sent could be lost at the end of a tracing session. To avoid this,
+  // producers should make sure that FlushPendingCommitDataRequests is called
+  // after the last TraceWriter write and before the service has stopped
+  // listening for commits from the tracing session's datasources (i.e.
+  // datasources should stop asynchronously, see
+  // DataSourceDescriptor.will_notify_on_stop=true).
   //
   // Implemented in src/core/shared_memory_arbiter_impl.cc.
   static std::unique_ptr<SharedMemoryArbiter> CreateInstance(
       SharedMemory*,
       size_t page_size,
       TracingService::ProducerEndpoint*,
-      base::TaskRunner*);
+      base::TaskRunner*,
+      uint32_t batch_commits_duration_ms = 0);
 
   // Create an unbound arbiter instance, which should later be bound to a
   // ProducerEndpoint and TaskRunner by calling BindToProducerEndpoint(). The
@@ -175,7 +197,8 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // for comments about the arguments.
   static std::unique_ptr<SharedMemoryArbiter> CreateUnboundInstance(
       SharedMemory*,
-      size_t page_size);
+      size_t page_size,
+      uint32_t batch_commits_duration_ms = 0);
 };
 
 }  // namespace perfetto
