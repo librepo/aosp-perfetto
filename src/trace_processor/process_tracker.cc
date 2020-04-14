@@ -137,7 +137,6 @@ base::Optional<UniqueTid> ProcessTracker::GetThreadOrNull(
     base::Optional<uint32_t> pid) {
   auto* threads = context_->storage->mutable_thread_table();
   auto* processes = context_->storage->mutable_process_table();
-
   auto vector_it = tids_.find(tid);
   if (vector_it == tids_.end())
     return base::nullopt;
@@ -155,12 +154,10 @@ base::Optional<UniqueTid> ProcessTracker::GetThreadOrNull(
     // If the thread is dead, ignore it.
     if (!IsThreadAlive(current_utid))
       continue;
-
     // If we don't know the parent process, we have to choose this thread.
     auto opt_current_upid = threads->upid()[current_utid];
     if (!opt_current_upid)
       return current_utid;
-
     // We found a thread that matches both the tid and its parent pid.
     uint32_t current_pid = processes->pid()[*opt_current_upid];
     if (!pid || current_pid == *pid)
