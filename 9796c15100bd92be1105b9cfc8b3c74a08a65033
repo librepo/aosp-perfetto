@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a06fc8d_62ecae50",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-14T15:57:09Z",
+      "side": 1,
+      "message": "I thought it might be better to keep the shared_ptr internal for now so that we can change the storage mechanism later if needed, if we ever do need to keep part ownership of the column when extending a column it will be easy to make this take shared_ptr but I thought I would leave it for now.",
+      "parentUuid": "b7634b2b_10b2f67d",
+      "range": {
+        "startLine": 138,
+        "startChar": 50,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "9796c15100bd92be1105b9cfc8b3c74a08a65033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ff9783a_82a13a79",
         "filename": "src/trace_processor/db/table.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9796c15100bd92be1105b9cfc8b3c74a08a65033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3f6dc7_28b3eea8",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-14T15:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ff9783a_82a13a79",
+      "range": {
+        "startLine": 62,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 74
+      },
+      "revId": "9796c15100bd92be1105b9cfc8b3c74a08a65033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
