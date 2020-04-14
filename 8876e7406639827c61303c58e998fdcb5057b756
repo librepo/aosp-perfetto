@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24e5b130_92f923f6",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-14T09:28:48Z",
+      "side": 1,
+      "message": "typo: replies",
+      "range": {
+        "startLine": 235,
+        "startChar": 35,
+        "endLine": 235,
+        "endChar": 43
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f333ef8_af86958b",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-14T09:28:48Z",
+      "side": 1,
+      "message": "nit: it",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 21
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6964ac_19841b65",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-14T09:28:48Z",
+      "side": 1,
+      "message": "typo: presence",
+      "range": {
+        "startLine": 220,
+        "startChar": 31,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd63c21_e90e92e3",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-14T09:28:48Z",
+      "side": 1,
+      "message": "this shouldn\u0027t ever happen, right? Can we DCHECK this instead?\n\n(Otherwise you would also never send has_more \u003d false.)",
+      "range": {
+        "startLine": 262,
+        "startChar": 21,
+        "endLine": 262,
+        "endChar": 26
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1ca98a_a163d5e3",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-14T09:28:48Z",
+      "side": 1,
+      "message": "typo: no",
+      "range": {
+        "startLine": 673,
+        "startChar": 59,
+        "endLine": 673,
+        "endChar": 62
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992eafd4_c0fdd481",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-14T09:28:48Z",
+      "side": 1,
+      "message": "typo: max",
+      "range": {
+        "startLine": 673,
+        "startChar": 5,
+        "endLine": 673,
+        "endChar": 8
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
