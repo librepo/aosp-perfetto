@@ -60,7 +60,8 @@ Table Table::CopyExceptRowMaps() const {
   for (const Column& col : columns_) {
     table.columns_.emplace_back(col, &table, col.index_in_table(),
                                 col.row_map_idx_);
-  }
+    table.columns_.back().owned_sparse_vector_ = col.owned_sparse_vector_;
+  };
   return table;
 }
 
