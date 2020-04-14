@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e039301a_8a77877d",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-14T09:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e5b130_92f923f6",
+      "range": {
+        "startLine": 235,
+        "startChar": 35,
+        "endLine": 235,
+        "endChar": 43
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f333ef8_af86958b",
         "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "8876e7406639827c61303c58e998fdcb5057b756",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56061cf9_e07faf4e",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-14T09:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f333ef8_af86958b",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 21
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "92247f37_85ffbf2d",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-14T09:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6964ac_19841b65",
+      "range": {
+        "startLine": 220,
+        "startChar": 31,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bd63c21_e90e92e3",
         "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2020-04-14T09:28:48Z",
       "side": 1,
       "message": "this shouldn\u0027t ever happen, right? Can we DCHECK this instead?\n\n(Otherwise you would also never send has_more \u003d false.)",
+      "range": {
+        "startLine": 262,
+        "startChar": 21,
+        "endLine": 262,
+        "endChar": 26
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ffb02c_fb33685b",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-14T09:39:29Z",
+      "side": 1,
+      "message": "This should happen pretty much all the times:\n1. the send_chunked_reply on line 258 happens only when crossing the boundary, so in nearly all cases, we need this one. \n2. If data_sources is empty, the for loop is not entered at all, but we still need to send the initial TracingServiceState (the other fields)\n\n\u003e (Otherwise you would also never send has_more \u003d false.)\n\nWe need to set has_more \u003d false on the very last part of each sequence of messages (has_more is per-call, i.e. 1 request \u003d\u003d N replies \u003d\u003d Nth reply has has_more\u003dfalse)",
+      "parentUuid": "2bd63c21_e90e92e3",
       "range": {
         "startLine": 262,
         "startChar": 21,
@@ -137,6 +233,54 @@
       "revId": "8876e7406639827c61303c58e998fdcb5057b756",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8757abdf_0465e1b4",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-14T09:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a1ca98a_a163d5e3",
+      "range": {
+        "startLine": 673,
+        "startChar": 59,
+        "endLine": 673,
+        "endChar": 62
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04960441_10cee975",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-14T09:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992eafd4_c0fdd481",
+      "range": {
+        "startLine": 673,
+        "startChar": 5,
+        "endLine": 673,
+        "endChar": 8
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
