@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91990c3d_d5802273",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-14T09:20:18Z",
+      "side": 1,
+      "message": "nit: maybe easier with \u003d\u003d end()\n continue?\n\nIs that worth at least a DLOG?",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 39
+      },
+      "revId": "97f6371e592967ee558d61accc4759ddb6a20b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247a9ca8_fb78e031",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-14T09:20:18Z",
+      "side": 1,
+      "message": "nit: traced_perf_unwinder?",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "97f6371e592967ee558d61accc4759ddb6a20b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
