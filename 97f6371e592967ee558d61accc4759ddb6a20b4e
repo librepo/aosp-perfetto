@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "21276013_64635304",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-14T16:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91990c3d_d5802273",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 39
+      },
+      "revId": "97f6371e592967ee558d61accc4759ddb6a20b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "247a9ca8_fb78e031",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "97f6371e592967ee558d61accc4759ddb6a20b4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46312b7f_9ff046d4",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-04-14T16:22:17Z",
+      "side": 1,
+      "message": "This will be truncated to 15 chars, so I\u0027m avoiding redundant prefixes (process-level cmdline already captures that information).",
+      "parentUuid": "247a9ca8_fb78e031",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "97f6371e592967ee558d61accc4759ddb6a20b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
