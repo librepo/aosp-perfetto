@@ -137,6 +137,9 @@ class TrackTracker {
   // received by the service.
   TrackId GetOrCreateTriggerTrack();
 
+  // Interns a global track into the storage.
+  TrackId InternGlobalTrack(StringId name);
+
   // Interns a global counter track into the storage.
   TrackId InternGlobalCounterTrack(StringId name);
 
@@ -256,6 +259,7 @@ class TrackTracker {
   std::map<uint64_t /* uuid */, TrackId> resolved_descriptor_tracks_;
   std::map<UniquePid, TrackId> perf_stack_tracks_;
 
+  std::map<StringId, TrackId> global_tracks_by_name_;
   std::map<StringId, TrackId> global_counter_tracks_by_name_;
   std::map<std::pair<StringId, uint32_t>, TrackId> cpu_counter_tracks_;
   std::map<std::pair<StringId, UniqueTid>, TrackId> utid_counter_tracks_;

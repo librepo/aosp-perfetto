@@ -67,7 +67,7 @@ class HttpServer : public base::UnixSocket::EventListener {
  public:
   explicit HttpServer(std::unique_ptr<TraceProcessor>);
   ~HttpServer() override;
-  void Run();
+  void Run(base::Optional<int> event_fd);
 
  private:
   size_t ParseOneHttpRequest(Client* client);
@@ -125,11 +125,15 @@ HttpServer::HttpServer(std::unique_ptr<TraceProcessor> preloaded_instance)
     : trace_processor_rpc_(std::move(preloaded_instance)) {}
 HttpServer::~HttpServer() = default;
 
-void HttpServer::Run() {
+void HttpServer::Run(base::Optional<int> event_fd) {
   PERFETTO_ILOG("[HTTP] Starting RPC server on %s", kBindAddr);
   sock_ = base::UnixSocket::Listen(kBindAddr, this, &task_runner_,
                                    base::SockFamily::kInet,
                                    base::SockType::kStream);
+  if (event_fd) {
+    task_runner_.AddFileDescriptorWatch(*event_fd,
+                                        [this]() { task_runner_.Quit(); });
+  }
   task_runner_.Run();
 }
 
@@ -309,9 +313,10 @@ void HttpServer::HandleRequest(Client* client, const HttpRequest& req) {
 
 }  // namespace
 
-void RunHttpRPCServer(std::unique_ptr<TraceProcessor> preloaded_instance) {
+void RunHttpRPCServer(std::unique_ptr<TraceProcessor> preloaded_instance,
+                      base::Optional<int> event_fd) {
   HttpServer srv(std::move(preloaded_instance));
-  srv.Run();
+  srv.Run(event_fd);
 }
 
 }  // namespace trace_processor
