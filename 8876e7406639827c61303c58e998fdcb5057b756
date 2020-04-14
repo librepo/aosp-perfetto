@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "d993186b_6a1c1d55",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-14T09:57:04Z",
+      "side": 1,
+      "message": "Don\u0027t you always have to end up here with chunked_reply not being empty (AFAICT, you do).\n\nThus, should this \"if\" really exist here? Can we make it:\n\n    PERFETTO_DCHECK(!chunked_reply.empty());\n    send_chunked_reply(/*has_more\u003d*/false);\n\nIs there a case when chunked_reply is validly empty here, which I\u0027m missing? 😊",
+      "parentUuid": "b7ffb02c_fb33685b",
+      "range": {
+        "startLine": 262,
+        "startChar": 21,
+        "endLine": 262,
+        "endChar": 26
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a1ca98a_a163d5e3",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 5
