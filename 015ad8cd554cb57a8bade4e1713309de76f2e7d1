@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99eaecb6_8dd829d5",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-14T15:58:39Z",
+      "side": 1,
+      "message": "nit: left over",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 4
+      },
+      "revId": "015ad8cd554cb57a8bade4e1713309de76f2e7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
