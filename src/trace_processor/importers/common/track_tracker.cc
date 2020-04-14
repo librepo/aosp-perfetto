@@ -487,6 +487,18 @@ TrackId TrackTracker::GetOrCreateTriggerTrack() {
   return *trigger_track_id_;
 }
 
+TrackId TrackTracker::InternGlobalTrack(StringId name) {
+  auto it = global_tracks_by_name_.find(name);
+  if (it != global_tracks_by_name_.end()) {
+    return it->second;
+  }
+
+  tables::TrackTable::Row row(name);
+  TrackId track = context_->storage->mutable_track_table()->Insert(row).id;
+  global_tracks_by_name_[name] = track;
+  return track;
+}
+
 TrackId TrackTracker::InternGlobalCounterTrack(StringId name) {
   auto it = global_counter_tracks_by_name_.find(name);
   if (it != global_counter_tracks_by_name_.end()) {

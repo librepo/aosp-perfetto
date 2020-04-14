@@ -5682,6 +5682,41 @@ message PerfettoMetatrace {
 
 // End of protos/perfetto/trace/perfetto/perfetto_metatrace.proto
 
+// Begin of protos/perfetto/trace/perfetto/trace_processor_metatrace.proto
+
+// Used to trace the execution of the trace processor.
+message TraceProcessorMetatrace {
+  message TpFirstNextContext { optional string sql = 1; }
+  message DbTableFilterAndSortContext {
+    message Constraint {
+      optional string column = 1;
+      optional string op = 2;
+      optional string value = 3;
+    }
+    message OrderBy {
+      optional string column = 1;
+      optional bool desc = 2;
+    }
+    repeated Constraint constraints = 1;
+    repeated OrderBy order_by = 2;
+  }
+  message DynamicTableGenerateContext { optional string table = 1; }
+
+  // See src/trace_processor/base/metatrace_events.h for definitions.
+  optional uint32 event_id = 1;
+
+  optional uint32 event_duration_ns = 2;
+
+  oneof context {
+    TpFirstNextContext tp_first_next = 3;
+    string db_table_xfilter = 4;
+    DbTableFilterAndSortContext db_table_filter_and_sort = 5;
+    DynamicTableGenerateContext dynamic_table_generate = 6;
+  }
+}
+
+// End of protos/perfetto/trace/perfetto/trace_processor_metatrace.proto
+
 // Begin of protos/perfetto/trace/perfetto/tracing_service_event.proto
 
 // Events emitted by the tracing service when data source states change.
@@ -6665,7 +6700,7 @@ message Trigger {
 // TracePacket(s).
 //
 // Next reserved id: 13 (up to 15).
-// Next id: 70.
+// Next id: 71.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -6720,6 +6755,7 @@ message TracePacket {
     CpuInfo cpu_info = 67;
     SmapsPacket smaps_packet = 68;
     TracingServiceEvent service_event = 69;
+    TraceProcessorMetatrace trace_processor_metatrace = 70;
 
     // Only used in profile packets.
     ProfiledFrameSymbols profiled_frame_symbols = 55;

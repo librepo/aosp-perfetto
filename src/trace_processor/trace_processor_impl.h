@@ -28,6 +28,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/trace_processor/base/metatrace.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
@@ -113,6 +114,7 @@ class TraceProcessor::IteratorImpl {
  public:
   IteratorImpl(TraceProcessorImpl* impl,
                sqlite3* db,
+               const std::string& sql,
                ScopedStmt,
                uint32_t column_count,
                util::Status,
@@ -127,9 +129,10 @@ class TraceProcessor::IteratorImpl {
 
   // Methods called by TraceProcessor::Iterator.
   bool Next() {
-    // Delegate to the cc file to prevent trace_storage.h include in this
-    // file.
-    if (!called_next_) {
+    bool first_next = !called_next_;
+    if (first_next) {
+      // Delegate to the cc file to prevent trace_storage.h include in this
+      // file.
       RecordFirstNextInSqlStats();
       called_next_ = true;
     }
@@ -137,7 +140,17 @@ class TraceProcessor::IteratorImpl {
     if (!status_.ok())
       return false;
 
-    int ret = sqlite3_step(*stmt_);
+    int ret;
+    if (first_next) {
+      PERFETTO_TP_TRACE_CTX(metatrace::EventId::TP_FIRST_NEXT,
+                            [this](metatrace::Context* ctx) {
+                              ctx->set_tp_first_next()->set_sql(sql_);
+                            });
+      ret = sqlite3_step(*stmt_);
+    } else {
+      ret = sqlite3_step(*stmt_);
+    }
+
     if (PERFETTO_UNLIKELY(ret != SQLITE_ROW && ret != SQLITE_DONE)) {
       status_ = util::ErrStatus("%s", sqlite3_errmsg(db_));
       return false;
@@ -192,6 +205,7 @@ class TraceProcessor::IteratorImpl {
 
   TraceProcessorImpl* trace_processor_;
   sqlite3* db_ = nullptr;
+  std::string sql_;
   ScopedStmt stmt_;
   uint32_t column_count_ = 0;
   util::Status status_;
