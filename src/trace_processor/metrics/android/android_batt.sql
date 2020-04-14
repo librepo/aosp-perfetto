@@ -52,6 +52,18 @@ LEFT JOIN (
 ) USING(ts)
 ORDER BY ts;
 
+CREATE VIEW battery_screen_counters AS
+SELECT counter.ts, CAST(counter.value AS INTEGER) AS value
+FROM counter_track JOIN counter ON counter_track.id = counter.track_id
+WHERE counter_track.name like 'ScreenState'
+UNION
+SELECT max(ts) AS ts, null AS value
+FROM sched;
+
+CREATE VIEW battery_screen_dur AS
+SELECT LEAD(ts) OVER (ORDER BY ts) - ts AS dur, value
+FROM battery_screen_counters;
+
 CREATE VIEW android_batt_output AS
 SELECT AndroidBatteryMetric(
   'battery_counters', (
@@ -65,5 +77,13 @@ SELECT AndroidBatteryMetric(
       )
     )
     FROM battery_view
+  ),
+  'battery_aggregates', (
+    SELECT AndroidBatteryMetric_BatteryAggregates(
+      'total_screen_off', SUM(CASE WHEN value = 1 THEN dur ELSE 0 END),
+      'total_screen_on', SUM(CASE WHEN value = 2 THEN dur ELSE 0 END),
+      'total_screen_doze', SUM(CASE WHEN value = 3 THEN dur ELSE 0 END)
+    )
+    FROM battery_screen_dur
   )
 );
