@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9e5e16c_e74e1479",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-14T08:59:53Z",
+      "side": 1,
+      "message": "nit: maybe add a comment that we need this to support the bazel build.",
+      "revId": "e7977d3202f93f9d3f31a97738908c069f128d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
