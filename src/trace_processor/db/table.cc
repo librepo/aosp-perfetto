@@ -60,7 +60,7 @@ Table Table::CopyExceptRowMaps() const {
   for (const Column& col : columns_) {
     table.columns_.emplace_back(col, &table, col.index_in_table(),
                                 col.row_map_idx_);
-  }
+  };
   return table;
 }
 
