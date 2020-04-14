@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "d0231a81_0b2486b1",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-14T12:23:49Z",
+      "side": 1,
+      "message": "ok fair enough I think the thing that makes more sense it to make that send_chunked_reply a bit more robust and ensure that we send set the has_more once and exactly once to true.\n\nReworked, PTAL",
+      "parentUuid": "b332a721_a2feb210",
+      "range": {
+        "startLine": 262,
+        "startChar": 21,
+        "endLine": 262,
+        "endChar": 26
+      },
+      "revId": "8876e7406639827c61303c58e998fdcb5057b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a1ca98a_a163d5e3",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 5
