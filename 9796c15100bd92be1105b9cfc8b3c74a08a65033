@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7634b2b_10b2f67d",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-14T15:26:33Z",
+      "side": 1,
+      "message": "Not sure if we should be more explicit here that we can take shared_ptr. Maybe it\u0027s fine.",
+      "range": {
+        "startLine": 138,
+        "startChar": 50,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "9796c15100bd92be1105b9cfc8b3c74a08a65033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff9783a_82a13a79",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-14T15:26:33Z",
+      "side": 1,
+      "message": "I think this code should be inside the column constructor itself so we don\u0027t leak that implementation detail here.",
+      "range": {
+        "startLine": 62,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 74
+      },
+      "revId": "9796c15100bd92be1105b9cfc8b3c74a08a65033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
