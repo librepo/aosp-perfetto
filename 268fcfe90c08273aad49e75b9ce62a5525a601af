@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d8686a_d8440c46",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T15:40:27Z",
+      "side": 1,
+      "message": "nit: ErrStatus",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00f61e8_01d8b416",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T15:40:27Z",
+      "side": 1,
+      "message": "nit: just collapse these two lines.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b119ada_af9ec4af",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T15:40:27Z",
+      "side": 1,
+      "message": "I\u0027d just deref these into their references here so that you can avoid the ugly derefs below.",
+      "range": {
+        "startLine": 106,
+        "startChar": 31,
+        "endLine": 115,
+        "endChar": 69
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5852ff0_af38b8cc",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T15:40:27Z",
+      "side": 1,
+      "message": "table.GetTypedColumnByName for all of these",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 69
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbca952_81ddef29",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T15:40:27Z",
+      "side": 1,
+      "message": "Once we have the event table this way of iterating won\u0027t be efficient (you\u0027d need to use the iterator on table). I\u0027d just leave a todo for me to revisit this once we have event.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf21925_aff0ea8f",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T15:40:27Z",
+      "side": 1,
+      "message": "Why not just groups.emplace(track_id, GroupInfo{start, end, depth + 1})?",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24ec44b_9b92d5e4",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T15:40:27Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 403,
+        "startChar": 36,
+        "endLine": 404,
+        "endChar": 32
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
