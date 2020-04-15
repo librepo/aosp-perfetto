@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0ad2b02_9a98390f",
+        "filename": "protos/perfetto/common/gpu_counter_descriptor.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2020-04-15T16:57:56Z",
+      "side": 1,
+      "message": "I think this is redundant, we should make sure the doc is finalized before we proceed to submit this patch",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 37
+      },
+      "revId": "b5c2ec3215851f6f622f7c95416bfa7c37acb520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
