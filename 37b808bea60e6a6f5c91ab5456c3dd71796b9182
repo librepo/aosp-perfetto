@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88cb4c04_6916320b",
+        "filename": "src/trace_processor/importers/common/args_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-15T13:30:18Z",
+      "side": 1,
+      "message": "\u003d delete should go in public as well. Otherwise you get a visibility error on top of the deleted error.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 60
+      },
+      "revId": "37b808bea60e6a6f5c91ab5456c3dd71796b9182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
