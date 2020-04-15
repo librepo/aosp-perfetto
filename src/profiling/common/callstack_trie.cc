@@ -79,15 +79,13 @@ void GlobalCallstackTrie::DecrementNode(Node* node) {
 }
 
 Interned<Frame> GlobalCallstackTrie::InternCodeLocation(const FrameData& loc) {
-  Mapping map(string_interner_.Intern(loc.build_id));
+  Mapping map(string_interner_.Intern(loc.build_id),
+              string_interner_.Intern(loc.frame.map_name));
   map.exact_offset = loc.frame.map_exact_offset;
   map.start_offset = loc.frame.map_elf_start_offset;
   map.start = loc.frame.map_start;
   map.end = loc.frame.map_end;
   map.load_bias = loc.frame.map_load_bias;
-  base::StringSplitter sp(loc.frame.map_name, '/');
-  while (sp.Next())
-    map.path_components.emplace_back(string_interner_.Intern(sp.cur_token()));
 
   Frame frame(mapping_interner_.Intern(std::move(map)),
               string_interner_.Intern(loc.frame.function_name),
@@ -97,10 +95,10 @@ Interned<Frame> GlobalCallstackTrie::InternCodeLocation(const FrameData& loc) {
 }
 
 Interned<Frame> GlobalCallstackTrie::MakeRootFrame() {
-  Mapping map(string_interner_.Intern(""));
+  auto empty_str_id = string_interner_.Intern("");
+  Mapping map(empty_str_id, empty_str_id);
 
-  Frame frame(mapping_interner_.Intern(std::move(map)),
-              string_interner_.Intern(""), 0);
+  Frame frame(mapping_interner_.Intern(std::move(map)), empty_str_id, 0);
 
   return frame_interner_.Intern(frame);
 }

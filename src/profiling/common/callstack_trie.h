@@ -29,7 +29,8 @@ namespace perfetto {
 namespace profiling {
 
 struct Mapping {
-  Mapping(Interned<std::string> b) : build_id(std::move(b)) {}
+  Mapping(Interned<std::string> b, Interned<std::string> p)
+      : build_id(std::move(b)), path(std::move(p)) {}
 
   Interned<std::string> build_id;
   uint64_t exact_offset = 0;
@@ -37,21 +38,19 @@ struct Mapping {
   uint64_t start = 0;
   uint64_t end = 0;
   uint64_t load_bias = 0;
-  std::vector<Interned<std::string>> path_components{};
+  Interned<std::string> path;
 
   bool operator<(const Mapping& other) const {
     return std::tie(build_id, exact_offset, start_offset, start, end, load_bias,
-                    path_components) <
-           std::tie(other.build_id, other.exact_offset, other.start_offset,
-                    other.start, other.end, other.load_bias,
-                    other.path_components);
+                    path) < std::tie(other.build_id, other.exact_offset,
+                                     other.start_offset, other.start, other.end,
+                                     other.load_bias, other.path);
   }
   bool operator==(const Mapping& other) const {
     return std::tie(build_id, exact_offset, start_offset, start, end, load_bias,
-                    path_components) ==
-           std::tie(other.build_id, other.exact_offset, other.start_offset,
-                    other.start, other.end, other.load_bias,
-                    other.path_components);
+                    path) == std::tie(other.build_id, other.exact_offset,
+                                      other.start_offset, other.start,
+                                      other.end, other.load_bias, other.path);
   }
 };
 
@@ -179,8 +178,7 @@ struct std::hash<::perfetto::profiling::Mapping> {
     h ^= std::hash<uint64_t>{}(mapping.start);
     h ^= std::hash<uint64_t>{}(mapping.end);
     h ^= std::hash<uint64_t>{}(mapping.load_bias);
-    for (const auto& path : mapping.path_components)
-      h ^= std::hash<uint64_t>{}(path.id());
+    h ^= std::hash<::perfetto::profiling::InternID>{}(mapping.path.id());
     return h;
   }
 };

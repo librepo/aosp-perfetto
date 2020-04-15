@@ -58,8 +58,7 @@ void InterningOutputTracker::WriteMap(const Interned<Mapping> map,
                                       protos::pbzero::InternedData* out) {
   auto map_it_and_inserted = dumped_mappings_.emplace(map.id());
   if (map_it_and_inserted.second) {
-    for (const Interned<std::string>& str : map->path_components)
-      WriteMappingPathString(str, out);
+    WriteMappingPathString(map->path, out);
 
     WriteBuildIDString(map->build_id, out);
 
@@ -71,8 +70,7 @@ void InterningOutputTracker::WriteMap(const Interned<Mapping> map,
     mapping->set_end(map->end);
     mapping->set_load_bias(map->load_bias);
     mapping->set_build_id(map->build_id.id());
-    for (const Interned<std::string>& str : map->path_components)
-      mapping->add_path_string_ids(str.id());
+    mapping->add_path_string_ids(map->path.id());
   }
 }
 
