@@ -55,7 +55,20 @@ void HeapTracker::RecordMalloc(const std::vector<FrameData>& callstack,
       }
 
       SubtractFromCallstackAllocations(alloc);
-      GlobalCallstackTrie::Node* node = callsites_->CreateCallsite(callstack);
+
+      std::vector<Interned<Frame>> frames;
+      frames.reserve(callstack.size());
+      for (const FrameData& loc : callstack) {
+        auto frame_it = frame_cache_.find(loc.frame.pc);
+        if (frame_it != frame_cache_.end()) {
+          frames.emplace_back(frame_it->second);
+        } else {
+          frames.emplace_back(callsites_->InternCodeLocation(loc));
+          frame_cache_.emplace(loc.frame.pc, frames.back());
+        }
+      }
+
+      GlobalCallstackTrie::Node* node = callsites_->CreateCallsite(frames);
       alloc.sample_size = sample_size;
       alloc.alloc_size = alloc_size;
       alloc.sequence_number = sequence_number;
