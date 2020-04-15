@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba68a0c8_1ba3fd39",
+        "filename": "src/base/watchdog_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T14:10:06Z",
+      "side": 1,
+      "message": "CHECK that c_pos \u003c sizeof(c)",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "58dd8711543c125d4a4c1f756b10eb4471b610e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960e3d5f_148ee8b4",
+        "filename": "src/base/watchdog_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T14:10:06Z",
+      "side": 1,
+      "message": "I think all this code should be changed to use base::ArraySize instead of sizeof",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "58dd8711543c125d4a4c1f756b10eb4471b610e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
