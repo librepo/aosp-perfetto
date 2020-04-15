@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c57e43a4_e97de9c8",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6689,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-15T13:22:07Z",
+      "side": 1,
+      "message": "What is this about? How do we end up with an empty filegroup?",
+      "range": {
+        "startLine": 6689,
+        "startChar": 9,
+        "endLine": 6689,
+        "endChar": 47
+      },
+      "revId": "e7107408067aa3a76d6ea9efb735b2b81b53430f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
