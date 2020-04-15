@@ -23,6 +23,7 @@
 #include "perfetto/trace_processor/trace_processor.h"
 #include "protos/perfetto/metrics/metrics.pbzero.h"
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
+#include "src/trace_processor/base/metatrace.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -86,6 +87,10 @@ std::vector<uint8_t> Rpc::RawQuery(const uint8_t* args, size_t len) {
   protos::pbzero::RawQueryArgs::Decoder query(args, len);
   std::string sql_query = query.sql_query().ToStdString();
   PERFETTO_DLOG("[RPC] RawQuery < %s", sql_query.c_str());
+  PERFETTO_TP_TRACE_CTX(metatrace::RPC_RAW_QUERY,
+                        [&sql_query](metatrace::Context* ctx) {
+                          ctx->set_rpc_raw_query()->set_sql(sql_query.c_str());
+                        });
 
   if (!trace_processor_) {
     static const char kErr[] = "RawQuery() called before Parse()";
@@ -235,6 +240,13 @@ std::vector<uint8_t> Rpc::ComputeMetric(const uint8_t* data, size_t len) {
   for (auto it = args.metric_names(); it; ++it) {
     metric_names.emplace_back(it->as_std_string());
   }
+
+  PERFETTO_TP_TRACE_CTX(metatrace::RPC_COMPUTE_METRIC,
+                        [&metric_names](metatrace::Context* ctx) {
+                          for (const auto& metric : metric_names) {
+                            ctx->set_rpc_compute_metric()->add_metrics(metric);
+                          }
+                        });
 
   std::vector<uint8_t> metrics_proto;
   util::Status status =
