@@ -23,6 +23,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
+#include "src/trace_processor/base/metatrace.h"
 #include "src/trace_processor/metrics/sql_metrics.h"
 
 #include "protos/perfetto/common/descriptor.pbzero.h"
@@ -615,6 +616,11 @@ util::Status ComputeMetrics(TraceProcessor* tp,
     auto output_query =
         "SELECT * FROM " + sql_metric.output_table_name.value() + ";";
     PERFETTO_DLOG("Executing output query: %s", output_query.c_str());
+    PERFETTO_TP_TRACE_CTX(
+        metatrace::COMPUTE_METRIC_QUERY,
+        [&output_query](metatrace::Context* ctx) {
+          ctx->set_compute_metric_query()->set_sql(output_query);
+        });
 
     auto it = tp->ExecuteQuery(output_query.c_str());
     auto has_next = it.Next();

@@ -23,6 +23,7 @@
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "src/trace_processor/base/metatrace.h"
 #include "src/trace_processor/dynamic/describe_slice_generator.h"
 #include "src/trace_processor/dynamic/experimental_counter_dur_generator.h"
 #include "src/trace_processor/dynamic/experimental_flamegraph_generator.h"
@@ -45,6 +46,10 @@
 #include "src/trace_processor/sqlite/stats_table.h"
 #include "src/trace_processor/sqlite/window_operator_table.h"
 #include "src/trace_processor/types/variadic.h"
+
+#include "protos/perfetto/trace/perfetto/trace_processor_metatrace.pbzero.h"
+#include "protos/perfetto/trace/trace.pbzero.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/metrics/metrics.h"
@@ -628,8 +633,13 @@ TraceProcessor::Iterator TraceProcessorImpl::ExecuteQuery(
     const std::string& sql,
     int64_t time_queued) {
   sqlite3_stmt* raw_stmt;
-  int err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
-                               &raw_stmt, nullptr);
+  int err;
+  {
+    PERFETTO_TP_TRACE(metatrace::TP_QUERY_PREPARE);
+    err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
+                             &raw_stmt, nullptr);
+  }
+
   util::Status status;
   uint32_t col_count = 0;
   if (err != SQLITE_OK) {
@@ -644,7 +654,7 @@ TraceProcessor::Iterator TraceProcessorImpl::ExecuteQuery(
                                                               t_start.count());
 
   std::unique_ptr<IteratorImpl> impl(new IteratorImpl(
-      this, *db_, ScopedStmt(raw_stmt), col_count, status, sql_stats_row));
+      this, *db_, sql, ScopedStmt(raw_stmt), col_count, status, sql_stats_row));
   iterators_.emplace_back(impl.get());
   return TraceProcessor::Iterator(std::move(impl));
 }
@@ -736,14 +746,41 @@ util::Status TraceProcessorImpl::ComputeMetric(
                                  root_descriptor, metrics_proto);
 }
 
+void TraceProcessorImpl::EnableMetatrace() {
+  metatrace::Enable();
+}
+
+util::Status TraceProcessorImpl::DisableAndReadMetatrace(
+    std::vector<uint8_t>* trace_proto) {
+  metatrace::Disable();
+
+  // Readback all the records and serialize to packets.
+  protozero::HeapBuffered<protos::pbzero::Trace> trace;
+  for (auto it = metatrace::ReadRecords(); it; ++it) {
+    auto* packet = trace->add_packet();
+    packet->set_timestamp(it->timestamp_ns);
+
+    auto* metatrace = packet->set_trace_processor_metatrace();
+    metatrace->set_event_duration_ns(it->duration_ns);
+    metatrace->set_event_id(static_cast<uint32_t>(it->event_id));
+
+    std::vector<uint8_t> buffer = it->context.SerializeAsArray();
+    metatrace->AppendRawProtoBytes(buffer.data(), buffer.size());
+  }
+  *trace_proto = trace.SerializeAsArray();
+  return util::OkStatus();
+}
+
 TraceProcessor::IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,
                                            sqlite3* db,
+                                           const std::string& sql,
                                            ScopedStmt stmt,
                                            uint32_t column_count,
                                            util::Status status,
                                            uint32_t sql_stats_row)
     : trace_processor_(trace_processor),
       db_(db),
+      sql_(sql),
       stmt_(std::move(stmt)),
       column_count_(column_count),
       status_(status),
@@ -763,7 +800,7 @@ TraceProcessor::IteratorImpl::~IteratorImpl() {
 }
 
 void TraceProcessor::IteratorImpl::Reset() {
-  *this = IteratorImpl(nullptr, nullptr, ScopedStmt(), 0,
+  *this = IteratorImpl(nullptr, nullptr, "", ScopedStmt(), 0,
                        util::ErrStatus("Trace processor was deleted"), 0);
 }
 
