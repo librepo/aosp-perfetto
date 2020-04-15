@@ -32,6 +32,7 @@ source_set("rpc") {
     "../../../protos/perfetto/trace_processor:zero",
     "../../base",
     "../../protozero",
+    "../base",
   ]
 }
 
