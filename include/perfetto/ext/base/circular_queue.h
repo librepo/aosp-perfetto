@@ -75,7 +75,7 @@ class CircularQueue {
     }
 
     const T* operator->() const {
-      return const_cast<CircularQueue<T>*>(this)->operator->();
+      return const_cast<CircularQueue<T>::Iterator*>(this)->operator->();
     }
 
     T& operator*() { return *(operator->()); }
