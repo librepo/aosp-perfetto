@@ -877,6 +877,8 @@ filegroup(
         "src/trace_processor/experimental_counter_dur_generator.h",
         "src/trace_processor/experimental_flamegraph_generator.cc",
         "src/trace_processor/experimental_flamegraph_generator.h",
+        "src/trace_processor/experimental_slice_layout_generator.cc",
+        "src/trace_processor/experimental_slice_layout_generator.h",
         "src/trace_processor/read_trace.cc",
         "src/trace_processor/sql_stats_table.cc",
         "src/trace_processor/sql_stats_table.h",
