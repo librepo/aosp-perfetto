@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "059b1b56_e1d399fe",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-15T07:07:34Z",
+      "side": 1,
+      "message": "I\u0027d move this constant into chromium (somewhere under //services/tracing/public/cpp/perfetto, maybe into the \"PerfettoProducer\" class) and make it configurable in the client library. Seems that it\u0027s optimized for chromium\u0027s load anyway 😊",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "ec1ea54a8ebb6a028edfbe04fbf3d5fd5d1403cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91398438_6773bd55",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-15T07:07:34Z",
+      "side": 1,
+      "message": "In general, I think an additional call to FlushPendingCommitDataRequests() isn\u0027t necessary, provided producers destroy all their trace writers when stopping a session. That\u0027s not necessarily possible all the time though (e.g. thread-local writers in chromium\u0027s thread pool can\u0027t be told to flush on demand), and the client library doesn\u0027t enforce it either. So I guess the additional call is good practice.",
+      "range": {
+        "startLine": 166,
+        "startChar": 57,
+        "endLine": 168,
+        "endChar": 37
+      },
+      "revId": "ec1ea54a8ebb6a028edfbe04fbf3d5fd5d1403cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1821606e_b7916fe9",
+        "filename": "include/perfetto/ext/tracing/ipc/producer_ipc_client.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-15T07:07:34Z",
+      "side": 1,
+      "message": "nit: move above |shm|, since shm + arbiter should always be provided together",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 52
+      },
+      "revId": "ec1ea54a8ebb6a028edfbe04fbf3d5fd5d1403cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21fecf66_39738d5f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-15T07:07:34Z",
+      "side": 1,
+      "message": "or replace with:\n\n        weak_this \u003d weak_ptr_factory_.GetWeakPtr();\n        task_runner_to_post_delayed_callback_on \u003d task_runner_;\n        delayed_flush_id \u003d next_flush_id_;\n        flush_delay_ms \u003d 0;\n\nwhere flush_delay_ms is initially set to batch_commits_duration_ms_, and used in the PostDelayedTask() below. Then you don\u0027t need the early return / unique_lock.",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 333,
+        "endChar": 9
+      },
+      "revId": "ec1ea54a8ebb6a028edfbe04fbf3d5fd5d1403cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82562b7c_8cf7ffaa",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-15T07:07:34Z",
+      "side": 1,
+      "message": "nit: lock_guard probably enough in this case",
+      "range": {
+        "startLine": 346,
+        "startChar": 19,
+        "endLine": 346,
+        "endChar": 30
+      },
+      "revId": "ec1ea54a8ebb6a028edfbe04fbf3d5fd5d1403cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d21a8fa1_2d67016b",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-15T07:07:34Z",
+      "side": 1,
+      "message": "why did this change from args.shmem_page_size_hint_bytes?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "ec1ea54a8ebb6a028edfbe04fbf3d5fd5d1403cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2be901c_635ffee3",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-15T07:07:34Z",
+      "side": 1,
+      "message": "nit: move above |shm|",
+      "range": {
+        "startLine": 63,
+        "startChar": 15,
+        "endLine": 63,
+        "endChar": 52
+      },
+      "revId": "ec1ea54a8ebb6a028edfbe04fbf3d5fd5d1403cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
