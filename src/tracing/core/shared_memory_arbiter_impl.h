@@ -99,7 +99,8 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
                           size_t size,
                           size_t page_size,
                           TracingService::ProducerEndpoint*,
-                          base::TaskRunner*);
+                          base::TaskRunner*,
+                          uint32_t batch_commits_duration_ms = 0);
 
   // Returns a new Chunk to write tracing data. Depending on the provided
   // BufferExhaustedPolicy, this may return an invalid chunk if no valid free
@@ -127,9 +128,6 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
                    MaybeUnboundBufferID target_buffer,
                    PatchList* patch_list);
 
-  // Forces a synchronous commit of the completed packets without waiting for
-  // the next task.
-  void FlushPendingCommitDataRequests(std::function<void()> callback = {});
 
   SharedMemoryABI* shmem_abi_for_testing() { return &shmem_abi_; }
 
@@ -154,6 +152,9 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   void AbortStartupTracingForReservation(
       uint16_t target_buffer_reservation_id) override;
   void NotifyFlushComplete(FlushRequestID) override;
+
+  void FlushPendingCommitDataRequests(
+      std::function<void()> callback = {}) override;
 
   base::TaskRunner* task_runner() const { return task_runner_; }
   size_t page_size() const { return shmem_abi_.page_size(); }
@@ -213,6 +214,10 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   bool UpdateFullyBoundLocked();
 
   const bool initially_bound_;
+
+  // See |batch_commits_duration_ms| is SharedMemoryArbiter::CreateInstance.
+  const uint32_t batch_commits_duration_ms_;
+
   // Only accessed on |task_runner_| after the producer endpoint was bound.
   TracingService::ProducerEndpoint* producer_endpoint_ = nullptr;
 
@@ -246,6 +251,16 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // Callbacks for flush requests issued while the arbiter or a target buffer
   // reservation was unbound.
   std::vector<std::function<void()>> pending_flush_callbacks_;
+
+  // The id of the next flush. When a forced immediate flush (e.g.
+  // TraceWriter.Flush() calling FlushPendingCommitDataRequest()) happens while
+  // we are batching (i.e. between when a delayed flush is posted and when it
+  // executes), the delayed flush should be cancelled. One way to achieve this
+  // is by having a flush id, associated with each flush. We can remember the
+  // value of next_flush_id_ at the beginning of the batching period and if the
+  // value has changed at the end, it means a forced flush has run in the
+  // meantime and we should cancel the delayed flush.
+  uint32_t next_flush_id_;
 
   // Stores target buffer reservations for writers created via
   // CreateStartupTraceWriter(). A bound reservation sets
