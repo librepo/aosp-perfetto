@@ -38,6 +38,9 @@ class ArgsTracker {
    public:
     virtual ~BoundInserter();
 
+    BoundInserter(BoundInserter&&);
+    BoundInserter& operator=(BoundInserter&&);
+
     // Adds an arg with the same key and flat_key.
     BoundInserter& AddArg(
         StringId key,
@@ -77,6 +80,9 @@ class ArgsTracker {
 
    private:
     friend class ArgsTracker;
+
+    BoundInserter(const BoundInserter&) = delete;
+    BoundInserter& operator=(const BoundInserter&) = delete;
 
     ArgsTracker* args_tracker_ = nullptr;
     Column* arg_set_id_column_ = nullptr;
