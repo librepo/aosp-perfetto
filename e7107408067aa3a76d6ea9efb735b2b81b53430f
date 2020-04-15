@@ -22,6 +22,30 @@
       "revId": "e7107408067aa3a76d6ea9efb735b2b81b53430f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53667e39_9e858cf5",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6689,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-15T13:23:35Z",
+      "side": 1,
+      "message": "The util:util gn build file only contains header files and Android.bp don\u0027t track header files.",
+      "parentUuid": "c57e43a4_e97de9c8",
+      "range": {
+        "startLine": 6689,
+        "startChar": 9,
+        "endLine": 6689,
+        "endChar": 47
+      },
+      "revId": "e7107408067aa3a76d6ea9efb735b2b81b53430f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
