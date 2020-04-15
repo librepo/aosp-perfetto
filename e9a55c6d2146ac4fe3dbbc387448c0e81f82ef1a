@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3501798_5a1d2985",
+        "filename": "tools/heap_profile",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-15T11:56:24Z",
+      "side": 1,
+      "message": "Why not always create if !os.path.isdir (we already expect it to be empty)",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 12
+      },
+      "revId": "e9a55c6d2146ac4fe3dbbc387448c0e81f82ef1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
