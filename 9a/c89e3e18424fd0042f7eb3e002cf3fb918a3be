@@ -1,0 +1,9 @@
+Autosubmit+1: Sami Kyostila <skyostil@google.com>
+Presubmit-Ready+1: Sami Kyostila <skyostil@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Eric Seckler <eseckler@google.com>
+Submitted-by: Sami Kyostila <skyostil@google.com>
+Submitted-at: Wed, 15 Apr 2020 17:29:15 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1285089
+Project: platform/external/perfetto
+Branch: refs/heads/master
