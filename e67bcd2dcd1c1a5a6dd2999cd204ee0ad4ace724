@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee59ad2c_5ce74514",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-15T15:09:21Z",
+      "side": 1,
+      "message": "Maybe these things should just crash if they don\u0027t work, seems like it should be pretty deterministic and it\u0027s not really recoverable if it doesn\u0027t work, we can\u0027t have duped queries that handle missing EXTRACT_ARG - up to you though.",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 76
+      },
+      "revId": "e67bcd2dcd1c1a5a6dd2999cd204ee0ad4ace724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
