@@ -49,6 +49,11 @@ class PERFETTO_EXPORT ProducerIPCClient {
   // the service will attempt to adopt the provided SMB. If this fails, the
   // ProducerEndpoint will disconnect, but the SMB and arbiter will remain valid
   // until the client is destroyed.
+  // If |shm_arbiter| is set, |shm_arbiter_batch_commits_duration_ms| will be
+  // disregarded, as the |batch_commits_duration_ms| parameter would have
+  // already been set on the provided arbiter. Otherwise, when an arbiter is
+  // created based on a service-allocated SMB, it will be created with
+  // |shm_arbiter_batch_commits_duration_ms|.
   //
   // TODO(eseckler): Support adoption failure more gracefully.
   static std::unique_ptr<TracingService::ProducerEndpoint> Connect(
@@ -61,6 +66,7 @@ class PERFETTO_EXPORT ProducerIPCClient {
       size_t shared_memory_size_hint_bytes = 0,
       size_t shared_memory_page_size_hint_bytes = 0,
       std::unique_ptr<SharedMemory> shm = nullptr,
+      uint32_t shm_arbiter_batch_commits_duration_ms = 0,
       std::unique_ptr<SharedMemoryArbiter> shm_arbiter = nullptr);
 
  protected:

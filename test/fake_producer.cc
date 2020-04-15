@@ -54,7 +54,7 @@ void FakeProducer::Connect(const char* socket_name,
       TracingService::ProducerSMBScrapingMode::kDefault,
       /*shared_memory_size_hint_bytes=*/0,
       /*shared_memory_page_size_hint_bytes=*/base::kPageSize, std::move(shm),
-      std::move(shm_arbiter));
+      base::kShmArbiterBatchCommitDurationMs, std::move(shm_arbiter));
   on_setup_data_source_instance_ = std::move(on_setup_data_source_instance);
   on_create_data_source_instance_ = std::move(on_create_data_source_instance);
 }

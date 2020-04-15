@@ -47,13 +47,14 @@ std::unique_ptr<TracingService::ProducerEndpoint> ProducerIPCClient::Connect(
     size_t shared_memory_size_hint_bytes,
     size_t shared_memory_page_size_hint_bytes,
     std::unique_ptr<SharedMemory> shm,
+    uint32_t shm_arbiter_batch_commits_duration_ms,
     std::unique_ptr<SharedMemoryArbiter> shm_arbiter) {
   return std::unique_ptr<TracingService::ProducerEndpoint>(
-      new ProducerIPCClientImpl(service_sock_name, producer, producer_name,
-                                task_runner, smb_scraping_mode,
-                                shared_memory_size_hint_bytes,
-                                shared_memory_page_size_hint_bytes,
-                                std::move(shm), std::move(shm_arbiter)));
+      new ProducerIPCClientImpl(
+          service_sock_name, producer, producer_name, task_runner,
+          smb_scraping_mode, shared_memory_size_hint_bytes,
+          shared_memory_page_size_hint_bytes, std::move(shm),
+          shm_arbiter_batch_commits_duration_ms, std::move(shm_arbiter)));
 }
 
 ProducerIPCClientImpl::ProducerIPCClientImpl(
@@ -65,6 +66,7 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
     size_t shared_memory_size_hint_bytes,
     size_t shared_memory_page_size_hint_bytes,
     std::unique_ptr<SharedMemory> shm,
+    uint32_t shm_arbiter_batch_commits_duration_ms,
     std::unique_ptr<SharedMemoryArbiter> shm_arbiter)
     : producer_(producer),
       task_runner_(task_runner),
@@ -75,6 +77,8 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
       name_(producer_name),
       shared_memory_page_size_hint_bytes_(shared_memory_page_size_hint_bytes),
       shared_memory_size_hint_bytes_(shared_memory_size_hint_bytes),
+      shm_arbiter_batch_commits_duration_ms_(
+          shm_arbiter_batch_commits_duration_ms),
       smb_scraping_mode_(smb_scraping_mode) {
   // Check for producer-provided SMB (used by Chrome for startup tracing).
   if (shared_memory_) {
@@ -233,7 +237,7 @@ void ProducerIPCClientImpl::OnServiceRequest(
           cmd.setup_tracing().shared_buffer_page_size_kb();
       shared_memory_arbiter_ = SharedMemoryArbiter::CreateInstance(
           shared_memory_.get(), shared_buffer_page_size_kb_ * 1024, this,
-          task_runner_);
+          task_runner_, shm_arbiter_batch_commits_duration_ms_);
     } else {
       // Producer-provided SMB (used by Chrome for startup tracing).
       PERFETTO_CHECK(is_shmem_provided_by_producer_ && shared_memory_ &&
