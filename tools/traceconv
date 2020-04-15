@@ -24,11 +24,15 @@ BASH_FALLBACK = """ "
 exec python - "$@" <<'#'EOF
 #"""
 
+from future.standard_library import install_aliases
+install_aliases()
+
 import hashlib
 import os
+import shutil
 import sys
 import tempfile
-import urllib
+from urllib.request import urlopen
 
 # Keep this in sync with the SHAs in catapult file
 # systrace/systrace/tracing_agents/atrace_from_file_agent.py.
@@ -58,7 +62,8 @@ def load_trace_to_text(platform):
       return local_file
 
   url = TRACE_TO_TEXT_BASE_URL + file_name
-  urllib.urlretrieve(url, local_file)
+  with urlopen(url) as response, open(local_file, 'wb') as out_file:
+    shutil.copyfileobj(response, out_file)
   if not check_hash(local_file, sha_value):
     os.remove(local_file)
     raise ValueError("Invalid signature.")

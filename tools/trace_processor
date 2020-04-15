@@ -24,11 +24,15 @@ BASH_FALLBACK = """ "
 exec python - "$@" <<'#'EOF
 #"""
 
+from future.standard_library import install_aliases
+install_aliases()
+
 import hashlib
 import os
+import shutil
 import sys
 import tempfile
-import urllib
+from urllib.request import urlopen
 
 TRACE_PROCESSOR_SHELL_SHAS = {
     'linux': '7532ce79b260993018fdd515fdf99d3151ce48d4',
@@ -56,7 +60,8 @@ def load_trace_processor_shell(platform):
       return local_file
 
   url = TRACE_PROCESSOR_SHELL_BASE_URL + file_name
-  urllib.urlretrieve(url, local_file)
+  with urlopen(url) as response, open(local_file, 'wb') as out_file:
+    shutil.copyfileobj(response, out_file)
   if not check_hash(local_file, sha_value):
     os.remove(local_file)
     raise ValueError("Invalid signature.")
