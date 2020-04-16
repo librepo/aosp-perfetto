@@ -37,6 +37,7 @@ class SystemProbesParser {
   void ParseProcessStats(int64_t timestamp, ConstBytes);
   void ParseSysStats(int64_t ts, ConstBytes);
   void ParseSystemInfo(ConstBytes);
+  void ParseCpuInfo(ConstBytes);
 
  private:
   TraceProcessorContext* const context_;
@@ -63,6 +64,11 @@ class SystemProbesParser {
   // id of ProcessStats::Process.
   static constexpr size_t kProcStatsProcessSize = 11;
   std::array<StringId, kProcStatsProcessSize> proc_stats_process_names_{};
+
+  void ParseThreadStats(int64_t timestamp, ConstBytes);
+
+  uint64_t ms_per_tick;
+  std::vector<StringId> thread_time_in_state_cpu_str_ids;
 };
 }  // namespace trace_processor
 }  // namespace perfetto
