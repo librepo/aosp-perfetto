@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b0d8497_c7c2e5af",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T09:05:32Z",
+      "side": 1,
+      "message": "nit: since you changing this, I think this should be const\u0026",
+      "range": {
+        "startLine": 616,
+        "startChar": 36,
+        "endLine": 616,
+        "endChar": 66
+      },
+      "revId": "aa6080cfc12c26603b75ecc1d505b32d71366eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351739cc_932d937f",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T09:05:32Z",
+      "side": 1,
+      "message": "RETURN_IF_ERROR might make all of these ifs a bit cleaner but up to you, this is fine also. http://cs/android/external/perfetto/src/trace_processor/util/status_macros.h?l\u003d24\u0026rcl\u003d3d9bbffeb016d82e9e5befb6a3fd46dfea4eff9e",
+      "range": {
+        "startLine": 1088,
+        "startChar": 0,
+        "endLine": 1089,
+        "endChar": 20
+      },
+      "revId": "aa6080cfc12c26603b75ecc1d505b32d71366eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
