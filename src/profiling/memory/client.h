@@ -128,6 +128,9 @@ class Client {
   // it'll proceed to write to the same shared buffer & control socket (with
   // duplicate sequence ids).
   const pid_t pid_at_creation_;
+
+  bool detected_fork_ = false;
+  bool vforked_child_ = false;
 };
 
 }  // namespace profiling
