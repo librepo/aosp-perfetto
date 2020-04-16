@@ -293,9 +293,33 @@ bool Client::RecordMalloc(uint64_t sample_size,
                           uint64_t alloc_size,
                           uint64_t alloc_address) {
   if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
-    PERFETTO_LOG(
-        "Detected post-fork child situation. Not profiling the child.");
-    return false;
+    // Only print the message once, even if we do not shut down the client.
+    if (!detected_fork_) {
+      detected_fork_ = true;
+      // This is a heuristic to try to detect vfork, which creates a forked
+      // process that shares the memory space with the parent. Do not shut
+      // down in that case, because that will also shut down the parent's
+      // profiling session.
+      //
+      // The currect way to detect this is to check whether the memory space
+      // is shared using kcmp, like so:
+      // syscall(__NR_kcmp, getpid(), pid_at_creation_, KCMP_VM, 0, 0)
+      // This is disallowed by seccomp, so we are doing this heuristic
+      // instead.
+      //
+      // See b/153893612.
+      vforked_child_ = base::GetThreadId() == pid_at_creation_;
+      if (vforked_child_) {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Not shutting down client (vforked child).");
+      } else {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Shutting down client.");
+      }
+    }
+    return vforked_child_;
   }
 
   AllocMetadata metadata;
