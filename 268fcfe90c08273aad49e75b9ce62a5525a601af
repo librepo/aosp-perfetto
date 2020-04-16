@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d6dad4a_f436443e",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T10:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d8686a_d8440c46",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c00f61e8_01d8b416",
         "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb71fc9_2f31c015",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T10:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c00f61e8_01d8b416",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "1865188b_49e183f4",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T10:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b119ada_af9ec4af",
+      "range": {
+        "startLine": 106,
+        "startChar": 31,
+        "endLine": 115,
+        "endChar": 69
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc8078c4_090b7d6b",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T10:10:45Z",
+      "side": 1,
+      "message": "clearly I did the first one and then got board XD, done",
+      "parentUuid": "d5852ff0_af38b8cc",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 69
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cbca952_81ddef29",
         "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
         "patchSetId": 4
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "050435f8_23ece9a2",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T10:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cbca952_81ddef29",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bf21925_aff0ea8f",
         "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2020-04-15T15:40:27Z",
       "side": 1,
       "message": "Why not just groups.emplace(track_id, GroupInfo{start, end, depth + 1})?",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b0ad7ff_25c43506",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T10:10:45Z",
+      "side": 1,
+      "message": "I think that ends up using the move constructor of the struct which removes some of the benefit of emplace whereas this way constructs the struct in the final location:  cpp.sh/437tx",
+      "parentUuid": "8bf21925_aff0ea8f",
       "range": {
         "startLine": 131,
         "startChar": 18,
@@ -160,6 +304,30 @@
       "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2151014_aaeea932",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T10:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a24ec44b_9b92d5e4",
+      "range": {
+        "startLine": 403,
+        "startChar": 36,
+        "endLine": 404,
+        "endChar": 32
+      },
+      "revId": "268fcfe90c08273aad49e75b9ce62a5525a601af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
