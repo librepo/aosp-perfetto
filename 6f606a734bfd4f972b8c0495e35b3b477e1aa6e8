@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc16c7cd_ba1f553c",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-16T21:58:06Z",
+      "side": 1,
+      "message": "Do I need to do anything to link this utid to its parent upid?\n\nIt works in my test example, but on a larger trace where busy_threads is used, I can see many threads with `NULL` upid.",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 16
+      },
+      "revId": "6f606a734bfd4f972b8c0495e35b3b477e1aa6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
