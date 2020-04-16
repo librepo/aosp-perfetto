@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b205322_fc209900",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "nit: I\u0027d add a new stat for invalid threadstats being wrong",
+      "range": {
+        "startLine": 260,
+        "startChar": 50,
+        "endLine": 262,
+        "endChar": 19
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d4ab81_c459be76",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "DLOGs aren\u0027t meaningful in trace processor. This should really be a stat",
+      "range": {
+        "startLine": 322,
+        "startChar": 27,
+        "endLine": 324,
+        "endChar": 56
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000bdd25_62b1fc54",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 375,
+        "startChar": 61,
+        "endLine": 379,
+        "endChar": 53
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aab2440_523ed170",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 384,
+        "startChar": 2,
+        "endLine": 384,
+        "endChar": 5
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc862db_90d1fa62",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "This won\u0027t work because the std::string is a temporary. This should be a variable above.",
+      "range": {
+        "startLine": 389,
+        "startChar": 32,
+        "endLine": 390,
+        "endChar": 48
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1a5a85_07863431",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "Should be wrapped with breaces",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 55
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee1eafd_cb5dccbf",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "nit: function declarations should be above all fields",
+      "range": {
+        "startLine": 66,
+        "startChar": 74,
+        "endLine": 68,
+        "endChar": 55
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8299fbd_3ffd60f6",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "Should be suffixed with _",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6073e0b2_c73714a8",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T19:27:22Z",
+      "side": 1,
+      "message": "Should be suffixed with _",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 56
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
