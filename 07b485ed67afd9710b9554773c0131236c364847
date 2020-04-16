@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "462e32c9_bd54b895",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-16T13:19:34Z",
+      "side": 1,
+      "message": "typo: seen",
+      "range": {
+        "startLine": 142,
+        "startChar": 5,
+        "endLine": 142,
+        "endChar": 10
+      },
+      "revId": "07b485ed67afd9710b9554773c0131236c364847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9e67ff_f35a41fa",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-16T13:19:34Z",
+      "side": 1,
+      "message": "\"requests from this producer\"?",
+      "range": {
+        "startLine": 142,
+        "startChar": 33,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "07b485ed67afd9710b9554773c0131236c364847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97e2da9a_f3f986e9",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-16T13:19:34Z",
+      "side": 1,
+      "message": "typo: replies",
+      "range": {
+        "startLine": 412,
+        "startChar": 52,
+        "endLine": 412,
+        "endChar": 59
+      },
+      "revId": "07b485ed67afd9710b9554773c0131236c364847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
