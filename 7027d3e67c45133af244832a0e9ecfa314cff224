@@ -22,6 +22,30 @@
       "revId": "7027d3e67c45133af244832a0e9ecfa314cff224",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ec32be_c4a04611",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-16T15:00:42Z",
+      "side": 1,
+      "message": "I can\u0027t quite do that because the stack-\u003eback().first changes between the two code points and I have to run the set after inserter().\n\nFor consistency with parent_stack_id, I\u0027d prefer to leave it as is.",
+      "parentUuid": "e395ff99_6c044d38",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 74
+      },
+      "revId": "7027d3e67c45133af244832a0e9ecfa314cff224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
