@@ -46,6 +46,10 @@
 #include "src/trace_processor/sqlite/window_operator_table.h"
 #include "src/trace_processor/types/variadic.h"
 
+#include "protos/perfetto/trace/perfetto/trace_processor_metatrace.pbzero.h"
+#include "protos/perfetto/trace/trace.pbzero.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
+
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/metrics/metrics.h"
 #include "src/trace_processor/metrics/sql_metrics.h"
@@ -690,8 +694,13 @@ TraceProcessor::Iterator TraceProcessorImpl::ExecuteQuery(
     const std::string& sql,
     int64_t time_queued) {
   sqlite3_stmt* raw_stmt;
-  int err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
-                               &raw_stmt, nullptr);
+  int err;
+  {
+    PERFETTO_TP_TRACE(metatrace::TP_QUERY_PREPARE);
+    err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
+                             &raw_stmt, nullptr);
+  }
+
   util::Status status;
   uint32_t col_count = 0;
   if (err != SQLITE_OK) {
@@ -796,6 +805,29 @@ util::Status TraceProcessorImpl::ComputeMetric(
   const auto& root_descriptor = pool_.descriptors()[opt_idx.value()];
   return metrics::ComputeMetrics(this, metric_names, sql_metrics_,
                                  root_descriptor, metrics_proto);
+}
+
+void TraceProcessorImpl::EnableMetatrace() {
+  metatrace::Enable();
+}
+
+util::Status TraceProcessorImpl::DisableAndReadMetatrace(
+    std::vector<uint8_t>* trace_proto) {
+  protozero::HeapBuffered<protos::pbzero::Trace> trace;
+  metatrace::DisableAndReadBuffer([&trace](metatrace::Record* record) {
+    auto* packet = trace->add_packet();
+    packet->set_timestamp(record->timestamp_ns);
+
+    auto* metatrace = packet->set_trace_processor_metatrace();
+    metatrace->set_event_duration_ns(
+        static_cast<uint32_t>(record->duration_ns));
+    metatrace->set_event_id(static_cast<uint32_t>(record->event_id));
+
+    std::vector<uint8_t> buffer = record->context.SerializeAsArray();
+    metatrace->AppendRawProtoBytes(buffer.data(), buffer.size());
+  });
+  *trace_proto = trace.SerializeAsArray();
+  return util::OkStatus();
 }
 
 TraceProcessor::IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,

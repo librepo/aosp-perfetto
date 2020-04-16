@@ -122,6 +122,7 @@ source_set("storage_minimal") {
     "../../gn:default_deps",
     "../base",
     "../protozero",
+    "base",
     "containers",
     "importers:common",
     "storage",
@@ -288,6 +289,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "../../protos/perfetto/trace/ftrace:zero",
       "../base",
       "analysis",
+      "base",
       "db:lib",
       "importers:common",
       "metrics:lib",
@@ -305,11 +307,14 @@ if (enable_perfetto_trace_processor_sqlite) {
   perfetto_host_executable("trace_processor_shell") {
     deps = [
       ":lib",
+      "../../../protos/perfetto/trace:zero",
+      "../../../protos/perfetto/trace/perfetto:zero",
       "../../gn:default_deps",
       "../../gn:protoc_lib",
       "../../src/profiling/symbolizer",
       "../../src/profiling/symbolizer:symbolize_database",
       "../base",
+      "../protozero",
       "metrics:lib",
       "util",
     ]
@@ -363,6 +368,7 @@ perfetto_unittest_source_set("unittests") {
     "../base",
     "../protozero",
     "../protozero:testing_messages_zero",
+    "base",
     "containers:unittests",
     "db:unittests",
     "importers:common",

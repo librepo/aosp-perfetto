@@ -81,6 +81,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "../../../protos/perfetto/trace_processor:metrics_impl_zero",
       "../../base",
       "../../protozero:protozero",
+      "../base",
       "../sqlite",
     ]
     public_deps = [
