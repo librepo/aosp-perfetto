@@ -36,7 +36,6 @@ message ChromeProcessDescriptor {
     PROCESS_PPAPI_BROKER = 8;
   }
   optional ProcessType process_type = 1;
-  optional int32 process_priority = 2;
 
   // To support old UI. New UI should determine default sorting by process_type.
   optional int32 legacy_sort_index = 3;
