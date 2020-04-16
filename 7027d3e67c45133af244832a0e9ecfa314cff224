@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e395ff99_6c044d38",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-16T14:28:56Z",
+      "side": 1,
+      "message": "it seems like you create this optional just to immediately unwrap it below, could this be:\n\nif (depth \u003d\u003d 0)\n  slices-\u003emutable_parent_id()-\u003eSet(slice_idx, slices-\u003eid()[stack-\u003eback().first]);\n\n?",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 74
+      },
+      "revId": "7027d3e67c45133af244832a0e9ecfa314cff224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
