@@ -293,9 +293,25 @@ bool Client::RecordMalloc(uint64_t sample_size,
                           uint64_t alloc_size,
                           uint64_t alloc_address) {
   if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
-    PERFETTO_LOG(
-        "Detected post-fork child situation. Not profiling the child.");
-    return false;
+    if (!detected_fork_) {
+      detected_fork_ = true;
+      // This is a heuristic to try to detect vfork, which creates a forked
+      // process that shares the memory space with the parent. Do not shut
+      // down in that case, because that will also shut down the parent's
+      // profiling session.
+      // See b/153893612.
+      vforked_child_ = base::GetThreadId() == pid_at_creation_;
+      if (vforked_child_) {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Not shutting down client (vforked child).");
+      } else {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Shutting down client.");
+      }
+    }
+    return vforked_child_;
   }
 
   AllocMetadata metadata;
