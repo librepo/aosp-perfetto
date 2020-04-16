@@ -401,8 +401,11 @@ export class TraceController extends Controller<States> {
     for (let i = 0; i < rawProcessTracks.numRecords; i++) {
       const upid = +rawProcessTracks.columns[0].longValues![i];
       const name = rawProcessTracks.columns[1].stringValues![i];
+      console.log(rawProcessTracks.columns[2].stringValues![i]);
       const trackIds =
-          rawProcessTracks.columns[2].stringValues![i].split(',').map(parseInt);
+          rawProcessTracks.columns[2].stringValues![i].split(',').map(
+              v => Number(v));
+      console.log(trackIds);
       const maxDepth = +rawProcessTracks.columns[3].longValues![i];
       const track = {
         engineId: this.engineId,
