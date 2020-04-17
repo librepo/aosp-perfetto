@@ -22,6 +22,30 @@
       "revId": "6f606a734bfd4f972b8c0495e35b3b477e1aa6e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02274e4a_bdf65b46",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-17T11:54:15Z",
+      "side": 1,
+      "message": "Discussed offline. We can use the structure provided by time_in_state to build the thread and process associations.",
+      "parentUuid": "fc16c7cd_ba1f553c",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 16
+      },
+      "revId": "6f606a734bfd4f972b8c0495e35b3b477e1aa6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
