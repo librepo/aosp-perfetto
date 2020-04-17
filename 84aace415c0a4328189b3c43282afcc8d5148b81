@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d0af845_441de69f",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:10:27Z",
+      "side": 1,
+      "message": "nit: thread_time_in_state_cpu_str_ids_.empty()",
+      "range": {
+        "startLine": 260,
+        "startChar": 30,
+        "endLine": 260,
+        "endChar": 75
+      },
+      "revId": "84aace415c0a4328189b3c43282afcc8d5148b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922dfc8f_4897faea",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:10:27Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 310,
+        "startChar": 30,
+        "endLine": 310,
+        "endChar": 70
+      },
+      "revId": "84aace415c0a4328189b3c43282afcc8d5148b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df88d76e_d11dc665",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:10:27Z",
+      "side": 1,
+      "message": "You need to add \u003d 0 here otherwise you\u0027ll get a insanely hard uninitialized memory bug to track down if we ever end up with packets out of order.",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "84aace415c0a4328189b3c43282afcc8d5148b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
