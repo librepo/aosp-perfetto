@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "900b63bd_9295bace",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-17T14:35:53Z",
+      "side": 1,
+      "message": "Here it might be better to intern binder once in the constructor then compare the ids:\n\nStringId cat \u003d slices.category()[i];\nif (cat \u003d\u003d kNullStringId || cat \u003d\u003d binder_string_id_)\n\nSomething a bit like this:\nhttp://cs/android/external/perfetto/src/trace_processor/importers/proto/proto_trace_parser.cc?l\u003d70\u0026rcl\u003dd5c45f4f9b769520596a167a83e271c1ece7f3e4",
+      "range": {
+        "startLine": 733,
+        "startChar": 0,
+        "endLine": 735,
+        "endChar": 17
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "473057f9_f350df1a",
         "filename": "src/trace_processor/importers/common/slice_tracker.cc",
         "patchSetId": 9
@@ -110,6 +133,29 @@
         "startChar": 12,
         "endLine": 117,
         "endChar": 73
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c7a54e_ef7513b0",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-17T14:35:53Z",
+      "side": 1,
+      "message": "Should this be scoped by pid? I\u0027m wondering if you can see:\n\nLock(2, 42);\nLock(3, 43);\nLocked(4, 42);\nLocked(5, 43);\n\nthem 42 will have the wrong attempt_lock_ts_ and 43 just won\u0027t appear",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 1
       },
       "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
