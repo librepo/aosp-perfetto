@@ -22,6 +22,30 @@
       "revId": "40a83bdf362c60a5f019b536bb6c86b2ee122376",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b48dffa1_72c697c7",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-04-17T19:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f8ed48a_987d16ec",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "40a83bdf362c60a5f019b536bb6c86b2ee122376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
