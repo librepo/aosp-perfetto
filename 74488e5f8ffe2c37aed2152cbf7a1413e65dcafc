@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c63f740d_af7b293a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-17T15:02:26Z",
+      "side": 1,
+      "message": "why a double and not int32? It seems an integer at the source where you trace it (floating points conversions are veeeeeery subtle)",
+      "range": {
+        "startLine": 1581,
+        "startChar": 11,
+        "endLine": 1581,
+        "endChar": 17
+      },
+      "revId": "74488e5f8ffe2c37aed2152cbf7a1413e65dcafc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03e7f40_ccace914",
+        "filename": "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-17T15:02:26Z",
+      "side": 1,
+      "message": "just to be future-proof, if we expect to have more things like this, mmmmmayb we should call it android.initial_state, android.polled_state, android.tracing.props (up for suggestions)... anything which is not necessarily scoped to \"display\".\nAlso I\u0027d drop \"initial\" from the name. If we ever need it, we can make this a periodic polling thing.",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "74488e5f8ffe2c37aed2152cbf7a1413e65dcafc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c08e0e_bacdd854",
+        "filename": "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-17T15:02:26Z",
+      "side": 1,
+      "message": "See other comment, isn\u0027t this just an integer?",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "74488e5f8ffe2c37aed2152cbf7a1413e65dcafc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e857df_d58ef42f",
+        "filename": "src/traced/probes/initial_display_state/initial_display_state_data_source_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-17T15:02:26Z",
+      "side": 1,
+      "message": "lol",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "74488e5f8ffe2c37aed2152cbf7a1413e65dcafc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
