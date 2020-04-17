@@ -44,6 +44,8 @@
 #include "src/profiling/memory/scoped_spinlock.h"
 #include "src/profiling/memory/wire_protocol.h"
 
+#include <kernel/uapi/linux/kcmp.h>
+
 namespace perfetto {
 namespace profiling {
 namespace {
@@ -277,6 +279,29 @@ const char* Client::GetStackBase() {
   return GetThreadStackBase();
 }
 
+bool Client::IsPostFork() {
+  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
+    // Only print the message once, even if we do not shut down the client.
+    if (!detected_fork_) {
+      detected_fork_ = true;
+      if (!client_config_.disable_vfork_detection &&
+          syscall(__NR_kcmp, getpid(), pid_at_creation_, KCMP_VM, 0, 0) == 0) {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Not shutting down client (vforked child).");
+        postfork_return_value_ = true;
+      } else {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Shutting down client (vfork detection %s)",
+            client_config_.disable_vfork_detection ? "disabled" : "enabled");
+      }
+    }
+    return true;
+  }
+  return false;
+}
+
 // The stack grows towards numerically smaller addresses, so the stack layout
 // of main calling malloc is as follows.
 //
@@ -292,10 +317,8 @@ const char* Client::GetStackBase() {
 bool Client::RecordMalloc(uint64_t sample_size,
                           uint64_t alloc_size,
                           uint64_t alloc_address) {
-  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
-    PERFETTO_LOG(
-        "Detected post-fork child situation. Not profiling the child.");
-    return false;
+  if (PERFETTO_UNLIKELY(IsPostFork())) {
+    return postfork_return_value_;
   }
 
   AllocMetadata metadata;
@@ -375,9 +398,8 @@ bool Client::RecordFree(const uint64_t alloc_address) {
 }
 
 bool Client::FlushFreesLocked() {
-  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
-    PERFETTO_LOG("Detected post-fork child situation, stopping profiling.");
-    return false;
+  if (PERFETTO_UNLIKELY(IsPostFork())) {
+    return postfork_return_value_;
   }
 
   WireMessage msg = {};
