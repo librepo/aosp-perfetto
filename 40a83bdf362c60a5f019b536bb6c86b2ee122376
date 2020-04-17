@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f8ed48a_987d16ec",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-17T06:45:50Z",
+      "side": 1,
+      "message": "Do you have any (diff) tests we could add a priority value to?",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "40a83bdf362c60a5f019b536bb6c86b2ee122376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
