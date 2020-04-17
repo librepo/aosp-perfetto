@@ -17,10 +17,12 @@
 #include "src/profiling/memory/client.h"
 
 #include <inttypes.h>
+#include <signal.h>
 #include <sys/prctl.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
 #include <unistd.h>
+
 #include <unwindstack/MachineArm.h>
 #include <unwindstack/MachineArm64.h>
 #include <unwindstack/MachineMips.h>
@@ -44,6 +46,11 @@
 #include "src/profiling/memory/scoped_spinlock.h"
 #include "src/profiling/memory/wire_protocol.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+#include <kernel/uapi/asm-generic/siginfo.h>
+#include <kernel/uapi/linux/kcmp.h>
+#endif
+
 namespace perfetto {
 namespace profiling {
 namespace {
@@ -55,6 +62,55 @@ constexpr auto kResendBackoffUs = 100;
 inline bool IsMainThread() {
   return getpid() == base::GetThreadId();
 }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+static void HandleSigsysSeccompOverride(int /*signal_number*/,
+                                        siginfo_t* info,
+                                        void* void_context) {
+  if (info->si_code != SYS_SECCOMP) {
+    return;
+  }
+
+  // The handler is responsible for setting the return value as if the system
+  // call happened (which is arch-specific). Use a plausible unsuccessful value.
+  auto ret = -ENOSYS;
+  ucontext_t* ctx = reinterpret_cast<ucontext_t*>(void_context);
+
+#if defined(__arm__)
+  ctx->uc_mcontext.arm_r0 = ret;
+#elif defined(__aarch64__)
+  ctx->uc_mcontext.regs[0] = ret;  // x0
+#elif defined(__i386__)
+  ctx->uc_mcontext.gregs[REG_EAX] = ret;
+#elif defined(__x86_64__)
+  ctx->uc_mcontext.gregs[REG_RAX] = ret;
+#else
+#error "unsupported architecture"
+#endif
+}
+
+int SharesVmSpace(pid_t ownpid, pid_t otherpid) {
+  struct sigaction sigsys_override = {};
+  sigsys_override.sa_sigaction = &HandleSigsysSeccompOverride;
+  sigsys_override.sa_flags = SA_SIGINFO;
+
+  struct sigaction old_act = {};
+  sigaction(SIGSYS, &sigsys_override, &old_act);
+  int res = syscall(__NR_kcmp, ownpid, otherpid, KCMP_VM, 0, 0);
+  sigaction(SIGSYS, &old_act, nullptr);
+  if (res == -1) {
+    PERFETTO_ELOG("Failed to kcmp.");
+    return false;
+  }
+  return res == 0;
+}
+
+#else
+int SharesVmSpace(pid_t, pid_t) {
+  PERFETTO_ELOG("kcmp not supported.");
+  return false;
+}
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 
 // The implementation of pthread_getattr_np for the main thread uses malloc,
 // so we cannot use it in GetStackBase, which we use inside of RecordMalloc
@@ -277,6 +333,29 @@ const char* Client::GetStackBase() {
   return GetThreadStackBase();
 }
 
+bool Client::IsPostFork() {
+  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
+    // Only print the message once, even if we do not shut down the client.
+    if (!detected_fork_) {
+      detected_fork_ = true;
+      if (!client_config_.disable_vfork_detection &&
+          SharesVmSpace(getpid(), pid_at_creation_)) {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Not shutting down client (vforked child).");
+        postfork_return_value_ = true;
+      } else {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Shutting down client (vfork detection %s)",
+            client_config_.disable_vfork_detection ? "disabled" : "enabled");
+      }
+    }
+    return true;
+  }
+  return false;
+}
+
 // The stack grows towards numerically smaller addresses, so the stack layout
 // of main calling malloc is as follows.
 //
@@ -292,10 +371,8 @@ const char* Client::GetStackBase() {
 bool Client::RecordMalloc(uint64_t sample_size,
                           uint64_t alloc_size,
                           uint64_t alloc_address) {
-  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
-    PERFETTO_LOG(
-        "Detected post-fork child situation. Not profiling the child.");
-    return false;
+  if (PERFETTO_UNLIKELY(IsPostFork())) {
+    return postfork_return_value_;
   }
 
   AllocMetadata metadata;
@@ -375,9 +452,8 @@ bool Client::RecordFree(const uint64_t alloc_address) {
 }
 
 bool Client::FlushFreesLocked() {
-  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
-    PERFETTO_LOG("Detected post-fork child situation, stopping profiling.");
-    return false;
+  if (PERFETTO_UNLIKELY(IsPostFork())) {
+    return postfork_return_value_;
   }
 
   WireMessage msg = {};
