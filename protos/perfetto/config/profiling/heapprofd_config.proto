@@ -19,7 +19,7 @@ syntax = "proto2";
 package perfetto.protos;
 
 // Configuration for go/heapprofd.
-// Next id: 19
+// Next id: 20
 message HeapprofdConfig {
   message ContinuousDumpConfig {
     // ms to wait before first dump.
@@ -133,4 +133,10 @@ message HeapprofdConfig {
   // This flag disables this detection and always tears down the client in
   // the child process.
   optional bool disable_vfork_detection = 18;
+
+  // Escape hatch if the session is being torn down because of a forked child
+  // that shares memory space, but is not correctly identified as a vforked
+  // child.
+  // USE WITH EVEN MORE CAUTION THAN THE OTHER FEATURE FLAGS.
+  optional bool disable_fork_teardown = 19;
 }

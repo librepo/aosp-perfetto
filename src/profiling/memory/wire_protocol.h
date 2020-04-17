@@ -47,6 +47,7 @@ struct ClientConfiguration {
   bool block_client;
   uint64_t block_client_timeout_us;
   bool disable_vfork_detection;
+  bool disable_fork_teardown;
 };
 
 // Types needed for the wire format used for communication between the client

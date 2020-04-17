@@ -301,10 +301,17 @@ bool Client::IsPostFork() {
             "Not shutting down client (vforked child).");
         postfork_return_value_ = true;
       } else {
+        postfork_return_value_ = client_config_.disable_fork_teardown;
+        const char* action =
+            postfork_return_value_ ? "Not shutting down" : "Shutting down";
+        const char* force =
+            postfork_return_value_ ? ", fork teardown disabled" : "";
         PERFETTO_LOG(
             "Detected post-fork child situation. Not profiling the child. "
-            "Shutting down client (vfork detection %s)",
-            client_config_.disable_vfork_detection ? "disabled" : "enabled");
+            "%s client (vfork detection %s%s)",
+            action,
+            client_config_.disable_vfork_detection ? "disabled" : "enabled",
+            force);
       }
     }
     return true;
