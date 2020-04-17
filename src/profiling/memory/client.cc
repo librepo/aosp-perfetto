@@ -277,6 +277,41 @@ const char* Client::GetStackBase() {
   return GetThreadStackBase();
 }
 
+bool Client::IsPostFork() {
+  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
+    // Only print the message once, even if we do not shut down the client.
+    if (!detected_fork_) {
+      detected_fork_ = true;
+      // This is a heuristic to try to detect vfork, which creates a forked
+      // process that shares the memory space with the parent. Do not shut
+      // down in that case, because that will also shut down the parent's
+      // profiling session.
+      //
+      // The correct way to detect this is to check whether the memory space
+      // is shared using kcmp, like so:
+      // syscall(__NR_kcmp, getpid(), pid_at_creation_, KCMP_VM, 0, 0)
+      // This is disallowed by seccomp, so we are doing this heuristic
+      // instead.
+      //
+      // See b/153893612.
+      if (!client_config_.disable_vfork_detection &&
+          base::GetThreadId() == pid_at_creation_) {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Not shutting down client (vforked child).");
+        postfork_return_value_ = true;
+      } else {
+        PERFETTO_LOG(
+            "Detected post-fork child situation. Not profiling the child. "
+            "Shutting down client (vfork detection %s)",
+            client_config_.disable_vfork_detection ? "disabled" : "enabled");
+      }
+    }
+    return true;
+  }
+  return false;
+}
+
 // The stack grows towards numerically smaller addresses, so the stack layout
 // of main calling malloc is as follows.
 //
@@ -292,10 +327,8 @@ const char* Client::GetStackBase() {
 bool Client::RecordMalloc(uint64_t sample_size,
                           uint64_t alloc_size,
                           uint64_t alloc_address) {
-  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
-    PERFETTO_LOG(
-        "Detected post-fork child situation. Not profiling the child.");
-    return false;
+  if (PERFETTO_UNLIKELY(IsPostFork())) {
+    return postfork_return_value_;
   }
 
   AllocMetadata metadata;
@@ -375,9 +408,8 @@ bool Client::RecordFree(const uint64_t alloc_address) {
 }
 
 bool Client::FlushFreesLocked() {
-  if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
-    PERFETTO_LOG("Detected post-fork child situation, stopping profiling.");
-    return false;
+  if (PERFETTO_UNLIKELY(IsPostFork())) {
+    return postfork_return_value_;
   }
 
   WireMessage msg = {};
