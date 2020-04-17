@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88ecf635_b8f542a2",
+        "filename": "include/perfetto/ext/base/circular_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T10:57:37Z",
+      "side": 1,
+      "message": "nit: should also change this to CircularQueue\u003cT\u003e::Iterator\u0026",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 87,
+        "endChar": 41
+      },
+      "revId": "fda9b238497fb330629559fe881b874f165e0997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
