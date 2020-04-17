@@ -24,6 +24,10 @@ message PerfettoMetatrace {
   oneof record_type {
     uint32 event_id = 1;
     uint32 counter_id = 2;
+
+    // For UI metatrace events.
+    string event_name = 17;
+    string counter_name = 18;
   }
 
   // Only when using |event_id|.

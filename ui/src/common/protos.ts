@@ -44,6 +44,7 @@ import StatCounters = protos.perfetto.protos.SysStatsConfig.StatCounters;
 import SysStatsConfig = protos.perfetto.protos.SysStatsConfig;
 import TraceConfig = protos.perfetto.protos.TraceConfig;
 import VmstatCounters = protos.perfetto.protos.VmstatCounters;
+import PerfettoMetatrace = protos.perfetto.protos.PerfettoMetatrace;
 
 // Trace Processor protos.
 import IRawQueryArgs = protos.perfetto.protos.IRawQueryArgs;
@@ -235,4 +236,5 @@ export {
   SysStatsConfig,
   TraceConfig,
   VmstatCounters,
+  PerfettoMetatrace,
 };

@@ -515,24 +515,34 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
   StringId name_id = kNullStringId;
   char fallback[64];
 
-  if (event.has_event_id()) {
-    auto eid = event.event_id();
-    if (eid < metatrace::EVENTS_MAX) {
-      name_id = context_->storage->InternString(metatrace::kEventNames[eid]);
+  // TODO comment on ID vs name for C++ vs UI.
+  if (event.has_event_id() || event.has_event_name()) {
+    if (event.has_event_id()) {
+      auto eid = event.event_id();
+      if (eid < metatrace::EVENTS_MAX) {
+        name_id = context_->storage->InternString(metatrace::kEventNames[eid]);
+      } else {
+        sprintf(fallback, "Event %d", eid);
+        name_id = context_->storage->InternString(fallback);
+      }
     } else {
-      sprintf(fallback, "Event %d", eid);
-      name_id = context_->storage->InternString(fallback);
+      name_id = context_->storage->InternString(event.event_name());
     }
     TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
     context_->slice_tracker->Scoped(ts, track_id, cat_id, name_id,
                                     event.event_duration_ns());
-  } else if (event.has_counter_id()) {
-    auto cid = event.counter_id();
-    if (cid < metatrace::COUNTERS_MAX) {
-      name_id = context_->storage->InternString(metatrace::kCounterNames[cid]);
+  } else if (event.has_counter_id() || event.has_counter_name()) {
+    if (event.has_counter_id()) {
+      auto cid = event.counter_id();
+      if (cid < metatrace::COUNTERS_MAX) {
+        name_id =
+            context_->storage->InternString(metatrace::kCounterNames[cid]);
+      } else {
+        sprintf(fallback, "Counter %d", cid);
+        name_id = context_->storage->InternString(fallback);
+      }
     } else {
-      sprintf(fallback, "Counter %d", cid);
-      name_id = context_->storage->InternString(fallback);
+      name_id = context_->storage->InternString(event.counter_name());
     }
     TrackId track =
         context_->track_tracker->InternThreadCounterTrack(name_id, utid);

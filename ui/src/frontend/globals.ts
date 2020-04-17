@@ -15,6 +15,7 @@
 import {assertExists} from '../base/logging';
 import {DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
+import {Metatrace} from '../common/metatrace';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, createEmptyState, State} from '../common/state';
 
@@ -152,7 +153,14 @@ class Globals {
   }
 
   get dispatch(): Dispatch {
-    return assertExists(this._dispatch);
+    return (action: DeferredAction) => {
+      const metatraceEvent = Metatrace.beginEvent(action.type);
+      try {
+        assertExists(this._dispatch)(action);
+      } finally {
+        metatraceEvent.finish();
+      }
+    };
   }
 
   get frontendLocalState() {

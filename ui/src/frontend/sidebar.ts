@@ -16,6 +16,7 @@ import * as m from 'mithril';
 
 import {assertTrue} from '../base/logging';
 import {Actions} from '../common/actions';
+import {Metatrace} from '../common/metatrace';
 import {QueryResponse} from '../common/queries';
 import {EngineMode} from '../common/state';
 
@@ -602,7 +603,7 @@ const SidebarFooter: m.Component = {
   view() {
     return m(
         '.sidebar-footer',
-        m('button',
+        m('button' + (Metatrace.enabled ? '.enabled' : ''),
           {
             onclick: () => globals.frontendLocalState.togglePerfDebug(),
           },

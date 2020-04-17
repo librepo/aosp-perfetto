@@ -15,6 +15,8 @@
 
 import * as m from 'mithril';
 
+import {Metatrace} from '../common/metatrace';
+
 import {globals} from './globals';
 import {PanelContainer} from './panel_container';
 
@@ -111,6 +113,16 @@ class PerfDisplay {
     if (!perfDisplayEl) return;
     m.render(perfDisplayEl, [
       m('section', globals.rafScheduler.renderPerfStats()),
+      m(
+          'button.tracing-button',
+          {
+            onclick: () => {
+              Metatrace.enabled = !Metatrace.enabled;
+              if (!Metatrace.enabled) Metatrace.export();
+            }
+          },
+          m('i.material-icons', 'close'),
+          ),
       m('button.close-button',
         {
           onclick: () => globals.frontendLocalState.togglePerfDebug(),
