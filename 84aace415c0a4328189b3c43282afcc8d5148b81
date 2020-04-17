@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a27973e_a59c24aa",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-17T11:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d0af845_441de69f",
+      "range": {
+        "startLine": 260,
+        "startChar": 30,
+        "endLine": 260,
+        "endChar": 75
+      },
+      "revId": "84aace415c0a4328189b3c43282afcc8d5148b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "922dfc8f_4897faea",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ab0a5544_cd072656",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-17T11:31:25Z",
+      "side": 1,
+      "message": "Here I need to keep `size()` because I am checking if `freq_index` is within bounds. I want to guard against freq_index pointing to something that does not match what `CpuInfo` reported.",
+      "parentUuid": "922dfc8f_4897faea",
+      "range": {
+        "startLine": 310,
+        "startChar": 30,
+        "endLine": 310,
+        "endChar": 70
+      },
+      "revId": "84aace415c0a4328189b3c43282afcc8d5148b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df88d76e_d11dc665",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "84aace415c0a4328189b3c43282afcc8d5148b81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c7c326_0a6c554a",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-17T11:31:25Z",
+      "side": 1,
+      "message": "yikes, thanks!",
+      "parentUuid": "df88d76e_d11dc665",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "84aace415c0a4328189b3c43282afcc8d5148b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
