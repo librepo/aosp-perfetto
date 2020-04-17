@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "47d1491d_c875751f",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "Did you manage to figure out if this was still necessary? Your latest PS still has them global",
+      "parentUuid": "6940afc0_2468f8d0",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "946b1834_4d997340",
         "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "patchSetId": 3

@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f45cddc9_837b6c10",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "I think it might make more sense to resize/reserve and put the 0x inside the sprintf.",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473057f9_f350df1a",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "Why do you need this lambda? I think you can call MatchingIncompleteSliceIndex directly inline below",
+      "range": {
+        "startLine": 128,
+        "startChar": 79,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a1ae94_02ef75b0",
+        "filename": "src/trace_processor/importers/common/slice_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "Unless you need this, I wouldn\u0027t return the row index here. It\u0027s just unnecessary exposing of information.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98136545_70dd9640",
+        "filename": "src/trace_processor/importers/common/slice_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "nit: space after method.",
+      "range": {
+        "startLine": 80,
+        "startChar": 49,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb0e5992_131ce813",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "nit: this may cause failures because std::string is a temporary so it can be destroyed before the intern method is called. I\u0027d pull this out into a local variable.",
+      "range": {
+        "startLine": 117,
+        "startChar": 12,
+        "endLine": 117,
+        "endChar": 73
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb67343_fff4e4df",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "nit: unordered_set",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c2e56f_143d92a9",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "nit: unordered_set",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 10
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0016bdb1_835b6afb",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:07:24Z",
+      "side": 1,
+      "message": "It may be a bit clearer to use base::Optional\u003cint64_t\u003e to represent these two vars instead of -1.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "ce101ae32b8fc751b7aad24632dd17b84e4ff21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
