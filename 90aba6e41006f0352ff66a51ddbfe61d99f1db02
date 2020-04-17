@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "1d66244d_7b122ea5",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-17T11:56:06Z",
+      "side": 1,
+      "message": "Local variable is fine.",
+      "parentUuid": "7d9b179f_00edff70",
+      "range": {
+        "startLine": 389,
+        "startChar": 32,
+        "endLine": 390,
+        "endChar": 48
+      },
+      "revId": "90aba6e41006f0352ff66a51ddbfe61d99f1db02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b1a5a85_07863431",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 2
