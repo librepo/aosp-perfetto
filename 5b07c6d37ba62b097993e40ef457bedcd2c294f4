@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "13d53c70_f0320a44",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-20T05:05:50Z",
+      "side": 1,
+      "message": "Have changed to scope per pid.",
+      "parentUuid": "47d1491d_c875751f",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "5b07c6d37ba62b097993e40ef457bedcd2c294f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "946b1834_4d997340",
         "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "patchSetId": 3
