@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb7e6fbe_1d85a7cf",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-21T14:06:34Z",
+      "side": 1,
+      "message": "nit: what\u0027s the difference between this and the _COMPOSITOR one? Should this one have a suffix too?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "ef9a87e698359c8335fdbe1eb2de19a97c1a81ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d642382_1c88334d",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-21T14:06:34Z",
+      "side": 1,
+      "message": "Is this display compositor? If so, maybe name it .._VIZ or _DISPLAY.\n\nIf this is renderer compositor, maybe name it .._IMPL to correspond to the naming above.",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "ef9a87e698359c8335fdbe1eb2de19a97c1a81ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
