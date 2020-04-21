@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4cacf03e_fdae182f",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-21T02:44:35Z",
+      "side": 1,
+      "message": "This way seems to work (since the size in known from the snprintf call above) but I\u0027ve changed to hopefully make it clearer anyway. Note that the return value of snprintf is \"The number of characters that would have been written if n had been sufficiently large, not counting the terminating null character.\" So I don\u0027t need the -1.\n\n... I am curious though, is used std::string with sprintf to resize bad practice? I\u0027ve just realised that everywhere else in the codebase uses a fixed length char buffer.",
+      "parentUuid": "3429a188_0b4c7660",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 138,
+        "endChar": 13
+      },
+      "revId": "5fad4da8a356f058a4d87fdb1a1b71af2bf15bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1099a79_0986a615",
         "filename": "src/trace_processor/importers/common/slice_tracker.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "5fad4da8a356f058a4d87fdb1a1b71af2bf15bf1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830a922e_4ba670cc",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-21T02:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1099a79_0986a615",
+      "range": {
+        "startLine": 139,
+        "startChar": 29,
+        "endLine": 139,
+        "endChar": 46
+      },
+      "revId": "5fad4da8a356f058a4d87fdb1a1b71af2bf15bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d0ebeaa8_1dd26d9c",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-21T02:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd1fe37_94c5e0f8",
+      "range": {
+        "startLine": 142,
+        "startChar": 32,
+        "endLine": 142,
+        "endChar": 49
+      },
+      "revId": "5fad4da8a356f058a4d87fdb1a1b71af2bf15bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd677099_09dc77f2",
         "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "patchSetId": 10
@@ -82,6 +154,30 @@
       "writtenOn": "2020-04-20T11:32:48Z",
       "side": 1,
       "message": "I\u0027m not sure associating to 0 is the right thing to do if it\u0027s null. Is this a case we expect to happen?",
+      "range": {
+        "startLine": 94,
+        "startChar": 63,
+        "endLine": 95,
+        "endChar": 65
+      },
+      "revId": "5fad4da8a356f058a4d87fdb1a1b71af2bf15bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e941b27b_68fef509",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-21T02:44:35Z",
+      "side": 1,
+      "message": "I think it is possible when we have a systrace that does not contain tgids. I somehow had in my head that we reserved 0 for unknown utid/upid. Was that not true?",
+      "parentUuid": "bd677099_09dc77f2",
       "range": {
         "startLine": 94,
         "startChar": 63,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "708006a5_a20b60aa",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-21T02:44:35Z",
+      "side": 1,
+      "message": "I tried this, but it complains about the call to InternString being ambiguous in the macros_internals.h. I\u0027m unfamiliar with that area of the codebase so, wasn\u0027t sure if I wanted to wade into solved that. To be clear are you wanting to avoid doing InternString(base::StringView(some_string)) calls?",
+      "parentUuid": "82eceb94_65f4eda5",
+      "range": {
+        "startLine": 775,
+        "startChar": 37,
+        "endLine": 775,
+        "endChar": 49
+      },
+      "revId": "5fad4da8a356f058a4d87fdb1a1b71af2bf15bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d0cf702_3f09e787",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 10
@@ -137,6 +257,30 @@
       "revId": "5fad4da8a356f058a4d87fdb1a1b71af2bf15bf1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0bd861_5c55190c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-04-21T02:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d0cf702_3f09e787",
+      "range": {
+        "startLine": 776,
+        "startChar": 6,
+        "endLine": 776,
+        "endChar": 64
+      },
+      "revId": "5fad4da8a356f058a4d87fdb1a1b71af2bf15bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
