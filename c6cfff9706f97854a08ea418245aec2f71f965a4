@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "110f1e44_e0af7bcb",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-21T14:15:12Z",
+      "side": 1,
+      "message": "Hwere and below: the params of the select should be indented one level.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 75
+      },
+      "revId": "c6cfff9706f97854a08ea418245aec2f71f965a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
