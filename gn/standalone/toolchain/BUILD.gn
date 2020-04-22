@@ -55,6 +55,8 @@ declare_args() {
       cxx = "clang++"
       linker = ""
     }
+    gcc_toolchain = ""
+    target_gcc_toolchain = ""
   } else {  # GCC
     cc = "gcc"
     cxx = "g++"
@@ -140,6 +142,10 @@ template("gcc_like_toolchain") {
       _invoker_sysroot = invoker.sysroot
       cc = "$cc --sysroot=$_invoker_sysroot"
       cxx = "$cxx --sysroot=$_invoker_sysroot"
+    }
+    if (defined(invoker.is_clang) && invoker.is_clang && defined(invoker.gcc_toolchain) && invoker.gcc_toolchain != "") {
+      _invoker_gcc_toolchain = invoker.gcc_toolchain
+      ld_arg = "$ld_arg --gcc-toolchain=$_invoker_gcc_toolchain"
     }
 
     tool("cc") {
@@ -232,6 +238,9 @@ gcc_like_toolchain("gcc_like") {
   cxx = target_cxx
   linker = target_linker
   sysroot = target_sysroot
+  if (is_clang) {
+    gcc_toolchain = target_gcc_toolchain
+  }
 }
 
 gcc_like_toolchain("gcc_like_host") {
@@ -242,6 +251,9 @@ gcc_like_toolchain("gcc_like_host") {
   cxx = cxx
   linker = linker
   sysroot = sysroot
+  if (is_clang) {
+    gcc_toolchain = gcc_toolchain
+  }
 }
 
 gcc_like_toolchain("wasm") {
