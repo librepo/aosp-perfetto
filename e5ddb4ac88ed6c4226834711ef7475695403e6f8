@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "485add36_536b6387",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-22T10:22:19Z",
+      "side": 1,
+      "message": "Do we want some way of using the buffer id here? Seems like we just ignore and aggregate across buffers rn.",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 43
+      },
+      "revId": "e5ddb4ac88ed6c4226834711ef7475695403e6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
