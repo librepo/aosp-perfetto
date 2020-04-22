@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "887a5974_f73c0de2",
+        "filename": "src/trace_processor/metrics/android/hsc_startups.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-22T10:51:48Z",
+      "side": 1,
+      "message": "nit: using (utid)",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "70e68b07f194137c144f33d237f8d12a20059255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce18ed5_18809b46",
+        "filename": "src/trace_processor/metrics/android/hsc_startups.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-22T10:51:48Z",
+      "side": 1,
+      "message": "nit: as above.",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "70e68b07f194137c144f33d237f8d12a20059255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
