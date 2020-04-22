@@ -30,7 +30,7 @@ config("config") {
     # libstdc++. Unfortunately the -nostdlib++ switch is available only in
     # bleeding edge versions of clang. So, in order to get rid of libstdc++
     # we have to remove all libs and then re-add the core ones like libc.
-    ldflags = [ "-nodefaultlibs" ]
+    ldflags = [ "-nostdlib++" ]
     libs = [
       "c",  # libc: the core C library.
       "m",  # libm: math library.
