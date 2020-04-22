@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "5571d3b3_a9c43c74",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-22T13:42:58Z",
+      "side": 1,
+      "message": "This cuts off the last f for large numbers, see http://cpp.sh/7hlun\nI think it should be 11 to account for the null terminator.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 24
+      },
+      "revId": "83896cc8484c99bc9159f7e843d791b50993721b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415770bc_c6eea798",
+        "filename": "src/base/string_utils_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-04-22T13:42:58Z",
+      "side": 1,
+      "message": "nit: would be great to have a test for 0xffffffff",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 40
+      },
+      "revId": "83896cc8484c99bc9159f7e843d791b50993721b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb6ee3eb_22808f9e",
         "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
         "patchSetId": 13
