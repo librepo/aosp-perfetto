@@ -1093,16 +1093,9 @@ class TrackEventParser::EventImporter {
 
   void ParseChromeUserEvent(protozero::ConstBytes chrome_user_event,
                             BoundInserter* inserter) {
-    protos::pbzero::ChromeUserEvent::Decoder event(chrome_user_event);
-    if (event.has_action()) {
-      StringId action_id = storage_->InternString(event.action());
-      inserter->AddArg(parser_->chrome_user_event_action_args_key_id_,
-                       Variadic::String(action_id));
-    }
-    if (event.has_action_hash()) {
-      inserter->AddArg(parser_->chrome_user_event_action_hash_args_key_id_,
-                       Variadic::UnsignedInteger(event.action_hash()));
-    }
+    parser_->proto_to_args_.InternProtoIntoArgsTable(
+        chrome_user_event, ".perfetto.protos.ChromeUserEvent", inserter,
+        sequence_state_, "user_event");
   }
 
   void ParseChromeLegacyIpc(protozero::ConstBytes chrome_legacy_ipc,
@@ -1125,12 +1118,9 @@ class TrackEventParser::EventImporter {
 
   void ParseChromeKeyedService(protozero::ConstBytes chrome_keyed_service,
                                BoundInserter* inserter) {
-    protos::pbzero::ChromeKeyedService::Decoder event(chrome_keyed_service);
-    if (event.has_name()) {
-      StringId action_id = storage_->InternString(event.name());
-      inserter->AddArg(parser_->chrome_keyed_service_name_args_key_id_,
-                       Variadic::String(action_id));
-    }
+    parser_->proto_to_args_.InternProtoIntoArgsTable(
+        chrome_keyed_service, ".perfetto.protos.ChromeKeyedService", inserter,
+        sequence_state_, "keyed_service");
   }
 
   void ParseChromeLatencyInfo(protozero::ConstBytes chrome_latency_info,
@@ -1142,23 +1132,9 @@ class TrackEventParser::EventImporter {
 
   void ParseChromeHistogramSample(protozero::ConstBytes chrome_histogram_sample,
                                   BoundInserter* inserter) {
-    protos::pbzero::ChromeHistogramSample::Decoder event(
-        chrome_histogram_sample);
-    if (event.has_name_hash()) {
-      uint64_t name_hash = static_cast<uint64_t>(event.name_hash());
-      inserter->AddArg(parser_->chrome_histogram_sample_name_hash_args_key_id_,
-                       Variadic::UnsignedInteger(name_hash));
-    }
-    if (event.has_name()) {
-      StringId name = storage_->InternString(event.name());
-      inserter->AddArg(parser_->chrome_keyed_service_name_args_key_id_,
-                       Variadic::String(name));
-    }
-    if (event.has_sample()) {
-      int64_t sample = static_cast<int64_t>(event.sample());
-      inserter->AddArg(parser_->chrome_histogram_sample_sample_args_key_id_,
-                       Variadic::Integer(sample));
-    }
+    parser_->proto_to_args_.InternProtoIntoArgsTable(
+        chrome_histogram_sample, ".perfetto.protos.ChromeHistogramSample",
+        inserter, sequence_state_, "histogram_sample");
   }
 
   TraceProcessorContext* context_;
