@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41596cb5_dce8622f",
+        "filename": "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-04-23T09:49:41Z",
+      "side": 1,
+      "message": "The problem is that you are taking all of these by reference but then storing the args inserter in a map. You need to remove \u0026 for all the vars here to change these to capture by value.",
+      "range": {
+        "startLine": 99,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "e14933b590dd75e36941ce64cde18570c11ccc2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
