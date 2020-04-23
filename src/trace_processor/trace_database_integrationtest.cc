@@ -219,6 +219,18 @@ TEST_F(TraceProcessorIntegrationTest, Clusterfuzz17805) {
   ASSERT_TRUE(!LoadTrace("clusterfuzz_17805", 4096).ok());
 }
 
+TEST_F(TraceProcessorIntegrationTest, Clusterfuzz20215) {
+  ASSERT_TRUE(LoadTrace("clusterfuzz_20215", 4096).ok());
+}
+
+TEST_F(TraceProcessorIntegrationTest, Clusterfuzz20292) {
+  ASSERT_TRUE(LoadTrace("clusterfuzz_20292", 4096).ok());
+}
+
+TEST_F(TraceProcessorIntegrationTest, Clusterfuzz21178) {
+  ASSERT_TRUE(LoadTrace("clusterfuzz_21178", 4096).ok());
+}
+
 TEST_F(TraceProcessorIntegrationTest, RestoreInitialTables) {
   ASSERT_TRUE(LoadTrace("android_sched_and_ps.pb").ok());
 
