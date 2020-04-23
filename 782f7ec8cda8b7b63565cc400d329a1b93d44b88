@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c356dd27_b141dede",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-23T15:11:47Z",
+      "side": 1,
+      "message": "nit: how about \"processor: Migrate more TrackEvent arguments to reflection-based parsing\" or something like that, to give a bit more context (e.g. for when folks see this patch in the blamelist of the autoroller)\n\nmind referencing a bug as well?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "782f7ec8cda8b7b63565cc400d329a1b93d44b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0878806_8cc7f051",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-23T15:11:47Z",
+      "side": 1,
+      "message": "you can probably remove some of these includes now as well 😊",
+      "range": {
+        "startLine": 42,
+        "startChar": 44,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "782f7ec8cda8b7b63565cc400d329a1b93d44b88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

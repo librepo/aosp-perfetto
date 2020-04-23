@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f28fd547_8603748c",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-23T15:11:47Z",
+      "side": 0,
+      "message": "let\u0027s remove all these keys from the parser too.",
+      "range": {
+        "startLine": 1099,
+        "startChar": 32,
+        "endLine": 1099,
+        "endChar": 69
+      },
+      "revId": "01d51c49106c72523450a83127fa0f735bf1f834",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
