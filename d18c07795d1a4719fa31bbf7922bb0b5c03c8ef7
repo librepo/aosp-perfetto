@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "030829b0_b413944a",
+        "filename": "src/trace_processor/metrics/chrome/chrome_processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-04-27T12:36:00Z",
+      "side": 1,
+      "message": "Most of these could be replaced with com%chrome% which might be easier to read.\n\nAlso I think unless you do com%chrome you might be missing renderers and other sandboxed processes though I\u0027m having a hard time remembering what they are called so maybe not.",
+      "parentUuid": "25a97c13_65db7f4a",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "d18c07795d1a4719fa31bbf7922bb0b5c03c8ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c0f2423_bfbfdda8",
         "filename": "src/trace_processor/metrics/chrome/chrome_processes.sql",
         "patchSetId": 2
