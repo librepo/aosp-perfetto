@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fb28e70d_e4b79816",
+        "filename": "src/trace_processor/metrics/chrome/chrome_processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-27T13:34:22Z",
+      "side": 1,
+      "message": "Ack, added matching for ChromeProcessDescriptor names too. I\u0027ve kept the package names fully expanded to avoid accidentally matching other apps that have those strings in their package names.",
+      "parentUuid": "030829b0_b413944a",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "d18c07795d1a4719fa31bbf7922bb0b5c03c8ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c0f2423_bfbfdda8",
         "filename": "src/trace_processor/metrics/chrome/chrome_processes.sql",
         "patchSetId": 2
@@ -92,6 +116,30 @@
       "revId": "d18c07795d1a4719fa31bbf7922bb0b5c03c8ef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a735c3f8_3f2bb1d5",
+        "filename": "src/trace_processor/metrics/chrome/chrome_processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-04-27T13:34:22Z",
+      "side": 1,
+      "message": "I think this comes from chrome_public.",
+      "parentUuid": "6c0f2423_bfbfdda8",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "d18c07795d1a4719fa31bbf7922bb0b5c03c8ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
