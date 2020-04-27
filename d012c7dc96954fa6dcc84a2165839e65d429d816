@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e1cc2a7_3adcf733",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-27T11:09:41Z",
+      "side": 1,
+      "message": "indeed, removed.",
+      "parentUuid": "a2af8ea5_ac77c244",
+      "range": {
+        "startLine": 491,
+        "startChar": 14,
+        "endLine": 492,
+        "endChar": 32
+      },
+      "revId": "d012c7dc96954fa6dcc84a2165839e65d429d816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fca7053_64a54802",
         "filename": "src/trace_processor/trace_database_integrationtest.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d012c7dc96954fa6dcc84a2165839e65d429d816",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9fd2b1a_d11a7c10",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-27T11:09:41Z",
+      "side": 1,
+      "message": "The repro trace from the fuzzer is \"bad\". It hits DCHECKs in various places (don\u0027t ask me where exactly :)), but in release builds apparently causes a stack overflow, too.",
+      "parentUuid": "9fca7053_64a54802",
+      "range": {
+        "startLine": 226,
+        "startChar": 56,
+        "endLine": 227,
+        "endChar": 56
+      },
+      "revId": "d012c7dc96954fa6dcc84a2165839e65d429d816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
