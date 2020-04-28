@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f28720e6_5df82786",
+        "filename": "tools/trace_processor",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-04-28T14:37:17Z",
+      "side": 1,
+      "message": "This is third-party and we shouldn\u0027t use it. I propose just using\n\ntry:\n...\nexcept ImportError:\n...\n\ninstead.",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "53b3effad76e0671088084c6313d1227fcbf7184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
