@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a05d5861_e00e79b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-28T10:35:58Z",
+      "side": 1,
+      "message": "I am a bit confused, can you reword/expand  the  commit message?\nThe title says \"Support clang\" but the variable and this comment say \"gcc\".\nI understand that --gcc-toolchain it\u0027s (confusingly) an argument you pass to clang, but that will be not obvious to 99% of the peoplp so plz make it a bit more clear in the description for future people stubmling on this CL\n\n\nGiven that there are no bugs attached would be nice to understand what you are trying to achieve, what you are trying to do, what didn\u0027t work and the rationale behind this CL.\n\nAlso please add a Test: line that shows how did you test it (which cmdline did you run?) Otherwise people in the future will have no way to tell how did you try this out and repro.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "3cca1ba5185b277f8fcde1136661692b10894edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe22f20c_2b06a088",
+        "filename": "gn/standalone/libc++/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-28T10:35:58Z",
+      "side": 1,
+      "message": "1) The comment above seems to suggest we tried that and caused problems with some version og clang. Do you have a good intuition on what\u0027s the minimum version of clang required for this?\n\n2) If we do this, then the comment above seems to go, otherwise the resulting code would be quite confusing, i.e:\n```\n# We don\u0027t do X because ...\nDo X\n```\n\n3) From the comment above my take is that if we use nostdlib then the libs section below seems unnecessary",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "3cca1ba5185b277f8fcde1136661692b10894edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
