@@ -362,6 +362,7 @@ TrackId TrackTracker::ResolveDescriptorTrack(
     }
 
     descendent_uuids->pop_back();
+    descendent_uuids = nullptr;
   }
 
   if (reservation.tid) {
