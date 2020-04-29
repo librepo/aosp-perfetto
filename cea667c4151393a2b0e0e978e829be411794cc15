@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2f22c6d_303454c2",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-29T19:48:07Z",
+      "side": 1,
+      "message": "rfind really but if this is the only comment in the CL ignore it.\n(if a thread names itself \u0027(meh) 1\u0027 then stat will be\" ((meh) 1) 42 43\"",
+      "range": {
+        "startLine": 578,
+        "startChar": 25,
+        "endLine": 578,
+        "endChar": 29
+      },
+      "revId": "cea667c4151393a2b0e0e978e829be411794cc15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bceb300_cb530f53",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-29T19:48:07Z",
+      "side": 1,
+      "message": "not sure I follow this logic?",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 16
+      },
+      "revId": "cea667c4151393a2b0e0e978e829be411794cc15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31fb3ad_77a4f68a",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-29T19:48:07Z",
+      "side": 1,
+      "message": "I\u0027d just make the constants as \n.. \u003d 13 - 2;   // Make upp for kStatCommPrefixTokens \n.. \u003d 13 - 2;\n\ninstead of propagating the subtraction everywhere.\nBut not a big deal anyways.",
+      "range": {
+        "startLine": 595,
+        "startChar": 26,
+        "endLine": 595,
+        "endChar": 66
+      },
+      "revId": "cea667c4151393a2b0e0e978e829be411794cc15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
