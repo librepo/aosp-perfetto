@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d081f48_bb5faedd",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-29T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a08c0d28_4692c4bc",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "30558568324d3f15240f36c77dc40d27adce4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0239b0c3_2ce21f3a",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "30558568324d3f15240f36c77dc40d27adce4333",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f7c21aa_2450640e",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-29T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0239b0c3_2ce21f3a",
+      "revId": "30558568324d3f15240f36c77dc40d27adce4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "36806df9_fe9c5c2c",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-29T17:21:10Z",
+      "side": 1,
+      "message": "How about this? Strip the prefix including comm, that will make field indices offset by 2. If there are more ) after stripping, let\u0027s just scan the threads.",
+      "parentUuid": "0106b477_d32fb235",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 576,
+        "endChar": 49
+      },
+      "revId": "30558568324d3f15240f36c77dc40d27adce4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a37cc334_aaa5af6a",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "30558568324d3f15240f36c77dc40d27adce4333",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1825e41_752af6c4",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-29T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37cc334_aaa5af6a",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 70
+      },
+      "revId": "30558568324d3f15240f36c77dc40d27adce4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
