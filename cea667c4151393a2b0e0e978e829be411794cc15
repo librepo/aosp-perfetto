@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3debdadf_7dec980f",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-29T20:05:23Z",
+      "side": 1,
+      "message": "Done, rfind sounds easier.",
+      "parentUuid": "c2f22c6d_303454c2",
+      "range": {
+        "startLine": 578,
+        "startChar": 25,
+        "endLine": 578,
+        "endChar": 29
+      },
+      "revId": "cea667c4151393a2b0e0e978e829be411794cc15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bceb300_cb530f53",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ea5bd122_bbe44fa9",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-29T20:05:23Z",
+      "side": 1,
+      "message": "The idea was to go give trying to get the cpu time if there are too many \")\". With rfind it is not needed.",
+      "parentUuid": "9bceb300_cb530f53",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 16
+      },
+      "revId": "cea667c4151393a2b0e0e978e829be411794cc15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c31fb3ad_77a4f68a",
         "filename": "src/traced/probes/ps/process_stats_data_source.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "cea667c4151393a2b0e0e978e829be411794cc15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ae9b99_5a3ef6ea",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-04-29T20:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31fb3ad_77a4f68a",
+      "range": {
+        "startLine": 595,
+        "startChar": 26,
+        "endLine": 595,
+        "endChar": 66
+      },
+      "revId": "cea667c4151393a2b0e0e978e829be411794cc15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
