@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a08c0d28_4692c4bc",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-29T16:20:21Z",
+      "side": 1,
+      "message": "These global constants are used only in one place. Plz move them in the function where they are used. Keeping it here hurt readability as I need to jump up and down for no reason while reading the code. kThreadTimeInStateCacheSize is different as it\u0027s a compile-time knob and it seems to be a common pattern that all the knobs are in the top of the file.\nThese indexes are not knobs instead, they are just the way the kernel works.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "30558568324d3f15240f36c77dc40d27adce4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0239b0c3_2ce21f3a",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-29T16:20:21Z",
+      "side": 1,
+      "message": "add a small comment to explain the rationale, something like \"If the total process cpu time has not changed, there is no point trying to parse the all time_in_state file. We use this as a fastpath check\"",
+      "revId": "30558568324d3f15240f36c77dc40d27adce4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0106b477_d32fb235",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-29T16:20:21Z",
+      "side": 1,
+      "message": "so this is a bit subtle. If the comm contains a space, the math here will be wrong.\nIMHO the safest approach is to find the last \u0027)\u0027 within the first 32 chars and count from there",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 576,
+        "endChar": 49
+      },
+      "revId": "30558568324d3f15240f36c77dc40d27adce4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37cc334_aaa5af6a",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-04-29T16:20:21Z",
+      "side": 1,
+      "message": "plz add a \nDCHECK(process_stats_cache_.size() \u003d\u003d process_stats_cache_);",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 70
+      },
+      "revId": "30558568324d3f15240f36c77dc40d27adce4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
