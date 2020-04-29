@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3e5781c_8b21fb28",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-04-29T13:58:09Z",
+      "side": 1,
+      "message": "we should do something with the return value of this, maybe use log_errors() around this?",
+      "range": {
+        "startLine": 843,
+        "startChar": 28,
+        "endLine": 843,
+        "endChar": 58
+      },
+      "revId": "ecc5bf291e23f94e1f55c0d462a78d912d80a999",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
