@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2062f6a1_cd4a4a0d",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-04-29T00:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e838f5_73d524ea",
+      "range": {
+        "startLine": 846,
+        "startChar": 6,
+        "endLine": 848,
+        "endChar": 59
+      },
+      "revId": "7553246cd4e80b5782c48df3f7d38da6151bd6f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fed1842_e7937576",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e02d9f76_d6432db9",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-04-29T00:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fed1842_e7937576",
+      "range": {
+        "startLine": 850,
+        "startChar": 41,
+        "endLine": 850,
+        "endChar": 45
+      },
+      "revId": "7553246cd4e80b5782c48df3f7d38da6151bd6f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "805f113a_6751c2fb",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "7553246cd4e80b5782c48df3f7d38da6151bd6f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f56c0da1_b49ced60",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-04-29T00:34:36Z",
+      "side": 1,
+      "message": "Yup, sounds good, I\u0027ve changed the code correspondingly",
+      "parentUuid": "805f113a_6751c2fb",
+      "revId": "7553246cd4e80b5782c48df3f7d38da6151bd6f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "7553246cd4e80b5782c48df3f7d38da6151bd6f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba81ce80_cf22b171",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-04-29T00:34:36Z",
+      "side": 1,
+      "message": "I was thinking with replacing this array with a predicate; added a comment about that",
+      "parentUuid": "d46f7a1a_f9046d9b",
+      "range": {
+        "startLine": 39,
+        "startChar": 70,
+        "endLine": 39,
+        "endChar": 71
+      },
+      "revId": "7553246cd4e80b5782c48df3f7d38da6151bd6f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
