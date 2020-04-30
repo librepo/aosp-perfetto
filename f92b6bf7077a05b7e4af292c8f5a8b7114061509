@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bd04b08_6b9d9ce0",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-04-30T17:53:45Z",
+      "side": 1,
+      "message": "@ Lalit: will this ts have any unwanted repercussions?",
+      "range": {
+        "startLine": 249,
+        "startChar": 38,
+        "endLine": 249,
+        "endChar": 41
+      },
+      "revId": "f92b6bf7077a05b7e4af292c8f5a8b7114061509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
