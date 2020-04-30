@@ -22,6 +22,7 @@
 
 #include <errno.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <sys/types.h>
@@ -54,6 +55,19 @@ constexpr pid_t kInvalidPid = static_cast<pid_t>(-1);
 #endif
 
 constexpr size_t kPageSize = 4096;
+
+// This value for SharedMemoryArbiter's batch_commits_duration_ms was
+// determined by load testing, using the script at
+// https://chromium-review.googlesource.com/c/chromium/src/+/1835498. The
+// effects of various delays on the overhead of tracing in Chrome
+// can be seen at https://screenshot.googleplex.com/KgsJshNCFKq. See commit
+// 2fc0474d9 and crbug.com/1029298 for more context.
+//
+// Note that since this value is non-zero, it could lead to loss of batched
+// data at the end of a tracing session The producer should enable
+// asynchronous stopping of datasources and should flush the accummulated
+// commits while a datasource is being stopped.
+constexpr uint32_t kShmArbiterBatchCommitDurationMs = 1000;
 
 template <typename T>
 constexpr size_t ArraySize(const T& array) {

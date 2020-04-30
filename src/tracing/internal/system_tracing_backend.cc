@@ -18,6 +18,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 #include "perfetto/ext/tracing/ipc/producer_ipc_client.h"
@@ -42,6 +43,9 @@ std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
       TracingService::ProducerSMBScrapingMode::kEnabled,
       args.shmem_size_hint_bytes, args.shmem_page_size_hint_bytes);
   PERFETTO_CHECK(endpoint);
+  PERFETTO_CHECK(endpoint->MaybeSharedMemoryArbiter());
+  endpoint->MaybeSharedMemoryArbiter()->SetBatchCommitsDuration(
+      perfetto::base::kShmArbiterBatchCommitDurationMs);
   return endpoint;
 }
 
