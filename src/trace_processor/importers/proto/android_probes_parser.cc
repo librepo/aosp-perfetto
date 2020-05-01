@@ -247,6 +247,7 @@ void AndroidProbesParser::ParseInitialDisplayState(int64_t ts,
 
   TrackId track =
       context_->track_tracker->InternGlobalCounterTrack(screen_state_id_);
+
   context_->event_tracker->PushCounter(ts, state.display_state(), track);
 }
 
