@@ -70,6 +70,30 @@
       "revId": "f92b6bf7077a05b7e4af292c8f5a8b7114061509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447814f6_700bb9d5",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-01T10:48:12Z",
+      "side": 1,
+      "message": "Isn\u0027t that packet timestamp effectively the start of the trace? (with some little delay?)\n\nThere is no such thing as the \"start of the trace\" because the start of the trace is computed as the min(timestamp) across all events.\nAnd if you put 0 then the \"start of the trace\" becomes the midnight of 1970.\n\n\n(In reality we take the timestamp when we start recording the trace but... because time is a hard concept and tracing is asynchronous, it\u0027s not unlikely to get events before that point. We tried to make in a bunch of occasions the argument of hiding the data before that point in time, and consider that the \"start of the trace\" but hiding data makes people too uncomfortable)",
+      "parentUuid": "38d42cfe_c1c2f54b",
+      "range": {
+        "startLine": 249,
+        "startChar": 38,
+        "endLine": 249,
+        "endChar": 41
+      },
+      "revId": "f92b6bf7077a05b7e4af292c8f5a8b7114061509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
