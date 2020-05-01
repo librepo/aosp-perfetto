@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2105740_e0a8fb67",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-01T22:45:04Z",
+      "side": 1,
+      "message": "Starting a slice here when we see the DEQUEUE event. DEQUEUE to QUEUE is going to be a slice, so will end this slice when the corresponding QUEUE is parsed for the same buffer id.\n\nThe track name that I\u0027m using here is the buffer id as well. The plan is to create tracks for every buffer id and fill those tracks with slices named \"APP\", \"GPU\", \"SF\" and then later merge them using the experimental_slice_layout query.",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 52
+      },
+      "revId": "92d8f246d2b7d741098d0b780219e08e6a1847f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946d0503_f6de16aa",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-01T22:45:04Z",
+      "side": 1,
+      "message": "Ending the slice that we started for the DEQUEUE event.",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 42
+      },
+      "revId": "92d8f246d2b7d741098d0b780219e08e6a1847f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f25b0d_65a9933b",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-01T22:45:04Z",
+      "side": 1,
+      "message": "QUEUE to ACQUIRE is going to form the \"GPU\" slice.",
+      "range": {
+        "startLine": 540,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 52
+      },
+      "revId": "92d8f246d2b7d741098d0b780219e08e6a1847f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c88c5a7_ed1d2f24",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-01T22:45:04Z",
+      "side": 1,
+      "message": "Ending slice started from QUEUE",
+      "range": {
+        "startLine": 550,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 40
+      },
+      "revId": "92d8f246d2b7d741098d0b780219e08e6a1847f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4211da8_7e6ee19e",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-01T22:45:04Z",
+      "side": 1,
+      "message": "LATCH to PRESENT is going to form the \"SF\" slice. Starting it here.",
+      "range": {
+        "startLine": 566,
+        "startChar": 4,
+        "endLine": 571,
+        "endChar": 52
+      },
+      "revId": "92d8f246d2b7d741098d0b780219e08e6a1847f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6cb48e9_e3779794",
+        "filename": "src/trace_processor/importers/proto/graphics_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-01T22:45:04Z",
+      "side": 1,
+      "message": "Ending the slice started from LATCH.",
+      "range": {
+        "startLine": 576,
+        "startChar": 6,
+        "endLine": 577,
+        "endChar": 40
+      },
+      "revId": "92d8f246d2b7d741098d0b780219e08e6a1847f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
