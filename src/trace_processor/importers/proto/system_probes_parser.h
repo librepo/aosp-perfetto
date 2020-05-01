@@ -58,6 +58,7 @@ class SystemProbesParser {
   const StringId cpu_times_irq_ns_id_;
   const StringId cpu_times_softirq_ns_id_;
   const StringId oom_score_adj_id_;
+  const StringId time_in_state_id_;
   std::vector<StringId> meminfo_strs_id_;
   std::vector<StringId> vmstat_strs_id_;
 
@@ -69,8 +70,9 @@ class SystemProbesParser {
 
   uint64_t ms_per_tick_ = 0;
 
-  // Maps CPU frequency indices to CPU strings.
-  std::vector<StringId> thread_time_in_state_cpu_str_ids_;
+  // Maps CPU frequency indices to CPU and frequency strings.
+  std::vector<uint32_t> thread_time_in_state_cpus_;
+  std::vector<StringId> thread_time_in_state_cpu_freq_ids_;
 };
 }  // namespace trace_processor
 }  // namespace perfetto
