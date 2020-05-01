@@ -111,6 +111,22 @@ class GraphicsEventParser {
   // Map of buffer ID -> (Map of GraphicsFrameEvent -> ts of that event)
   std::unordered_map<uint32_t, std::unordered_map<uint64_t, int64_t>>
       graphics_frame_stats_map_;
+  std::unordered_map<uint32_t, TrackId> dequeueMap;
+  std::unordered_map<uint32_t, TrackId> queueMap;
+  //std::unordered_map<uint32_t, TrackId> acquireMap;
+  std::unordered_map<uint32_t, TrackId> latchMap;
+  StringId appEventNameId;
+  StringId gpuEventNameId;
+  StringId sfEventNameId;
+  char appEventBuffer[4096];
+  char gpuEventBuffer[4096];
+  char sfEventBuffer[4096];
+  base::StringWriter appEventName;
+  base::StringWriter gpuEventName;
+  base::StringWriter sfEventName;
+  TrackId appTrackId;
+  TrackId gpuTrackId;
+  TrackId sfTrackId;
   // For VulkanMemoryEvent
   std::unordered_map<VulkanMemoryEvent::AllocationScope,
                      int64_t /*counter_value*/,
