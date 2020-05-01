@@ -130,6 +130,9 @@ GraphicsEventParser::GraphicsEventParser(TraceProcessorContext* context)
                                 base::ArraySize(present_frame_layer_buffer_)),
       present_frame_numbers_(present_frame_numbers_buffer_,
                              base::ArraySize(present_frame_numbers_buffer_)),
+      appEventName(appEventBuffer, base::ArraySize(appEventBuffer)),
+      gpuEventName(gpuEventBuffer, base::ArraySize(gpuEventBuffer)),
+      sfEventName(sfEventBuffer, base::ArraySize(sfEventBuffer)),
       gpu_log_track_name_id_(context_->storage->InternString("GPU Log")),
       gpu_log_scope_id_(context_->storage->InternString("gpu_log")),
       tag_id_(context_->storage->InternString("tag")),
@@ -499,6 +502,81 @@ void GraphicsEventParser::ParseGraphicsFrameEvent(int64_t timestamp,
     context_->slice_tracker->ScopedFrameEvent(row);
   }
 
+  if (event.type() == GraphicsFrameEvent::DEQUEUE) {
+    appEventName.reset();
+    appEventName.AppendUnsignedInt(buffer_id);
+    appEventNameId = context_->storage->InternString(appEventName.GetStringView());
+
+    const StringId appTrackNameId = appEventNameId;
+          //context_->storage->InternString("App");
+    tables::GpuTrackTable::Row appTrack(appTrackNameId);
+    appTrack.scope = graphics_event_scope_id_;
+    appTrackId = context_->track_tracker->InternGpuTrack(appTrack);
+
+    tables::GraphicsFrameSliceTable::Row slice;
+    slice.ts = timestamp;
+    slice.track_id = appTrackId;
+    slice.name = context_->storage->InternString("APP");
+        //appEventNameId;
+    context_->slice_tracker->BeginFrameEvent(slice);
+    dequeueMap[buffer_id] = appTrackId;
+  } else if (event.type() == GraphicsFrameEvent::QUEUE) {
+    auto dequeueTime = dequeueMap.find(buffer_id);
+    if (dequeueTime != dequeueMap.end()) {
+      /*const auto opt_slice_id = */context_->slice_tracker->EndFrameEvent(
+          timestamp, dequeueTime->second);
+    }
+
+    gpuEventName.reset();
+    gpuEventName.AppendUnsignedInt(buffer_id);
+    gpuEventNameId = context_->storage->InternString(gpuEventName.GetStringView());
+
+    const StringId gpuTrackNameId = gpuEventNameId;
+          //context_->storage->InternString("GPU");
+    tables::GpuTrackTable::Row gpuTrack(gpuTrackNameId);
+    gpuTrack.scope = graphics_event_scope_id_;
+    gpuTrackId = context_->track_tracker->InternGpuTrack(gpuTrack);
+
+    tables::GraphicsFrameSliceTable::Row slice;
+    slice.ts = timestamp;
+    slice.track_id = gpuTrackId;
+    slice.name = context_->storage->InternString("GPU");
+        //gpuEventNameId;
+    context_->slice_tracker->BeginFrameEvent(slice);
+    queueMap[buffer_id] = gpuTrackId;
+  } else if (event.type() == GraphicsFrameEvent::ACQUIRE_FENCE) {
+    auto queueTime = queueMap.find(buffer_id);
+    if (queueTime != queueMap.end()) {
+      /*const auto opt_slice_id = */context_->slice_tracker->EndFrameEvent(
+          timestamp, queueTime->second);
+    }
+
+    //acquireMap[buffer_id] = timestamp;
+  } else if (event.type() == GraphicsFrameEvent::LATCH) {
+    sfEventName.reset();
+    sfEventName.AppendUnsignedInt(buffer_id);
+    sfEventNameId = context_->storage->InternString(sfEventName.GetStringView());
+
+    const StringId sfTrackNameId = sfEventNameId;
+          //context_->storage->InternString("SF");
+    tables::GpuTrackTable::Row sfTrack(sfTrackNameId);
+    sfTrack.scope = graphics_event_scope_id_;
+    sfTrackId = context_->track_tracker->InternGpuTrack(sfTrack);
+
+    tables::GraphicsFrameSliceTable::Row slice;
+    slice.ts = timestamp;
+    slice.track_id = sfTrackId;
+    slice.name = context_->storage->InternString("SF");
+        //sfEventNameId;
+    context_->slice_tracker->BeginFrameEvent(slice);
+    latchMap[buffer_id] = sfTrackId;
+  } else if (event.type() == GraphicsFrameEvent::PRESENT_FENCE) {
+    auto latchTime = latchMap.find(buffer_id);
+    if (latchTime != latchMap.end()) {
+      /*const auto opt_slice_id = */context_->slice_tracker->EndFrameEvent(
+          timestamp, latchTime->second);
+    }
+  }
   /* Displayed Frame track */
   if (event.type() == GraphicsFrameEvent::PRESENT_FENCE) {
     // Insert the frame stats for the buffer that was presented
