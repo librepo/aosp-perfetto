@@ -46,6 +46,30 @@
       "revId": "f92b6bf7077a05b7e4af292c8f5a8b7114061509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d42cfe_c1c2f54b",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-05-01T09:49:35Z",
+      "side": 1,
+      "message": "So my concern was that the initial state should really describe the state at the start of the trace, rather than the timestamp of when that packet happened to be generated (which could be some nanos later) so that any sums we do later add up.\n\nI\u0027ve changed it to the packet timestamp but is there a better way to say \"the start of the trace\"?",
+      "parentUuid": "66f55424_a8c88781",
+      "range": {
+        "startLine": 249,
+        "startChar": 38,
+        "endLine": 249,
+        "endChar": 41
+      },
+      "revId": "f92b6bf7077a05b7e4af292c8f5a8b7114061509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
