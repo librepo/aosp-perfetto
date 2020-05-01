@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1389247f_ae9edece",
+        "filename": "src/trace_processor/metrics/android/hsc_startups.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1073883
+      },
+      "writtenOn": "2020-05-01T00:51:00Z",
+      "side": 1,
+      "message": "can you change it to camera?",
+      "range": {
+        "startLine": 70,
+        "startChar": 59,
+        "endLine": 70,
+        "endChar": 68
+      },
+      "revId": "248f310e5444b94756a2392699d7d4809128318a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67c051e_4bd7e8a4",
+        "filename": "src/trace_processor/metrics/android/hsc_startups.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1073883
+      },
+      "writtenOn": "2020-05-01T00:51:00Z",
+      "side": 1,
+      "message": "might have collision with other chat apps?",
+      "range": {
+        "startLine": 197,
+        "startChar": 61,
+        "endLine": 197,
+        "endChar": 65
+      },
+      "revId": "248f310e5444b94756a2392699d7d4809128318a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
