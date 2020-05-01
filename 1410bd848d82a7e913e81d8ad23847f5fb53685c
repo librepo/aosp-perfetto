@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdddbe65_e21fe6f0",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-01T11:00:08Z",
+      "side": 1,
+      "message": "I\u0027d explicitly add hsc_based_startup_times.ts_total to make it more explicit.",
+      "range": {
+        "startLine": 225,
+        "startChar": 22,
+        "endLine": 225,
+        "endChar": 30
+      },
+      "revId": "1410bd848d82a7e913e81d8ad23847f5fb53685c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff6d068_4b4e93a4",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-01T11:00:08Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 226,
+        "startChar": 22,
+        "endLine": 226,
+        "endChar": 30
+      },
+      "revId": "1410bd848d82a7e913e81d8ad23847f5fb53685c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
