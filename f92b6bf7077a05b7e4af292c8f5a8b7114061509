@@ -94,6 +94,30 @@
       "revId": "f92b6bf7077a05b7e4af292c8f5a8b7114061509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274e9a75_b727aa05",
+        "filename": "src/trace_processor/importers/proto/android_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-05-01T10:52:58Z",
+      "side": 1,
+      "message": "Ah, OK thanks. In that case I think the latest patchset does the right thing.",
+      "parentUuid": "447814f6_700bb9d5",
+      "range": {
+        "startLine": 249,
+        "startChar": 38,
+        "endLine": 249,
+        "endChar": 41
+      },
+      "revId": "f92b6bf7077a05b7e4af292c8f5a8b7114061509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
