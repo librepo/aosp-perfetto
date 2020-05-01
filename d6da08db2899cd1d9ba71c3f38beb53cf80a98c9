@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c27bf434_9ac90fd4",
+        "filename": "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-01T14:27:59Z",
+      "side": 1,
+      "message": "I\u0027d just call Tick(GetWeakPtr()) here, so that you post only from one place.\nIN theory the first tick will be misaligned because you don\u0027t do the % here. Not a huge deal but can cause some curious headaches when looking at the traces in some months after we forget about this.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "d6da08db2899cd1d9ba71c3f38beb53cf80a98c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e9be7c5_591d48fe",
+        "filename": "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-01T14:27:59Z",
+      "side": 1,
+      "message": "here I\u0027d do:\n1.  Make this a non-static method\n\n2. Make this void InitialDisplayStateDataSource::Tick()\n{\n\nif (poll_period_ms_) {\n  auto weak_this \u003d ...;\n  PostDelayedTask(... [weak_this] { if (weak_this) weak_this-\u003eTick(); } )\n}\n\n// Do the actual WriteState stuff\n\n}\n\nso you can handle everything in a function and there are less hops to follow when reading the code",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 11
+      },
+      "revId": "d6da08db2899cd1d9ba71c3f38beb53cf80a98c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65fdc888_7928e842",
+        "filename": "src/traced/probes/initial_display_state/initial_display_state_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-01T14:27:59Z",
+      "side": 1,
+      "message": "small nit: move down (under private: even). Right not these are getting in between the two virtual methods that override the ProbesDataSource interface",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "d6da08db2899cd1d9ba71c3f38beb53cf80a98c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
