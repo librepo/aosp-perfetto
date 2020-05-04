@@ -22,6 +22,30 @@
       "revId": "dc964839a130873c063847eda1e561f43e039349",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d16e12e_b458c899",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-05-04T11:39:28Z",
+      "side": 1,
+      "message": "Discussed offline and changed to instants.",
+      "parentUuid": "32d9d4ad_80b566b5",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 72
+      },
+      "revId": "dc964839a130873c063847eda1e561f43e039349",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
