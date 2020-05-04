@@ -55,7 +55,8 @@ class ProcessSchedulingTrackController extends TrackController<Config, Data> {
       await this.query(`create virtual table ${this.tableName('span')}
               using span_join(${this.tableName('process')} PARTITIONED utid,
                               ${this.tableName('window')});`);
-      this.maxCpu = Math.max(...await this.engine.getCpus()) + 1;
+      const cpus = await this.engine.getCpus();
+      this.maxCpu = cpus.length > 0 ? Math.max(...cpus) + 1 : 0;
       this.setup = true;
     }
 

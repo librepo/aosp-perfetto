@@ -292,8 +292,12 @@ export class FrontendLocalState {
   }, 50);
 
   private updateLocalTime(ts: TimeSpan) {
-    const startSec = Math.max(ts.start, globals.state.traceTime.startSec);
-    const endSec = Math.min(ts.end, globals.state.traceTime.endSec);
+    const startSec = Math.min(
+        Math.max(ts.start, globals.state.traceTime.startSec),
+        globals.state.traceTime.endSec);
+    const endSec = Math.max(
+        Math.min(ts.end, globals.state.traceTime.endSec),
+        globals.state.traceTime.startSec);
     this.visibleWindowTime = new TimeSpan(startSec, endSec);
     this.timeScale.setTimeBounds(this.visibleWindowTime);
     this.updateResolution(this.timeScale.startPx, this.timeScale.endPx);
