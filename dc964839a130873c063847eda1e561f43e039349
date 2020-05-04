@@ -46,6 +46,30 @@
       "revId": "dc964839a130873c063847eda1e561f43e039349",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7e51aa7_7127bd2f",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-05-04T13:29:34Z",
+      "side": 1,
+      "message": "Changed to slices with dur \u003d 0.",
+      "parentUuid": "9d16e12e_b458c899",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 72
+      },
+      "revId": "dc964839a130873c063847eda1e561f43e039349",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
