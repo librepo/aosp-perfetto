@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a0d1faa_e48f3a63",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-04T13:32:23Z",
+      "side": 1,
+      "message": "Should we instead do this for all the producers in TracingMuxerImpl::Initialize? Otherwise this patch is missing the in-process backend.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "0b7b3fff5435538c1d43ad534a5ebbf0879f49b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e121f73c_5284b447",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-04T13:32:23Z",
+      "side": 1,
+      "message": "lower-case \"The\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 42,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "0b7b3fff5435538c1d43ad534a5ebbf0879f49b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c536d233_3548b92c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-04T13:32:23Z",
+      "side": 1,
+      "message": "Who is this comment aimed at? The internal muxer producers already do this, so maybe this should be reworded to state this as a fact rather than advice?",
+      "range": {
+        "startLine": 103,
+        "startChar": 46,
+        "endLine": 103,
+        "endChar": 54
+      },
+      "revId": "0b7b3fff5435538c1d43ad534a5ebbf0879f49b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
