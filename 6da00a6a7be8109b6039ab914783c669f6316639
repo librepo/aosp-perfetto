@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39172da3_b0e29a0b",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-04T08:30:04Z",
+      "side": 1,
+      "message": "nit: this could be Math.max(...cpus, -1)",
+      "range": {
+        "startLine": 147,
+        "startChar": 19,
+        "endLine": 147,
+        "endChar": 59
+      },
+      "revId": "6da00a6a7be8109b6039ab914783c669f6316639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
