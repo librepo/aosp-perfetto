@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32d9d4ad_80b566b5",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-04T10:22:09Z",
+      "side": 1,
+      "message": "This should go in the slice table not the raw table. Putting it in the raw table will mess up a lot of other things (JSON export, ftrace export etc.)",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 72
+      },
+      "revId": "dc964839a130873c063847eda1e561f43e039349",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
