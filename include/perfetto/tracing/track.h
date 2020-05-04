@@ -82,7 +82,8 @@ struct PERFETTO_EXPORT Track {
       : uuid(id ^ parent.uuid), parent_uuid(parent.uuid) {}
 
   explicit operator bool() const { return uuid; }
-  void Serialize(protos::pbzero::TrackDescriptor*) const;
+  protos::pbzero::TrackDescriptor* Serialize(
+      protos::pbzero::TrackDescriptor*) const;
 
   // Construct a global track with identifier |id|.
   //
@@ -113,7 +114,8 @@ struct PERFETTO_EXPORT ProcessTrack : public Track {
 
   static ProcessTrack Current() { return ProcessTrack(); }
 
-  void Serialize(protos::pbzero::TrackDescriptor*) const;
+  protos::pbzero::ProcessDescriptor* Serialize(
+      protos::pbzero::TrackDescriptor*) const;
 
  private:
   ProcessTrack() : Track(MakeProcessTrack()), pid(base::GetProcessId()) {}
@@ -132,7 +134,8 @@ struct PERFETTO_EXPORT ThreadTrack : public Track {
     return ThreadTrack(tid_);
   }
 
-  void Serialize(protos::pbzero::TrackDescriptor*) const;
+  protos::pbzero::ThreadDescriptor* Serialize(
+      protos::pbzero::TrackDescriptor*) const;
 
  private:
   explicit ThreadTrack(base::PlatformThreadId tid_)
@@ -167,13 +170,35 @@ class PERFETTO_EXPORT TrackRegistry {
 
   // Store metadata for |track| in the registry. |fill_function| is called
   // synchronously to record additional properties for the track.
-  template <typename TrackType>
-  void UpdateTrack(
-      const TrackType& track,
-      std::function<void(protos::pbzero::TrackDescriptor*)> fill_function) {
+  template <typename TrackType, typename TrackDescriptorType>
+  void UpdateTrack(const TrackType& track,
+                   std::function<void(TrackDescriptorType*)> fill_function) {
     UpdateTrackImpl(track, [&](protos::pbzero::TrackDescriptor* desc) {
-      track.Serialize(desc);
-      fill_function(desc);
+      // In the original API we always returned a TrackDescriptor proto, which
+      // made it difficult for users to write submessages such as
+      // ProcessDescriptor, because the library wrote them
+      // automatically. We now return the most specific descriptor type (e.g.,
+      // Process/Thread/TrackDescriptor) depending on the type of the track
+      // which is being serialized, but for backwards compatibility we also
+      // support returning a plain TrackDescriptor for all track types.
+
+      // To make the reinterpret_casts below safe, check that the callback
+      // descriptor parameter type matches |track|.
+      static_assert(std::is_same<TrackDescriptorType,
+                                 protos::pbzero::TrackDescriptor>::value ||
+                        std::is_same<TrackDescriptorType,
+                                     typename std::decay<decltype(
+                                         *track.Serialize(desc))>::type>::value,
+                    "Callback descriptor type must match track type");
+      if (std::is_same<TrackDescriptorType,
+                       protos::pbzero::TrackDescriptor>::value) {
+        // Backwards compatible path.
+        track.Serialize(desc);
+        fill_function(reinterpret_cast<TrackDescriptorType*>(desc));
+      } else {
+        fill_function(
+            reinterpret_cast<TrackDescriptorType*>(track.Serialize(desc)));
+      }
     });
   }
 
