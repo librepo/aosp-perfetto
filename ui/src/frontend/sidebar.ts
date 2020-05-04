@@ -135,6 +135,7 @@ const SECTIONS = [
     summary: 'Actions on the current trace',
     expanded: true,
     hideIfNoTraceLoaded: true,
+    appendOpenedTraceTitle: true,
     items: [
       {t: 'Show timeline', a: navigateViewer, i: 'line_style'},
       {
@@ -645,6 +646,40 @@ export class Sidebar implements m.ClassComponent {
         }
         vdomItems.push(
             m('li', m('a', attrs, m('i.material-icons', item.i), item.t)));
+      }
+      if (section.appendOpenedTraceTitle) {
+        const engines = Object.values(globals.state.engines);
+        if (engines.length === 1) {
+          let traceTitle = '';
+          switch (engines[0].source.type) {
+            case 'FILE':
+              // Split on both \ and / (because C:\Windows\paths\are\like\this).
+              traceTitle = engines[0].source.file.name.split(/[/\\]/).pop()!;
+              break;
+            case 'URL':
+              traceTitle = engines[0].source.url.split('/').pop()!;
+              break;
+            case 'ARRAY_BUFFER':
+              traceTitle = 'External trace';
+              break;
+            case 'HTTP_RPC':
+              traceTitle = 'External trace (RPC)';
+              break;
+            default:
+              break;
+          }
+          if (traceTitle !== '') {
+            vdomItems.unshift(
+                m('li',
+                  {
+                    onupdate: () => {
+                      // Update also the tab title this is updated.
+                      if (traceTitle) document.title = traceTitle;
+                    },
+                  },
+                  m('a.trace-file-name', traceTitle)));
+          }
+        }
       }
       vdomSections.push(
           m(`section${section.expanded ? '.expanded' : ''}`,
