@@ -22,6 +22,30 @@
       "revId": "9f78a0ea7a77431225ff4dee07f7e65d372fee31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69aec36_5b3830a8",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-04T20:55:58Z",
+      "side": 1,
+      "message": "Ooooh I thought onupdate was called only if a DOM update was performed (i.e. only in case of non-0 vdom diff).\nBut you are right, I just added a print and checked.\nAt this point the onupdate is useless. I changed the code and made it lazy (I don\u0027t trust browsers to be efficient when they cross the JS \u003c\u003e DOM boundary)",
+      "parentUuid": "448ce0e7_a5aefb08",
+      "range": {
+        "startLine": 676,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 66
+      },
+      "revId": "9f78a0ea7a77431225ff4dee07f7e65d372fee31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
