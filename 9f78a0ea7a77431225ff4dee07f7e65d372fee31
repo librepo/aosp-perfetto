@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "448ce0e7_a5aefb08",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-04T16:58:48Z",
+      "side": 1,
+      "message": "This will be called every dom frame, maybe it\u0027s fine though.",
+      "range": {
+        "startLine": 676,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 66
+      },
+      "revId": "9f78a0ea7a77431225ff4dee07f7e65d372fee31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
