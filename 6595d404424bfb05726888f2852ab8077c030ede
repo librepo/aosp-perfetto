@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d6683e8_87130c57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-05T14:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953c7a3d_8a743864",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "6595d404424bfb05726888f2852ab8077c030ede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f3ad3d3_dda6bce7",
         "filename": "docs/app-instrumentation.md",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8e59ca6d_9fcbae16",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-05T14:59:08Z",
+      "side": 1,
+      "message": "Oops, good catch.",
+      "parentUuid": "6f3ad3d3_dda6bce7",
+      "range": {
+        "startLine": 501,
+        "startChar": 6,
+        "endLine": 505,
+        "endChar": 3
+      },
+      "revId": "6595d404424bfb05726888f2852ab8077c030ede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af8740c1_a0b72af7",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "6595d404424bfb05726888f2852ab8077c030ede",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b397fb_9e437837",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-05T14:59:08Z",
+      "side": 1,
+      "message": "Definitely micro, but turns out adding this makes the end result slightly cleaner. Done.",
+      "parentUuid": "af8740c1_a0b72af7",
+      "range": {
+        "startLine": 415,
+        "startChar": 18,
+        "endLine": 415,
+        "endChar": 37
+      },
+      "revId": "6595d404424bfb05726888f2852ab8077c030ede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
