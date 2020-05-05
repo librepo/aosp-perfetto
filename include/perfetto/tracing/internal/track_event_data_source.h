@@ -413,11 +413,27 @@ class TrackEventDataSource
   }
 
   static void SetProcessDescriptor(
+      std::function<void(protos::pbzero::ProcessDescriptor*)> callback,
+      const ProcessTrack& track = ProcessTrack::Current()) {
+    SetTrackDescriptorImpl(std::move(track), std::move(callback));
+  }
+
+  static void SetThreadDescriptor(
+      std::function<void(protos::pbzero::ThreadDescriptor*)> callback,
+      const ThreadTrack& track = ThreadTrack::Current()) {
+    SetTrackDescriptorImpl(std::move(track), std::move(callback));
+  }
+
+  // DEPRECATED. Only kept for backwards compatibility. Use the version above
+  // which passes back a ProcessDescriptor proto.
+  static void SetProcessDescriptor(
       std::function<void(protos::pbzero::TrackDescriptor*)> callback,
       const ProcessTrack& track = ProcessTrack::Current()) {
     SetTrackDescriptorImpl(std::move(track), std::move(callback));
   }
 
+  // DEPRECATED. Only kept for backwards compatibility. Use the version above
+  // which passes back a ThreadDescriptor proto.
   static void SetThreadDescriptor(
       std::function<void(protos::pbzero::TrackDescriptor*)> callback,
       const ThreadTrack& track = ThreadTrack::Current()) {
@@ -525,12 +541,11 @@ class TrackEventDataSource
 
   // Records a track descriptor into the track descriptor registry and, if we
   // are tracing, also mirrors the descriptor into the trace.
-  template <typename TrackType>
+  template <typename TrackType, typename TrackDescriptorType>
   static void SetTrackDescriptorImpl(
       const TrackType& track,
-      std::function<void(protos::pbzero::TrackDescriptor*)> callback) {
-    TrackRegistry::Get()->UpdateTrack(
-        track, [&](protos::pbzero::TrackDescriptor* desc) { callback(desc); });
+      std::function<void(TrackDescriptorType*)> callback) {
+    TrackRegistry::Get()->UpdateTrack(track, std::move(callback));
     Base::template Trace([&](typename Base::TraceContext ctx) {
       TrackEventInternal::WriteTrackDescriptor(
           track, ctx.tls_inst_->trace_writer.get());

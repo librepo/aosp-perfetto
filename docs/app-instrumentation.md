@@ -505,6 +505,15 @@ perfetto::TrackEvent::SetTrackDescriptor(
 });
 ```
 
+Threads and processes can also be named in a similar way, e.g.:
+
+```C++
+perfetto::TrackEvent::SetProcessDescriptor(
+  [](perfetto::protos::pbzero::ProcessDescriptor* desc) {
+    desc->set_process_name("MyProcess");
+});
+```
+
 The metadata remains valid between tracing sessions. To free up data for a
 track, call EraseTrackDescriptor:
 

@@ -26,25 +26,31 @@ namespace perfetto {
 // static
 uint64_t Track::process_uuid;
 
-void Track::Serialize(protos::pbzero::TrackDescriptor* desc) const {
+protos::pbzero::TrackDescriptor* Track::Serialize(
+    protos::pbzero::TrackDescriptor* desc) const {
   desc->set_uuid(uuid);
   if (parent_uuid)
     desc->set_parent_uuid(parent_uuid);
+  return desc;
 }
 
-void ProcessTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
+protos::pbzero::ProcessDescriptor* ProcessTrack::Serialize(
+    protos::pbzero::TrackDescriptor* desc) const {
   Track::Serialize(desc);
   auto pd = desc->set_process();
   pd->set_pid(static_cast<int32_t>(pid));
   // TODO(skyostil): Record command line.
+  return pd;
 }
 
-void ThreadTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
+protos::pbzero::ThreadDescriptor* ThreadTrack::Serialize(
+    protos::pbzero::TrackDescriptor* desc) const {
   Track::Serialize(desc);
   auto td = desc->set_thread();
   td->set_pid(static_cast<int32_t>(pid));
   td->set_tid(static_cast<int32_t>(tid));
   // TODO(skyostil): Record thread name.
+  return td;
 }
 
 namespace internal {
