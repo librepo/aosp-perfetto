@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953c7a3d_8a743864",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-05T14:36:59Z",
+      "side": 1,
+      "message": "nit: duplicate \"track\"",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "6595d404424bfb05726888f2852ab8077c030ede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3ad3d3_dda6bce7",
+        "filename": "docs/app-instrumentation.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-05T14:36:59Z",
+      "side": 1,
+      "message": "nit: let\u0027s update this to the new API too",
+      "range": {
+        "startLine": 501,
+        "startChar": 6,
+        "endLine": 505,
+        "endChar": 3
+      },
+      "revId": "6595d404424bfb05726888f2852ab8077c030ede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8740c1_a0b72af7",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-05T14:36:59Z",
+      "side": 1,
+      "message": "probably a micro-optimization, but I wonder if we should just call into TrackRegistry directly with the serialized string (which would avoid 1-2 string copies).\n\nWould require a new overload of TrackRegistry::UpdateTrackImpl that just takes the bytes, I think.",
+      "range": {
+        "startLine": 415,
+        "startChar": 18,
+        "endLine": 415,
+        "endChar": 37
+      },
+      "revId": "6595d404424bfb05726888f2852ab8077c030ede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
