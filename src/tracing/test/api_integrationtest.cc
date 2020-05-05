@@ -1140,6 +1140,55 @@ TEST_F(PerfettoApiTest, TrackEventProcessAndThreadDescriptors) {
   EXPECT_NE(0, thread_descs[1].thread().tid());
 }
 
+TEST_F(PerfettoApiTest, ThreadAndProcessNames) {
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Give a name for the thread and the process.
+  perfetto::TrackEvent::SetThreadDescriptor(
+      [](perfetto::protos::pbzero::ThreadDescriptor* desc) {
+        desc->set_thread_name("MainThread");
+      });
+  perfetto::TrackEvent::SetProcessDescriptor(
+      [](perfetto::protos::pbzero::ProcessDescriptor* desc) {
+        desc->set_process_name("testing.exe");
+      });
+  perfetto::TrackEvent::Flush();
+
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+
+  constexpr uint32_t kMainThreadSequence = 2;
+  size_t found_descs = 0;
+  for (const auto& packet : trace.packet()) {
+    if (packet.trusted_packet_sequence_id() != kMainThreadSequence)
+      continue;
+    if (packet.has_track_descriptor()) {
+      auto td = packet.track_descriptor();
+      if (td.has_process()) {
+        EXPECT_EQ("testing.exe", td.process().process_name());
+        found_descs++;
+      }
+      if (td.has_thread()) {
+        EXPECT_EQ("MainThread", td.thread().thread_name());
+        found_descs++;
+      }
+    }
+  }
+  EXPECT_EQ(2u, found_descs);
+}
+
 TEST_F(PerfettoApiTest, TrackEventCustomTrack) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"bar"});

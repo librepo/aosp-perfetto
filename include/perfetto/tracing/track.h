@@ -82,7 +82,8 @@ struct PERFETTO_EXPORT Track {
       : uuid(id ^ parent.uuid), parent_uuid(parent.uuid) {}
 
   explicit operator bool() const { return uuid; }
-  void Serialize(protos::pbzero::TrackDescriptor*) const;
+  protos::pbzero::TrackDescriptor* Serialize(
+      protos::pbzero::TrackDescriptor*) const;
 
   // Construct a global track with identifier |id|.
   //
@@ -113,7 +114,8 @@ struct PERFETTO_EXPORT ProcessTrack : public Track {
 
   static ProcessTrack Current() { return ProcessTrack(); }
 
-  void Serialize(protos::pbzero::TrackDescriptor*) const;
+  protos::pbzero::ProcessDescriptor* Serialize(
+      protos::pbzero::TrackDescriptor*) const;
 
  private:
   ProcessTrack() : Track(MakeProcessTrack()), pid(base::GetProcessId()) {}
@@ -132,7 +134,8 @@ struct PERFETTO_EXPORT ThreadTrack : public Track {
     return ThreadTrack(tid_);
   }
 
-  void Serialize(protos::pbzero::TrackDescriptor*) const;
+  protos::pbzero::ThreadDescriptor* Serialize(
+      protos::pbzero::TrackDescriptor*) const;
 
  private:
   explicit ThreadTrack(base::PlatformThreadId tid_)
@@ -167,6 +170,15 @@ class PERFETTO_EXPORT TrackRegistry {
 
   // Store metadata for |track| in the registry. |fill_function| is called
   // synchronously to record additional properties for the track.
+  template <typename TrackType, typename TrackDescriptorType>
+  void UpdateTrack(const TrackType& track,
+                   std::function<void(TrackDescriptorType*)> fill_function) {
+    UpdateTrackImpl(track, [&](protos::pbzero::TrackDescriptor* desc) {
+      fill_function(track.Serialize(desc));
+    });
+  }
+
+  // DEPRECATED. Only for backwards compatibility.
   template <typename TrackType>
   void UpdateTrack(
       const TrackType& track,
