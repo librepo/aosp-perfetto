@@ -19,6 +19,7 @@
 #include <inttypes.h>
 #include <malloc.h>
 #include <private/bionic_malloc_dispatch.h>
+#include <pthread.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -138,6 +139,7 @@ perfetto::base::NoDestructor<std::shared_ptr<perfetto::profiling::Client>>
 // hooks to attempt to acquire the spinlock after its destructor should have run
 // (technically a use-after-destruct scenario).
 std::atomic<bool> g_client_lock{false};
+std::atomic<bool> g_client_poisoned{false};
 
 constexpr char kHeapprofdBinPath[] = "/system/bin/heapprofd";
 
@@ -197,11 +199,20 @@ int Daemonize() {
 // Doesn't use PERFETTO_FATAL as that is a single attempt to self-signal (in
 // practice - SIGTRAP), while abort() tries to make sure the process has
 // exited one way or another.
-__attribute__((noreturn, noinline)) void AbortOnSpinlockTimeout() {
-  PERFETTO_ELOG(
-      "Timed out on the spinlock - something is horribly wrong. "
-      "Aborting whole process.");
-  abort();
+__attribute__((noinline)) void PoisonOnSpinlockTimeout() {
+  PERFETTO_ELOG("%s: spinlock timeout. Poisoning heapprofd client.",
+                getprogname());
+  g_client_poisoned.store(true, std::memory_order_relaxed);
+}
+
+extern "C" void ChildAtfork() {
+  if (g_client_lock.load()) {
+    PERFETTO_ELOG(
+        "%s: forked with heapprofd spinlock held. Poisoning "
+        "heapprofd client.",
+        getprogname());
+    g_client_poisoned.store(true, std::memory_order_relaxed);
+  }
 }
 
 std::string ReadSystemProperty(const char* key) {
@@ -330,9 +341,14 @@ std::shared_ptr<perfetto::profiling::Client> CreateClientAndPrivateDaemon(
 // Note: g_client can be reset by heapprofd_initialize without calling this
 // function.
 void ShutdownLazy() {
+  if (PERFETTO_UNLIKELY(g_client_poisoned.load(std::memory_order_relaxed)))
+    return;
+
   ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
-  if (PERFETTO_UNLIKELY(!s.locked()))
-    AbortOnSpinlockTimeout();
+  if (PERFETTO_UNLIKELY(!s.locked())) {
+    PoisonOnSpinlockTimeout();
+    return;
+  }
 
   if (!g_client.ref())  // other invocation already initiated shutdown
     return;
@@ -361,6 +377,15 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
                                        const char*) {
   using ::perfetto::profiling::Client;
 
+  if (PERFETTO_UNLIKELY(g_client_poisoned.load(std::memory_order_relaxed))) {
+    PERFETTO_ELOG("%s: Not initializing heapprofd_client. Process poisoned.",
+                  getprogname());
+    return false;
+  }
+
+  if (!g_dispatch.load(std::memory_order_relaxed)) {
+    pthread_atfork(nullptr, nullptr, ChildAtfork);
+  }
   // Table of pointers to backing implementation.
   g_dispatch.store(malloc_dispatch, std::memory_order_relaxed);
 
@@ -369,8 +394,10 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
   std::shared_ptr<Client> old_client;
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
-    if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
+    if (PERFETTO_UNLIKELY(!s.locked())) {
+      PoisonOnSpinlockTimeout();
+      return false;
+    }
 
     if (g_client.ref()) {
       PERFETTO_LOG("%s: Rejecting concurrent profiling initialization.",
@@ -401,17 +428,20 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
                  getprogname());
     return false;
   }
-  PERFETTO_LOG("%s: heapprofd_client initialized.", getprogname());
+
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
-    if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
-
-    // This cannot have been set in the meantime. There are never two concurrent
-    // calls to this function, as Bionic uses atomics to guard against that.
-    PERFETTO_DCHECK(g_client.ref() == nullptr);
-    g_client.ref() = std::move(client);
+    if (PERFETTO_UNLIKELY(!s.locked())) {
+      PoisonOnSpinlockTimeout();
+    } else {
+      // This cannot have been set in the meantime. There are never two
+      // concurrent calls to this function, as Bionic uses atomics to guard
+      // against that.
+      PERFETTO_DCHECK(g_client.ref() == nullptr);
+      g_client.ref() = std::move(client);
+    }
   }
+  PERFETTO_LOG("%s: heapprofd_client initialized.", getprogname());
   return true;
 }
 
@@ -432,12 +462,17 @@ void HEAPPROFD_ADD_PREFIX(_finalize)() {
 // If the attempt to record the allocation fails, initiates lazy shutdown of the
 // client & hooks.
 static void MaybeSampleAllocation(size_t size, void* addr) {
+  if (PERFETTO_UNLIKELY(g_client_poisoned.load(std::memory_order_relaxed)))
+    return;
+
   size_t sampled_alloc_sz = 0;
   std::shared_ptr<perfetto::profiling::Client> client;
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
-    if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
+    if (PERFETTO_UNLIKELY(!s.locked())) {
+      PoisonOnSpinlockTimeout();
+      return;
+    }
 
     if (!g_client.ref())  // no active client (most likely shutting down)
       return;
@@ -512,12 +547,12 @@ void HEAPPROFD_ADD_PREFIX(_free)(void* pointer) {
 
   const MallocDispatch* dispatch = GetDispatch();
   std::shared_ptr<perfetto::profiling::Client> client;
-  {
+  if (PERFETTO_LIKELY(!g_client_poisoned.load(std::memory_order_relaxed))) {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
     if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
-
-    client = g_client.ref();  // owning copy (or empty)
+      PoisonOnSpinlockTimeout();
+    else
+      client = g_client.ref();  // owning copy (or empty)
   }
 
   if (client) {
@@ -540,14 +575,14 @@ void* HEAPPROFD_ADD_PREFIX(_realloc)(void* pointer, size_t size) {
 
   size_t sampled_alloc_sz = 0;
   std::shared_ptr<perfetto::profiling::Client> client;
-  {
-    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
-    if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
 
-    // If there is no active client, we still want to reach the backing realloc,
-    // so keep going.
-    if (g_client.ref()) {
+  if (PERFETTO_LIKELY(!g_client_poisoned.load(std::memory_order_relaxed))) {
+    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
+    if (PERFETTO_UNLIKELY(!s.locked())) {
+      PoisonOnSpinlockTimeout();
+      // If there is no active client, we still want to reach the backing
+      // realloc, so keep going.
+    } else if (g_client.ref()) {
       client = g_client.ref();  // owning copy
       sampled_alloc_sz = g_client.ref()->GetSampleSizeLocked(size);
     }
