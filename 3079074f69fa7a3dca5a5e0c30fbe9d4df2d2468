@@ -22,6 +22,30 @@
       "revId": "3079074f69fa7a3dca5a5e0c30fbe9d4df2d2468",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f815fcf9_d063e710",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-05-11T23:01:02Z",
+      "side": 0,
+      "message": "Yeah good point, I thought this was necessary but it was actually the catch in search_controller that needed removing.",
+      "parentUuid": "37651122_97337235",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 15
+      },
+      "revId": "3079074f69fa7a3dca5a5e0c30fbe9d4df2d2468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
