@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cb8d08e_8d1239fc",
+        "filename": "src/trace_processor/metrics/android/counter_span_view.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-05-11T13:52:59Z",
+      "side": 1,
+      "message": "CREATE VIEW IF NOT EXISTS instead (I should have done it like this the first time around - maybe change the other one as well)?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "8f5725118ccd31c4e3c6f83cedd6dafef401d8c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789277fc_49cffd98",
+        "filename": "src/trace_processor/metrics/android/counter_span_view.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-05-11T13:52:59Z",
+      "side": 1,
+      "message": "end_ts + 1 to avoid 0-duration events (process track does the same)",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "8f5725118ccd31c4e3c6f83cedd6dafef401d8c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
