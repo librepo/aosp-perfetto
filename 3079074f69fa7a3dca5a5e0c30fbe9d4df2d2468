@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37651122_97337235",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-11T14:59:59Z",
+      "side": 0,
+      "message": "Was removing this needed? It seems like it would mean that if  this.rawQuery throws an exception we wouldn\u0027t end up calling end loading.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 15
+      },
+      "revId": "3079074f69fa7a3dca5a5e0c30fbe9d4df2d2468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
