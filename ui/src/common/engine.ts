@@ -81,20 +81,16 @@ export abstract class Engine {
    */
   async query(sqlQuery: string, userQuery = false): Promise<RawQueryResult> {
     this.loadingTracker.beginLoading();
-    try {
-      const args = new RawQueryArgs();
-      args.sqlQuery = sqlQuery;
-      args.timeQueuedNs = Math.floor(performance.now() * 1e6);
-      const argsEncoded = RawQueryArgs.encode(args).finish();
-      const respEncoded = await this.rawQuery(argsEncoded);
-      const result = RawQueryResult.decode(respEncoded);
-      if (!result.error || userQuery) return result;
-      // Query failed, throw an error since it was not a user query
-      console.error(`Query error "${sqlQuery}": ${result.error}`);
-      throw new Error(`Query error "${sqlQuery}": ${result.error}`);
-    } finally {
-      this.loadingTracker.endLoading();
-    }
+    const args = new RawQueryArgs();
+    args.sqlQuery = sqlQuery;
+    args.timeQueuedNs = Math.floor(performance.now() * 1e6);
+    const argsEncoded = RawQueryArgs.encode(args).finish();
+    const respEncoded = await this.rawQuery(argsEncoded);
+    const result = RawQueryResult.decode(respEncoded);
+    this.loadingTracker.endLoading();
+    if (!result.error || userQuery) return result;
+    // Query failed, throw an error since it was not a user query
+    throw new Error(`Query error "${sqlQuery}": ${result.error}`);
   }
 
   /**
