@@ -276,7 +276,17 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       PERFETTO_DCHECK(chunk.writer_id() == writer_id);
       uint8_t chunk_idx = chunk.chunk_idx();
       bytes_pending_commit_ += chunk.size();
-      size_t page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+      size_t page_idx;
+      if (chunk.GetPacketCountAndFlags().second &
+          SharedMemoryABI::ChunkHeader::kChunkNeedsPatching) {
+        std::tie(page_idx, std::ignore) =
+            shmem_abi_.GetPageAndChunkIndex(chunk);
+        batched_chunks_that_need_patching_.emplace(
+            chunk.header()->chunk_id.load(std::memory_order_relaxed),
+            std::move(chunk));
+      } else {
+        page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+      }
 
       // DO NOT access |chunk| after this point, has been std::move()-d above.
 
@@ -288,22 +298,33 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
     }
 
     // Get the completed patches for previous chunks from the |patch_list|
-    // and attach them.
+    // and either apply them, if the chunk is being batched, or attach them to
+    // the commit data request, otherwise.
     ChunkID last_chunk_id = 0;  // 0 is irrelevant but keeps the compiler happy.
     CommitDataRequest::ChunkToPatch* last_chunk_req = nullptr;
     while (!patch_list->empty() && patch_list->front().is_patched()) {
-      if (!last_chunk_req || last_chunk_id != patch_list->front().chunk_id) {
-        last_chunk_req = commit_data_req_->add_chunks_to_patch();
-        last_chunk_req->set_writer_id(writer_id);
-        last_chunk_id = patch_list->front().chunk_id;
-        last_chunk_req->set_chunk_id(last_chunk_id);
-        last_chunk_req->set_target_buffer(target_buffer);
+      if (batched_chunks_that_need_patching_.find(
+              patch_list->front().chunk_id) !=
+          batched_chunks_that_need_patching_.end()) {
+        auto patch_to_apply = patch_list->front();
+        patch_list->pop_front();
+        ApplyPatch(patch_to_apply,
+                   !patch_list->empty() &&
+                       patch_list->front().chunk_id == patch_to_apply.chunk_id);
+      } else {
+        if (!last_chunk_req || last_chunk_id != patch_list->front().chunk_id) {
+          last_chunk_req = commit_data_req_->add_chunks_to_patch();
+          last_chunk_req->set_writer_id(writer_id);
+          last_chunk_id = patch_list->front().chunk_id;
+          last_chunk_req->set_chunk_id(last_chunk_id);
+          last_chunk_req->set_target_buffer(target_buffer);
+        }
+        auto* patch_req = last_chunk_req->add_patches();
+        patch_req->set_offset(patch_list->front().offset);
+        patch_req->set_data(&patch_list->front().size_field[0],
+                            patch_list->front().size_field.size());
+        patch_list->pop_front();
       }
-      auto* patch_req = last_chunk_req->add_patches();
-      patch_req->set_offset(patch_list->front().offset);
-      patch_req->set_data(&patch_list->front().size_field[0],
-                          patch_list->front().size_field.size());
-      patch_list->pop_front();
     }
     // Patches are enqueued in the |patch_list| in order and are notified to
     // the service when the chunk is returned. The only case when the current
@@ -316,8 +337,12 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
     }
 
     // If the buffer is filling up, we don't want to wait for the next delayed
-    // flush to happen. So post a flush for immediate execution.
-    if (fully_bound_ && bytes_pending_commit_ >= shmem_abi_.size() / 2) {
+    // flush to happen. So, post a flush for immediate execution. This should
+    // also happen when patches need to be sent to the tracing service.
+    // Otherwise, if a crash occurs before the patches are sent, the service
+    // will not be able to scrape the unpatched chunks.
+    if (fully_bound_ &&
+        (last_chunk_req || bytes_pending_commit_ >= shmem_abi_.size() / 2)) {
       weak_this = weak_ptr_factory_.GetWeakPtr();
       task_runner_to_post_delayed_callback_on = task_runner_;
       delayed_flush_id = next_flush_id_;
@@ -344,6 +369,34 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
           }
         },
         flush_delay_ms);
+  }
+}
+void SharedMemoryArbiterImpl::ApplyPatch(const Patch& patch,
+                                         bool chunk_has_more_patches) {
+  auto it = batched_chunks_that_need_patching_.find(patch.chunk_id);
+  auto chunk_begin = it->second.payload_begin();
+
+  uint8_t* ptr = chunk_begin + patch.offset;
+  // DCHECK that we are writing into a zero-filled size field and not into
+  // valid data. It relies on ScatteredStreamWriter::ReserveBytes() to
+  // zero-fill reservations in debug builds.
+  char zero[SharedMemoryABI::kPacketHeaderSize]{};
+  PERFETTO_DCHECK(memcmp(ptr, &zero, SharedMemoryABI::kPacketHeaderSize) == 0);
+
+  memcpy(ptr, &patch.size_field[0], SharedMemoryABI::kPacketHeaderSize);
+
+  if (!chunk_has_more_patches) {
+    // Mark that chunk doesn't need patching and return it.
+    //
+    // TODO(lri) move below to its own UnsetFlag function in
+    // shared_memory_abi.h, symmetrically to SetFlag.
+    auto chunk_header = it->second.header();
+    auto packets = chunk_header->packets.load(std::memory_order_relaxed);
+    packets.flags &= ~SharedMemoryABI::ChunkHeader::kChunkNeedsPatching;
+    chunk_header->packets.store(packets, std::memory_order_release);
+    shmem_abi_.ReleaseChunkAsComplete(std::move(it->second));
+
+    batched_chunks_that_need_patching_.erase(it);
   }
 }
 
@@ -402,6 +455,12 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
       // We're |fully_bound_|, thus all writers are bound and all placeholders
       // should have been replaced.
       PERFETTO_DCHECK(all_placeholders_replaced);
+
+      for (const auto& kv : batched_chunks_that_need_patching_) {
+        auto it = batched_chunks_that_need_patching_.find(kv.first);
+        shmem_abi_.ReleaseChunkAsComplete(std::move(it->second));
+      }
+      batched_chunks_that_need_patching_.clear();
 
       req = std::move(commit_data_req_);
       bytes_pending_commit_ = 0;
