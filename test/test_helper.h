@@ -44,12 +44,12 @@ class ServiceThread {
   ~ServiceThread() {
     if (!runner_)
       return;
-    runner_->PostTaskAndWaitForTesting([this]() { svc_.reset(); });
+    runner_->PostTaskAndWait([this]() { svc_.reset(); });
   }
 
   void Start() {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.svc");
-    runner_->PostTaskAndWaitForTesting([this]() {
+    runner_->PostTaskAndWait([this]() {
       svc_ = ServiceIPCHost::CreateInstance(runner_->get());
       unlink(producer_socket_.c_str());
       unlink(consumer_socket_.c_str());
@@ -79,12 +79,12 @@ class ProbesProducerThread {
   ~ProbesProducerThread() {
     if (!runner_)
       return;
-    runner_->PostTaskAndWaitForTesting([this]() { producer_.reset(); });
+    runner_->PostTaskAndWait([this]() { producer_.reset(); });
   }
 
   void Connect() {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.prd.probes");
-    runner_->PostTaskAndWaitForTesting([this]() {
+    runner_->PostTaskAndWait([this]() {
       producer_.reset(new ProbesProducer());
       producer_->ConnectWithRetries(producer_socket_.c_str(), runner_->get());
     });
@@ -108,18 +108,18 @@ class FakeProducerThread {
         setup_callback_(std::move(setup_callback)),
         start_callback_(std::move(start_callback)) {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.prd.fake");
-    runner_->PostTaskAndWaitForTesting([this]() {
+    runner_->PostTaskAndWait([this]() {
       producer_.reset(
           new FakeProducer("android.perfetto.FakeProducer", runner_->get()));
     });
   }
 
   ~FakeProducerThread() {
-    runner_->PostTaskAndWaitForTesting([this]() { producer_.reset(); });
+    runner_->PostTaskAndWait([this]() { producer_.reset(); });
   }
 
   void Connect() {
-    runner_->PostTaskAndWaitForTesting([this]() {
+    runner_->PostTaskAndWait([this]() {
       producer_->Connect(producer_socket_.c_str(), std::move(connect_callback_),
                          std::move(setup_callback_), std::move(start_callback_),
                          std::move(shm_), std::move(shm_arbiter_));

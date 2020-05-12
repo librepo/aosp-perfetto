@@ -21,11 +21,13 @@
 #include <atomic>
 #include <functional>
 #include <string>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/thread_utils.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/metatrace_events.h"
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/thread_annotations.h"
 #include "perfetto/ext/base/utils.h"
 
@@ -101,6 +103,12 @@ struct Record {
   static constexpr uint16_t kTypeCounter = 0x8000;
   static constexpr uint16_t kTypeEvent = 0;
 
+  // Generic key value pairs which can be associated with a record.
+  struct Arg {
+    std::string key;
+    std::string value;
+  };
+
   uint64_t timestamp_ns() const {
     auto base_ns = g_enabled_timestamp.load(std::memory_order_relaxed);
     PERFETTO_DCHECK(base_ns);
@@ -114,6 +122,10 @@ struct Record {
     PERFETTO_DCHECK(diff < (1ull << 48));
     timestamp_ns_low = static_cast<uint32_t>(diff);
     timestamp_ns_high = static_cast<uint16_t>(diff >> 32);
+  }
+
+  void AddArg(std::string key, std::string value) {
+    args.emplace_back(Arg{std::move(key), std::move(value)});
   }
 
   // We can't just memset() this class because on MSVC std::atomic<> is not
@@ -145,6 +157,9 @@ struct Record {
     uint32_t duration_ns = 0;  // If type == event.
     int32_t counter_value;  // If type == counter.
   };
+
+  // Generic key-value pairs for
+  std::vector<Arg> args;
 };
 
 // Hold the meta-tracing data into a statically allocated array.
@@ -172,9 +187,10 @@ class RingBuffer {
     ~ReadIterator() {
       if (!valid_)
         return;
-      PERFETTO_DCHECK(cur_ >= RingBuffer::rd_index_);
-      PERFETTO_DCHECK(cur_ <= RingBuffer::wr_index_);
-      RingBuffer::rd_index_.store(cur_, std::memory_order_release);
+      RingBuffer* buffer = GetInstance();
+      PERFETTO_DCHECK(cur_ >= buffer->rd_index_);
+      PERFETTO_DCHECK(cur_ <= buffer->wr_index_);
+      buffer->rd_index_.store(cur_, std::memory_order_release);
     }
 
     explicit operator bool() const { return cur_ < end_; }
@@ -217,31 +233,34 @@ class RingBuffer {
     // Doesn't really have to be pow2, but if not the compiler will emit
     // arithmetic operations to compute the modulo instead of a bitwise AND.
     static_assert(!(kCapacity & (kCapacity - 1)), "kCapacity must be pow2");
-    PERFETTO_DCHECK(index >= rd_index_);
-    PERFETTO_DCHECK(index <= wr_index_);
-    return &records_[index % kCapacity];
+    RingBuffer* buffer = GetInstance();
+    PERFETTO_DCHECK(index >= buffer->rd_index_);
+    PERFETTO_DCHECK(index <= buffer->wr_index_);
+    return &buffer->records_[index % kCapacity];
   }
 
   // Must be called on the same task runner passed to Enable()
   static ReadIterator GetReadIterator() {
     PERFETTO_DCHECK(RingBuffer::IsOnValidTaskRunner());
-    return ReadIterator(rd_index_.load(std::memory_order_acquire),
-                        wr_index_.load(std::memory_order_acquire));
+    RingBuffer* buffer = GetInstance();
+    return ReadIterator(buffer->rd_index_.load(std::memory_order_acquire),
+                        buffer->wr_index_.load(std::memory_order_acquire));
   }
 
   static Record* AppendNewRecord();
   static void Reset();
 
   static bool has_overruns() {
-    return has_overruns_.load(std::memory_order_acquire);
+    return GetInstance()->has_overruns_.load(std::memory_order_acquire);
   }
 
   // Can temporarily return a value >= kCapacity but is eventually consistent.
   // This would happen in case of overruns until threads hit the --wr_index_
   // in AppendNewRecord().
   static uint64_t GetSizeForTesting() {
-    auto wr_index = wr_index_.load(std::memory_order_relaxed);
-    auto rd_index = rd_index_.load(std::memory_order_relaxed);
+    RingBuffer* buffer = GetInstance();
+    auto wr_index = buffer->wr_index_.load(std::memory_order_relaxed);
+    auto rd_index = buffer->rd_index_.load(std::memory_order_relaxed);
     PERFETTO_DCHECK(wr_index >= rd_index);
     return wr_index - rd_index;
   }
@@ -249,16 +268,21 @@ class RingBuffer {
  private:
   friend class ReadIterator;
 
+  static RingBuffer* GetInstance() {
+    static base::NoDestructor<RingBuffer> buffer;
+    return &buffer.ref();
+  }
+
   // Returns true if the caller is on the task runner passed to Enable().
   // Used only for DCHECKs.
   static bool IsOnValidTaskRunner();
 
-  static std::array<Record, kCapacity> records_;
-  static std::atomic<bool> read_task_queued_;
-  static std::atomic<uint64_t> wr_index_;
-  static std::atomic<uint64_t> rd_index_;
-  static std::atomic<bool> has_overruns_;
-  static Record bankruptcy_record_;  // Used in case of overruns.
+  std::array<Record, kCapacity> records_;
+  std::atomic<bool> read_task_queued_;
+  std::atomic<uint64_t> wr_index_;
+  std::atomic<uint64_t> rd_index_;
+  std::atomic<bool> has_overruns_;
+  Record bankruptcy_record_;  // Used in case of overruns.
 };
 
 inline void TraceCounter(uint32_t tag, uint16_t id, int32_t value) {
@@ -277,7 +301,11 @@ inline void TraceCounter(uint32_t tag, uint16_t id, int32_t value) {
 
 class ScopedEvent {
  public:
-  ScopedEvent(uint32_t tag, uint16_t event_id) {
+  ScopedEvent(uint32_t tag, uint16_t event_id)
+      : ScopedEvent(tag, event_id, [](Record*) {}) {}
+
+  template <typename ArgsFn = void(Record*)>
+  ScopedEvent(uint32_t tag, uint16_t event_id, ArgsFn fn) {
     auto enabled_tags = g_enabled_tags.load(std::memory_order_relaxed);
     if (PERFETTO_LIKELY((enabled_tags & tag) == 0))
       return;
@@ -285,6 +313,7 @@ class ScopedEvent {
     record_ = RingBuffer::AppendNewRecord();
     record_->thread_id = static_cast<uint32_t>(base::GetThreadId());
     record_->set_timestamp(TraceTimeNowNs());
+    fn(record_);
   }
 
   ~ScopedEvent() {
@@ -310,6 +339,10 @@ class ScopedEvent {
 #define PERFETTO_METATRACE_SCOPED(TAG, ID)                                \
   ::perfetto::metatrace::ScopedEvent PERFETTO_METATRACE_UID(__COUNTER__)( \
       ::perfetto::metatrace::TAG, ::perfetto::metatrace::ID)
+
+#define PERFETTO_METATRACE_SCOPED_ARGS(TAG, ID, ARGS_FN)                  \
+  ::perfetto::metatrace::ScopedEvent PERFETTO_METATRACE_UID(__COUNTER__)( \
+      ::perfetto::metatrace::TAG, ::perfetto::metatrace::ID, ARGS_FN)
 
 #define PERFETTO_METATRACE_COUNTER(TAG, ID, VALUE)                \
   ::perfetto::metatrace::TraceCounter(::perfetto::metatrace::TAG, \

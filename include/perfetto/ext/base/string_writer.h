@@ -52,16 +52,22 @@ class StringWriter {
     pos_ += n;
   }
 
-  void AppendStringView(StringView sv) { AppendString(sv.data(), sv.size()); }
-
   // Appends a null-terminated string literal to the buffer.
   template <size_t N>
   inline void AppendLiteral(const char (&in)[N]) {
     AppendString(in, N - 1);
   }
 
+  // Appends a std::string to the buffer.
+  void AppendString(const std::string& data) {
+    AppendString(data.data(), data.size());
+  }
+
   // Appends a StringView to the buffer.
-  void AppendString(StringView data) { AppendString(data.data(), data.size()); }
+  void AppendString(StringView sv) { AppendString(sv.data(), sv.size()); }
+
+  // Appends a StringView to the buffer.
+  void AppendString(const char* buffer) { AppendString(StringView(buffer)); }
 
   // Appends an integer to the buffer.
   void AppendInt(int64_t value) { AppendPaddedInt<'0', 0>(value); }
