@@ -21,6 +21,7 @@
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 #include "perfetto/ext/tracing/ipc/producer_ipc_client.h"
+#include "src/tracing/internal/tracing_muxer_impl.h"
 
 namespace perfetto {
 namespace internal {
@@ -42,6 +43,9 @@ std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
       TracingService::ProducerSMBScrapingMode::kEnabled,
       args.shmem_size_hint_bytes, args.shmem_page_size_hint_bytes);
   PERFETTO_CHECK(endpoint);
+  PERFETTO_CHECK(endpoint->MaybeSharedMemoryArbiter());
+  endpoint->MaybeSharedMemoryArbiter()->SetBatchCommitsDuration(
+      TracingMuxerImpl::kShmArbiterBatchCommitDurationMs);
   return endpoint;
 }
 
