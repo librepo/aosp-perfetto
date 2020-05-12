@@ -92,6 +92,19 @@ class TracingMuxerImpl : public TracingMuxer {
   // backends. TracingSessionID is global only within the scope of one service.
   using TracingSessionGlobalID = uint64_t;
 
+  // This value for SharedMemoryArbiter's batch_commits_duration_ms was
+  // determined by load testing, using the script at
+  // https://chromium-review.googlesource.com/c/chromium/src/+/1835498. The
+  // effects of various delays on the overhead of tracing in Chrome
+  // can be seen at https://screenshot.googleplex.com/KgsJshNCFKq. See commit
+  // 2fc0474d9 and crbug.com/1029298 for more context.
+  //
+  // Note that since this value is non-zero, it could lead to loss of batched
+  // data at the end of a tracing session The producer should enable
+  // asynchronous stopping of datasources and should flush the accummulated
+  // commits while a datasource is being stopped.
+  static constexpr uint32_t kShmArbiterBatchCommitDurationMs = 1000;
+
   static void InitializeInstance(const TracingInitArgs&);
 
   // TracingMuxer implementation.
