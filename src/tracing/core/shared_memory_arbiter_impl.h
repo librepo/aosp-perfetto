@@ -35,6 +35,7 @@
 namespace perfetto {
 
 class PatchList;
+class Patch;
 class TraceWriter;
 class TraceWriterImpl;
 
@@ -126,7 +127,6 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
                    MaybeUnboundBufferID target_buffer,
                    PatchList* patch_list);
 
-
   SharedMemoryABI* shmem_abi_for_testing() { return &shmem_abi_; }
 
   static void set_default_layout_for_testing(SharedMemoryABI::PageLayout l) {
@@ -147,6 +147,8 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   void AbortStartupTracingForReservation(
       uint16_t target_buffer_reservation_id) override;
   void NotifyFlushComplete(FlushRequestID) override;
+
+  void ApplyPatch(const Patch& patch, bool chunk_has_more_patches);
 
   void SetBatchCommitsDuration(uint32_t batch_commits_duration_ms) override;
 
@@ -264,6 +266,8 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // reservation ID.
   std::map<MaybeUnboundBufferID, TargetBufferReservation>
       target_buffer_reservations_;
+
+  std::map<ChunkID, SharedMemoryABI::Chunk> batched_chunks_that_need_patching_;
 
   // --- End lock-protected members ---
 
