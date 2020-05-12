@@ -91,7 +91,7 @@ void ThreadTaskRunner::RunTaskThread(
   task_runner.Run();
 }
 
-void ThreadTaskRunner::PostTaskAndWaitForTesting(std::function<void()> fn) {
+void ThreadTaskRunner::PostTaskAndWait(std::function<void()> fn) {
   std::mutex mutex;
   std::condition_variable cv;
 
@@ -109,7 +109,7 @@ void ThreadTaskRunner::PostTaskAndWaitForTesting(std::function<void()> fn) {
 
 uint64_t ThreadTaskRunner::GetThreadCPUTimeNsForTesting() {
   uint64_t thread_time_ns = 0;
-  PostTaskAndWaitForTesting([&thread_time_ns] {
+  PostTaskAndWait([&thread_time_ns] {
     thread_time_ns = static_cast<uint64_t>(base::GetThreadCPUTimeNs().count());
   });
   return thread_time_ns;

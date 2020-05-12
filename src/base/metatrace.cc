@@ -29,12 +29,6 @@ std::atomic<uint64_t> g_enabled_timestamp{0};
 
 // static members
 constexpr size_t RingBuffer::kCapacity;
-std::array<Record, RingBuffer::kCapacity> RingBuffer::records_;
-std::atomic<bool> RingBuffer::read_task_queued_;
-std::atomic<uint64_t> RingBuffer::wr_index_;
-std::atomic<uint64_t> RingBuffer::rd_index_;
-std::atomic<bool> RingBuffer::has_overruns_;
-Record RingBuffer::bankruptcy_record_;
 
 constexpr uint16_t Record::kTypeMask;
 constexpr uint16_t Record::kTypeCounter;
@@ -84,22 +78,24 @@ void Disable() {
 
 // static
 void RingBuffer::Reset() {
-  bankruptcy_record_.clear();
-  for (Record& record : records_)
+  RingBuffer* buffer = RingBuffer::GetInstance();
+  buffer->bankruptcy_record_.clear();
+  for (Record& record : buffer->records_)
     record.clear();
-  wr_index_ = 0;
-  rd_index_ = 0;
-  has_overruns_ = false;
-  read_task_queued_ = false;
+  buffer->wr_index_ = 0;
+  buffer->rd_index_ = 0;
+  buffer->has_overruns_ = false;
+  buffer->read_task_queued_ = false;
 }
 
 // static
 Record* RingBuffer::AppendNewRecord() {
-  auto wr_index = wr_index_.fetch_add(1, std::memory_order_acq_rel);
+  RingBuffer* buffer = RingBuffer::GetInstance();
+  auto wr_index = buffer->wr_index_.fetch_add(1, std::memory_order_acq_rel);
 
   // rd_index can only monotonically increase, we don't care if we read an
   // older value, we'll just hit the slow-path a bit earlier if it happens.
-  auto rd_index = rd_index_.load(std::memory_order_relaxed);
+  auto rd_index = buffer->rd_index_.load(std::memory_order_relaxed);
 
   PERFETTO_DCHECK(wr_index >= rd_index);
   auto size = wr_index - rd_index;
@@ -108,7 +104,7 @@ Record* RingBuffer::AppendNewRecord() {
 
   // Slow-path: Enqueue the read task and handle overruns.
   bool expected = false;
-  if (RingBuffer::read_task_queued_.compare_exchange_strong(expected, true)) {
+  if (buffer->read_task_queued_.compare_exchange_strong(expected, true)) {
     Delegate* dg = Delegate::GetInstance();
     if (dg->task_runner) {
       dg->task_runner->PostTask([] {
@@ -116,7 +112,8 @@ Record* RingBuffer::AppendNewRecord() {
         auto read_task = Delegate::GetInstance()->read_task;
         if (read_task)
           read_task();
-        RingBuffer::read_task_queued_ = false;
+        RingBuffer* buf = RingBuffer::GetInstance();
+        buf->read_task_queued_ = false;
       });
     }
   }
@@ -124,15 +121,15 @@ Record* RingBuffer::AppendNewRecord() {
   if (PERFETTO_LIKELY(size < kCapacity))
     return At(wr_index);
 
-  has_overruns_.store(true, std::memory_order_release);
-  wr_index_.fetch_sub(1, std::memory_order_acq_rel);
+  buffer->has_overruns_.store(true, std::memory_order_release);
+  buffer->wr_index_.fetch_sub(1, std::memory_order_acq_rel);
 
   // In the case of overflows, threads will race writing on the same memory
   // location and TSan will rightly complain. This is fine though because nobody
   // will read the bankruptcy record and it's designed to contain garbage.
   PERFETTO_ANNOTATE_BENIGN_RACE_SIZED(&bankruptcy_record_, sizeof(Record),
                                       "nothing reads bankruptcy_record_")
-  return &bankruptcy_record_;
+  return &buffer->bankruptcy_record_;
 }
 
 // static

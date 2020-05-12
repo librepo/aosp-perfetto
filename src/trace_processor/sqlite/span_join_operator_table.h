@@ -28,6 +28,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "perfetto/ext/base/metatrace.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/sqlite/scoped_db.h"

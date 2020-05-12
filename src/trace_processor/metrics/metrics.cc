@@ -20,6 +20,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
@@ -615,6 +616,9 @@ util::Status ComputeMetrics(TraceProcessor* tp,
     auto output_query =
         "SELECT * FROM " + sql_metric.output_table_name.value() + ";";
     PERFETTO_DLOG("Executing output query: %s", output_query.c_str());
+    PERFETTO_METATRACE_SCOPED_ARGS(
+        TAG_TRACE_PROCESSOR, TP_COMPUTE_METRIC_QUERY,
+        [&](metatrace::Record* r) { r->AddArg("SQL", output_query); });
 
     auto it = tp->ExecuteQuery(output_query.c_str());
     auto has_next = it.Next();

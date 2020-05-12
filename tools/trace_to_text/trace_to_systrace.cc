@@ -134,7 +134,7 @@ class QueryWriter {
         trace_writer_->Write(str.data(), str.size());
         global_writer_.reset();
       }
-      global_writer_.AppendStringView(line_writer.GetStringView());
+      global_writer_.AppendString(line_writer.GetStringView());
     }
 
     // Check if we have an error in the iterator and print if so.

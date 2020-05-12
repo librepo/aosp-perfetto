@@ -47,7 +47,7 @@ class ThreadTaskRunner {
 
   // Executes the given function on the task runner thread and blocks the caller
   // thread until the function has run.
-  void PostTaskAndWaitForTesting(std::function<void()>);
+  void PostTaskAndWait(std::function<void()>);
 
   // Can be called from another thread to get the CPU time of the thread the
   // task-runner is executing on.

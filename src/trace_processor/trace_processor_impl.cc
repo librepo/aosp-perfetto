@@ -21,6 +21,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/dynamic/describe_slice_generator.h"
@@ -46,6 +47,9 @@
 #include "src/trace_processor/sqlite/stats_table.h"
 #include "src/trace_processor/sqlite/window_operator_table.h"
 #include "src/trace_processor/types/variadic.h"
+
+#include "protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/metrics/metrics.h"
@@ -695,8 +699,13 @@ TraceProcessor::Iterator TraceProcessorImpl::ExecuteQuery(
     const std::string& sql,
     int64_t time_queued) {
   sqlite3_stmt* raw_stmt;
-  int err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
-                               &raw_stmt, nullptr);
+  int err;
+  {
+    PERFETTO_METATRACE_SCOPED(TAG_TRACE_PROCESSOR, TP_QUERY_PREPARE);
+    err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
+                             &raw_stmt, nullptr);
+  }
+
   util::Status status;
   uint32_t col_count = 0;
   if (err != SQLITE_OK) {
@@ -801,6 +810,69 @@ util::Status TraceProcessorImpl::ComputeMetric(
   const auto& root_descriptor = pool_.descriptors()[opt_idx.value()];
   return metrics::ComputeMetrics(this, metric_names, sql_metrics_,
                                  root_descriptor, metrics_proto);
+}
+
+void TraceProcessorImpl::EnableMetatrace() {
+  if (metatrace_task_runner_.has_value())
+    return;
+
+  metatrace_task_runner_ = base::ThreadTaskRunner::CreateAndStart();
+  auto read_fn = [this]() {
+    for (auto it = metatrace::RingBuffer::GetReadIterator(); it; ++it) {
+      auto type_and_id = it->type_and_id.load(std::memory_order_acquire);
+      if (type_and_id == 0)
+        break;  // Stop at the first incomplete event.
+
+      auto packet = metatrace_->add_packet();
+      packet->set_timestamp(it->timestamp_ns());
+      auto* evt = packet->set_perfetto_metatrace();
+      uint16_t type = type_and_id & metatrace::Record::kTypeMask;
+      uint16_t id = type_and_id & ~metatrace::Record::kTypeMask;
+      if (type == metatrace::Record::kTypeCounter) {
+        evt->set_counter_id(id);
+        evt->set_counter_value(it->counter_value);
+      } else {
+        evt->set_event_id(id);
+        evt->set_event_duration_ns(it->duration_ns);
+      }
+
+      evt->set_thread_id(static_cast<uint32_t>(it->thread_id));
+
+      if (metatrace::RingBuffer::has_overruns())
+        evt->set_has_overruns(true);
+
+      for (const auto& arg : it->args) {
+        auto* arg_proto = evt->add_args();
+        arg_proto->set_key(arg.key);
+        arg_proto->set_value(arg.value);
+      }
+    }
+  };
+  metatrace::Enable(read_fn, metatrace_task_runner_->get(),
+                    metatrace::TAG_TRACE_PROCESSOR);
+}
+
+util::Status TraceProcessorImpl::DisableAndReadMetatrace(
+    std::vector<uint8_t>* trace_proto) {
+  if (!metatrace_task_runner_.has_value())
+    return util::OkStatus();
+
+  // Disable metatracing and wait for destruction - this causes a quit+join on
+  // the metatracing thread ensuring that we won't have any more writes from
+  // that thread.
+  metatrace_task_runner_->PostTaskAndWait([]() { metatrace::Disable(); });
+  metatrace_task_runner_ = base::nullopt;
+
+  // Ensure that all writes to the proto buffer were carried out before it's
+  // serialized below.
+  std::atomic_thread_fence(std::memory_order_seq_cst);
+
+  // Serialized the buffer and reset the buffer to allow it to be reused for
+  // future metatracing.
+  *trace_proto = metatrace_.SerializeAsArray();
+  metatrace_.Reset();
+
+  return util::OkStatus();
 }
 
 TraceProcessor::IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,
