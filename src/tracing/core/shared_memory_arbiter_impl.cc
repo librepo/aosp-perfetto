@@ -276,10 +276,30 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       PERFETTO_DCHECK(chunk.writer_id() == writer_id);
       uint8_t chunk_idx = chunk.chunk_idx();
       bytes_pending_commit_ += chunk.size();
-      size_t page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+      size_t page_idx;
+      // If the commit data request will be batched (instead of sent to the
+      // service immediately) and the chunk needs patching, index the chunk by
+      // adding it to batched_chunks_that_need_patching_. In this way, it can be
+      // easily retrieved and patched if/when a patch arrives during the
+      // batching period. In this case, the chunk should not be marked as
+      // completed yet, because this would indicate to the service that the
+      // producer will not be writing to it anymore.
+      //
+      // If we are not batching or the chunk doesn't have any patches, we can
+      // release it immediately.
+      if (batch_commits_duration_ms_ > 0 &&
+          chunk.GetPacketCountAndFlags().second &
+              SharedMemoryABI::ChunkHeader::kChunkNeedsPatching) {
+        std::tie(page_idx, std::ignore) =
+            shmem_abi_.GetPageAndChunkIndex(chunk);
+        batched_chunks_that_need_patching_.emplace(
+            chunk.header()->chunk_id.load(std::memory_order_relaxed),
+            std::move(chunk));
+      } else {
+        page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+      }
 
       // DO NOT access |chunk| after this point, has been std::move()-d above.
-
       CommitDataRequest::ChunksToMove* ctm =
           commit_data_req_->add_chunks_to_move();
       ctm->set_page(static_cast<uint32_t>(page_idx));
@@ -287,24 +307,44 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       ctm->set_target_buffer(target_buffer);
     }
 
-    // Get the completed patches for previous chunks from the |patch_list|
-    // and attach them.
+    // Process the completed patches for previous chunks from the |patch_list|.
     ChunkID last_chunk_id = 0;  // 0 is irrelevant but keeps the compiler happy.
     CommitDataRequest::ChunkToPatch* last_chunk_req = nullptr;
     while (!patch_list->empty() && patch_list->front().is_patched()) {
-      if (!last_chunk_req || last_chunk_id != patch_list->front().chunk_id) {
-        last_chunk_req = commit_data_req_->add_chunks_to_patch();
-        last_chunk_req->set_writer_id(writer_id);
-        last_chunk_id = patch_list->front().chunk_id;
-        last_chunk_req->set_chunk_id(last_chunk_id);
-        last_chunk_req->set_target_buffer(target_buffer);
+      auto it =
+          batched_chunks_that_need_patching_.find(patch_list->front().chunk_id);
+      if (it != batched_chunks_that_need_patching_.end()) {
+        // The chunk that this patch applies to is  being batched in the
+        // producer, so we can patch it here.
+        auto patch_to_apply = patch_list->front();
+        patch_list->pop_front();
+        // Patches for the same chunk are contiguous in the |patch_list|.
+        // So, to determine if there are any other patches that apply to the
+        // chunk that is being patched, check if the next patch in the
+        // |patch_list| applies to that chunk.
+        bool chunk_has_more_patches =
+            !patch_list->empty() &&
+            patch_list->front().chunk_id == patch_to_apply.chunk_id;
+        ApplyPatch(patch_to_apply, it, chunk_has_more_patches);
+      } else {
+        // The chunk that the patch applies to has already been released to the
+        // service. Add the patch to the commit data request, so that it can
+        // also be sent to the service and applied there.
+        if (!last_chunk_req || last_chunk_id != patch_list->front().chunk_id) {
+          last_chunk_req = commit_data_req_->add_chunks_to_patch();
+          last_chunk_req->set_writer_id(writer_id);
+          last_chunk_id = patch_list->front().chunk_id;
+          last_chunk_req->set_chunk_id(last_chunk_id);
+          last_chunk_req->set_target_buffer(target_buffer);
+        }
+        auto* patch_req = last_chunk_req->add_patches();
+        patch_req->set_offset(patch_list->front().offset);
+        patch_req->set_data(&patch_list->front().size_field[0],
+                            patch_list->front().size_field.size());
+        patch_list->pop_front();
       }
-      auto* patch_req = last_chunk_req->add_patches();
-      patch_req->set_offset(patch_list->front().offset);
-      patch_req->set_data(&patch_list->front().size_field[0],
-                          patch_list->front().size_field.size());
-      patch_list->pop_front();
     }
+
     // Patches are enqueued in the |patch_list| in order and are notified to
     // the service when the chunk is returned. The only case when the current
     // patch list is incomplete is if there is an unpatched entry at the head of
@@ -315,9 +355,14 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       last_chunk_req->set_has_more_patches(true);
     }
 
-    // If the buffer is filling up, we don't want to wait for the next delayed
-    // flush to happen. So post a flush for immediate execution.
-    if (fully_bound_ && bytes_pending_commit_ >= shmem_abi_.size() / 2) {
+    // If the buffer is filling up or if we are receiving a patch for a chunk
+    // that was already sent to the service, we don't want to wait for the next
+    // delayed flush to happen and we flush immediately. Otherwise, if we
+    // accummulate the patch and a crash occurs before the patch is sent, the
+    // service will not know of the patch and won't be able to reconstruct the
+    // trace.
+    if (fully_bound_ &&
+        (last_chunk_req || bytes_pending_commit_ >= shmem_abi_.size() / 2)) {
       weak_this = weak_ptr_factory_.GetWeakPtr();
       task_runner_to_post_delayed_callback_on = task_runner_;
       delayed_flush_id = next_flush_id_;
@@ -344,6 +389,30 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
           }
         },
         flush_delay_ms);
+  }
+}
+void SharedMemoryArbiterImpl::ApplyPatch(
+    const Patch& patch,
+    const std::map<ChunkID, SharedMemoryABI::Chunk>::iterator&
+        iter_to_batched_chunk,
+    bool chunk_has_more_patches) {
+  auto chunk_begin = iter_to_batched_chunk->second.payload_begin();
+  uint8_t* ptr = chunk_begin + patch.offset;
+  // DCHECK that we are writing into a zero-filled size field and not into
+  // valid data. It relies on ScatteredStreamWriter::ReserveBytes() to
+  // zero-fill reservations in debug builds.
+  char zero[SharedMemoryABI::kPacketHeaderSize]{};
+  PERFETTO_DCHECK(memcmp(ptr, &zero, SharedMemoryABI::kPacketHeaderSize) == 0);
+
+  memcpy(ptr, &patch.size_field[0], SharedMemoryABI::kPacketHeaderSize);
+
+  if (!chunk_has_more_patches) {
+    // Mark that the chunk doesn't need patching and release it to the service,
+    // as the producer will not write to it anymore.
+    iter_to_batched_chunk->second.UnsetFlag(
+        SharedMemoryABI::ChunkHeader::kChunkNeedsPatching);
+    shmem_abi_.ReleaseChunkAsComplete(std::move(iter_to_batched_chunk->second));
+    batched_chunks_that_need_patching_.erase(iter_to_batched_chunk);
   }
 }
 
@@ -402,6 +471,16 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
       // We're |fully_bound_|, thus all writers are bound and all placeholders
       // should have been replaced.
       PERFETTO_DCHECK(all_placeholders_replaced);
+
+      // Since we are about to notify the service of all batched chunks, it will
+      // not be possible to apply any more patches to these chunks in the
+      // producer. So, we can release the batched chunks that still need
+      // patching to the service - the client is done writing to them.
+      for (auto it = batched_chunks_that_need_patching_.begin();
+           it != batched_chunks_that_need_patching_.end();) {
+        shmem_abi_.ReleaseChunkAsComplete(std::move(it->second));
+        batched_chunks_that_need_patching_.erase(it++);
+      }
 
       req = std::move(commit_data_req_);
       bytes_pending_commit_ = 0;

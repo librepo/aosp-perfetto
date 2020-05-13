@@ -413,11 +413,18 @@ class SharedMemoryABI {
     }
 
     // Flags are cleared by TryAcquireChunk(), by passing the new header for
-    // the chunk.
+    // the chunk, or through UnsetFlag.
     void SetFlag(ChunkHeader::Flags flag) {
       ChunkHeader* chunk_header = header();
       auto packets = chunk_header->packets.load(std::memory_order_relaxed);
       packets.flags |= flag;
+      chunk_header->packets.store(packets, std::memory_order_release);
+    }
+
+    void UnsetFlag(ChunkHeader::Flags flag) {
+      ChunkHeader* chunk_header = header();
+      auto packets = chunk_header->packets.load(std::memory_order_relaxed);
+      packets.flags &= ~flag;
       chunk_header->packets.store(packets, std::memory_order_release);
     }
 

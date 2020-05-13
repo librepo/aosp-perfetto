@@ -35,6 +35,7 @@
 namespace perfetto {
 
 class PatchList;
+class Patch;
 class TraceWriter;
 class TraceWriterImpl;
 
@@ -126,7 +127,6 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
                    MaybeUnboundBufferID target_buffer,
                    PatchList* patch_list);
 
-
   SharedMemoryABI* shmem_abi_for_testing() { return &shmem_abi_; }
 
   static void set_default_layout_for_testing(SharedMemoryABI::PageLayout l) {
@@ -184,6 +184,11 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
                                WriterID writer_id,
                                MaybeUnboundBufferID target_buffer,
                                PatchList* patch_list);
+
+  void ApplyPatch(const Patch& patch,
+                  const std::map<ChunkID, SharedMemoryABI::Chunk>::iterator&
+                      iter_to_batched_chunk,
+                  bool chunk_has_more_patches);
 
   std::unique_ptr<TraceWriter> CreateTraceWriterInternal(
       MaybeUnboundBufferID target_buffer,
@@ -243,6 +248,14 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
 
   // See SharedMemoryArbiter.SetBatchCommitsDuration.
   uint32_t batch_commits_duration_ms_ = 0;
+
+  // The set of chunks that are being batched and need patching. If a patch
+  // that applies to any of these chunks arrives, we apply it immediately. The
+  // chunks in this set are in state kChunkBeingWritten, and transition to
+  // kChunkComplete, when either all their patches are applied or when the
+  // commit data request is sent to the service (at the end of the batching
+  // period or during a forced flush).
+  std::map<ChunkID, SharedMemoryABI::Chunk> batched_chunks_that_need_patching_;
 
   // The id of the next flush. When a forced immediate flush (e.g.
   // TraceWriter.Flush() calling FlushPendingCommitDataRequest()) happens while
