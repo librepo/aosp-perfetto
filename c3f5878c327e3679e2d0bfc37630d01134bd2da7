@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2c34c59_c42a3bb5",
+        "filename": "include/perfetto/ext/base/metatrace.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-13T10:05:17Z",
+      "side": 1,
+      "message": "When is this called? You need to ensure this is done before writing type_and_id. Type_and_id is used as a synchronization barrier. If you appens args after that reading them will be racy.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 61
+      },
+      "revId": "c3f5878c327e3679e2d0bfc37630d01134bd2da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f2550e7_fbdf6c9f",
+        "filename": "include/perfetto/ext/base/metatrace.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-13T10:05:17Z",
+      "side": 1,
+      "message": "this bloats the sizeof(record) by 24 bytes, bumping immediately memory usage by 4096*24 \u003d +100K\nThe way I would do this is:\n\n- Make this a std::unique_ptr\u003cchar*\u003e, containing args of the form \n  key:value\\nkey2:value2\\n and so on.\n- When you AddArg just do:\n  - compute the new size (strlen(args) + strlen(key) + strlen(value) + 2)\n  - realloc(args, new_size()\n  - snprintf(args+old_size).",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "c3f5878c327e3679e2d0bfc37630d01134bd2da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea5b9d38_e5b4a476",
+        "filename": "include/perfetto/ext/base/metatrace.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-13T10:05:17Z",
+      "side": 1,
+      "message": "why this? This is adding another layer of pointer chasing + another atomic variable for the thread-safe static accessor, don\u0027t see a lot of advantages though",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 60
+      },
+      "revId": "c3f5878c327e3679e2d0bfc37630d01134bd2da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247d1a9e_9340d418",
+        "filename": "include/perfetto/ext/base/string_writer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-13T10:05:17Z",
+      "side": 1,
+      "message": "why this is renamed From AppendStringView? Imho having 3 overloads one of which takes a SV can cause unexpected surprises due to the implicit casts",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "c3f5878c327e3679e2d0bfc37630d01134bd2da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc307a6_56160975",
+        "filename": "include/perfetto/ext/base/string_writer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-13T10:05:17Z",
+      "side": 1,
+      "message": "nit: update this comment.",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "c3f5878c327e3679e2d0bfc37630d01134bd2da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8722857d_b20b83b4",
+        "filename": "include/perfetto/ext/base/thread_task_runner.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-13T10:05:17Z",
+      "side": 1,
+      "message": "hmm this makes me a bit nervous, we shouldn\u0027t have production code that blocks across task runners, that\u0027s a recipe for bad things.",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "c3f5878c327e3679e2d0bfc37630d01134bd2da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e5c5a60_545c9c60",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-13T10:05:17Z",
+      "side": 1,
+      "message": "why do we need this? Why can\u0027t you stop (Adn accept that some thread might be keep writing events) and read what you have so far?",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 864,
+        "endChar": 41
+      },
+      "revId": "c3f5878c327e3679e2d0bfc37630d01134bd2da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9009a2d_1b05cc48",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-13T10:05:17Z",
+      "side": 1,
+      "message": "why this is on another thread?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 64
+      },
+      "revId": "c3f5878c327e3679e2d0bfc37630d01134bd2da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
