@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc23375c_0068b965",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-13T10:29:25Z",
+      "side": 1,
+      "message": "nit: probably better to pass this into this function, so we don\u0027t have to look it up twice.",
+      "range": {
+        "startLine": 376,
+        "startChar": 7,
+        "endLine": 376,
+        "endChar": 9
+      },
+      "revId": "b8ffb70a321e871288016c95e1dcba4e8b70744b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00aa6d24_4d5d26da",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-13T10:29:25Z",
+      "side": 1,
+      "message": "yup, we should add something to the ABI for this 😊",
+      "range": {
+        "startLine": 391,
+        "startChar": 7,
+        "endLine": 392,
+        "endChar": 53
+      },
+      "revId": "b8ffb70a321e871288016c95e1dcba4e8b70744b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
