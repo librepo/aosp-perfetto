@@ -28,7 +28,14 @@ import hashlib
 import os
 import sys
 import tempfile
-import urllib
+
+try:
+    # Python 2.x
+    from urllib import urlretrieve
+except ImportError:
+    # Python 3.x
+    from urllib.request import urlretrieve
+
 
 TRACE_PROCESSOR_SHELL_SHAS = {
     'linux': '3a28532ba5cb1b94cea8a563bbfa7d16175f208d',
@@ -56,7 +63,7 @@ def load_trace_processor_shell(platform):
       return local_file
 
   url = TRACE_PROCESSOR_SHELL_BASE_URL + file_name
-  urllib.urlretrieve(url, local_file)
+  urlretrieve(url, local_file)
   if not check_hash(local_file, sha_value):
     os.remove(local_file)
     raise ValueError("Invalid signature.")
