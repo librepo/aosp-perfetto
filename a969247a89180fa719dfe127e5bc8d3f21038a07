@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b124156c_0c494fd2",
+        "filename": "include/perfetto/ext/base/metatrace_events.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "to be honest instead of doing this, which is confusing given that you don\u0027t use base\u0027s metatrace but are abusing its set of tags (I understand why though), I\u0027d\n\n1. Add an explicit couple of string options to the metatrace_proto, like this https://android-review.googlesource.com/c/platform/external/perfetto/+/1288195/1/protos/perfetto/trace/perfetto/perfetto_metatrace.proto (I need the same for the UI)\n\n2. In the TP\u0027s metatrace implementation, just store a const char* (and assume it\u0027s a static lived constant, it\u0027s fine for event names)\n\n3. Spit out the full string instead of the integer.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98141d75_d8c77a71",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "how come these deps are in the shell and not in lib? Don\u0027t you need to depend on this everywhere in the TP code?",
+      "range": {
+        "startLine": 312,
+        "startChar": 20,
+        "endLine": 313,
+        "endChar": 53
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872b5325_ed6cb51d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "a high level comment about all this sub-fucntion would be nice",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 71
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcd8fc29_6c5574a1",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "out of curiosity, why the \"stable\" sort?",
+      "range": {
+        "startLine": 528,
+        "startChar": 9,
+        "endLine": 528,
+        "endChar": 20
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5235d5ef_86f07152",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "isn\u0027t this going to cause yet another fuzzer crash if we overflow this?\nMaybe put a bound on the args len / check the space on every loop iteration?",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 22
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2625109_53fd1a68",
+        "filename": "src/trace_processor/metatrace/metatrace.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "just write_idx_ \u003c kCapacity?",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa48eef_8b9a97c5",
+        "filename": "src/trace_processor/metatrace/metatrace.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "small request, can we call this tp_metatrace.h? So when codesearching we don\u0027t end up staring accidentally at the wrong file for too long? 😊\n\nAlso shouldn\u0027t this be in TP\u0027s base? A sub folder just for this seems overkill IMHO and makes trace_processor\u0027s folder harder to navigate",
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f023fc_86f9461f",
+        "filename": "src/trace_processor/metatrace/metatrace.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "add a comment exlpaining why this is !\u003d base/metatrace.h",
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9980ca60_42563af8",
+        "filename": "src/trace_processor/metatrace/metatrace.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "at this point you can just use uint32_t here as this will be padded anyways and you can avoid worrying aboutt stirngs \u003e 64k",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 10
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28c6063_e652beaf",
+        "filename": "src/trace_processor/metatrace/metatrace.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "3? (for the \\0) ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 76,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb9298e_c9334aa2",
+        "filename": "src/trace_processor/metatrace/metatrace.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "I\u0027d not use \\0 as separator for sake of debugging.\nAll this can be just\nsnprintf(args_buffer[args_buffer_size], \"%.*s:%.*s\\n\", (int)key.size(), key.data(),(int) value.size(), value.data())",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 70
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34d7018d_b073755c",
+        "filename": "src/trace_processor/metatrace/metatrace.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "add a thread checker?",
+      "range": {
+        "startLine": 94,
+        "startChar": 21,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3fb5cf_cb154964",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "I\u0027d call this PERFETTO_TP_TRACE / or _METRICS.\nIf you look at this source as aan outsider is very hard to figure out that this is really irrelevant w.r.t production code behavior.\nYou can drop the SCOPED and ARGSs which imho add less value",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 25
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35305188_7f4ef2ab",
+        "filename": "src/trace_processor/sqlite/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "Why don\u0027t you add the tp_metatrace just to TP\u0027s base, so you don\u0027t have to keep plumbing GN deps?",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287dd6d8_10586701",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "I\u0027d use \\n or some other separator here",
+      "range": {
+        "startLine": 830,
+        "startChar": 77,
+        "endLine": 830,
+        "endChar": 78
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e46c15_ade5955e",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-14T20:14:55Z",
+      "side": 1,
+      "message": "Why O_SYNC? This just makes everything slow for no good reason.\nAlso don\u0027t you want O_TRUNC here?\nIf you don\u0027t you\u0027ll have some very weird behavior if you over-write an existing file (you\u0027ll get a mixture of old and new contents)",
+      "range": {
+        "startLine": 1099,
+        "startChar": 66,
+        "endLine": 1099,
+        "endChar": 72
+      },
+      "revId": "a969247a89180fa719dfe127e5bc8d3f21038a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
