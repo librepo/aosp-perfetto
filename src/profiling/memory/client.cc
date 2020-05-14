@@ -253,6 +253,9 @@ Client::Client(base::UnixSocketRaw sock,
       pid_at_creation_(pid_at_creation) {}
 
 Client::~Client() {
+  // CODE REVIEW: still relevant? Is this only for pure fork, or also clone (in
+  // which case atfork is N/A)?
+
   // This is work-around for code like the following:
   // https://android.googlesource.com/platform/libcore/+/4ecb71f94378716f88703b9f7548b5d24839262f/ojluni/src/main/native/UNIXProcess_md.c#427
   // They fork, close all fds by iterating over /proc/self/fd using opendir.
@@ -277,6 +280,8 @@ const char* Client::GetStackBase() {
   return GetThreadStackBase();
 }
 
+// TODO: comments
+// TODO: most of this becomes N/A for fork... Including the config options.
 bool Client::IsPostFork() {
   if (PERFETTO_UNLIKELY(getpid() != pid_at_creation_)) {
     // Only print the message once, even if we do not shut down the client.

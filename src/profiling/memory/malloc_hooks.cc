@@ -344,6 +344,19 @@ void ShutdownLazy() {
     PERFETTO_PLOG("Unpatching heapprofd hooks failed.");
 }
 
+// TODO: comments
+void AtForkChild() {
+  PERFETTO_LOG("ZXF: post-fork-child");
+  // force-unlock
+  g_client_lock.store(false);
+  // leak child
+  std::shared_ptr<perfetto::profiling::Client>& ref = g_client.ref();
+  new (&ref) std::shared_ptr<perfetto::profiling::Client>();
+
+  PERFETTO_LOG("ZXF: post-fork-child (survived)");
+  PERFETTO_CHECK(g_client.ref().get() == nullptr);
+}
+
 }  // namespace
 
 // Setup for the rest of profiling. The first time profiling is triggered in a
@@ -362,7 +375,16 @@ bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
   using ::perfetto::profiling::Client;
 
   // Table of pointers to backing implementation.
-  g_dispatch.store(malloc_dispatch, std::memory_order_relaxed);
+  bool first_init = g_dispatch.load() == nullptr;
+  g_dispatch.store(malloc_dispatch);
+
+  // TODO: words
+  // hooks will be unpatched automatically if we're dlclosed
+  if (first_init &&
+      pthread_atfork(/*prepare=*/nullptr, /*parent=*/nullptr, &AtForkChild) != 0) {
+    PERFETTO_PLOG("%s: pthread_atfork failed, stopping.", getprogname());
+    return false;
+  }
 
   // TODO(fmayer): Check other destructions of client and make a decision
   // whether we want to ban heap objects in the client or not.
@@ -438,6 +460,8 @@ static void MaybeSampleAllocation(size_t size, void* addr) {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
     if (PERFETTO_UNLIKELY(!s.locked()))
       AbortOnSpinlockTimeout();
+
+    usleep(1000); // TODO: dns
 
     if (!g_client.ref())  // no active client (most likely shutting down)
       return;
@@ -619,11 +643,13 @@ int HEAPPROFD_ADD_PREFIX(_malloc_iterate)(uintptr_t base,
 }
 
 void HEAPPROFD_ADD_PREFIX(_malloc_disable)() {
+  PERFETTO_LOG("ZXF: malloc_disable");
   const MallocDispatch* dispatch = GetDispatch();
   return dispatch->malloc_disable();
 }
 
 void HEAPPROFD_ADD_PREFIX(_malloc_enable)() {
+  PERFETTO_LOG("ZXF: malloc_enable");
   const MallocDispatch* dispatch = GetDispatch();
   return dispatch->malloc_enable();
 }
