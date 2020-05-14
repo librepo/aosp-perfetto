@@ -47,6 +47,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "../../../protos/perfetto/trace/ftrace:zero",
       "../../base",
       "../db:lib",
+      "../metatrace",
       "../storage",
       "../types",
     ]

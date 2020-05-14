@@ -37,6 +37,7 @@
 #include "src/trace_processor/importers/json/json_trace_tokenizer.h"
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/systrace/systrace_trace_parser.h"
+#include "src/trace_processor/metatrace/metatrace.h"
 #include "src/trace_processor/sqlite/span_join_operator_table.h"
 #include "src/trace_processor/sqlite/sql_stats_table.h"
 #include "src/trace_processor/sqlite/sqlite3_str_split.h"
@@ -46,6 +47,9 @@
 #include "src/trace_processor/sqlite/stats_table.h"
 #include "src/trace_processor/sqlite/window_operator_table.h"
 #include "src/trace_processor/types/variadic.h"
+
+#include "protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 #include "src/trace_processor/metrics/metrics.descriptor.h"
 #include "src/trace_processor/metrics/metrics.h"
@@ -695,8 +699,13 @@ TraceProcessor::Iterator TraceProcessorImpl::ExecuteQuery(
     const std::string& sql,
     int64_t time_queued) {
   sqlite3_stmt* raw_stmt;
-  int err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
-                               &raw_stmt, nullptr);
+  int err;
+  {
+    PERFETTO_TP_SCOPED(TP_QUERY_PREPARE);
+    err = sqlite3_prepare_v2(*db_, sql.c_str(), static_cast<int>(sql.size()),
+                             &raw_stmt, nullptr);
+  }
+
   util::Status status;
   uint32_t col_count = 0;
   if (err != SQLITE_OK) {
@@ -801,6 +810,35 @@ util::Status TraceProcessorImpl::ComputeMetric(
   const auto& root_descriptor = pool_.descriptors()[opt_idx.value()];
   return metrics::ComputeMetrics(this, metric_names, sql_metrics_,
                                  root_descriptor, metrics_proto);
+}
+
+void TraceProcessorImpl::EnableMetatrace() {
+  metatrace::Enable();
+}
+
+util::Status TraceProcessorImpl::DisableAndReadMetatrace(
+    std::vector<uint8_t>* trace_proto) {
+  protozero::HeapBuffered<protos::pbzero::Trace> trace;
+  metatrace::DisableAndReadBuffer([&trace](metatrace::Record* record) {
+    auto packet = trace->add_packet();
+    packet->set_timestamp(record->timestamp_ns);
+    auto* evt = packet->set_perfetto_metatrace();
+    evt->set_event_id(record->event_id);
+    evt->set_event_duration_ns(record->duration_ns);
+    evt->set_thread_id(static_cast<uint32_t>(base::GetThreadId()));
+
+    base::StringSplitter s(record->args_buffer, record->args_buffer_size, '\0');
+    for (; s.Next();) {
+      auto* arg_proto = evt->add_args();
+      arg_proto->set_key(s.cur_token());
+
+      bool has_next = s.Next();
+      PERFETTO_CHECK(has_next);
+      arg_proto->set_value(s.cur_token());
+    }
+  });
+  *trace_proto = trace.SerializeAsArray();
+  return util::OkStatus();
 }
 
 TraceProcessor::IteratorImpl::IteratorImpl(TraceProcessorImpl* trace_processor,
