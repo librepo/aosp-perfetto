@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "871947d7_b1fe6943",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-14T11:11:48Z",
+      "side": 1,
+      "message": "Let\u0027s remove this internal URL from the code -- can always mention it on the bug for example.",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 65
+      },
+      "revId": "9332dc33a2217e62ffcef6ad8fa5ee44f05796b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a60fd41_727fdbba",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-14T11:11:48Z",
+      "side": 1,
+      "message": "typo: accumulated",
+      "range": {
+        "startLine": 104,
+        "startChar": 58,
+        "endLine": 104,
+        "endChar": 70
+      },
+      "revId": "9332dc33a2217e62ffcef6ad8fa5ee44f05796b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d90f76_39cfb6fd",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-14T11:11:48Z",
+      "side": 1,
+      "message": "For extra paranoia, let\u0027s set this to 0 now and change it to 1000 when the local patching patch lands. That way there\u0027s no risk of data loss while we\u0027re getting that change in.",
+      "range": {
+        "startLine": 106,
+        "startChar": 63,
+        "endLine": 106,
+        "endChar": 67
+      },
+      "revId": "9332dc33a2217e62ffcef6ad8fa5ee44f05796b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
