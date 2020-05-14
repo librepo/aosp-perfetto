@@ -515,6 +515,46 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
   StringId name_id = kNullStringId;
   char fallback[64];
 
+  auto args_fn = [this, &event](ArgsTracker::BoundInserter* inserter) {
+    using Arg = std::pair<StringId, StringId>;
+    std::vector<Arg> interned;
+    for (auto it = event.args(); it; ++it) {
+      protos::pbzero::PerfettoMetatrace::Arg::Decoder arg_proto(*it);
+      StringId key = context_->storage->InternString(arg_proto.key());
+      StringId value = context_->storage->InternString(arg_proto.value());
+      interned.emplace_back(key, value);
+    }
+
+    std::stable_sort(interned.begin(), interned.end(),
+                     [](const Arg& a, const Arg& b) {
+                       return a.first.raw_id() < b.second.raw_id();
+                     });
+
+    char buffer[2048];
+    uint32_t current_idx = 0;
+    for (auto it = interned.begin(); it != interned.end(); ++it) {
+      auto next = it + 1;
+      StringId key = it->first;
+      StringId next_key = next == interned.end() ? kNullStringId : next->first;
+
+      if (key != next_key && current_idx == 0) {
+        inserter->AddArg(key, Variadic::String(it->second));
+      } else {
+        base::StringWriter writer(buffer, sizeof(buffer));
+        writer.AppendString(context_->storage->GetString(key));
+        writer.AppendChar('[');
+        writer.AppendUnsignedInt(current_idx);
+        writer.AppendChar(']');
+
+        StringId new_key =
+            context_->storage->InternString(writer.GetStringView());
+        inserter->AddArg(key, new_key, Variadic::String(it->second));
+
+        current_idx = key == next_key ? current_idx + 1 : 0;
+      }
+    }
+  };
+
   if (event.has_event_id()) {
     auto eid = event.event_id();
     if (eid < metatrace::EVENTS_MAX) {
@@ -525,7 +565,7 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
     }
     TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
     context_->slice_tracker->Scoped(ts, track_id, cat_id, name_id,
-                                    event.event_duration_ns());
+                                    event.event_duration_ns(), args_fn);
   } else if (event.has_counter_id()) {
     auto cid = event.counter_id();
     if (cid < metatrace::COUNTERS_MAX) {
@@ -536,7 +576,12 @@ void ProtoTraceParser::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
     }
     TrackId track =
         context_->track_tracker->InternThreadCounterTrack(name_id, utid);
-    context_->event_tracker->PushCounter(ts, event.counter_value(), track);
+    auto opt_id =
+        context_->event_tracker->PushCounter(ts, event.counter_value(), track);
+    if (opt_id) {
+      auto inserter = context_->args_tracker->AddArgsTo(*opt_id);
+      args_fn(&inserter);
+    }
   }
 
   if (event.has_overruns())
