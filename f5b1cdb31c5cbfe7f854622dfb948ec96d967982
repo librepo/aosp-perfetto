@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79ebf004_275aa37f",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-05-14T16:17:19Z",
+      "side": 1,
+      "message": "Thinking out loud: this is fine to have on the hotpath since it\u0027ll be a comparison of a local with a TLS-cached value from bionic.\n\nOtherwise, we could\u0027ve moved it to the mutex timeout path, so that it\u0027ll fire after the first timeout. But that shouldn\u0027t be necessary per above.",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 3
+      },
+      "revId": "f5b1cdb31c5cbfe7f854622dfb948ec96d967982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
