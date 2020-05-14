@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fb2e42fb_06b629cc",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-14T11:20:55Z",
+      "side": 1,
+      "message": "I\u0027d encapsulate this in a new tracker and expose a ParseTaskState function which does this if check instead of spreading this around the codebase.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "717750731d298b90b6638c7fe1d3fe0a5572f299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2b64eee_859a454c",
         "filename": "src/trace_processor/storage/trace_storage.cc",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2020-05-14T04:59:59Z",
       "side": 1,
       "message": "I don\u0027t think this should be here but I\u0027m also not sure of where would be better?",
+      "revId": "717750731d298b90b6638c7fe1d3fe0a5572f299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4353b502_5e0fac69",
+        "filename": "src/trace_processor/storage/trace_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-14T11:20:55Z",
+      "side": 1,
+      "message": "Ideally this would be cached in a tracker the first time you see the systeminfo packet. You really don\u0027t want to be running all this code on every sched_switch event.",
+      "parentUuid": "f2b64eee_859a454c",
       "revId": "717750731d298b90b6638c7fe1d3fe0a5572f299",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
