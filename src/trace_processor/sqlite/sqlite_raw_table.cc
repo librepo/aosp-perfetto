@@ -39,18 +39,6 @@ namespace perfetto {
 namespace trace_processor {
 
 namespace {
-std::tuple<uint32_t, uint32_t> ParseKernelReleaseVersion(
-    base::StringView system_release) {
-  size_t first_dot_pos = system_release.find(".");
-  size_t second_dot_pos = system_release.find(".", first_dot_pos + 1);
-  auto major_version = base::StringToUInt32(
-      system_release.substr(0, first_dot_pos).ToStdString());
-  auto minor_version = base::StringToUInt32(
-      system_release
-          .substr(first_dot_pos + 1, second_dot_pos - (first_dot_pos + 1))
-          .ToStdString());
-  return std::make_tuple(major_version.value(), minor_version.value());
-}
 
 struct FtraceTime {
   FtraceTime(int64_t ns)
@@ -99,8 +87,6 @@ class ArgsSerializer {
   void WriteArgAtRow(uint32_t arg_index, ValueWriter writer);
 
   void WriteValue(const Variadic& variadic);
-
-  bool ParseGfpFlags(Variadic value);
 
   uint32_t FieldIdToRow(uint32_t field_id) {
     PERFETTO_DCHECK(field_id > 0);
@@ -185,8 +171,15 @@ void ArgsSerializer::SerializeArgs() {
     WriteArgForField(SS::kPrevStateFieldNumber, [this](const Variadic& value) {
       PERFETTO_DCHECK(value.type == Variadic::Type::kInt);
       auto state = static_cast<uint16_t>(value.int_value);
-      writer_->AppendString(
-          ftrace_utils::TaskState(state).ToString('|').data());
+      auto version = storage_->GetLinuxKernelVersion();
+      if (version) {
+        writer_->AppendString(ftrace_utils::TaskState(state, version.value())
+                                  .ToString('|')
+                                  .data());
+      } else {
+        writer_->AppendString(
+            ftrace_utils::TaskState(state).ToString('|').data());
+      }
     });
     writer_->AppendLiteral(" ==>");
     WriteArgForField(SS::kNextCommFieldNumber);
@@ -400,8 +393,8 @@ void ArgsSerializer::WriteArgAtRow(uint32_t arg_row, ValueWriter writer) {
   writer_->AppendString(key.c_str(), key.size());
   writer_->AppendChar('=');
 
-  if (key == "gfp_flags" && ParseGfpFlags(value))
-    return;
+  if (key == "gfp_flags")
+    WriteGfpFlag(value.uint_value, storage_->GetLinuxKernelVersion(), writer_);
   writer(value);
 }
 
@@ -433,28 +426,6 @@ void ArgsSerializer::WriteValue(const Variadic& value) {
       break;
     }
   }
-}
-
-bool ArgsSerializer::ParseGfpFlags(Variadic value) {
-  const auto& metadata_table = storage_->metadata_table();
-
-  auto opt_name_idx = metadata_table.name().IndexOf(
-      metadata::kNames[metadata::KeyIDs::system_name]);
-  auto opt_release_idx = metadata_table.name().IndexOf(
-      metadata::kNames[metadata::KeyIDs::system_release]);
-  if (!opt_name_idx || !opt_release_idx)
-    return false;
-
-  const auto& str_value = metadata_table.str_value();
-  base::StringView system_name = str_value.GetString(*opt_name_idx);
-  if (system_name != "Linux")
-    return false;
-
-  base::StringView system_release = str_value.GetString(*opt_release_idx);
-  auto version = ParseKernelReleaseVersion(system_release);
-
-  WriteGfpFlag(value.uint_value, version, writer_);
-  return true;
 }
 
 }  // namespace
