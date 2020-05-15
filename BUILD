@@ -1015,6 +1015,8 @@ filegroup(
         "src/trace_processor/chunked_trace_reader.h",
         "src/trace_processor/forwarding_trace_parser.cc",
         "src/trace_processor/forwarding_trace_parser.h",
+        "src/trace_processor/importers/common/kernel_version_tracker.cc",
+        "src/trace_processor/importers/common/kernel_version_tracker.h",
         "src/trace_processor/importers/default_modules.cc",
         "src/trace_processor/importers/default_modules.h",
         "src/trace_processor/importers/ftrace/ftrace_module.cc",

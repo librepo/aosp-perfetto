@@ -63,6 +63,8 @@ source_set("storage_minimal") {
     "chunked_trace_reader.h",
     "forwarding_trace_parser.cc",
     "forwarding_trace_parser.h",
+    "importers/common/kernel_version_tracker.cc",
+    "importers/common/kernel_version_tracker.h",
     "importers/default_modules.cc",
     "importers/default_modules.h",
     "importers/ftrace/ftrace_module.cc",
