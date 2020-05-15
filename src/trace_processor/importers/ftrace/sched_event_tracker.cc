@@ -239,7 +239,14 @@ void SchedEventTracker::ClosePendingSlice(uint32_t pending_slice_idx,
   // We store the state as a uint16 as we only consider values up to 2048
   // when unpacking the information inside; this allows savings of 48 bits
   // per slice.
-  auto task_state = ftrace_utils::TaskState(static_cast<uint16_t>(prev_state));
+  auto version = context_->storage->GetLinuxKernelVersion();
+  ftrace_utils::TaskState task_state;
+  if (version) {
+    task_state = ftrace_utils::TaskState(static_cast<uint16_t>(prev_state),
+                                         version.value());
+  } else {
+    task_state = ftrace_utils::TaskState(static_cast<uint16_t>(prev_state));
+  }
   if (!task_state.is_valid()) {
     context_->storage->IncrementStats(stats::task_state_invalid);
   }
