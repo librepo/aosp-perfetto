@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d967e6e_3a406baa",
+        "filename": "src/trace_processor/metrics/android/android_lmk_reason.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-05-16T15:14:26Z",
+      "side": 0,
+      "message": "This view was useful for reading the trace. We use it in our docs on what to check in an LMK trace. Maybe we should keep it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "f5f132355f291635f64cbedc683ea1a846d71acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
