@@ -22,6 +22,30 @@
       "revId": "f5f132355f291635f64cbedc683ea1a846d71acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "427af918_168b64b9",
+        "filename": "src/trace_processor/metrics/android/android_lmk_reason.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-05-17T10:14:02Z",
+      "side": 0,
+      "message": "I\u0027d like to avoid unintentional surface area because I\u0027m seeing various places depending on the metrics/ code nowadays.\nIf this is a matter of docs only, let\u0027s put the query in the docs itself. Also not sure you can RUN_METRIC from the UI right now",
+      "parentUuid": "2d967e6e_3a406baa",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "f5f132355f291635f64cbedc683ea1a846d71acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
