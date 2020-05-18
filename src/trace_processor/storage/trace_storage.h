@@ -598,6 +598,9 @@ class TraceStorage {
   // Returns (0, 0) if the trace is empty.
   std::pair<int64_t, int64_t> GetTraceTimestampBoundsNs() const;
 
+  // Major and minor version number.
+  base::Optional<std::pair<uint32_t, uint32_t>> GetLinuxKernelVersion() const;
+
   // TODO(lalitm): remove this when we have a better home.
   std::vector<MappingId> FindMappingRow(StringId name,
                                         StringId build_id) const {
