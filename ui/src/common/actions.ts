@@ -14,7 +14,7 @@
 
 import {Draft} from 'immer';
 
-import {assertExists} from '../base/logging';
+import {assertExists, assertTrue} from '../base/logging';
 import {
   Area,
   CallsiteInfo,
@@ -62,6 +62,7 @@ function clearTraceState(state: StateDraft) {
   const availableAdbDevices = state.availableAdbDevices;
   const chromeCategories = state.chromeCategories;
   const newEngineMode = state.newEngineMode;
+  const metatracingEnabled = state.metatracingEnabled;
 
   Object.assign(state, createEmptyState());
   state.nextId = nextId;
@@ -72,6 +73,7 @@ function clearTraceState(state: StateDraft) {
   state.availableAdbDevices = availableAdbDevices;
   state.chromeCategories = chromeCategories;
   state.newEngineMode = newEngineMode;
+  state.metatracingEnabled = metatracingEnabled;
 }
 
 export const StateActions = {
@@ -548,6 +550,26 @@ export const StateActions = {
 
   deselect(state: StateDraft, _: {}): void {
     state.currentSelection = null;
+  },
+
+  enableMetatrace(state: StateDraft, _: {}): void {
+    state.metatracingEnabled = true;
+  },
+
+  disableAndDownloadMetatrace(state: StateDraft, _: {}): void {
+    // Disabling metatracing with downloading is only allowed when
+    // a trace is loaded.
+    const engine = Object.values(state.engines)[0];
+    assertTrue(engine !== undefined);
+    state.metatracingEnabled = false;
+  },
+
+  disableMetatrace(state: StateDraft, _: {}): void {
+    // Disabling metatracing without downloading is only allowed when
+    // no trace is loaded.
+    const engine = Object.values(state.engines)[0];
+    assertTrue(engine === undefined);
+    state.metatracingEnabled = false;
   },
 
   updateLogsPagination(state: StateDraft, args: LogsPagination): void {

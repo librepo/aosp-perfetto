@@ -91,10 +91,12 @@ interface ThreadSliceTrack {
 export class TraceController extends Controller<States> {
   private readonly engineId: string;
   private engine?: Engine;
+  private metatraceEnabled: boolean;
 
   constructor(engineId: string) {
     super('init');
     this.engineId = engineId;
+    this.metatraceEnabled = false;
   }
 
   onDestroy() {
@@ -105,6 +107,8 @@ export class TraceController extends Controller<States> {
 
   run() {
     const engineCfg = assertExists(globals.state.engines[this.engineId]);
+    this.updateMetatraceState();
+
     switch (this.state) {
       case 'init':
         this.loadTrace()
@@ -185,6 +189,22 @@ export class TraceController extends Controller<States> {
     return;
   }
 
+  private async updateMetatraceState() {
+    if (this.engine === undefined) return;
+    if (this.metatraceEnabled === globals.state.metatracingEnabled) return;
+
+    const engine = assertExists(this.engine);
+    if (globals.state.metatracingEnabled) {
+      await engine.enableMetatrace();
+    } else {
+      const data = await engine.disableAndReadMetatrace();
+      const file = new Blob([data]);
+      const name = 'metatrace.pftrace';
+      globals.publish('FileDownload', {file, name});
+    }
+    this.metatraceEnabled = globals.state.metatracingEnabled;
+  }
+
   private async loadTrace(): Promise<EngineMode> {
     this.updateStatus('Creating trace processor');
     // Check if there is any instance of the trace_processor_shell running in
@@ -213,6 +233,15 @@ export class TraceController extends Controller<States> {
           createWasmEngine(this.engineId),
           LoadingManager.getInstance);
     }
+
+    // Before dispatching whether the engine is ready, update the
+    // trace processor with the metatracing state.
+    if (globals.state.metatracingEnabled) {
+      await this.engine.enableMetatrace();
+    } else {
+      await this.engine.disableAndReadMetatrace();
+    }
+    this.metatraceEnabled = globals.state.metatracingEnabled;
 
     globals.dispatch(Actions.setEngineReady({
       engineId: this.engineId,

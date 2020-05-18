@@ -292,6 +292,11 @@ export interface State {
   recordingStatus?: string;
 
   chromeCategories: string[]|undefined;
+
+  /**
+   * Metatracing
+   */
+  metatracingEnabled: boolean;
 }
 
 export const defaultTraceTime = {
@@ -729,6 +734,8 @@ export function createEmptyState(): State {
     availableAdbDevices: [],
 
     chromeCategories: undefined,
+
+    metatracingEnabled: false,
   };
 }
 
