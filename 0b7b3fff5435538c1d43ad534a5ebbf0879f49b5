@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4523661a_ea02b32c",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-05-19T09:14:58Z",
+      "side": 1,
+      "message": "Actually, this cannot be done in TracingMuxerImpl::Initialize, because the shared memory arbiter will not have been created yet. The correct place is in TracingMuxerImpl::ProducerImpl::OnTracingSetup(). PTAL, thanks.",
+      "parentUuid": "5f71f8d3_7dd45866",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "0b7b3fff5435538c1d43ad534a5ebbf0879f49b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e121f73c_5284b447",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 12
