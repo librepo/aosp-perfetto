@@ -22,6 +22,30 @@
       "revId": "8cd06cd95c0f9aee83c70d4fc2079ab66b87c889",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deec16dd_f2a80b00",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-05-19T16:52:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e09b46f_c825cc5c",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "8cd06cd95c0f9aee83c70d4fc2079ab66b87c889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
