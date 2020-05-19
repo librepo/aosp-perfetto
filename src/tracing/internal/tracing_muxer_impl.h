@@ -92,6 +92,22 @@ class TracingMuxerImpl : public TracingMuxer {
   // backends. TracingSessionID is global only within the scope of one service.
   using TracingSessionGlobalID = uint64_t;
 
+  // This value for SharedMemoryArbiter's batch_commits_duration_ms was
+  // determined by load testing, using the script at
+  // https://chromium-review.googlesource.com/c/chromium/src/+/1835498. See
+  // commit 2fc0474d9 and crbug.com/1029298 for more context.
+  //
+  // Note that since this value is non-zero, it could lead to a loss of batched
+  // data at the end of a tracing session. To address this, the producer enables
+  // asynchronous stopping of datasources and flushes the accumulated commits
+  // while a datasource is being stopped.
+  //
+  // TODO(lri): setting this to 0 temporarily - to avoid data loss during a
+  // crash until
+  // https://android-review.googlesource.com/c/platform/external/perfetto/+/1309414/8
+  // lands. Set to 1000 after the patch lands.
+  static constexpr uint32_t kShmArbiterBatchCommitDurationMs = 0;
+
   static void InitializeInstance(const TracingInitArgs&);
 
   // TracingMuxer implementation.
