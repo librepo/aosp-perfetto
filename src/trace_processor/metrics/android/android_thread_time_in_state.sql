@@ -17,21 +17,9 @@
 SELECT RUN_METRIC('android/cpu_info.sql');
 SELECT RUN_METRIC('android/process_metadata.sql');
 
-CREATE VIEW android_thread_time_in_state_raw AS
+CREATE VIEW android_thread_time_in_state_base AS
 SELECT
-  utid,
-  CAST(SUBSTR(slices.name, 18) AS int) AS cpu,
-  key AS freq,
-  MAX(int_value) - MIN(int_value) runtime_ms
-FROM slices
-JOIN thread_track ON (slices.track_id = thread_track.id)
-JOIN args USING (arg_set_id)
-WHERE slices.name LIKE "time_in_state.%"
-GROUP by 1, 2, 3;
-
-CREATE TABLE android_thread_time_in_state_counters AS
-SELECT
-  utid,
+  *,
   (
     SELECT
       CASE
@@ -43,7 +31,40 @@ SELECT
         ELSE 'unknown'
       END
     FROM core_layout_type
-  ) AS core_type,
+  ) AS core_type
+FROM (
+  SELECT
+    s.ts AS ts,
+    t.upid AS upid,
+    CAST(SUBSTR(s.name, 18) AS int) AS cpu,
+    tt.utid AS utid,
+    -- We need globally unique track names so add the utid even when we
+    -- know the name. But when we don't, also use the tid because that's what
+    -- the rest of the UI does.
+    IFNULL(t.name, 'Thread ' || tt.tid) || ' (' || tt.utid || ')'
+        AS thread_name,
+    a.key AS freq,
+    int_value as runtime_ms_counter
+  FROM slices s
+    JOIN thread_track tt ON s.track_id = tt.id
+    JOIN args a USING (arg_set_id)
+    JOIN thread t ON t.utid = tt.utid
+  WHERE s.name LIKE 'time_in_state.%'
+);
+
+CREATE VIEW android_thread_time_in_state_raw AS
+SELECT
+  utid,
+  core_type,
+  freq,
+  MAX(runtime_ms_counter) - MIN(runtime_ms_counter) runtime_ms
+FROM android_thread_time_in_state_base
+GROUP by 1, 2, 3;
+
+CREATE TABLE android_thread_time_in_state_counters AS
+SELECT
+  utid,
+  core_type,
   SUM(runtime_ms) runtime_ms
 FROM android_thread_time_in_state_raw
 GROUP BY 1, 2
@@ -105,3 +126,30 @@ SELECT AndroidThreadTimeInStateMetric(
     JOIN android_thread_time_in_state_threads USING (upid)
   )
 );
+
+CREATE VIEW android_thread_time_in_state_annotations_raw AS
+SELECT
+  ts,
+  ts - LAG(ts) OVER (PARTITION BY core_type, utid ORDER BY ts) AS dur,
+  upid,
+  core_type,
+  utid,
+  thread_name,
+  freq,
+  runtime_ms_counter - LAG(runtime_ms_counter)
+      OVER (PARTITION BY core_type, utid, freq ORDER BY ts) AS runtime_ms
+FROM android_thread_time_in_state_base;
+
+CREATE VIEW android_thread_time_in_state_annotations AS
+SELECT
+  'counter' AS track_type,
+  thread_name || ' (' || core_type || ' core)' as track_name,
+  ts,
+  dur,
+  upid,
+  sum(runtime_ms * freq / 1000) AS value -- i.e. cycles
+FROM android_thread_time_in_state_annotations_raw
+WHERE thread_name IS NOT NULL
+  AND runtime_ms IS NOT NULL
+  AND dur != 0
+GROUP BY 1, 2, 3, 4, 5;
