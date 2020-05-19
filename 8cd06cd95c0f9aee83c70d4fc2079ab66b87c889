@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e09b46f_c825cc5c",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-05-19T16:26:57Z",
+      "side": 1,
+      "message": "nit: I was asked to not abbreviate table names to single letter and use full name instead, e.g. `slices.ts` instead of `s.ts`.",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "8cd06cd95c0f9aee83c70d4fc2079ab66b87c889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
