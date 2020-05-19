@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62daf7eb_a5c2dcb2",
+        "filename": "ui/src/assets/analyze_page.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-19T15:56:08Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "e9a45d2c4d885c388b92d8d4a36e16ca338e910e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3270c7b0_7a7f12ce",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-19T15:56:08Z",
+      "side": 1,
+      "message": "super-nit: event for consistency with the other case",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "e9a45d2c4d885c388b92d8d4a36e16ca338e910e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7bb3e3b_b4a4b8a9",
+        "filename": "ui/src/frontend/analyze_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-19T15:56:08Z",
+      "side": 1,
+      "message": "was it not possible to hook these up via:\n\n    return m(\u0027textarea.query-input\u0027, {\n      placeholder: INPUT_PLACEHOLDER,\n      oninput: e \u003d\u003e this.onInput(e),\n      onkeydown: e ...,\n    });\n\nfine if so just trying to understand why",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "e9a45d2c4d885c388b92d8d4a36e16ca338e910e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
