@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "987e8a00_9ecf4d43",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-20T16:00:08Z",
+      "side": 1,
+      "message": "typo: written",
+      "range": {
+        "startLine": 1157,
+        "startChar": 65,
+        "endLine": 1157,
+        "endChar": 71
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9395a516_cab6ccc0",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-20T16:00:08Z",
+      "side": 1,
+      "message": "Would default_trace_clock make sense to highlight that this is just the default that can be overridden?",
+      "range": {
+        "startLine": 1160,
+        "startChar": 26,
+        "endLine": 1160,
+        "endChar": 37
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b1a8cc6_0b3d63f8",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-20T16:00:08Z",
+      "side": 1,
+      "message": "nit: braces",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 24
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3317a568_6e35b799",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-20T16:00:08Z",
+      "side": 1,
+      "message": "Can we use the right type here?",
+      "range": {
+        "startLine": 2411,
+        "startChar": 40,
+        "endLine": 2411,
+        "endChar": 43
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
