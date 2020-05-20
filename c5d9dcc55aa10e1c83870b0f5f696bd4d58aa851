@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c72144dc_043faa70",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:51:37Z",
+      "side": 1,
+      "message": "nit: slice. slices is legacy and will be rmeoved at some point.",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 13
+      },
+      "revId": "c5d9dcc55aa10e1c83870b0f5f696bd4d58aa851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1efbc3a_12b7e86a",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:51:37Z",
+      "side": 1,
+      "message": "For production code, I\u0027d always group by explicit column names (this seems to have been a mistake we had here before.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "c5d9dcc55aa10e1c83870b0f5f696bd4d58aa851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c612f3c4_647afd82",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:51:37Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "c5d9dcc55aa10e1c83870b0f5f696bd4d58aa851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e98acea_a786cf6b",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:51:37Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be the same as the partition by above? You\u0027re going to get some funky results otherwise right?",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 58
+      },
+      "revId": "c5d9dcc55aa10e1c83870b0f5f696bd4d58aa851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14baa30e_74ffb018",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:51:37Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 154,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 23
+      },
+      "revId": "c5d9dcc55aa10e1c83870b0f5f696bd4d58aa851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
