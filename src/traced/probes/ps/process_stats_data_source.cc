@@ -622,6 +622,7 @@ void ProcessStatsDataSource::WriteThreadStats(int32_t pid, int32_t tid) {
   protos::pbzero::ProcessStats_Thread* thread = nullptr;
   base::StringSplitter entries(std::move(time_in_state), '\n');
   uint32_t last_cpu = 0;
+  bool skipped_all_zero = true;
   while (entries.Next()) {
     std::string line(entries.cur_token());
     if (base::StartsWith(line, "cpu")) {
@@ -657,7 +658,12 @@ void ProcessStatsDataSource::WriteThreadStats(int32_t pid, int32_t tid) {
       }
       thread->add_cpu_freq_indices(freq_index);
       thread->add_cpu_freq_ticks(ticks);
+    } else {
+      skipped_all_zero &= ticks == 0;
     }
+  }
+  if (skipped_all_zero && thread != nullptr) {
+    thread->set_cpu_freq_skipped_all_zero(true);
   }
 }
 
