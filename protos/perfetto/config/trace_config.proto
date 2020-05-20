@@ -17,6 +17,7 @@
 syntax = "proto2";
 
 import "protos/perfetto/config/data_source_config.proto";
+import "protos/perfetto/common/builtin_clock.proto";
 
 package perfetto.protos;
 
@@ -85,6 +86,11 @@ message TraceConfig {
     // Disable emitting events for data-source state changes (e.g. the marker
     // for all data sources having ACKed the start of the trace).
     optional bool disable_service_events = 4;
+
+    // The authorative clock domain for the trace. Defaults to BOOTTIME. See
+    // also ClockSnapshot's trace_clock. The configured value is writen into the
+    // trace as part of the ClockSnapshots emitted by the service.
+    optional BuiltinClock trace_clock = 5;
   }
   optional BuiltinDataSource builtin_data_sources = 20;
 

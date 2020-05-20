@@ -178,6 +178,7 @@ class ClockTracker {
                                           ClockId target_clock_id);
 
   base::Optional<int64_t> ToTraceTime(ClockId clock_id, int64_t timestamp) {
+    trace_time_clock_id_used_for_conversion_ = true;
     if (clock_id == trace_time_clock_id_)
       return timestamp;
     return Convert(clock_id, timestamp, trace_time_clock_id_);
@@ -185,6 +186,13 @@ class ClockTracker {
 
   void SetTraceTimeClock(ClockId clock_id) {
     PERFETTO_DCHECK(!IsReservedSeqScopedClockId(clock_id));
+    if (trace_time_clock_id_used_for_conversion_) {
+      PERFETTO_ELOG("Not updating trace time clock from "
+                    << trace_time_clock_id_ " to " << clock_id
+                    << " because the old clock was already used for timestamp "
+                       "conversion - ClockSnapshot too late in trace?");
+      return;
+    }
     trace_time_clock_id_ = clock_id;
   }
 
@@ -299,6 +307,7 @@ class ClockTracker {
   bool cache_lookups_disabled_for_testing_ = false;
   std::minstd_rand rnd_;  // For cache eviction.
   uint32_t cur_snapshot_id_ = 0;
+  bool trace_time_clock_id_used_for_conversion_ = false;
 };
 
 }  // namespace trace_processor
