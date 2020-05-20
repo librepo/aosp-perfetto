@@ -33,6 +33,7 @@ import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {maybeShowErrorDialog} from './error_dialog';
 import {
   CounterDetails,
+  CpuProfileDetails,
   globals,
   HeapProfileDetails,
   QuantizedLoad,
@@ -127,6 +128,11 @@ class FrontendApi {
 
   publishHeapProfileDetails(click: HeapProfileDetails) {
     globals.heapProfileDetails = click;
+    this.redraw();
+  }
+
+  publishCpuProfileDetails(click: CpuProfileDetails) {
+    globals.cpuProfileDetails = click;
     this.redraw();
   }
 
