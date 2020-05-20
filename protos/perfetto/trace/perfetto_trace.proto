@@ -6258,6 +6258,10 @@ message ProcessStats {
     // Read from /proc/tid/time_in_state.
     repeated uint32 cpu_freq_indices = 2;
     repeated uint64 cpu_freq_ticks = 3;
+    // Whether all frequencies with non-zero ticks are present in
+    // `cpu_freq_indices`. This marker is used to detect packets that describe
+    // time_in_state exhaustively.
+    optional bool cpu_freq_incremental = 4;
   }
 
   message Process {
