@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4a68f10_90d4e38c",
+        "filename": "src/trace_processor/importers/common/kernel_version_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:42:37Z",
+      "side": 1,
+      "message": "Can we name this something more generic like SystemInfoTracker. That way, we can put more stuff here in the future.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "4be74c377fcf87938651161f9bdc97b573797fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb76d59_9dd31ade",
+        "filename": "src/trace_processor/importers/common/kernel_version_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:42:37Z",
+      "side": 1,
+      "message": "To me it makes more sense if this exposes a GetKernelVersion method and this is done by thhe caller than coupling this here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "4be74c377fcf87938651161f9bdc97b573797fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2952e0_baebc85f",
+        "filename": "src/trace_processor/importers/common/kernel_version_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:42:37Z",
+      "side": 1,
+      "message": "Would make this a struct to be a bit more explicit (will also make code elsewhere nicer).",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "4be74c377fcf87938651161f9bdc97b573797fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ebba70_449ee556",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:42:37Z",
+      "side": 1,
+      "message": "You don\u0027t need the storage field if you\u0027re plumbing context as the context has the storage as a field",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "4be74c377fcf87938651161f9bdc97b573797fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398cc981_fd7ecd99",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-20T13:42:37Z",
+      "side": 1,
+      "message": "Why change this name?",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "4be74c377fcf87938651161f9bdc97b573797fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
