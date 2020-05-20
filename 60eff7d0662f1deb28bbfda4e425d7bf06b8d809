@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe76cdda_01543a74",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-05-20T14:55:46Z",
+      "side": 1,
+      "message": "This is an else if and you\u0027ve removed pthread.h on linux and android is that okay?\n\nAlso perhaps it would be easier to do\n\n#elif PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)\n  #include \u003cpthread.h\u003e\n#else\n  #include \u003cpthread.h\u003e\n  #include \u003csys/syscall.h\u003e\n  #include \u003csys/types.h\u003e\n  #include \u003cunistd.h\u003e\n#endif\n\nThen it makes clear that NACL is the exception?",
+      "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
