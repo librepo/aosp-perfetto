@@ -34,6 +34,24 @@
       "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afebf52c_0379be32",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-05-20T15:19:56Z",
+      "side": 1,
+      "message": "Makes sense, but then doesn\u0027t android and linux still need the \u003cpthread.h\u003e include? Its missing after this change.",
+      "parentUuid": "49e2a78f_8a4e46f3",
+      "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
