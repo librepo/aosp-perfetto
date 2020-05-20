@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c810f614_ade7b2aa",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-20T16:20:47Z",
+      "side": 1,
+      "message": "nit 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f860bfcb_a1e3527f",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-20T16:20:47Z",
+      "side": 1,
+      "message": "is there any chance we can kill these? or do we use them? these are a mistake (of mine) we shoul never have exposed these, as they refer to traced_probes",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "987e8a00_9ecf4d43",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 6
@@ -36,6 +82,30 @@
       "writtenOn": "2020-05-20T16:00:08Z",
       "side": 1,
       "message": "Would default_trace_clock make sense to highlight that this is just the default that can be overridden?",
+      "range": {
+        "startLine": 1160,
+        "startChar": 26,
+        "endLine": 1160,
+        "endChar": 37
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70eaa7ea_e247655d",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-20T16:20:47Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "9395a516_cab6ccc0",
       "range": {
         "startLine": 1160,
         "startChar": 26,
