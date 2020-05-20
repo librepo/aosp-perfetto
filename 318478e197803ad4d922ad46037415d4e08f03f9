@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf8330ae_527cad60",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-20T17:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c810f614_ade7b2aa",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f860bfcb_a1e3527f",
         "filename": "protos/perfetto/common/builtin_clock.proto",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2b2bdd72_616b21db",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-20T17:50:48Z",
+      "side": 1,
+      "message": "Let\u0027s try 😊",
+      "parentUuid": "f860bfcb_a1e3527f",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "987e8a00_9ecf4d43",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ef2261_fd1a345c",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-20T17:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987e8a00_9ecf4d43",
+      "range": {
+        "startLine": 1157,
+        "startChar": 65,
+        "endLine": 1157,
+        "endChar": 71
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e8943ac1_1aa7d7fa",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-20T17:50:48Z",
+      "side": 1,
+      "message": "Renamed to \"primary_trace_clock\". (Sadly, \"default\" would be confusing too, because - on purpose - this value doesn\u0027t actually change the default value of \"timestamp_clock_id\" in TracePacket.)",
+      "parentUuid": "70eaa7ea_e247655d",
+      "range": {
+        "startLine": 1160,
+        "startChar": 26,
+        "endLine": 1160,
+        "endChar": 37
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b1a8cc6_0b3d63f8",
         "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
         "patchSetId": 6
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "50682471_e33c2504",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-20T17:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b1a8cc6_0b3d63f8",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 24
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3317a568_6e35b799",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 6
@@ -161,6 +281,30 @@
       "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c39107_eed9b98a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-20T17:50:48Z",
+      "side": 1,
+      "message": "Done. Sadly it still requires a cast here from the gen:: to pbzero:: version of the enum.",
+      "parentUuid": "3317a568_6e35b799",
+      "range": {
+        "startLine": 2411,
+        "startChar": 40,
+        "endLine": 2411,
+        "endChar": 43
+      },
+      "revId": "318478e197803ad4d922ad46037415d4e08f03f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
