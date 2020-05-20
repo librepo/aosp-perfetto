@@ -40,6 +40,7 @@
 #include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/core/trace_config.h"
 #include "src/tracing/core/id_allocator.h"
+
 namespace perfetto {
 
 namespace base {
@@ -546,7 +547,9 @@ class TracingServiceImpl : public TracingService {
                               DataSourceInstance* instance,
                               bool disable_immediately);
   void SnapshotSyncMarker(std::vector<TracePacket>*);
-  void SnapshotClocks(std::vector<TracePacket>*, bool set_root_timestamp);
+  void SnapshotClocks(std::vector<TracePacket>*,
+                      int trace_clock,
+                      bool set_root_timestamp);
   void SnapshotStats(TracingSession*, std::vector<TracePacket>*);
   TraceStats GetTraceStats(TracingSession* tracing_session);
   void MaybeEmitServiceEvents(TracingSession*, std::vector<TracePacket>*);
