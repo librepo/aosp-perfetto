@@ -16,6 +16,24 @@
       "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e2a78f_8a4e46f3",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-20T15:14:50Z",
+      "side": 1,
+      "message": "Hehe, I considered doing that at first too 😊\n\nThe if below really only needs most of these headers on specific OSes though, so the \"#else\" section here was kind of a \"catch-all\" section before (i.e. including unnecessary headers on many platforms). All other platforms (nacl, mac, \"unspecified\") except for android/linux only need pthread, so it seems to make more sense to separate out android\u0026linux. Basically, android/linux is the exception, NaCl is using the \"default\" include (pthread) only.",
+      "parentUuid": "fe76cdda_01543a74",
+      "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
