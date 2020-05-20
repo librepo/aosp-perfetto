@@ -727,6 +727,8 @@ filegroup(
         "src/trace_processor/importers/common/event_tracker.h",
         "src/trace_processor/importers/common/global_args_tracker.cc",
         "src/trace_processor/importers/common/global_args_tracker.h",
+        "src/trace_processor/importers/common/kernel_version_tracker.cc",
+        "src/trace_processor/importers/common/kernel_version_tracker.h",
         "src/trace_processor/importers/common/process_tracker.cc",
         "src/trace_processor/importers/common/process_tracker.h",
         "src/trace_processor/importers/common/slice_tracker.cc",

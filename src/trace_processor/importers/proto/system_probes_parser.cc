@@ -22,6 +22,7 @@
 #include "perfetto/ext/traced/sys_stats_counters.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
+#include "src/trace_processor/importers/common/kernel_version_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
@@ -360,6 +361,11 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
     } else {
       PERFETTO_ELOG("Unknown architecture %s", machine.ToStdString().c_str());
     }
+
+    KernelVersionTracker* kernel_version_tracker =
+        KernelVersionTracker::GetOrCreate(context_);
+    kernel_version_tracker->SetKernelVersion(utsname.sysname(),
+                                             utsname.release());
 
     StringPool::Id sysname_id =
         context_->storage->InternString(utsname.sysname());

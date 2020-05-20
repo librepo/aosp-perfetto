@@ -21,6 +21,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
+#include "src/trace_processor/importers/common/kernel_version_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_descriptors.h"
 #include "src/trace_processor/storage/stats.h"
@@ -239,7 +240,10 @@ void SchedEventTracker::ClosePendingSlice(uint32_t pending_slice_idx,
   // We store the state as a uint16 as we only consider values up to 2048
   // when unpacking the information inside; this allows savings of 48 bits
   // per slice.
-  auto task_state = ftrace_utils::TaskState(static_cast<uint16_t>(prev_state));
+  KernelVersionTracker* kernel_version_tracker =
+      KernelVersionTracker::GetOrCreate(context_);
+  auto task_state =
+      kernel_version_tracker->ParseTaskState(static_cast<uint16_t>(prev_state));
   if (!task_state.is_valid()) {
     context_->storage->IncrementStats(stats::task_state_invalid);
   }

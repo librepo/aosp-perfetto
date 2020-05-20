@@ -21,6 +21,7 @@
 #include <limits>
 
 #include "perfetto/ext/base/no_destructor.h"
+#include "perfetto/ext/base/string_utils.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -155,6 +156,35 @@ std::pair<int64_t, int64_t> TraceStorage::GetTraceTimestampBoundsNs() const {
     end_ns += 1;
   }
   return std::make_pair(start_ns, end_ns);
+}
+
+base::Optional<std::pair<uint32_t, uint32_t>>
+TraceStorage::GetLinuxKernelVersion() const {
+  const auto& metadata_table = metadata_table_;
+
+  auto opt_name_idx = metadata_table.name().IndexOf(
+      metadata::kNames[metadata::KeyIDs::system_name]);
+  auto opt_release_idx = metadata_table.name().IndexOf(
+      metadata::kNames[metadata::KeyIDs::system_release]);
+  if (!opt_name_idx || !opt_release_idx)
+    return base::nullopt;
+
+  const auto& str_value = metadata_table.str_value();
+  base::StringView system_name = str_value.GetString(*opt_name_idx);
+  if (system_name != "Linux")
+    return base::nullopt;
+
+  base::StringView system_release = str_value.GetString(*opt_release_idx);
+
+  size_t first_dot_pos = system_release.find(".");
+  size_t second_dot_pos = system_release.find(".", first_dot_pos + 1);
+  auto major_version = base::StringToUInt32(
+      system_release.substr(0, first_dot_pos).ToStdString());
+  auto minor_version = base::StringToUInt32(
+      system_release
+          .substr(first_dot_pos + 1, second_dot_pos - (first_dot_pos + 1))
+          .ToStdString());
+  return std::make_pair(major_version.value(), minor_version.value());
 }
 
 }  // namespace trace_processor
