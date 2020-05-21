@@ -31,6 +31,22 @@ base_stats AS (
   FROM heap_graph_object
   GROUP BY 1, 2
 ),
+-- Find closest timestamp
+closest_ts AS (
+  SELECT
+    upid,
+    graph_sample_ts,
+    (
+      SELECT ts
+      FROM (
+        SELECT ts, ABS(ts - base_stats.graph_sample_ts) diff
+        FROM anon_and_swap_span
+        WHERE upid = base_stats.upid)
+      ORDER BY diff LIMIT 1
+    ) proc_ts
+  FROM base_stats
+  WHERE ABS(proc_ts - graph_sample_ts) <= 1e8 -- 100ms
+),
 -- Group by upid
 heap_graph_sample_protos AS (
   SELECT
@@ -44,10 +60,10 @@ heap_graph_sample_protos AS (
       'anon_rss_and_swap_size', CAST(anon_and_swap_val AS INTEGER)
     )) sample_protos
   FROM base_stats
+  LEFT JOIN closest_ts USING (upid, graph_sample_ts)
   LEFT JOIN anon_and_swap_span ON
-    base_stats.upid = anon_and_swap_span.upid
-    AND anon_and_swap_span.ts <= base_stats.graph_sample_ts
-    AND base_stats.graph_sample_ts < anon_and_swap_span.ts + anon_and_swap_span.dur
+    (anon_and_swap_span.upid = closest_ts.upid
+    AND anon_and_swap_span.ts = closest_ts.proc_ts)
   GROUP BY 1
 )
 SELECT JavaHeapStats(
