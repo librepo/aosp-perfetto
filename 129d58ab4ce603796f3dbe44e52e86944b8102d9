@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff7b5057_2047b2c4",
+        "filename": "src/trace_processor/metrics/android/java_heap_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-05-21T09:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a960cec_7a7932e9",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "129d58ab4ce603796f3dbe44e52e86944b8102d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ee43d9a_30803b08",
         "filename": "src/trace_processor/metrics/android/java_heap_stats.sql",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "129d58ab4ce603796f3dbe44e52e86944b8102d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d6f3b4_df1d7ceb",
+        "filename": "src/trace_processor/metrics/android/java_heap_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-05-21T09:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee43d9a_30803b08",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "129d58ab4ce603796f3dbe44e52e86944b8102d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
