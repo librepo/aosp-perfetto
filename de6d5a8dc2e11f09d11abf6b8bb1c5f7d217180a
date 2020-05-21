@@ -16,6 +16,24 @@
       "revId": "de6d5a8dc2e11f09d11abf6b8bb1c5f7d217180a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631f6e61_415882d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-21T21:35:18Z",
+      "side": 1,
+      "message": "Done. Created a bug for this to add some info as to why this change is required.",
+      "parentUuid": "3ca71e41_b89b4113",
+      "revId": "de6d5a8dc2e11f09d11abf6b8bb1c5f7d217180a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
