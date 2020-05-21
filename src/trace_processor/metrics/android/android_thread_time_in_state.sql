@@ -140,7 +140,7 @@ SELECT
       OVER (PARTITION BY core_type, utid, freq ORDER BY ts) AS runtime_ms
 FROM android_thread_time_in_state_base;
 
-CREATE VIEW android_thread_time_in_state_annotations AS
+CREATE VIEW android_thread_time_in_state_annotations_aggregated AS
 SELECT
   'counter' AS track_type,
   thread_name || ' (' || core_type || ' core)' as track_name,
@@ -153,3 +153,15 @@ WHERE thread_name IS NOT NULL
   AND runtime_ms IS NOT NULL
   AND dur != 0
 GROUP BY track_type, track_name, ts, dur, upid;
+
+-- A table not a view since the max_value subquery seemed buggy in a view.
+CREATE TABLE android_thread_time_in_state_annotations AS
+SELECT
+  *,
+  0 AS min_value,
+  (
+    SELECT MAX(value) FROM android_thread_time_in_state_annotations_aggregated
+  ) AS max_value
+FROM android_thread_time_in_state_annotations_aggregated
+-- Biggest values at top of list in UI.
+ORDER BY value DESC;

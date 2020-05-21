@@ -801,11 +801,20 @@ export class TraceController extends Controller<States> {
     }
 
     const annotationCounterRows = await engine.query(`
-      SELECT id, name, upid FROM annotation_counter_track`);
+      SELECT id, name, upid, min_value, max_value
+      FROM annotation_counter_track`);
     for (let i = 0; i < annotationCounterRows.numRecords; i++) {
       const id = annotationCounterRows.columns[0].longValues![i];
       const name = annotationCounterRows.columns[1].stringValues![i];
       const upid = annotationCounterRows.columns[2].longValues![i] as number;
+      const minimumValue = annotationCounterRows.columns[3].isNulls![i] ?
+          undefined :
+          annotationCounterRows.columns[3].doubleValues![i] as number |
+              undefined;
+      const maximumValue = annotationCounterRows.columns[4].isNulls![i] ?
+          undefined :
+          annotationCounterRows.columns[4].doubleValues![i] as number |
+              undefined;
       tracksToAdd.push({
         engineId: this.engineId,
         kind: 'CounterTrack',
@@ -815,6 +824,8 @@ export class TraceController extends Controller<States> {
           name,
           namespace: 'annotation',
           trackId: id,
+          minimumValue,
+          maximumValue,
         }
       });
     }
@@ -984,7 +995,9 @@ export class TraceController extends Controller<States> {
         id INTEGER PRIMARY KEY,
         name STRING,
         __metric_name STRING,
-        upid INTEGER
+        upid INTEGER,
+        min_value DOUBLE,
+        max_value DOUBLE
       );
     `);
     await engine.query(`
@@ -1033,8 +1046,14 @@ export class TraceController extends Controller<States> {
       const hasSliceName =
           result.columnDescriptors.some(x => x.name === 'slice_name');
       const hasDur = result.columnDescriptors.some(x => x.name === 'dur');
+      const hasMinValue =
+          result.columnDescriptors.some(x => x.name === 'min_value');
+      const hasMaxValue =
+          result.columnDescriptors.some(x => x.name === 'max_value');
       const hasUpid = result.columnDescriptors.some(x => x.name === 'upid');
 
+      const minValueColumn = hasMinValue ? 'min_value,' : 'NULL AS min_value,';
+      const maxValueColumn = hasMaxValue ? 'max_value,' : 'NULL AS max_value,';
       const upidColumn = hasUpid ? 'upid' : '0 AS upid';
       if (hasSliceName && hasDur) {
         await engine.query(`
@@ -1066,10 +1085,13 @@ export class TraceController extends Controller<States> {
       const hasValue = result.columnDescriptors.some(x => x.name === 'value');
       if (hasValue) {
         await engine.query(`
-          INSERT INTO annotation_counter_track(name, __metric_name, upid)
+          INSERT INTO annotation_counter_track(
+            name, __metric_name, min_value, max_value, upid)
           SELECT DISTINCT
             track_name,
             '${metric}' as metric_name,
+            ${minValueColumn}
+            ${maxValueColumn}
             ${upidColumn}
           FROM ${metric}_annotations
           WHERE track_type = 'counter'
