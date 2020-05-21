@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd23a931_82880b2f",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-05-21T19:41:36Z",
+      "side": 1,
+      "message": "Does basename only take the filename disregarding the path? Does this mean we cannot have subdirectories of metrics? So instead of doing RUN_METRIC(\"loading_metrics/first_paint.sql\") we will only be able to do RUN_METRIC(\"first_paint.sql\")?",
+      "revId": "198bf898e49607df8b2fee69938196b1214743a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
