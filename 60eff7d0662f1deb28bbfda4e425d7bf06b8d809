@@ -70,6 +70,24 @@
       "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29db7e80_edd246de",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-21T09:42:38Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be also || OS_MAC ?",
+      "parentUuid": "167f17bf_009bfa65",
+      "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
