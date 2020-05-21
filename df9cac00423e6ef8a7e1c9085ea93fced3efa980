@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c15cd966_85f2c20e",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-21T19:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f040cb48_65db0695",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 24
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7d84d0f_603e603c",
         "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-21T11:44:04Z",
       "side": 1,
       "message": "nit: can this be const?",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 8
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd674f2b_5f255c42",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-21T19:34:15Z",
+      "side": 1,
+      "message": "That would become passing in the address of a const and modifying it later on. It shouldn\u0027t be const I feel.",
+      "parentUuid": "c7d84d0f_603e603c",
       "range": {
         "startLine": 189,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2d047fc6_b1421472",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-21T19:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c09cde_d00d8d6e",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 43
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd4751b0_066c9dbc",
         "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f7a6615_c2936460",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-21T19:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd4751b0_066c9dbc",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 33
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +233,54 @@
       "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af666fcf_e8c744c6",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-21T19:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5096920_dba54314",
+      "range": {
+        "startLine": 202,
+        "startChar": 13,
+        "endLine": 202,
+        "endChar": 21
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aaef278_c225aeb0",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-21T19:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89df852f_88507b6a",
+      "range": {
+        "startLine": 202,
+        "startChar": 7,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
