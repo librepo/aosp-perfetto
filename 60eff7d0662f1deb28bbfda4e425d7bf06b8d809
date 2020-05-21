@@ -88,6 +88,24 @@
       "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48de10b0_1ebfd5a0",
+        "filename": "include/perfetto/base/thread_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-21T09:49:54Z",
+      "side": 1,
+      "message": "Mac uses pthread_threadid_np below, so only needs pthread.h AFAICT. Let me know if your build breaks though 😊",
+      "parentUuid": "29db7e80_edd246de",
+      "revId": "60eff7d0662f1deb28bbfda4e425d7bf06b8d809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
