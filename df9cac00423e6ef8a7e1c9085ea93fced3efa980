@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f040cb48_65db0695",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-21T11:44:04Z",
+      "side": 1,
+      "message": "Since we clear this on every call to AddLayoutColumn maybe it should be a local variable that we pass into GetBaseParentStackId rather than a member.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 24
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d84d0f_603e603c",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-21T11:44:04Z",
+      "side": 1,
+      "message": "nit: can this be const?",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 8
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c09cde_d00d8d6e",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-21T11:44:04Z",
+      "side": 1,
+      "message": "In these cases it can be much faster to allocate the whole vector up front, e.g. something like:\n\n```\nstd::vector\u003cGroupInfo*\u003e sorted_groups;\nsorted_groups.resize(groups.size());\nsize_t i \u003d 0;\nfor (auto\u0026 group : groups) {\n  sorted_groups[i++] \u003d \u0026group.second;\n}\n```",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 43
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4751b0_066c9dbc",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-21T11:44:04Z",
+      "side": 1,
+      "message": "nit: I think the project style is to explicitly put the std:: for sort/begin/end",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 33
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5096920_dba54314",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-21T11:44:04Z",
+      "side": 1,
+      "message": "nit: since this isn\u0027t a pair anymore the name is now wrong, maybe just group?",
+      "range": {
+        "startLine": 202,
+        "startChar": 13,
+        "endLine": 202,
+        "endChar": 21
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89df852f_88507b6a",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-21T11:44:04Z",
+      "side": 1,
+      "message": "nit: now this can be GroupInfo*",
+      "range": {
+        "startLine": 202,
+        "startChar": 7,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "df9cac00423e6ef8a7e1c9085ea93fced3efa980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
