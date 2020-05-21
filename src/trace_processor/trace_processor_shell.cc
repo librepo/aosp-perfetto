@@ -315,12 +315,10 @@ std::string BaseName(std::string metric_path) {
                                         : metric_path.substr(slash_idx + 1);
 }
 
-util::Status RegisterMetric(const std::string& register_metric) {
+util::Status RegisterMetricFile(const std::string& metric_file) {
   std::string sql;
-  base::ReadFile(register_metric, &sql);
-
-  std::string path = "shell/" + BaseName(register_metric);
-
+  base::ReadFile(metric_file, &sql);
+  std::string path = BaseName(metric_file);
   return g_tp->RegisterMetric(path, sql);
 }
 
@@ -684,6 +682,7 @@ struct CommandLineOptions {
   std::string query_file_path;
   std::string sqlite_file_path;
   std::string metric_names;
+  std::string register_metrics;
   std::string metric_output;
   std::string trace_file_path;
   bool launch_shell = false;
@@ -776,6 +775,10 @@ Options:
                                       to stdout. The specified can either be
                                       in-built metrics or SQL/proto files of
                                       extension metrics.
+ --register-metrics x,y,z             Registers a comma separated list of SQL
+                                      files. This allows these SQL files to be
+                                      executed using the RUN_METRIC function in
+                                      the metrics passed to --run-metrics.
  --metrics-output=[binary|text|json]  Allows the output of --run-metrics to be
                                       specified in either proto binary, proto
                                       text format or JSON format (default: proto
@@ -790,6 +793,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
   CommandLineOptions command_line_options;
   enum LongOption {
     OPT_RUN_METRICS = 1000,
+    OPT_REGISTER_METRICS,
     OPT_METRICS_OUTPUT,
     OPT_FORCE_FULL_SORT,
   };
@@ -805,6 +809,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"query-file", required_argument, nullptr, 'q'},
       {"export", required_argument, nullptr, 'e'},
       {"run-metrics", required_argument, nullptr, OPT_RUN_METRICS},
+      {"register-metrics", required_argument, nullptr, OPT_REGISTER_METRICS},
       {"metrics-output", required_argument, nullptr, OPT_METRICS_OUTPUT},
       {"full-sort", no_argument, nullptr, OPT_FORCE_FULL_SORT},
       {nullptr, 0, nullptr, 0}};
@@ -864,6 +869,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 
     if (option == OPT_RUN_METRICS) {
       command_line_options.metric_names = optarg;
+      continue;
+    }
+
+    if (option == OPT_REGISTER_METRICS) {
+      command_line_options.register_metrics = optarg;
       continue;
     }
 
@@ -966,6 +976,13 @@ util::Status RunQueries(const CommandLineOptions& options) {
   return RunQueryAndPrintResult(queries, stdout);
 }
 
+util::Status RegisterMetrics(const CommandLineOptions& options) {
+  for (base::StringSplitter ss(options.metric_names, ','); ss.Next();) {
+    RETURN_IF_ERROR(RegisterMetricFile(ss.cur_token()));
+  }
+  return util::OkStatus();
+}
+
 util::Status RunMetrics(const CommandLineOptions& options) {
   // Descriptor pool used for printing output as textproto.
   // Building on top of generated pool so default protos in
@@ -993,7 +1010,7 @@ util::Status RunMetrics(const CommandLineOptions& options) {
       continue;
 
     std::string no_ext_name = metric_or_path.substr(0, ext_idx);
-    util::Status status = RegisterMetric(no_ext_name + ".sql");
+    util::Status status = RegisterMetricFile(no_ext_name + ".sql");
     if (!status.ok()) {
       return util::ErrStatus("Unable to register metric %s: %s",
                              metric_or_path.c_str(), status.c_message());
@@ -1054,6 +1071,10 @@ util::Status TraceProcessorMain(int argc, char** argv) {
 #if PERFETTO_HAS_SIGNAL_H()
   signal(SIGINT, [](int) { g_tp->InterruptQuery(); });
 #endif
+
+  if (!options.register_metrics.empty()) {
+    RETURN_IF_ERROR(RegisterMetrics(options));
+  }
 
   base::TimeNanos t_query_start = base::GetWallTimeNs();
   if (!options.metric_names.empty()) {
