@@ -13,7 +13,7 @@
 # limitations under the License.
 
 runtime: python37
-default_expiration: "5m"
+default_expiration: "30m"
 handlers:
 - url: /$
   static_files: dist/index.html
@@ -29,16 +29,23 @@ handlers:
 - url: /docs/(.*\.svg)$
   static_files: dist/docs/\1
   mime_type: image/svg+xml
+  expiration: 7d
   upload: dist/docs/.*\.svg$
+- url: /docs/images/
+  static_dir: dist/docs/images
+  expiration: 7d
 - url: /docs/(.*/[A-Za-z0-9-_]+)$
   static_files: dist/docs/\1
   mime_type: text/html
   upload: dist/docs/.*/[A-Za-z0-9-_]+$
   secure: always
   redirect_http_response_code: 301
+- url: /assets/(.*\.png)$
+  static_files: dist/assets/\1
+  upload: dist/assets/.*\.png$
+  expiration: 7d
 - url: /assets/
   static_dir: dist/assets
-  expiration: 60m
 - url: /
   static_dir: dist/
   secure: always
