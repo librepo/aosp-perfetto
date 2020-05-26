@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efe6265a_8ea20c14",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-26T16:06:21Z",
+      "side": 1,
+      "message": "IMHO after reading all this feels like this shoudl be split into\n\n## Creating a new major version\n\n## Bumping minor\n\nas the workflow is very different:in one case you have to create the branch, in the other is already there",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 56
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d118ce3_3f070b00",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-26T16:06:21Z",
+      "side": 1,
+      "message": "I\u0027d say more \"significant behavioral changes\" otherwise feels like we are breaking API/ABI (which we should try to not do)",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3181443_968162ea",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-26T16:06:21Z",
+      "side": 1,
+      "message": "can you remove the $?\nI feel they don\u0027t add too much and ma the text more annoying to copy/paste",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 2
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff4778cb_6cbf958f",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-26T16:06:21Z",
+      "side": 1,
+      "message": "if you want to make a new major, this doesn\u0027t work though, that neeeds to be\n\ngit checkout -b releases/v4.x origin/master\n\nthe above works only for minor (and there one shoulf think if they want to cherrypick or merge)",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b48562_f2e0344b",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-26T16:06:21Z",
+      "side": 1,
+      "message": "this happens only if you run gen_amalgamated (which is below)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "876bc69e_3e1536de",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-26T16:06:21Z",
+      "side": 1,
+      "message": "git cl upload, so we leave a codereview around ?\nThis can go very-wrong is you run the wrong git commands and you might end up pushing some wrong thing that then you won\u0027t be able to pull back (we don\u0027t ahve force push acls, and I think it\u0027s a good thing)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
