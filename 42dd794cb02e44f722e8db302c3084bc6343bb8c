@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3408c17_769c41f3",
+        "filename": "src/trace_processor/base/tp_metatrace.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-26T16:11:23Z",
+      "side": 1,
+      "message": "This is assumed to be a static/long-lived string right? add to the comment.",
+      "revId": "42dd794cb02e44f722e8db302c3084bc6343bb8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3397c683_8b6484e0",
+        "filename": "src/trace_processor/base/tp_metatrace.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-26T16:11:23Z",
+      "side": 1,
+      "message": "add a comment explaining that this is leaked once but not incrementally. initially I though you forgot a dtor, but then I realized it\u0027s actually fine because at most each entry is leaked once but if you recycle them you re-reallocate",
+      "range": {
+        "startLine": 61,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "42dd794cb02e44f722e8db302c3084bc6343bb8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
