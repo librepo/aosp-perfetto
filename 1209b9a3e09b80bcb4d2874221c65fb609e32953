@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ba067ac_bc2f7996",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-26T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe6265a_8ea20c14",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 56
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d118ce3_3f070b00",
         "filename": "docs/contributing/sdk-releasing.md",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91b8b4d_3f06a20b",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-26T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d118ce3_3f070b00",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fd0501ee_5325159e",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-26T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3181443_968162ea",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 2
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff4778cb_6cbf958f",
         "filename": "docs/contributing/sdk-releasing.md",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7914e43b_21518f99",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-26T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff4778cb_6cbf958f",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c4fb560b_ada88c00",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-26T17:46:22Z",
+      "side": 1,
+      "message": "We\u0027re comparing the releases/v4.x branch against a non-release branch, so the diff will always show sdk/perfetto.{cc,h} even though we haven\u0027t run gen_amalgamated yet. Anyway, this was more meant to be a tip for checking that the merge was successful, so maybe we don\u0027t need that \u003d\u003d\u003e Removed.",
+      "parentUuid": "14b48562_f2e0344b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "876bc69e_3e1536de",
         "filename": "docs/contributing/sdk-releasing.md",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc4a785f_bc4ef661",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-26T17:46:22Z",
+      "side": 1,
+      "message": "Great point, changed.",
+      "parentUuid": "876bc69e_3e1536de",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "1209b9a3e09b80bcb4d2874221c65fb609e32953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
