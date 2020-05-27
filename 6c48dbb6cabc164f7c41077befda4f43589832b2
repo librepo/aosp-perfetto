@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d186b3c6_576f4ff1",
+        "filename": "sdk/examples/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T10:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1771ee87_2442fa0b",
+      "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0e0b053_abbd605c",
         "filename": "sdk/examples/README.md",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96562af_f0785f89",
+        "filename": "sdk/examples/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T10:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e0b053_abbd605c",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "8a38919d_69a3fa95",
+        "filename": "sdk/examples/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T10:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02356fed_fb9d34da",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c51fc61_4eb78d79",
         "filename": "sdk/examples/example_tracing.h",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9f2877_472b28c0",
+        "filename": "sdk/examples/example_tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T10:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c51fc61_4eb78d79",
+      "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
