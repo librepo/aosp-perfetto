@@ -25,10 +25,13 @@
 #include "perfetto/tracing/track_event_interned_data_index.h"
 #include "protos/perfetto/common/data_source_descriptor.gen.h"
 #include "protos/perfetto/common/track_event_descriptor.pbzero.h"
+#include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/trace_packet_defaults.pbzero.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
+
+using perfetto::protos::pbzero::ClockSnapshot;
 
 namespace perfetto {
 namespace internal {
@@ -36,6 +39,11 @@ namespace internal {
 BaseTrackEventInternedDataIndex::~BaseTrackEventInternedDataIndex() = default;
 
 namespace {
+
+// Packet-sequence-scoped clocks that encode timestamps in nanoseconds in
+// the domain of the clock returned by GetClockId().
+constexpr uint32_t kClockIdAbsolute = 64;
+constexpr uint32_t kClockIdIncremental = 65;
 
 std::atomic<perfetto::base::PlatformThreadId> g_main_thread;
 static constexpr const char kLegacySlowPrefix[] = "disabled-by-default-";
@@ -269,43 +277,92 @@ uint64_t TrackEventInternal::GetTimeNs() {
 }
 
 // static
-void TrackEventInternal::ResetIncrementalState(TraceWriterBase* trace_writer,
-                                               uint64_t timestamp) {
+uint64_t TrackEventInternal::GetBootTimsNs() {
+  // On Windows and Mac, GetTimeNs() behaves like boottime already.
+#if defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_FUCHSIA)
+  struct timespec ts;
+  int res = clock_gettime(CLOCK_BOOTTIME, &ts);
+  if (res != -1)
+    return static_cast<int64_t>(perfetto::base::FromPosixTimespec(ts).count());
+#endif
+  return GetTimeNs();
+}
+
+// static
+void TrackEventInternal::ResetIncrementalState(
+    TraceWriterBase* trace_writer,
+    TrackEventIncrementalState* incr_state,
+    uint64_t timestamp,
+    bool explicit_timestamp) {
+  if (explicit_timestamp) {
+    // Ignore explicit timstamps in the context of incremental state.
+    timestamp = GetTimeNs();
+  }
+  incr_state->last_timestamp_ = timestamp;
+
   auto default_track = ThreadTrack::Current();
   {
     // Mark any incremental state before this point invalid. Also set up
     // defaults so that we don't need to repeat constant data for each packet.
-    auto packet = NewTracePacket(
-        trace_writer, timestamp,
+    auto packet = trace_writer->NewTracePacket();
+    packet->set_sequence_flags(
         protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED);
     auto defaults = packet->set_trace_packet_defaults();
-    defaults->set_timestamp_clock_id(GetClockId());
+    defaults->set_timestamp_clock_id(kClockIdIncremental);
 
     // Establish the default track for this event sequence.
     auto track_defaults = defaults->set_track_event_defaults();
     track_defaults->set_track_uuid(default_track.uuid);
+
+    ClockSnapshot* clocks = packet->set_clock_snapshot();
+    // Always reference the boottime timestamps to help trace processor
+    // translate the clocks to boottime more efficiently.
+    ClockSnapshot::Clock* clock_reference = clocks->add_clocks();
+    clock_reference->set_clock_id(ClockSnapshot::Clock::BOOTTIME);
+    if (GetClockId() == protos::pbzero::BUILTIN_CLOCK_BOOTTIME) {
+      clock_reference->set_timestamp(timestamp);
+    } else {
+      uint64_t current_boot_nanos = GetBootTimsNs();
+      uint64_t current_monotonic_nanos = GetTimeNs();
+      uint64_t diff = current_boot_nanos - current_monotonic_nanos;
+      clock_reference->set_timestamp(timestamp + diff);
+    }
+    // Absolute clock in nanos.
+    ClockSnapshot::Clock* clock_absolute = clocks->add_clocks();
+    clock_absolute->set_clock_id(kClockIdAbsolute);
+    clock_absolute->set_timestamp(timestamp);
+    // Delta-encoded incremental clock in nanos.
+    ClockSnapshot::Clock* clock_incremental = clocks->add_clocks();
+    clock_incremental->set_clock_id(kClockIdIncremental);
+    clock_incremental->set_timestamp(timestamp);
+    clock_incremental->set_is_incremental(true);
   }
 
   // Every thread should write a descriptor for its default track, because most
   // trace points won't explicitly reference it.
-  WriteTrackDescriptor(default_track, trace_writer);
+  WriteTrackDescriptor(default_track, trace_writer, incr_state, timestamp);
 
   // Additionally the main thread should dump the process descriptor.
   if (perfetto::base::GetThreadId() == g_main_thread)
-    WriteTrackDescriptor(ProcessTrack::Current(), trace_writer);
+    WriteTrackDescriptor(ProcessTrack::Current(), trace_writer, incr_state,
+                         timestamp);
 }
 
 // static
 protozero::MessageHandle<protos::pbzero::TracePacket>
 TrackEventInternal::NewTracePacket(TraceWriterBase* trace_writer,
+                                   TrackEventIncrementalState* incr_state,
                                    uint64_t timestamp,
+                                   bool force_absolute_timestamp,
                                    uint32_t seq_flags) {
   auto packet = trace_writer->NewTracePacket();
-  packet->set_timestamp(timestamp);
-  // TODO(skyostil): Stop emitting this for every event once the trace
-  // processor understands trace packet defaults.
-  if (GetClockId() != protos::pbzero::BUILTIN_CLOCK_BOOTTIME)
-    packet->set_timestamp_clock_id(GetClockId());
+  if (force_absolute_timestamp || incr_state->last_timestamp_ > timestamp) {
+    packet->set_timestamp(timestamp);
+    packet->set_timestamp_clock_id(kClockIdAbsolute);
+  } else {
+    packet->set_timestamp(timestamp - incr_state->last_timestamp_);
+    incr_state->last_timestamp_ = timestamp;
+  }
   packet->set_sequence_flags(seq_flags);
   return packet;
 }
@@ -317,14 +374,17 @@ EventContext TrackEventInternal::WriteEvent(
     const Category* category,
     const char* name,
     perfetto::protos::pbzero::TrackEvent::Type type,
-    uint64_t timestamp) {
+    uint64_t timestamp,
+    bool explicit_timestamp) {
   PERFETTO_DCHECK(g_main_thread);
 
   if (incr_state->was_cleared) {
     incr_state->was_cleared = false;
-    ResetIncrementalState(trace_writer, timestamp);
+    ResetIncrementalState(trace_writer, incr_state, timestamp,
+                          explicit_timestamp);
   }
-  auto packet = NewTracePacket(trace_writer, timestamp);
+  auto packet =
+      NewTracePacket(trace_writer, incr_state, timestamp, explicit_timestamp);
   EventContext ctx(std::move(packet), incr_state);
 
   auto track_event = ctx.event();
