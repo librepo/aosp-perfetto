@@ -61,7 +61,8 @@ class Client {
   // control block in one block of memory.
   static std::shared_ptr<Client> CreateAndHandshake(
       base::UnixSocketRaw sock,
-      UnhookedAllocator<Client> unhooked_allocator);
+      UnhookedAllocator<Client> unhooked_allocator,
+      const char* peer_name);
 
   static base::Optional<base::UnixSocketRaw> ConnectToHeapprofd(
       const std::string& sock_name);
@@ -90,7 +91,8 @@ class Client {
          SharedRingBuffer shmem,
          Sampler sampler,
          pid_t pid_at_creation,
-         const char* main_thread_stack_base);
+         const char* main_thread_stack_base,
+         const char* peer_name);
 
   ~Client();
 
@@ -132,6 +134,8 @@ class Client {
   const pid_t pid_at_creation_;
   bool detected_fork_ = false;
   bool postfork_return_value_ = false;
+
+  const char* peer_name_;
 };
 
 }  // namespace profiling

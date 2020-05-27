@@ -18,8 +18,11 @@
 
 #include <inttypes.h>
 #include <sys/prctl.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
+#include <sys/un.h>
 #include <unistd.h>
 #include <unwindstack/MachineArm.h>
 #include <unwindstack/MachineArm64.h>
@@ -137,7 +140,8 @@ base::Optional<base::UnixSocketRaw> Client::ConnectToHeapprofd(
 // static
 std::shared_ptr<Client> Client::CreateAndHandshake(
     base::UnixSocketRaw sock,
-    UnhookedAllocator<Client> unhooked_allocator) {
+    UnhookedAllocator<Client> unhooked_allocator,
+    const char* peer_name) {
   if (!sock) {
     PERFETTO_DFATAL_OR_ELOG("Socket not connected.");
     return nullptr;
@@ -235,7 +239,7 @@ std::shared_ptr<Client> Client::CreateAndHandshake(
   return std::allocate_shared<Client>(unhooked_allocator, std::move(sock),
                                       client_config, std::move(shmem.value()),
                                       std::move(sampler), getpid(),
-                                      FindMainThreadStack());
+                                      FindMainThreadStack(), peer_name);
 }
 
 Client::Client(base::UnixSocketRaw sock,
@@ -243,14 +247,16 @@ Client::Client(base::UnixSocketRaw sock,
                SharedRingBuffer shmem,
                Sampler sampler,
                pid_t pid_at_creation,
-               const char* main_thread_stack_base)
+               const char* main_thread_stack_base,
+               const char* peer_name)
     : client_config_(client_config),
       max_shmem_tries_(GetMaxTries(client_config_)),
       sampler_(std::move(sampler)),
       sock_(std::move(sock)),
       main_thread_stack_base_(main_thread_stack_base),
       shmem_(std::move(shmem)),
-      pid_at_creation_(pid_at_creation) {}
+      pid_at_creation_(pid_at_creation),
+      peer_name_(peer_name) {}
 
 Client::~Client() {
   // This is work-around for code like the following:
@@ -261,9 +267,32 @@ Client::~Client() {
   //
   // ScopedResource crashes on failure to close, so we explicitly ignore
   // failures here.
+  struct stat sb;
   int fd = sock_.ReleaseFd().release();
-  if (fd != -1)
-    close(fd);
+  if (fd == -1)
+    return;
+  // If the FD is no longer a socket, we know it was closed previously.
+  if (fstat(fd, &sb) == -1 || !S_ISSOCK(sb.st_mode))
+    return;
+  // For central mode, we can do better. If the FD is not a socket with peer
+  // of heapprofd, we also know that it was closed and now is connected to
+  // something else.
+  if (peer_name_) {
+    struct sockaddr_un addr = {};
+    socklen_t addrlen = sizeof(addr);
+    if (getpeername(fd, reinterpret_cast<struct sockaddr*>(&addr), &addrlen) ==
+        -1) {
+      PERFETTO_PLOG("Failed to getpeername");
+      return;
+    }
+    if (strcmp(addr.sun_path, peer_name_) != 0) {
+      PERFETTO_LOG(
+          "Not closing socket because it is not connected to "
+          "heapprofd");
+      return;
+    }
+  }
+  close(fd);
 }
 
 const char* Client::GetStackBase() {
