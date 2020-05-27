@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d81b5cea_97bcbd76",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:14:05Z",
+      "side": 1,
+      "message": "two things here:\n\n1. Naming wise this is confusing. This can be easily confused with the FlushId passed as argument to Flush(). However this has nothing to do with that, because this can be hit just by virtue of doing commits, without having the service requesting a flush. At every least this should be called something!\u003dflush, like next_commit_id.\n\n2. Do we really need this? If I read the code correctly, this really avoids grabbing the lock to then discover that commit_data_req_ is null. You are not avoiding the task (because we don\u0027t have a mechanism to cancel posted tasks), you are avoiding only a bunch of extra instructions.\nAt the same time, this is introducing yet another thing to have to think about while reasoning on this code, which I\u0027d avoid if possible because all this code is already quite complex.",
+      "range": {
+        "startLine": 408,
+        "startChar": 6,
+        "endLine": 408,
+        "endChar": 20
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b7427ff_159899be",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:14:05Z",
+      "side": 1,
+      "message": "as a general pattern we don\u0027t CHECK() for things that are dereferenced immediately after. The check doesn\u0027t add aanything useful. if this is a nullptr, you will crash anyways on the next statement, so this here just bloats the binary for little-or-no benefit",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 55
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb49155b_4b0d8b53",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:14:05Z",
+      "side": 1,
+      "message": "see other comment, can this be plumbed via setupptracing args or some other backdoor, but not be the default for everybody?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab2b469_712acd41",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:14:05Z",
+      "side": 1,
+      "message": "ditto on the dcheck-for-nullptr-used-on-next-statement",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 68
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbaad63f_15e7c21c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:14:05Z",
+      "side": 1,
+      "message": "two things here;\n\n1. Would be nice if 0, the current behavior, was the default and chrome did opt in.  the risk of breaking something accidentally here is non-zero and we can\u0027t force opt-in everybody in this new behavior. At this point we have gpu drivers, tracing services in android, various android subsystems, chrome, v8 all making use of this code. We can\u0027t risk to screw them up all in one go, we need to opt-them in gradually somehow and carefully watch if something breaks.\n\n2. intuitively the 1000ms seems a bit large to me. I would have expected this to be something more along the lines of 100ms (so we do at most 10 IPCs/sec).\nHere\u0027s the deal, here you are essentially trading off IPC traffic with response-time of the service. Now effectively you have only 1/2 of the SMB as a buffer to hide the latency of service responses, you are taking the other 1/2 to amortize the IPC traffic (which is fine as a principle). My expectation with 1000ms is that you will start hitting the \"if (bytes_pending_commit_ \u003e 1/2 smb_size))\" path systematically all the times. (as an aside would be nice to keep track of that in two counters so we could analyze that data at any point, but let\u0027s keep it as a separate thing).\nAlso my fear is that by batching more, the tasks on the service\u0027s main (and only) thread become heavier (because now needs to commit a lot of data), and hence the service becomes generally less responsive.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
