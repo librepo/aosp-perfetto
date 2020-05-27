@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1771ee87_2442fa0b",
+        "filename": "sdk/examples/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:30:02Z",
+      "side": 1,
+      "message": "nit: copyright headers (otherwise I think the google3 import might start complaining, although I am not sure what it does on .txt files... but better safe)",
+      "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e0b053_abbd605c",
+        "filename": "sdk/examples/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:30:02Z",
+      "side": 1,
+      "message": "https://perfetto.dev/docs/instrumentation/tracing-sdk ?",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02356fed_fb9d34da",
+        "filename": "sdk/examples/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:30:02Z",
+      "side": 1,
+      "message": "https://perfetto.dev/docs/contributing/build-instructions ?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c51fc61_4eb78d79",
+        "filename": "sdk/examples/example_tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-27T10:30:02Z",
+      "side": 1,
+      "message": "trace_categories.h? lookslike this is not a standalone example but is needed for the others",
+      "revId": "6c48dbb6cabc164f7c41077befda4f43589832b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
