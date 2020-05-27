@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65c896c6_c9b5746d",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T09:31:47Z",
+      "side": 1,
+      "message": "Ah, that\u0027s true -- added.",
+      "parentUuid": "98b23a4e_d00306fd",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "7d04724cb82fe525dd18e141fc91eb5635bc8dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8b9c583_6182a0d9",
         "filename": "docs/contributing/sdk-releasing.md",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "7d04724cb82fe525dd18e141fc91eb5635bc8dd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203b6920_bcc9833c",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T09:31:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b9c583_6182a0d9",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "7d04724cb82fe525dd18e141fc91eb5635bc8dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f0c5c93d_974c5cd0",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T09:31:47Z",
+      "side": 1,
+      "message": "Oh, that\u0027s weird! Done.",
+      "parentUuid": "cdc5523b_1720035c",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "7d04724cb82fe525dd18e141fc91eb5635bc8dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b5dc87b_6463da65",
         "filename": "docs/contributing/sdk-releasing.md",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "312ed6b6_9f5b502b",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T09:31:47Z",
+      "side": 1,
+      "message": "-m implies -a, but let\u0027s be explicit.",
+      "parentUuid": "5b5dc87b_6463da65",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 10
+      },
+      "revId": "7d04724cb82fe525dd18e141fc91eb5635bc8dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ae162ef_b807b523",
         "filename": "docs/contributing/sdk-releasing.md",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "7d04724cb82fe525dd18e141fc91eb5635bc8dd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acbef407_0cfa4cda",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-05-27T09:31:47Z",
+      "side": 1,
+      "message": "Fair point, I\u0027ll import the code there as a follow-up.",
+      "parentUuid": "3ae162ef_b807b523",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "7d04724cb82fe525dd18e141fc91eb5635bc8dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
