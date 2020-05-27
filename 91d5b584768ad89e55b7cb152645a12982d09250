@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bff71d93_18767ecd",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-05-27T14:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb24841f_2c95779a",
+      "range": {
+        "startLine": 31,
+        "startChar": 15,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "91d5b584768ad89e55b7cb152645a12982d09250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9972b3c_8170a3e3",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "220e6323_41f23b5e",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-05-27T14:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9972b3c_8170a3e3",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "91d5b584768ad89e55b7cb152645a12982d09250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a346f7b9_6237e461",
         "filename": "src/traced/probes/common/cpu_freq_info.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "91d5b584768ad89e55b7cb152645a12982d09250",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5364e52f_10472a30",
+        "filename": "src/traced/probes/common/cpu_freq_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-05-27T14:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a346f7b9_6237e461",
+      "range": {
+        "startLine": 34,
+        "startChar": 33,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "91d5b584768ad89e55b7cb152645a12982d09250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
