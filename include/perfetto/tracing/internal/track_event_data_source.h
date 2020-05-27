@@ -178,9 +178,8 @@ class TrackEventDataSource
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
-    TraceForCategoryImpl<CategoryIndex>(
-        instances, dynamic_category, event_name, type, Track(),
-        TrackEventInternal::GetTimeNs(), std::move(arg_function));
+    TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
+                                        type, Track(), std::move(arg_function));
   }
 
   // Trace point which takes a lambda function argument and an overridden
@@ -198,8 +197,8 @@ class TrackEventDataSource
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
     TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
-                                        type, Track(), timestamp,
-                                        std::move(arg_function));
+                                        type, Track(), std::move(arg_function),
+                                        timestamp, /*explicit_timestamp=*/true);
   }
 
   // This variant of the inner trace point takes a Track argument which can be
@@ -234,9 +233,8 @@ class TrackEventDataSource
                                const TrackType& track,
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
-    TraceForCategoryImpl<CategoryIndex>(
-        instances, dynamic_category, event_name, type, track,
-        TrackEventInternal::GetTimeNs(), std::move(arg_function));
+    TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
+                                        type, track, std::move(arg_function));
   }
 
   // Trace point with a track and overridden timestamp.
@@ -251,8 +249,9 @@ class TrackEventDataSource
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const TrackType& track,
                                uint64_t timestamp) PERFETTO_NO_INLINE {
-    TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
-                                        type, track, timestamp);
+    TraceForCategoryImpl<CategoryIndex>(
+        instances, dynamic_category, event_name, type, track,
+        [](EventContext) {}, timestamp, /*explicit_timestamp=*/true);
   }
 
   // Trace point with a track, a lambda function and an overridden timestamp.
@@ -272,8 +271,8 @@ class TrackEventDataSource
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
     TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
-                                        type, track, timestamp,
-                                        std::move(arg_function));
+                                        type, track, std::move(arg_function),
+                                        timestamp, /*explicit_timestamp=*/true);
   }
 
   // Trace point with one debug annotation.
@@ -334,7 +333,7 @@ class TrackEventDataSource
       PERFETTO_NO_INLINE {
     TraceForCategoryImpl<CategoryIndex>(
         instances, dynamic_category, event_name, type, track,
-        TrackEventInternal::GetTimeNs(), [&](EventContext event_ctx) {
+        [&](EventContext event_ctx) {
           TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
                                                  arg_value);
         });
@@ -404,7 +403,7 @@ class TrackEventDataSource
       PERFETTO_NO_INLINE {
     TraceForCategoryImpl<CategoryIndex>(
         instances, dynamic_category, event_name, type, track,
-        TrackEventInternal::GetTimeNs(), [&](EventContext event_ctx) {
+        [&](EventContext event_ctx) {
           TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
                                                  arg_value);
           TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name2,
@@ -429,7 +428,7 @@ class TrackEventDataSource
     TrackRegistry::Get()->UpdateTrack(track, desc.SerializeAsString());
     Base::template Trace([&](typename Base::TraceContext ctx) {
       TrackEventInternal::WriteTrackDescriptor(
-          track, ctx.tls_inst_->trace_writer.get());
+          track, ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState());
     });
   }
 
@@ -498,9 +497,9 @@ class TrackEventDataSource
       const char* event_name,
       perfetto::protos::pbzero::TrackEvent::Type type,
       const TrackType& track = Track(),
+      ArgumentFunction arg_function = [](EventContext) {},
       uint64_t timestamp = TrackEventInternal::GetTimeNs(),
-      ArgumentFunction arg_function = [](EventContext) {
-      }) PERFETTO_ALWAYS_INLINE {
+      bool explicit_timestamp = false) PERFETTO_ALWAYS_INLINE {
     TraceWithInstances<CategoryIndex>(
         instances, [&](typename Base::TraceContext ctx) {
           // If this category is dynamic, first check whether it's enabled.
@@ -518,7 +517,8 @@ class TrackEventDataSource
                 kIsDynamic ? nullptr : Registry->GetCategory(CategoryIndex);
             auto event_ctx = TrackEventInternal::WriteEvent(
                 ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
-                static_category, event_name, type, timestamp);
+                static_category, event_name, type, timestamp,
+                explicit_timestamp);
             if (kIsDynamic) {
               Category category{
                   Category::FromDynamicCategory(dynamic_category)};
@@ -562,7 +562,7 @@ class TrackEventDataSource
     TrackRegistry::Get()->UpdateTrack(track, std::move(callback));
     Base::template Trace([&](typename Base::TraceContext ctx) {
       TrackEventInternal::WriteTrackDescriptor(
-          track, ctx.tls_inst_->trace_writer.get());
+          track, ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState());
     });
   }
 
