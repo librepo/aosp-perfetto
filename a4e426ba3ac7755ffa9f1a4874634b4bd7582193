@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44cb2882_68dbddca",
+        "filename": "src/trace_processor/metrics/android/android_cpu.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-05-28T09:41:41Z",
+      "side": 1,
+      "message": "Could we change this to accept input_table, output_table so that the resulting table name is a bit less verbose?",
+      "range": {
+        "startLine": 20,
+        "startChar": 66,
+        "endLine": 20,
+        "endChar": 107
+      },
+      "revId": "a4e426ba3ac7755ffa9f1a4874634b4bd7582193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
