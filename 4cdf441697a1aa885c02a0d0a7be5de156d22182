@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f37beaf5_cf1adb55",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-05-28T23:51:12Z",
+      "side": 1,
+      "message": "1. Changed to next_commit_id, thanks.\n\n2. I think not having this functionality (which as you correctly pointed out, attempts to achieve the equivalent of cancelling posted tasks) can result in undesirable behaviour. \n\nLet\u0027s assume we have a process that returns chunks with a frequency much greater than the batching frequency. This is a valid assumption, since if it wasn\u0027t true batching wouldn\u0027t yield the observed improvements. Without any forced flushes, i.e. if all flushes are scheduled, we could expect to have the following sequence of events:\n\n t \u003d 0s: returning chunk, |commit_data_req| is empty, so schedule a delayed flush for t \u003d 1s\n t \u003d 1s: scheduled flush occurs, clearing |commit_data_req_|\n t \u003d 1s: returning chunk, |commit_data_req| is empty, so schedule a delayed flush for t \u003d 2s\n  ...\n\nBut, if we allow forced flushes (which are not uncommon), each forced flush could start its own sequence of delayed flushes (again, assuming a ticky producer).\n\nSo, with a single forced flush, the timeline could look like:\n\n t \u003d 0s: returning chunk, |commit_data_req| is empty, so schedule a delayed flush for t \u003d 1s\n t \u003d 0.5s: a forced flush occurs, clearing |commit_data_req_|\n t \u003d 0.5s: returning chunk, |commit_data_req| is empty, so schedule a delayed flush for t \u003d 1.5s\n t \u003d 1s: flush that was scheduled at t \u003d 0s occurs, clearing |commit_data_req_|\n t \u003d 1s: returning chunk, |commit_data_req| is empty, so schedule a delayed flush for t \u003d 2s\n t \u003d 1.5s: flush that was scheduled at t \u003d 0.5s occurs, clearing |commit_data_req_|\n  ...\n \nIn this example, a single (admittedly, quite badly-timed) forced flush in essence reduces the batching period from 1s to 0.5s. And with more forced flushes this could become even worse - significantly diminishing the benefits of batching.\n\nI actually raised the issue about complexity in another comment on this CL, but Sami and Eric emphasised that it would be much easier to reason about the observed behaviour if we implement this \"cancellation of posted tasks\", and I think I agree. What do you think? \n\nCould we maybe implement cancellation in the TaskRunner, to make the code here simpler?",
+      "parentUuid": "d81b5cea_97bcbd76",
+      "range": {
+        "startLine": 408,
+        "startChar": 6,
+        "endLine": 408,
+        "endChar": 20
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b7427ff_159899be",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 20
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b802da12_e2f32c3b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-05-28T23:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b7427ff_159899be",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 55
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb49155b_4b0d8b53",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 20
@@ -59,6 +107,30 @@
       "writtenOn": "2020-05-27T10:14:05Z",
       "side": 1,
       "message": "see other comment, can this be plumbed via setupptracing args or some other backdoor, but not be the default for everybody?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c17b3bb_460c54b1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-05-28T23:51:12Z",
+      "side": 1,
+      "message": "See reply on other comment.",
+      "parentUuid": "cb49155b_4b0d8b53",
       "range": {
         "startLine": 96,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "da65145e_3f0e6ef0",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-05-28T23:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cab2b469_712acd41",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 68
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbaad63f_15e7c21c",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 20
@@ -105,6 +201,30 @@
       "writtenOn": "2020-05-27T10:14:05Z",
       "side": 1,
       "message": "two things here;\n\n1. Would be nice if 0, the current behavior, was the default and chrome did opt in.  the risk of breaking something accidentally here is non-zero and we can\u0027t force opt-in everybody in this new behavior. At this point we have gpu drivers, tracing services in android, various android subsystems, chrome, v8 all making use of this code. We can\u0027t risk to screw them up all in one go, we need to opt-them in gradually somehow and carefully watch if something breaks.\n\n2. intuitively the 1000ms seems a bit large to me. I would have expected this to be something more along the lines of 100ms (so we do at most 10 IPCs/sec).\nHere\u0027s the deal, here you are essentially trading off IPC traffic with response-time of the service. Now effectively you have only 1/2 of the SMB as a buffer to hide the latency of service responses, you are taking the other 1/2 to amortize the IPC traffic (which is fine as a principle). My expectation with 1000ms is that you will start hitting the \"if (bytes_pending_commit_ \u003e 1/2 smb_size))\" path systematically all the times. (as an aside would be nice to keep track of that in two counters so we could analyze that data at any point, but let\u0027s keep it as a separate thing).\nAlso my fear is that by batching more, the tasks on the service\u0027s main (and only) thread become heavier (because now needs to commit a lot of data), and hence the service becomes generally less responsive.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e44079c4_26179502",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-05-28T23:51:12Z",
+      "side": 1,
+      "message": "1. This is opt-in for Chrome - see https://chromium-review.googlesource.com/c/chromium/src/+/2149648. But I suppose what you mean is you would like to make it opt-in in the client library as well. We had some back and forth on this already and decided against it, but it isn\u0027t an issue to add it. How many of the clients that you listed hook into the client library and how many hook into a lower level - e.g. at the level of producer_ipc_client.h or shared_memory_arbiter.h? To reiterate, this constant is only a default for users of the client library. I do not mind making it opt-in here too, though. What do you think?\n\n2. Please see https://screenshot.googleplex.com/KgsJshNCFKq for the effects on various delays on the CPU time of the tracing service in Chrome. The load was generated using the script at\nhttps://chromium-review.googlesource.com/c/chromium/src/+/1835498. With 100ms (the first point in the graph, sorry that it\u0027s not clear), the reduction in CPU time was about 58%, while with 1s - 72%. I have actually never observed hitting the \"if (bytes_pending_commit_ \u003e 1/2 smb_size))\" path and I\u0027ve looked for this in my tests. And the load generated by that script looks quite high to me too, although I\u0027m sure you have a better sense of that (I can send you a trace).\n\nIn general, I don\u0027t have such a strong opinion here, and you make a good point about the heavier tasks on the main thread. What do you think, based on the above?\n\nI agree about keeping track of how often we half-fill the buffer because of batching - will do it in another CL, thanks for pointing out.",
+      "parentUuid": "cbaad63f_15e7c21c",
       "range": {
         "startLine": 94,
         "startChar": 0,
