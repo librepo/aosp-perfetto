@@ -157,9 +157,9 @@ class TracingServiceImplTest : public testing::Test {
   }
 
   void WaitForNextSyncMarker() {
-    tracing_session()->last_snapshot_time = base::TimeMillis(0);
+    tracing_session()->should_emit_sync_marker = true;
     static int attempt = 0;
-    while (tracing_session()->last_snapshot_time == base::TimeMillis(0)) {
+    while (tracing_session()->should_emit_sync_marker) {
       auto checkpoint_name = "wait_snapshot_" + std::to_string(attempt++);
       auto timer_expired = task_runner.CreateCheckpoint(checkpoint_name);
       task_runner.PostDelayedTask([timer_expired] { timer_expired(); }, 1);
@@ -1391,10 +1391,9 @@ TEST_F(TracingServiceImplTest, WriteIntoFileAndStopOnMaxSize) {
   // Trace start clock snapshot
   // Config
   // SystemInfo
-  // Trace read clock snapshot
   // Trace synchronisation
   // All data source started (TracingServiceEvent)
-  static const int kNumPreamblePackets = 6;
+  static const int kNumPreamblePackets = 5;
   static const int kNumTestPackets = 9;
   static const char kPayload[] = "1234567890abcdef-";
 
