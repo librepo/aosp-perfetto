@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3baa783d_4651c816",
+        "filename": "src/trace_processor/metrics/android/android_lmk.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T09:37:49Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "bfbe90c40007b9d035bcfc4f16cb936631194416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfc4833_c9ed38ce",
+        "filename": "src/trace_processor/metrics/android/android_lmk.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T09:37:49Z",
+      "side": 1,
+      "message": "til",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "bfbe90c40007b9d035bcfc4f16cb936631194416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdb1e441_d84a1c50",
+        "filename": "src/trace_processor/metrics/android/android_lmk.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T09:37:49Z",
+      "side": 1,
+      "message": "Is this always the tgid? Or did you want process.pid",
+      "range": {
+        "startLine": 65,
+        "startChar": 56,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "bfbe90c40007b9d035bcfc4f16cb936631194416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
