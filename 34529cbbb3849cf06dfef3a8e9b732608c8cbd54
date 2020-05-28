@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1794a552_23adb700",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "This one seems like it could be a local variable",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf1900f_6518e694",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "I wrote a bit more below but I think you can compare  this.lastSelectedSample with \u003d\u003d\u003d here since (if you don\u0027t make a deep copy) since the state subtrees are immutable.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed44d2de_14e553f7",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "The state tree is immutable so you shouldn\u0027t need to make a deep copy here, you can just keep a reference (I know this pattern where we take a deep copy of subpart of the state to compare against is in couple other places in the code base, I have to go clean it up at some point).",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "615fc23f_aa2cd4d7",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "Given the above I think this can be:\n\nreturn this.lastSelectedSample !\u003d\u003d selection;",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e7201a2_1f00ddee",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "I have to take recursive SQL queries on faith :P, If you want a review of this we might have to ask Lalit to take a look otherwise we can just try it and see.",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 148,
+        "endChar": 48
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b10727_54052c08",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "Can this case happen legitimately or is it always a bug?\nIf it\u0027s a bug we could probably throw here and then handle the promise rejection in run() which would save on having this function return undefined|something",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 5
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e354431c_be8c35c9",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "nit: the click from all the above seems to be a copy paste error, details is probably better",
+      "range": {
+        "startLine": 134,
+        "startChar": 27,
+        "endLine": 134,
+        "endChar": 32
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5629c1b_6dc04c83",
+        "filename": "ui/src/tracks/cpu_profile/common.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb06e7d5_2280f882",
+        "filename": "ui/src/tracks/cpu_profile/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-05-28T12:01:25Z",
+      "side": 1,
+      "message": "It seems like this case should not be possible given the types of Config",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
