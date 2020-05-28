@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "934675e2_2f266e85",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-28T13:47:19Z",
+      "side": 1,
+      "message": "nit: for consistency with the above, I\u0027d use sizeof here.",
+      "range": {
+        "startLine": 117,
+        "startChar": 34,
+        "endLine": 119,
+        "endChar": 75
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664c9d35_662a2629",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-28T13:47:19Z",
+      "side": 1,
+      "message": "Can we not inline this into the funciton call?",
+      "range": {
+        "startLine": 157,
+        "startChar": 31,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab53b96c_9ae80b07",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-28T13:47:19Z",
+      "side": 1,
+      "message": "The reuse of this variable between the track name and the slice name feels a bit off to me. I\u0027d just use separate variables for this.",
+      "range": {
+        "startLine": 304,
+        "startChar": 37,
+        "endLine": 305,
+        "endChar": 17
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b00027_a86447ff",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-28T13:47:19Z",
+      "side": 1,
+      "message": "For constant strings, the style we use is to declare it as a constexpr char[] in the header and put the definition in the cc file. Since const char* is implicitly convertible to base::StringView, you should have no problems there.\n\nIn this case though I\u0027d actually just intern this string in the constructor given that you always intern the message.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4001c4_8f099fd7",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-28T13:47:19Z",
+      "side": 1,
+      "message": "nit: I\u0027d use spaces to separate these items into groups for clarity.",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
