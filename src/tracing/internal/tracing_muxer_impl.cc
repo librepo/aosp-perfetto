@@ -27,6 +27,7 @@
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/thread_checker.h"
 #include "perfetto/ext/base/waitable_event.h"
+#include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
@@ -91,6 +92,8 @@ void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
 
 void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  service_->MaybeSharedMemoryArbiter()->SetBatchCommitsDuration(
+      TracingMuxerImpl::kShmArbiterBatchCommitDurationMs);
 }
 
 void TracingMuxerImpl::ProducerImpl::SetupDataSource(
@@ -668,8 +671,12 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(
   // |backends_| is append-only, Backend instances are always valid.
   PERFETTO_CHECK(backend_id < backends_.size());
   ProducerImpl* producer = backends_[backend_id].producer.get();
-  if (producer && producer->connected_)
+  if (producer && producer->connected_) {
+    // Flush any commits that might have been batched by SharedMemoryArbiter.
+    producer->service_->MaybeSharedMemoryArbiter()
+        ->FlushPendingCommitDataRequests();
     producer->service_->NotifyDataSourceStopped(instance_id);
+  }
 }
 
 void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
