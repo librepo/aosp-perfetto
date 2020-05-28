@@ -22,6 +22,30 @@
       "revId": "a4e426ba3ac7755ffa9f1a4874634b4bd7582193",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cdfe193_d87a1cc7",
+        "filename": "src/trace_processor/metrics/android/android_cpu.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-05-28T16:35:02Z",
+      "side": 1,
+      "message": "Thank you for the suggestion! I was not sure how to approach the naming.",
+      "parentUuid": "44cb2882_68dbddca",
+      "range": {
+        "startLine": 20,
+        "startChar": 66,
+        "endLine": 20,
+        "endChar": 107
+      },
+      "revId": "a4e426ba3ac7755ffa9f1a4874634b4bd7582193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
