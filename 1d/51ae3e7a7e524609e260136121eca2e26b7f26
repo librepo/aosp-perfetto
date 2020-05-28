@@ -1,0 +1,8 @@
+Autosubmit+1: Primiano Tucci <primiano@google.com>
+Code-Review+2: Eric Seckler <eseckler@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 28 May 2020 09:56:08 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1319974
+Project: platform/external/perfetto
+Branch: refs/heads/master
