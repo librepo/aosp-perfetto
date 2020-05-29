@@ -22,6 +22,30 @@
       "revId": "beff9c52157dda111e8bda8999d44a6e436f3f9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464b8411_146b1d29",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-05-29T13:36:48Z",
+      "side": 1,
+      "message": "I think it makes more sense to sanitize by escaping on output rather than deleting on input - if you delete on input then you have to know how you\u0027re going to output anyway - regular HTML element? some special HTML context (e.g. in an attribute, \" is evil rather than \u003c\u003e)? JSON? SQL? ASN.1? :-) (Or the union of all possible outputs?)\n\nAlso it feels unfortunate to me to tell people \"no you can\u0027t use that character\" when it\u0027s possible to escape and use it safely.",
+      "parentUuid": "8d49b230_d050ac5a",
+      "range": {
+        "startLine": 76,
+        "startChar": 36,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "beff9c52157dda111e8bda8999d44a6e436f3f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
