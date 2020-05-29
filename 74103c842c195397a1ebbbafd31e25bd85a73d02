@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55423e19_0d9078df",
+        "filename": "src/trace_processor/tp_metatrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T15:58:26Z",
+      "side": 1,
+      "message": "move next to write_idx_ ?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "74103c842c195397a1ebbbafd31e25bd85a73d02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb19ab6c_db3dfff6",
+        "filename": "src/trace_processor/tp_metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T15:58:26Z",
+      "side": 1,
+      "message": "HasOverwritten ?",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 20
+      },
+      "revId": "74103c842c195397a1ebbbafd31e25bd85a73d02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
