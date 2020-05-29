@@ -22,6 +22,30 @@
       "revId": "a3bddd65aedbf0c4887b9cb9c60c6aaa79f1c9fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabfe194_2159bb9e",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-05-29T13:07:56Z",
+      "side": 0,
+      "message": "This was because we now only emitted an additional snapshot at read if \u003einterval has passed since trace start. Since we\u0027re now posting a task with effectively a random delay (due to the drift avoidance in the PostDelayedTask), I\u0027ve changed this back, so that we always emit both snapshots.",
+      "parentUuid": "deffc210_c3a0dd46",
+      "range": {
+        "startLine": 1394,
+        "startChar": 0,
+        "endLine": 1394,
+        "endChar": 30
+      },
+      "revId": "a3bddd65aedbf0c4887b9cb9c60c6aaa79f1c9fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
