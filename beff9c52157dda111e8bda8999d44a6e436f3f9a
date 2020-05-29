@@ -70,6 +70,30 @@
       "revId": "beff9c52157dda111e8bda8999d44a6e436f3f9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c17acce_0f239296",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-05-29T15:08:25Z",
+      "side": 1,
+      "message": "Well, it\u0027s your codebase so I will do what you ask but I think it may actually be more dangerous to rely on sanitizing inputs since we have to do it by hand - so in your example, in 6 months time someone could add \"%\" to the regex because they want to allow a URL where \" \" was escaped to \"%20\", without realising that they are allowing any character to be added in to URLs now.\n\nSee the note at go/prevent-xss#preventing-xss-the-hard-way; it\u0027s generally much safer to use a library / templating system that forces correct behaviour, and those don\u0027t tend to target sanitization at input time.\n\nNevertheless, done.",
+      "parentUuid": "6a551696_40fff2e1",
+      "range": {
+        "startLine": 76,
+        "startChar": 36,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "beff9c52157dda111e8bda8999d44a6e436f3f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
