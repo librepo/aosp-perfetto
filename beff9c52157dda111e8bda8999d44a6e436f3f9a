@@ -94,6 +94,30 @@
       "revId": "beff9c52157dda111e8bda8999d44a6e436f3f9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46660121_86305658",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T18:18:16Z",
+      "side": 1,
+      "message": "To me it\u0027s more a problem of expectations.\nIf this was a frontend that expects untrusted inputs, I agree, then you just need to make sure you use something safe everywhere, you cannot deal with it like this. But doing that has a cost.\n\nThe issue here is that this UI is the opposite. 99.9% of it doesn\u0027t deal with uncontrolled untrusted inputs. This is the only exception. So seems safer to me to put the logic in the 0.1% exposed part rather than saying \"well now because of that 0.1% everything else needs to worry and deal with untrusted inputs\"",
+      "parentUuid": "6c17acce_0f239296",
+      "range": {
+        "startLine": 76,
+        "startChar": 36,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "beff9c52157dda111e8bda8999d44a6e436f3f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
