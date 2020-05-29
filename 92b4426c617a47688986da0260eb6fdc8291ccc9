@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "624db9c8_82a8d39b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2515,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T14:51:10Z",
+      "side": 1,
+      "message": "DCHECK(snapshot_data.size() \u003d\u003d new_snapshot_data.size())",
+      "revId": "92b4426c617a47688986da0260eb6fdc8291ccc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b561515_0eb16f51",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2516,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T14:51:10Z",
+      "side": 1,
+      "message": "DCHECK(snap[0].first \u003d\u003d BUILTIN_CLOCK_BOOTTIME) ?",
+      "revId": "92b4426c617a47688986da0260eb6fdc8291ccc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
