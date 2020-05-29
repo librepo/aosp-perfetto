@@ -46,6 +46,30 @@
       "revId": "beff9c52157dda111e8bda8999d44a6e436f3f9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a551696_40fff2e1",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T13:47:50Z",
+      "side": 1,
+      "message": "\u003e I think it makes more sense to sanitize by escaping on output rather than deleting on input \n\nMy only problem with that is that I can see that we do the right thing right now but then ~6 months from now somebody does a refactoring, reshuffles a bunch of things, and completely forgets about this, introducing a security bug.\nMaybe we end up automatically serializing as part of the state, transmitting this as json over permalink and so on. How can you guarantee that we will do the right thing in all cases in the future?\nI cannot predict in how many ways this will be used in future. But experience tells me that it\u0027s very easy that somebody will end up assuming it\u0027s safe without thinkint to this.\nI think nobody will remember about this attack vector when touching code, not even us .\n\nPragmatically I think with the code we have today it\u0027s safe already (mithril.js should escape it). But I don\u0027t care about the code we have today, I care aboout the code of tomorrow ;)\n\n\u003e some special HTML context (e.g. in an attribute, \" is evil rather than \u003c\u003e)? JSON? SQL? ASN.1? :-) (Or the union of all possible outputs?)\n\nMy claim is that [a-Za-z0-9.-_#:/ ] is sufficient for a trace title/url and safe for any possible language. I\u0027d just replace any other character with a whitespace. It shouldn\u0027t matter pragmatically if we are just planning to display that.",
+      "parentUuid": "464b8411_146b1d29",
+      "range": {
+        "startLine": 76,
+        "startChar": 36,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "beff9c52157dda111e8bda8999d44a6e436f3f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
