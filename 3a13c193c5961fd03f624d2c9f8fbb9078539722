@@ -16,6 +16,24 @@
       "revId": "3a13c193c5961fd03f624d2c9f8fbb9078539722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7755166_11de2bac",
+        "filename": "src/trace_processor/tp_metatrace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-05-29T14:56:14Z",
+      "side": 1,
+      "message": "As discussed offline.",
+      "parentUuid": "76b60ee0_1e315435",
+      "revId": "3a13c193c5961fd03f624d2c9f8fbb9078539722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
