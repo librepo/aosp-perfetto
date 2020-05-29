@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f4a17f9_3978949d",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1794a552_23adb700",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf1900f_6518e694",
         "filename": "ui/src/controller/cpu_profile_controller.ts",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6bf1472_d2febc89",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf1900f_6518e694",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4abe15dd_37cd4937",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "Makes sense; done!",
+      "parentUuid": "ed44d2de_14e553f7",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "615fc23f_aa2cd4d7",
         "filename": "ui/src/controller/cpu_profile_controller.ts",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b47a053e_f7a43faf",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "615fc23f_aa2cd4d7",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c86e1edb_aa548127",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e7201a2_1f00ddee",
+      "range": {
+        "startLine": 95,
+        "startChar": 25,
+        "endLine": 148,
+        "endChar": 48
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99b10727_54052c08",
         "filename": "ui/src/controller/cpu_profile_controller.ts",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2020-05-28T12:01:25Z",
       "side": 1,
       "message": "Can this case happen legitimately or is it always a bug?\nIf it\u0027s a bug we could probably throw here and then handle the promise rejection in run() which would save on having this function return undefined|something",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 5
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9648408_4d7b1644",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "It can in theory happen if the underlying data in the sqlite tables changes in between the point where the UI bounds of the track view changes and the slices are displayed, and a selection is made. I\u0027m not deeply enough familiar with the trace processor to know if there\u0027s any guarantees that won\u0027t happen..?",
+      "parentUuid": "99b10727_54052c08",
       "range": {
         "startLine": 152,
         "startChar": 3,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b9b7e4d8_1549ae4d",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e354431c_be8c35c9",
+      "range": {
+        "startLine": 134,
+        "startChar": 27,
+        "endLine": 134,
+        "endChar": 32
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5629c1b_6dc04c83",
         "filename": "ui/src/tracks/cpu_profile/common.ts",
         "patchSetId": 2
@@ -177,6 +345,24 @@
       "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1038acf_efc93af7",
+        "filename": "ui/src/tracks/cpu_profile/common.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5629c1b_6dc04c83",
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +386,30 @@
       "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fd59b9c_0c5c49f9",
+        "filename": "ui/src/tracks/cpu_profile/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-05-29T20:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb06e7d5_2280f882",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "34529cbbb3849cf06dfef3a8e9b732608c8cbd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
