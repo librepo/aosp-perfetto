@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e62baf2_eb5170ff",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "out of curiosity, given that you only need the constants at this point, isn\u0027t the pbzero version enough?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 53
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6051e502_3b5c8139",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "if instead of the .clear() you std::move it becomes a bit less error-prone for future refatorings (w.r.t risk of copy/paste and clearign the wrong one, or forgetting to clear)",
+      "range": {
+        "startLine": 1691,
+        "startChar": 4,
+        "endLine": 1691,
+        "endChar": 52
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9edba1d5_c58e8c31",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "not a huge deal, but for the sake of consistency I\u0027d do the same modular arith we do elsewhere to avoid drifts",
+      "range": {
+        "startLine": 2426,
+        "startChar": 6,
+        "endLine": 2426,
+        "endChar": 17
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38fe391f_15cf1a32",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "IMHO is a bit clearer if instead of taking these two arguments you just take a pointer to a ClockSnapshotData* and do the switch in the only call-site:\n\n1. It becomes clearer that this thing just grabs a bunch of clock and writes them in a vector\n2. When I stumble across this function again I don\u0027t have to ask here \"where else is \"is_initial_snapshot\" used?\"",
+      "range": {
+        "startLine": 2449,
+        "startChar": 40,
+        "endLine": 2450,
+        "endChar": 64
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb9f6b6_28040997",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "Hmm find a bit confusing that we do this within the #ifdef, imho makes the code harder to reason about.\n\nIMHO this would be easier to read and reason about if:\n\n1) you always fill a local ClockSnapshotData vector in both sides of the #if\n2) You do the check between last - local, and if drifted make last \u003d std::move(local)\n\nwdyt?",
+      "range": {
+        "startLine": 2488,
+        "startChar": 0,
+        "endLine": 2489,
+        "endChar": 10
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd85804_de1cdaf1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2492,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "for future ourselves i\u0027d add: \"because the clock sync protocol in trace processor uses the latest clock \u003c\u003d timestamp to translate times, see https://perfetto.dev/docs/concepts/clock-sync\"",
+      "range": {
+        "startLine": 2492,
+        "startChar": 64,
+        "endLine": 2492,
+        "endChar": 66
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1ddc10_41f86152",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "base::ArraySize",
+      "range": {
+        "startLine": 2499,
+        "startChar": 27,
+        "endLine": 2499,
+        "endChar": 59
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "807692d5_abb15fce",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2512,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "hmm here I would have compared the delta of each clock, not the relative diff from the boot clock. I think the resulting math is the same but somehow I find easier to think about this as:\n\nif abs((new_boot - old_boot) - (new_clock_x - old_clock_x)) \u003e\u003d kDriftThreshold\n\nAlso I\u0027d assume that some clock_Gettime might return 0 if unsupported, and skip that from the test if it\u0027s the case",
+      "range": {
+        "startLine": 2503,
+        "startChar": 0,
+        "endLine": 2512,
+        "endChar": 14
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b722a3d_b2b0d4ca",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T09:20:21Z",
+      "side": 1,
+      "message": "DCHECK(data[0].first \u003d\u003d BOOTTIME)?",
+      "range": {
+        "startLine": 2553,
+        "startChar": 40,
+        "endLine": 2553,
+        "endChar": 42
+      },
+      "revId": "d6155751803fb7596be771d6b4f5de220e4cfdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
