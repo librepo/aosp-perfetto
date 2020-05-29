@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec94281a_edafa171",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-29T00:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934675e2_2f266e85",
+      "range": {
+        "startLine": 117,
+        "startChar": 34,
+        "endLine": 119,
+        "endChar": 75
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "664c9d35_662a2629",
         "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9356e0_19fa9455",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-29T00:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "664c9d35_662a2629",
+      "range": {
+        "startLine": 157,
+        "startChar": 31,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c1b0ad5a_26bff742",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-29T00:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab53b96c_9ae80b07",
+      "range": {
+        "startLine": 304,
+        "startChar": 37,
+        "endLine": 305,
+        "endChar": 17
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b00027_a86447ff",
         "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bfdcedd1_9f236d9b",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-29T00:26:43Z",
+      "side": 1,
+      "message": "Done. Moved the string declaration to the cc file since its not used anywhere else.",
+      "parentUuid": "16b00027_a86447ff",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d4001c4_8f099fd7",
         "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f98023_ceeac80e",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-05-29T00:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4001c4_8f099fd7",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
