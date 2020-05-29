@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "9f403d9e_54b80e8c",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-05-29T10:38:58Z",
+      "side": 1,
+      "message": "I\u0027ve tried to preserve the invariant stated in the definition of kChunkComplete - i.e. that once a chunk is marked as kChunkComplete, it will not be touched by the producer again, and the service can move it to its non-shared ring buffer. My assumption was that patching the chunk after I have marked it complete, breaks this invariant. And the service won\u0027t be notified of the chunk until we commit the batch anyway, at which point I do release the chunk, even if it needs patching. Can you elaborate on the backpressure side effect that you mentioned? Would the service touch this chunk even before we commit it with the batch?\n\n\nYou are right, it would be more consistent to gate both the batching and the patching logic on this condition - I can change that. But in practice, when that condition becomes true, and we are about to do a direct flush because of it, the chunk that needs patching that was added to the map here, will be immediately released in the direct flush (see line 482). Other than this being a bit wasteful, there doesn\u0027t seem to be much practical significance of doing it - e.g. I don\u0027t see how not gating here contributes to the sawtooth pattern you describe. Can you elaborate on this, please?\n\n\nI see the sawtooth pattern as a result of batching only - i.e. of us now also using the buffer to amortise the IPC, as you mentioned in another comment. But if we allow both the buffer size and the batching period to be controlled as parameters, which we do, I don\u0027t see a serious issue here. Other than we need to better understand what these values should be to maybe avoid hitting this pattern. As I replied on the other CL, I have never seen it happen in my tests, but maybe the tests weren\u0027t targeted enough to reveal this case. We can either test in a more targeted way (what would you suggest) and/or I could also change the constant to 100ms, as discussed on the other CL. We can also flush more eagerly, not just when the buffer is half full (I suppose this could be a parameter too). What do you think?",
+      "parentUuid": "485d1f4b_89b47f48",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 297,
+        "endChar": 30
+      },
+      "revId": "1116f4d0d786f04384e3c3c27dea0be405c49293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "832ad898_a476fa53",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 8
@@ -197,6 +221,30 @@
       "writtenOn": "2020-05-27T10:45:13Z",
       "side": 1,
       "message": "the pproducer won\u0027t write on it even before. Why are we releasing it only now?",
+      "range": {
+        "startLine": 411,
+        "startChar": 7,
+        "endLine": 411,
+        "endChar": 52
+      },
+      "revId": "1116f4d0d786f04384e3c3c27dea0be405c49293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf948695_c0f5a21d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-05-29T10:38:58Z",
+      "side": 1,
+      "message": "My understanding was that patching the header is considered writing the chunk, so maybe that\u0027s incorrect? I can release earlier if that\u0027s the case. Again, not sure it matters, given that the service will only touch the chunk once we send the commit data request (see other comment).",
+      "parentUuid": "e7d6c2a6_9fcd8ef9",
       "range": {
         "startLine": 411,
         "startChar": 7,
