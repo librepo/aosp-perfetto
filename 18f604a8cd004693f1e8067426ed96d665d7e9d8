@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b7210d5_0653b6c8",
+        "filename": "src/trace_processor/tp_metatrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-05-29T12:40:55Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this append another \\0 here?",
+      "revId": "18f604a8cd004693f1e8067426ed96d665d7e9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
