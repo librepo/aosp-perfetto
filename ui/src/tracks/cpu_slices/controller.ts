@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {fromNs, toNs} from '../../common/time';
-import {LIMIT} from '../../common/track_data';
 
 import {
   TrackController,
@@ -24,8 +23,7 @@ import {
   Config,
   CPU_SLICE_TRACK_KIND,
   Data,
-  SliceData,
-  SummaryData
+  SliceData
 } from './common';
 
 class CpuSliceTrackController extends TrackController<Config, Data> {
@@ -37,82 +35,21 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     const startNs = toNs(start);
     const endNs = toNs(end);
 
-    if (this.setup === false) {
-      await this.query(
-          `create virtual table ${this.tableName('window')} using window;`);
-      await this.query(`create virtual table ${this.tableName('span')}
-              using span_join(sched PARTITIONED cpu,
-                              ${this.tableName('window')});`);
-      this.setup = true;
-    }
+    // |resolution| is in s/px we want # ns for 20px window: TODO comment.
+    const pxSize = 1;
+    const bucketNs = Math.round(resolution * 1e9 * pxSize / 2) * 2;
 
-    const isQuantized = this.shouldSummarize(resolution);
-    // |resolution| is in s/px we want # ns for 10px window:
-    const bucketSizeNs = Math.round(resolution * 10 * 1e9);
-    let windowStartNs = startNs;
-    if (isQuantized) {
-      windowStartNs = Math.floor(windowStartNs / bucketSizeNs) * bucketSizeNs;
-    }
-    const windowDurNs = Math.max(1, endNs - windowStartNs);
+    console.log('res', bucketNs);
 
-    this.query(`update ${this.tableName('window')} set
-      window_start=${windowStartNs},
-      window_dur=${windowDurNs},
-      quantum=${isQuantized ? bucketSizeNs : 0}
-      where rowid = 0;`);
-
-    if (isQuantized) {
-      return this.computeSummary(
-          fromNs(windowStartNs), end, resolution, bucketSizeNs);
-    } else {
-      return this.computeSlices(fromNs(windowStartNs), end, resolution);
-    }
-  }
-
-  private async computeSummary(
-      start: number, end: number, resolution: number,
-      bucketSizeNs: number): Promise<SummaryData> {
-    const startNs = toNs(start);
-    const endNs = toNs(end);
-    const numBuckets = Math.ceil((endNs - startNs) / bucketSizeNs);
-
-    const query = `select
-        quantum_ts as bucket,
-        sum(dur)/cast(${bucketSizeNs} as float) as utilization
-        from ${this.tableName('span')}
-        where cpu = ${this.config.cpu}
-        and utid != 0
-        group by quantum_ts limit ${LIMIT}`;
-
-    const rawResult = await this.query(query);
-    const numRows = +rawResult.numRecords;
-
-    const summary: Data = {
-      kind: 'summary',
-      start,
-      end,
-      resolution,
-      length: numRows,
-      bucketSizeSeconds: fromNs(bucketSizeNs),
-      utilizations: new Float64Array(numBuckets),
-    };
-    const cols = rawResult.columns;
-    for (let row = 0; row < numRows; row++) {
-      const bucket = +cols[0].longValues![row];
-      summary.utilizations[bucket] = +cols[1].doubleValues![row];
-    }
-    return summary;
-  }
-
-  private async computeSlices(start: number, end: number, resolution: number):
-      Promise<SliceData> {
-    // TODO(hjd): Remove LIMIT
-    const LIMIT = 10000;
-
-    const query = `select ts,dur,utid,id from ${this.tableName('span')}
-        where cpu = ${this.config.cpu}
-        and utid != 0
-        limit ${LIMIT};`;
+    const boundQuery = `SELECT IFNULL(max(ts), 0) FROM sched WHERE cpu = ${this.config.cpu} AND ts <= ${startNs}`;
+    const query = `SELECT `
+        + `(ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq, `
+        + `ts, `
+        + `max(dur), `
+        + `utid, id `
+        + `FROM sched WHERE CPU = ${this.config.cpu} `
+        + `AND ts >= (${boundQuery}) AND ts <= ${endNs} AND utid != 0 `
+        + `GROUP BY tsq`;
     const rawResult = await this.query(query);
 
     const numRows = +rawResult.numRecords;
@@ -130,15 +67,24 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
 
     const cols = rawResult.columns;
     for (let row = 0; row < numRows; row++) {
-      const startSec = fromNs(+cols[0].longValues![row]);
-      slices.starts[row] = startSec;
-      slices.ends[row] = startSec + fromNs(+cols[1].longValues![row]);
-      slices.utids[row] = +cols[2].longValues![row];
-      slices.ids[row] = +cols[3].longValues![row];
+      const startNsQ = +cols[0].longValues![row];
+      const startNs = +cols[1].longValues![row];
+      const durNs = +cols[2].longValues![row];
+      const endNs = startNs + durNs;
+
+      let endNsQ = Math.floor((endNs + bucketNs / 2 - 1) / bucketNs) * bucketNs;
+      endNsQ = Math.max(endNsQ, startNsQ + bucketNs);
+
+      if (startNsQ === endNsQ) {
+        throw new Error('FAIL');
+      }
+
+      slices.starts[row] = fromNs(startNsQ);
+      slices.ends[row] = fromNs(endNsQ);
+      slices.utids[row] = +cols[3].longValues![row];
+      slices.ids[row] = +cols[4].longValues![row];
     }
-    if (numRows === LIMIT) {
-      slices.end = slices.ends[slices.ends.length - 1];
-    }
+
     return slices;
   }
 

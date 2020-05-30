@@ -61,6 +61,7 @@ struct HttpRequest {
   base::StringView uri;
   base::StringView origin;
   base::StringView body;
+  int id;
 };
 
 class HttpServer : public base::UnixSocket::EventListener {
@@ -224,6 +225,8 @@ size_t HttpServer::ParseOneHttpRequest(Client* client) {
         body_size = static_cast<size_t>(atoi(hdr_value.ToStdString().c_str()));
       } else if (hdr_name.CaseInsensitiveEq("origin")) {
         http_req.origin = hdr_value;
+      } else if (hdr_name.CaseInsensitiveEq("accept")) {
+        http_req.id = atoi(hdr_value.ToStdString().c_str());
       }
     }
     pos = next + 2;
@@ -241,7 +244,14 @@ size_t HttpServer::ParseOneHttpRequest(Client* client) {
 }
 
 void HttpServer::HandleRequest(Client* client, const HttpRequest& req) {
-  PERFETTO_LOG("[HTTP] %s %s (body: %zu bytes)",
+  static int last_req_id = 0;
+  if (req.id) {
+    if (last_req_id && req.id != last_req_id + 1)
+      PERFETTO_ELOG("HTTP REQ OUT OF ORDER");
+    last_req_id = req.id;
+  }
+
+  PERFETTO_LOG("[HTTP] %04d %s %s (body: %zu bytes)", req.id,
                req.method.ToStdString().c_str(), req.uri.ToStdString().c_str(),
                req.body.size());
   std::string allow_origin_hdr =

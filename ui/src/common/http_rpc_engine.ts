@@ -32,7 +32,10 @@ interface QueuedRequest {
   methodName: string;
   reqData?: Uint8Array;
   resp: Deferred<Uint8Array>;
+  id: number;
 }
+
+let nextReqId = 0;
 
 export class HttpRpcEngine extends Engine {
   readonly id: string;
@@ -74,7 +77,7 @@ export class HttpRpcEngine extends Engine {
 
   enqueueRequest(methodName: string, data?: Uint8Array): Promise<Uint8Array> {
     const resp = defer<Uint8Array>();
-    this.requestQueue.push({methodName, reqData: data, resp});
+    this.requestQueue.push({methodName, reqData: data, resp, id: nextReqId++});
     if (this.requestQueue.length === 1) {
       this.submitNextQueuedRequest();
     }
@@ -89,21 +92,26 @@ export class HttpRpcEngine extends Engine {
     const methodName = req.methodName.toLowerCase();
     // Deliberately not using fetchWithTimeout() here. These queries can be
     // arbitrarily long.
+    console.log('[HTTP] > ', req.id);
     fetch(RPC_URL + methodName, {
       method: 'post',
       cache: 'no-cache',
       headers: {
-        'Content-Type': 'application/x-protobuf',
-        'Accept': 'application/x-protobuf',
+        'Content-Type': 'text/plain',  // Not true, but required to make it a simple CORS request.
+        'Accept': `${req.id}`, // 'application/x-protobuf',
       },
       body: req.reqData || new Uint8Array(),
     })
-        .then(resp => this.onFetchResponse(resp))
+        .then(resp => this.onFetchResponse(resp, req.id))
         .catch(err => this.errorHandler(err));
   }
 
-  private onFetchResponse(resp: Response) {
+  private onFetchResponse(resp: Response, expectedReqId: number) {
+    console.log('[HTTP]          < ', expectedReqId);
     const pendingReq = assertExists(this.requestQueue.shift());
+    if (expectedReqId !== pendingReq.id) {
+      throw new Error(`Exp: ${expectedReqId}, got: ${pendingReq.id}`);
+    }
     if (resp.status !== 200) {
       pendingReq.resp.reject(`HTTP ${resp.status} - ${resp.statusText}`);
       return;
