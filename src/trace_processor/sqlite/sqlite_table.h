@@ -284,11 +284,10 @@ class SqliteTable : public sqlite3_vtab {
     module->xRowid = [](sqlite3_vtab_cursor* c, sqlite3_int64* r) {
       return static_cast<TCursor*>(c)->RowId(r);
     };
-    module->xFindFunction =
-        [](sqlite3_vtab* t, int, const char* name,
-           void (**fn)(sqlite3_context*, int, sqlite3_value**), void** args) {
-          return static_cast<TTable*>(t)->FindFunction(name, fn, args);
-        };
+    module->xFindFunction = [](sqlite3_vtab* t, int, const char* name,
+                               FindFunctionFn* fn, void** args) {
+      return static_cast<TTable*>(t)->FindFunction(name, fn, args);
+    };
 
     if (read_write) {
       module->xUpdate = [](sqlite3_vtab* t, int a, sqlite3_value** v,
@@ -325,9 +324,9 @@ class SqliteTable : public sqlite3_vtab {
   virtual int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) = 0;
 
   // Optional metods to implement.
-  using FindFunctionFn = void (**)(sqlite3_context*, int, sqlite3_value**);
+  using FindFunctionFn = void (*)(sqlite3_context*, int, sqlite3_value**);
   virtual int ModifyConstraints(QueryConstraints* qc);
-  virtual int FindFunction(const char* name, FindFunctionFn fn, void** args);
+  virtual int FindFunction(const char* name, FindFunctionFn* fn, void** args);
 
   // At registration time, the function should also pass true for |read_write|.
   virtual int Update(int, sqlite3_value**, sqlite3_int64*);
