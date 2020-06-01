@@ -164,7 +164,9 @@ class SpanJoinOperatorTable : public SqliteTable {
     Query& operator=(Query&&) = default;
 
     // Initializes the query with the given constraints and query parameters.
-    util::Status Initialize(const QueryConstraints& qc, sqlite3_value** argv);
+    util::Status Initialize(const QueryConstraints& qc,
+                            sqlite3_value** argv,
+                            const TableDefinition& other_defn);
 
     // Forwards the query to the next valid slice.
     util::Status Next();
@@ -243,7 +245,7 @@ class SpanJoinOperatorTable : public SqliteTable {
     util::Status CursorNext();
 
     // Creates an SQL query from the given set of constraint strings.
-    std::string CreateSqlQuery(const std::vector<std::string>& cs) const;
+    std::string CreateSqlQuery(std::vector<std::string> cs) const;
 
     // Returns whether the current slice pointed to is a present partition
     // shadow.

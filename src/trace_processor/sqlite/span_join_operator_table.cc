@@ -335,11 +335,11 @@ int SpanJoinOperatorTable::Cursor::Filter(const QueryConstraints& qc,
                                           FilterHistory) {
   PERFETTO_TP_TRACE("SPAN_JOIN_XFILTER");
 
-  util::Status status = t1_.Initialize(qc, argv);
+  util::Status status = t1_.Initialize(qc, argv, table_->t2_defn_);
   if (!status.ok())
     return SQLITE_ERROR;
 
-  status = t2_.Initialize(qc, argv);
+  status = t2_.Initialize(qc, argv, table_->t1_defn_);
   if (!status.ok())
     return SQLITE_ERROR;
 
@@ -529,10 +529,20 @@ SpanJoinOperatorTable::Query::~Query() = default;
 
 util::Status SpanJoinOperatorTable::Query::Initialize(
     const QueryConstraints& qc,
-    sqlite3_value** argv) {
+    sqlite3_value** argv,
+    const TableDefinition& other_defn) {
   *this = Query(table_, definition(), db_);
-  sql_query_ = CreateSqlQuery(
-      table_->ComputeSqlConstraintsForDefinition(*defn_, qc, argv));
+
+  auto cs = table_->ComputeSqlConstraintsForDefinition(*defn_, qc, argv);
+  if (!defn_->IsPartitioned() && !other_defn.IsPartitioned()) {
+    std::string other_min_ts = "SELECT MIN(ts) FROM " + other_defn.name();
+    std::string min_ts = "SELECT MAX(ts) FROM " + defn_->name() +
+                         " WHERE ts <= (" + other_min_ts + ")";
+    cs.emplace_back("`ts` >= IFNULL((" + min_ts + "), 0)");
+  }
+
+  sql_query_ = CreateSqlQuery(std::move(cs));
+  PERFETTO_ELOG("%s", sql_query_.c_str());
   return Rewind();
 }
 
@@ -709,7 +719,7 @@ util::Status SpanJoinOperatorTable::Query::CursorNext() {
 }
 
 std::string SpanJoinOperatorTable::Query::CreateSqlQuery(
-    const std::vector<std::string>& cs) const {
+    std::vector<std::string> cs) const {
   std::vector<std::string> col_names;
   for (const SqliteTable::Column& c : defn_->columns()) {
     col_names.push_back("`" + c.name() + "`");
