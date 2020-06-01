@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "710103c1_fcce1552",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-01T08:37:45Z",
+      "side": 1,
+      "message": "this packet should specify a timestamp (with timestamp_clock_id \u003d GetClockId()) too",
+      "range": {
+        "startLine": 307,
+        "startChar": 9,
+        "endLine": 307,
+        "endChar": 15
+      },
+      "revId": "1c69eab6b669a4c11062b71e562916688a99a2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7045c70_f1633567",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-01T08:37:45Z",
+      "side": 1,
+      "message": "This is no longer necessary (and actually broke things, see crbug/1085002 and crrev.com/c/2210427).\n\nWe should just emit the clock for GetClockId() here instead.",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 319,
+        "endChar": 57
+      },
+      "revId": "1c69eab6b669a4c11062b71e562916688a99a2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b5ae5a_265a726c",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-01T08:37:45Z",
+      "side": 1,
+      "message": "you probably don\u0027t need this extra clock (yet), since you use the same unit as GetClockId(), so you could just set timestamp_clock_id to GetClockId() for absolute values.",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 45
+      },
+      "revId": "1c69eab6b669a4c11062b71e562916688a99a2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6315dd8d_7ecb3f2b",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-01T08:37:45Z",
+      "side": 1,
+      "message": "TODO(..): Make unit of these clocks configurable to save on encoded trace size.\n\n(Chrome uses micros)",
+      "revId": "1c69eab6b669a4c11062b71e562916688a99a2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
