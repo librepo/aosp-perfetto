@@ -51,6 +51,8 @@ sql_files = [
   "android/unmapped_java_symbols.sql",
   "android/unsymbolized_frames.sql",
   "chrome/chrome_processes.sql",
+  "android/power_profiles.sql",
+  "android/android_proxy_power.sql",
 ]
 
 config("gen_config") {
