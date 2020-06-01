@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7698c5f9_7dd07e81",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-06-01T15:57:16Z",
+      "side": 1,
+      "message": "That assumes that the previous value for a frequency exists. It is not correct because of caching and skipping zeros. This should look for the last known value (if exists) and avoid summing if any of the frequencies is not known. So the existing code looked ok.",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "revId": "516a849dc032745ec6c170affcfd21c61724af12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
