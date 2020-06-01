@@ -49,8 +49,10 @@ base::Optional<FilterOp> SqliteOpToFilterOp(int sqlite_op) {
     case SQLITE_INDEX_CONSTRAINT_LIKE:
     case SQLITE_INDEX_CONSTRAINT_GLOB:
       return base::nullopt;
+    case sqlite_utils::SQLITE_INDEX_CONSTRAINT_LOWER_BOUND:
+     return FilterOp::kLowerBound;
     default:
-      PERFETTO_FATAL("Currently unsupported constraint");
+      PERFETTO_FATAL("Currently unsupported constraint %d", sqlite_op);
   }
 }
 
@@ -478,6 +480,9 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
           break;
         case FilterOp::kIsNotNull:
           writer.AppendString("IS NOT");
+          break;
+        case FilterOp::kLowerBound:
+          writer.AppendString("LOWER_BOUND");
           break;
       }
       writer.AppendChar(' ');

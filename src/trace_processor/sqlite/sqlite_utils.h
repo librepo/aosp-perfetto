@@ -36,6 +36,9 @@ namespace sqlite_utils {
 const auto kSqliteStatic = reinterpret_cast<sqlite3_destructor_type>(0);
 const auto kSqliteTransient = reinterpret_cast<sqlite3_destructor_type>(-1);
 
+// Range SQLITE_INDEX_CONSTRAINT_FUNCTION..255
+const auto SQLITE_INDEX_CONSTRAINT_LOWER_BOUND = SQLITE_INDEX_CONSTRAINT_FUNCTION;
+
 template <typename T>
 using is_numeric =
     typename std::enable_if<std::is_arithmetic<T>::value, T>::type;
@@ -83,6 +86,8 @@ inline std::string OpToString(int op) {
       return "<";
     case SQLITE_INDEX_CONSTRAINT_LIKE:
       return "like";
+    case SQLITE_INDEX_CONSTRAINT_LOWER_BOUND:
+      return "lower_bound";
     default:
       PERFETTO_FATAL("Operator to string conversion not impemented for %d", op);
   }

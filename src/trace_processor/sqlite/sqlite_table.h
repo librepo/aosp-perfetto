@@ -325,9 +325,9 @@ class SqliteTable : public sqlite3_vtab {
   virtual int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) = 0;
 
   // Optional metods to implement.
-  using FindFunctionFn = void (**)(sqlite3_context*, int, sqlite3_value**);
+  using FindFunctionFn = void (*)(sqlite3_context*, int, sqlite3_value**);
   virtual int ModifyConstraints(QueryConstraints* qc);
-  virtual int FindFunction(const char* name, FindFunctionFn fn, void** args);
+  virtual int FindFunction(const char* name, FindFunctionFn* fn, void** args);
 
   // At registration time, the function should also pass true for |read_write|.
   virtual int Update(int, sqlite3_value**, sqlite3_int64*);
@@ -367,6 +367,9 @@ class SqliteTable : public sqlite3_vtab {
   int qc_hash_ = 0;
   int best_index_num_ = 0;
 };
+
+
+void LowerBoundFunctionFallback(sqlite3_context* ctx, int, sqlite3_value**);
 
 }  // namespace trace_processor
 }  // namespace perfetto

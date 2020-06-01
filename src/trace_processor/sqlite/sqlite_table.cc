@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <map>
 
+#include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "perfetto/base/logging.h"
 
 namespace perfetto {
@@ -140,7 +141,11 @@ int SqliteTable::ModifyConstraints(QueryConstraints*) {
   return SQLITE_OK;
 }
 
-int SqliteTable::FindFunction(const char*, FindFunctionFn, void**) {
+int SqliteTable::FindFunction(const char* s, FindFunctionFn* fn, void**) {
+  if (strcasecmp(s, "lower_bound") == 0) {
+    *fn = LowerBoundFunctionFallback;
+    return sqlite_utils::SQLITE_INDEX_CONSTRAINT_LOWER_BOUND;
+  }
   return 0;
 }
 
@@ -225,6 +230,23 @@ std::string SqliteTable::Schema::ToCreateTableStmt() const {
   stmt += ")) WITHOUT ROWID;";
   return stmt;
 }
+
+void LowerBoundFunctionFallback(sqlite3_context* ctx, int, sqlite3_value**) {
+  // LOWER_BOUND is special. It's not a common scalar function and is only
+  // intended to be used as an indexing function as part of a WHERE clause,
+  // (e.g., WHERE LOWER_BOUND(ts, 10)). The real implementation is handled by
+  // the xFindFunction handler (see SqliteTable::FindFunction()), which
+  // overrides it when processing the query constraints.
+  // The only reason because we are registering this is because in order to use
+  // a function as a indec constraint, the function needs to be defined in the
+  // first place, hence this fallback imlpementation here.
+  // This function will be hit only if the function is mis-used as an actual
+  // pure scalar function (e.g. SELECT LOWER_BOUND(col, 42) ...).
+  sqlite3_result_error(ctx,
+                       "LOWER_BOUND can be used only on column-oriented tables "
+                       "as part of a WHERE clause on a numeric column.",
+                       -1);
+};
 
 }  // namespace trace_processor
 }  // namespace perfetto

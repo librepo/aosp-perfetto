@@ -53,6 +53,7 @@ enum class FilterOp {
   kLe,
   kIsNull,
   kIsNotNull,
+  kLowerBound,
 };
 
 // Represents a constraint on a column.
@@ -486,6 +487,14 @@ class Column {
         uint32_t end = std::distance(
             b, std::lower_bound(b, e, value, &compare::SqlValueComparator));
         rm->Intersect(RowMap(0, end));
+        return true;
+      }
+      case FilterOp::kLowerBound: {
+        uint32_t beg = std::distance(
+            b, std::lower_bound(b, e, value, &compare::SqlValueComparator));
+        if (PERFETTO_LIKEYL(beg > 0))
+          beg--;
+        rm->Intersect(RowMap(beg, row_map().size()));
         return true;
       }
       case FilterOp::kGe: {

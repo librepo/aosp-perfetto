@@ -22,6 +22,10 @@
 namespace perfetto {
 namespace trace_processor {
 
+const char kLowerBoundErr[] =
+    "LOWER_BOUND can be used only in WHERE clauses on numeric columns of "
+    "column-oriented tables";
+
 Column::Column(const Column& column,
                Table* table,
                uint32_t col_idx,
@@ -245,6 +249,8 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
       PERFETTO_FATAL("Should be handled above");
+    case FilterOp::kLowerBound:
+      PERFETTO_FATAL("%s", kLowerBoundErr);
   }
 }
 
@@ -315,6 +321,8 @@ void Column::FilterIntoStringSlow(FilterOp op,
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
       PERFETTO_FATAL("Should be handled above");
+    case FilterOp::kLowerBound:
+      PERFETTO_FATAL("%s", kLowerBoundErr);
   }
 }
 
@@ -370,6 +378,8 @@ void Column::FilterIntoIdSlow(FilterOp op, SqlValue value, RowMap* rm) const {
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
       PERFETTO_FATAL("Should be handled above");
+    case FilterOp::kLowerBound:
+      PERFETTO_FATAL("%s", kLowerBoundErr);
   }
 }
 

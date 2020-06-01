@@ -471,6 +471,16 @@ void CreateExtractArgFunction(TraceStorage* ts, sqlite3* db) {
   }
 }
 
+void CreateLowerBoundFunction(sqlite3* db) {
+  // This is not the real function, but we need to register the name upfront.
+  // See comments in the LowerBoundFunctionFallback() definition.
+  if (sqlite3_create_function_v2(db, "LOWER_BOUND", 2, 0, nullptr,
+                                 LowerBoundFunctionFallback, nullptr, nullptr,
+                                 nullptr) != SQLITE_OK) {
+    PERFETTO_ELOG("Error initializing LOWER_BOUND");
+  }
+}
+
 void SetupMetrics(TraceProcessor* tp,
                   sqlite3* db,
                   std::vector<metrics::SqlMetricFile>* sql_metrics) {
@@ -542,6 +552,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   CreateDemangledNameFunction(db);
   CreateLastNonNullFunction(db);
   CreateExtractArgFunction(context_.storage.get(), db);
+  CreateLowerBoundFunction(db);
 
   SetupMetrics(this, *db_, &sql_metrics_);
 
