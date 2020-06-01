@@ -124,7 +124,10 @@ export abstract class TrackController<
         visibleState.resolution === Infinity) {
       return;
     }
-    const dur = visibleState.endSec - visibleState.startSec;
+    // This is  to disable the over-fetching, I disabled this just to be able
+    // to be spot bugs that would be hidden by over-fetches. This should go back
+    // to where it was. DNS.
+    // const dur = visibleState.endSec - visibleState.startSec;
     if (globals.state.visibleTracks.includes(this.trackId) &&
         this.shouldRequestData(visibleState)) {
       if (this.requestingData) {
@@ -132,8 +135,8 @@ export abstract class TrackController<
       } else {
         this.requestingData = true;
         this.onBoundsChange(
-                visibleState.startSec - dur,
-                visibleState.endSec + dur,
+                visibleState.startSec,  // - dur,  // Ditto DNS
+                visibleState.endSec,    // + dur,    // Ditto DNS
                 visibleState.resolution)
             .then(data => {
               this.publish(data);
