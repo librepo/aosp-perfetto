@@ -127,29 +127,37 @@ SELECT AndroidThreadTimeInStateMetric(
   )
 );
 
+-- Each time we emit time in state information we either emit data for a
+-- thread / freq, or the value for that thread / freq has not changed. Therefore
+-- generate an overall "clock" for the time in state information, that we can
+-- check against rather than using LAG() elsewhere (which might look at a value
+-- before the previous tick).
+CREATE VIEW android_thread_time_in_state_annotations_clock AS
+SELECT
+  ts,
+  LAG(ts) OVER (ORDER BY ts) AS lag_ts
+FROM (
+  SELECT DISTINCT ts from android_thread_time_in_state_base
+);
+
 CREATE VIEW android_thread_time_in_state_annotations_raw AS
 SELECT
-  ts,
-  ts - LAG(ts) OVER (PARTITION BY core_type, utid ORDER BY ts) AS dur,
-  upid,
-  core_type,
-  utid,
-  thread_name,
-  freq,
-  runtime_ms_counter - LAG(runtime_ms_counter)
-      OVER (PARTITION BY core_type, utid, freq ORDER BY ts) AS runtime_ms
-FROM android_thread_time_in_state_base
-WHERE thread_name IS NOT NULL;
-
-CREATE VIEW android_thread_time_in_state_annotations_global_raw AS
-SELECT
-  ts,
-  core_type,
-  SUM(runtime_ms * freq) AS ms_freq
-FROM android_thread_time_in_state_annotations_raw
-WHERE thread_name IS NOT NULL
-  AND runtime_ms IS NOT NULL
-GROUP BY ts, core_type;
+  base.ts,
+  base.ts - lag_ts AS dur,
+  base.upid,
+  base.core_type,
+  base.utid,
+  base.thread_name,
+  base.freq,
+  base.runtime_ms_counter - prev.runtime_ms_counter AS runtime_ms
+FROM android_thread_time_in_state_base AS base
+    JOIN android_thread_time_in_state_annotations_clock USING(ts)
+    JOIN android_thread_time_in_state_base AS prev
+        ON prev.ts = lag_ts
+        AND prev.utid = base.utid
+        AND prev.freq = base.freq
+        AND prev.core_type = base.core_type
+WHERE base.thread_name IS NOT NULL;
 
 CREATE VIEW android_thread_time_in_state_annotations_thread AS
 SELECT
@@ -169,10 +177,13 @@ SELECT
   'counter' AS track_type,
   'Total ' || core_type || ' core cycles / sec' as track_name,
   ts,
-  ts - LAG(ts) OVER (PARTITION BY core_type ORDER BY ts) AS dur,
+  dur,
   0 AS upid,
-  ms_freq
-FROM android_thread_time_in_state_annotations_global_raw;
+  SUM(runtime_ms * freq) AS ms_freq
+FROM android_thread_time_in_state_annotations_raw
+WHERE thread_name IS NOT NULL
+  AND runtime_ms IS NOT NULL
+GROUP BY ts, track_name;
 
 CREATE VIEW android_thread_time_in_state_annotations AS
 SELECT track_type, track_name, ts, dur, upid, ms_freq * 1000000 / dur AS value
