@@ -22,6 +22,30 @@
       "revId": "bbdb5efba4a1cb4faa18d3f605ec55c3a0ab6ab8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b17351e_d33407c9",
+        "filename": "src/trace_processor/metrics/android/java_heap_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-06-01T11:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9624d6d0_a0918b19",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 66
+      },
+      "revId": "bbdb5efba4a1cb4faa18d3f605ec55c3a0ab6ab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
