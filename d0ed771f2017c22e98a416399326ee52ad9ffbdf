@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "f9eef752_68f93a19",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-02T17:20:06Z",
+      "side": 1,
+      "message": "This is ok for now, but let\u0027s talk about the track name for a follow up CL.",
+      "range": {
+        "startLine": 174,
+        "startChar": 26,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab53b96c_9ae80b07",
         "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
         "patchSetId": 5
@@ -140,6 +163,52 @@
       "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fee4fe0_f52b747e",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-02T17:20:06Z",
+      "side": 1,
+      "message": "Function name should be a verb.  E.g. call it CreateBufferEvent.",
+      "range": {
+        "startLine": 332,
+        "startChar": 6,
+        "endLine": 332,
+        "endChar": 17
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cec4ffc_a63bc822",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-02T17:20:06Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 334,
+        "endChar": 14
+      },
+      "revId": "d0ed771f2017c22e98a416399326ee52ad9ffbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
