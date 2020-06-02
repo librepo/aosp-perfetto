@@ -1067,7 +1067,8 @@ export class TraceController extends Controller<States> {
     `);
 
     for (const metric
-             of ['android_startup',
+             of ['android_batt',
+                 'android_startup',
                  'android_ion',
                  'android_thread_time_in_state']) {
       // We don't care about the actual result of metric here as we are just
