@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ae4dc09_43566d5f",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-06-02T12:29:53Z",
+      "side": 1,
+      "message": "Yeah, I always prefer comments in protos because people (i.e. me) are more likely to find them.",
+      "parentUuid": "f1ae6824_6911e893",
+      "range": {
+        "startLine": 6305,
+        "startChar": 44,
+        "endLine": 6305,
+        "endChar": 53
+      },
+      "revId": "9d09ec7061e4b22081b676ab04358dad569e2789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d2a9d43_576385a8",
         "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5b750b56_30969118",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-06-02T12:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d2a9d43_576385a8",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "9d09ec7061e4b22081b676ab04358dad569e2789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "566409cc_970528f7",
         "filename": "test/trace_processor/thread_time_in_state_annotations.py",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "9d09ec7061e4b22081b676ab04358dad569e2789",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f66ff625_1c0338da",
+        "filename": "test/trace_processor/thread_time_in_state_annotations.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-06-02T12:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566409cc_970528f7",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "9d09ec7061e4b22081b676ab04358dad569e2789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
