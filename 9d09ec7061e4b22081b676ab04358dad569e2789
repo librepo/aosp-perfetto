@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1ae6824_6911e893",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-06-02T12:06:45Z",
+      "side": 1,
+      "message": "Thanks! It\u0027s also mentioned in the code https://osscs.corp.google.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/system_probes_parser.cc;l\u003d450;drc\u003deede1a75fd04402b7a0b3905edb91e769019195e. The index should be rather opaque.",
+      "range": {
+        "startLine": 6305,
+        "startChar": 44,
+        "endLine": 6305,
+        "endChar": 53
+      },
+      "revId": "9d09ec7061e4b22081b676ab04358dad569e2789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d2a9d43_576385a8",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-06-02T12:06:45Z",
+      "side": 1,
+      "message": "nit, optional: the android_thread_time_in_state_annotations_raw view already has this filter so it can be omitted",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "9d09ec7061e4b22081b676ab04358dad569e2789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "566409cc_970528f7",
+        "filename": "test/trace_processor/thread_time_in_state_annotations.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-06-02T12:06:45Z",
+      "side": 1,
+      "message": "This is not a realistic value, 0s for ticks are never included in the packet. And \"all zero\" thread would be skipped altogether.",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "9d09ec7061e4b22081b676ab04358dad569e2789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
