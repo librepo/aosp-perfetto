@@ -94,6 +94,8 @@ class SpanJoinOperatorTable : public SqliteTable {
                     std::string partition_col,
                     std::vector<SqliteTable::Column> cols,
                     EmitShadowType emit_shadow_type,
+                    bool is_window,
+                    int64_t max_dur,
                     uint32_t ts_idx,
                     uint32_t dur_idx,
                     uint32_t partition_idx);
@@ -112,6 +114,11 @@ class SpanJoinOperatorTable : public SqliteTable {
     // Returns whether the table is partitioned.
     bool IsPartitioned() const { return !partition_col_.empty(); }
 
+    // Returns whether the table is a window table.
+    bool IsWindowTable() const { return is_window_; }
+
+    int64_t max_dur() const { return max_dur_; }
+
     const std::string& name() const { return name_; }
     const std::string& partition_col() const { return partition_col_; }
     const std::vector<SqliteTable::Column>& columns() const { return cols_; }
@@ -126,6 +133,9 @@ class SpanJoinOperatorTable : public SqliteTable {
     std::string name_;
     std::string partition_col_;
     std::vector<SqliteTable::Column> cols_;
+
+    bool is_window_ = false;
+    int64_t max_dur_ = std::numeric_limits<int64_t>::max();
 
     uint32_t ts_idx_ = std::numeric_limits<uint32_t>::max();
     uint32_t dur_idx_ = std::numeric_limits<uint32_t>::max();
@@ -164,7 +174,9 @@ class SpanJoinOperatorTable : public SqliteTable {
     Query& operator=(Query&&) = default;
 
     // Initializes the query with the given constraints and query parameters.
-    util::Status Initialize(const QueryConstraints& qc, sqlite3_value** argv);
+    util::Status Initialize(const QueryConstraints& qc,
+                            sqlite3_value** argv,
+                            const TableDefinition& other_defn);
 
     // Forwards the query to the next valid slice.
     util::Status Next();
@@ -243,7 +255,7 @@ class SpanJoinOperatorTable : public SqliteTable {
     util::Status CursorNext();
 
     // Creates an SQL query from the given set of constraint strings.
-    std::string CreateSqlQuery(const std::vector<std::string>& cs) const;
+    std::string CreateSqlQuery(std::vector<std::string> cs) const;
 
     // Returns whether the current slice pointed to is a present partition
     // shadow.

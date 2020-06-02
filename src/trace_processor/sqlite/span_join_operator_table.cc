@@ -29,6 +29,7 @@
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/tp_metatrace.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -221,9 +222,24 @@ int SpanJoinOperatorTable::BestIndex(const QueryConstraints& qc,
         ob.size() >= 1 && ob[0].iColumn == Column::kPartition && !ob[0].desc;
     bool is_second_ob_ts =
         ob.size() >= 2 && ob[1].iColumn == Column::kTimestamp && !ob[1].desc;
+
+    bool is_second_ob_quantum_ts = false;
+    if (t1_defn_.IsWindowTable()) {
+      is_second_ob_quantum_ts = ob.size() >= 2 &&
+                                GetNameForGlobalColumnIndex(
+                                    t1_defn_, ob[1].iColumn) == "quantum_ts" &&
+                                !ob[1].desc;
+    } else if (t2_defn_.IsWindowTable()) {
+      is_second_ob_quantum_ts = ob.size() >= 2 &&
+                                GetNameForGlobalColumnIndex(
+                                    t2_defn_, ob[1].iColumn) == "quantum_ts" &&
+                                !ob[1].desc;
+    }
+
     info->sqlite_omit_order_by =
         (ob.size() == 1 && is_first_ob_partition) ||
-        (ob.size() == 2 && is_first_ob_partition && is_second_ob_ts);
+        (ob.size() == 2 && is_first_ob_partition && is_second_ob_ts) ||
+        (ob.size() == 2 && is_first_ob_partition && is_second_ob_quantum_ts);
   }
   return SQLITE_OK;
 }
@@ -301,8 +317,18 @@ util::Status SpanJoinOperatorTable::CreateTableDefinition(
   PERFETTO_DCHECK(ts_idx < cols.size());
   PERFETTO_DCHECK(dur_idx < cols.size());
 
+  bool is_window = false;
+  RETURN_IF_ERROR(sqlite_utils::IsWindowTable(db_, desc.name, &is_window));
+  if (desc.IsPartitioned() && is_window) {
+    return util::ErrStatus("Window table should not be partitioned");
+  }
+
+  int64_t max_dur = 0;
+  RETURN_IF_ERROR(sqlite_utils::GetMaxDur(db_, desc.name, &max_dur));
+
   *defn = TableDefinition(desc.name, desc.partition_col, std::move(cols),
-                          emit_shadow_type, ts_idx, dur_idx, partition_idx);
+                          emit_shadow_type, is_window, max_dur, ts_idx, dur_idx,
+                          partition_idx);
   return util::OkStatus();
 }
 
@@ -335,11 +361,11 @@ int SpanJoinOperatorTable::Cursor::Filter(const QueryConstraints& qc,
                                           FilterHistory) {
   PERFETTO_TP_TRACE("SPAN_JOIN_XFILTER");
 
-  util::Status status = t1_.Initialize(qc, argv);
+  util::Status status = t1_.Initialize(qc, argv, table_->t2_defn_);
   if (!status.ok())
     return SQLITE_ERROR;
 
-  status = t2_.Initialize(qc, argv);
+  status = t2_.Initialize(qc, argv, table_->t1_defn_);
   if (!status.ok())
     return SQLITE_ERROR;
 
@@ -529,10 +555,27 @@ SpanJoinOperatorTable::Query::~Query() = default;
 
 util::Status SpanJoinOperatorTable::Query::Initialize(
     const QueryConstraints& qc,
-    sqlite3_value** argv) {
+    sqlite3_value** argv,
+    const TableDefinition& other_defn) {
   *this = Query(table_, definition(), db_);
-  sql_query_ = CreateSqlQuery(
-      table_->ComputeSqlConstraintsForDefinition(*defn_, qc, argv));
+
+  auto cs = table_->ComputeSqlConstraintsForDefinition(*defn_, qc, argv);
+
+  // If the other table is a window table, we can efficiently query
+  // min(ts) and this can be well after the start of the trace so it is
+  // worthwhile to bound the non-window table below by the start timestamp.
+  if (!defn_->IsWindowTable() && other_defn.IsWindowTable()) {
+    PERFETTO_DCHECK(!other_defn.IsPartitioned());
+
+    std::string min_ts = "SELECT MIN(ts) FROM " + other_defn.name();
+    cs.emplace_back("`ts` >= IFNULL((" + min_ts + ") - " +
+                    std::to_string(defn_->max_dur()) + ", 0)");
+
+    std::string max_ts = "SELECT MAX(ts) + dur FROM " + other_defn.name();
+    cs.emplace_back("`ts` <= IFNULL((" + max_ts + "), 9223372036854775807)");
+  }
+
+  sql_query_ = CreateSqlQuery(std::move(cs));
   return Rewind();
 }
 
@@ -709,7 +752,7 @@ util::Status SpanJoinOperatorTable::Query::CursorNext() {
 }
 
 std::string SpanJoinOperatorTable::Query::CreateSqlQuery(
-    const std::vector<std::string>& cs) const {
+    std::vector<std::string> cs) const {
   std::vector<std::string> col_names;
   for (const SqliteTable::Column& c : defn_->columns()) {
     col_names.push_back("`" + c.name() + "`");
@@ -763,6 +806,8 @@ SpanJoinOperatorTable::TableDefinition::TableDefinition(
     std::string partition_col,
     std::vector<SqliteTable::Column> cols,
     EmitShadowType emit_shadow_type,
+    bool is_window,
+    int64_t max_dur,
     uint32_t ts_idx,
     uint32_t dur_idx,
     uint32_t partition_idx)
@@ -770,6 +815,8 @@ SpanJoinOperatorTable::TableDefinition::TableDefinition(
       name_(std::move(name)),
       partition_col_(std::move(partition_col)),
       cols_(std::move(cols)),
+      is_window_(is_window),
+      max_dur_(max_dur),
       ts_idx_(ts_idx),
       dur_idx_(dur_idx),
       partition_idx_(partition_idx) {}
