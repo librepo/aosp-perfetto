@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/sqlite/window_operator_table.h"
 
+#include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 
 namespace perfetto {
@@ -97,6 +98,18 @@ int WindowOperatorTable::Update(int argc,
   window_dur_ = new_dur;
 
   return SQLITE_OK;
+}
+
+int WindowOperatorTable::FindFunction(const char* name,
+                                      FindFunctionFn* fn,
+                                      void**) {
+  if (base::CaseInsensitiveEqual(name, "is_window")) {
+    *fn = [](sqlite3_context* ctx, int, sqlite3_value**) {
+      sqlite3_result_int(ctx, true);
+    };
+    return 1;
+  }
+  return 0;
 }
 
 WindowOperatorTable::Cursor::Cursor(WindowOperatorTable* table)

@@ -75,13 +75,20 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
         `);
       }
 
-      await this.query(`create virtual table ${this.tableName('freq_idle')}
+      await this.query(`create virtual table ${this.tableName('freq_window')}
               using span_join(${this.tableName('freq')},
-                              ${this.tableName('idle')});`);
+                              ${this.tableName('window')});`);
+
+      await this.query(`create virtual table ${this.tableName('idle_window')}
+              using span_join(${this.tableName('idle')},
+                              ${this.tableName('window')});`);
+
+      await this.query(`create view ${this.tableName('idle_window_reduced')} as
+        select ts, dur, idle_value FROM ${this.tableName('idle_window')};`);
 
       await this.query(`create virtual table ${this.tableName('span_activity')}
-              using span_join(${this.tableName('freq_idle')},
-                              ${this.tableName('window')});`);
+              using span_join(${this.tableName('freq_window')},
+                              ${this.tableName('idle_window_reduced')});`);
 
       // TODO(taylori): Move the idle value processing to the TP.
       await this.query(`create view ${this.tableName('activity')}

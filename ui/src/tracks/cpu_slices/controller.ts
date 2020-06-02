@@ -38,10 +38,14 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     const endNs = toNs(end);
 
     if (this.setup === false) {
+      await this.query(`create view ${this.tableName('sched')} AS
+         select ts, dur, utid, id
+         from sched
+         where cpu = ${this.config.cpu} and utid != 0`);
       await this.query(
           `create virtual table ${this.tableName('window')} using window;`);
       await this.query(`create virtual table ${this.tableName('span')}
-              using span_join(sched PARTITIONED cpu,
+              using span_join(${this.tableName('sched')},
                               ${this.tableName('window')});`);
       this.setup = true;
     }
@@ -80,8 +84,6 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
         quantum_ts as bucket,
         sum(dur)/cast(${bucketSizeNs} as float) as utilization
         from ${this.tableName('span')}
-        where cpu = ${this.config.cpu}
-        and utid != 0
         group by quantum_ts limit ${LIMIT}`;
 
     const rawResult = await this.query(query);
@@ -110,8 +112,6 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     const LIMIT = 10000;
 
     const query = `select ts,dur,utid,id from ${this.tableName('span')}
-        where cpu = ${this.config.cpu}
-        and utid != 0
         limit ${LIMIT};`;
     const rawResult = await this.query(query);
 
@@ -145,6 +145,7 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
 
   onDestroy(): void {
     if (this.setup) {
+      this.query(`drop table ${this.tableName('sched')}`);
       this.query(`drop table ${this.tableName('window')}`);
       this.query(`drop table ${this.tableName('span')}`);
       this.setup = false;

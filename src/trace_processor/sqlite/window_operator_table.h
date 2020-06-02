@@ -82,6 +82,7 @@ class WindowOperatorTable : public SqliteTable {
   int BestIndex(const QueryConstraints&, BestIndexInfo*) override;
   int ModifyConstraints(QueryConstraints* qc) override;
   int Update(int, sqlite3_value**, sqlite3_int64*) override;
+  int FindFunction(const char*, FindFunctionFn*, void**) override;
 
  private:
   int64_t quantum_ = 0;
