@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "704df499_d4c1f555",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-02T17:26:49Z",
+      "side": 1,
+      "message": "nit: from",
+      "range": {
+        "startLine": 33,
+        "startChar": 51,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "adaee2498d29ec3b8074d4f3b8e2487a5fa73518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e751e0bb_20d9422b",
+        "filename": "src/trace_processor/metrics/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-02T17:26:49Z",
+      "side": 1,
+      "message": "Should be able to use WITH table_name AS instead of creating views here (just to cut down on the number of exposed views).",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "adaee2498d29ec3b8074d4f3b8e2487a5fa73518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
