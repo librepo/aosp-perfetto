@@ -230,6 +230,26 @@ const SECTIONS = [
         i: 'find_in_page',
       },
       {
+        t: 'Enable metatrace',
+        a: enableMetatrace,
+        i: 'bug_report',
+        hideIfMetatracingStateIs: true,
+      },
+      {
+        t: 'Disable and download metatrace',
+        a: disableAndDownloadMetatrace,
+        i: 'bug_report',
+        hideIfMetatracingStateIs: false,
+        hideIfNoTraceLoaded: true,
+      },
+      {
+        t: 'Disable metatrace',
+        a: disableMetatrace,
+        i: 'bug_report',
+        hideIfMetatracingStateIs: false,
+        hideIfTraceLoaded: true,
+      },
+      {
         t: 'Report a bug',
         a: 'https://goto.google.com/perfetto-ui-bug',
         i: 'bug_report',
@@ -247,6 +267,21 @@ const vidSection = {
     {t: 'Open video file', a: popupVideoSelectionDialog, i: 'folder_open'},
   ],
 };
+
+function enableMetatrace(e: Event) {
+  e.preventDefault();
+  globals.dispatch(Actions.enableMetatrace({}));
+}
+
+function disableAndDownloadMetatrace(e: Event) {
+  e.preventDefault();
+  globals.dispatch(Actions.disableAndDownloadMetatrace({}));
+}
+
+function disableMetatrace(e: Event) {
+  e.preventDefault();
+  globals.dispatch(Actions.disableMetatrace({}));
+}
 
 function openHelp(e: Event) {
   e.preventDefault();
@@ -294,6 +329,10 @@ function openCurrentTraceWithOldUI(e: Event) {
 function isTraceLoaded(): boolean {
   const engine = Object.values(globals.state.engines)[0];
   return engine !== undefined;
+}
+
+function isMetatracingEnabled(): boolean {
+  return globals.state.metatracingEnabled;
 }
 
 function popupVideoSelectionDialog(e: Event) {
@@ -640,6 +679,22 @@ export class Sidebar implements m.ClassComponent {
           target: typeof item.a === 'string' ? '_blank' : null,
           disabled: false,
         };
+
+        const unloaded = item as {hideIfNoTraceLoaded: boolean};
+        if (unloaded.hideIfNoTraceLoaded === true && !isTraceLoaded()) continue;
+
+        const loaded = item as {hideIfTraceLoaded: boolean};
+        if (loaded.hideIfTraceLoaded === true && isTraceLoaded()) continue;
+
+        const trace = item as {hideIfMetatracingStateIs: boolean};
+        if (trace.hideIfMetatracingStateIs === true && isMetatracingEnabled()) {
+          continue;
+        }
+        if (trace.hideIfMetatracingStateIs === false &&
+            !isMetatracingEnabled()) {
+          continue;
+        }
+
         if ((item as {internalUserOnly: boolean}).internalUserOnly === true) {
           if (!globals.isInternalUser) continue;
         }

@@ -47,9 +47,6 @@ struct Record {
   // Timestamp since boot in ns.
   uint64_t timestamp_ns;
 
-  // Duration of the event.
-  uint32_t duration_ns;
-
   // The name of the event.
   // This is assumed to be a static/long lived string.
   const char* event_name;
@@ -58,7 +55,14 @@ struct Record {
   // This buffer is leaked once per record - every time a record is
   // reused, the old memory is released and a new allocation is performed.
   char* args_buffer = nullptr;
-  uint32_t args_buffer_size = 0;
+  uint16_t args_buffer_size = 0;
+
+  // Indicates whether this record is currently already
+  // held.
+  uint16_t generation = 0;
+
+  // Duration of the event.
+  uint32_t duration_ns;
 
   // Adds an arg to the record.
   void AddArg(base::StringView key, base::StringView value) {
@@ -71,7 +75,7 @@ struct Record {
            value.size());
     args_buffer[new_buffer_size - 1] = '\0';
 
-    args_buffer_size = static_cast<uint32_t>(new_buffer_size);
+    args_buffer_size = static_cast<uint16_t>(new_buffer_size);
   }
 
   void AddArg(base::StringView key, const std::string& value) {
@@ -90,7 +94,7 @@ struct Record {
 //     is enabled and read one-shot at the end of execution.
 class RingBuffer {
  public:
-  static constexpr uint32_t kCapacity = 256 * 1024;
+  static constexpr uint32_t kCapacity = 2048 * 1024;
 
   RingBuffer();
   ~RingBuffer() = default;
@@ -148,10 +152,13 @@ class ScopedEvent {
     record_->duration_ns = static_cast<uint32_t>(now - record_->timestamp_ns);
   }
 
-  ScopedEvent(ScopedEvent&& value) {
+  ScopedEvent(ScopedEvent&& value) { *this = std::move(value); }
+
+  ScopedEvent& operator=(ScopedEvent&& value) noexcept {
     record_ = value.record_;
     record_idx_ = value.record_idx_;
     value.record_ = nullptr;
+    return *this;
   }
 
   template <typename Fn = void(Record*)>
@@ -171,8 +178,6 @@ class ScopedEvent {
  private:
   ScopedEvent(const ScopedEvent&) = delete;
   ScopedEvent& operator=(const ScopedEvent&) = delete;
-
-  ScopedEvent& operator=(ScopedEvent&& value) = delete;
 
   Record* record_ = nullptr;
   uint64_t record_idx_ = 0;

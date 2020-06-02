@@ -31,6 +31,7 @@
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
 
 #include "src/trace_processor/metrics/metrics.h"
@@ -133,6 +134,7 @@ class TraceProcessor::IteratorImpl {
   // Methods called by TraceProcessor::Iterator.
   bool Next() {
     // Delegate to the cc file to prevent trace_storage.h include in this file.
+    PERFETTO_TP_TRACE("CURSOR_NEXT");
     if (!called_next_) {
       RecordFirstNextInSqlStats();
       called_next_ = true;
@@ -150,6 +152,7 @@ class TraceProcessor::IteratorImpl {
   }
 
   SqlValue Get(uint32_t col) {
+    PERFETTO_TP_TRACE("CURSOR_GET");
     auto column = static_cast<int>(col);
     auto col_type = sqlite3_column_type(*stmt_, column);
     SqlValue value;
