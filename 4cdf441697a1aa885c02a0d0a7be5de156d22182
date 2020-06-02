@@ -378,6 +378,30 @@
       "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc41adc_6bb8db5e",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-02T10:27:49Z",
+      "side": 1,
+      "message": "\u003e Eric is the best person to answer that question (how to properly debug this type of data loss). I think that trace_writer_packet_loss might be the right one. Definitely you want to see if we ever hit the kDiscard case.\n\nYup, trace_writer_packet_loss is what you want to look out for. It\u0027s only incremented if the trace writer later recovers in the session, but that\u0027s probably fine for your analysis.",
+      "parentUuid": "3f0a769c_c36d7fc4",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
