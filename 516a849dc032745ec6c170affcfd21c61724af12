@@ -22,6 +22,30 @@
       "revId": "516a849dc032745ec6c170affcfd21c61724af12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "874dde92_56b0ffa1",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-06-02T10:10:15Z",
+      "side": 1,
+      "message": "\u003e That assumes that the previous value for a frequency exists. It is not correct because of caching and skipping zeros.\n\nThanks, you\u0027re right.\n\n\u003e So the existing code looked ok.\n\nThe existing code for runtime_ms was correct, but the existing code for dur was not; we still need the \"global\" clock for that. So I\u0027ve rewritten the tests to be able to distinguish between these two implementations. PTAL.",
+      "parentUuid": "7698c5f9_7dd07e81",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "revId": "516a849dc032745ec6c170affcfd21c61724af12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
