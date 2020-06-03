@@ -458,6 +458,18 @@ if (enable_perfetto_trace_processor_json) {
   }
 }
 
+if (enable_perfetto_benchmarks) {
+  source_set("benchmarks") {
+    testonly = true
+    deps = [
+      ":lib",
+      "../../../gn:benchmark",
+      "../../../gn:default_deps",
+    ]
+    sources = [ "trace_processor_benchmark.cc" ]
+  }
+}
+
 perfetto_fuzzer_test("trace_processor_fuzzer") {
   testonly = true
   sources = [ "trace_parsing_fuzzer.cc" ]
