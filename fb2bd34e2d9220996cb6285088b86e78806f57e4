@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81d14320_a6b1670d",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-06-03T14:25:14Z",
+      "side": 1,
+      "message": "maybe rename to _idx ?",
+      "range": {
+        "startLine": 163,
+        "startChar": 15,
+        "endLine": 163,
+        "endChar": 33
+      },
+      "revId": "fb2bd34e2d9220996cb6285088b86e78806f57e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
