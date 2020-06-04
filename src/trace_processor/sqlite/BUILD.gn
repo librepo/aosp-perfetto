@@ -70,4 +70,17 @@ if (enable_perfetto_trace_processor_sqlite) {
       "../../base",
     ]
   }
+
+  if (enable_perfetto_benchmarks) {
+    source_set("benchmarks") {
+      testonly = true
+      deps = [
+        ":sqlite",
+        "../../../gn:benchmark",
+        "../../../gn:default_deps",
+        "../../../gn:sqlite",
+      ]
+      sources = [ "sqlite_vtable_benchmark.cc" ]
+    }
+  }
 }
