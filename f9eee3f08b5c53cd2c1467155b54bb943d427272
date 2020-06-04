@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63d77b09_d68b48bf",
+        "filename": "src/trace_processor/sqlite/sqlite_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-04T08:16:01Z",
+      "side": 1,
+      "message": "make these functions PERFETTO_NO_INLINE; because that\u0027s what happens in the current code architecture and is hard to avoid the double pointer chasing (1st: the xNext -\u003e lambda, 2nd the lambda -\u003e TCursor methods (I think)",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "f9eee3f08b5c53cd2c1467155b54bb943d427272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d172a0d_183e66a4",
+        "filename": "src/trace_processor/sqlite/sqlite_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-04T08:16:01Z",
+      "side": 1,
+      "message": "this is a bit too optimistic because is pretending that all columns are backed by the same bach buffer, which is not true.\ncolumn_buffer_ should be a 2D array of N columns x (Buffer size). Because if you do batching, that\u0027s what is going to happen.\nThis is unrealistically cache-hot.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "f9eee3f08b5c53cd2c1467155b54bb943d427272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541e792f_bf810b6f",
+        "filename": "src/trace_processor/sqlite/sqlite_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-04T08:16:01Z",
+      "side": 1,
+      "message": "Here I would expect that once every kBufferSize steps you re-random-fill the buffer. This simulates the amortized cache pollution and cost of doing the baching.",
+      "revId": "f9eee3f08b5c53cd2c1467155b54bb943d427272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf779ecb_c51e3755",
+        "filename": "src/trace_processor/sqlite/sqlite_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-04T08:16:01Z",
+      "side": 1,
+      "message": "Put this into some local variable and xor each result all together (and DoNotOptimize the result outside of the loop).\nOtherwise the CPU pipeline will realize that all these registers you are assigning go nowhere (because you keep over-writing) and by observing so might be able to drop on the floor all the stream of pending instructions that are emitting that.\nIf you look at the source of DoNotOptimize, it only prevents compiler optimizations, but you are really after realistic CPU workload here.\n\nSo make it something like:\n\nint64_t result \u003d 0;\n\nfor (.. stat) {\n  result ^\u003d col_int64();\n}\n\nCHECK(result !\u003d 42);",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 13
+      },
+      "revId": "f9eee3f08b5c53cd2c1467155b54bb943d427272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
