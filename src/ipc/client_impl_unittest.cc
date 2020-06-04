@@ -164,7 +164,7 @@ class FakeHost : public base::UnixSocket::EventListener {
       do {
         Frame reply;
         reply.set_request_id(req.request_id());
-        for (const auto& svc : services) {
+        for (const auto& nvc : services) {
           if (svc.second->id != req.msg_invoke_method().service_id())
             continue;
           for (const auto& method : svc.second->methods) {

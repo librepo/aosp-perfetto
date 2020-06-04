@@ -32,8 +32,8 @@ Column::Column(const Column& column,
              table,
              col_idx,
              row_map_idx,
-             column.sparse_vector_,
-             column.owned_sparse_vector_) {}
+             column.nullable_vector_,
+             column.owned_nullable_vector_) {}
 
 Column::Column(const char* name,
                ColumnType type,
@@ -41,11 +41,11 @@ Column::Column(const char* name,
                Table* table,
                uint32_t col_idx_in_table,
                uint32_t row_map_idx,
-               SparseVectorBase* sv,
-               std::shared_ptr<SparseVectorBase> owned_sparse_vector)
-    : owned_sparse_vector_(owned_sparse_vector),
+               NullableVectorBase* sv,
+               std::shared_ptr<NullableVectorBase> owned_nullable_vector)
+    : owned_nullable_vector_(owned_nullable_vector),
       type_(type),
-      sparse_vector_(sv),
+      nullable_vector_(sv),
       name_(name),
       flags_(flags),
       table_(table),
@@ -54,19 +54,19 @@ Column::Column(const char* name,
       string_pool_(table->string_pool_) {
   switch (type_) {
     case ColumnType::kInt32:
-      PERFETTO_CHECK(sparse_vector<int32_t>().IsDense() == IsDense());
+      PERFETTO_CHECK(nullable_vector<int32_t>().IsDense() == IsDense());
       break;
     case ColumnType::kUint32:
-      PERFETTO_CHECK(sparse_vector<uint32_t>().IsDense() == IsDense());
+      PERFETTO_CHECK(nullable_vector<uint32_t>().IsDense() == IsDense());
       break;
     case ColumnType::kInt64:
-      PERFETTO_CHECK(sparse_vector<int64_t>().IsDense() == IsDense());
+      PERFETTO_CHECK(nullable_vector<int64_t>().IsDense() == IsDense());
       break;
     case ColumnType::kDouble:
-      PERFETTO_CHECK(sparse_vector<double>().IsDense() == IsDense());
+      PERFETTO_CHECK(nullable_vector<double>().IsDense() == IsDense());
       break;
     case ColumnType::kString:
-      PERFETTO_CHECK(sparse_vector<StringPool::Id>().IsDense() == IsDense());
+      PERFETTO_CHECK(nullable_vector<StringPool::Id>().IsDense() == IsDense());
       break;
     case ColumnType::kId:
       break;
@@ -143,7 +143,7 @@ void Column::FilterIntoNumericSlow(FilterOp op,
     PERFETTO_DCHECK(value.is_null());
     if (is_nullable) {
       row_map().FilterInto(rm, [this](uint32_t row) {
-        return !sparse_vector<T>().Get(row).has_value();
+        return !nullable_vector<T>().Get(row).has_value();
       });
     } else {
       rm->Intersect(RowMap());
@@ -153,7 +153,7 @@ void Column::FilterIntoNumericSlow(FilterOp op,
     PERFETTO_DCHECK(value.is_null());
     if (is_nullable) {
       row_map().FilterInto(rm, [this](uint32_t row) {
-        return sparse_vector<T>().Get(row).has_value();
+        return nullable_vector<T>().Get(row).has_value();
       });
     }
     return;
@@ -211,55 +211,55 @@ void Column::FilterIntoNumericWithComparatorSlow(FilterOp op,
     case FilterOp::kLt:
       row_map().FilterInto(rm, [this, &cmp](uint32_t idx) {
         if (is_nullable) {
-          auto opt_value = sparse_vector<T>().Get(idx);
+          auto opt_value = nullable_vector<T>().Get(idx);
           return opt_value && cmp(*opt_value) < 0;
         }
-        return cmp(sparse_vector<T>().GetNonNull(idx)) < 0;
+        return cmp(nullable_vector<T>().GetNonNull(idx)) < 0;
       });
       break;
     case FilterOp::kEq:
       row_map().FilterInto(rm, [this, &cmp](uint32_t idx) {
         if (is_nullable) {
-          auto opt_value = sparse_vector<T>().Get(idx);
+          auto opt_value = nullable_vector<T>().Get(idx);
           return opt_value && cmp(*opt_value) == 0;
         }
-        return cmp(sparse_vector<T>().GetNonNull(idx)) == 0;
+        return cmp(nullable_vector<T>().GetNonNull(idx)) == 0;
       });
       break;
     case FilterOp::kGt:
       row_map().FilterInto(rm, [this, &cmp](uint32_t idx) {
         if (is_nullable) {
-          auto opt_value = sparse_vector<T>().Get(idx);
+          auto opt_value = nullable_vector<T>().Get(idx);
           return opt_value && cmp(*opt_value) > 0;
         }
-        return cmp(sparse_vector<T>().GetNonNull(idx)) > 0;
+        return cmp(nullable_vector<T>().GetNonNull(idx)) > 0;
       });
       break;
     case FilterOp::kNe:
       row_map().FilterInto(rm, [this, &cmp](uint32_t idx) {
         if (is_nullable) {
-          auto opt_value = sparse_vector<T>().Get(idx);
+          auto opt_value = nullable_vector<T>().Get(idx);
           return opt_value && cmp(*opt_value) != 0;
         }
-        return cmp(sparse_vector<T>().GetNonNull(idx)) != 0;
+        return cmp(nullable_vector<T>().GetNonNull(idx)) != 0;
       });
       break;
     case FilterOp::kLe:
       row_map().FilterInto(rm, [this, &cmp](uint32_t idx) {
         if (is_nullable) {
-          auto opt_value = sparse_vector<T>().Get(idx);
+          auto opt_value = nullable_vector<T>().Get(idx);
           return opt_value && cmp(*opt_value) <= 0;
         }
-        return cmp(sparse_vector<T>().GetNonNull(idx)) <= 0;
+        return cmp(nullable_vector<T>().GetNonNull(idx)) <= 0;
       });
       break;
     case FilterOp::kGe:
       row_map().FilterInto(rm, [this, &cmp](uint32_t idx) {
         if (is_nullable) {
-          auto opt_value = sparse_vector<T>().Get(idx);
+          auto opt_value = nullable_vector<T>().Get(idx);
           return opt_value && cmp(*opt_value) >= 0;
         }
-        return cmp(sparse_vector<T>().GetNonNull(idx)) >= 0;
+        return cmp(nullable_vector<T>().GetNonNull(idx)) >= 0;
       });
       break;
     case FilterOp::kIsNull:
@@ -451,7 +451,7 @@ void Column::StableSortNumeric(std::vector<uint32_t>* out) const {
   PERFETTO_DCHECK(IsNullable() == is_nullable);
   PERFETTO_DCHECK(ToColumnType<T>() == type_);
 
-  const auto& sv = sparse_vector<T>();
+  const auto& nv = nullable_vector<T>();
   row_map().StableSort(out, [&sv](uint32_t a_idx, uint32_t b_idx) {
     if (is_nullable) {
       auto a_val = sv.Get(a_idx);
