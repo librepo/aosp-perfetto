@@ -67,6 +67,7 @@ SchedSliceTable::~SchedSliceTable() = default;
 GpuSliceTable::~GpuSliceTable() = default;
 GraphicsFrameSliceTable::~GraphicsFrameSliceTable() = default;
 DescribeSliceTable::~DescribeSliceTable() = default;
+ExperimentalQuantizeSliceTable::~ExperimentalQuantizeSliceTable() = default;
 
 // track_tables.h
 TrackTable::~TrackTable() = default;

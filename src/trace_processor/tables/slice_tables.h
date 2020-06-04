@@ -108,6 +108,24 @@ PERFETTO_TP_TABLE(PERFETTO_TP_GRAPHICS_FRAME_SLICES_DEF);
 
 PERFETTO_TP_TABLE(PERFETTO_TP_DESCRIBE_SLICE_TABLE);
 
+#define PERFETTO_TP_EXPERIMENTAL_QUANTIZE_SLICE_DEF(NAME, PARENT, C)   \
+  NAME(ExperimentalQuantizeSliceTable, "experiemental_quantize_slice") \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                                    \
+  C(int64_t, ts, Column::Flag::kSorted)                                \
+  C(int64_t, dur)                                                      \
+  C(TrackTable::Id, track_id)                                          \
+  C(StringPool::Id, category)                                          \
+  C(StringPool::Id, name)                                              \
+  C(uint32_t, depth)                                                   \
+  C(int64_t, stack_id)                                                 \
+  C(int64_t, parent_stack_id)                                          \
+  C(base::Optional<SliceTable::Id>, parent_id)                         \
+  C(uint32_t, arg_set_id)                                              \
+  C(int64_t, bucket)                                                   \
+  C(uint32_t, quantum, Column::Flag::kHidden)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_EXPERIMENTAL_QUANTIZE_SLICE_DEF);
+
 }  // namespace tables
 }  // namespace trace_processor
 }  // namespace perfetto
