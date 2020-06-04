@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "76073b4c_b2f7a7ed",
+        "filename": "src/trace_processor/sqlite/sqlite_benchmark.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-04T08:18:17Z",
+      "side": 1,
+      "message": "also not sure what\u0027s the overhead of the state iterator, IMHO here you are playing on the same ballkpark.\nI\u0027d be more conservative and do 1 benchmark iteration \u003d 1 batch (not 1 row scan), something like\n\nfor (_ : state) {\n  RandomFill();\n  for (i \u003d 0; i \u003c kBatchSize) {\n     next()\n     res ^\u003d col();\n  }\n}",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 24
+      },
+      "revId": "f9eee3f08b5c53cd2c1467155b54bb943d427272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "541e792f_bf810b6f",
         "filename": "src/trace_processor/sqlite/sqlite_benchmark.cc",
         "patchSetId": 2
