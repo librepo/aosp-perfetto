@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bea1cec_e7964171",
+        "filename": "src/trace_processor/containers/sparse_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-04T11:27:39Z",
+      "side": 1,
+      "message": "not private. otherwise you get both the visibility and the \u0027is deleted\u0027 error, which is confusing.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "aa31262b513d45d4ada210c797772c2943078953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
