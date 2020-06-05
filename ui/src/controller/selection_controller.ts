@@ -154,6 +154,15 @@ export class SelectionController extends Controller<'main'> {
       const name = result.columns[0].stringValues![i];
       const value = result.columns[1].stringValues![i];
       args.set(name, value);
+      if (name === 'destination slice id' && !isNaN(Number(value))) {
+        // TODO(taylori): Once we have a consistent mapping from track_id in TP
+        // to UI then we can just retrieve the track_id rather than the utid.
+        const destUtidQuery = `select utid from slice
+            join thread_track on thread_track.id = track_id
+            where slice_id = ${value}`;
+        const destResult = await this.args.engine.query(destUtidQuery);
+        args.set('destination utid', `${destResult.columns[0].longValues![0]}`);
+      }
     }
     return args;
   }

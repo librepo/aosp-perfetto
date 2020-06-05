@@ -14,10 +14,12 @@
 
 import * as m from 'mithril';
 
+import {Actions} from '../common/actions';
 import {timeToCode, toNs} from '../common/time';
 
 import {globals} from './globals';
 import {Panel, PanelSize} from './panel';
+import {verticalScrollToTrack} from './scroll_helper';
 
 export class ChromeSliceDetailsPanel extends Panel {
   view() {
@@ -26,7 +28,9 @@ export class ChromeSliceDetailsPanel extends Panel {
         sliceInfo.name !== undefined) {
       return m(
           '.details-panel',
-          m('.details-panel-heading', m('h2', `Slice Details`)),
+          m('.details-panel-heading',
+            m('h2', `Slice Details`),
+            this.goToDestSlice(sliceInfo.args)),
           m(
               '.details-table',
               m('table.half-width',
@@ -68,6 +72,9 @@ export class ChromeSliceDetailsPanel extends Panel {
     if (!args || args.size === 0) return [];
     const result = [];
     for (const [key, value] of args) {
+      if (key === 'destination utid' || key === 'destination slice id') {
+        continue;
+      }
       result.push(m('tr', m('th', key), m('td', value)));
     }
     return result;
@@ -80,5 +87,37 @@ export class ChromeSliceDetailsPanel extends Panel {
       result.push(m('tr', m('th', key), m('td', value)));
     }
     return result;
+  }
+
+  goToDestSlice(args?: Map<string, string>): m.Vnode[] {
+    if (!args) return [];
+    const destSliceId = args.get('destination slice id');
+    const destUtid = args.get('destination utid');
+    if (!destSliceId || !destUtid) return [];
+
+    // We should be able to just store and retrieve the track_id from TP
+    // rather than searching for it here.
+    let trackId: string;
+    for (const track of Object.values(globals.state.tracks)) {
+      if (track.kind === 'ThreadStateTrack' &&
+          (track.config as {utid: number}).utid === Number(destUtid)) {
+        trackId = track.id;
+        continue;
+      }
+    }
+    return [m(
+        'i.material-icons.grey',
+        {
+          onclick: () => {
+            globals.makeSelection(Actions.selectChromeSlice(
+                {id: Number(destSliceId), trackId, table: 'slice'}));
+            // Ideally we want to have a callback to findCurrentSelection after
+            // this selection has been made. Here we do not have the info for
+            // horizontally scrolling to ts.
+            verticalScrollToTrack(trackId, true);
+          },
+          title: 'Go to destination slice'
+        },
+        'call_made')];
   }
 }

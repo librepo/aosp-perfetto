@@ -61,9 +61,7 @@ export function verticalScrollToTrack(
   const track = document.querySelector('#track_' + trackIdString);
 
   if (track) {
-    // block: 'nearest' means that it will only scroll if the track is not
-    // currently in view.
-    track.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    track.scrollIntoView({behavior: 'smooth', block: 'center'});
     return;
   }
 
@@ -86,7 +84,7 @@ export function verticalScrollToTrack(
     globals.dispatch(Actions.toggleTrackGroupCollapsed({trackGroupId}));
     return;
   } else {
-    trackGroup.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    trackGroup.scrollIntoView({behavior: 'smooth', block: 'center'});
   }
 }
 
