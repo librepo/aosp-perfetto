@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "839aab4a_067b6afd",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-05T11:42:38Z",
+      "side": 1,
+      "message": "ubernit: \u003e\u003d",
+      "range": {
+        "startLine": 116,
+        "startChar": 64,
+        "endLine": 116,
+        "endChar": 65
+      },
+      "revId": "db22f484ee4bdf2191aeb5037a0a6a5236a416bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
