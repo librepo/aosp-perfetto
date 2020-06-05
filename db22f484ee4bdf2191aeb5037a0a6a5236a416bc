@@ -22,6 +22,30 @@
       "revId": "db22f484ee4bdf2191aeb5037a0a6a5236a416bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a1edb2e_b3a23ad7",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-05T15:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839aab4a_067b6afd",
+      "range": {
+        "startLine": 116,
+        "startChar": 64,
+        "endLine": 116,
+        "endChar": 65
+      },
+      "revId": "db22f484ee4bdf2191aeb5037a0a6a5236a416bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
