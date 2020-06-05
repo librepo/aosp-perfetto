@@ -217,9 +217,22 @@ TEST_F(UnixSocketTest, ClientAndServerExchangeFDs) {
   EXPECT_CALL(event_listener_, OnDataAvailable(cli.get()))
       .WillRepeatedly(Invoke([cli_did_recv](UnixSocket* s) {
         ScopedFile fd_buf[3];
-        char buf[sizeof(cli_str)];
-        if (!s->Receive(buf, sizeof(buf), fd_buf, ArraySize(fd_buf)))
+        size_t max_files = ArraySize(fd_buf);
+        char buf[sizeof(srv_str)];
+        size_t rd = 0;
+        for (;;) {
+          PERFETTO_CHECK(rd <= sizeof(buf));
+          size_t r = s->Receive(buf + rd, sizeof(buf) - rd, fd_buf, max_files);
+          if (r == 0) {
+            break;
+          }
+          rd += r;
+          // Only receive FDs on first receive.
+          max_files = 0;
+        }
+        if (!rd)
           return;
+        PERFETTO_CHECK(rd == sizeof(srv_str));
         ASSERT_STREQ(srv_str, buf);
         ASSERT_NE(*fd_buf[0], -1);
         ASSERT_NE(*fd_buf[1], -1);
@@ -237,9 +250,22 @@ TEST_F(UnixSocketTest, ClientAndServerExchangeFDs) {
   EXPECT_CALL(event_listener_, OnDataAvailable(srv_conn.get()))
       .WillRepeatedly(Invoke([srv_did_recv](UnixSocket* s) {
         ScopedFile fd_buf[3];
-        char buf[sizeof(srv_str)];
-        if (!s->Receive(buf, sizeof(buf), fd_buf, ArraySize(fd_buf)))
+        size_t max_files = ArraySize(fd_buf);
+        char buf[sizeof(cli_str)];
+        size_t rd = 0;
+        for (;;) {
+          PERFETTO_CHECK(rd <= sizeof(buf));
+          size_t r = s->Receive(buf + rd, sizeof(buf) - rd, fd_buf, max_files);
+          if (r == 0) {
+            break;
+          }
+          rd += r;
+          // Only receive FDs on first receive.
+          max_files = 0;
+        }
+        if (!rd)
           return;
+        PERFETTO_CHECK(rd == sizeof(cli_str));
         ASSERT_STREQ(cli_str, buf);
         ASSERT_NE(*fd_buf[0], -1);
         ASSERT_NE(*fd_buf[1], -1);
