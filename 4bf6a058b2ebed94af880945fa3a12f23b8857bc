@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73d27fc3_74185f60",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-05T14:43:01Z",
+      "side": 1,
+      "message": "Can this actually happen? Maybe we should crash here (then you wouldn\u0027t need to push handling failure to all callers via the optional).",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5470c6b_dc56d2da",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-05T14:43:01Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 100,
+        "startChar": 21,
+        "endLine": 100,
+        "endChar": 22
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8beb3b46_3b5bdf98",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-05T14:43:01Z",
+      "side": 1,
+      "message": "we shouldn\u0027t show utid to the user and should probably show tid instead.\n\nEDIT: I see why this is utid now, maybe the trackId should be computed here though rather than doing the computation partly here and partly in the frontend?",
+      "range": {
+        "startLine": 164,
+        "startChar": 30,
+        "endLine": 164,
+        "endChar": 34
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f578a7_7b7733a7",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-05T14:43:01Z",
+      "side": 1,
+      "message": "This seems a bit awkward. Maybe instead of passing the information like this as two pretend arguments instead the argument type could be extended beyond plain strings, e.g.:\n\ntype Arg \u003d string|{kind: \u0027slice\u0027, trackId: string, sliceId: number};\n\nThen we could have something which could specialize the rendering of various types of arguments in the table below. That would make this a bit more general purpose (we won\u0027t have to add separate plumbing if we want to add a second slice connected to this one with a diffrent name).\n\nI can also see this coming in useful for other kinds of arguments, for example if the argument is a timestamp we could scroll to that timestamp, if the argument is a some flags we could provide some hover text, if the argument is a pid we could highlight those slices etc.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb669b0_97f5652f",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-05T14:43:01Z",
+      "side": 1,
+      "message": "These might be better as constants.",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 54
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0e05dca_e941e6a5",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-05T14:43:01Z",
+      "side": 1,
+      "message": "Should this be break? I don\u0027t think continue here does anything.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b675338e_f3dbe02b",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-05T14:43:01Z",
+      "side": 1,
+      "message": "Do the ThreadStateTrack\u0027s not have the trace_processor track_id as part of their config?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
