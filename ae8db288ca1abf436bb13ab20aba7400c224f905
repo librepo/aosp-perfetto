@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8841ecbc_a5490c08",
+        "filename": "infra/ci/worker/perf_metrics_uploader.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-05T13:34:06Z",
+      "side": 1,
+      "message": "list(metrics.iteritems())?\n\nFor Python3 compat, maybe we want list(metrics.items())",
+      "range": {
+        "startLine": 71,
+        "startChar": 17,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "ae8db288ca1abf436bb13ab20aba7400c224f905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8955023e_55fbe94e",
+        "filename": "infra/ci/worker/perf_metrics_uploader.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-05T13:34:06Z",
+      "side": 1,
+      "message": "Why don\u0027t we use metrics.values(), then we don\u0027t need to throw away the key here.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "ae8db288ca1abf436bb13ab20aba7400c224f905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
