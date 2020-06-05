@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c51ea509_cb7b71bd",
+        "filename": "infra/ci/worker/perf_metrics_uploader.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-05T14:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8841ecbc_a5490c08",
+      "range": {
+        "startLine": 71,
+        "startChar": 17,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "ae8db288ca1abf436bb13ab20aba7400c224f905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8955023e_55fbe94e",
         "filename": "infra/ci/worker/perf_metrics_uploader.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ae8db288ca1abf436bb13ab20aba7400c224f905",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2541c7cb_1c4a562c",
+        "filename": "infra/ci/worker/perf_metrics_uploader.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-05T14:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8955023e_55fbe94e",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "ae8db288ca1abf436bb13ab20aba7400c224f905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
