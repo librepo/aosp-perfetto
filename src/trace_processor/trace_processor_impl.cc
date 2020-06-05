@@ -410,6 +410,151 @@ void CreateLastNonNullFunction(sqlite3* db) {
   }
 }
 
+struct QuantizeState {
+  int64_t quantum = 0;
+  int64_t max_dur = 0;
+  int64_t bucket = 0;
+  uint32_t step_index = 0;
+  uint32_t inverse_index = 0;
+  std::deque<uint32_t> max_dur_indices;
+};
+
+void QuantizeStep(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
+  // SQLite should check from the registration of the function that argc
+  // is correct.
+  PERFETTO_DCHECK(argc == 3);
+
+  sqlite3_value* ts_value = argv[0];
+  sqlite3_value* dur_value = argv[1];
+  sqlite3_value* quantum_value = argv[2];
+  /*
+  if (sqlite3_value_type(ts_value) != SQLITE_INTEGER) {
+    sqlite3_result_error(ctx, "QUANTIZE: ts should be an integer", -1);
+    return;
+  }
+  if (sqlite3_value_type(dur_value) != SQLITE_INTEGER) {
+    sqlite3_result_error(ctx, "QUANTIZE: dur should be an integer", -1);
+    return;
+  }
+  if (sqlite3_value_type(quantum_value) != SQLITE_INTEGER) {
+    sqlite3_result_error(ctx, "QUANTIZE: quantum should be an integer", -1);
+    return;
+  }
+  */
+
+  int64_t ts = sqlite3_value_int64(ts_value);
+  int64_t dur = sqlite3_value_int64(dur_value);
+  int64_t quantum = sqlite3_value_int64(quantum_value);
+
+  QuantizeState** state_ptr = reinterpret_cast<QuantizeState**>(
+      sqlite3_aggregate_context(ctx, sizeof(QuantizeState*)));
+  /*
+  if (!state_ptr) {
+    sqlite3_result_error(ctx, "QUANTIZE: unable to allocate state", -1);
+    return;
+  }
+  */
+
+  bool first_step = !*state_ptr;
+  QuantizeState* state;
+  if (first_step) {
+    state = new QuantizeState();
+    state->quantum = quantum;
+
+    *state_ptr = state;
+  } else {
+    state = *state_ptr;
+  }
+
+  /*
+  if (quantum != state->quantum) {
+    sqlite3_result_error(ctx, "QUANTIZE: quantum should be a constant", -1);
+    return;
+  }
+
+  if (state->inverse_index != 0) {
+    sqlite3_result_error(ctx, "QUANTIZE: step called after inverse", -1);
+    return;
+  }
+  */
+
+  int64_t bucket = ts / (quantum * quantum);
+  if (first_step || bucket != state->bucket || dur > state->max_dur) {
+    bool update_existing_index =
+        !first_step && bucket == state->bucket && dur > state->max_dur;
+    state->max_dur = dur;
+    state->bucket = bucket;
+
+    if (update_existing_index) {
+      state->max_dur_indices.back() = state->step_index;
+    } else {
+      state->max_dur_indices.push_back(state->step_index);
+    }
+  }
+
+  state->step_index++;
+}
+
+void QuantizeInverse(sqlite3_context* ctx, int, sqlite3_value**) {
+  QuantizeState** state_ptr =
+      reinterpret_cast<QuantizeState**>(sqlite3_aggregate_context(ctx, 0));
+  /*
+  if (!state_ptr || !*state_ptr) {
+    sqlite3_result_error(ctx, "QUANTIZE: null pointer in inverse", -1);
+    return;
+  }
+  */
+  QuantizeState* state = *state_ptr;
+
+  if (!state->max_dur_indices.empty()) {
+    if (state->max_dur_indices.front() == state->inverse_index) {
+      state->max_dur_indices.pop_front();
+    }
+  }
+  state->inverse_index++;
+}
+
+void QuantizeValue(sqlite3_context* ctx) {
+  QuantizeState** state_ptr =
+      reinterpret_cast<QuantizeState**>(sqlite3_aggregate_context(ctx, 0));
+  /*
+  if (!state_ptr || !*state_ptr) {
+    sqlite3_result_error(ctx, "QUANTIZE: null pointer in value", -1);
+    return;
+  }
+  */
+  QuantizeState* state = *state_ptr;
+  if (state->max_dur_indices.empty()) {
+    sqlite3_result_int(ctx, 0);
+    return;
+  }
+  bool is_max_dur_idx = state->inverse_index == state->max_dur_indices.front();
+  sqlite3_result_int(ctx, is_max_dur_idx);
+}
+
+void QuantizeFinal(sqlite3_context* ctx) {
+  QuantizeState** state_ptr =
+      reinterpret_cast<QuantizeState**>(sqlite3_aggregate_context(ctx, 0));
+  /*
+  if (!state_ptr || !*state_ptr) {
+    sqlite3_result_error(ctx, "QUANTIZE: null pointer in final", -1);
+    return;
+  }
+  */
+  QuantizeState* state = *state_ptr;
+  QuantizeValue(ctx);
+  delete state;
+}
+
+void CreateQuantizeFunction(sqlite3* db) {
+  auto ret = sqlite3_create_window_function(
+      db, "QUANTIZE", 3, SQLITE_UTF8 | SQLITE_DETERMINISTIC, nullptr,
+      &QuantizeStep, &QuantizeFinal, &QuantizeValue, &QuantizeInverse, nullptr);
+  if (ret) {
+    PERFETTO_ELOG("Error initializing QUANTIZE");
+  }
+}
+
 void ExtractArg(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   if (argc != 2) {
     sqlite3_result_error(ctx, "EXTRACT_ARG: 2 args required", -1);
@@ -542,6 +687,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   CreateDemangledNameFunction(db);
   CreateLastNonNullFunction(db);
   CreateExtractArgFunction(context_.storage.get(), db);
+  CreateQuantizeFunction(db);
 
   SetupMetrics(this, *db_, &sql_metrics_);
 
