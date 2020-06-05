@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a020b571_4dbc2c30",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-05T14:30:24Z",
+      "side": 1,
+      "message": "nit: main_thread",
+      "range": {
+        "startLine": 406,
+        "startChar": 7,
+        "endLine": 406,
+        "endChar": 17
+      },
+      "revId": "0b878b6943299d9cf66c7750d754a67e4c99bfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a4e569e_0b7fdffe",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-05T14:30:24Z",
+      "side": 1,
+      "message": "I\u0027d name this is_main_thread just a be a bit clearer that it\u0027s a boolean.",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "0b878b6943299d9cf66c7750d754a67e4c99bfd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
