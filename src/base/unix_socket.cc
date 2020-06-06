@@ -357,7 +357,7 @@ ssize_t UnixSocketRaw::Receive(void* msg,
   iovec iov = {msg, len};
   msg_hdr.msg_iov = &iov;
   msg_hdr.msg_iovlen = 1;
-  alignas(cmsghdr) char control_buf[256];
+  alignas(cmsghdr) char control_buf[256] = {};
 
   if (max_files > 0) {
     msg_hdr.msg_control = control_buf;
