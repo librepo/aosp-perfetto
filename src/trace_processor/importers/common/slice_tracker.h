@@ -94,6 +94,8 @@ class SliceTracker {
 
   void FlushPendingSlices();
 
+  base::Optional<SliceId> GetMostRecentOpenSliceId();
+
  private:
   using SlicesStack = std::vector<std::pair<uint32_t /* row */, ArgsTracker>>;
   using StackMap = std::unordered_map<TrackId, SlicesStack>;

@@ -285,6 +285,31 @@ void SliceTracker::FlushPendingSlices() {
   stacks_.clear();
 }
 
+base::Optional<SliceId> SliceTracker::GetMostRecentOpenSliceId() {
+  int64_t latest_ts = 0;
+  base::Optional<uint32_t> latest_slice_idx;
+
+  const auto& slices = context_->storage->slice_table();
+
+  for (const auto& key_value : stacks_) {
+    auto stack = key_value.second;
+    if (!stack.empty()) {
+      uint32_t slice_idx = stack.front().first;
+      int64_t start_ts = slices.ts()[slice_idx];
+      if (start_ts > latest_ts) {
+        latest_ts = start_ts;
+        latest_slice_idx = slice_idx;
+      }
+    }
+  }
+
+  if (latest_slice_idx) {
+    return slices.id()[latest_slice_idx.value()];
+  } else {
+    return base::nullopt;
+  }
+}
+
 void SliceTracker::MaybeCloseStack(int64_t ts, SlicesStack* stack) {
   auto* slices = context_->storage->mutable_slice_table();
   bool incomplete_descendent = false;

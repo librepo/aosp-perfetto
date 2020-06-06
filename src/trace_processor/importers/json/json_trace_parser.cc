@@ -24,6 +24,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
+#include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
@@ -62,6 +63,7 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
   ProcessTracker* procs = context_->process_tracker.get();
   TraceStorage* storage = context_->storage.get();
   SliceTracker* slice_tracker = context_->slice_tracker.get();
+  FlowTracker* flow_tracker = context_->flow_tracker.get();
 
   auto& ph = value["ph"];
   if (!ph.isString())
@@ -70,11 +72,15 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
 
   base::Optional<uint32_t> opt_pid;
   base::Optional<uint32_t> opt_tid;
+  base::Optional<uint32_t> opt_id;
 
   if (value.isMember("pid"))
     opt_pid = json::CoerceToUint32(value["pid"]);
   if (value.isMember("tid"))
     opt_tid = json::CoerceToUint32(value["tid"]);
+  if (value.isMember("id"))
+    opt_id = json::CoerceToUint32(value["id"]);
+  uint32_t id = opt_id.value_or(0);
 
   uint32_t pid = opt_pid.value_or(0);
   uint32_t tid = opt_tid.value_or(pid);
@@ -101,6 +107,12 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
     case 'B': {  // TRACE_EVENT_BEGIN.
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
       slice_tracker->Begin(timestamp, track_id, cat_id, name_id, args_inserter);
+      if (flow_tracker->HasPendingFlows()) {
+        auto slice_id = slice_tracker->GetMostRecentOpenSliceId();
+        if (slice_id) {
+          flow_tracker->CompletePendingFlows(slice_id.value());
+        }
+      }
       break;
     }
     case 'E': {  // TRACE_EVENT_END.
@@ -116,6 +128,33 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
       slice_tracker->Scoped(timestamp, track_id, cat_id, name_id,
                             opt_dur.value(), args_inserter);
+      break;
+    }
+    case 's': {  // TRACE_EVENT_FLOW_START
+      auto slice_id = slice_tracker->GetMostRecentOpenSliceId();
+      if (slice_id) {
+        flow_tracker->Start(id, slice_id.value());
+      } else {
+        context_->storage->IncrementStats(stats::flow_no_enclosing_slice);
+      }
+      break;
+    }
+    case 't': {  // TRACE_EVENT_FLOW_STEP
+      auto slice_id = slice_tracker->GetMostRecentOpenSliceId();
+      if (slice_id) {
+        flow_tracker->Step(id, slice_id.value());
+      } else {
+        context_->storage->IncrementStats(stats::flow_no_enclosing_slice);
+      }
+      break;
+    }
+    case 'f': {  // TRACE_EVENT_FLOW_END
+      bool bind_enclosing_slice = strcmp(value["bp"].asCString(), "e") == 0;
+      base::Optional<SliceId> slice_id;
+      if (bind_enclosing_slice) {
+        slice_id = slice_tracker->GetMostRecentOpenSliceId();
+      }
+      flow_tracker->End(id, slice_id, bind_enclosing_slice);
       break;
     }
     case 'M': {  // Metadata events (process and thread names).
