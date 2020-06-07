@@ -305,6 +305,49 @@ TEST(SliceTrackerTest, EndEventOutOfOrder) {
   EXPECT_EQ(context.storage->slice_table().depth()[3], 0u);
 }
 
+TEST(SliceTrackerTest, MostRecentOpenSliceIdOneTrack) {
+  TraceProcessorContext context;
+  context.storage.reset(new TraceStorage());
+  SliceTracker tracker(&context);
+
+  constexpr TrackId track1{1u};
+  constexpr TrackId track2{2u};
+  constexpr TrackId track3{3u};
+  auto tsStart1 = 110;
+  auto tsStart2 = 120;
+  auto tsStart3 = 130;
+  auto tsEnd1 = 230;
+  auto tsEnd2 = 220;
+  auto tsEnd3 = 210;
+  auto cat1 = StringId::Raw(1);
+  auto cat2 = StringId::Raw(2);
+  auto cat3 = StringId::Raw(3);
+  auto name1 = StringId::Raw(4);
+  auto name2 = StringId::Raw(5);
+  auto name3 = StringId::Raw(6);
+
+  auto slice1_id = tracker.Begin(tsStart1, track1, cat1, name1);
+  auto slice2_id = tracker.Begin(tsStart2, track2, cat2, name2);
+  auto slice3_id = tracker.Begin(tsStart3, track3, cat3, name3);
+
+  EXPECT_EQ(tracker.GetMostRecentOpenSliceId().value().value,
+            slice3_id.value());
+
+  tracker.End(tsEnd3, track3, cat3, name3);
+
+  EXPECT_EQ(tracker.GetMostRecentOpenSliceId().value().value,
+            slice2_id.value());
+
+  tracker.End(tsEnd2, track2, cat2, name2);
+
+  EXPECT_EQ(tracker.GetMostRecentOpenSliceId().value().value,
+            slice1_id.value());
+
+  tracker.End(tsEnd1, track1, cat1, name1);
+
+  EXPECT_EQ(tracker.GetMostRecentOpenSliceId(), base::nullopt);
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
