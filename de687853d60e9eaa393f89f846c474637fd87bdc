@@ -45,6 +45,54 @@
       "revId": "de687853d60e9eaa393f89f846c474637fd87bdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a25bba9f_645027ff",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-08T11:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b22176_1b688252",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "de687853d60e9eaa393f89f846c474637fd87bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9312a95_c8f5f9d7",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-08T11:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bc9291e_97e46ba7",
+      "range": {
+        "startLine": 50,
+        "startChar": 60,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "de687853d60e9eaa393f89f846c474637fd87bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
