@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bc9291e_97e46ba7",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-08T09:34:33Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 50,
+        "startChar": 60,
+        "endLine": 50,
+        "endChar": 68
+      },
+      "revId": "de687853d60e9eaa393f89f846c474637fd87bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b22176_1b688252",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-08T09:34:33Z",
+      "side": 1,
+      "message": "$(tools/gn args --short --list\u003dtarget_cpu ${OUT_PATH} | awk \u0027{print $3}\u0027) is \"x86\", so I think you are double quoting this here?",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "de687853d60e9eaa393f89f846c474637fd87bdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
