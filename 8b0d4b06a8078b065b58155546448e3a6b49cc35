@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ef8cd12_3bdbfdbe",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-08T17:59:48Z",
+      "side": 1,
+      "message": "I think we might need to filter out any that look like:\n\n\"foo/*\"\n\nWhich I think can happen:\nhttps://source.corp.google.com/android/external/perfetto/ui/src/frontend/record_page.ts;l\u003d104\n\nAlso might be good to be a bit defensive here and check for the \u0027/\u0027 before spliting, people can add their own arbitrary text: https://screenshot.googleplex.com/WzpNDXPhv4v\nAnd we should avoid crashing the UI in that case",
+      "revId": "8b0d4b06a8078b065b58155546448e3a6b49cc35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
