@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "943ad258_703b742a",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-08T12:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b59725_69edbbbc",
+      "revId": "a0aca113f9bdf6304bd3b03650bb9a5b51388130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3abef40b_e50b0486",
         "filename": "test/ci/linux_tests.sh",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "a0aca113f9bdf6304bd3b03650bb9a5b51388130",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28af750_edb0d885",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-08T12:08:33Z",
+      "side": 1,
+      "message": "Discussed offline",
+      "parentUuid": "3abef40b_e50b0486",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 116
+      },
+      "revId": "a0aca113f9bdf6304bd3b03650bb9a5b51388130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
