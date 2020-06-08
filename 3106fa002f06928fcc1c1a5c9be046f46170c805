@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b177acf_d5654f27",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "Note that the newer flows (v2 API) in the JSON model can have multiple consumers: https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2178\n\nIf we want to support v2 events, we ought to handle this here. If you decide not to handle v2 for now, please add a TODO documenting this requirement here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8fb1f58_8866d0e8",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "nit: 2020 (in .cc too)",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4758295_0abfb958",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "Flow IDs in the v1 JSON model also include the event category and name next to the event\u0027s ID:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2270\n\nWe have to consider this when matching flows here.\n\n(In the v2 model, these are NOT included in the ID, instead it is only the bind_id.)",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a9f8be_88b248a8",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "Can we make Begin()/Scoped() return the slice id, instead of GetMostRecentOpenSliceId()?\n\nMaybe that already happens?",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 109,
+        "endChar": 26
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c6d9b8_5eaeaf77",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "I think we also have to check that this flow event was for the track of this slice, e.g. if this is a \"begin\" event for a different thread than the TRAC_EVENT_FLOW_END was emitted, we shouldn\u0027t match the two. Same for scoped events below.",
+      "range": {
+        "startLine": 111,
+        "startChar": 39,
+        "endLine": 111,
+        "endChar": 63
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da3f0046_1be785f9",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "should this be something we execute as part of SliceTracker::Begin? (same for the \"Scoped\" below)",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 7
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bad669f_8d72d6bc",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "Please be aware that these are the old style flow events in the JSON format, which are really already deprecated. The newer format uses bind_id together with TRACE_EVENT_FLAG_FLOW_IN/OUT on regular scoped events:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:base/trace_event/trace_event_impl.cc;l\u003d262\n\nSee also the TRACE_EVENT_WITH_FLOW.. macros in Chrome:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:base/trace_event/common/trace_event_common.h;l\u003d214?q\u003dTRACE_EVENT_WITH_FLOW%20f:base%2F\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "range": {
+        "startLine": 139,
+        "startChar": 20,
+        "endLine": 139,
+        "endChar": 42
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2e2b31e_91a75baa",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "Catapult treats particular trace event categories specially here, we should do the same:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2313",
+      "range": {
+        "startLine": 158,
+        "startChar": 11,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1690a93c_ee658699",
+        "filename": "src/trace_processor/tables/flow_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T12:37:47Z",
+      "side": 1,
+      "message": "I remember that we discussed having a timestamp column (or two, begin + end?) here at some point. Do we still want that?",
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
