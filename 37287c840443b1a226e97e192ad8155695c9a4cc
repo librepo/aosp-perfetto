@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78591e55_4b72ea51",
+        "filename": "src/trace_processor/metrics/android/android_proxy_power.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-08T18:41:00Z",
+      "side": 1,
+      "message": "may be worth adding a comment with an example for how this should be used by other metrics as well as where the power profile table should come from / what format it should have 😊",
+      "revId": "37287c840443b1a226e97e192ad8155695c9a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
