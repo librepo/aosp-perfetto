@@ -16,6 +16,24 @@
       "revId": "37287c840443b1a226e97e192ad8155695c9a4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43424966_9eaafa49",
+        "filename": "src/trace_processor/metrics/android/android_proxy_power.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-06-08T19:49:49Z",
+      "side": 1,
+      "message": "+1 to comment with example :-)\nAs far as I understand, if we join slices_threads from webview_cpu_usage_metric.sql with power_per_thread, we will get power_ma values for every relevant slice. In that case, we would no longer need the calculations in android_cpu_raw_metrics_per_core.sql. Is that correct?",
+      "parentUuid": "78591e55_4b72ea51",
+      "revId": "37287c840443b1a226e97e192ad8155695c9a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
