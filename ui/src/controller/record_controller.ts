@@ -39,6 +39,7 @@ import {MeminfoCounters, VmstatCounters} from '../common/protos';
 import {
   AdbRecordingTarget,
   isAdbTarget,
+  isAndroidP,
   isChromeTarget,
   MAX_TIME,
   RecordConfig,
@@ -62,11 +63,13 @@ import {Consumer, RpcConsumerPort} from './record_controller_interfaces';
 
 type RPCImplMethod = (Method|rpc.ServiceMethod<Message<{}>, Message<{}>>);
 
-export function genConfigProto(uiCfg: RecordConfig): Uint8Array {
-  return TraceConfig.encode(genConfig(uiCfg)).finish();
+export function genConfigProto(
+    uiCfg: RecordConfig, target: RecordingTarget): Uint8Array {
+  return TraceConfig.encode(genConfig(uiCfg, target)).finish();
 }
 
-export function genConfig(uiCfg: RecordConfig): TraceConfig {
+export function genConfig(
+    uiCfg: RecordConfig, target: RecordingTarget): TraceConfig {
   const protoCfg = new TraceConfig();
   protoCfg.durationMs = uiCfg.durationMs;
 
@@ -441,7 +444,14 @@ export function genConfig(uiCfg: RecordConfig): TraceConfig {
       ftraceEvents.add('ftrace/print');
     }
 
-    ds.config.ftraceConfig.ftraceEvents = Array.from(ftraceEvents);
+    // On P, we don't support groups so strip all group names from ftrace
+    // events.
+    var ftraceEventsArray: Array<string> = Array.from(ftraceEvents);
+    if (isAndroidP(target)) {
+      ftraceEventsArray = ftraceEventsArray.map(x => x.split('/')[1])
+    }
+
+    ds.config.ftraceConfig.ftraceEvents = ftraceEventsArray;
     ds.config.ftraceConfig.atraceCategories = Array.from(atraceCats);
     ds.config.ftraceConfig.atraceApps = Array.from(atraceApps);
     protoCfg.dataSources.push(ds);
@@ -536,19 +546,26 @@ export class RecordController extends Controller<'main'> implements Consumer {
     }
     this.config = this.app.state.recordConfig;
 
-    const configProto = genConfigProto(this.config);
+    const configProto =
+        genConfigProto(this.config, this.app.state.recordingTarget);
     const configProtoText = toPbtxt(configProto);
+    const configProtoBase64 = uint8ArrayToBase64(configProto);
     const commandline = `
-      echo '${uint8ArrayToBase64(configProto)}' |
+      echo '${configProtoBase64}' |
       base64 --decode |
       adb shell "perfetto -c - -o /data/misc/perfetto-traces/trace" &&
       adb pull /data/misc/perfetto-traces/trace /tmp/trace
     `;
-    const traceConfig = genConfig(this.config);
+    const traceConfig = genConfig(this.config, this.app.state.recordingTarget);
     // TODO(hjd): This should not be TrackData after we unify the stores.
     this.app.publish('TrackData', {
       id: 'config',
-      data: {commandline, pbtxt: configProtoText, traceConfig}
+      data: {
+        commandline,
+        pbBase64: configProtoBase64,
+        pbtxt: configProtoText,
+        traceConfig
+      }
     });
 
     // If the recordingInProgress boolean state is different, it means that we
