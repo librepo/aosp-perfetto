@@ -23,6 +23,7 @@ import {
   getBuiltinChromeCategoryList,
   getDefaultRecordingTargets,
   isAdbTarget,
+  isAndroidP,
   isAndroidTarget,
   isChromeTarget,
   RecordingTarget
@@ -922,7 +923,7 @@ function RecordingSnippet() {
 
 function getRecordCommand(target: RecordingTarget) {
   const data = globals.trackDataStore.get('config') as
-          {commandline: string, pbtxt: string} |
+          {commandline: string, pbtxt: string, pbBase64: string} |
       null;
 
   const cfg = globals.state.recordConfig;
@@ -932,6 +933,7 @@ function getRecordCommand(target: RecordingTarget) {
     time = MAX_TIME;
   }
 
+  const pbBase64 = data ? data.pbBase64 : '';
   const pbtx = data ? data.pbtxt : '';
   let cmd = '';
   if (cfg.screenRecord) {
@@ -940,13 +942,19 @@ function getRecordCommand(target: RecordingTarget) {
     cmd += `(sleep 0.5 && adb shell screenrecord --time-limit ${time}`;
     cmd += ' "/sdcard/tracescr.mp4") &\\\n';
   }
-  cmd += isAndroidTarget(target) ? 'adb shell perfetto \\\n' : 'perfetto \\\n';
-  cmd += '  -c - --txt \\\n';
-  cmd += '  -o /data/misc/perfetto-traces/trace \\\n';
-  cmd += '<<EOF\n\n';
-  cmd += pbtx;
-  cmd += '\nEOF\n';
-
+  if (isAndroidP(target)) {
+    cmd += `echo '${pbBase64}' | \n`;
+    cmd += 'base64 --decode | \n';
+    cmd += 'adb shell "perfetto -c - -o /data/misc/perfetto-traces/trace"\n';
+  } else {
+    cmd +=
+        isAndroidTarget(target) ? 'adb shell perfetto \\\n' : 'perfetto \\\n';
+    cmd += '  -c - --txt \\\n';
+    cmd += '  -o /data/misc/perfetto-traces/trace \\\n';
+    cmd += '<<EOF\n\n';
+    cmd += pbtx;
+    cmd += '\nEOF\n';
+  }
   return cmd;
 }
 

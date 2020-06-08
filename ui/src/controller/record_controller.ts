@@ -538,8 +538,9 @@ export class RecordController extends Controller<'main'> implements Consumer {
 
     const configProto = genConfigProto(this.config);
     const configProtoText = toPbtxt(configProto);
+    const configProtoBase64 = uint8ArrayToBase64(configProto);
     const commandline = `
-      echo '${uint8ArrayToBase64(configProto)}' |
+      echo '${configProtoBase64}' |
       base64 --decode |
       adb shell "perfetto -c - -o /data/misc/perfetto-traces/trace" &&
       adb pull /data/misc/perfetto-traces/trace /tmp/trace
@@ -548,7 +549,12 @@ export class RecordController extends Controller<'main'> implements Consumer {
     // TODO(hjd): This should not be TrackData after we unify the stores.
     this.app.publish('TrackData', {
       id: 'config',
-      data: {commandline, pbtxt: configProtoText, traceConfig}
+      data: {
+        commandline,
+        pbBase64: configProtoBase64,
+        pbtxt: configProtoText,
+        traceConfig
+      }
     });
 
     // If the recordingInProgress boolean state is different, it means that we
