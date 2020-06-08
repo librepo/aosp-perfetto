@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "421a081a_70496e8e",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-08T19:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "629f17db_38d5068c",
+      "range": {
+        "startLine": 451,
+        "startChar": 29,
+        "endLine": 451,
+        "endChar": 32
+      },
+      "revId": "6ab7ed972ed70a81d2febbae624ca861d7f919df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aad5c480_397045e3",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "6ab7ed972ed70a81d2febbae624ca861d7f919df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac88c5c3_8eed343f",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-08T19:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad5c480_397045e3",
+      "range": {
+        "startLine": 454,
+        "startChar": 33,
+        "endLine": 454,
+        "endChar": 44
+      },
+      "revId": "6ab7ed972ed70a81d2febbae624ca861d7f919df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
