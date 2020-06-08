@@ -16,6 +16,24 @@
       "revId": "8b0d4b06a8078b065b58155546448e3a6b49cc35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db630902_0f2e9cf8",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-08T18:26:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ef8cd12_3bdbfdbe",
+      "revId": "8b0d4b06a8078b065b58155546448e3a6b49cc35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
