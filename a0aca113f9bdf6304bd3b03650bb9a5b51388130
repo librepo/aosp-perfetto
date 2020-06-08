@@ -16,6 +16,29 @@
       "revId": "a0aca113f9bdf6304bd3b03650bb9a5b51388130",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3abef40b_e50b0486",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-08T11:56:21Z",
+      "side": 1,
+      "message": "At this point, wouldn\u0027t it be easier to do\n\nHOST_X86\u003d$(tools/gn args --short --list_host_cpu ${OUT_PATH} |  grep -q x86)\nTARGET_X86\u003d...",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 116
+      },
+      "revId": "a0aca113f9bdf6304bd3b03650bb9a5b51388130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
