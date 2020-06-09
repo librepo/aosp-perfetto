@@ -36,6 +36,7 @@ using google::protobuf::Descriptor;
 using google::protobuf::EnumDescriptor;
 using google::protobuf::EnumValueDescriptor;
 using google::protobuf::FieldDescriptor;
+using google::protobuf::FieldDescriptorProto;
 using google::protobuf::FileDescriptor;
 using google::protobuf::compiler::GeneratorContext;
 using google::protobuf::io::Printer;
@@ -97,6 +98,8 @@ class GeneratorJob {
       GenerateEnumDescriptor(enumeration);
     for (const Descriptor* message : messages_)
       GenerateMessageDescriptor(message);
+    for (const FieldDescriptor* extension : extensions_)
+      GenerateExtension(extension);
     GenerateEpilogue();
     return error_.empty();
   }
@@ -251,6 +254,10 @@ class GeneratorJob {
       messages_.push_back(message);
       for (int i = 0; i < message->nested_type_count(); ++i) {
         stack.push_back(message->nested_type(i));
+      }
+
+      for (int i = 0; i < message->extension_count(); ++i) {
+        extensions_.push_back(message->extension(i));
       }
     }
 
@@ -764,18 +771,55 @@ class GeneratorJob {
 
     // Field descriptors.
     for (int i = 0; i < message->field_count(); ++i) {
-      const FieldDescriptor* field = message->field(i);
-      if (field->is_packed()) {
-        GeneratePackedRepeatedFieldDescriptor(field);
-      } else if (field->type() != FieldDescriptor::TYPE_MESSAGE) {
-        GenerateSimpleFieldDescriptor(field);
-      } else {
-        GenerateNestedMessageFieldDescriptor(field);
-      }
+      GenerateFieldDescriptor(message->field(i));
     }
 
     stub_h_->Outdent();
     stub_h_->Print("};\n\n");
+  }
+
+  void GenerateFieldDescriptor(const FieldDescriptor* field) {
+    if (field->is_packed()) {
+      GeneratePackedRepeatedFieldDescriptor(field);
+    } else if (field->type() != FieldDescriptor::TYPE_MESSAGE) {
+      GenerateSimpleFieldDescriptor(field);
+    } else {
+      GenerateNestedMessageFieldDescriptor(field);
+    }
+  }
+
+  const Descriptor* FindDescriptorByName(const std::string& name) {
+    for (const Descriptor* message : messages_) {
+      if ("." + message->full_name() == name) {
+        return message;
+      }
+    }
+    return nullptr;
+  }
+
+  void GenerateExtension(const FieldDescriptor* descriptor) {
+    FieldDescriptorProto descriptor_proto;
+    descriptor->CopyTo(&descriptor_proto);
+
+    const Descriptor* extendee =
+        FindDescriptorByName(descriptor_proto.extendee());
+    const Descriptor* extension =
+        FindDescriptorByName(descriptor_proto.type_name());
+
+    if (extendee == nullptr || extension == nullptr) {
+      Abort("invalid extension");
+      return;
+    }
+
+    const std::string name = extension->name() + extendee->name();
+
+    stub_h_->Print("class $name$ : public $extendee$ {\n", "name", name,
+                   "extendee", GetCppClassName(extendee));
+    stub_h_->Print(" public:\n");
+    stub_h_->Indent();
+    GenerateFieldDescriptor(descriptor);
+    stub_h_->Outdent();
+    stub_h_->Print("};\n");
   }
 
   void GenerateEpilogue() {
@@ -795,6 +839,7 @@ class GeneratorJob {
   std::string full_namespace_prefix_;
   std::vector<const Descriptor*> messages_;
   std::vector<const EnumDescriptor*> enums_;
+  std::vector<const FieldDescriptor*> extensions_;
 
   // The custom *Comp comparators are to ensure determinism of the generator.
   std::set<const FileDescriptor*, FileDescriptorComp> public_imports_;
