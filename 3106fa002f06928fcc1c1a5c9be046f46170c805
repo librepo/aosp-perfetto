@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "bd80ef9d_6e3df1ee",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-09T12:35:24Z",
+      "side": 1,
+      "message": "+1 looking at the code, I think that makes sense. Most places shouldn\u0027t be using the return value of Begin/Scoped anyway so the migration should be reasonably easy.",
+      "parentUuid": "c4a9f8be_88b248a8",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 109,
+        "endChar": 26
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70c6d9b8_5eaeaf77",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 2
@@ -128,6 +152,30 @@
       "writtenOn": "2020-06-08T12:37:47Z",
       "side": 1,
       "message": "should this be something we execute as part of SliceTracker::Begin? (same for the \"Scoped\" below)",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 7
+      },
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66bc434c_307212a0",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-09T12:35:24Z",
+      "side": 1,
+      "message": "+1 also makes sense. As long as there are no circular dependencies, it makes sense for the slice tracker to talk to the flow tracker directly to save us having to write this code everywhere we add slices.",
+      "parentUuid": "da3f0046_1be785f9",
       "range": {
         "startLine": 110,
         "startChar": 6,
@@ -197,6 +245,24 @@
       "writtenOn": "2020-06-08T12:37:47Z",
       "side": 1,
       "message": "I remember that we discussed having a timestamp column (or two, begin + end?) here at some point. Do we still want that?",
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7410278a_5ccd69b4",
+        "filename": "src/trace_processor/tables/flow_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-09T12:35:24Z",
+      "side": 1,
+      "message": "I think the latest discussion we settled on that being too complicated and we should just create sub-slices if we wanted mid-timestamp flows.",
+      "parentUuid": "1690a93c_ee658699",
       "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
