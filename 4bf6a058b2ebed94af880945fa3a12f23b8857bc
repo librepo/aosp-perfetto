@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "369f019f_340652d3",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-06-09T04:46:37Z",
+      "side": 1,
+      "message": "Hmm I think it\u0027s safer to leave it - for possible future uses of AddArgs. Otherwise the caller would have to know for sure that the slice exists.",
+      "parentUuid": "73d27fc3_74185f60",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5470c6b_dc56d2da",
         "filename": "ui/src/assets/details.scss",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b351af3_5a60ee5f",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-06-09T04:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5470c6b_dc56d2da",
+      "range": {
+        "startLine": 100,
+        "startChar": 21,
+        "endLine": 100,
+        "endChar": 22
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "07dc5eac_d43bbbb1",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-06-09T04:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8beb3b46_3b5bdf98",
+      "range": {
+        "startLine": 164,
+        "startChar": 30,
+        "endLine": 164,
+        "endChar": 34
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63f578a7_7b7733a7",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3aae41d_7f661bae",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-06-09T04:46:37Z",
+      "side": 1,
+      "message": "Yes I can also see this coming in very handy. Done.",
+      "parentUuid": "63f578a7_7b7733a7",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "44b49515_b572be09",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-06-09T04:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebb669b0_97f5652f",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 54
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0e05dca_e941e6a5",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "6a8e0631_f4c196ff",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-06-09T04:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0e05dca_e941e6a5",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b675338e_f3dbe02b",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 1
@@ -160,6 +304,30 @@
       "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8202c6_c8466856",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-06-09T04:46:37Z",
+      "side": 1,
+      "message": "Whoops that was supposed to be ChromeSLiceTrack - but yes they actually do. I didn\u0027t know we had added that - great!",
+      "parentUuid": "b675338e_f3dbe02b",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "4bf6a058b2ebed94af880945fa3a12f23b8857bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
