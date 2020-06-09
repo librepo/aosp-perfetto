@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14fc64a0_9d8b00a1",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-09T15:47:23Z",
+      "side": 1,
+      "message": "probably also have to iterate through extensions to find nested enums",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d311a25_c40437ca",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-09T15:47:23Z",
+      "side": 1,
+      "message": "we\u0027ll need to iterate through the extensions here too, I think",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 49
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd372814_82840069",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-09T15:47:23Z",
+      "side": 1,
+      "message": "maybe add a TODO here that we should also look through namespaces / referenced messages here somehow (to later support the extension being in a separate file and/or namespace)",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d46fbc09_326ff543",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-09T15:47:23Z",
+      "side": 1,
+      "message": "Do we need the copy? (I think there should be a way to ask for the extendee/type name on non-proto descriptors directly somehow)",
+      "range": {
+        "startLine": 802,
+        "startChar": 16,
+        "endLine": 802,
+        "endChar": 22
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81deb897_7c6dfa0a",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-09T15:47:23Z",
+      "side": 1,
+      "message": "maybe also test setting a base class field 😊",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
