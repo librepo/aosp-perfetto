@@ -22,6 +22,30 @@
       "revId": "3fcb708bca1ae0da7e165e2fffdd8d1824f62096",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7af28eb_e1d1f9d2",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-06-09T14:50:21Z",
+      "side": 1,
+      "message": "Good question -- looks like the only usage in Chrome is safe with its use of iterators: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/tracing/tracing.cc;l\u003d56;drc\u003dc77ccde5b729af314595e528d89837d2c890f94f;bpv\u003d1;bpt\u003d1\n\n\n(Interestingly I noticed that we\u0027re already hitting this case in TracingMuxerImpl itself with the error branches of ConsumerEndpointImpl::ReadBuffers())",
+      "parentUuid": "8192022b_0b90e3b4",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 12
+      },
+      "revId": "3fcb708bca1ae0da7e165e2fffdd8d1824f62096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
