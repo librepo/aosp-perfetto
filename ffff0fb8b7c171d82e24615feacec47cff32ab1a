@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd3d3d79_711d1522",
+        "filename": "ui/src/frontend/events.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-09T13:29:49Z",
+      "side": 1,
+      "message": "out of curiosity, why this?",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "ffff0fb8b7c171d82e24615feacec47cff32ab1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
