@@ -22,6 +22,30 @@
       "revId": "ffff0fb8b7c171d82e24615feacec47cff32ab1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336642d6_0ccc89da",
+        "filename": "ui/src/frontend/events.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-09T15:02:05Z",
+      "side": 1,
+      "message": "So layerX/layerY aren\u0027t standardised (although most browsers have them: https://caniuse.com/#search\u003dlayerX) so TypeScript removed them from the builtin types. There\u0027s no exact drop-in replacement (offsetX/Y has different semantics). So for now I created an extended version of MouseEvent to use instead. (Also added this as a comment in the source file)",
+      "parentUuid": "cd3d3d79_711d1522",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "ffff0fb8b7c171d82e24615feacec47cff32ab1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
