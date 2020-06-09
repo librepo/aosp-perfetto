@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71ce8307_abac0b43",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-09T11:12:26Z",
+      "side": 1,
+      "message": "nit: this should be DLOG",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 17
+      },
+      "revId": "57eabd1fb95466200b9e77aeff58f4edd2ba353e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee767c8_373be4aa",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-09T11:12:26Z",
+      "side": 1,
+      "message": "I\u0027d just return the error directly here. We want to fail fast and not run any more queries after one fails.",
+      "range": {
+        "startLine": 638,
+        "startChar": 60,
+        "endLine": 640,
+        "endChar": 12
+      },
+      "revId": "57eabd1fb95466200b9e77aeff58f4edd2ba353e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8a6332_61b8f685",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-09T11:12:26Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 642,
+        "startChar": 20,
+        "endLine": 644,
+        "endChar": 28
+      },
+      "revId": "57eabd1fb95466200b9e77aeff58f4edd2ba353e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
