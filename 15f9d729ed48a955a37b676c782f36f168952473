@@ -146,6 +146,30 @@
     },
     {
       "key": {
+        "uuid": "a8ff3e28_93ac899b",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-10T12:48:09Z",
+      "side": 1,
+      "message": "I don\u0027t know a way - from FieldDescriptor there does not seem to be a way to get access to extension-specific fields. Searching https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.descriptor for \"extendee\" does not show up anything relevant, for example.",
+      "parentUuid": "d46fbc09_326ff543",
+      "range": {
+        "startLine": 802,
+        "startChar": 16,
+        "endLine": 802,
+        "endChar": 22
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4cdfc35_b350ee2f",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 1
@@ -174,6 +198,30 @@
       "writtenOn": "2020-06-10T08:33:23Z",
       "side": 1,
       "message": "uh a bit confused here, should this be something like:\nfor (Field\u0026 fld : extension.fields() {\n  GenerateFieldDescriptor(fld); \n}\nor similar?\nHow can you get away by just generating one field?",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 40
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355cc966_9a3bd968",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-10T12:48:09Z",
+      "side": 1,
+      "message": "This is a weirdness of protobuf API: if an extension contains several fields, it is going to be represented as **several** FieldDescriptor instances. I initially thought that this is not going to be a problem since the fields can be wrapped into a message, but then I realized that we might not want that because of byte cost. I\u0027m going to look into how to group FieldDescriptor instances by message they are extending.",
+      "parentUuid": "9016c319_dbb765cd",
       "range": {
         "startLine": 820,
         "startChar": 0,
