@@ -52,6 +52,24 @@
       "revId": "37287c840443b1a226e97e192ad8155695c9a4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8265b8b_e71a5057",
+        "filename": "src/trace_processor/metrics/android/android_proxy_power.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-06-10T17:14:09Z",
+      "side": 1,
+      "message": "Thank you for confirming and adding examples!",
+      "parentUuid": "c3da2e76_ec80e0e0",
+      "revId": "37287c840443b1a226e97e192ad8155695c9a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
