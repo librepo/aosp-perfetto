@@ -22,6 +22,30 @@
       "revId": "09908b219f7464108cbf1c0c4784fd1660275d43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2afbaef2_22cd9828",
+        "filename": "src/trace_processor/importers/common/event_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-06-10T15:09:56Z",
+      "side": 1,
+      "message": "That was my first attempt. MOCK_METHOD3 in external/perfetto/src/trace_processor/importers/proto/proto_trace_parser_unittest.cc made it a bit complicated, I would need to make it MOCK_METHOD4 and pass empty lambda to each invocation. That would also mean that all other counter adding code would invoke the inserter with an empty lambda that felt like useless overhead.\nShould change to the default then?",
+      "parentUuid": "3b949422_fef69c50",
+      "range": {
+        "startLine": 45,
+        "startChar": 36,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "09908b219f7464108cbf1c0c4784fd1660275d43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
