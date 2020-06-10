@@ -39,6 +39,48 @@
       "revId": "5167b138681e5aa0c497016c98e2b26a3ebb1a0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0297a872_89a4d73d",
+        "filename": "src/trace_processor/metrics/android/frame_missed.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-10T10:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "149c5005_a4745eaf",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "5167b138681e5aa0c497016c98e2b26a3ebb1a0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d5fcd4_a1c90abc",
+        "filename": "src/trace_processor/metrics/android/frame_missed.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-10T10:46:04Z",
+      "side": 1,
+      "message": "Good point. Pivoted to look backwards as you described.",
+      "parentUuid": "0818d5b7_60350cb3",
+      "revId": "5167b138681e5aa0c497016c98e2b26a3ebb1a0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
