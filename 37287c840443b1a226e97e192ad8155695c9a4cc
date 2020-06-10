@@ -34,6 +34,24 @@
       "revId": "37287c840443b1a226e97e192ad8155695c9a4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3da2e76_ec80e0e0",
+        "filename": "src/trace_processor/metrics/android/android_proxy_power.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-06-10T14:32:53Z",
+      "side": 1,
+      "message": "Yes, this metric should be a better approximation of power cost of slices than just cpu time.",
+      "parentUuid": "43424966_9eaafa49",
+      "revId": "37287c840443b1a226e97e192ad8155695c9a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
