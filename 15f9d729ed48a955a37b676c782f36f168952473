@@ -282,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "7acfda2b_7fef787d",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-10T16:22:59Z",
+      "side": 1,
+      "message": "FWIW, I think chrome extension will look more like this in the future:\n\nmessage CCSchedulerState { .. }\nmessage ChromeLatencyInfo { .. }\nmessage ChromeBlockingScope { .. }\n\nmessage ChromeExtension {\n  extend TrackEvent {\n    optional CCSchedulerState sched \u003d XX;\n    optional ChromeLatencyInfo li \u003d XY;\n    optional ChromeBlockingScope bs \u003d XZ;\n  }\n}",
+      "parentUuid": "c638aba0_d969b040",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 40
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "301d5099_020d94e2",
         "filename": "src/protozero/test/example_proto/extensions.proto",
         "patchSetId": 1
