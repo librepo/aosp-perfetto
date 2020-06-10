@@ -258,6 +258,30 @@
     },
     {
       "key": {
+        "uuid": "c638aba0_d969b040",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-10T15:50:19Z",
+      "side": 1,
+      "message": "hmm can you make an example? I think I am getting lost into who is the \"field\" and who is the \"extension\" here.\n\nHow will this work w.r.t. your test case where you have, two fields:\n\n\nmessage ChromeExtension {\n  extend TrackEvent { optional ChromeExtension extension \u003d 10; }\n\n  optional uint32 dummy_int \u003d 1;\n  optional string dummy_string \u003d 2;\n}",
+      "parentUuid": "355cc966_9a3bd968",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 40
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "301d5099_020d94e2",
         "filename": "src/protozero/test/example_proto/extensions.proto",
         "patchSetId": 1
