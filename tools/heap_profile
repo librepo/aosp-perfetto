@@ -363,16 +363,6 @@ def main(argv):
         ['adb', 'shell', 'su root setenforce %s' % enforcing])
     subprocess.check_call(['adb', 'shell', 'su root setenforce 0'])
 
-  if not args.no_start:
-    heapprofd_prop = subprocess.check_output(
-        ['adb', 'shell', 'getprop persist.heapprofd.enable'])
-    if heapprofd_prop.strip() != '1':
-      subprocess.check_call(
-          ['adb', 'shell', 'setprop persist.heapprofd.enable 1'])
-      atexit.register(subprocess.check_call,
-                      ['adb', 'shell', 'setprop persist.heapprofd.enable 0'])
-
-
   if args.simpleperf:
     subprocess.check_call([
         'adb', 'shell', 'mkdir -p /data/local/tmp/heapprofd_profile && '
