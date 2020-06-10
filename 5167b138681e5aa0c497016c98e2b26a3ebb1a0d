@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0818d5b7_60350cb3",
+        "filename": "src/trace_processor/metrics/android/frame_missed.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1613258
+      },
+      "writtenOn": "2020-06-10T00:46:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this part, does it take a duration between adjacent Prev*FrameMissed counter events where the second one having a value of 1?\n\nFor example, let\u0027s say we have:\n\n  ts\u003d1 PrevFrameMissed\u003d1\n  ts\u003d2 PrevFrameMissed\u003d0\n  ts\u003d3 PrevFrameMissed\u003d0\n  ts\u003d4 PrevFrameMissed\u003d1\n\nso it\u0027d have duration of 1 when processing event at ts\u003d4, right?  Actually I think we\u0027d better annotate a region from ts\u003d3 to ts\u003d4 as the event indicates that it missed a previous frame.",
+      "revId": "5167b138681e5aa0c497016c98e2b26a3ebb1a0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
