@@ -170,6 +170,30 @@
     },
     {
       "key": {
+        "uuid": "7fe0905e_34d0b296",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-10T13:51:09Z",
+      "side": 1,
+      "message": "I think this might end up there in some more obscure field. Probably \"containing_type()\" is what you want: https://source.chromium.org/chromium/chromium/src/+/master:third_party/protobuf/src/google/protobuf/descriptor.cc;l\u003d5476",
+      "parentUuid": "a8ff3e28_93ac899b",
+      "range": {
+        "startLine": 802,
+        "startChar": 16,
+        "endLine": 802,
+        "endChar": 22
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4cdfc35_b350ee2f",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 1
