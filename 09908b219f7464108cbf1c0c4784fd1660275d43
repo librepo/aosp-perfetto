@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b949422_fef69c50",
+        "filename": "src/trace_processor/importers/common/event_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-10T15:01:33Z",
+      "side": 1,
+      "message": "Instead of adding a new method, I\u0027d just make this method take a SetArgsCallback which defaults to {} so you don\u0027t need to update the callsites everywhere.",
+      "range": {
+        "startLine": 45,
+        "startChar": 36,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "09908b219f7464108cbf1c0c4784fd1660275d43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
