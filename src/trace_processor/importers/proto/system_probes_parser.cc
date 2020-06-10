@@ -67,7 +67,9 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       cpu_times_irq_ns_id_(context->storage->InternString("cpu.times.irq_ns")),
       cpu_times_softirq_ns_id_(
           context->storage->InternString("cpu.times.softirq_ns")),
-      oom_score_adj_id_(context->storage->InternString("oom_score_adj")) {
+      oom_score_adj_id_(context->storage->InternString("oom_score_adj")),
+      time_in_state_id_(context->storage->InternString("time_in_state")),
+      cpu_freq_id_(context_->storage->InternString("cpu_freq_id")) {
   for (const auto& name : BuildMeminfoCounterNames()) {
     meminfo_strs_id_.emplace_back(context->storage->InternString(name));
   }
@@ -260,7 +262,7 @@ void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
       if (fld.id() ==
           protos::pbzero::ProcessStats::Process::kThreadsFieldNumber) {
         if (PERFETTO_UNLIKELY(ms_per_tick_ == 0 ||
-                              thread_time_in_state_cpu_str_ids_.empty())) {
+                              thread_time_in_state_cpus_.empty())) {
           context_->storage->IncrementStats(
               stats::thread_time_in_state_out_of_order);
           continue;
@@ -305,7 +307,8 @@ void SystemProbesParser::ParseThreadStats(int64_t ts,
   protos::pbzero::ProcessStats::Thread::Decoder stats(blob.data, blob.size);
   UniqueTid utid = context_->process_tracker->UpdateThread(
       static_cast<uint32_t>(stats.tid()), pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->InternThreadCounterTrack(
+      time_in_state_id_, utid);
 
   std::vector<uint64_t> ticks(thread_time_in_state_cpu_freq_ids_.size());
   auto index_it = stats.cpu_freq_indices();
@@ -321,21 +324,20 @@ void SystemProbesParser::ParseThreadStats(int64_t ts,
   }
 
   for (uint32_t cpu : thread_time_in_state_cpus_) {
-    StringId cpu_str_id = thread_time_in_state_cpu_str_ids_[cpu];
-    context_->slice_tracker->Scoped(
-        ts, track_id, kNullStringId, cpu_str_id,
-        /* duration */ 0,
-        [&stats, &ticks, &cpu, this](ArgsTracker::BoundInserter* args_table) {
-          size_t start = thread_time_in_state_freq_index_[cpu];
-          size_t end = thread_time_in_state_freq_index_[cpu + 1];
-          for (size_t freq_index = start; freq_index < end; freq_index++) {
-            if (stats.cpu_freq_full() || ticks[freq_index] > 0) {
+    size_t start = thread_time_in_state_freq_index_[cpu];
+    size_t end = thread_time_in_state_freq_index_[cpu + 1];
+    for (size_t freq_index = start; freq_index < end; freq_index++) {
+      if (stats.cpu_freq_full() || ticks[freq_index] > 0) {
+        context_->event_tracker->PushCounterWithArgs(
+            ts, ticks[freq_index] * ms_per_tick_, track_id,
+            [freq_index, this](ArgsTracker::BoundInserter* args_table) {
               args_table->AddArg(
-                  thread_time_in_state_cpu_freq_ids_[freq_index],
-                  Variadic::UnsignedInteger(ticks[freq_index] * ms_per_tick_));
-            }
-          }
-        });
+                  cpu_freq_id_,
+                  Variadic::UnsignedInteger(
+                      thread_time_in_state_cpu_freq_ids_[freq_index].value));
+            });
+      }
+    }
   }
 }
 
@@ -393,9 +395,10 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
 }
 
 void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
-  // Frequency index 0 is invalid.
-  StringId invalid_str_id = context_->storage->InternString("invalid");
-  thread_time_in_state_cpu_freq_ids_.push_back(invalid_str_id);
+  // invalid_row_id is used as the guard in thread_time_in_state_cpu_freq_ids_,
+  // see IsValidCpuFreqIndex.
+  tables::CpuFreqTable::Id invalid_row_id = tables::CpuFreqTable::Id(0);
+  thread_time_in_state_cpu_freq_ids_.push_back(invalid_row_id);
 
   protos::pbzero::CpuInfo::Decoder packet(blob.data, blob.size);
   uint32_t cpu_index = 0;
@@ -404,10 +407,6 @@ void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
   std::vector<uint32_t> last_cpu_freqs;
   for (auto it = packet.cpus(); it; it++) {
     thread_time_in_state_freq_index_.push_back(freq_index);
-    std::string cpu_string = "time_in_state.cpu" + std::to_string(cpu_index);
-    base::StringView cpu_string_view(cpu_string);
-    thread_time_in_state_cpu_str_ids_.push_back(
-        context_->storage->InternString(cpu_string_view));
 
     protos::pbzero::CpuInfo::Cpu::Decoder cpu(*it);
     tables::CpuTable::Row cpu_row;
@@ -430,20 +429,16 @@ void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
       tables::CpuFreqTable::Row cpu_freq_row;
       cpu_freq_row.cpu_id = cpu_row_id;
       cpu_freq_row.freq = freq;
-      context_->storage->mutable_cpu_freq_table()->Insert(cpu_freq_row);
-      std::string freq_string = std::to_string(freq);
-      base::StringView freq_string_view(freq_string);
-      thread_time_in_state_cpu_freq_ids_.push_back(
-          context_->storage->InternString(freq_string_view));
+      tables::CpuFreqTable::Id cpu_freq_row_id =
+          context_->storage->mutable_cpu_freq_table()->Insert(cpu_freq_row).id;
+      thread_time_in_state_cpu_freq_ids_.push_back(cpu_freq_row_id);
       freq_index++;
     }
 
     cpu_index++;
   }
   thread_time_in_state_freq_index_.push_back(freq_index);
-
-  thread_time_in_state_cpu_str_ids_.push_back(invalid_str_id);
-  thread_time_in_state_cpu_freq_ids_.push_back(invalid_str_id);
+  thread_time_in_state_cpu_freq_ids_.push_back(invalid_row_id);
 }
 
 bool SystemProbesParser::IsValidCpuFreqIndex(uint32_t freq_index) const {
