@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "95657d50_448b11fd",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-10T08:33:23Z",
+      "side": 1,
+      "message": "can you clarify in a comment if this is about:\nA)   extensions 10 to 99;\nB) message X {   extend Base ...\n(I think this is B but might be nice to make it clearer)",
+      "range": {
+        "startLine": 259,
+        "startChar": 35,
+        "endLine": 259,
+        "endChar": 50
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14fc64a0_9d8b00a1",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 1
@@ -59,6 +82,47 @@
     },
     {
       "key": {
+        "uuid": "fdc18e5f_e462072f",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-10T08:33:23Z",
+      "side": 1,
+      "message": "Isn\u0027t this already available in Protobuf\u0027s FIleDescriptor::FindMessageTypeByName(string)?",
+      "parentUuid": "fd372814_82840069",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea9ce79c_f8ae61a8",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-10T08:33:23Z",
+      "side": 1,
+      "message": "similar to above, can you clarify  what is |descriptor| here? is the thing being extended? is the base class? is the \"extensions 100 to 200\" field?",
+      "range": {
+        "startLine": 800,
+        "startChar": 7,
+        "endLine": 800,
+        "endChar": 24
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d46fbc09_326ff543",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 1
@@ -82,6 +146,69 @@
     },
     {
       "key": {
+        "uuid": "c4cdfc35_b350ee2f",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-10T08:33:23Z",
+      "side": 1,
+      "message": "a comment with an example (ideally the same one from the test) would help",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9016c319_dbb765cd",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-10T08:33:23Z",
+      "side": 1,
+      "message": "uh a bit confused here, should this be something like:\nfor (Field\u0026 fld : extension.fields() {\n  GenerateFieldDescriptor(fld); \n}\nor similar?\nHow can you get away by just generating one field?",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 40
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301d5099_020d94e2",
+        "filename": "src/protozero/test/example_proto/extensions.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-10T08:33:23Z",
+      "side": 1,
+      "message": "very minor comment but can we call this something else?\nIt\u0027s just so that when we type TrackEvent f:proto we don\u0027t get this false positive ;)",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81deb897_7c6dfa0a",
         "filename": "src/protozero/test/protozero_conformance_unittest.cc",
         "patchSetId": 1
@@ -93,6 +220,24 @@
       "writtenOn": "2020-06-09T15:47:23Z",
       "side": 1,
       "message": "maybe also test setting a base class field 😊",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd185dce_007b7f68",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-10T08:33:23Z",
+      "side": 1,
+      "message": "yep, before and after. like\nmsg-\u003eset_base_field(a);\nmsg-\u003eset_ext_field(3);\nmsg-\u003eset_ext_field(str);\nmsg-\u003eset_base_field(4);",
+      "parentUuid": "81deb897_7c6dfa0a",
       "revId": "15f9d729ed48a955a37b676c782f36f168952473",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
