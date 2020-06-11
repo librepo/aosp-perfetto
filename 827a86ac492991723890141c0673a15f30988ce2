@@ -34,6 +34,24 @@
       "revId": "827a86ac492991723890141c0673a15f30988ce2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec3ce8b7_277173a8",
+        "filename": "src/trace_processor/metrics/android/webview_cpu_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-06-11T16:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a45c9b21_d23ae772",
+      "revId": "827a86ac492991723890141c0673a15f30988ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
