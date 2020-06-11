@@ -17,4 +17,4 @@ CREATE TABLE surpress_output AS
 SELECT RUN_METRIC('android/android_surfaceflinger.sql');
 
 SELECT ts, dur
-FROM android_surfaceflinger_annotations;
+FROM android_surfaceflinger_derived_event;
