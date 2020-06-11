@@ -16,6 +16,24 @@
       "revId": "827a86ac492991723890141c0673a15f30988ce2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a45c9b21_d23ae772",
+        "filename": "src/trace_processor/metrics/android/webview_cpu_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-11T13:50:36Z",
+      "side": 1,
+      "message": "A webview directory in metrics/ sounds great. Would make more sense (and allow for different owners) than putting in Android folder.",
+      "parentUuid": "dbae5b59_6803e77e",
+      "revId": "827a86ac492991723890141c0673a15f30988ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
