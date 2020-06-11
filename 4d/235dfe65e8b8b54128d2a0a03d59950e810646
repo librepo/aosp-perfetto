@@ -1,0 +1,10 @@
+Autosubmit+1: Rafal Slawik <rslawik@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Rafal Slawik <rslawik@google.com>
+Submitted-at: Thu, 11 Jun 2020 13:59:24 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1331119
+Project: platform/external/perfetto
+Branch: refs/heads/master
