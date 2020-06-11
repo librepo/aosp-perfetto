@@ -48,6 +48,46 @@
     },
     {
       "key": {
+        "uuid": "2d7cfe65_fbd77fb5",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-11T13:34:10Z",
+      "side": 1,
+      "message": "nit: possibly also use a non-TrackEvent / ChromeExtension example here, e.g.\n\n  message FancyExtension {\n    extend MyEvent {\n      optional PrettyName pretty_name \u003d 101;\n      optional CharmingAttribute charming_attribute \u003d 102;\n    }\n  }",
+      "range": {
+        "startLine": 802,
+        "startChar": 15,
+        "endLine": 802,
+        "endChar": 30
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a4fa0f_242cc568",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-11T13:34:10Z",
+      "side": 1,
+      "message": "Maybe outline what the generated class will look like for that example, e.g.:\n\n  class FancyExtensionMyEvent : public MyEvent {\n    PrettyName* set_pretty_name();\n    CharmingAttribute set_charming_attribute(); \n  }",
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "592abf17_374f4fca",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 2
