@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "378aaeb6_cc20404c",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T13:52:31Z",
+      "side": 1,
+      "message": "Nope, removed\nI\u0027m used to things like these being caught by lint checks, curious if it is possible to enable something that is going to catch unused using clauses automatically?",
+      "parentUuid": "1c933a4e_025186bc",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "031f38b7_b9337850",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3e5736_6accec02",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T13:52:31Z",
+      "side": 1,
+      "message": "Done. Descriptor is still needed in order to get base class name. Can be stored and passed to the function as well, but this is too much hassle IMO.",
+      "parentUuid": "031f38b7_b9337850",
+      "range": {
+        "startLine": 267,
+        "startChar": 20,
+        "endLine": 267,
+        "endChar": 61
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b6f55355_3c4d3eef",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T13:52:31Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve added error message for the time being. I can implement the scheme you suggested in case we would need it later.",
+      "parentUuid": "f56281da_d9c55a6c",
+      "range": {
+        "startLine": 273,
+        "startChar": 24,
+        "endLine": 273,
+        "endChar": 31
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d7cfe65_fbd77fb5",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "aec2d59f_b718f66a",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T13:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7cfe65_fbd77fb5",
+      "range": {
+        "startLine": 802,
+        "startChar": 15,
+        "endLine": 802,
+        "endChar": 30
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87a4fa0f_242cc568",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 2
@@ -108,6 +204,24 @@
       "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea62412_8aa81b86",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T13:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87a4fa0f_242cc568",
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +245,30 @@
       "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e47de4_14965806",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T13:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "592abf17_374f4fca",
+      "range": {
+        "startLine": 819,
+        "startChar": 13,
+        "endLine": 819,
+        "endChar": 17
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
