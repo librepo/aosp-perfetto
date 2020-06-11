@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c933a4e_025186bc",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-11T13:27:52Z",
+      "side": 1,
+      "message": "still necessary?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031f38b7_b9337850",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-11T13:27:52Z",
+      "side": 1,
+      "message": "should we use the concatted name (extension_scope + containing_type) here as a key? e.g. imagine having one file with:\n\nmessage A {\n  extend X { .. }\n}\nmessage B {\n  extend X { .. }\n}\n\nYou probably want to generate AX and BX separately.\n\nIf you key by the concatted name, you can then also just pass that key to GenerateExtension(), so you don\u0027t have to handle the first descriptor separately there anymore",
+      "range": {
+        "startLine": 267,
+        "startChar": 20,
+        "endLine": 267,
+        "endChar": 61
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "592abf17_374f4fca",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-11T13:27:52Z",
+      "side": 1,
+      "message": "(or namespace) 😊",
+      "range": {
+        "startLine": 819,
+        "startChar": 13,
+        "endLine": 819,
+        "endChar": 17
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "b3374659_70e9e416",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-11T13:27:52Z",
+      "side": 1,
+      "message": "Ah nice :) I guess that makes sense since they are FieldDescriptors rather than (message) Descriptors.",
+      "parentUuid": "7c2a763c_466b3d94",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d311a25_c40437ca",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 1
