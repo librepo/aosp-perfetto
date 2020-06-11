@@ -83,6 +83,7 @@ class TraceProcessorContext {
   std::unique_ptr<Destructible> syscall_tracker;         // SyscallTracker
   std::unique_ptr<Destructible> sched_tracker;           // SchedEventTracker
   std::unique_ptr<Destructible> binder_tracker;          // BinderTracker
+  std::unique_ptr<Destructible> ftrace_clock_tracker;    // FtraceClockTracker
   std::unique_ptr<Destructible> systrace_parser;         // SystraceParser
   std::unique_ptr<Destructible> heap_graph_tracker;      // HeapGraphTracker
   std::unique_ptr<Destructible> json_tracker;            // JsonTracker

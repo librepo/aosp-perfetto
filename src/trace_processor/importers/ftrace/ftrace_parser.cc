@@ -21,6 +21,7 @@
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/ftrace/binder_tracker.h"
+#include "src/trace_processor/importers/ftrace/ftrace_clock_tracker.h"
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
 #include "src/trace_processor/storage/stats.h"
@@ -351,6 +352,18 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kSdeTracingMarkWriteFieldNumber: {
         ParseSdeTracingMarkWrite(ts, pid, data);
+        break;
+      }
+      case FtraceEvent::kClockSetRateFieldNumber: {
+        ParseClockSetRate(ts, data);
+        break;
+      }
+      case FtraceEvent::kClockEnableFieldNumber: {
+        ParseClockEnable(ts, data);
+        break;
+      }
+      case FtraceEvent::kClockDisableFieldNumber: {
+        ParseClockDisable(ts, data);
         break;
       }
       default:
@@ -846,6 +859,37 @@ void FtraceParser::ParseBinderUnlock(int64_t timestamp,
                                      ConstBytes blob) {
   protos::pbzero::BinderUnlockFtraceEvent::Decoder evt(blob.data, blob.size);
   BinderTracker::GetOrCreate(context_)->Unlock(timestamp, pid);
+}
+
+void FtraceParser::ParseClockSetRate(int64_t timestamp, ConstBytes blob) {
+  protos::pbzero::ClockSetRateFtraceEvent::Decoder evt(blob.data, blob.size);
+  base::StringView subtitle = " Frequency";
+  ClockRate(timestamp, evt.name(), subtitle, evt.state());
+}
+
+void FtraceParser::ParseClockEnable(int64_t timestamp, ConstBytes blob) {
+  protos::pbzero::ClockEnableFtraceEvent::Decoder evt(blob.data, blob.size);
+  base::StringView subtitle = " State";
+  ClockRate(timestamp, evt.name(), subtitle, evt.state());
+}
+
+void FtraceParser::ParseClockDisable(int64_t timestamp, ConstBytes blob) {
+  protos::pbzero::ClockDisableFtraceEvent::Decoder evt(blob.data, blob.size);
+  base::StringView subtitle = " State";
+  ClockRate(timestamp, evt.name(), subtitle, evt.state());
+}
+
+void FtraceParser::ClockRate(int64_t timestamp,
+                             base::StringView clock_name,
+                             base::StringView subtitle,
+                             uint64_t rate) {
+  char counter_name[255];
+  snprintf(counter_name, sizeof(counter_name), "%.*s %.*s",
+           int(clock_name.size()), clock_name.data(), int(subtitle.size()),
+           subtitle.data());
+  StringId name = context_->storage->InternString(counter_name);
+  FtraceClockTracker::GetOrCreate(context_)->ClockSetRate(
+      timestamp, name, static_cast<uint32_t>(rate));
 }
 
 }  // namespace trace_processor
