@@ -36,6 +36,7 @@ using google::protobuf::Descriptor;
 using google::protobuf::EnumDescriptor;
 using google::protobuf::EnumValueDescriptor;
 using google::protobuf::FieldDescriptor;
+using google::protobuf::FieldDescriptorProto;
 using google::protobuf::FileDescriptor;
 using google::protobuf::compiler::GeneratorContext;
 using google::protobuf::io::Printer;
@@ -97,6 +98,8 @@ class GeneratorJob {
       GenerateEnumDescriptor(enumeration);
     for (const Descriptor* message : messages_)
       GenerateMessageDescriptor(message);
+    for (auto key_value : extensions_)
+      GenerateExtension(key_value.second);
     GenerateEpilogue();
     return error_.empty();
   }
@@ -251,6 +254,18 @@ class GeneratorJob {
       messages_.push_back(message);
       for (int i = 0; i < message->nested_type_count(); ++i) {
         stack.push_back(message->nested_type(i));
+      }
+
+      // Iterate over all fields in "extend" blocks.
+      for (int i = 0; i < message->extension_count(); ++i) {
+        const FieldDescriptor* extension = message->extension(i);
+
+        // Protoc plugin API does not group fields in "extend" blocks.
+        // As the support for extensions in protozero is limited, the code
+        // assumes that extend blocks are located inside a wrapper message and
+        // name of this message is used to group them.
+        extensions_[extension->containing_type()->full_name()].push_back(
+            extension);
       }
     }
 
@@ -764,18 +779,56 @@ class GeneratorJob {
 
     // Field descriptors.
     for (int i = 0; i < message->field_count(); ++i) {
-      const FieldDescriptor* field = message->field(i);
-      if (field->is_packed()) {
-        GeneratePackedRepeatedFieldDescriptor(field);
-      } else if (field->type() != FieldDescriptor::TYPE_MESSAGE) {
-        GenerateSimpleFieldDescriptor(field);
-      } else {
-        GenerateNestedMessageFieldDescriptor(field);
-      }
+      GenerateFieldDescriptor(message->field(i));
     }
 
     stub_h_->Outdent();
     stub_h_->Print("};\n\n");
+  }
+
+  void GenerateFieldDescriptor(const FieldDescriptor* field) {
+    if (field->is_packed()) {
+      GeneratePackedRepeatedFieldDescriptor(field);
+    } else if (field->type() != FieldDescriptor::TYPE_MESSAGE) {
+      GenerateSimpleFieldDescriptor(field);
+    } else {
+      GenerateNestedMessageFieldDescriptor(field);
+    }
+  }
+
+  // Generate extension class for a group of FieldDescriptor instances
+  // representing one "extend" block in proto definition. For example:
+  //
+  //   message ChromeExtension {
+  //     extend TrackEvent {
+  //       optional LatencyInfo latency_info = 101;
+  //       optional UserEvent user_event = 102;
+  //     }
+  //   }
+  //
+  // This is going to be passed as a vector of two elements, "latency_info" and
+  // "user_event". Wrapping message is used to provide a prefix for generated
+  // extension class.
+  void GenerateExtension(
+      const std::vector<const FieldDescriptor*>& descriptors) {
+    // Use an arbitrary descriptor in order to get generic information not
+    // specific to any of them.
+    const FieldDescriptor* descriptor = descriptors[0];
+
+    // TODO(ddrone): ensure that this code works when containing_type located in
+    // other file.
+    const std::string name = descriptor->extension_scope()->name() +
+                             descriptor->containing_type()->name();
+
+    stub_h_->Print("class $name$ : public $extendee$ {\n", "name", name,
+                   "extendee", GetCppClassName(descriptor->containing_type()));
+    stub_h_->Print(" public:\n");
+    stub_h_->Indent();
+    for (const FieldDescriptor* field : descriptors) {
+      GenerateFieldDescriptor(field);
+    }
+    stub_h_->Outdent();
+    stub_h_->Print("};\n");
   }
 
   void GenerateEpilogue() {
@@ -795,6 +848,7 @@ class GeneratorJob {
   std::string full_namespace_prefix_;
   std::vector<const Descriptor*> messages_;
   std::vector<const EnumDescriptor*> enums_;
+  std::map<std::string, std::vector<const FieldDescriptor*>> extensions_;
 
   // The custom *Comp comparators are to ensure determinism of the generator.
   std::set<const FileDescriptor*, FileDescriptorComp> public_imports_;
