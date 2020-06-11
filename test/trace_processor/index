@@ -226,4 +226,4 @@ cpu_info.textproto cpu_freq.sql cpu_freq.out
 thread_main_thread.textproto thread_main_thread.sql thread_main_thread.out
 
 # Missed frames.
-frame_missed.py frame_missed_derived_events.sql frame_missed_derived_events_frame_missed.out
+frame_missed.py frame_missed_event.sql frame_missed_event_frame_missed.out
