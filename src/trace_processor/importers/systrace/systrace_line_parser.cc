@@ -24,6 +24,7 @@
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/ftrace/binder_tracker.h"
+#include "src/trace_processor/importers/ftrace/ftrace_clock_tracker.h"
 #include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/importers/systrace/systrace_parser.h"
 #include "src/trace_processor/types/task_state.h"
@@ -57,11 +58,16 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
   for (base::StringSplitter ss(line.args_str, ' '); ss.Next();) {
     std::string key;
     std::string value;
-    for (base::StringSplitter inner(ss.cur_token(), '='); inner.Next();) {
-      if (key.empty()) {
-        key = inner.cur_token();
-      } else {
-        value = inner.cur_token();
+    if (!base::Contains(ss.cur_token(), "=")) {
+      key = "name";
+      value = ss.cur_token();
+    } else {
+      for (base::StringSplitter inner(ss.cur_token(), '='); inner.Next();) {
+        if (key.empty()) {
+          key = inner.cur_token();
+        } else {
+          value = inner.cur_token();
+        }
       }
     }
     args.emplace(std::move(key), std::move(value));
@@ -165,6 +171,20 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     }
     BinderTracker::GetOrCreate(context_)->TransactionAllocBuf(
         line.ts, line.pid, data_size.value(), offsets_size.value());
+  } else if (line.event_name == "clock_set_rate" ||
+             line.event_name == "clock_enable" ||
+             line.event_name == "clock_disable") {
+    std::string subtitle =
+        line.event_name == "clock_set_rate" ? " Frequency" : " State";
+    auto rate = base::StringToUInt32(args["state"]);
+    if (!rate.has_value()) {
+      return util::Status("Could not convert state");
+    }
+    std::string clock_name_str = args["name"] + subtitle;
+    StringId clock_name =
+        context_->storage->InternString(base::StringView(clock_name_str));
+    FtraceClockTracker::GetOrCreate(context_)->ClockSetRate(line.ts, clock_name,
+                                                            rate.value());
   }
 
   return util::OkStatus();
