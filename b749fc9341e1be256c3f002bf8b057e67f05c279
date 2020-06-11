@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ec98c68_1de8a8b3",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-11T18:03:19Z",
+      "side": 1,
+      "message": "nit extra /",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "b749fc9341e1be256c3f002bf8b057e67f05c279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1349d0_38cdb493",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-11T18:03:19Z",
+      "side": 1,
+      "message": "should we postTask? mainly thinking on the case where the client might call somethinig else from the stats callback, while we are in the middle of somewhere in TracingService",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 38
+      },
+      "revId": "b749fc9341e1be256c3f002bf8b057e67f05c279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
