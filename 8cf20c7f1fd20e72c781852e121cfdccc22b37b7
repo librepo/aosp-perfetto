@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "f56281da_d9c55a6c",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-11T13:38:14Z",
+      "side": 1,
+      "message": "btw, should we also iterate over source_-\u003eextension_count()? Not quite sure how we\u0027d namespace these, but maybe we could just generate them with the containing_type name and assume it\u0027s in a different cpp namespace...\n\nAlternatively, should we fail / output an error if we see any?\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/protobuf/src/google/protobuf/descriptor.h;l\u003d1379",
+      "range": {
+        "startLine": 273,
+        "startChar": 24,
+        "endLine": 273,
+        "endChar": 31
+      },
+      "revId": "8cf20c7f1fd20e72c781852e121cfdccc22b37b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d7cfe65_fbd77fb5",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 2
