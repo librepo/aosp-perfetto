@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "32a4719d_d514a359",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95657d50_448b11fd",
+      "range": {
+        "startLine": 259,
+        "startChar": 35,
+        "endLine": 259,
+        "endChar": 50
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14fc64a0_9d8b00a1",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "15f9d729ed48a955a37b676c782f36f168952473",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2a763c_466b3d94",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "\"extend\" blocks in proto files can\u0027t have enum or message definitions judging by my experiments: parser return error message\n\n\u003e Expected \"required\", \"optional\", or \"repeated\".",
+      "parentUuid": "14fc64a0_9d8b00a1",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "15f9d729ed48a955a37b676c782f36f168952473",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5588397_305bb578",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "9d311a25_c40437ca",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 49
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "0bdde8b5_dfb593b8",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "Removed the function as part of other change, left the comment in another place though.",
+      "parentUuid": "fdc18e5f_e462072f",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea9ce79c_f8ae61a8",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 1
@@ -120,6 +204,30 @@
       "revId": "15f9d729ed48a955a37b676c782f36f168952473",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeac4045_9a8ab612",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea9ce79c_f8ae61a8",
+      "range": {
+        "startLine": 800,
+        "startChar": 7,
+        "endLine": 800,
+        "endChar": 24
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -194,6 +302,30 @@
     },
     {
       "key": {
+        "uuid": "574cb12b_5d8c7733",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "Thanks, that works - I have removed copying to protobuf.",
+      "parentUuid": "7fe0905e_34d0b296",
+      "range": {
+        "startLine": 802,
+        "startChar": 16,
+        "endLine": 802,
+        "endChar": 22
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4cdfc35_b350ee2f",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 1
@@ -208,6 +340,24 @@
       "revId": "15f9d729ed48a955a37b676c782f36f168952473",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66473547_10ccd743",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "n/a, this has been removed",
+      "parentUuid": "c4cdfc35_b350ee2f",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -306,6 +456,30 @@
     },
     {
       "key": {
+        "uuid": "47926d22_33bb773b",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "Done some changes in the code, now extension descriptors are grouped and there is an iteration.",
+      "parentUuid": "7acfda2b_7fef787d",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 40
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "301d5099_020d94e2",
         "filename": "src/protozero/test/example_proto/extensions.proto",
         "patchSetId": 1
@@ -326,6 +500,30 @@
       "revId": "15f9d729ed48a955a37b676c782f36f168952473",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e6e32e9_b8e266cb",
+        "filename": "src/protozero/test/example_proto/extensions.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "301d5099_020d94e2",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -361,6 +559,24 @@
       "revId": "15f9d729ed48a955a37b676c782f36f168952473",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d507e2f_aef343c8",
+        "filename": "src/protozero/test/protozero_conformance_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-11T12:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd185dce_007b7f68",
+      "revId": "15f9d729ed48a955a37b676c782f36f168952473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
