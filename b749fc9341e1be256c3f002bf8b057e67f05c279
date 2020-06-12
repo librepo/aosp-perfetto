@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8eefe48d_4fbfff5c",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-06-12T09:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec98c68_1de8a8b3",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "b749fc9341e1be256c3f002bf8b057e67f05c279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d1349d0_38cdb493",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b749fc9341e1be256c3f002bf8b057e67f05c279",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9265ee0d_99eff5e8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-06-12T09:04:05Z",
+      "side": 1,
+      "message": "Good point, I also realized that if the client asks for another stats snapshot in the callback, the current code wouldn\u0027t work since we clear out the callback right after. Turned into a PostTask.",
+      "parentUuid": "0d1349d0_38cdb493",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 38
+      },
+      "revId": "b749fc9341e1be256c3f002bf8b057e67f05c279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
