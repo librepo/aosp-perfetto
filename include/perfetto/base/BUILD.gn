@@ -23,6 +23,7 @@ source_set("base") {
     "logging.h",
     "proc_utils.h",
     "task_runner.h",
+    "thread_local.h",
     "thread_utils.h",
     "time.h",
   ]
