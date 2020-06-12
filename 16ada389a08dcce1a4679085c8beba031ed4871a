@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e8870f2_311d742d",
+        "filename": "include/perfetto/base/thread_local.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-12T10:12:04Z",
+      "side": 1,
+      "message": "Imho I would have reused compiler.h, one header for one define seems a bit overkill. But not a huge deal, so not very strong on this. do what you think is more fit.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "16ada389a08dcce1a4679085c8beba031ed4871a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
