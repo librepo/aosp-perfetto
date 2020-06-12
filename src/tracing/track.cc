@@ -17,7 +17,6 @@
 #include "perfetto/tracing/track.h"
 
 #include "perfetto/ext/base/uuid.h"
-#include "perfetto/tracing/internal/track_event_data_source.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.gen.h"

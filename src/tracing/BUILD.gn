@@ -85,31 +85,43 @@ source_set("common") {
 # Base target for the client API. On its own doesn't provide any backend.
 source_set("client_api_without_backends") {
   deps = [
-    "../../include/perfetto/tracing/core",
-    "../../protos/perfetto/common:zero",
-    "../../protos/perfetto/config:cpp",
     "../../protos/perfetto/config/track_event:cpp",
+    "../../protos/perfetto/trace/interned_data:zero",
     "../base",
-    "core",
   ]
   public_deps = [
     "../../gn:default_deps",
     "../../include/perfetto/tracing",
   ]
   sources = [
-    "data_source.cc",
     "debug_annotation.cc",
     "event_context.cc",
-    "internal/tracing_muxer_impl.cc",
-    "internal/tracing_muxer_impl.h",
-    "internal/track_event_internal.cc",
-    "platform.cc",
-    "tracing.cc",
     "track.cc",
-    "track_event_category_registry.cc",
-    "track_event_legacy.cc",
-    "virtual_destructors.cc",
   ]
+
+  # TODO(crbug/1093843): This disables problematic parts of the client lib which
+  # currently don't build on iOS x86. We have to resolve these build errors in
+  # order to switch Chrome to client lib macros.
+  if (!is_ios) {
+    deps += [
+      "../../include/perfetto/tracing/core",
+      "../../protos/perfetto/common:zero",
+      "../../protos/perfetto/config:cpp",
+      "core",
+    ]
+    sources += [
+      "data_source.cc",
+      "internal/tracing_muxer_impl.cc",
+      "internal/tracing_muxer_impl.h",
+      "internal/track_event_internal.cc",
+      "platform.cc",
+      "tracing.cc",
+      "track_event_category_registry.cc",
+      "track_event_legacy.cc",
+      "virtual_destructors.cc",
+    ]
+  }
+
   assert_no_deps = [ "core:service" ]
   if (enable_perfetto_ipc) {
     assert_no_deps += [

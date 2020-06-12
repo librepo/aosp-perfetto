@@ -21,6 +21,7 @@
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/debug_annotation.h"
+#include "perfetto/tracing/internal/track_event_incremental_state.h"
 #include "perfetto/tracing/trace_writer_base.h"
 #include "perfetto/tracing/track.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
@@ -30,8 +31,10 @@
 #include <unordered_map>
 
 namespace perfetto {
+
 class EventContext;
 struct Category;
+
 namespace protos {
 namespace gen {
 class TrackEventConfig;
@@ -42,52 +45,8 @@ class DebugAnnotation;
 }  // namespace protos
 
 namespace internal {
+
 class TrackEventCategoryRegistry;
-
-class BaseTrackEventInternedDataIndex {
- public:
-  virtual ~BaseTrackEventInternedDataIndex();
-
-#if PERFETTO_DCHECK_IS_ON()
-  const char* type_id_ = nullptr;
-#endif  // PERFETTO_DCHECK_IS_ON()
-};
-
-struct TrackEventIncrementalState {
-  static constexpr size_t kMaxInternedDataFields = 32;
-
-  bool was_cleared = true;
-
-  // A heap-allocated message for storing newly seen interned data while we are
-  // in the middle of writing a track event. When a track event wants to write
-  // new interned data into the trace, it is first serialized into this message
-  // and then flushed to the real trace in EventContext when the packet ends.
-  // The message is cached here as a part of incremental state so that we can
-  // reuse the underlying buffer allocation for subsequently written interned
-  // data.
-  protozero::HeapBuffered<protos::pbzero::InternedData>
-      serialized_interned_data;
-
-  // In-memory indices for looking up interned data ids.
-  // For each intern-able field (up to a max of 32) we keep a dictionary of
-  // field-value -> interning-key. Depending on the type we either keep the full
-  // value or a hash of it (See track_event_interned_data_index.h)
-  using InternedDataIndex =
-      std::pair</* interned_data.proto field number */ size_t,
-                std::unique_ptr<BaseTrackEventInternedDataIndex>>;
-  std::array<InternedDataIndex, kMaxInternedDataFields> interned_data_indices =
-      {};
-
-  // Track uuids for which we have written descriptors into the trace. If a
-  // trace event uses a track which is not in this set, we'll write out a
-  // descriptor for it.
-  base::FlatSet<uint64_t> seen_tracks;
-
-  // Dynamically registered category names that have been encountered during
-  // this tracing session. The value in the map indicates whether the category
-  // is enabled or disabled.
-  std::unordered_map<std::string, bool> dynamic_categories;
-};
 
 // The backend portion of the track event trace point implemention. Outlined to
 // a separate .cc file so it can be shared by different track event category

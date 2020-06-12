@@ -18,7 +18,7 @@
 #define INCLUDE_PERFETTO_TRACING_EVENT_CONTEXT_H_
 
 #include "perfetto/protozero/message_handle.h"
-#include "perfetto/tracing/internal/track_event_internal.h"
+#include "perfetto/tracing/internal/track_event_incremental_state.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {

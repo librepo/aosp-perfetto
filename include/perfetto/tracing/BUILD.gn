@@ -14,11 +14,8 @@
 
 source_set("tracing") {
   public_deps = [
-    "../../../protos/perfetto/common:cpp",
     "../../../protos/perfetto/common:zero",
-    "../../../protos/perfetto/config/track_event:cpp",
     "../../../protos/perfetto/trace:zero",
-    "../../../protos/perfetto/trace/interned_data:zero",
     "../../../protos/perfetto/trace/track_event:cpp",
     "../../../protos/perfetto/trace/track_event:zero",
     "../base",
@@ -27,28 +24,43 @@ source_set("tracing") {
   ]
 
   sources = [
-    "buffer_exhausted_policy.h",
-    "data_source.h",
     "debug_annotation.h",
     "event_context.h",
-    "internal/basic_types.h",
-    "internal/data_source_internal.h",
-    "internal/in_process_tracing_backend.h",
-    "internal/system_tracing_backend.h",
-    "internal/tracing_muxer.h",
-    "internal/tracing_tls.h",
-    "internal/track_event_data_source.h",
-    "internal/track_event_internal.h",
-    "internal/track_event_macros.h",
-    "locked_handle.h",
-    "platform.h",
+    "internal/track_event_incremental_state.h",
     "trace_writer_base.h",
-    "tracing.h",
-    "tracing_backend.h",
     "track.h",
-    "track_event.h",
-    "track_event_category_registry.h",
-    "track_event_interned_data_index.h",
-    "track_event_legacy.h",
   ]
+
+  # TODO(crbug/1093843): This disables problematic parts of the client lib which
+  # currently don't build on iOS x86. We have to resolve these build errors in
+  # order to switch Chrome to client lib macros.
+  if (!is_ios) {
+    public_deps += [
+      "../../../protos/perfetto/common:cpp",
+      "../../../protos/perfetto/config/track_event:cpp",
+      "../../../protos/perfetto/trace/interned_data:zero",
+    ]
+
+    sources += [
+      "buffer_exhausted_policy.h",
+      "data_source.h",
+      "internal/basic_types.h",
+      "internal/data_source_internal.h",
+      "internal/in_process_tracing_backend.h",
+      "internal/system_tracing_backend.h",
+      "internal/tracing_muxer.h",
+      "internal/tracing_tls.h",
+      "internal/track_event_data_source.h",
+      "internal/track_event_internal.h",
+      "internal/track_event_macros.h",
+      "locked_handle.h",
+      "platform.h",
+      "tracing.h",
+      "tracing_backend.h",
+      "track_event.h",
+      "track_event_category_registry.h",
+      "track_event_interned_data_index.h",
+      "track_event_legacy.h",
+    ]
+  }
 }
