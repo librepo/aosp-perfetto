@@ -290,6 +290,38 @@ base::Optional<std::string> GpuEventParser::FindDebugName(
   }
 }
 
+const StringId GpuEventParser::ParseRenderSubpasses(
+    const protos::pbzero::GpuRenderStageEvent_Decoder& event) const {
+  if (!event.has_render_subpass_index_mask()) {
+    return kNullStringId;
+  }
+  char buf[256];
+  base::StringWriter writer(buf, sizeof(buf));
+  uint32_t bit_index = 0;
+  bool first = true;
+  for (auto it = event.render_subpass_index_mask(); it; ++it) {
+    auto subpasses_bits = *it;
+    if (subpasses_bits == 0) {
+      bit_index += 64;
+      continue;
+    }
+    while (subpasses_bits != 0) {
+      ++bit_index;
+      if ((subpasses_bits & 1) != 0) {
+        if (!first) {
+          writer.AppendChar(',');
+        }
+        first = false;
+        writer.AppendUnsignedInt(bit_index);
+      }
+      subpasses_bits >>= 1;
+    }
+    // Round up to the next multiple of 64.
+    bit_index = ((bit_index - 1) & 0xFFFFFFFFFFFFFFC0) + 0x40;
+  }
+  return context_->storage->InternString(writer.GetStringView());
+}
+
 void GpuEventParser::ParseGpuRenderStageEvent(int64_t ts, ConstBytes blob) {
   protos::pbzero::GpuRenderStageEvent::Decoder event(blob.data, blob.size);
 
@@ -391,6 +423,7 @@ void GpuEventParser::ParseGpuRenderStageEvent(int64_t ts, ConstBytes blob) {
     row.render_target_name = render_target_name_id;
     row.render_pass = static_cast<int64_t>(event.render_pass_handle());
     row.render_pass_name = render_pass_name_id;
+    row.render_subpasses = ParseRenderSubpasses(event);
     row.command_buffer = static_cast<int64_t>(event.command_buffer_handle());
     row.command_buffer_name = command_buffer_name_id;
     row.submission_id = event.submission_id();
