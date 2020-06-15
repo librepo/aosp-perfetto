@@ -95,6 +95,10 @@ class FtraceParser {
   void ParseBinderUnlock(int64_t timestamp,
                          uint32_t pid,
                          protozero::ConstBytes);
+  void ParseScmCallStart(int64_t timestamp,
+                         uint32_t pid,
+                         protozero::ConstBytes);
+  void ParseScmCallEnd(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
