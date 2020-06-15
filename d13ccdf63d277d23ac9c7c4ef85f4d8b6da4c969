@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b802dcd9_722ea007",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-15T16:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9a12d2_b29ffe5e",
+      "range": {
+        "startLine": 820,
+        "startChar": 13,
+        "endLine": 821,
+        "endChar": 20
+      },
+      "revId": "d13ccdf63d277d23ac9c7c4ef85f4d8b6da4c969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57d5c373_5302c95d",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a0a4c425_9edd073b",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-15T16:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d5c373_5302c95d",
+      "range": {
+        "startLine": 825,
+        "startChar": 13,
+        "endLine": 825,
+        "endChar": 42
+      },
+      "revId": "d13ccdf63d277d23ac9c7c4ef85f4d8b6da4c969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff3b2c56_fb4fc0e1",
         "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "d13ccdf63d277d23ac9c7c4ef85f4d8b6da4c969",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f483627e_ec19f586",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-06-15T16:16:47Z",
+      "side": 1,
+      "message": "Good catch, I\u0027ve added a check to avoid such situation and verified that it works",
+      "parentUuid": "ff3b2c56_fb4fc0e1",
+      "range": {
+        "startLine": 832,
+        "startChar": 71,
+        "endLine": 833,
+        "endChar": 30
+      },
+      "revId": "d13ccdf63d277d23ac9c7c4ef85f4d8b6da4c969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
