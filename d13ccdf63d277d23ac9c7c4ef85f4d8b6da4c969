@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f9a12d2_b29ffe5e",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-15T15:50:26Z",
+      "side": 1,
+      "message": "nit: This needs updating now, I think",
+      "range": {
+        "startLine": 820,
+        "startChar": 13,
+        "endLine": 821,
+        "endChar": 20
+      },
+      "revId": "d13ccdf63d277d23ac9c7c4ef85f4d8b6da4c969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d5c373_5302c95d",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-15T15:50:26Z",
+      "side": 1,
+      "message": "just SpecificExtension I think?",
+      "range": {
+        "startLine": 825,
+        "startChar": 13,
+        "endLine": 825,
+        "endChar": 42
+      },
+      "revId": "d13ccdf63d277d23ac9c7c4ef85f4d8b6da4c969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff3b2c56_fb4fc0e1",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-15T15:50:26Z",
+      "side": 1,
+      "message": "should we check that descriptor-\u003econtaining_type() is the same for all of the descriptors (here or when we fill descriptors earlier in this file)?\n\ni.e. detect if someone writes:\n\n  message SpecificExtension {\n    extend GeneralThing {\n      optional Fizz fizz \u003d 101;\n    }\n    extend OtherGeneralThing {\n      optional Buzz buzz \u003d 102;\n    }\n  }",
+      "range": {
+        "startLine": 832,
+        "startChar": 71,
+        "endLine": 833,
+        "endChar": 30
+      },
+      "revId": "d13ccdf63d277d23ac9c7c4ef85f4d8b6da4c969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
