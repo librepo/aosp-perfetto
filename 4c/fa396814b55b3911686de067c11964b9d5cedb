@@ -1,0 +1,9 @@
+Code-Review+2: Andrew Shulaev <ddrone@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Andrew Shulaev <ddrone@google.com>
+Submitted-at: Mon, 15 Jun 2020 18:09:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1327113
+Project: platform/external/perfetto
+Branch: refs/heads/master
