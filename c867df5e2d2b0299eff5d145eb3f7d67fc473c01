@@ -22,6 +22,30 @@
       "revId": "c867df5e2d2b0299eff5d145eb3f7d67fc473c01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b65eb0_147f9c20",
+        "filename": "protos/perfetto/trace/track_event/chrome_frame_reporter.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1712765
+      },
+      "writtenOn": "2020-06-15T15:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3bec270_377ea253",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "c867df5e2d2b0299eff5d145eb3f7d67fc473c01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
