@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc8ad1cc_856d14b8",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-06-16T19:19:17Z",
+      "side": 1,
+      "message": "Nit: s/\"unsigned int\"/uint32_t\nSame for all below",
+      "range": {
+        "startLine": 300,
+        "startChar": 2,
+        "endLine": 300,
+        "endChar": 14
+      },
+      "revId": "0389ff51ce440fc8c1257894a5dd8649283dd5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65455ae2_24fedd8e",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-06-16T19:19:17Z",
+      "side": 1,
+      "message": "If count is always going to be uint32, then better use AppendUnsignedInt",
+      "range": {
+        "startLine": 311,
+        "startChar": 15,
+        "endLine": 311,
+        "endChar": 24
+      },
+      "revId": "0389ff51ce440fc8c1257894a5dd8649283dd5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
