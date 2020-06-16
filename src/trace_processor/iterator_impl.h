@@ -108,9 +108,6 @@ class IteratorImpl {
 
   util::Status Status() { return status_; }
 
-  // Methods called by TraceProcessorImpl.
-  void Reset();
-
  private:
   void RecordFirstNextInSqlStats();
 
