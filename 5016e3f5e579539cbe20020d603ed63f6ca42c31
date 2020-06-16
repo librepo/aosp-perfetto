@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2df99723_d34ef986",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-16T19:31:33Z",
+      "side": 1,
+      "message": "note for the future, wrap @ 72 cols. not a big deal here.",
+      "revId": "5016e3f5e579539cbe20020d603ed63f6ca42c31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9954af2e_37a84e20",
+        "filename": "src/trace_processor/iterator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-16T19:31:33Z",
+      "side": 1,
+      "message": "the default move ctor will preserve both the trace_pprocessor_ and the sql_stats_row_, so this will do the wrong thing if you\n\nauto x \u003d ExecuteQuery();\ny \u003d std::move(x)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "5016e3f5e579539cbe20020d603ed63f6ca42c31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
