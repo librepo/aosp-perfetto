@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1422912a_f924f806",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-16T12:07:59Z",
+      "side": 1,
+      "message": "I see the point about not heapprofd_report_free if pointer is nullptr (even though reporting free of the nullptr should be a no-op, but is unnecessary). addr would only be nullptr if size\u003d0, and we don\u0027t handle that in any of the allocator functions. Reporting nullptr as size\u003d0 should be harmless.",
+      "parentUuid": "15794fb5_1af22a9e",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 12
+      },
+      "revId": "a77abbb86c3cdb0c7d0586304bc033642ad15c8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d7b2e91_ae903018",
         "filename": "src/profiling/memory/malloc_hooks.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a77abbb86c3cdb0c7d0586304bc033642ad15c8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed15f347_469af91c",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-16T12:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7b2e91_ae903018",
+      "range": {
+        "startLine": 200,
+        "startChar": 68,
+        "endLine": 200,
+        "endChar": 75
+      },
+      "revId": "a77abbb86c3cdb0c7d0586304bc033642ad15c8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
