@@ -22,6 +22,8 @@ assert(enable_perfetto_trace_processor)
 # interface) and by the :httpd module for the HTTP interface.
 source_set("rpc") {
   sources = [
+    "binary_serializer.cc",
+    "binary_serializer.h",
     "rpc.cc",
     "rpc.h",
   ]
