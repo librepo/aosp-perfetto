@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15794fb5_1af22a9e",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-16T10:19:40Z",
+      "side": 1,
+      "message": "Somewhat off topic since I think the old code had this behaviour also, but shouldn\u0027t you only heapprofd_report_free/heapprofd_report_allocation if addr !\u003d null?",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 12
+      },
+      "revId": "a77abbb86c3cdb0c7d0586304bc033642ad15c8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7b2e91_ae903018",
+        "filename": "src/profiling/memory/malloc_hooks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-16T10:19:40Z",
+      "side": 1,
+      "message": "Pointer or addr? It seems like the new allocation should be associated with the new address also the code on the left seems to use addr here.",
+      "range": {
+        "startLine": 200,
+        "startChar": 68,
+        "endLine": 200,
+        "endChar": 75
+      },
+      "revId": "a77abbb86c3cdb0c7d0586304bc033642ad15c8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
