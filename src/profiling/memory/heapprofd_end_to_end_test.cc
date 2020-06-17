@@ -24,6 +24,7 @@
 #include "perfetto/ext/base/pipe.h"
 #include "perfetto/ext/base/subprocess.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
+#include "perfetto/profiling/memory/client_ext.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/profiling/memory/heapprofd_producer.h"
 #include "test/gtest_and_gmock.h"
@@ -120,23 +121,40 @@ void AllocateAndFree(size_t bytes) {
   }
 }
 
-void __attribute__((noreturn)) ContinuousMalloc(size_t bytes) {
+void CustomAllocateAndFree(size_t bytes) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  static uint32_t heap_id = heapprofd_register_heap("test");
+  heapprofd_report_allocation(heap_id, 0x1234abc, bytes);
+  heapprofd_report_free(heap_id, 0x1234abc);
+#else
+  base::ignore_result(bytes);
+#endif
+}
+
+void __attribute__((noreturn))
+ContinuousMalloc(size_t malloc_bytes, size_t custom_bytes) {
   for (;;) {
-    AllocateAndFree(bytes);
+    if (malloc_bytes)
+      AllocateAndFree(malloc_bytes);
+    if (custom_bytes)
+      CustomAllocateAndFree(custom_bytes);
     usleep(10 * kMsToUs);
   }
 }
 
-base::Subprocess ForkContinuousMalloc(size_t bytes) {
+base::Subprocess ForkContinuousMalloc(size_t malloc_bytes,
+                                      size_t custom_bytes = 0) {
   base::Subprocess proc;
-  proc.args.entrypoint_for_testing = [bytes] { ContinuousMalloc(bytes); };
+  proc.args.entrypoint_for_testing = [malloc_bytes, custom_bytes] {
+    ContinuousMalloc(malloc_bytes, custom_bytes);
+  };
   proc.Start();
   return proc;
 }
 
 void __attribute__((constructor)) RunContinuousMalloc() {
   if (getenv("HEAPPROFD_TESTING_RUN_MALLOC") != nullptr)
-    ContinuousMalloc(kStartupAllocSize);
+    ContinuousMalloc(kStartupAllocSize, 0);
 }
 
 std::unique_ptr<TestHelper> GetHelper(base::TestTaskRunner* task_runner) {
@@ -313,6 +331,39 @@ TEST_P(HeapprofdEndToEnd, Smoke) {
   constexpr size_t kAllocSize = 1024;
 
   base::Subprocess child = ForkContinuousMalloc(kAllocSize);
+  const auto pid = child.pid();
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(10 * 1024);
+  trace_config.set_duration_ms(2000);
+  trace_config.set_data_source_stop_timeout_ms(10000);
+
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.heapprofd");
+  ds_config->set_target_buffer(0);
+
+  protos::gen::HeapprofdConfig heapprofd_config;
+  heapprofd_config.set_sampling_interval_bytes(1);
+  heapprofd_config.add_pid(static_cast<uint64_t>(pid));
+  heapprofd_config.set_all(false);
+  auto* cont_config = heapprofd_config.mutable_continuous_dump_config();
+  cont_config->set_dump_phase_ms(0);
+  cont_config->set_dump_interval_ms(100);
+  ds_config->set_heapprofd_config_raw(heapprofd_config.SerializeAsString());
+
+  auto helper = Trace(trace_config);
+  PrintStats(helper.get());
+  ValidateHasSamples(helper.get(), static_cast<uint64_t>(pid));
+  ValidateOnlyPID(helper.get(), static_cast<uint64_t>(pid));
+  ValidateSampleSizes(helper.get(), static_cast<uint64_t>(pid), kAllocSize);
+
+  KillAssertRunning(&child);
+}
+
+TEST_P(HeapprofdEndToEnd, SmokeCustom) {
+  constexpr size_t kAllocSize = 1024;
+
+  base::Subprocess child = ForkContinuousMalloc(0, kAllocSize);
   const auto pid = child.pid();
 
   TraceConfig trace_config;
