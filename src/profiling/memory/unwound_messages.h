@@ -36,6 +36,7 @@ struct AllocRecord {
   uint64_t timestamp;
   AllocMetadata alloc_metadata;
   std::vector<FrameData> frames;
+  uint32_t heap_id;
 };
 
 // Batch of deallocations.
