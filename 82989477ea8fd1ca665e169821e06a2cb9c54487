@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2bfa90e_e676bd80",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "// InternedGpuRenderStageSpecification.",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e24a9a53_6f7b400d",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "// InternedGpuRenderStageSpecification.",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b26f4a_e7cda75e",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "should this be deprecated too? (or the hw_queue/stage fields inside)",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927dfaa8_e3f9f5d7",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "where do we refer to this? (add a TODO?)",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37afede9_cb7d84da",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "It looks like \"hw queues\" and \"render stages\" share the same data format here. Should we name this message something more generic?",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 43
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9087fde7_ad4d146c",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "add a TODO to parse desc + category too?",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba524e9_967adcbb",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "is this only set for render stages but not hw queues?",
+      "range": {
+        "startLine": 123,
+        "startChar": 31,
+        "endLine": 123,
+        "endChar": 39
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cea8a98a_a3784009",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "+s?",
+      "range": {
+        "startLine": 98,
+        "startChar": 50,
+        "endLine": 98,
+        "endChar": 51
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "754e35b5_8a7449b2",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "should we check that this is non-null?",
+      "range": {
+        "startLine": 336,
+        "startChar": 12,
+        "endLine": 336,
+        "endChar": 19
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651b298e_fbe6e014",
+        "filename": "test/trace_processor/gpu_render_stages_interned_spec.textproto",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "nit: # SEQ_INCREMENTAL_STATE_CLEARED",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb11313e_2e9c66b4",
+        "filename": "test/trace_processor/gpu_render_stages_interned_spec.textproto",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "nit: # SEQ_INCREMENTAL_STATE_CLEARED",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1921aebb_666a5939",
+        "filename": "test/trace_processor/gpu_render_stages_interned_spec.textproto",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-17T10:47:46Z",
+      "side": 1,
+      "message": "these packets really should specify the SEQ_NEEDS_INCREMENTAL_STATE flag.. I wonder if we should start checking for this in the import when we attempt to LookupInternedMessage().. wdyt?",
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
