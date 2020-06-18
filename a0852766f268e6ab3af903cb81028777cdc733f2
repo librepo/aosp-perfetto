@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0149dfc_120a39be",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T20:54:18Z",
+      "side": 1,
+      "message": "You are right.  I need to make it a do while loop to make sure it increments at least one time though.",
+      "parentUuid": "17b48eb2_b56e7ac5",
+      "range": {
+        "startLine": 303,
+        "startChar": 30,
+        "endLine": 307,
+        "endChar": 5
+      },
+      "revId": "a0852766f268e6ab3af903cb81028777cdc733f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17fa0f21_1e586a1b",
         "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7dd2c3a9_bae5781a",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T20:54:18Z",
+      "side": 1,
+      "message": "Ya, I don\u0027t know why I was thinking of using 1 indexing.  It should be 0.",
+      "parentUuid": "17fa0f21_1e586a1b",
+      "range": {
+        "startLine": 309,
+        "startChar": 8,
+        "endLine": 309,
+        "endChar": 17
+      },
+      "revId": "a0852766f268e6ab3af903cb81028777cdc733f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fa1ad37_44b59de1",
         "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a0852766f268e6ab3af903cb81028777cdc733f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271016e6_18617ae2",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T20:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa1ad37_44b59de1",
+      "range": {
+        "startLine": 318,
+        "startChar": 5,
+        "endLine": 320,
+        "endChar": 62
+      },
+      "revId": "a0852766f268e6ab3af903cb81028777cdc733f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
