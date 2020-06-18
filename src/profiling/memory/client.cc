@@ -17,6 +17,7 @@
 #include "src/profiling/memory/client.h"
 
 #include <inttypes.h>
+#include <sys/mman.h>
 #include <sys/prctl.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
@@ -250,7 +251,13 @@ Client::Client(base::UnixSocketRaw sock,
       sock_(std::move(sock)),
       main_thread_stack_base_(main_thread_stack_base),
       shmem_(std::move(shmem)),
-      pid_at_creation_(pid_at_creation) {}
+      pid_at_creation_(pid_at_creation),
+      vfork_sentinel_(
+          mmap(nullptr, 4096, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, 0, 0)) {
+  if (vfork_sentinel_ != MAP_FAILED) {
+    madvise(vfork_sentinel_, 4096, MADV_DONTFORK);
+  }
+}
 
 Client::~Client() {
   // This is work-around for code like the following:
@@ -275,6 +282,18 @@ const char* Client::GetStackBase() {
     return main_thread_stack_base_;
   }
   return GetThreadStackBase();
+}
+
+bool Client::IsVfork() {
+  unsigned char vec[1];
+  int r = mincore(vfork_sentinel_, 4096, vec);
+  if (r == 0) {
+    return true;
+  }
+  if (errno != ENOMEM) {
+    PERFETTO_PLOG("mincore");
+  }
+  return false;
 }
 
 // Best-effort detection of whether we're continuing work in a forked child of
