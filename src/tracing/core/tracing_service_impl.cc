@@ -92,7 +92,7 @@ constexpr int kDefaultWriteIntoFilePeriodMs = 5000;
 constexpr int kMaxConcurrentTracingSessions = 15;
 constexpr int kMaxConcurrentTracingSessionsPerUid = 5;
 constexpr int kMaxConcurrentTracingSessionsForStatsdUid = 10;
-constexpr int64_t kMinSecondsBetweenTracesGuardrail = 5 * 60;
+constexpr int64_t kMinSecondsBetweenTracesGuardrail = 5;
 
 constexpr uint32_t kMillisPerHour = 3600000;
 constexpr uint32_t kMaxTracingDurationMillis = 7 * 24 * kMillisPerHour;
