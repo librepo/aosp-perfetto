@@ -50,6 +50,39 @@ TEST(ClientTest, IsMainThread) {
   th.join();
 }
 
+// TSan replaces vfork with fork, so do not run the vfork detection tests.
+#if !defined(THREAD_SANITIZER)
+#define MAYBE_VforkSentinelTest VforkSentinelTest
+#else
+#define MAYBE_VforkSentinelTest DISABLED_VforkSentinelTest
+#endif
+
+TEST(MAYBE_VforkSentinelTest, Vfork) {
+  VforkSentinel vf;
+  pid_t pid = vfork();
+  if (pid == 0) {
+    _exit(vf.IsVfork());
+  }
+
+  int wstatus;
+  waitpid(pid, &wstatus, 0);
+  ASSERT_TRUE(WIFEXITED(wstatus));
+  ASSERT_TRUE(WEXITSTATUS(wstatus));
+}
+
+TEST(MAYBE_VforkSentinelTest, Fork) {
+  VforkSentinel vf;
+  pid_t pid = fork();
+  if (pid == 0) {
+    _exit(vf.IsVfork());
+  }
+
+  int wstatus;
+  waitpid(pid, &wstatus, 0);
+  ASSERT_TRUE(WIFEXITED(wstatus));
+  ASSERT_FALSE(WEXITSTATUS(wstatus));
+}
+
 }  // namespace
 }  // namespace profiling
 }  // namespace perfetto
