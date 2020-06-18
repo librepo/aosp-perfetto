@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5108467c_f5db95dc",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2bfa90e_e676bd80",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e24a9a53_6f7b400d",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95665b1d_78c7f4c5",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e24a9a53_6f7b400d",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "eac1a185_eb7d0fd9",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b26f4a_e7cda75e",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "927dfaa8_e3f9f5d7",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 9
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e5494a22_1371b958",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Added todo in gpu_event_parser",
+      "parentUuid": "927dfaa8_e3f9f5d7",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37afede9_cb7d84da",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 9
@@ -105,6 +201,30 @@
       "writtenOn": "2020-06-17T10:47:46Z",
       "side": 1,
       "message": "It looks like \"hw queues\" and \"render stages\" share the same data format here. Should we name this message something more generic?",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 43
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8298d32_2090948f",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Not sure what would be a better name for it.  The hw queue is really a track for render stages, so the name is not that far off.",
+      "parentUuid": "37afede9_cb7d84da",
       "range": {
         "startLine": 113,
         "startChar": 8,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d5c3a0b1_cf12c4ce",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Added TODO for category in gpu_event_parser.  The description is already being read.",
+      "parentUuid": "9087fde7_ad4d146c",
+      "range": {
+        "startLine": 116,
+        "startChar": 18,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aba524e9_967adcbb",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 9
@@ -151,6 +295,30 @@
       "writtenOn": "2020-06-17T10:47:46Z",
       "side": 1,
       "message": "is this only set for render stages but not hw queues?",
+      "range": {
+        "startLine": 123,
+        "startChar": 31,
+        "endLine": 123,
+        "endChar": 39
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42db35d_f77fef7d",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "It can be set for both.",
+      "parentUuid": "aba524e9_967adcbb",
       "range": {
         "startLine": 123,
         "startChar": 31,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "576299d3_b80c61cf",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea8a98a_a3784009",
+      "range": {
+        "startLine": 98,
+        "startChar": 50,
+        "endLine": 98,
+        "endChar": 51
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "754e35b5_8a7449b2",
         "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
         "patchSetId": 9
@@ -206,6 +398,30 @@
       "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef1b9355_a95b21e1",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754e35b5_8a7449b2",
+      "range": {
+        "startLine": 336,
+        "startChar": 12,
+        "endLine": 336,
+        "endChar": 19
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "b1dcc19c_f2691fc5",
+        "filename": "test/trace_processor/gpu_render_stages_interned_spec.textproto",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb11313e_2e9c66b4",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1921aebb_666a5939",
         "filename": "test/trace_processor/gpu_render_stages_interned_spec.textproto",
         "patchSetId": 9
@@ -269,6 +509,24 @@
       "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0cc5f2a_f7ad93ae",
+        "filename": "test/trace_processor/gpu_render_stages_interned_spec.textproto",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:46:50Z",
+      "side": 1,
+      "message": "Agreed. Done.",
+      "parentUuid": "1921aebb_666a5939",
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
