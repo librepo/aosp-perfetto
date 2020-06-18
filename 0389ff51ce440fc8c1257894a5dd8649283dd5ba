@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4696c8ea_bfc8cf34",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8ad1cc_856d14b8",
+      "range": {
+        "startLine": 300,
+        "startChar": 2,
+        "endLine": 300,
+        "endChar": 14
+      },
+      "revId": "0389ff51ce440fc8c1257894a5dd8649283dd5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "857163f5_089ac315",
         "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "0389ff51ce440fc8c1257894a5dd8649283dd5ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f61427_3d386baa",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857163f5_089ac315",
+      "range": {
+        "startLine": 304,
+        "startChar": 37,
+        "endLine": 304,
+        "endChar": 59
+      },
+      "revId": "0389ff51ce440fc8c1257894a5dd8649283dd5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b88916e4_6f2862dc",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65455ae2_24fedd8e",
+      "range": {
+        "startLine": 311,
+        "startChar": 15,
+        "endLine": 311,
+        "endChar": 24
+      },
+      "revId": "0389ff51ce440fc8c1257894a5dd8649283dd5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22013975_25b11ae9",
         "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "0389ff51ce440fc8c1257894a5dd8649283dd5ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647a81ac_eba19e55",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-18T01:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22013975_25b11ae9",
+      "range": {
+        "startLine": 315,
+        "startChar": 5,
+        "endLine": 316,
+        "endChar": 12
+      },
+      "revId": "0389ff51ce440fc8c1257894a5dd8649283dd5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
