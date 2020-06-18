@@ -107,6 +107,7 @@ class Client {
       PERFETTO_WARN_UNUSED_RESULT;
 
   bool IsPostFork();
+  bool IsVfork();
 
   // This is only valid for non-blocking sockets. This is when
   // client_config_.block_client is true.
@@ -134,6 +135,7 @@ class Client {
   const pid_t pid_at_creation_;
   bool detected_fork_ = false;
   bool postfork_return_value_ = false;
+  alignas(4096) char vfork_sentinel_[4096];
 };
 
 }  // namespace profiling
