@@ -17,6 +17,7 @@
 #include "src/profiling/memory/client.h"
 
 #include <inttypes.h>
+#include <sys/mman.h>
 #include <sys/prctl.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
@@ -238,6 +239,24 @@ std::shared_ptr<Client> Client::CreateAndHandshake(
                                       FindMainThreadStack());
 }
 
+VforkSentinel::VforkSentinel() {
+  if (madvise(mem_, 4096, MADV_DONTFORK) == -1) {
+    PERFETTO_PLOG("madvise");
+  }
+}
+
+bool VforkSentinel::IsVfork() {
+  unsigned char vec[1];
+  // Check if the memory of vfork_sentinel_ still exists. If we are in a vfork,
+  // it will. If we aren't, it won't because of the madvise(MADV_DONTFORK).
+  int r = mincore(mem_, 4096, vec);
+  if (r == 0)
+    return true;
+  if (errno != ENOMEM)
+    PERFETTO_PLOG("mincore");
+  return false;
+}
+
 Client::Client(base::UnixSocketRaw sock,
                ClientConfiguration client_config,
                SharedRingBuffer shmem,
@@ -301,7 +320,7 @@ bool Client::IsPostFork() {
       //         KCMP_VM, 0, 0),
       //  but that is not compiled into our kernels and disallowed by seccomp.
       if (!client_config_.disable_vfork_detection &&
-          syscall(__NR_gettid) != base::GetThreadId()) {
+          vfork_sentinel_.IsVfork()) {
         postfork_return_value_ = true;
         vfork_detected = " (vfork detected)";
       } else {

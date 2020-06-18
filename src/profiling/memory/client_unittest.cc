@@ -50,6 +50,32 @@ TEST(ClientTest, IsMainThread) {
   th.join();
 }
 
+TEST(VforkSentinelTest, Vfork) {
+  VforkSentinel vf;
+  pid_t pid = vfork();
+  if (pid == 0) {
+    _exit(vf.IsVfork());
+  }
+
+  int wstatus;
+  waitpid(pid, &wstatus, 0);
+  ASSERT_TRUE(WIFEXITED(wstatus));
+  ASSERT_TRUE(WEXITSTATUS(wstatus));
+}
+
+TEST(VforkSentinelTest, Fork) {
+  VforkSentinel vf;
+  pid_t pid = fork();
+  if (pid == 0) {
+    _exit(vf.IsVfork());
+  }
+
+  int wstatus;
+  waitpid(pid, &wstatus, 0);
+  ASSERT_TRUE(WIFEXITED(wstatus));
+  ASSERT_FALSE(WEXITSTATUS(wstatus));
+}
+
 }  // namespace
 }  // namespace profiling
 }  // namespace perfetto

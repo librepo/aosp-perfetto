@@ -39,6 +39,15 @@ const char* GetThreadStackBase();
 
 constexpr uint32_t kClientSockTimeoutMs = 1000;
 
+class VforkSentinel {
+ public:
+  VforkSentinel();
+  bool IsVfork();
+
+ private:
+  alignas(4096) char mem_[4096];
+};
+
 // Profiling client, used to sample and record the malloc/free family of calls,
 // and communicate the necessary state to a separate profiling daemon process.
 //
@@ -134,6 +143,7 @@ class Client {
   const pid_t pid_at_creation_;
   bool detected_fork_ = false;
   bool postfork_return_value_ = false;
+  VforkSentinel vfork_sentinel_;
 };
 
 }  // namespace profiling
