@@ -17,6 +17,7 @@
 #include "src/profiling/memory/client.h"
 
 #include <inttypes.h>
+#include <sys/mman.h>
 #include <sys/prctl.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
@@ -250,7 +251,13 @@ Client::Client(base::UnixSocketRaw sock,
       sock_(std::move(sock)),
       main_thread_stack_base_(main_thread_stack_base),
       shmem_(std::move(shmem)),
-      pid_at_creation_(pid_at_creation) {}
+      pid_at_creation_(pid_at_creation),
+      vfork_sentinel_(
+          mmap(nullptr, 4096, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, 0, 0)) {
+  if (vfork_sentinel_ != MAP_FAILED) {
+    madvise(vfork_sentinel_, 4096, MADV_DONTFORK);
+  }
+}
 
 Client::~Client() {
   // This is work-around for code like the following:
@@ -277,6 +284,18 @@ const char* Client::GetStackBase() {
   return GetThreadStackBase();
 }
 
+bool Client::IsVfork() {
+  unsigned char vec[1];
+  int r = mincore(vfork_sentinel_, 4096, vec);
+  if (r == 0) {
+    return true;
+  }
+  if (errno != ENOMEM) {
+    PERFETTO_PLOG("mincore");
+  }
+  return false;
+}
+
 // Best-effort detection of whether we're continuing work in a forked child of
 // the profiled process, in which case we want to stop. Note that due to
 // malloc_hooks.cc's atfork handler, the proper fork calls should leak the child
@@ -300,8 +319,7 @@ bool Client::IsPostFork() {
       // syscall(__NR_kcmp, syscall(__NR_getpid), pid_at_creation_,
       //         KCMP_VM, 0, 0),
       //  but that is not compiled into our kernels and disallowed by seccomp.
-      if (!client_config_.disable_vfork_detection &&
-          syscall(__NR_gettid) != base::GetThreadId()) {
+      if (!client_config_.disable_vfork_detection && IsVfork()) {
         postfork_return_value_ = true;
         vfork_detected = " (vfork detected)";
       } else {
