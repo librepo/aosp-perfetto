@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17b48eb2_b56e7ac5",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-18T11:46:03Z",
+      "side": 1,
+      "message": "I don\u0027t think this special case is needed. The code below should just do the right thing and this just makes it so you have to test a special case.",
+      "range": {
+        "startLine": 303,
+        "startChar": 30,
+        "endLine": 307,
+        "endChar": 5
+      },
+      "revId": "a0852766f268e6ab3af903cb81028777cdc733f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fa0f21_1e586a1b",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-18T11:46:03Z",
+      "side": 1,
+      "message": "Doesn\u0027t this mean index 0 \u003d\u003d bit_index 1? Shouldn\u0027t this happen at the end of the loop?",
+      "range": {
+        "startLine": 309,
+        "startChar": 8,
+        "endLine": 309,
+        "endChar": 17
+      },
+      "revId": "a0852766f268e6ab3af903cb81028777cdc733f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa1ad37_44b59de1",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-18T11:46:03Z",
+      "side": 1,
+      "message": "This feels too complicated to understand at a glance. Can\u0027t we just divide by 64 add one and then multiply by 64? Seems a lot simpler.",
+      "range": {
+        "startLine": 318,
+        "startChar": 5,
+        "endLine": 320,
+        "endChar": 62
+      },
+      "revId": "a0852766f268e6ab3af903cb81028777cdc733f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
