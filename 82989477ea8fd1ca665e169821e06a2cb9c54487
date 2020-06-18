@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "6d4c4da7_31010144",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-18T09:46:49Z",
+      "side": 1,
+      "message": "Alright, I lack the domain knowledge to suggest anything else 😊",
+      "parentUuid": "e8298d32_2090948f",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 43
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9087fde7_ad4d146c",
         "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "patchSetId": 9
@@ -328,6 +352,30 @@
       "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0242b972_9a4e7545",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-18T09:46:49Z",
+      "side": 1,
+      "message": "Ack 😊",
+      "parentUuid": "f42db35d_f77fef7d",
+      "range": {
+        "startLine": 123,
+        "startChar": 31,
+        "endLine": 123,
+        "endChar": 39
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -445,6 +493,30 @@
       "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ba8d9da_47ca360d",
+        "filename": "test/trace_processor/gpu_render_stages_interned_spec.textproto",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-18T09:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "651b298e_fbe6e014",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "82989477ea8fd1ca665e169821e06a2cb9c54487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
