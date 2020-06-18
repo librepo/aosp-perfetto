@@ -383,6 +383,7 @@ perfetto_unittest_source_set("unittests") {
     "db:unittests",
     "importers:common",
     "importers:unittests",
+    "rpc:unittests",
     "storage",
     "tables:unittests",
     "types",
