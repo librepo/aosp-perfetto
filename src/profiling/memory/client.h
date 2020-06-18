@@ -39,6 +39,20 @@ const char* GetThreadStackBase();
 
 constexpr uint32_t kClientSockTimeoutMs = 1000;
 
+class VforkSentinel {
+ public:
+  VforkSentinel();
+  bool IsVfork();
+
+  VforkSentinel(const VforkSentinel&) = delete;
+  VforkSentinel& operator=(const VforkSentinel&) = delete;
+  VforkSentinel(VforkSentinel&&) = delete;
+  VforkSentinel& operator=(VforkSentinel&&) = delete;
+
+ private:
+  alignas(4096) char mem_[4096];
+};
+
 // Profiling client, used to sample and record the malloc/free family of calls,
 // and communicate the necessary state to a separate profiling daemon process.
 //
@@ -98,6 +112,11 @@ class Client {
 
   ClientConfiguration client_config_for_testing() { return client_config_; }
 
+  Client(const Client&) = delete;
+  Client& operator=(const Client&) = delete;
+  Client(Client&&) = delete;
+  Client& operator=(Client&&) = delete;
+
  private:
   const char* GetStackBase();
   // Flush the contents of free_batch_. Must hold free_batch_lock_.
@@ -134,6 +153,7 @@ class Client {
   const pid_t pid_at_creation_;
   bool detected_fork_ = false;
   bool postfork_return_value_ = false;
+  VforkSentinel vfork_sentinel_;
 };
 
 }  // namespace profiling
