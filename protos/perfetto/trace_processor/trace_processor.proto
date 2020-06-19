@@ -74,6 +74,31 @@ message RawQueryResult {
   optional uint64 execution_time_ns = 5;
 }
 
+
+// New
+message StreamingQueryResult {
+  repeated string column_names = 1;
+  optional string error = 2;
+
+  message CellsBatch {
+    enum CellType {
+      CELL_INVALID = 0;
+      CELL_NULL = 1;
+      CELL_VARINT = 2;
+      CELL_FLOAT64 = 4;
+      CELL_STRING  = 5;
+      CELL_BLOB = 6;
+    }
+    repeated CellType cells = 1 [packed = true];
+    optional string string_cells = 2;  // \0-concatenated.
+    repeated int32 varint_cells = 3 [packed = true];
+    repeated fixed64 float64_cells = 4 [packed = true];
+    repeated bytes blob_cells = 5;
+    optional bool is_last_batch = 6;
+  }
+  repeated CellsBatch batch = 3;
+}
+
 // Input for the /status endpoint.
 message StatusArgs {}
 
