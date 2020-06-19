@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a091f4_333ca2fd",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-19T11:21:33Z",
+      "side": 1,
+      "message": "nit (here and all below): you can rely on implicit conversion to stringview here and omit the constructor.",
+      "range": {
+        "startLine": 987,
+        "startChar": 55,
+        "endLine": 987,
+        "endChar": 65
+      },
+      "revId": "69c81ab65ca93f06a1ddea53acb2affaf337c0d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f722e980_08503908",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-19T11:21:33Z",
+      "side": 1,
+      "message": "I\u0027d make sure that we don\u0027t go out of bounds silently here. I\u0027d add an if condition and a stat to track this or an if condition, dcheck and early return or a check - pick whichever based on how unlikely you think this situation is.",
+      "range": {
+        "startLine": 1027,
+        "startChar": 32,
+        "endLine": 1027,
+        "endChar": 44
+      },
+      "revId": "69c81ab65ca93f06a1ddea53acb2affaf337c0d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
