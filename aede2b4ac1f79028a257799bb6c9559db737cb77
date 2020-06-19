@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a308099_95b57451",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-19T12:02:46Z",
+      "side": 1,
+      "message": "nit: I think these are unnecessary, I don\u0027t think we every reuse the underlying object, this is just a hook to clear up resources that won\u0027t be collected by the garbage collector (sqlite views we created etc)",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "aede2b4ac1f79028a257799bb6c9559db737cb77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
