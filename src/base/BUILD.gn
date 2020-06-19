@@ -26,6 +26,7 @@ source_set("base") {
     "../../include/perfetto/ext/base",
   ]
   sources = [
+    "byte_vector.cc",
     "file_utils.cc",
     "logging.cc",
     "metatrace.cc",
@@ -117,6 +118,7 @@ perfetto_unittest_source_set("unittests") {
   ]
 
   sources = [
+    "byte_vector_unittest.cc",
     "circular_queue_unittest.cc",
     "flat_set_unittest.cc",
     "no_destructor_unittest.cc",
