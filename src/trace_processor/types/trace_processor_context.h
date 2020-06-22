@@ -22,6 +22,7 @@
 
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/types/destructible.h"
+#include "protos/perfetto/common/descriptor.gen.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -107,6 +108,8 @@ class TraceProcessorContext {
   std::vector<ProtoImporterModule*> modules_by_field;
   std::vector<std::unique_ptr<ProtoImporterModule>> modules;
   FtraceModule* ftrace_module = nullptr;
+
+  std::vector<perfetto::protos::gen::FieldDescriptorProto> field_descriptors;
 };
 
 }  // namespace trace_processor

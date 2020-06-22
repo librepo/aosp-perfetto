@@ -43,6 +43,8 @@
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "protos/perfetto/trace/args_descriptor.pbzero.h"
+#include "protos/perfetto/common/descriptor.pb.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -217,6 +219,13 @@ util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
   if (decoder.has_clock_snapshot()) {
     return ParseClockSnapshot(decoder.clock_snapshot(),
                               decoder.trusted_packet_sequence_id());
+  }
+
+  if (decoder.has_args_descriptor()) {
+    auto descriptor = decoder.args_descriptor();
+    protos::pbzero::ArgsDescriptor::Decoder args_decoder(descriptor.data, descriptor.size);
+
+    perfetto::protos::FieldDescriptorProto field;
   }
 
   if (decoder.sequence_flags() &
