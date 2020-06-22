@@ -30,6 +30,7 @@ void ByteVector::ResizeSlowpath(uint32_t new_size) {
   static constexpr size_t kGrowth = 16384;
   static_assert((kGrowth & (kGrowth - 1)) == 0, "must be a power of 2");
   uint32_t old_capacity = capacity_;
+  // TODO force new address on debug builds to shake bugs.
   capacity_ = (new_size + kGrowth) & ~(kGrowth - 1);
   PERFETTO_CHECK(capacity_ >= new_size && capacity_ >= old_capacity);
   size_ = new_size;

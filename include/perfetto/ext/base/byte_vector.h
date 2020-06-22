@@ -87,6 +87,10 @@ class ByteVector {
     ResizeSlowpath(new_size);
   }
 
+  void clear() {
+    size_ = 0;
+  }
+
   void push_back(value_type v) {
     const auto old_size = size_;
     resize(size_ + 1);
@@ -111,6 +115,23 @@ class ByteVector {
 
   const value_type& operator[](size_t i) const {
     return const_cast<ByteVector&>(*this)[i];
+  }
+
+  // Expands the vector by adding extra |extra_size| bytes. Returns the pointer
+  // to the beginning of the newly appended area. This is to allow:
+  // memcpy(buffer.GrowBy(src.size()), src.data(), src.size());
+  uint8_t* GrowBy(size_t extra_size) {
+    const uint32_t old_size = size_;
+    resize(old_size + static_cast<uint32_t>(extra_size));
+    return &buf_[old_size];
+  }
+
+  void ShrinkToPtr(uint8_t* wptr) {
+    PERFETTO_DCHECK(wptr >= begin() && wptr <= end());
+    const uint32_t new_size = static_cast<uint32_t>(wptr - buf_);
+    resize(new_size);
+    // No re-allocation can happen when shrinking.
+    PERFETTO_DCHECK(wptr == &buf_[new_size]);
   }
 
   void ResizeSlowpath(uint32_t new_size);
