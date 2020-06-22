@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72df05ee_4449dd71",
+        "filename": "test/trace_processor/heap_graph_duplicate.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-06-22T16:09:50Z",
+      "side": 1,
+      "message": "could we make this more minimal (obj id 0x01 twice, one single object)",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "76fed131c9f70d42049d1eee8b5209fdf91e07a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee1a7b02_77c0f728",
+        "filename": "test/trace_processor/heap_graph_duplicate.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-06-22T16:09:50Z",
+      "side": 1,
+      "message": "I think this is not relevant to the test, let\u0027s remove?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 8
+      },
+      "revId": "76fed131c9f70d42049d1eee8b5209fdf91e07a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
