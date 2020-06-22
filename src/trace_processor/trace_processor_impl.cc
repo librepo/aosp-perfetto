@@ -295,6 +295,19 @@ void CreateJsonExportFunction(TraceStorage* ts, sqlite3* db) {
   }
 }
 
+void IsWindow(sqlite3_context* ctx, int, sqlite3_value**) {
+  sqlite3_result_int(ctx, false);
+}
+
+void CreateIsWindowFunction(sqlite3* db) {
+  auto ret = sqlite3_create_function_v2(db, "IS_WINDOW", -1, SQLITE_UTF8,
+                                        nullptr, IsWindow, nullptr, nullptr,
+                                        sqlite_utils::kSqliteStatic);
+  if (ret) {
+    PERFETTO_ELOG("Error initializing IS_WINDOW");
+  }
+}
+
 void Hash(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   base::Hash hash;
   for (int i = 0; i < argc; ++i) {
@@ -550,6 +563,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   CreateHashFunction(db);
   CreateDemangledNameFunction(db);
   CreateLastNonNullFunction(db);
+  CreateIsWindowFunction(db);
   CreateExtractArgFunction(context_.storage.get(), db);
 
   SetupMetrics(this, *db_, &sql_metrics_);
