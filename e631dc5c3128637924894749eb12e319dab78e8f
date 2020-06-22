@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321086da_a931202c",
+        "filename": "include/perfetto/ext/base/byte_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-22T12:19:23Z",
+      "side": 1,
+      "message": "Self-move assignment is invalid:\n\nhttps://isocpp.org/wiki/faq/assignment-operators#self-assignment-why",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "e631dc5c3128637924894749eb12e319dab78e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52019af7_e7dd0c45",
+        "filename": "include/perfetto/ext/base/byte_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-22T12:19:23Z",
+      "side": 1,
+      "message": "I feel like this is a very premature optimization that could end up biting us through some templates / macros ending up doing a self-assignment without us realising.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "e631dc5c3128637924894749eb12e319dab78e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
