@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d5d08e5_deaf4df3",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1489981
+      },
+      "writtenOn": "2020-06-22T21:06:33Z",
+      "side": 1,
+      "message": "This is worth clarifying for GL. For OpenGL, the ID is common to the set of submissions to HW that are triggered by the driver in correlation to an API submission(glFlush, glFinish, eglSwapBuffers) event.",
+      "revId": "d965eaf81326ab29dd5de7695ae369d5b65ce418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
