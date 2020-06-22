@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18078da5_125b0adc",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-22T08:42:04Z",
+      "side": 1,
+      "message": "just realized that might be worth specifying this explicitly in your ebuild.\nI know that some people who use ARM-linux are building perfetto targeting linux+arm (See lines above). They don\u0027t seem to care about linux+arm(32) right now, but I feel we might get to a point where different groups of people want arm+linux with a different ABI.\nI\u0027m fine with this change, but I\u0027d list it in your ebuild explicitly so that if somebody changes this again we don\u0027t end up breaking the CROS build",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
