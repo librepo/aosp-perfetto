@@ -22,6 +22,30 @@
       "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fcded01_c857e9d5",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1556756
+      },
+      "writtenOn": "2020-06-22T10:12:27Z",
+      "side": 1,
+      "message": "target_os \u003d\u003d \"linux\" \u0026\u0026 target_cpu \u003d\u003d \"arm\"\n\nShould result in `arm-linux-gnu`\n\n`armv7a-cros-linux-gnueabihf` conflates a few things:\n\n- It is armv7a not just arm\n- It is for ChromeOS not just linux\n- It is hard float not just arm\n\nI would expect this to be:\n\n    target_os \u003d\u003d \"cros\" \u0026\u0026 target_cpu \u003d\u003d \"armv7hf\"\n\nThis seems more of a fit for overriding the `target_triplet` for your specific use case:\n\n    target_os \u003d \"linux\"\n    target_cpu \u003d \"arm\"\n    target_triplet \u003d \"armv7a-cros-linux-gnueabihf\"",
+      "parentUuid": "18078da5_125b0adc",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
