@@ -72,9 +72,6 @@ TEST_F(SpanJoinOperatorTableTest, JoinTwoSpanTables) {
       "dur BIG INT, "
       "cpu UNSIGNED INT"
       ");");
-  RunStatement(
-      "CREATE VIRTUAL TABLE sp USING span_join(f PARTITIONED cpu, "
-      "s PARTITIONED cpu);");
 
   RunStatement("INSERT INTO f VALUES(100, 10, 5);");
   RunStatement("INSERT INTO f VALUES(110, 50, 5);");
@@ -86,6 +83,9 @@ TEST_F(SpanJoinOperatorTableTest, JoinTwoSpanTables) {
   RunStatement("INSERT INTO s VALUES(110, 50, 2);");
   RunStatement("INSERT INTO s VALUES(160, 100, 2);");
 
+  RunStatement(
+      "CREATE VIRTUAL TABLE sp USING span_join(f PARTITIONED cpu, "
+      "s PARTITIONED cpu);");
   PrepareValidStatement("SELECT * FROM sp");
 
   ASSERT_EQ(sqlite3_step(stmt_.get()), SQLITE_ROW);
@@ -134,9 +134,6 @@ TEST_F(SpanJoinOperatorTableTest, NullPartitionKey) {
       "dur BIG INT, "
       "cpu UNSIGNED INT"
       ");");
-  RunStatement(
-      "CREATE VIRTUAL TABLE sp USING span_join(f PARTITIONED cpu, "
-      "s PARTITIONED cpu);");
 
   RunStatement("INSERT INTO f VALUES(30, 20, NULL);");
   RunStatement("INSERT INTO f VALUES(100, 10, 5);");
@@ -150,6 +147,9 @@ TEST_F(SpanJoinOperatorTableTest, NullPartitionKey) {
   RunStatement("INSERT INTO s VALUES(110, 50, 2);");
   RunStatement("INSERT INTO s VALUES(160, 100, 2);");
 
+  RunStatement(
+      "CREATE VIRTUAL TABLE sp USING span_join(f PARTITIONED cpu, "
+      "s PARTITIONED cpu);");
   PrepareValidStatement("SELECT * FROM sp");
 
   ASSERT_EQ(sqlite3_step(stmt_.get()), SQLITE_ROW);
@@ -198,8 +198,6 @@ TEST_F(SpanJoinOperatorTableTest, MixedPartitioning) {
       "dur BIG INT, "
       "s_val BIG INT"
       ");");
-  RunStatement(
-      "CREATE VIRTUAL TABLE sp USING span_join(f PARTITIONED upid, s);");
 
   RunStatement("INSERT INTO f VALUES(30, 20, NULL);");
   RunStatement("INSERT INTO f VALUES(100, 10, 5);");
@@ -213,6 +211,8 @@ TEST_F(SpanJoinOperatorTableTest, MixedPartitioning) {
   RunStatement("INSERT INTO s VALUES(110, 60, 33333);");
   RunStatement("INSERT INTO s VALUES(320, 10, 44444);");
 
+  RunStatement(
+      "CREATE VIRTUAL TABLE sp USING span_join(f PARTITIONED upid, s);");
   PrepareValidStatement("SELECT * FROM sp");
   AssertNextRow({120, 50, 2, 33333});
   AssertNextRow({320, 10, 2, 44444});
@@ -236,7 +236,6 @@ TEST_F(SpanJoinOperatorTableTest, NoPartitioning) {
       "dur BIG INT, "
       "s_val BIG INT"
       ");");
-  RunStatement("CREATE VIRTUAL TABLE sp USING span_join(f, s);");
 
   RunStatement("INSERT INTO f VALUES(100, 10, 44444);");
   RunStatement("INSERT INTO f VALUES(110, 50, 55555);");
@@ -246,6 +245,7 @@ TEST_F(SpanJoinOperatorTableTest, NoPartitioning) {
   RunStatement("INSERT INTO s VALUES(105, 5, 22222);");
   RunStatement("INSERT INTO s VALUES(110, 60, 33333);");
 
+  RunStatement("CREATE VIRTUAL TABLE sp USING span_join(f, s);");
   PrepareValidStatement("SELECT * FROM sp");
   AssertNextRow({100, 5, 44444, 11111});
   AssertNextRow({105, 5, 44444, 22222});
