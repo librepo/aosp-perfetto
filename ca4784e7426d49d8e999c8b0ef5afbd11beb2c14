@@ -70,6 +70,30 @@
       "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18b8b49_b413b936",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-06-22T11:56:25Z",
+      "side": 1,
+      "message": "That sounds good. I\u0027ll move the triplet to the build. Thanks for the suggestion.",
+      "parentUuid": "254d845b_b70b115d",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
