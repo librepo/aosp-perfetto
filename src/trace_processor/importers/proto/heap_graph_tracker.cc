@@ -573,6 +573,12 @@ void FindPathFromRoot(const TraceStorage& storage,
     PathFromRoot::Node* output_tree_node = &path->nodes[path_id];
 
     if (i == 0) {
+      bool visited = path->visited.count(n);
+      if (visited) {
+        stack.pop_back();
+        continue;
+      }
+      path->visited.emplace(n);
       // This is the first time we are looking at this node, so add its
       // size to the relevant node in the resulting tree.
       output_tree_node->size +=
@@ -600,10 +606,7 @@ void FindPathFromRoot(const TraceStorage& storage,
       PERFETTO_CHECK(n_distance >= 0);
       PERFETTO_CHECK(child_distance >= 0);
 
-      bool visited = path->visited.count(child);
-
-      if (child_distance == n_distance + 1 && !visited) {
-        path->visited.emplace(child);
+      if (child_distance == n_distance + 1) {
         stack.emplace_back(StackElem{child, path_id, 0, depth + 1, {}});
       }
     } else {
