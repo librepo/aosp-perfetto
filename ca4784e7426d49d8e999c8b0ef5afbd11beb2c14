@@ -46,6 +46,30 @@
       "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254d845b_b70b115d",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-22T11:47:59Z",
+      "side": 1,
+      "message": "Oh good points, I didn\u0027t realize about the HF part either.\nchinglinyu can we move the triplet to the CrOS ebuild file (and keep the ../ fixes here?)",
+      "parentUuid": "0fcded01_c857e9d5",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
