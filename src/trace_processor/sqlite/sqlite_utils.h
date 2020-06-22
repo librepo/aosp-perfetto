@@ -459,6 +459,65 @@ inline std::vector<SqliteTable::Column> GetColumnsForTable(
   return columns;
 }
 
+inline util::Status QueryMaybeValue(sqlite3* db,
+                                    const std::string& sql,
+                                    const char* query_name,
+                                    std::function<void(sqlite3_stmt*)> fn) {
+  int n = static_cast<int>(sql.size());
+
+  ScopedStmt stmt;
+  {
+    sqlite3_stmt* raw_stmt = nullptr;
+    int err = sqlite3_prepare_v2(db, sql.c_str(), n, &raw_stmt, nullptr);
+    stmt.reset(raw_stmt);
+    if (err != SQLITE_OK)
+      return util::ErrStatus("%s", sqlite3_errmsg(db));
+  }
+
+  if (sqlite3_column_count(*stmt) != 1)
+    return util::ErrStatus("Unexpected column count for %s", query_name);
+
+  std::vector<SqliteTable::Column> columns;
+  int err = sqlite3_step(*stmt);
+  if (err == SQLITE_DONE)
+    return util::OkStatus();
+
+  if (err != SQLITE_ROW)
+    return util::ErrStatus("%s", sqlite3_errmsg(db));
+
+  fn(*stmt);
+
+  PERFETTO_ELOG("%s", sql.c_str());
+  err = sqlite3_step(*stmt);
+  if (err == SQLITE_ROW)
+    return util::ErrStatus("Multiple rows returned for %s", query_name);
+  if (err != SQLITE_DONE)
+    return util::ErrStatus("%s", sqlite3_errmsg(db));
+
+  return util::OkStatus();
+}
+
+inline util::Status IsWindowTable(sqlite3* db,
+                                  const std::string& table_name,
+                                  bool* is_window) {
+  *is_window = false;
+  return QueryMaybeValue(db,
+                         "SELECT is_window(ts) FROM " + table_name + " LIMIT 1",
+                         "IS_WINDOW", [&is_window](sqlite3_stmt* stmt) {
+                           *is_window = sqlite3_column_int(stmt, 0);
+                         });
+}
+
+inline util::Status GetMaxDur(sqlite3* db,
+                              const std::string& table_name,
+                              int64_t* max_dur) {
+  *max_dur = std::numeric_limits<int64_t>::max();
+  return QueryMaybeValue(db, "SELECT MAX(dur) FROM " + table_name, "MAX_DUR",
+                         [&max_dur](sqlite3_stmt* stmt) {
+                           *max_dur = sqlite3_column_int(stmt, 0);
+                         });
+}
+
 template <typename T>
 int CompareValuesAsc(const T& f, const T& s) {
   return f < s ? -1 : (f > s ? 1 : 0);
