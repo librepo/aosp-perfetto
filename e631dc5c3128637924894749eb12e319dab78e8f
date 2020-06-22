@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7928052c_54694177",
+        "filename": "include/perfetto/ext/base/byte_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-06-22T19:39:10Z",
+      "side": 1,
+      "message": "nit: not sure how durable these links are. Good to have in the CL description, but maybe not checked in.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "e631dc5c3128637924894749eb12e319dab78e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "321086da_a931202c",
         "filename": "include/perfetto/ext/base/byte_vector.h",
         "patchSetId": 1
