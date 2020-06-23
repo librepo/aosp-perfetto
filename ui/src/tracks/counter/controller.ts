@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {iter, NUM, slowlyCountRows} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {LIMIT} from '../../common/track_data';
-
 import {
   TrackController,
   trackControllerRegistry
@@ -128,7 +128,7 @@ class CounterTrackController extends TrackController<Config, Data> {
 
     const rawResult = await this.query(query);
 
-    const numRows = +rawResult.numRecords;
+    const numRows = slowlyCountRows(rawResult);
 
     const data: Data = {
       start,
@@ -143,14 +143,11 @@ class CounterTrackController extends TrackController<Config, Data> {
       ids: new Float64Array(numRows),
     };
 
-    const cols = rawResult.columns;
-    for (let row = 0; row < numRows; row++) {
-      const startSec = fromNs(+cols[0].longValues![row]);
-      const value = +cols[1].doubleValues![row];
-      const id = +cols[2].longValues![row];
-      data.timestamps[row] = startSec;
-      data.values[row] = value;
-      data.ids[row] = id;
+    const it = iter({'ts': NUM, 'value': NUM, 'id': NUM}, rawResult);
+    for (let i = 0; it.valid(); ++i, it.next()) {
+      data.timestamps[i] = fromNs(it.row.ts);
+      data.values[i] = it.row.value;
+      data.ids[i] = it.row.id;
     }
 
     return data;
