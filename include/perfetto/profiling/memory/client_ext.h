@@ -20,10 +20,19 @@
 #include <inttypes.h>
 #include <stdlib.h>
 
+#define HEAPPROFD_HEAP_NAME_SZ 32
+
+struct HeapprofdHeapInfo {
+  char heap_name[HEAPPROFD_HEAP_NAME_SZ];
+  // Gets called when heap profiling gets enabled or disabled.
+  void (*callback)(bool /* enabled */);
+};
+
 extern "C" bool heapprofd_init_session(void* (*malloc_fn)(size_t),
                                        void (*free_fn)(void*));
 
-extern "C" uint32_t heapprofd_register_heap(const char* heap_name);
+extern "C" uint32_t heapprofd_register_heap(const HeapprofdHeapInfo* heap_info,
+                                            size_t n);
 
 extern "C" bool heapprofd_report_allocation(uint32_t heap_id,
                                             uint64_t id,
