@@ -278,6 +278,7 @@ filegroup(
 filegroup(
     name = "include_perfetto_ext_base_base",
     srcs = [
+        "include/perfetto/ext/base/byte_vector.h",
         "include/perfetto/ext/base/circular_queue.h",
         "include/perfetto/ext/base/container_annotations.h",
         "include/perfetto/ext/base/event_fd.h",
@@ -535,6 +536,7 @@ filegroup(
 filegroup(
     name = "src_base_base",
     srcs = [
+        "src/base/byte_vector.cc",
         "src/base/event_fd.cc",
         "src/base/file_utils.cc",
         "src/base/logging.cc",

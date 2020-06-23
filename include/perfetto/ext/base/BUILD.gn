@@ -16,6 +16,7 @@ import("../../../../gn/perfetto.gni")
 
 source_set("base") {
   sources = [
+    "byte_vector.h",
     "circular_queue.h",
     "container_annotations.h",
     "event_fd.h",
