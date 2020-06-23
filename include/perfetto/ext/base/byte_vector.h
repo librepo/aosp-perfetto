@@ -80,11 +80,23 @@ class ByteVector {
 
   void resize(size_t new_size_s) {
     const uint32_t new_size = static_cast<uint32_t>(new_size_s);
-    if (PERFETTO_LIKELY(new_size <= capacity_)) {
+
+// This forces a new allocation with a new pointer in debug builds. This is used
+// to debunk bugs due to retaining pointers across resize().
+#if PERFETTO_DCHECK_IS_ON()
+  bool force_realloc = new_size > size_;
+#else
+  static constexpr bool force_realloc = false
+#endif
+    if (PERFETTO_LIKELY(new_size <= capacity_ && !force_realloc)) {
       size_ = new_size;
       return;
     }
     ResizeSlowpath(new_size);
+  }
+
+  void clear() {
+    size_ = 0;
   }
 
   void push_back(value_type v) {
@@ -111,6 +123,28 @@ class ByteVector {
 
   const value_type& operator[](size_t i) const {
     return const_cast<ByteVector&>(*this)[i];
+  }
+
+  // Expands the vector by adding extra |extra_size| bytes. Returns the pointer
+  // to the beginning of the newly appended area. This is to allow:
+  // memcpy(buffer.GrowBy(src.size()), src.data(), src.size());
+  uint8_t* GrowBy(size_t extra_size) {
+    const uint32_t old_size = size_;
+    resize(old_size + static_cast<uint32_t>(extra_size));
+    return &buf_[old_size];
+  }
+
+  void ShrinkToPtr(uint8_t* wptr) {
+    PERFETTO_DCHECK(wptr >= begin() && wptr <= end());
+    const uint32_t new_size = static_cast<uint32_t>(wptr - buf_);
+    resize(new_size);
+    // No re-allocation can happen when shrinking.
+    PERFETTO_DCHECK(wptr == &buf_[new_size]);
+  }
+
+  void Append(const void* data, size_t size) {
+    uint8_t* wptr = GrowBy(size);
+    memcpy(wptr, data, size);
   }
 
   void ResizeSlowpath(uint32_t new_size);
