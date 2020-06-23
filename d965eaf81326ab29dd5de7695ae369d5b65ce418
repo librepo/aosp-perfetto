@@ -16,6 +16,24 @@
       "revId": "d965eaf81326ab29dd5de7695ae369d5b65ce418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "622f2ff1_c593c212",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2020-06-23T18:05:52Z",
+      "side": 1,
+      "message": "I am having a bit of trouble understanding your wording.  Can you take a look if the new comment means the same as what you mean?",
+      "parentUuid": "1d5d08e5_deaf4df3",
+      "revId": "d965eaf81326ab29dd5de7695ae369d5b65ce418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
