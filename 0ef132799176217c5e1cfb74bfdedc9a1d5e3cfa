@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2933450_53867fb2",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-23T18:23:54Z",
+      "side": 1,
+      "message": "nit: PERFETTO_DFATAL I is cleaner I think.",
+      "range": {
+        "startLine": 1023,
+        "startChar": 33,
+        "endLine": 1024,
+        "endChar": 46
+      },
+      "revId": "0ef132799176217c5e1cfb74bfdedc9a1d5e3cfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
