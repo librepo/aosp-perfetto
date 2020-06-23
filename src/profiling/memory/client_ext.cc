@@ -79,6 +79,20 @@ std::shared_ptr<perfetto::profiling::Client>* GetClientLocked() {
       &g_client_arr);
 }
 
+constexpr auto kMinHeapId = 1;
+
+struct HeapprofdHeapInfoInternal {
+  HeapprofdHeapInfo info;
+  bool ready;
+  bool enabled;
+};
+
+HeapprofdHeapInfoInternal g_heaps[256];
+
+HeapprofdHeapInfoInternal& GetHeap(uint32_t id) {
+  return g_heaps[id - kMinHeapId];
+}
+
 // Protects g_client, and serves as an external lock for sampling decisions (see
 // perfetto::profiling::Sampler).
 //
@@ -87,7 +101,7 @@ std::shared_ptr<perfetto::profiling::Client>* GetClientLocked() {
 // (technically a use-after-destruct scenario).
 std::atomic<bool> g_client_lock{false};
 
-std::atomic<uint32_t> g_next_heap_id{1};
+std::atomic<uint32_t> g_next_heap_id{kMinHeapId};
 
 constexpr char kHeapprofdBinPath[] = "/system/bin/heapprofd";
 
@@ -283,6 +297,14 @@ void ShutdownLazy() {
   if (!*GetClientLocked())  // other invocation already initiated shutdown
     return;
 
+  for (size_t i = kMinHeapId; i < g_next_heap_id.load(); ++i) {
+    HeapprofdHeapInfoInternal& heap = GetHeap(i);
+    if (!heap.ready)
+      continue;
+    heap.enabled = false;
+    if (heap.info.callback)
+      heap.info.callback(false);
+  }
   // Clear primary shared pointer, such that later hook invocations become nops.
   GetClientLocked()->reset();
 
@@ -340,12 +362,23 @@ void AtForkChild() {
 
 // TODO(fmayer): Keep track of the heap names.
 __attribute__((visibility("default"))) uint32_t heapprofd_register_heap(
-    const char*) {
-  return g_next_heap_id.fetch_add(1);
+    const HeapprofdHeapInfo* info,
+    size_t n) {
+  if (n > sizeof(HeapprofdHeapInfo)) {
+    return 0;
+  }
+  uint32_t next_id = g_next_heap_id.fetch_add(1);
+  HeapprofdHeapInfoInternal& heap = GetHeap(next_id);
+  memcpy(&heap.info, info, n);
+  heap.ready = true;
+  return next_id;
 }
 
 __attribute__((visibility("default"))) bool
 heapprofd_report_allocation(uint32_t heap_id, uint64_t id, uint64_t size) {
+  if (!GetHeap(heap_id).enabled) {
+    return false;
+  }
   size_t sampled_alloc_sz = 0;
   std::shared_ptr<perfetto::profiling::Client> client;
   {
@@ -373,6 +406,9 @@ heapprofd_report_allocation(uint32_t heap_id, uint64_t id, uint64_t size) {
 __attribute__((visibility("default"))) void heapprofd_report_free(
     uint32_t heap_id,
     uint64_t id) {
+  if (!GetHeap(heap_id).enabled) {
+    return;
+  }
   std::shared_ptr<perfetto::profiling::Client> client;
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
@@ -439,6 +475,26 @@ __attribute__((visibility("default"))) bool heapprofd_init_session(
     PERFETTO_LOG("%s: heapprofd_client not initialized, not installing hooks.",
                  getprogname());
     return false;
+  }
+  const perfetto::profiling::ClientConfiguration& cli_config =
+      client->client_config();
+  for (size_t i = 0; i < cli_config.no_heaps; ++i) {
+    for (size_t j = kMinHeapId; j < g_next_heap_id.load(); ++j) {
+      HeapprofdHeapInfoInternal& heap = GetHeap(j);
+      if (!heap.ready)
+        continue;
+
+      static_assert(sizeof(g_heaps[0].info.heap_name) == HEAPPROFD_HEAP_NAME_SZ,
+                    "correct heap name size");
+      static_assert(sizeof(cli_config.heaps[0]) == HEAPPROFD_HEAP_NAME_SZ,
+                    "correct heap name size");
+      if (strncmp(&cli_config.heaps[i][0], &heap.info.heap_name[0],
+                  HEAPPROFD_HEAP_NAME_SZ) == 0) {
+        heap.enabled = true;
+        if (heap.info.callback)
+          heap.info.callback(true);
+      }
+    }
   }
   PERFETTO_LOG("%s: heapprofd_client initialized.", getprogname());
   {
