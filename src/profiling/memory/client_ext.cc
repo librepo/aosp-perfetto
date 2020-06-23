@@ -61,13 +61,9 @@ namespace {
 // constructed with an allocator that uses the unhooked malloc & free functions.
 // See UnhookedAllocator.
 //
-// NoDestructor<> wrapper is used to avoid destructing the shared_ptr at program
-// exit. The rationale is:
-// * Avoiding the atexit destructor racing against other threads that are
-//   possibly running within the hooks.
-// * Making sure that atexit handlers running after this global's destructor
-//   can still safely enter the hooks.
-
+// We initialize this storage the first time GetClientLocked is called. We
+// cannot use a static initializer because that leads to ordering problems
+// of the ELF's constructors.
 alignas(std::shared_ptr<perfetto::profiling::Client>) char g_client_arr[sizeof(
     std::shared_ptr<perfetto::profiling::Client>)];
 
