@@ -64,6 +64,8 @@ class PERFETTO_EXPORT Iterator {
   // Returns the status of the iterator.
   util::Status Status();
 
+  std::unique_ptr<IteratorImpl> take_impl() { return std::move(iterator_); }
+
  private:
   // A PIMPL pattern is used to avoid leaking the dependencies on sqlite3.h and
   // other internal classes.

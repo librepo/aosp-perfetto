@@ -16,6 +16,8 @@
 
 #include "perfetto/ext/base/byte_vector.h"
 
+#include <algorithm>
+
 namespace perfetto {
 namespace base {
 
@@ -26,14 +28,21 @@ ByteVector::ByteVector(const ByteVector& other) {
   capacity_ = other.capacity_;
 }
 
-void ByteVector::ResizeSlowpath(uint32_t new_size) {
+void ByteVector::IncreaseCapacity(uint32_t new_capacity_req) {
   static constexpr size_t kGrowth = 16384;
   static_assert((kGrowth & (kGrowth - 1)) == 0, "must be a power of 2");
-  uint32_t old_capacity = capacity_;
-  capacity_ = (new_size + kGrowth) & ~(kGrowth - 1);
-  PERFETTO_CHECK(capacity_ >= new_size && capacity_ >= old_capacity);
-  size_ = new_size;
-  buf_ = static_cast<uint8_t*>(realloc(buf_, capacity_));
+  uint32_t new_capacity = std::max(new_capacity_req, capacity_);
+  new_capacity = (new_capacity + kGrowth) & ~(kGrowth - 1);
+#if false && PERFETTO_DCHECK_IS_ON()  // DNS
+  uint8_t* old_buf = buf_;
+  buf_ = static_cast<uint8_t*>(malloc(new_capacity));
+  memcpy(buf_, old_buf, size_);
+  memset(old_buf, 0xff, capacity_);
+  free(old_buf);
+#else
+  buf_ = static_cast<uint8_t*>(realloc(buf_, new_capacity));
+#endif
+  capacity_ = new_capacity;
 }
 
 }  // namespace base
