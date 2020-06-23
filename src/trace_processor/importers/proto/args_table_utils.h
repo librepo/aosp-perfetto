@@ -112,6 +112,9 @@ class ProtoToArgsTable {
   util::Status AddProtoFileDescriptor(const uint8_t* proto_descriptor_array,
                                       size_t proto_descriptor_array_size);
 
+  void AddExtensionFieldDescriptor(const uint8_t* field_descriptor_array,
+                                   size_t field_descriptor_array_size);
+
   // Given a view of bytes that represent a serialized protozero message of
   // |type| we will parse each field into the Args table using RowId |row|,
   // adding |key_prefix| in front of each name (can be an empty string if no
@@ -188,6 +191,7 @@ class ProtoToArgsTable {
   std::string key_prefix_;
   std::string flat_key_prefix_;
   TraceProcessorContext* context_;
+  std::unordered_map<int, FieldDescriptor> extension_fields_;
 };
 
 }  // namespace trace_processor

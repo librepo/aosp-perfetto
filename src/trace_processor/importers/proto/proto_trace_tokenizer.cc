@@ -39,6 +39,7 @@
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
+#include "protos/perfetto/trace/args_descriptor.pbzero.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
@@ -217,6 +218,18 @@ util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
   if (decoder.has_clock_snapshot()) {
     return ParseClockSnapshot(decoder.clock_snapshot(),
                               decoder.trusted_packet_sequence_id());
+  }
+
+  if (decoder.has_args_descriptor()) {
+    auto descriptor = decoder.args_descriptor();
+    protos::pbzero::ArgsDescriptor::Decoder args_decoder(descriptor.data,
+                                                         descriptor.size);
+
+    auto it = args_decoder.extension_field();
+    while (it) {
+      context_->extension_fields.push_back(*it);
+      it++;
+    }
   }
 
   if (decoder.sequence_flags() &

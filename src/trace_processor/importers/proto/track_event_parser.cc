@@ -1210,6 +1210,12 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context)
                          context_->storage->InternString("bytes")}} {
   auto status = proto_to_args_.AddProtoFileDescriptor(
       kTrackEventDescriptor.data(), kTrackEventDescriptor.size());
+
+  for (auto extension_field : context_->extension_fields) {
+    proto_to_args_.AddExtensionFieldDescriptor(extension_field.data,
+                                               extension_field.size);
+  }
+
   PERFETTO_DCHECK(status.ok());
 
   // Switch |source_location_iid| into its interned data variant.

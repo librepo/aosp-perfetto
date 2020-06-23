@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/proto/args_table_utils.h"
+#include "src/trace_processor/util/descriptors.h"
 
 #include "protos/perfetto/common/descriptor.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
@@ -38,6 +39,16 @@ util::Status ProtoToArgsTable::AddProtoFileDescriptor(
                                         proto_descriptor_array_size);
 }
 
+void ProtoToArgsTable::AddExtensionFieldDescriptor(
+    const uint8_t* field_descriptor_array,
+    size_t field_descriptor_array_size) {
+  protos::pbzero::FieldDescriptorProto::Decoder decoder(
+      field_descriptor_array, field_descriptor_array_size);
+  auto descriptor = CreateFieldFromDecoder(decoder);
+
+  extension_fields_.insert(std::make_pair(descriptor.number(), descriptor));
+}
+
 util::Status ProtoToArgsTable::InternProtoFieldsIntoArgsTable(
     const protozero::ConstBytes& cb,
     const std::string& type,
@@ -56,7 +67,18 @@ util::Status ProtoToArgsTable::InternProtoFieldsIntoArgsTable(
        f = decoder.ReadField()) {
     auto it = std::find(fields.begin(), fields.end(), f.id());
     if (it == fields.end()) {
-      continue;
+      auto extensions_it = extension_fields_.find(f.id());
+      if (extensions_it != extension_fields_.end()) {
+        auto field = extensions_it->second;
+        auto status =
+            InternProtoIntoArgsTable(f.as_bytes(), field.resolved_type_name(),
+                                     inserter, sequence_state, field.name());
+
+        if (!status.ok()) {
+          return status;
+        }
+        continue;
+      }
     }
 
     auto field_idx = descriptor.FindFieldIdxByTag(*it);
