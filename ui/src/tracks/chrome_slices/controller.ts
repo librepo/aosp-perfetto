@@ -29,8 +29,27 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       Promise<Data> {
     const startNs = toNs(start);
     const endNs = toNs(end);
-    // Ns in 1px width. We want all slices smaller than 1px to be grouped.
-    const minNs = toNs(resolution);
+    // // Ns in 1px width. We want all slices smaller than 1px to be grouped.
+    // const minNs = toNs(resolution);
+
+
+    const bucketNs = Math.round(resolution * 1e9 / 2) * 2;
+    const table = this.namespaceTable('slice');
+
+    const boundQuery = `SELECT IFNULL(max(ts), 0) FROM ${
+        table} WHERE track_id = ${this.config.trackId} AND ts <= ${startNs}`;
+
+    const query = `SELECT ` +
+        `(ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq, ` +
+        `ts, ` +
+        `max(dur), ` +
+        `depth, ` +
+        `utid, id ` +
+        `FROM sched WHERE track_id = ${this.config.trackId} ` +
+        `AND ts >= (${boundQuery}) AND ts <= ${endNs} AND utid != 0 ` +
+        `GROUP BY tsq`;
+
+
 
     if (!this.setup) {
       await this.query(

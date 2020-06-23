@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import("../../../gn/perfetto.gni")
+import("../../../gn/test.gni")
 import("../../../gn/wasm.gni")
 
 # Prevent that this file is accidentally included in embedder builds.
@@ -22,6 +23,8 @@ assert(enable_perfetto_trace_processor)
 # interface) and by the :httpd module for the HTTP interface.
 source_set("rpc") {
   sources = [
+    "binary_serializer.cc",
+    "binary_serializer.h",
     "rpc.cc",
     "rpc.h",
   ]
@@ -32,6 +35,18 @@ source_set("rpc") {
     "../../../protos/perfetto/trace_processor:zero",
     "../../base",
     "../../protozero",
+  ]
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  sources = [ "binary_serializer_unittest.cc" ]
+  deps = [
+    ":rpc",
+    "..:lib",
+    "../../../protos/perfetto/trace_processor:zero",
+    "../../../gn:default_deps",
+    "../../../gn:gtest_and_gmock",
   ]
 }
 
