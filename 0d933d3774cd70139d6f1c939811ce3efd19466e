@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14f97059_9161b9f1",
+        "filename": "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1489981
+      },
+      "writtenOn": "2020-06-23T18:38:20Z",
+      "side": 1,
+      "message": "this looks good. nit: remove the \u0027the\u0027 before \u0027a single API submission.",
+      "revId": "0d933d3774cd70139d6f1c939811ce3efd19466e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
