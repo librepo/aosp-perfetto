@@ -31,8 +31,9 @@ namespace base {
 
 // An alternative to std::vector<uint8_t>, with the following differences:
 // - Resize() doesn't zero-initialize memory.
-// - Actual DCHECKs in debug mode.
-// - Emits less code (e.g. no check_len in release for operator[]).
+// - Out-of-bound DCHECKs in debug mode.
+// - Emits less code.
+// - Overall faster: see byte_vector_benchmark.cc and go/byte-vector-bench.
 //
 //   Code size differencies vs std::vector<uint8_t>:
 //   Resize: https://godbolt.org/z/NQLKmK vs https://godbolt.org/z/DYWZK7
