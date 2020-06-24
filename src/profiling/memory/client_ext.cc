@@ -17,7 +17,6 @@
 #include "perfetto/profiling/memory/client_ext.h"
 
 #include <android/fdsan.h>
-#include <bionic/malloc.h>
 #include <inttypes.h>
 #include <malloc.h>
 #include <stddef.h>
@@ -282,14 +281,6 @@ std::shared_ptr<perfetto::profiling::Client> CreateClientAndPrivateDaemon(
                                                          unhooked_allocator);
 }
 
-// Note: android_mallopt(M_RESET_HOOKS) is mutually exclusive with
-// heapprofd_initialize. Concurrent calls get discarded, which might be our
-// unpatching attempt if there is a concurrent re-initialization running due to
-// a new signal.
-//
-// Note: g_client can be reset by heapprofd_initialize without calling this
-// function.
-
 void DisableAllHeaps() {
   for (size_t i = kMinHeapId; i < g_next_heap_id.load(); ++i) {
     HeapprofdHeapInfoInternal& heap = GetHeap(i);
@@ -301,6 +292,8 @@ void DisableAllHeaps() {
   }
 }
 
+// Note: g_client can be reset by heapprofd_initialize without calling this
+// function.
 void ShutdownLazy() {
   ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
   if (PERFETTO_UNLIKELY(!s.locked()))
@@ -312,9 +305,6 @@ void ShutdownLazy() {
   DisableAllHeaps();
   // Clear primary shared pointer, such that later hook invocations become nops.
   GetClientLocked()->reset();
-
-  if (!android_mallopt(M_RESET_HOOKS, nullptr, 0))
-    PERFETTO_PLOG("Unpatching heapprofd hooks failed.");
 }
 
 // We're a library loaded into a potentially-multithreaded process, which might
