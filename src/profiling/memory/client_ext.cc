@@ -84,7 +84,7 @@ constexpr auto kMinHeapId = 1;
 struct HeapprofdHeapInfoInternal {
   HeapprofdHeapInfo info;
   bool ready;
-  bool enabled;
+  uint32_t service_heap_id;
 };
 
 HeapprofdHeapInfoInternal g_heaps[256];
@@ -295,7 +295,7 @@ void DisableAllHeaps() {
     HeapprofdHeapInfoInternal& heap = GetHeap(i);
     if (!heap.ready)
       continue;
-    heap.enabled = false;
+    heap.service_heap_id = 0;
     if (heap.info.callback)
       heap.info.callback(false);
   }
@@ -386,7 +386,8 @@ __attribute__((visibility("default"))) uint32_t heapprofd_register_heap(
 
 __attribute__((visibility("default"))) bool
 heapprofd_report_allocation(uint32_t heap_id, uint64_t id, uint64_t size) {
-  if (!GetHeap(heap_id).enabled) {
+  uint32_t service_heap_id = GetHeap(heap_id).service_heap_id;
+  if (!service_heap_id) {
     return false;
   }
   size_t sampled_alloc_sz = 0;
@@ -407,7 +408,7 @@ heapprofd_report_allocation(uint32_t heap_id, uint64_t id, uint64_t size) {
     client = *g_client_ptr;   // owning copy
   }                           // unlock
 
-  if (!client->RecordMalloc(heap_id, sampled_alloc_sz, size, id)) {
+  if (!client->RecordMalloc(service_heap_id, sampled_alloc_sz, size, id)) {
     ShutdownLazy();
   }
   return true;
@@ -416,7 +417,8 @@ heapprofd_report_allocation(uint32_t heap_id, uint64_t id, uint64_t size) {
 __attribute__((visibility("default"))) void heapprofd_report_free(
     uint32_t heap_id,
     uint64_t id) {
-  if (!GetHeap(heap_id).enabled) {
+  uint32_t service_heap_id = GetHeap(heap_id).service_heap_id;
+  if (!service_heap_id) {
     return;
   }
   std::shared_ptr<perfetto::profiling::Client> client;
@@ -429,7 +431,7 @@ __attribute__((visibility("default"))) void heapprofd_report_free(
   }
 
   if (client) {
-    if (!client->RecordFree(heap_id, id))
+    if (!client->RecordFree(service_heap_id, id))
       ShutdownLazy();
   }
 }
@@ -488,6 +490,7 @@ __attribute__((visibility("default"))) bool heapprofd_init_session(
   }
   const perfetto::profiling::ClientConfiguration& cli_config =
       client->client_config();
+  DisableAllHeaps();
   for (size_t i = 0; i < cli_config.no_heaps; ++i) {
     for (size_t j = kMinHeapId; j < g_next_heap_id.load(); ++j) {
       HeapprofdHeapInfoInternal& heap = GetHeap(j);
@@ -500,7 +503,7 @@ __attribute__((visibility("default"))) bool heapprofd_init_session(
                     "correct heap name size");
       if (strncmp(&cli_config.heaps[i][0], &heap.info.heap_name[0],
                   HEAPPROFD_HEAP_NAME_SZ) == 0) {
-        heap.enabled = true;
+        heap.service_heap_id = i;
         if (heap.info.callback)
           heap.info.callback(true);
       }
