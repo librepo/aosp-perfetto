@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<MessageDescriptor, 338> descriptors{{
+std::array<MessageDescriptor, 340> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -3601,6 +3601,23 @@ std::array<MessageDescriptor, 338> descriptors{{
             {},
             {"addr", ProtoSchemaType::kUint64},
             {"len", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "scm_call_start",
+        3,
+        {
+            {},
+            {"arginfo", ProtoSchemaType::kUint32},
+            {"x0", ProtoSchemaType::kUint64},
+            {"x5", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "scm_call_end",
+        0,
+        {
+            {},
         },
     },
 }};
