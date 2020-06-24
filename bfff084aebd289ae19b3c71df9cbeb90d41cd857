@@ -22,6 +22,30 @@
       "revId": "bfff084aebd289ae19b3c71df9cbeb90d41cd857",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641cb53a_e99e7176",
+        "filename": "src/trace_processor/dynamic/experimental_counter_dur_generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-24T16:55:33Z",
+      "side": 1,
+      "message": "The lifetime issue before was caching the whole table which would fail when we span joined two tables against each other (because the cursor would fail).\n\nNow, we essentially are treating this column as a lazy static which should be fine lifetime wise.",
+      "parentUuid": "5e56575c_ccd40adb",
+      "range": {
+        "startLine": 45,
+        "startChar": 43,
+        "endLine": 45,
+        "endChar": 54
+      },
+      "revId": "bfff084aebd289ae19b3c71df9cbeb90d41cd857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
