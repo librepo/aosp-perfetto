@@ -5687,6 +5687,7 @@ filegroup {
 filegroup {
   name: "perfetto_src_base_base",
   srcs: [
+    "src/base/byte_vector.cc",
     "src/base/event_fd.cc",
     "src/base/file_utils.cc",
     "src/base/logging.cc",
@@ -5723,6 +5724,7 @@ filegroup {
 filegroup {
   name: "perfetto_src_base_unittests",
   srcs: [
+    "src/base/byte_vector_unittest.cc",
     "src/base/circular_queue_unittest.cc",
     "src/base/flat_set_unittest.cc",
     "src/base/metatrace_unittest.cc",
