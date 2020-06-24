@@ -117,6 +117,7 @@ perfetto_unittest_source_set("unittests") {
   ]
 
   sources = [
+    "byte_vector_unittest.cc",
     "circular_queue_unittest.cc",
     "flat_set_unittest.cc",
     "no_destructor_unittest.cc",
@@ -161,6 +162,9 @@ if (enable_perfetto_benchmarks) {
       "../../gn:benchmark",
       "../../gn:default_deps",
     ]
-    sources = [ "flat_set_benchmark.cc" ]
+    sources = [
+      "byte_vector_benchmark.cc",
+      "flat_set_benchmark.cc",
+    ]
   }
 }
