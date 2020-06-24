@@ -38,6 +38,7 @@ import "protos/perfetto/metrics/android/task_names.proto";
 import "protos/perfetto/metrics/android/thread_time_in_state_metric.proto";
 import "protos/perfetto/metrics/android/unmapped_java_symbols.proto";
 import "protos/perfetto/metrics/android/unsymbolized_frames.proto";
+import "protos/perfetto/metrics/chrome/console_error_metric.proto";
 
 // Trace processor metadata
 message TraceMetadata {
@@ -124,6 +125,8 @@ message TraceMetrics {
 
   // Metric associated with surfaceflinger.
   optional AndroidSurfaceflingerMetric android_surfaceflinger = 25;
+
+  optional ConsoleErrorMetric console_error_metric = 26;
 
   // Demo extensions.
   extensions 450 to 499;

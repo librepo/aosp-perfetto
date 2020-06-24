@@ -16,7 +16,7 @@ import("../../../gn/perfetto.gni")
 import("../../../gn/proto_library.gni")
 
 perfetto_proto_library("@TYPE@") {
-  deps = [ "android:@TYPE@" ]
+  deps = [ "android:@TYPE@", "chrome:@TYPE@" ]
   sources = [ "metrics.proto" ]
 }
 
