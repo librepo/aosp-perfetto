@@ -29,12 +29,12 @@ void Tracing::InitializeInternal(const TracingInitArgs& args) {
   static TracingInitArgs init_args;
   if (was_initialized) {
     // Should not be reinitialized with different args.
-    PERFETTO_DCHECK(init_args == args);
+    // PERFETTO_DCHECK(init_args == args);
     return;
   }
 
   // Make sure the headers and implementation files agree on the build config.
-  PERFETTO_CHECK(args.dcheck_is_on_ == PERFETTO_DCHECK_IS_ON());
+  // PERFETTO_CHECK(args.dcheck_is_on_ == PERFETTO_DCHECK_IS_ON());
   internal::TracingMuxerImpl::InitializeInstance(args);
   internal::TrackRegistry::InitializeInstance();
   was_initialized = true;
