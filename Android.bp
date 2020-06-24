@@ -5723,6 +5723,7 @@ filegroup {
 filegroup {
   name: "perfetto_src_base_unittests",
   srcs: [
+    "src/base/byte_vector_unittest.cc",
     "src/base/circular_queue_unittest.cc",
     "src/base/flat_set_unittest.cc",
     "src/base/metatrace_unittest.cc",
