@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "106c2bc5_1cccb1d7",
+        "filename": "protos/perfetto/metrics/chrome/console_error_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-06-24T21:25:08Z",
+      "side": 1,
+      "message": "Note: I had to remove the import of metrics.proto for obvious reasons. TODO: Investigate if we can add the protos as an extension instead.",
+      "revId": "81dcd8695ee0a69dc5c31e36f46a8812ee11b9a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e941b5_7a5ee19b",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-06-24T21:25:08Z",
+      "side": 1,
+      "message": "This actually works, because internally we never deal with metrics using the protozero code.",
+      "revId": "81dcd8695ee0a69dc5c31e36f46a8812ee11b9a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
