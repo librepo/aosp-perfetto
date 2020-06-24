@@ -73,7 +73,6 @@ class CounterTrackController extends TrackController<Config, Data> {
         `);
       }
 
-
       const maxDurResult = await this.query(
           `select max(dur) from ${this.tableName('counter_view')}`);
       if (maxDurResult.numRecords === 1) {
