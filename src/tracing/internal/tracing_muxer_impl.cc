@@ -430,13 +430,13 @@ TracingMuxer* TracingMuxer::instance_ = nullptr;
 TracingMuxerImpl::TracingMuxerImpl(const TracingInitArgs& args)
     : TracingMuxer(args.platform ? args.platform
                                  : Platform::GetDefaultPlatform()) {
-  PERFETTO_DETACH_FROM_THREAD(thread_checker_);
+  // PERFETTO_DETACH_FROM_THREAD(thread_checker_);
 
   // Create the thread where muxer, producers and service will live.
-  task_runner_ = platform_->CreateTaskRunner({});
+  // task_runner_ = platform_->CreateTaskRunner({});
 
   // Run the initializer on that thread.
-  task_runner_->PostTask([this, args] { Initialize(args); });
+  // task_runner_->PostTask([this, args] { Initialize(args); });
 }
 
 void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
@@ -982,8 +982,9 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
 }
 
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
-  if (instance_)
-    PERFETTO_FATAL("Tracing already initialized");
+  if (instance_) {
+    // PERFETTO_FATAL("Tracing already initialized");
+  }
   instance_ = new TracingMuxerImpl(args);
 }
 
