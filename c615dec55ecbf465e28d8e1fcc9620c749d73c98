@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a63812f_a90e3d1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-06-24T22:08:32Z",
+      "side": 1,
+      "message": "Sample config to test it locally:\nbuffers: {\n    size_kb: 8960\n    fill_policy: DISCARD\n}\nbuffers: {\n    size_kb: 1280\n    fill_policy: DISCARD\n}\n\ndata_sources {\n  config {\n    name: \"linux.ftrace\"\n    ftrace_config {\n\tftrace_events: \"gpu_mem/gpu_mem_total\"\n    }\n  }\n}\n\nduration_ms: 10000",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "c615dec55ecbf465e28d8e1fcc9620c749d73c98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
