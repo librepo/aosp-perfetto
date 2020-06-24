@@ -94,6 +94,30 @@
       "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1b78da_6fa4bab0",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-06-24T03:21:12Z",
+      "side": 1,
+      "message": "I\u0027ll send a separate CL for the target_triplet.",
+      "parentUuid": "d18b8b49_b413b936",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "ca4784e7426d49d8e999c8b0ef5afbd11beb2c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
