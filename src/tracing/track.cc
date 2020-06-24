@@ -78,12 +78,17 @@ TrackRegistry::~TrackRegistry() = default;
 
 // static
 void TrackRegistry::InitializeInstance() {
+  fprintf(stderr, "perfetto: track %d\n", __LINE__);
   // TODO(eseckler): Chrome may call this more than once. Once Chrome doesn't
   // call this directly anymore, bring back DCHECK(!instance_) instead.
+  fprintf(stderr, "perfetto: track %d\n", __LINE__);
   if (instance_)
     return;
+  fprintf(stderr, "perfetto: track %d\n", __LINE__);
   instance_ = new TrackRegistry();
+  fprintf(stderr, "perfetto: track %d\n", __LINE__);
   Track::process_uuid = static_cast<uint64_t>(base::Uuidv4().lsb());
+  fprintf(stderr, "perfetto: track %d\n", __LINE__);
 }
 
 void TrackRegistry::UpdateTrack(Track track,

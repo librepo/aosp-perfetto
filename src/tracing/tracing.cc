@@ -25,20 +25,28 @@ namespace perfetto {
 
 // static
 void Tracing::InitializeInternal(const TracingInitArgs& args) {
+  fprintf(stderr, "perfetto: internal %d\n", __LINE__);
   static bool was_initialized = false;
+  fprintf(stderr, "perfetto: %d\n", __LINE__);
   static TracingInitArgs init_args;
+  fprintf(stderr, "perfetto: %d\n", __LINE__);
   if (was_initialized) {
+    fprintf(stderr, "perfetto: %d\n", __LINE__);
     // Should not be reinitialized with different args.
-    PERFETTO_DCHECK(init_args == args);
+    // PERFETTO_DCHECK(init_args == args);
     return;
   }
+  fprintf(stderr, "perfetto: %d\n", __LINE__);
 
   // Make sure the headers and implementation files agree on the build config.
-  PERFETTO_CHECK(args.dcheck_is_on_ == PERFETTO_DCHECK_IS_ON());
+  // PERFETTO_CHECK(args.dcheck_is_on_ == PERFETTO_DCHECK_IS_ON());
   internal::TracingMuxerImpl::InitializeInstance(args);
+  fprintf(stderr, "perfetto: %d\n", __LINE__);
   internal::TrackRegistry::InitializeInstance();
+  fprintf(stderr, "perfetto: %d\n", __LINE__);
   was_initialized = true;
   init_args = args;
+  fprintf(stderr, "perfetto: %d\n", __LINE__);
 }
 
 //  static

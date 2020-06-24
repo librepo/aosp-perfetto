@@ -430,19 +430,26 @@ TracingMuxer* TracingMuxer::instance_ = nullptr;
 TracingMuxerImpl::TracingMuxerImpl(const TracingInitArgs& args)
     : TracingMuxer(args.platform ? args.platform
                                  : Platform::GetDefaultPlatform()) {
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
   PERFETTO_DETACH_FROM_THREAD(thread_checker_);
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
 
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
   // Create the thread where muxer, producers and service will live.
   task_runner_ = platform_->CreateTaskRunner({});
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
 
   // Run the initializer on that thread.
   task_runner_->PostTask([this, args] { Initialize(args); });
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
 }
 
 void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
   PERFETTO_DCHECK_THREAD(thread_checker_);  // Rebind the thread checker.
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
 
   auto add_backend = [this, &args](TracingBackend* backend, BackendType type) {
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
     if (!backend) {
       // We skip the log in release builds because the *_backend_fake.cc code
       // has already an ELOG before returning a nullptr.
@@ -452,9 +459,11 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
     TracingBackendId backend_id = backends_.size();
     backends_.emplace_back();
     RegisteredBackend& rb = backends_.back();
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
     rb.backend = backend;
     rb.id = backend_id;
     rb.type = type;
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
     rb.producer.reset(new ProducerImpl(this, backend_id));
     TracingBackend::ConnectProducerArgs conn_args;
     conn_args.producer = rb.producer.get();
@@ -462,27 +471,38 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
     conn_args.task_runner = task_runner_.get();
     conn_args.shmem_size_hint_bytes = args.shmem_size_hint_kb * 1024;
     conn_args.shmem_page_size_hint_bytes = args.shmem_page_size_hint_kb * 1024;
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
     rb.producer->Initialize(rb.backend->ConnectProducer(conn_args));
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
   };
 
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
   if (args.backends & kSystemBackend) {
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
     PERFETTO_CHECK(args.system_backend_factory_);
     add_backend(args.system_backend_factory_(), kSystemBackend);
   }
 
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
   if (args.backends & kInProcessBackend) {
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
     PERFETTO_CHECK(args.in_process_backend_factory_);
     add_backend(args.in_process_backend_factory_(), kInProcessBackend);
   }
 
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
   if (args.backends & kCustomBackend) {
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
     PERFETTO_CHECK(args.custom_backend);
     add_backend(args.custom_backend, kCustomBackend);
   }
 
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
   if (args.backends & ~(kSystemBackend | kInProcessBackend | kCustomBackend)) {
+    fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
     PERFETTO_FATAL("Unsupported tracing backend type");
   }
+  fprintf(stderr, "perfetto: muxer %d\n", __LINE__);
 }
 
 // Can be called from any thread (but not concurrently).
@@ -982,8 +1002,9 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
 }
 
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
-  if (instance_)
-    PERFETTO_FATAL("Tracing already initialized");
+  if (instance_) {
+    // PERFETTO_FATAL("Tracing already initialized");
+  }
   instance_ = new TracingMuxerImpl(args);
 }
 

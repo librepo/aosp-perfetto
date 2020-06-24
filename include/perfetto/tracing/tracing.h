@@ -112,7 +112,9 @@ class PERFETTO_EXPORT Tracing {
   // with a user-provided backend. No-op if called more than once.
   static inline void Initialize(const TracingInitArgs& args)
       PERFETTO_ALWAYS_INLINE {
+    fprintf(stderr, "perfetto: %d\n", __LINE__);
     TracingInitArgs args_copy(args);
+    fprintf(stderr, "perfetto: %d\n", __LINE__);
     // This code is inlined to allow dead-code elimination for unused backends.
     // This saves ~200 KB when not using the in-process backend (b/148198993).
     // The logic behind it is the following:
@@ -124,14 +126,19 @@ class PERFETTO_EXPORT Tracing {
     // realize that some branches are always not taken. When that happens, no
     // reference to the backends' GetInstance() is emitted and that allows the
     // linker GC to get rid of the entire set of dependencies.
+    fprintf(stderr, "perfetto: %d\n", __LINE__);
     if (args.backends & kInProcessBackend) {
+      fprintf(stderr, "perfetto: %d\n", __LINE__);
       args_copy.in_process_backend_factory_ =
           &internal::InProcessTracingBackend::GetInstance;
     }
+    fprintf(stderr, "perfetto: %d\n", __LINE__);
     if (args.backends & kSystemBackend) {
+      fprintf(stderr, "perfetto: %d\n", __LINE__);
       args_copy.system_backend_factory_ =
           &internal::SystemTracingBackend::GetInstance;
     }
+    fprintf(stderr, "perfetto: %d\n", __LINE__);
     InitializeInternal(args_copy);
   }
 
