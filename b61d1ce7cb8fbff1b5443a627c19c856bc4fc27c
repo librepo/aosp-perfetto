@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dc78e0c_45443102",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-25T14:58:11Z",
+      "side": 1,
+      "message": "I think this needs to be guarded by `if (heap.info.callback)`",
+      "range": {
+        "startLine": 521,
+        "startChar": 6,
+        "endLine": 521,
+        "endChar": 24
+      },
+      "revId": "b61d1ce7cb8fbff1b5443a627c19c856bc4fc27c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
