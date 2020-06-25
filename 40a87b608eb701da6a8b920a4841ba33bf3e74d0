@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f7661eb3_bab591ee",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-25T14:14:42Z",
+      "side": 1,
+      "message": "Yeah, we only give back heap_ids that are in range, so we don\u0027t check.",
+      "parentUuid": "71009dee_26ecb8d3",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0c16375_66da017c",
         "filename": "src/profiling/memory/client_ext.cc",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "383f8eb1_7c42bb95",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-25T14:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c16375_66da017c",
+      "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a604516b_fb75dff9",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-25T14:14:42Z",
+      "side": 1,
+      "message": "This is for backwards compatibility. The struct is append only. This checks for the case where the caller has a *newer* header than the library, in which case we give up.\n\nAdded a comment.",
+      "parentUuid": "3317ef44_e09bd52b",
+      "range": {
+        "startLine": 374,
+        "startChar": 1,
+        "endLine": 374,
+        "endChar": 38
+      },
+      "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9021733_b2d7918c",
         "filename": "src/profiling/memory/client_ext.cc",
         "patchSetId": 6
@@ -85,6 +151,30 @@
       "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761eda51_03b816f2",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-25T14:14:42Z",
+      "side": 1,
+      "message": "This is not a bug in the calling code. This goes over all ids, some of them might not be fully initialized yet, so we ignore them.",
+      "parentUuid": "d9021733_b2d7918c",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 17
+      },
+      "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "904d1328_505422b5",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-25T14:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "209ce466_aad86cab",
+      "range": {
+        "startLine": 399,
+        "startChar": 8,
+        "endLine": 399,
+        "endChar": 44
+      },
+      "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "505ca333_0ab36973",
         "filename": "src/profiling/memory/wire_protocol.h",
         "patchSetId": 6
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "d005705d_9b9e18ee",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-25T14:14:42Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "505ca333_0ab36973",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2b7abee_0b86be42",
         "filename": "src/profiling/memory/wire_protocol.h",
         "patchSetId": 6
@@ -154,6 +292,30 @@
       "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcf0ba3b_bcbc54ab",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-25T14:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b7abee_0b86be42",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
