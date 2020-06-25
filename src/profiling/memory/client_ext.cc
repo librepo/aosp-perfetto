@@ -497,6 +497,7 @@ __attribute__((visibility("default"))) bool heapprofd_init_session(
   const perfetto::profiling::ClientConfiguration& cli_config =
       client->client_config();
 
+  bool any_matched = false;
   for (size_t j = kMinHeapId; j < g_next_heap_id.load(); ++j) {
     HeapprofdHeapInfoInternal& heap = GetHeap(j);
     if (!heap.ready)
@@ -515,6 +516,7 @@ __attribute__((visibility("default"))) bool heapprofd_init_session(
           heap.info.callback(true);
         heap.enabled = true;
         matched = true;
+        any_matched = true;
         break;
       }
     }
@@ -523,6 +525,12 @@ __attribute__((visibility("default"))) bool heapprofd_init_session(
       if (heap.info.callback)
         heap.info.callback(false);
     }
+  }
+  if (!any_matched) {
+    PERFETTO_ELOG(
+        "%s: heapprofd_client: no matching allocators. not initialized.",
+        getprogname());
+    return false;
   }
   PERFETTO_LOG("%s: heapprofd_client initialized.", getprogname());
   {
