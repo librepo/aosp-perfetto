@@ -126,7 +126,9 @@ message EnableTracingRequest {
 }
 
 message EnableTracingResponse {
-  oneof state { bool disabled = 1; }
+  oneof state {
+    bool disabled = 1;
+  }
 }
 
 // Arguments for rpc StartTracing().
