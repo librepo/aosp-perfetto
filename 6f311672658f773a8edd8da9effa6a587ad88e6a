@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13acd599_97708153",
+        "filename": "include/perfetto/trace_processor/iterator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "nit: I think this should be private and we can add a friend class for the query serializer - making this public feels wrong.\n\nAlso are we doing this for performance by reducing layers? Maybe a comment explaining that would be good as this breaks OO principles.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ccf5390_57d3416f",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be more accurate to use bytes here?",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7189e560_6a929ae3",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "Explanation of how this is calculated?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b01b6b3_29d8734e",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "Why are we not depending on protozero header here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d320a5e6_fb966066",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "nit: string",
+      "range": {
+        "startLine": 110,
+        "startChar": 52,
+        "endLine": 110,
+        "endChar": 58
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d47428d1_b816a872",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "Why is this the worst case? I\u0027m not sure where the 16 is coming from.",
+      "range": {
+        "startLine": 206,
+        "startChar": 64,
+        "endLine": 207,
+        "endChar": 63
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "469ca809_fe57aaf3",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "Surely calculating used cells here directly here is easier than calculating unused then subtracting.\n\nAlso this code feels very weird as it relies on the fact that we use one byte per cell type so you can convert between bytes in the type field and number of cells. I think it would be worth doing something to make this a bit more clear.",
+      "range": {
+        "startLine": 240,
+        "startChar": 61,
+        "endLine": 242,
+        "endChar": 69
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80220a24_c6704e81",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "I would store string_end above to avoid subtle bugs if we ever change the ordering and add something after the strings.",
+      "range": {
+        "startLine": 245,
+        "startChar": 44,
+        "endLine": 245,
+        "endChar": 56
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55854cac_d9d5b86a",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "Should this not be a redundant varint instead of a normal one?",
+      "range": {
+        "startLine": 253,
+        "startChar": 15,
+        "endLine": 253,
+        "endChar": 26
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11fb9ce_7c991736",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "Packed varint again?",
+      "range": {
+        "startLine": 265,
+        "startChar": 70,
+        "endLine": 266,
+        "endChar": 47
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1701fa2e_dbb6f56d",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T11:49:51Z",
+      "side": 1,
+      "message": "I\u0027d actually CHECK here. This is a memory safety issue and it happens once per batch which is rare enough that we can afford the CHECK.",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 19
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
