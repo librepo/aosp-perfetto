@@ -85,7 +85,9 @@ class ByteVector {
     return *this;
   }
 
-  void reserve(size_t new_capacity) { IncreaseCapacity(new_capacity); }
+  void reserve(size_t new_capacity) {
+    if (new_capacity > capacity_)
+      IncreaseCapacity(new_capacity); }
 
   void resize(size_t new_size) {
     if (PERFETTO_UNLIKELY(new_size > capacity_))
@@ -151,6 +153,7 @@ class ByteVector {
     static_assert((kGrowth & (kGrowth - 1)) == 0, "must be a power of 2");
     size_t new_capacity = std::max(new_cap, capacity_ * 2);
     new_capacity = (new_capacity + kGrowth) & ~(kGrowth - 1);
+
     buf_ = static_cast<decltype(buf_)>(realloc(buf_, new_capacity));
     capacity_ = new_capacity;
   }
