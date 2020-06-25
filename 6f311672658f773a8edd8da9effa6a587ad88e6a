@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70401380_fda0cd42",
+        "filename": "include/perfetto/trace_processor/iterator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13acd599_97708153",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ccf5390_57d3416f",
         "filename": "protos/perfetto/trace_processor/trace_processor.proto",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-25T11:49:51Z",
       "side": 1,
       "message": "Wouldn\u0027t it be more accurate to use bytes here?",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9208f624_b2b1523d",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "hmm technically this must be a valid UTF8 string, otherwise JS would fail.",
+      "parentUuid": "1ccf5390_57d3416f",
       "range": {
         "startLine": 92,
         "startChar": 20,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c9f64755_7173f050",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "7189e560_6a929ae3",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b01b6b3_29d8734e",
         "filename": "src/trace_processor/rpc/query_result_serializer.cc",
         "patchSetId": 12
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-25T11:49:51Z",
       "side": 1,
       "message": "Why are we not depending on protozero header here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f0fcd60_f79ebf02",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Removed (it was because protozero doesn\u0027t emit a kFieldNum for reserved fields, because reserved fields are nameless)",
+      "parentUuid": "8b01b6b3_29d8734e",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2561e61b_9c492fb4",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79e424c_fc9bf402",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d320a5e6_fb966066",
         "filename": "src/trace_processor/rpc/query_result_serializer.cc",
         "patchSetId": 12
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f1ea5614_b29b4675",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d320a5e6_fb966066",
+      "range": {
+        "startLine": 110,
+        "startChar": 52,
+        "endLine": 110,
+        "endChar": 58
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d47428d1_b816a872",
         "filename": "src/trace_processor/rpc/query_result_serializer.cc",
         "patchSetId": 12
@@ -151,6 +295,30 @@
       "writtenOn": "2020-06-25T11:49:51Z",
       "side": 1,
       "message": "Why is this the worst case? I\u0027m not sure where the 16 is coming from.",
+      "range": {
+        "startLine": 206,
+        "startChar": 64,
+        "endLine": 207,
+        "endChar": 63
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d058b5f3_6a11142d",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "it\u0027s (way larger than) the worst case of a proto preamble",
+      "parentUuid": "d47428d1_b816a872",
       "range": {
         "startLine": 206,
         "startChar": 64,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "c3eca173_f43eb6d8",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "removed and made these buffered+aend",
+      "parentUuid": "469ca809_fe57aaf3",
+      "range": {
+        "startLine": 240,
+        "startChar": 61,
+        "endLine": 242,
+        "endChar": 69
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80220a24_c6704e81",
         "filename": "src/trace_processor/rpc/query_result_serializer.cc",
         "patchSetId": 12
@@ -197,6 +389,30 @@
       "writtenOn": "2020-06-25T11:49:51Z",
       "side": 1,
       "message": "I would store string_end above to avoid subtle bugs if we ever change the ordering and add something after the strings.",
+      "range": {
+        "startLine": 245,
+        "startChar": 44,
+        "endLine": 245,
+        "endChar": 56
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaef5c4b_c3e5b4a6",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "now we only append string an buffer all the rest",
+      "parentUuid": "80220a24_c6704e81",
       "range": {
         "startLine": 245,
         "startChar": 44,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "c7518048_96178827",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "no, here we know the size upfront, we want to append the preamble and and immediately after the payload",
+      "parentUuid": "55854cac_d9d5b86a",
+      "range": {
+        "startLine": 253,
+        "startChar": 15,
+        "endLine": 253,
+        "endChar": 26
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f11fb9ce_7c991736",
         "filename": "src/trace_processor/rpc/query_result_serializer.cc",
         "patchSetId": 12
@@ -243,6 +483,30 @@
       "writtenOn": "2020-06-25T11:49:51Z",
       "side": 1,
       "message": "Packed varint again?",
+      "range": {
+        "startLine": 265,
+        "startChar": 70,
+        "endLine": 266,
+        "endChar": 47
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc9da725_4682f0a8",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "f11fb9ce_7c991736",
       "range": {
         "startLine": 265,
         "startChar": 70,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "ec9387ca_6dd6bea9",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ea3fe82_b78cd6b8",
+      "range": {
+        "startLine": 278,
+        "startChar": 27,
+        "endLine": 278,
+        "endChar": 38
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1701fa2e_dbb6f56d",
         "filename": "src/trace_processor/rpc/query_result_serializer.cc",
         "patchSetId": 12
@@ -298,6 +586,30 @@
       "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2f92d8_9e654e54",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1701fa2e_dbb6f56d",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 19
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "8f7ccb4a_d911a36e",
+        "filename": "src/trace_processor/rpc/query_result_serializer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244dbbc0_e76dc398",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "441c2a14_e4450f6e",
         "filename": "src/trace_processor/rpc/query_result_serializer_unittest.cc",
         "patchSetId": 12
@@ -338,6 +674,24 @@
       "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9897282e_e33e856e",
+        "filename": "src/trace_processor/rpc/query_result_serializer_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-25T14:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "441c2a14_e4450f6e",
+      "revId": "6f311672658f773a8edd8da9effa6a587ad88e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
