@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6442833_adce0d30",
+        "filename": "ui/src/common/query_iterator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-25T12:56:07Z",
+      "side": 1,
+      "message": "nit: ColumnarRowIterator",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "211f6af10d7f96c8ae25d473a7c91f2573b2c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
