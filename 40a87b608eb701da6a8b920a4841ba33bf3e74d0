@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "750487c0_5a137cb6",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-25T14:50:14Z",
+      "side": 1,
+      "message": "Right but heapprofd_report_allocation is the public interface right? Nothing stops users calling it with 257 and corrupting random memory",
+      "parentUuid": "f7661eb3_bab591ee",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "40a87b608eb701da6a8b920a4841ba33bf3e74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0c16375_66da017c",
         "filename": "src/profiling/memory/client_ext.cc",
         "patchSetId": 6

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e717e449_387663a8",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-25T14:50:14Z",
+      "side": 1,
+      "message": "Why is this a define? Users can\u0027t actually override it right, that would move the offset of |callback| breaking the backwards compatibility.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "715cf9dbd72083447c72eec868c3c20a2a58ff8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ec7f54_7550c866",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-25T14:50:14Z",
+      "side": 1,
+      "message": "Maybe this should have comment saying it\u0027s append only",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "715cf9dbd72083447c72eec868c3c20a2a58ff8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
