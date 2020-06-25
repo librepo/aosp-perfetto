@@ -62,6 +62,9 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
       : delegate_(delegate),
         thread_task_runner_(std::move(thread_task_runner)) {}
 
+  UnwindingWorker(UnwindingWorker&&) = default;
+  UnwindingWorker& operator=(UnwindingWorker&&) = default;
+
   // Public API safe to call from other threads.
   void PostDisconnectSocket(pid_t pid);
   void PostHandoffSocket(HandoffData);
@@ -74,6 +77,8 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
     PERFETTO_DFATAL_OR_ELOG("This should not happen.");
   }
   void OnDataAvailable(base::UnixSocket* self) override;
+
+  ~UnwindingWorker() override;
 
  public:
   // static and public for testing/fuzzing
