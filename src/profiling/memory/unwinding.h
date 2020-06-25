@@ -62,6 +62,9 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
       : delegate_(delegate),
         thread_task_runner_(std::move(thread_task_runner)) {}
 
+  UnwindingWorker(UnwindingWorker&&) = default;
+  UnwindingWorker& operator=(UnwindingWorker&&) = default;
+
   // Public API safe to call from other threads.
   void PostDisconnectSocket(pid_t pid);
   void PostHandoffSocket(HandoffData);
@@ -74,6 +77,15 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
     PERFETTO_DFATAL_OR_ELOG("This should not happen.");
   }
   void OnDataAvailable(base::UnixSocket* self) override;
+
+  ~UnwindingWorker() override {
+    // Instances of UnwindingWorker are destroyed on the main thread. We need
+    // to shut down the task runner here to make sure no tasks are running
+    // while the UnwindingWorker gets destroyed.
+    auto* task_runner = thread_task_runner_.get();
+    if (task_runner)
+      task_runner->Quit();
+  }
 
  public:
   // static and public for testing/fuzzing
@@ -97,23 +109,12 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
     ClientConfiguration client_config;
   };
 
-  std::map<pid_t, ClientData> client_data_;
   Delegate* delegate_;
-
-  // Task runner with a dedicated thread. Keep last as instances this class are
-  // currently (incorrectly) being destroyed on the main thread, instead of the
-  // task thread. By destroying this task runner first, we ensure that the
-  // UnwindingWorker is not active while the rest of its state is being
-  // destroyed. Additionally this ensures that the destructing thread sees a
-  // consistent view of the memory due to the ThreadTaskRunner's destructor
-  // joining a thread.
-  //
-  // Additionally, keep the destructor defaulted, as its body would still race
-  // against an active task thread.
-  //
-  // TODO(rsavitski): make the task thread own the object's lifetime (likely by
-  // refactoring base::ThreadTaskRunner).
+  // ~ClientData tries to post tasks onto this TaskRunner, so we need to
+  // destroy this last. We do Quit the underlying task runner in
+  // ~UnwindingWorker to make sure the tasks don't get run.
   base::ThreadTaskRunner thread_task_runner_;
+  std::map<pid_t, ClientData> client_data_;
 };
 
 }  // namespace profiling

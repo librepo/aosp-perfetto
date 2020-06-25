@@ -48,10 +48,8 @@ ThreadTaskRunner& ThreadTaskRunner::operator=(ThreadTaskRunner&& other) {
 }
 
 ThreadTaskRunner::~ThreadTaskRunner() {
-  if (task_runner_) {
-    PERFETTO_CHECK(!task_runner_->QuitCalled());
+  if (task_runner_ && !task_runner_->QuitCalled()) {
     task_runner_->Quit();
-
     PERFETTO_DCHECK(thread_.joinable());
   }
   if (thread_.joinable())
