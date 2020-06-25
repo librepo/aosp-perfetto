@@ -52,12 +52,16 @@ class PerfResult(object):
     self.real_time_ns = int(real_time_ns_str)
 
 
-def create_message_factory(descriptor_file_path, proto_type):
+def create_message_factory(descriptor_file_path, proto_type, *args):
   with open(descriptor_file_path, 'rb') as descriptor_file:
     descriptor_content = descriptor_file.read()
 
   file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
   file_desc_set_pb2.MergeFromString(descriptor_content)
+
+  for arg in args:
+    with open(arg, 'rb') as extension_file:
+      file_desc_set_pb2.MergeFromString(extension_file.read())
 
   desc_by_path = {}
   for f_desc_pb2 in file_desc_set_pb2.file:
@@ -73,8 +77,10 @@ def create_message_factory(descriptor_file_path, proto_type):
   return message_factory.MessageFactory().GetPrototype(desc_by_path[proto_type])
 
 
-def create_trace_message_factory(trace_descriptor_path):
-  return create_message_factory(trace_descriptor_path, 'perfetto.protos.Trace')
+def create_trace_message_factory(trace_descriptor_path,
+                                 test_extensions_descriptor_path):
+  return create_message_factory(trace_descriptor_path, 'perfetto.protos.Trace',
+                                test_extensions_descriptor_path)
 
 
 def create_metrics_message_factory(metrics_descriptor_path):
@@ -83,8 +89,9 @@ def create_metrics_message_factory(metrics_descriptor_path):
 
 
 def serialize_text_proto_to_file(proto_descriptor_path, text_proto_path,
-                                 output_file):
-  trace_message_factory = create_trace_message_factory(proto_descriptor_path)
+                                 output_file, test_extensions_descriptor_path):
+  trace_message_factory = create_trace_message_factory(
+      proto_descriptor_path, test_extensions_descriptor_path)
   proto = trace_message_factory()
   with open(text_proto_path, 'r') as text_proto_file:
     text_format.Merge(text_proto_file.read(), proto)
@@ -176,7 +183,8 @@ def run_query_test(trace_processor_path, gen_trace_path, query_path,
 
 
 def run_all_tests(trace_processor, trace_descriptor_path,
-                  metrics_message_factory, tests, keep_input):
+                  metrics_message_factory, tests, keep_input,
+                  test_extensions_descriptor_path):
   perf_data = []
   test_failure = 0
   for test in tests:
@@ -199,7 +207,8 @@ def run_all_tests(trace_processor, trace_descriptor_path,
     elif trace_path.endswith('.textproto'):
       gen_trace_file = tempfile.NamedTemporaryFile(delete=False)
       serialize_text_proto_to_file(trace_descriptor_path, trace_path,
-                                   gen_trace_file)
+                                   gen_trace_file,
+                                   test_extensions_descriptor_path)
       gen_trace_path = os.path.realpath(gen_trace_file.name)
     else:
       gen_trace_file = None
@@ -367,6 +376,10 @@ def main():
                                      'trace')
     trace_descriptor_path = os.path.join(trace_protos_path, 'trace.descriptor')
 
+  test_extensions_descriptor_path = os.path.join(out_path, 'gen', 'protos',
+                                                 'perfetto', 'trace',
+                                                 'test_extensions.descriptor')
+
   if args.metrics_descriptor:
     metrics_descriptor_path = args.metrics_descriptor
   else:
@@ -380,9 +393,11 @@ def main():
       metrics_descriptor_path)
 
   test_run_start = datetime.datetime.now()
-  test_failure, perf_data = run_all_tests(
-      args.trace_processor, trace_descriptor_path, metrics_message_factory,
-      tests, args.keep_input)
+  test_failure, perf_data = run_all_tests(args.trace_processor,
+                                          trace_descriptor_path,
+                                          metrics_message_factory, tests,
+                                          args.keep_input,
+                                          test_extensions_descriptor_path)
   test_run_end = datetime.datetime.now()
 
   sys.stderr.write('[==========] {} tests ran. ({} ms total)\n'.format(

@@ -13,6 +13,19 @@ packet {
 }
 packet {
   trusted_packet_sequence_id: 1
+  timestamp: 0
+  args_descriptor {
+    extension_field {
+      name: "an_extension"
+      extendee: ".perfetto.protos.TrackEvent"
+      number: 1337
+      type: TYPE_STRING
+      label: LABEL_OPTIONAL
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
   timestamp: 1000
   track_event {
     track_uuid: 1
@@ -70,5 +83,6 @@ packet {
       }
       is_coalesced: true
     }
+    [perfetto.protos.an_extension]: "yeet"
   }
 }
