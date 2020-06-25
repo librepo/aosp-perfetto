@@ -349,6 +349,18 @@ void UnwindingWorker::HandleDisconnectSocket(pid_t pid) {
   client_data.sock->Shutdown(/* notify= */ true);
 }
 
+UnwindingWorker::~UnwindingWorker() {
+  // This is a work-around for the problem that we cannot destroy the socket
+  // before the ThreadTaskRunner (see comment in unwinding.h), but also can't
+  // afterwards, because then the taskrunner is invalid.
+  for (auto& pid_and_clientdata : client_data_) {
+    ClientData& client_data = pid_and_clientdata.second;
+    // Destruct socket without calling the taskrunner callbacks. The taskrunner
+    // has already been destructed when we get to destructing the UnixSockets.
+    client_data.sock->ReleaseSocket();
+  }
+}
+
 UnwindingWorker::Delegate::~Delegate() = default;
 
 }  // namespace profiling
