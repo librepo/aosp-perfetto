@@ -13,6 +13,26 @@ packet {
 }
 packet {
   trusted_packet_sequence_id: 1
+  timestamp: 0
+  args_descriptor {
+    extension_field {
+      name: "an_extension"
+      extendee: ".perfetto.protos.TrackEvent"
+      number: 1337
+      type: TYPE_STRING
+      label: LABEL_OPTIONAL
+    }
+    extension_field {
+      name: "an_extension_int"
+      extendee: ".perfetto.protos.TrackEvent"
+      number: 1338
+      type: TYPE_INT32
+      label: LABEL_REPEATED
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 1
   timestamp: 1000
   track_event {
     track_uuid: 1
@@ -70,5 +90,8 @@ packet {
       }
       is_coalesced: true
     }
+    [perfetto.protos.an_extension]: "an extension string!"
+    [perfetto.protos.an_extension_int]: 42
+    [perfetto.protos.an_extension_int]: 1337
   }
 }

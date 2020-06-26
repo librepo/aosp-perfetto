@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/proto/track_event_parser.h"
 
+#include <iostream>
 #include <string>
 
 #include "perfetto/base/logging.h"
@@ -830,6 +831,15 @@ class TrackEventParser::EventImporter {
       log_errors(ParseLogMessage(event_.log_message(), inserter));
     }
 
+    // Register all the extension field descriptors stored in context from
+    // previous packets.
+    for (auto extension_field : context_->extension_fields) {
+      parser_->proto_to_args_.AddExtensionFieldDescriptor(extension_field.data,
+                                                          extension_field.size);
+    }
+    // Clear all the registered extension field descriptors.
+    context_->extension_fields.clear();
+
     log_errors(parser_->proto_to_args_.InternProtoFieldsIntoArgsTable(
         blob_, ".perfetto.protos.TrackEvent", parser_->reflect_fields_,
         inserter, sequence_state_));
@@ -1210,6 +1220,7 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context)
                          context_->storage->InternString("bytes")}} {
   auto status = proto_to_args_.AddProtoFileDescriptor(
       kTrackEventDescriptor.data(), kTrackEventDescriptor.size());
+
   PERFETTO_DCHECK(status.ok());
 
   // Switch |source_location_iid| into its interned data variant.

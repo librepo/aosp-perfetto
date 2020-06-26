@@ -39,6 +39,7 @@
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
+#include "protos/perfetto/trace/args_descriptor.pbzero.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
@@ -181,6 +182,19 @@ util::Status ProtoTraceTokenizer::ParseInternal(
   return util::OkStatus();
 }
 
+util::Status ProtoTraceTokenizer::ParseArgsDescriptor(ConstBytes descriptor) {
+  protos::pbzero::ArgsDescriptor::Decoder args_decoder(descriptor.data,
+                                                       descriptor.size);
+
+  auto it = args_decoder.extension_field();
+  while (it) {
+    context_->extension_fields.push_back(*it);
+    it++;
+  }
+
+  return util::OkStatus();
+}
+
 util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
   protos::pbzero::TracePacket::Decoder decoder(packet.data(), packet.length());
   if (PERFETTO_UNLIKELY(decoder.bytes_left()))
@@ -217,6 +231,10 @@ util::Status ProtoTraceTokenizer::ParsePacket(TraceBlobView packet) {
   if (decoder.has_clock_snapshot()) {
     return ParseClockSnapshot(decoder.clock_snapshot(),
                               decoder.trusted_packet_sequence_id());
+  }
+
+  if (decoder.has_args_descriptor()) {
+    return ParseArgsDescriptor(decoder.args_descriptor());
   }
 
   if (decoder.sequence_flags() &
