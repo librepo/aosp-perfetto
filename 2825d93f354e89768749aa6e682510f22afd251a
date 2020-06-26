@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ef0fe90_efef528b",
+        "filename": "src/trace_processor/metrics/android/android_proxy_power.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-26T09:27:49Z",
+      "side": 1,
+      "message": "nit: should we keep all the SQL keywords upper case?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "2825d93f354e89768749aa6e682510f22afd251a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
