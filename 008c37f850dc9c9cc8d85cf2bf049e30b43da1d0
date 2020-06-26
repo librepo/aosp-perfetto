@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94e62e4b_85837556",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-06-26T14:33:37Z",
+      "side": 1,
+      "message": "As mentioned over chat, I believe what\u0027ll happen is that this destructor will be running while the task runner thread is active, AND poking directly at client_data_, which is owned by the task thread. So it looks like an unsafe race at a glance.",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 1
+      },
+      "revId": "008c37f850dc9c9cc8d85cf2bf049e30b43da1d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
