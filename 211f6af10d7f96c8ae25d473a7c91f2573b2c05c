@@ -22,6 +22,29 @@
       "revId": "211f6af10d7f96c8ae25d473a7c91f2573b2c05c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f149b871_d5e9d6a6",
+        "filename": "ui/src/common/query_iterator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-26T12:39:47Z",
+      "side": 1,
+      "message": "??",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "revId": "211f6af10d7f96c8ae25d473a7c91f2573b2c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
