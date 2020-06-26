@@ -1,0 +1,13 @@
+Autosubmit+1: Yiwei Zhang <zzyiwei@google.com>
+Code-Review+2: Adithya Srinivasan <adsrini@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Oystein Eftevaag <oysteine@google.com>
+Code-Review+1: Peiyong Lin <lpy@google.com>
+Code-Review+2: Isabelle Taylor <taylori@google.com>
+Verified+1: Oystein Eftevaag <oysteine@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 26 Jun 2020 00:42:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1350703
+Project: platform/external/perfetto
+Branch: refs/heads/master
