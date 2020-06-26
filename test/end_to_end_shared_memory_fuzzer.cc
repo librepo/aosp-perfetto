@@ -119,20 +119,20 @@ class FuzzerFakeProducerThread {
   ~FuzzerFakeProducerThread() {
     if (!runner_)
       return;
-    runner_->PostTaskAndWaitForTesting([this]() { producer_.reset(); });
+    runner_->PostTaskAndBlockUntilCompletion([this]() { producer_.reset(); });
   }
 
   void Connect() {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.prd.fake");
-    runner_->PostTaskAndWaitForTesting([this]() {
+    runner_->PostTaskAndBlockUntilCompletion([this]() {
       producer_.reset(new FakeProducer("android.perfetto.FakeProducer", data_,
                                        size_, on_produced_and_committed_));
-      producer_->Connect(TEST_PRODUCER_SOCK_NAME, runner_->get());
+      producer_->Connect(TEST_PRODUCER_SOCK_NAME, &runner_.value());
     });
   }
 
  private:
-  base::Optional<base::ThreadTaskRunner> runner_;  // Keep first.
+  base::Optional<base::ThreadTaskRunner> runner_;  // Keep first. // TODO <-
 
   std::unique_ptr<FakeProducer> producer_;
   const uint8_t* data_;

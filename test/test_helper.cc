@@ -41,7 +41,7 @@ uint64_t TestHelper::next_instance_num_ = 0;
 TestHelper::TestHelper(base::TestTaskRunner* task_runner)
     : instance_num_(next_instance_num_++),
       task_runner_(task_runner),
-      service_thread_(TEST_PRODUCER_SOCK_NAME, TEST_CONSUMER_SOCK_NAME),
+      service_thread_(TEST_PRODUCER_SOCK_NAME, TEST_CONSUMER_SOCK_NAME), // TODO
       fake_producer_thread_(TEST_PRODUCER_SOCK_NAME,
                             WrapTask(CreateCheckpoint("producer.connect")),
                             WrapTask(CreateCheckpoint("producer.setup")),
@@ -80,7 +80,15 @@ void TestHelper::OnTraceData(std::vector<TracePacket> packets, bool has_more) {
 
 void TestHelper::StartServiceIfRequired() {
 #if PERFETTO_BUILDFLAG(PERFETTO_START_DAEMONS)
-  service_thread_.Start();
+  PERFETTO_LOG("STARTING SVC");
+   service_thread_.Start();
+  // service_thread_.emplace(
+  //     [](base::TaskRunner* runner) {
+  //       return std::unique_ptr<LocalService>(new LocalService(
+  //           TEST_PRODUCER_SOCK_NAME, TEST_CONSUMER_SOCK_NAME, runner));
+  //     },
+  //     "perfetto.svc");
+  PERFETTO_LOG("STARTED SVC");
 #endif
 }
 

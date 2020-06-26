@@ -17,6 +17,9 @@
 #ifndef TEST_TEST_HELPER_H_
 #define TEST_TEST_HELPER_H_
 
+
+#include "perfetto/base/thread_utils.h"
+
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/thread_task_runner.h"
 #include "perfetto/ext/tracing/core/consumer.h"
@@ -34,6 +37,50 @@
 
 namespace perfetto {
 
+
+class LocalService {
+public:
+//::function<std::unique_ptr<LocalService>(ptr...)>
+
+
+//  static base::WorkerThread<LocalService>::FactoryT Factory(const std::string& producer_socket,
+//                 const std::string& consumer_socket) {
+//    return [producer_socket, consumer_socket] (base::TaskRunner* runner) {
+//       svc_ = ServiceIPCHost::CreateInstance(runner_->unix_runner());
+//       unlink(producer_socket_.c_str());
+//       unlink(consumer_socket_.c_str());
+
+//       bool res =
+//           svc_->Start(producer_socket_.c_str(), consumer_socket_.c_str());
+//       PERFETTO_CHECK(res);
+//    };
+//  }
+
+
+// TODO: try adding thread checkers?
+
+
+
+//  LocalService(const std::string& producer_socket,
+//               const std::string& consumer_socket,
+//               base::TaskRunner* runner) {
+//    PERFETTO_LOG("ZXF: constructing Service on tid %d", base::GetThreadId());
+//    svc_ = ServiceIPCHost::CreateInstance(runner);
+//    unlink(producer_socket.c_str());
+//    unlink(consumer_socket.c_str());
+
+//    bool res = svc_->Start(producer_socket.c_str(), consumer_socket.c_str());
+//    PERFETTO_CHECK(res);
+//  }
+
+//  ~LocalService() {
+//    PERFETTO_LOG("ZXF: destructing Service on tid %d", base::GetThreadId());
+//  }
+
+// private:
+//   std::unique_ptr<ServiceIPCHost> svc_;
+};
+
 // This is used only in daemon starting integrations tests.
 class ServiceThread {
  public:
@@ -44,13 +91,13 @@ class ServiceThread {
   ~ServiceThread() {
     if (!runner_)
       return;
-    runner_->PostTaskAndWaitForTesting([this]() { svc_.reset(); });
+    runner_->PostTaskAndBlockUntilCompletion([this]() { svc_.reset(); });
   }
 
   void Start() {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.svc");
-    runner_->PostTaskAndWaitForTesting([this]() {
-      svc_ = ServiceIPCHost::CreateInstance(runner_->get());
+    runner_->PostTaskAndBlockUntilCompletion([this]() {
+      svc_ = ServiceIPCHost::CreateInstance(runner_->unix_runner());
       unlink(producer_socket_.c_str());
       unlink(consumer_socket_.c_str());
 
@@ -79,14 +126,14 @@ class ProbesProducerThread {
   ~ProbesProducerThread() {
     if (!runner_)
       return;
-    runner_->PostTaskAndWaitForTesting([this]() { producer_.reset(); });
+    runner_->PostTaskAndBlockUntilCompletion([this]() { producer_.reset(); });
   }
 
   void Connect() {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.prd.probes");
-    runner_->PostTaskAndWaitForTesting([this]() {
+    runner_->PostTaskAndBlockUntilCompletion([this]() {
       producer_.reset(new ProbesProducer());
-      producer_->ConnectWithRetries(producer_socket_.c_str(), runner_->get());
+      producer_->ConnectWithRetries(producer_socket_.c_str(), runner_->unix_runner());
     });
   }
 
@@ -108,21 +155,21 @@ class FakeProducerThread {
         setup_callback_(std::move(setup_callback)),
         start_callback_(std::move(start_callback)) {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.prd.fake");
-    runner_->PostTaskAndWaitForTesting([this]() {
+    runner_->PostTaskAndBlockUntilCompletion([this]() {
       producer_.reset(
-          new FakeProducer("android.perfetto.FakeProducer", runner_->get()));
+          new FakeProducer("android.perfetto.FakeProducer", runner_->unix_runner()));
     });
   }
 
   ~FakeProducerThread() {
-    runner_->PostTaskAndWaitForTesting([this]() { producer_.reset(); });
+    runner_->PostTaskAndBlockUntilCompletion([this]() { producer_.reset(); });
   }
 
   void Connect() {
-    runner_->PostTaskAndWaitForTesting([this]() {
-      producer_->Connect(producer_socket_.c_str(), std::move(connect_callback_),
-                         std::move(setup_callback_), std::move(start_callback_),
-                         std::move(shm_), std::move(shm_arbiter_));
+    runner_->PostTaskAndBlockUntilCompletion([this]() {
+      producer_->Connect(producer_socket_.c_str(), std::move(setup_callback_),
+                         std::move(start_callback_), std::move(shm_),
+                         std::move(shm_arbiter_));
     });
   }
 
@@ -144,7 +191,7 @@ class FakeProducerThread {
   }
 
  private:
-  base::Optional<base::ThreadTaskRunner> runner_;  // Keep first.
+  base::Optional<base::ThreadTaskRunner> runner_;  // Keep first. //TODO
 
   std::string producer_socket_;
   std::unique_ptr<FakeProducer> producer_;
@@ -214,6 +261,7 @@ class TestHelper : public Consumer {
   std::function<void()> WrapTask(const std::function<void()>& function);
 
   base::ThreadTaskRunner* service_thread() { return service_thread_.runner(); }
+
   base::ThreadTaskRunner* producer_thread() {
     return fake_producer_thread_.runner();
   }
@@ -234,6 +282,7 @@ class TestHelper : public Consumer {
   std::vector<protos::gen::TracePacket> trace_;
 
   ServiceThread service_thread_;
+  //base::Optional<base::WorkerThread<LocalService>> service_thread_;
   FakeProducerThread fake_producer_thread_;
 
   std::unique_ptr<TracingService::ConsumerEndpoint> endpoint_;  // Keep last.

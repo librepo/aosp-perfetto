@@ -36,68 +36,112 @@
 namespace perfetto {
 namespace base {
 
-ThreadTaskRunner::ThreadTaskRunner(ThreadTaskRunner&& other) noexcept
-    : thread_(std::move(other.thread_)), task_runner_(other.task_runner_) {
-  other.task_runner_ = nullptr;
+ThreadTaskRunner::ThreadTaskRunner(
+    std::function<std::unique_ptr<Empty>(TaskRunner*)> factory)
+    : worker_thread_(factory) {}
+
+// TODO: remember ptr in class?
+void ThreadTaskRunner::PostTask(std::function<void()> task) {
+  worker_thread_.runner()->PostTask(std::move(task));
 }
 
-ThreadTaskRunner& ThreadTaskRunner::operator=(ThreadTaskRunner&& other) {
-  this->~ThreadTaskRunner();
-  new (this) ThreadTaskRunner(std::move(other));
-  return *this;
+void ThreadTaskRunner::PostDelayedTask(std::function<void()> task,
+                                       uint32_t delay_ms) {
+  worker_thread_.runner()->PostDelayedTask(std::move(task), delay_ms);
 }
 
-ThreadTaskRunner::~ThreadTaskRunner() {
-  if (task_runner_) {
-    PERFETTO_CHECK(!task_runner_->QuitCalled());
-    task_runner_->Quit();
-
-    PERFETTO_DCHECK(thread_.joinable());
-  }
-  if (thread_.joinable())
-    thread_.join();
+void ThreadTaskRunner::AddFileDescriptorWatch(int fd,
+                                              std::function<void()> task) {
+  worker_thread_.runner()->AddFileDescriptorWatch(fd, std::move(task));
 }
 
-ThreadTaskRunner::ThreadTaskRunner(const std::string& name) : name_(name) {
-  std::mutex init_lock;
-  std::condition_variable init_cv;
-
-  std::function<void(UnixTaskRunner*)> initializer =
-      [this, &init_lock, &init_cv](UnixTaskRunner* task_runner) {
-        std::lock_guard<std::mutex> lock(init_lock);
-        task_runner_ = task_runner;
-        // Notify while still holding the lock, as init_cv ceases to exist as
-        // soon as the main thread observes a non-null task_runner_, and it can
-        // wake up spuriously (i.e. before the notify if we had unlocked before
-        // notifying).
-        init_cv.notify_one();
-      };
-
-  thread_ = std::thread(&ThreadTaskRunner::RunTaskThread, this,
-                        std::move(initializer));
-
-  std::unique_lock<std::mutex> lock(init_lock);
-  init_cv.wait(lock, [this] { return !!task_runner_; });
+void ThreadTaskRunner::RemoveFileDescriptorWatch(int fd) {
+  worker_thread_.runner()->RemoveFileDescriptorWatch(fd);
 }
 
-void ThreadTaskRunner::RunTaskThread(
-    std::function<void(UnixTaskRunner*)> initializer) {
-  if (!name_.empty()) {
-    base::MaybeSetThreadName(name_);
-  }
-
-  UnixTaskRunner task_runner;
-  task_runner.PostTask(std::bind(std::move(initializer), &task_runner));
-  task_runner.Run();
+bool ThreadTaskRunner::RunsTasksOnCurrentThread() const {
+  return worker_thread_.runner()->RunsTasksOnCurrentThread();
 }
 
-void ThreadTaskRunner::PostTaskAndWaitForTesting(std::function<void()> fn) {
+// ThreadTaskRunner::ThreadTaskRunner(ThreadTaskRunner&& other) noexcept
+//     : task_runner_(other.task_runner_),
+//       thread_(std::move(other.thread_)),
+//       destruction_observers_(std::move(other.destruction_observers_)) {
+//   other.task_runner_ = nullptr;
+// }
+
+// ThreadTaskRunner& ThreadTaskRunner::operator=(ThreadTaskRunner&& other) {
+//   this->~ThreadTaskRunner();
+//   new (this) ThreadTaskRunner(std::move(other));
+//   return *this;
+// }
+
+// ThreadTaskRunner::~ThreadTaskRunner() {
+//   PERFETTO_LOG("ZXF: initiating TTR destruction from tid %d (tr*: %p)",
+//                base::GetThreadId(), reinterpret_cast<void*>(task_runner_));
+//   if (task_runner_) {
+//     PERFETTO_CHECK(!task_runner_->QuitCalled());
+//     task_runner_->Quit();
+
+//     PERFETTO_DCHECK(thread_.joinable());
+//   }
+//   if (thread_.joinable())
+//     thread_.join();
+// }
+
+// WorkerThread::ThreadTaskRunner(const std::string& name) : name_(name) {
+//   std::mutex init_lock;
+//   std::condition_variable init_cv;
+
+//   PERFETTO_LOG("ZXF: constructing TTR from tid %d", base::GetThreadId());
+
+//   std::function<void(UnixTaskRunner*)> initializer =
+//       [this, &init_lock, &init_cv](UnixTaskRunner* task_runner) {
+//         std::lock_guard<std::mutex> lock(init_lock);
+//         task_runner_ = task_runner;
+//         // Notify while still holding the lock, as init_cv ceases to exist as
+//         // soon as the main thread observes a non-null task_runner_, and it
+//         can
+//         // wake up spuriously (i.e. before the notify if we had unlocked
+//         before
+//         // notifying).
+//         init_cv.notify_one();
+//       };
+
+//   thread_ = std::thread(&ThreadTaskRunner::RunTaskThread, this,
+//                         std::move(initializer));
+
+//   std::unique_lock<std::mutex> lock(init_lock);
+//   init_cv.wait(lock, [this] { return !!task_runner_; });
+// }
+
+// void ThreadTaskRunner::RunTaskThread(
+//     std::function<void(UnixTaskRunner*)> initializer) {
+//   PERFETTO_LOG("ZXF: starting task thread, tid %d", base::GetThreadId());
+//   if (!name_.empty()) {
+//     base::MaybeSetThreadName(name_);
+//   }
+
+//   UnixTaskRunner task_runner;
+//   task_runner.PostTask(std::bind(std::move(initializer), &task_runner));
+//   task_runner.Run();
+
+//   // PERFETTO_LOG("ZXF: invoking callbacks on tid %d", base::GetThreadId());
+//   // // Invoke the cleanup callbacks, as the thread is going away.
+//   // for (const auto& callback : destruction_observers_) {
+//   //   callback();
+//   // }
+//   // destruction_observers_.clear();
+// }
+
+void ThreadTaskRunner::PostTaskAndBlockUntilCompletion(
+    std::function<void()> fn) {
   std::mutex mutex;
   std::condition_variable cv;
 
   std::unique_lock<std::mutex> lock(mutex);
   bool done = false;
-  task_runner_->PostTask([&mutex, &cv, &done, &fn] {
+  worker_thread_.runner()->PostTask([&mutex, &cv, &done, &fn] {
     fn();
 
     std::lock_guard<std::mutex> inner_lock(mutex);
@@ -109,8 +153,9 @@ void ThreadTaskRunner::PostTaskAndWaitForTesting(std::function<void()> fn) {
 
 uint64_t ThreadTaskRunner::GetThreadCPUTimeNsForTesting() {
   uint64_t thread_time_ns = 0;
-  PostTaskAndWaitForTesting([&thread_time_ns] {
-    thread_time_ns = static_cast<uint64_t>(base::GetThreadCPUTimeNs().count());
+  PostTaskAndBlockUntilCompletion([&thread_time_ns] {
+    thread_time_ns =
+    static_cast<uint64_t>(base::GetThreadCPUTimeNs().count());
   });
   return thread_time_ns;
 }
