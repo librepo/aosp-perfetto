@@ -22,6 +22,30 @@
       "revId": "a53f62aa5a2e3d605bd70e66c98be023e8826cae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a10b787_430ce505",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-26T13:41:11Z",
+      "side": 1,
+      "message": "done, thanks!",
+      "parentUuid": "3ce90111_6ea3e8a6",
+      "range": {
+        "startLine": 142,
+        "startChar": 43,
+        "endLine": 142,
+        "endChar": 62
+      },
+      "revId": "a53f62aa5a2e3d605bd70e66c98be023e8826cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
