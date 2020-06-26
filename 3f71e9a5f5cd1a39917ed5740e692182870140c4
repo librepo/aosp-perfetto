@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "131ac34d_88365e11",
+        "filename": "tools/check_proto_comments",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-26T13:17:43Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this line to where it\u0027s actually being used.",
+      "range": {
+        "startLine": 30,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "3f71e9a5f5cd1a39917ed5740e692182870140c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd165fd8_0f1a1dc4",
+        "filename": "tools/check_proto_comments",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-26T13:17:43Z",
+      "side": 1,
+      "message": "nit: I\u0027d do as above and invert this if check and continue of it\u0027s not a .proto",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "3f71e9a5f5cd1a39917ed5740e692182870140c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2496a730_de855bde",
+        "filename": "tools/check_proto_comments",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-26T13:17:43Z",
+      "side": 1,
+      "message": "Given that you don\u0027t use any of the matches returned from findall, I think search is more accurate here.",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "3f71e9a5f5cd1a39917ed5740e692182870140c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bcee22_d9824dea",
+        "filename": "tools/check_proto_comments",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-26T13:17:43Z",
+      "side": 1,
+      "message": "nit: I\u0027d make these variables a bit more representative of what they actually mean.",
+      "range": {
+        "startLine": 37,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "3f71e9a5f5cd1a39917ed5740e692182870140c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7e3ec8_9339d9dc",
+        "filename": "tools/check_proto_comments",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-26T13:17:43Z",
+      "side": 1,
+      "message": "I\u0027d invert the if check as above.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "3f71e9a5f5cd1a39917ed5740e692182870140c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b15ca17d_9a985a25",
+        "filename": "tools/check_proto_comments",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-26T13:17:43Z",
+      "side": 1,
+      "message": "nit: I\u0027d add a new line between the file and the \"Please move\" part.",
+      "range": {
+        "startLine": 47,
+        "startChar": 55,
+        "endLine": 48,
+        "endChar": 69
+      },
+      "revId": "3f71e9a5f5cd1a39917ed5740e692182870140c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
