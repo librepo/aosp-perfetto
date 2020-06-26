@@ -1,0 +1,56 @@
+#!/usr/bin/env python
+# Copyright (C) 2020 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# This tool checks for inline comments in proto files
+
+import os
+import re
+import subprocess
+import sys
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def main():
+  errors = 0
+  protos_root = os.path.join(ROOT_DIR, 'protos')
+  for root, _, files in os.walk(protos_root):
+    for fname in files:
+      fpath = os.path.join(root, fname)
+      rel_path = os.path.relpath(fpath, ROOT_DIR)
+      if not os.path.isfile(fpath):
+        continue
+      if fpath.endswith('.proto'):
+        with open(fpath) as f:
+          lines = f.readlines()
+        for line in lines:
+          m = line.find('//')
+          c = re.findall(r'^\s*\*', line)
+          s = re.findall(r'^\s*//', line)
+          if m == -1 or c:
+            continue
+
+          # Allow only commented lines, not inline comments
+          if not s:
+            sys.stderr.write(
+                ('Proto file %s has inline comment: \t%sPlease move the ' +
+                'comment to the previous line.\n') % (rel_path, line))
+            errors += 1
+            continue
+
+  return 0 if errors == 0 else 1
+
+
+if __name__ == '__main__':
+  sys.exit(main())
