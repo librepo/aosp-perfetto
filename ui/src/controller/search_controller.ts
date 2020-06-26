@@ -19,11 +19,15 @@ import {TimeSpan} from '../common/time';
 import {Controller} from './controller';
 import {App} from './globals';
 
+export function escapeQuery(s: string): string {
+  // See https://www.sqlite.org/lang_expr.html#:~:text=A%20string%20constant
+  return `'%${s.replace('\'', '\'\'')}%'`;
+}
+
 export interface SearchControllerArgs {
   engine: Engine;
   app: App;
 }
-
 
 export class SearchController extends Controller<'main'> {
   private engine: Engine;
@@ -135,8 +139,8 @@ export class SearchController extends Controller<'main'> {
       where rowid = 0;`);
 
     const rawUtidResult = await this.query(`select utid from thread join process
-      using(upid) where thread.name like "%${search}%" or process.name like "%${
-        search}%"`);
+      using(upid) where thread.name like ${escapeQuery(search)}
+      or process.name like ${escapeQuery(search)}`);
 
     const utids = [...rawUtidResult.columns[0].longValues!];
 
@@ -157,7 +161,7 @@ export class SearchController extends Controller<'main'> {
               select
               quantum_ts
               from search_summary_slice_span
-              where name like '%${search}%'
+              where name like ${escapeQuery(search)}
           )
           group by quantum_ts
           order by quantum_ts;`);
@@ -197,8 +201,9 @@ export class SearchController extends Controller<'main'> {
     }
 
     const rawUtidResult = await this.query(`select utid from thread join process
-    using(upid) where thread.name like "%${search}%" or process.name like "%${
-        search}%"`);
+    using(upid) where
+      thread.name like ${escapeQuery(search)} or
+      process.name like ${escapeQuery(search)}`);
     const utids = [...rawUtidResult.columns[0].longValues!];
 
     const rawResult = await this.query(`
@@ -218,7 +223,7 @@ export class SearchController extends Controller<'main'> {
       0 as utid
       from slice
       inner join track on slice.track_id = track.id
-      and slice.name like '%${search}%'
+      and slice.name like ${escapeQuery(search)}
     order by ts`);
 
     const numRows = +rawResult.numRecords;
