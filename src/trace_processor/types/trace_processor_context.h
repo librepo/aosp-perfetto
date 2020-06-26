@@ -20,6 +20,7 @@
 #include <memory>
 #include <vector>
 
+#include "perfetto/protozero/field.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/types/destructible.h"
 
@@ -107,6 +108,10 @@ class TraceProcessorContext {
   std::vector<ProtoImporterModule*> modules_by_field;
   std::vector<std::unique_ptr<ProtoImporterModule>> modules;
   FtraceModule* ftrace_module = nullptr;
+
+  // Temporary storage for extension field descriptors, to be ingested in track
+  // event parser.
+  std::vector<protozero::ConstBytes> extension_fields;
 };
 
 }  // namespace trace_processor
