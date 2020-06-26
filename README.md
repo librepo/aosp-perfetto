@@ -1,4 +1,5 @@
 # Perfetto - System profiling, app tracing and trace analysis
+TEST
 
 Perfetto is a production-grade open-source stack for performance
 instrumentation and trace analysis. It offers services and libraries and for
