@@ -46,6 +46,30 @@
       "revId": "2825d93f354e89768749aa6e682510f22afd251a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b9110ce_fa4e070b",
+        "filename": "src/trace_processor/metrics/android/android_proxy_power.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-26T12:13:04Z",
+      "side": 1,
+      "message": "Some sort of SQL auto format? that\u0027d be amazing ;)",
+      "parentUuid": "9d81fe2b_3db2d100",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "2825d93f354e89768749aa6e682510f22afd251a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
