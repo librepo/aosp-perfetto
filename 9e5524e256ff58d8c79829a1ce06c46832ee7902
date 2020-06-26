@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a343cde_48c132ab",
+        "filename": "tools/check_proto_comments",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-26T14:42:20Z",
+      "side": 1,
+      "message": "nit: this should also be search.",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "9e5524e256ff58d8c79829a1ce06c46832ee7902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c801175c_654a2c23",
+        "filename": "tools/check_proto_comments",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-26T14:42:20Z",
+      "side": 1,
+      "message": "nit: don\u0027t need this continue.",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "9e5524e256ff58d8c79829a1ce06c46832ee7902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
