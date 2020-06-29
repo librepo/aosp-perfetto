@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9700522_c365738e",
+        "filename": "ui/src/common/query_iterator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-29T14:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6442833_adce0d30",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "211f6af10d7f96c8ae25d473a7c91f2573b2c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f149b871_d5e9d6a6",
         "filename": "ui/src/common/query_iterator.ts",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "211f6af10d7f96c8ae25d473a7c91f2573b2c05c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c240c91_4962bf65",
+        "filename": "ui/src/common/query_iterator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-29T14:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f149b871_d5e9d6a6",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "revId": "211f6af10d7f96c8ae25d473a7c91f2573b2c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
