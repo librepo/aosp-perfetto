@@ -3280,3 +3280,15 @@ perfetto_gensignature_internal_only(
         "__TRACE_PROCESSOR_SIG_TAG2",
     ],
 )
+
+perfetto_py_binary(
+    name = "api_main",
+    srcs = ["src/trace_processor/python/api_main.py"],
+    main = "src/trace_processor/python/api_main.py",
+    deps = [":api_main_lib"],
+)
+
+py_library(
+    name = "api_main_lib",
+    srcs = ["src/trace_processor/python/api_main.py"],
+)
