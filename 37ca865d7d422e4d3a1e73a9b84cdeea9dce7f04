@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a98e8cb_0f1f1016",
+        "filename": "BUILD.extras",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-29T17:14:24Z",
+      "side": 1,
+      "message": "nit: this should be perfetto_py_library. This will require you to modify bazel/standalone/perfetto_cfg.bzl and bazel/rules.bzl to add the rule and the default empty implementation. You should be able to follow the existing py_binary rule we have.\n\nWe do this so that other embedders of Perfetto and trace processor (e.g. Android Gaming Inspector) don\u0027t have to depend on Python if they are not building the Python API.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "37ca865d7d422e4d3a1e73a9b84cdeea9dce7f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf32afc0_369e2d0b",
+        "filename": "BUILD.extras",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-29T17:14:24Z",
+      "side": 1,
+      "message": "So what I was thinking was we\u0027d have two files: one with the api which would just be an empty file (maybe with just a TraceProcessorHttp class with no functions) defined and one with an example usage of the api (slightly expanding on the the api_main.py you have herewhich for now would just import and instantiate the TraceProcessorHttp class).\n\nThis would allow us to verify that Bazel (and eventually G3) is correctly handling Python deps :)",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 81,
+        "endChar": 54
+      },
+      "revId": "37ca865d7d422e4d3a1e73a9b84cdeea9dce7f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
