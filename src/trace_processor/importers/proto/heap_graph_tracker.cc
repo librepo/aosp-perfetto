@@ -69,6 +69,26 @@ std::set<tables::HeapGraphObjectTable::Id> GetChildren(
   }
   return children;
 }
+
+base::Optional<tables::HeapGraphObjectTable::Id> GetFieldObj(
+    const TraceStorage& storage,
+    const std::string& field_name,
+    uint32_t ref_set_id) {
+  const auto& refs_tbl = storage.heap_graph_reference_table();
+
+  auto filtered = refs_tbl.Filter(
+      {refs_tbl.reference_set_id().eq(ref_set_id),
+       refs_tbl.field_name().eq(NullTermStringView(field_name))});
+  auto refs_it = filtered.IterateRows();
+  if (refs_it) {
+    return tables::HeapGraphObjectTable::Id(static_cast<uint32_t>(
+        refs_it
+            .Get(static_cast<uint32_t>(
+                tables::HeapGraphReferenceTable::ColumnIndex::owned_id))
+            .AsLong()));
+  }
+  return {};
+}
 }  // namespace
 
 void MarkRoot(TraceStorage* storage,
@@ -461,7 +481,6 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
         context_->storage->IncrementIndexedStats(
             stats::heap_graph_invalid_string_id,
             static_cast<int>(sequence_state.current_upid));
-
       } else {
         location_name = it->second;
       }
@@ -529,7 +548,50 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
     }
   }
 
+  ResolveJavaRuntimeObjects(sequence_state);
   sequence_state_.erase(seq_id);
+}
+
+void HeapGraphTracker::ResolveJavaRuntimeObjects(const SequenceState& seq) {
+  // Resolve superclasses by iterating heap graph objects and identifying the
+  // superClass field.
+  const auto& objects_tbl = context_->storage->heap_graph_object_table();
+  const auto& class_tbl = context_->storage->heap_graph_class_table();
+
+  auto filtered =
+      objects_tbl.Filter({objects_tbl.upid().eq(seq.current_upid),
+                          objects_tbl.graph_sample_ts().eq(seq.current_ts)});
+  for (auto obj_it = filtered.IterateRows(); obj_it; obj_it.Next()) {
+    auto type_id = tables::HeapGraphClassTable::Id(static_cast<uint32_t>(
+        obj_it
+            .Get(static_cast<uint32_t>(
+                tables::HeapGraphObjectTable::ColumnIndex::type_id))
+            .AsLong()));
+    uint32_t type_idx = *class_tbl.id().IndexOf(type_id);
+    auto class_name = context_->storage->GetString(class_tbl.name()[type_idx]);
+    if (!class_name.StartsWith("java.lang.Class<"))
+      continue;
+
+    auto ref_set_id = static_cast<uint32_t>(
+        obj_it
+            .Get(static_cast<uint32_t>(
+                tables::HeapGraphObjectTable::ColumnIndex::reference_set_id))
+            .AsLong());
+    auto super_obj_id = GetFieldObj(*context_->storage,
+                                    "java.lang.Class.superClass", ref_set_id);
+    // This is expected to be missing for Object and primitive types
+    if (!super_obj_id)
+      continue;
+
+    // Lookup the super obj type id
+    auto super_obj_idx = objects_tbl.id().IndexOf(*super_obj_id);
+    PERFETTO_CHECK(super_obj_idx);
+    auto super_type_id = objects_tbl.type_id()[*super_obj_idx];
+
+    context_->storage->mutable_heap_graph_class_table()
+        ->mutable_superclass_id()
+        ->Set(type_idx, super_type_id);
+  }
 }
 
 void FindPathFromRoot(const TraceStorage& storage,
