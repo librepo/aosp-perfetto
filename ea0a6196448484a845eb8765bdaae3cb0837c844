@@ -1,0 +1,533 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc397f62_6e360589",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "Thanks for adding documentation about this! 😊",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53f72a94_40a89fbd",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 10,
+        "endChar": 66
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f066356_aaf0bb28",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: instead: \"a\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 58,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78860cc6_953499f5",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 17,
+        "startChar": 59,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86cd5d5_8727f028",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: maybe mention trace processor too (not everyone uses the UI)",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9272b6_c6c3b928",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "Maybe also mention that:\n- this currently only supports extensions of the TrackEvent message\n- parsing of the extension fields is done automatically in trace processor via ProtoToArgsUtils\n- the arguments provided this way thus appear in the args table",
+      "range": {
+        "startLine": 36,
+        "startChar": 53,
+        "endLine": 36,
+        "endChar": 67
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e973c5_42c18c5f",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 41,
+        "startChar": 58,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdfeec92_36f8a09c",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb766b43_cc70d9e6",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 47,
+        "startChar": 78,
+        "endLine": 47,
+        "endChar": 79
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6517498d_756b4d30",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 49,
+        "startChar": 41,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d081ddd1_a0a5f1b6",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "typo: is",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c63d5f1_a70c7cbf",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: the (or strike \"compiler\")",
+      "range": {
+        "startLine": 50,
+        "startChar": 39,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2209792_c7ca520c",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 50,
+        "startChar": 86,
+        "endLine": 50,
+        "endChar": 87
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28d171f_e2c705e1",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: extension",
+      "range": {
+        "startLine": 51,
+        "startChar": 80,
+        "endLine": 51,
+        "endChar": 81
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c225919_7de34950",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "hmm, should we just have trace_processor_shell depend on this? I think we might not have a separate build target for diff tests. Somehow we have to ensure it gets build before you run diff_test_trace_processor.py.\n\nEven easier: Maybe we should just include these in trace.proto (gen_merged_protos). Then you also don\u0027t need any modifications to diff_test_trace_processor.py... I\u0027d ping Lalit about this 😊",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9db00b8_204ebead",
+        "filename": "protos/perfetto/trace/args_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "nit: extension",
+      "range": {
+        "startLine": 23,
+        "startChar": 51,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87ebbb9_a68a5f41",
+        "filename": "protos/perfetto/trace/args_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "I wonder if we should make this a more generic message that can contain a FileDescriptorProto and make it less TrackEvent-specific (e.g. to later allow similar extension points elsewhere).\n\nwdyt?",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9cd205_6dc7abcd",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "I think we should come up with something more concrete here, and avoid reserving large ranges without specific use cases or an ownership mechanism.\n\nFor the purpose of this change, maybe we can just reserve a handful of (very high) IDs as \"extensions for testing only\". And add a large comment + TODO along the lines of \"extensions are WIP, contact perfetto-dev@gmail.com if you are interested\".",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00154480_32c179d3",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "left over? or do we need to handle this case?",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64c0149_fd2a9bb2",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "I wonder if we should integrate this into AddProtoFileDescriptor .. i.e. parse the extension fields (and their respective root messages) in the descriptor passed to AddProtoFileDescriptor().\n\nThat way, we could in theory also support extensions in other (non-root) messages in the future.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 34
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ddcc4b_665f0552",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "with above, this map would then probably be keyed by message name \u0026 id",
+      "range": {
+        "startLine": 201,
+        "startChar": 21,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c0392b_bfe616ca",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "Maybe we could move the ProtoToArgsTable instance into the context and add descriptors to it explicitly from here? It\u0027d easier to follow than the current \"add to context, consume and clear on first TrackEvent\" mechanism.\n\nFrom my PoV this would make even more sense if we could support extensions more generically in it (i.e. not only for the root message) 😊",
+      "range": {
+        "startLine": 191,
+        "startChar": 14,
+        "endLine": 191,
+        "endChar": 30
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6725d85e_3705b06c",
+        "filename": "test/trace_processor/track_event_typed_args_args.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-06-29T15:52:35Z",
+      "side": 1,
+      "message": "why does this start with \"chrome_latency_info\"?",
+      "range": {
+        "startLine": 6,
+        "startChar": 38,
+        "endLine": 6,
+        "endChar": 57
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
