@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0fb8fcf5_a3112e76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-29T18:30:58Z",
+      "side": 1,
+      "message": "can we link to the tracker bug so people interesetd can follow the evolution of this ?",
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc397f62_6e360589",
         "filename": "docs/design-docs/extensions.md",
         "patchSetId": 5
@@ -347,6 +364,30 @@
     },
     {
       "key": {
+        "uuid": "813f29a0_6b5b1c4f",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-29T18:30:58Z",
+      "side": 1,
+      "message": "yes I\u0027d just make them part of the \"official\" proto and have them everywhere.\nWe did the same for a bunch of other testin gprotos. Not worth the complexity of maintaining separate targets.\nJust pick a range for tests and don\u0027t assign a random 1337 😊",
+      "parentUuid": "0c225919_7de34950",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9db00b8_204ebead",
         "filename": "protos/perfetto/trace/args_descriptor.proto",
         "patchSetId": 5
@@ -393,6 +434,98 @@
     },
     {
       "key": {
+        "uuid": "4b5bdf2e_b2188d43",
+        "filename": "protos/perfetto/trace/args_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-29T18:30:58Z",
+      "side": 1,
+      "message": "(Proto)ExtensionDescriptor? args is imho a bit too generic",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065224a2_a7b1a8ca",
+        "filename": "protos/perfetto/trace/test_extensions.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-29T18:30:58Z",
+      "side": 1,
+      "message": "1. reserve some ranges just for tests.\n2. Call these someting_for_testing, so it\u0027s clear (And consistent with what we did elsewhere)",
+      "range": {
+        "startLine": 28,
+        "startChar": 33,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5909626d_1788f268",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-29T18:30:58Z",
+      "side": 1,
+      "message": "I\u0027d give a bit more context, it\u0027s nice if this file it\u0027s more self-describing. I\u0027d say someting like:\n\n// Data sources can extend the trace proto with custom extension protos (see docs/...).\n// When they do that, the descriptor of their extension proto descriptor is serialized in this\n// packet. This allows trace_processor to deserialize extended messages using reflection even\n// if the extension proto is not checked in the perfetto repo.\n\nOr something like that",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 30
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479c3bad_bf17812c",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-29T18:30:58Z",
+      "side": 1,
+      "message": "minor bikeshedding, why Arg and not Extension(Descriptor) ? Arg is imho a bit too generic",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f9cd205_6dc7abcd",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 5
@@ -404,6 +537,30 @@
       "writtenOn": "2020-06-29T15:52:35Z",
       "side": 1,
       "message": "I think we should come up with something more concrete here, and avoid reserving large ranges without specific use cases or an ownership mechanism.\n\nFor the purpose of this change, maybe we can just reserve a handful of (very high) IDs as \"extensions for testing only\". And add a large comment + TODO along the lines of \"extensions are WIP, contact perfetto-dev@gmail.com if you are interested\".",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8be2dde5_548f1d2d",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-29T18:30:58Z",
+      "side": 1,
+      "message": "I\u0027d:\n\n1. Reserve a range for chrome as a starter with a comment saying something like: we are working on it, TODO(bug number). If interested ping [1]. We\u0027ll update this once everything works.\n... or something better worded.\n\n2. Reserve a range for tests.\n\nTHen, once everything works we come back ehre figure out something better.\nIMHO it should be something like\nA) reserve a range for your own project.\nB) for small rhing there is a common pool. Assign the ID by doing python -c \"import shasum; print shasum(\"com.yourname\") % ...\" or something pragmatic like that\n\n[1] https://groups.google.com/a/google.com/group/perfetto-dev",
+      "parentUuid": "8f9cd205_6dc7abcd",
       "range": {
         "startLine": 200,
         "startChar": 1,
@@ -501,6 +658,29 @@
         "startChar": 14,
         "endLine": 191,
         "endChar": 30
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4613a3_8c55f578",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-06-29T18:30:58Z",
+      "side": 1,
+      "message": "can we copy these in some string or vector\u003cchar\u003e? These should be rare enough and would be nice to not have lifetime issues if we forge these here. ConstBytes is a non-retaining pointer. WHo guaranteed that the underlying memory is still around when somebody accesses these?",
+      "range": {
+        "startLine": 114,
+        "startChar": 25,
+        "endLine": 114,
+        "endChar": 35
       },
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
