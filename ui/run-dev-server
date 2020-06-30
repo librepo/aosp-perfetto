@@ -34,7 +34,7 @@ if [ ! -d $UI_OUT_DIR ]; then
 fi
 
 $ROOT_DIR/tools/dev_server \
-  -p 10000 \
+  -p 8080 \
   -i $ROOT_DIR/.git \
   -i $ROOT_DIR/src/traced \
   -i $ROOT_DIR/buildtools \

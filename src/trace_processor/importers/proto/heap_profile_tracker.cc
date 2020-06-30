@@ -81,13 +81,14 @@ std::vector<MergedCallsite> GetMergedCallsites(TraceStorage* storage,
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> BuildNativeFlamegraph(
     TraceStorage* storage,
     UniquePid upid,
-    int64_t timestamp) {
+    int64_t timestamp,
+    const std::string& heap_name) {
   const tables::HeapProfileAllocationTable& allocation_tbl =
       storage->heap_profile_allocation_table();
   const tables::StackProfileCallsiteTable& callsites_tbl =
       storage->stack_profile_callsite_table();
 
-  StringId profile_type = storage->InternString("native");
+  StringId profile_type = storage->InternString(heap_name.c_str());
 
   std::vector<uint32_t> callsite_to_merged_callsite(callsites_tbl.row_count(),
                                                     0);
@@ -144,7 +145,8 @@ std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> BuildNativeFlamegraph(
   // PASS OVER ALLOCATIONS:
   // Aggregate allocations into the newly built tree.
   auto filtered = allocation_tbl.Filter(
-      {allocation_tbl.ts().le(timestamp), allocation_tbl.upid().eq(upid)});
+      {allocation_tbl.ts().le(timestamp), allocation_tbl.upid().eq(upid),
+       allocation_tbl.heap_name().eq(heap_name.c_str())});
 
   if (filtered.row_count() == 0) {
     return nullptr;

@@ -475,7 +475,7 @@ subject to change**.
 
 ```sql
 select name, map_name, cumulative_size
-       from experimental_flamegraph(8300973884377,1,'native')
+       from experimental_flamegraph(8300973884377,1,'malloc')
        order by abs(cumulative_size) desc;
 ``` 
 

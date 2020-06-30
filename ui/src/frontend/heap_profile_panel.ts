@@ -35,7 +35,7 @@ interface HeapProfileDetailsPanelAttrs {}
 const HEADER_HEIGHT = 30;
 
 enum ProfileType {
-  NATIVE_HEAP_PROFILE = 'native',
+  NATIVE_HEAP_PROFILE = 'malloc',
   JAVA_HEAP_GRAPH = 'graph',
 }
 

@@ -39,7 +39,7 @@ class HeapProfileTrackController extends TrackController<Config, Data> {
     }
     const result = await this.query(`
     select * from
-    (select distinct(ts) as ts, 'native' as type from heap_profile_allocation
+    (select distinct(ts) as ts, heap_name as type from heap_profile_allocation
      where upid = ${this.config.upid}
         union
         select distinct(graph_sample_ts) as ts, 'graph' as type from
