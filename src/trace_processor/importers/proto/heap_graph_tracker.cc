@@ -69,6 +69,50 @@ std::set<tables::HeapGraphObjectTable::Id> GetChildren(
   }
   return children;
 }
+
+struct ClassDescriptor {
+  StringId name;
+  base::Optional<StringId> location;
+
+  bool operator<(const ClassDescriptor& other) const {
+    if (name != other.name) {
+      return name < other.name;
+    }
+    return location < other.location;
+  }
+};
+
+ClassDescriptor GetClassDescriptor(const TraceStorage& storage,
+                                   tables::HeapGraphObjectTable::Id obj_id) {
+  auto obj_idx = storage.heap_graph_object_table().id().IndexOf(obj_id);
+  PERFETTO_CHECK(obj_idx);
+  auto type_id = tables::HeapGraphClassTable::Id(
+      storage.heap_graph_object_table().type_id()[*obj_idx]);
+  auto type_idx = storage.heap_graph_class_table().id().IndexOf(type_id);
+  PERFETTO_CHECK(type_idx);
+  return {storage.heap_graph_class_table().name()[*type_idx],
+          storage.heap_graph_class_table().location()[*type_idx]};
+}
+
+base::Optional<tables::HeapGraphObjectTable::Id> GetFieldObj(
+    const TraceStorage& storage,
+    const std::string& field_name,
+    uint32_t ref_set_id) {
+  const auto& refs_tbl = storage.heap_graph_reference_table();
+
+  auto filtered = refs_tbl.Filter(
+      {refs_tbl.reference_set_id().eq(ref_set_id),
+       refs_tbl.field_name().eq(NullTermStringView(field_name))});
+  auto refs_it = filtered.IterateRows();
+  if (refs_it) {
+    return tables::HeapGraphObjectTable::Id(static_cast<uint32_t>(
+        refs_it
+            .Get(static_cast<uint32_t>(
+                tables::HeapGraphReferenceTable::ColumnIndex::owned_id))
+            .AsLong()));
+  }
+  return {};
+}
 }  // namespace
 
 void MarkRoot(TraceStorage* storage,
@@ -461,7 +505,6 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
         context_->storage->IncrementIndexedStats(
             stats::heap_graph_invalid_string_id,
             static_cast<int>(sequence_state.current_upid));
-
       } else {
         location_name = it->second;
       }
@@ -529,7 +572,91 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
     }
   }
 
+  ResolveSuperClasses(sequence_state);
   sequence_state_.erase(seq_id);
+}
+
+void HeapGraphTracker::ResolveSuperClasses(const SequenceState& seq) {
+  // Maps from normalized class name and location, to superclass.
+  std::map<ClassDescriptor, ClassDescriptor> superclass_map;
+
+  // Resolve superclasses by iterating heap graph objects and identifying the
+  // superClass field.
+  const auto& objects_tbl = context_->storage->heap_graph_object_table();
+  auto filtered =
+      objects_tbl.Filter({objects_tbl.upid().eq(seq.current_upid),
+                          objects_tbl.graph_sample_ts().eq(seq.current_ts)});
+  for (auto obj_it = filtered.IterateRows(); obj_it; obj_it.Next()) {
+    auto obj_id = tables::HeapGraphObjectTable::Id(static_cast<uint32_t>(
+        obj_it
+            .Get(static_cast<uint32_t>(
+                tables::HeapGraphObjectTable::ColumnIndex::id))
+            .AsLong()));
+    auto class_descriptor = GetClassDescriptor(*context_->storage, obj_id);
+    auto normalized =
+        GetNormalizedType(context_->storage->GetString(class_descriptor.name));
+    // superClass ptrs are stored on the static class objects
+    // ignore arrays (as they are generated objects)
+    if (!normalized.is_static_class || normalized.number_of_arrays > 0)
+      continue;
+
+    auto ref_set_id = static_cast<uint32_t>(
+        obj_it
+            .Get(static_cast<uint32_t>(
+                tables::HeapGraphObjectTable::ColumnIndex::reference_set_id))
+            .AsLong());
+    auto super_obj_id = GetFieldObj(*context_->storage,
+                                    "java.lang.Class.superClass", ref_set_id);
+    if (!super_obj_id) {
+      // This is expected to be missing for Object and primitive types
+      continue;
+    }
+
+    // Lookup the super obj type id
+    auto super_class_descriptor =
+        GetClassDescriptor(*context_->storage, *super_obj_id);
+    auto super_class_name = NormalizeTypeName(
+        context_->storage->GetString(super_class_descriptor.name));
+    StringId super_class_id = context_->storage->InternString(super_class_name);
+    StringId class_id = context_->storage->InternString(normalized.name);
+    superclass_map[{class_id, class_descriptor.location}] = {
+        super_class_id, super_class_descriptor.location};
+  }
+
+  auto* classes_tbl = context_->storage->mutable_heap_graph_class_table();
+  std::map<ClassDescriptor, tables::HeapGraphClassTable::Id> class_to_id;
+  for (uint32_t idx = 0; idx < classes_tbl->row_count(); ++idx) {
+    class_to_id[{classes_tbl->name()[idx], classes_tbl->location()[idx]}] =
+        classes_tbl->id()[idx];
+  }
+
+  // Iterate through the classes table and annotate with superclasses.
+  for (uint32_t idx = 0; idx < classes_tbl->row_count(); ++idx) {
+    auto name = context_->storage->GetString(classes_tbl->name()[idx]);
+    auto location = classes_tbl->location()[idx];
+    auto normalized = GetNormalizedType(name);
+    if (normalized.is_static_class || normalized.number_of_arrays > 0)
+      continue;
+
+    StringId class_name_id = context_->storage->InternString(normalized.name);
+    auto map_it = superclass_map.find({class_name_id, location});
+    if (map_it == superclass_map.end()) {
+      // This is expected for java.lang.Object and primitives.
+      continue;
+    }
+
+    // Find the row for the superclass id
+    auto superclass_it = class_to_id.find(map_it->second);
+    if (superclass_it == class_to_id.end()) {
+      PERFETTO_FATAL("Could not find class %s",
+                     context_->storage->GetString(map_it->second.name)
+                         .ToStdString()
+                         .c_str());
+    }
+    auto superclass_id = superclass_it->second;
+    // Mutate the superclass column
+    classes_tbl->mutable_superclass_id()->Set(idx, superclass_id);
+  }
 }
 
 void FindPathFromRoot(const TraceStorage& storage,
