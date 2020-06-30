@@ -89,6 +89,14 @@ PERFETTO_TP_TABLE(PERFETTO_TP_SCHED_SLICE_TABLE_DEF);
 PERFETTO_TP_TABLE(PERFETTO_TP_GPU_SLICES_DEF);
 
 // @tablegroup Events
+#define PERFETTO_TP_ANCESTORS_SLICES_DEF(NAME, PARENT, C) \
+  NAME(AncestorSliceTable, "ancester_slice")              \
+  PARENT(PERFETTO_TP_SLICE_TABLE_DEF, C)                  \
+  C(SliceTable::Id, child_id, Column::Flag::kHidden)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_ANCESTORS_SLICES_DEF);
+
+// @tablegroup Events
 #define PERFETTO_TP_GRAPHICS_FRAME_SLICES_DEF(NAME, PARENT, C) \
   NAME(GraphicsFrameSliceTable, "frame_slice")                 \
   PARENT(PERFETTO_TP_SLICE_TABLE_DEF, C)                       \
