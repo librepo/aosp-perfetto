@@ -29,6 +29,10 @@
 namespace perfetto {
 namespace base {
 
+// Forward declarations
+class StringView;
+bool operator==(const StringView&, const StringView&);
+
 // A string-like object that refers to a non-owned piece of memory.
 // Strings are internally NOT null terminated.
 class StringView {
@@ -106,7 +110,7 @@ class StringView {
     return StringView(data_ + pos, rcount);
   }
 
-  bool CaseInsensitiveEq(const StringView& other) {
+  bool CaseInsensitiveEq(const StringView& other) const {
     if (size() != other.size())
       return false;
     if (size() == 0)
@@ -116,6 +120,10 @@ class StringView {
 #else
     return strncasecmp(data(), other.data(), size()) == 0;
 #endif
+  }
+
+  bool StartsWith(const StringView& other) const {
+    return other == substr(0, other.size());
   }
 
   std::string ToStdString() const {
