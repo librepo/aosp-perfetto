@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8dcd5ef_c3ac79a7",
+        "filename": "ui/src/base/binary_search.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T16:18:16Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "revId": "5c92b8093f36bbfbdcf83e8f8ceb7f3004f49faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
