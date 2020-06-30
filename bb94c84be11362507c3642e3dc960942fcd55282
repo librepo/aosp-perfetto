@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5995743b_b6ae6ca0",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-30T18:26:12Z",
+      "side": 1,
+      "message": "Why partition by both name and track_id?",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36fb102f_45af0a73",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-30T18:26:12Z",
+      "side": 1,
+      "message": "Is this needed? I tried briefly and it didn\u0027t seem to make a difference.",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 69
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6caf7503_018f004f",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-30T18:26:12Z",
+      "side": 1,
+      "message": "Do you need to do this join here? I suspect it will be faster to do it outside this inner loop",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ef2431_bbbf536b",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-30T18:26:12Z",
+      "side": 1,
+      "message": "I\u0027m confused by this, isn\u0027t track_id always more unique than name? (Like some tracks will have the same name but different track_id so you don\u0027t gain anything by grouping by name)",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1521b635_5c148a0b",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-30T18:26:12Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by duration, it looks like this is the same for every row? (Since it\u0027s computed based on the area selected) I see the value of showing the amount of time selected but maybe not duplicated for every row.",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9192b3_c2991875",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-30T18:26:12Z",
+      "side": 1,
+      "message": "Is this in ms or ns?",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f13d4e7_eb3ccc31",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-06-30T18:26:12Z",
+      "side": 1,
+      "message": "The weighted avg might be interesting.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 8
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
