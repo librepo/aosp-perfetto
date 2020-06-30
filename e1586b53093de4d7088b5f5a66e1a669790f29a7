@@ -49,6 +49,53 @@
     },
     {
       "key": {
+        "uuid": "721bdb94_b0918068",
+        "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-30T15:22:39Z",
+      "side": 1,
+      "message": "Ohhh right my mistake. Hmmm this is an oversight in the API. I\u0027d just return nullptr and leave a TODO for me to revisit when we have proper error handling.",
+      "parentUuid": "d25dd2c9_98a9cc04",
+      "range": {
+        "startLine": 63,
+        "startChar": 55,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "e1586b53093de4d7088b5f5a66e1a669790f29a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd654a94_391485e4",
+        "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-06-30T15:22:39Z",
+      "side": 1,
+      "message": "Also one thing I noticed: I think we should just make this std::vector\u003cuint32\u003e and push back. That will be a lot faster and more memroy efficient given it\u0027s likely in the whole slice table, there will only be handful of ancestors.",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "e1586b53093de4d7088b5f5a66e1a669790f29a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73e07bd2_ba899a98",
         "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
         "patchSetId": 2
