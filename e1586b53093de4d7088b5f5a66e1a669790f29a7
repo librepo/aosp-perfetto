@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d25dd2c9_98a9cc04",
+        "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-06-30T14:50:39Z",
+      "side": 1,
+      "message": "I\u0027m missing something, QueryConstraint[0] does not have the actual value. How do I verify it in ValidateConstraints?\n\n[0] https://cs.chromium.org/chromium/src/third_party/perfetto/src/trace_processor/sqlite/query_constraints.h?l\u003d39\u0026rcl\u003d15131138169a31c1332e7e13914c370e2e5c816e",
+      "parentUuid": "b38b6a6b_b6ecf3c3",
+      "range": {
+        "startLine": 63,
+        "startChar": 55,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "e1586b53093de4d7088b5f5a66e1a669790f29a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73e07bd2_ba899a98",
         "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a4ee3658_52171a30",
+        "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-06-30T14:50:39Z",
+      "side": 1,
+      "message": "Took me awhile to get here to be honest lol.\n\nTried to first use Filter({constraints}) but found out that constraints are all AND together and no way to OR them together.\n\nThen tried to use create my own RowMap using insert, but that didn\u0027t seem to work (no backing maybe?)\n\nTried FilterInto but that seemed inefficient, and finally got to creating a BitVector (and once I figured out I needed to Resize() before I tried to Set on it). got this working lol.",
+      "parentUuid": "73e07bd2_ba899a98",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "e1586b53093de4d7088b5f5a66e1a669790f29a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e4f190e_92f7ffe0",
         "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-30T14:28:50Z",
       "side": 1,
       "message": "With the algorithm being different to what I expected above, instead of defining a table just to get the schema, you can do what the counter_dur table does and emplace_back the child_id column to the slice table schema",
+      "range": {
+        "startLine": 95,
+        "startChar": 54,
+        "endLine": 96,
+        "endChar": 46
+      },
+      "revId": "e1586b53093de4d7088b5f5a66e1a669790f29a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c977d57_9d3adf92",
+        "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-06-30T14:50:39Z",
+      "side": 1,
+      "message": "I\u0027ll give that a shot.",
+      "parentUuid": "7e4f190e_92f7ffe0",
       "range": {
         "startLine": 95,
         "startChar": 54,
