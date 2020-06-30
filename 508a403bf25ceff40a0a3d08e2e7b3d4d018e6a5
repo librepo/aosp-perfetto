@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "903b4e67_ef396d68",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "Can be simplified\n\n  return std::tie(name, location) \u003c std::tie(location, other.location);",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20073a0_49edcd5f",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "I would dereference in the assignment, so\n  auto obj_idx \u003d *storage.heap_graph_object_table().id().IndexOf(obj_id);",
+      "range": {
+        "startLine": 90,
+        "startChar": 50,
+        "endLine": 90,
+        "endChar": 59
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed204659_69abc962",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 93,
+        "startChar": 50,
+        "endLine": 93,
+        "endChar": 59
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faaf0c88_82187310",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "nit: GetReferedObject / GetReferee?",
+      "range": {
+        "startLine": 97,
+        "startChar": 49,
+        "endLine": 97,
+        "endChar": 60
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c941606_ef38208a",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "nit: imho these two make more sense swapped",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a8e4f4_f15358c3",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "nit: how about\n\nif (!refs_it)\n  return {};\n...",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 16
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5dde47d_02ddd507",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "nit: opt_ref_set_id?",
+      "range": {
+        "startLine": 603,
+        "startChar": 9,
+        "endLine": 603,
+        "endChar": 26
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a22afc2_6f66baf4",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "But those won\u0027t show up on the Dalvik heap, right. Did you mean arrays of primitives?",
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04065847_1ab8ec35",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "maybe factor this out into MakeSuperclassMap?",
+      "range": {
+        "startLine": 580,
+        "startChar": 1,
+        "endLine": 624,
+        "endChar": 3
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a37aed_ac60207c",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "This goes through all classes, while the superclass_map is only for this profile, due to\n\n    auto filtered \u003d\n      objects_tbl.Filter({objects_tbl.upid().eq(seq.current_upid),\n                          objects_tbl.graph_sample_ts().eq(seq.current_ts)});\n\nAm I correct that this is okay because that will just fail the `auto map_it \u003d superclass_map.find({class_name_id, location});`? Please a comment if that\u0027s the case.",
+      "range": {
+        "startLine": 634,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 65
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce3095af_97871b3f",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 644,
+        "startChar": 51,
+        "endLine": 644,
+        "endChar": 61
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fddf3dda_30ca02b3",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-06-30T12:50:29Z",
+      "side": 1,
+      "message": "nit: this name does not really imply that it writes to the table. PopulateSuperClasses?",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "508a403bf25ceff40a0a3d08e2e7b3d4d018e6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
