@@ -1,0 +1,130 @@
+// Copyright (C) 2020 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {ColumnDef} from '../../common/aggregation_data';
+import {Engine} from '../../common/engine';
+import {Sorting, TimestampedAreaSelection} from '../../common/state';
+import {toNs} from '../../common/time';
+import {Config, COUNTER_TRACK_KIND} from '../../tracks/counter/common';
+import {globals} from '../globals';
+
+import {AggregationController} from './aggregation_controller';
+
+export class CounterAggregationController extends AggregationController {
+  async createAggregateView(
+      engine: Engine, selectedArea: TimestampedAreaSelection) {
+    await engine.query(`drop view if exists ${this.kind};`);
+    const area = selectedArea.area;
+    if (area === undefined) return false;
+
+    // TODO(taylori): Thread state tracks should have a real track id in the
+    // trace processor.
+    const ids = [];
+    for (const trackId of area.tracks) {
+      const track = globals.state.tracks[trackId];
+      // Track will be undefined for track groups.
+      if (track !== undefined && track.kind === COUNTER_TRACK_KIND) {
+        ids.push((track.config as Config).trackId);
+      }
+    }
+    if (ids.length === 0) return false;
+
+    // TODO(taylori): Also aggregate annotation counters.
+
+    const query = `create view ${this.kind} as select
+    name,
+    ${toNs(area.endSec) - toNs(area.startSec)} as duration,
+    last as last_value,
+    first as first_value,
+    max(last) - min(first) as delta_value,
+    round((max(last) - min(first))/${area.endSec - area.startSec}, 2) as rate,
+    min(value) as min_value,
+    max(value) as max_value
+    from
+        (select *,
+        first_value(value) over (partition by name, track_id order by ts) as first,
+        last_value(value) over (partition by name, track_id order by ts) as last
+        from experimental_counter_dur join counter_track
+        on track_id = counter_track.id
+        where track_id in (${ids})
+        and ts + dur >= ${toNs(area.startSec)} and 
+        ts <= ${toNs(area.endSec)})
+    group by name, track_id`;
+
+    await engine.query(query);
+    return true;
+  }
+
+  getColumnDefinitions(): ColumnDef[] {
+    return [
+      {
+        title: 'Name',
+        kind: 'STRING',
+        columnConstructor: Uint16Array,
+        columnId: 'name',
+      },
+      {
+        title: 'Delta Value',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'delta_value'
+      },
+      {
+        title: 'Duration (ms)',
+        kind: 'TIMESTAMP_NS',
+        columnConstructor: Float64Array,
+        columnId: 'duration'
+      },
+      {
+        title: 'Rate /s',
+        kind: 'Number',
+        columnConstructor: Float64Array,
+        columnId: 'rate'
+      },
+      {
+        title: 'First Value',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'first_value'
+      },
+      {
+        title: 'Last Value',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'last_value'
+      },
+      {
+        title: 'Min Value',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'min_value'
+      },
+      {
+        title: 'Max Value',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'max_value'
+      },
+
+    ];
+  }
+
+  getTabName() {
+    return 'Counters';
+  }
+
+  getDefaultSorting(): Sorting {
+    return {column: 'name', direction: 'DESC'};
+  }
+}
