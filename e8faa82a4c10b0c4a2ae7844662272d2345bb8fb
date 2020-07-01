@@ -22,6 +22,53 @@
       "revId": "e8faa82a4c10b0c4a2ae7844662272d2345bb8fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea6863a_10d7ea44",
+        "filename": "src/trace_processor/dynamic/descendant_slice_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-01T12:30:52Z",
+      "side": 1,
+      "message": "Yeah this cuts the space significantly so makes a lot of sense. The ts filter will be log(n) and since you\u0027d have to search on depth and track id anyway you might as well let the optimized code handle it 😊",
+      "parentUuid": "900945a7_bf94bbc9",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "e8faa82a4c10b0c4a2ae7844662272d2345bb8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a901b48_8b0dd32e",
+        "filename": "src/trace_processor/dynamic/descendant_slice_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-01T12:30:52Z",
+      "side": 1,
+      "message": "You can just do:\nslice.ts().geq(slice.ts()[*start_row])\nhere and similar below.",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 57
+      },
+      "revId": "e8faa82a4c10b0c4a2ae7844662272d2345bb8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
