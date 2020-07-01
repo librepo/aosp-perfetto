@@ -1701,6 +1701,16 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
                       /*set_root_timestamp=*/false, &packets);
   }
 
+  // We don't want to put a root timestamp in end clock snapshot packet either.
+  if (!tracing_session->config.builtin_data_sources()
+           .disable_clock_snapshotting()) {
+    TracingSession::ClockSnapshotData end_clock_snapshot;
+    SnapshotClocks(&end_clock_snapshot);
+    EmitClockSnapshot(tracing_session,
+                      std::move(tracing_session->last_clock_snapshot_),
+                      /*set_root_timestamp=*/false, &packets);
+  }
+
   if (tracing_session->should_emit_sync_marker) {
     SnapshotSyncMarker(&packets);
     tracing_session->should_emit_sync_marker = false;
