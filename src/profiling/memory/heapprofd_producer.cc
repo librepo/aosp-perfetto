@@ -1027,7 +1027,6 @@ void HeapprofdProducer::HandleAllocRecord(AllocRecord alloc_rec) {
 }
 
 void HeapprofdProducer::HandleFreeRecord(FreeRecord free_rec) {
-  const FreeBatch& free_batch = free_rec.free_batch;
   auto it = data_sources_.find(free_rec.data_source_instance_id);
   if (it == data_sources_.end()) {
     PERFETTO_LOG("Invalid data source in free record.");
@@ -1043,18 +1042,9 @@ void HeapprofdProducer::HandleFreeRecord(FreeRecord free_rec) {
 
   ProcessState& process_state = process_state_it->second;
 
-  const FreeBatchEntry* entries = free_batch.entries;
-  uint64_t num_entries = free_batch.num_entries;
-  if (num_entries > kFreeBatchSize) {
-    PERFETTO_DFATAL_OR_ELOG("Malformed free page.");
-    return;
-  }
-  for (size_t i = 0; i < num_entries; ++i) {
-    const FreeBatchEntry& entry = entries[i];
-    HeapTracker& heap_tracker = process_state.GetHeapTracker(entry.heap_id);
-    heap_tracker.RecordFree(entry.addr, entry.sequence_number,
-                            free_batch.clock_monotonic_coarse_timestamp);
-  }
+  const FreeEntry& entry = free_rec.entry;
+  HeapTracker& heap_tracker = process_state.GetHeapTracker(entry.heap_id);
+  heap_tracker.RecordFree(entry.addr, entry.sequence_number, 0);
 }
 
 bool HeapprofdProducer::MaybeFinishDataSource(DataSource* ds) {
