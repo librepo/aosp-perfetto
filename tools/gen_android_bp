@@ -158,13 +158,16 @@ def enumerate_data_deps():
     else:
       yield line
 
-
 # Additional arguments to apply to Android.bp rules.
 additional_args = {
     'heapprofd_client_api': [
         ('include_dirs', {'bionic/libc'}),
         ('static_libs', {'libasync_safe'}),
         ('header_libs', {'bionic_libc_platform_headers'}),
+        # heapprofd_client_api MUST not have global constructors. Because it
+        # is loaded in an __attribute__((constructor)) of libc, we cannot
+        # guarantee that the global constructors get run before it is used.
+        ('cflags', {'-Wglobal-constructors', '-Werror=global-constructors'})
     ],
     'heapprofd_client': [
         ('include_dirs', {'bionic/libc'}),
