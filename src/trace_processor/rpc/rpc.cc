@@ -23,6 +23,7 @@
 #include "perfetto/trace_processor/trace_processor.h"
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
 #include "src/trace_processor/tp_metatrace.h"
+#include "src/trace_processor/rpc/query_result_serializer.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -81,7 +82,34 @@ void Rpc::MaybePrintProgress() {
   }
 }
 
-std::vector<uint8_t> Rpc::RawQuery(const uint8_t* args, size_t len) {
+
+std::vector<uint8_t> Rpc::Query(const uint8_t* args, size_t len) {
+  protos::pbzero::RawQueryArgs::Decoder query(args, len);
+  std::string sql = query.sql_query().ToStdString();
+  PERFETTO_DLOG("[RPC] Query < %s", sql.c_str());
+  PERFETTO_TP_TRACE("RPC_QUERY",
+                    [&](metatrace::Record* r) { r->AddArg("SQL", sql); });
+
+  if (!trace_processor_) {
+    static const char kErr[] = "Query() called before Parse()";
+    PERFETTO_ELOG("[RPC] %s", kErr);
+    protozero::HeapBuffered<protos::pbzero::QueryResult> result;
+    result->set_error(kErr);
+    return result.SerializeAsArray();
+  }
+
+  auto it = trace_processor_->ExecuteQuery(sql.c_str());
+  QueryResultSerializer serializer(std::move(it));
+
+  std::vector<uint8_t> res;
+  // TODO(primiano): propagate chunks instead of piling up batches in the same
+  // result.
+  while(serializer.Serialize(&res)) {}
+  return res;
+}
+
+
+std::vector<uint8_t> Rpc::RawQuery_Deprecated(const uint8_t* args, size_t len) {
   protozero::HeapBuffered<protos::pbzero::RawQueryResult> result;
   protos::pbzero::RawQueryArgs::Decoder query(args, len);
   std::string sql = query.sql_query().ToStdString();

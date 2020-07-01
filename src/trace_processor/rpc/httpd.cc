@@ -274,6 +274,25 @@ void HttpServer::HandleRequest(Client* client, const HttpRequest& req) {
                      });
   }
 
+
+  if (req.uri == "/query") {
+    // TODO chunking DNS.
+    PERFETTO_CHECK(req.body.size() > 0u);
+    std::vector<uint8_t> response = trace_processor_rpc_.Query(
+        reinterpret_cast<const uint8_t*>(req.body.data()), req.body.size());
+    return HttpReply(client->sock.get(), "200 OK", headers, response.data(),
+                     response.size());
+  }
+
+  // DEPRECATED, only for legacy clients. Use /query above.
+  if (req.uri == "/raw_query") {
+    PERFETTO_CHECK(req.body.size() > 0u);
+    std::vector<uint8_t> response = trace_processor_rpc_.RawQuery_Deprecated(
+        reinterpret_cast<const uint8_t*>(req.body.data()), req.body.size());
+    return HttpReply(client->sock.get(), "200 OK", headers, response.data(),
+                     response.size());
+  }
+
   if (req.uri == "/parse") {
     trace_processor_rpc_.Parse(
         reinterpret_cast<const uint8_t*>(req.body.data()), req.body.size());
@@ -288,14 +307,6 @@ void HttpServer::HandleRequest(Client* client, const HttpRequest& req) {
   if (req.uri == "/restore_initial_tables") {
     trace_processor_rpc_.RestoreInitialTables();
     return HttpReply(client->sock.get(), "200 OK", headers);
-  }
-
-  if (req.uri == "/raw_query") {
-    PERFETTO_CHECK(req.body.size() > 0u);
-    std::vector<uint8_t> response = trace_processor_rpc_.RawQuery(
-        reinterpret_cast<const uint8_t*>(req.body.data()), req.body.size());
-    return HttpReply(client->sock.get(), "200 OK", headers, response.data(),
-                     response.size());
   }
 
   if (req.uri == "/status") {

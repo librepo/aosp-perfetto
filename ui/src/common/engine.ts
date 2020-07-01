@@ -96,6 +96,16 @@ export abstract class Engine {
     }
   }
 
+  // async query2(sqlQuery: string): Promise<RawQueryResult> {
+  //   const args = new RawQueryArgs();  // TODO use other object.
+  //   args.sqlQuery = sqlQuery;
+  //   args.timeQueuedNs = Math.floor(performance.now() * 1e6);
+  //   const argsEncoded = RawQueryArgs.encode(args).finish();
+  //   const respEncoded = await this.rawQuery(argsEncoded);
+  //   const result = RawQueryResult.decode(respEncoded);
+
+  // }
+
   /**
    * Shorthand for sending a compute metrics request to the engine.
    * Deals with {,un}marshalling of request/response args.

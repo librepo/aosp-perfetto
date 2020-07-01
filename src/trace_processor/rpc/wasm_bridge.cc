@@ -82,9 +82,18 @@ void trace_processor_notify_eof(uint32_t /* size, not used. */) {
   g_reply("", 0);
 }
 
+void EMSCRIPTEN_KEEPALIVE trace_processor_query(uint32_t);
+void trace_processor_query(uint32_t size) {
+  std::vector<uint8_t> res = g_trace_processor_rpc->Query(g_req_buf, size);
+  g_reply(reinterpret_cast<const char*>(res.data()),
+          static_cast<uint32_t>(res.size()));
+}
+
+// Deprecated. TODO(primiano): remove this once the JS code is migrated.
 void EMSCRIPTEN_KEEPALIVE trace_processor_raw_query(uint32_t);
 void trace_processor_raw_query(uint32_t size) {
-  std::vector<uint8_t> res = g_trace_processor_rpc->RawQuery(g_req_buf, size);
+  std::vector<uint8_t> res =
+      g_trace_processor_rpc->RawQuery_Deprecated(g_req_buf, size);
   g_reply(reinterpret_cast<const char*>(res.data()),
           static_cast<uint32_t>(res.size()));
 }
