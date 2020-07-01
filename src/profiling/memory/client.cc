@@ -49,7 +49,6 @@ namespace profiling {
 namespace {
 
 const char kSingleByte[1] = {'x'};
-constexpr std::chrono::seconds kLockTimeout{1};
 constexpr auto kResendBackoffUs = 100;
 
 inline bool IsMainThread() {
@@ -403,38 +402,14 @@ bool Client::RecordFree(uint32_t heap_id, const uint64_t alloc_address) {
     return postfork_return_value_;
   }
 
-  uint64_t sequence_number =
+  FreeEntry current_entry;
+  current_entry.sequence_number =
       1 + sequence_number_[heap_id].fetch_add(1, std::memory_order_acq_rel);
-
-  std::unique_lock<std::timed_mutex> l(free_batch_lock_, kLockTimeout);
-  if (!l.owns_lock())
-    return false;
-  if (free_batch_.num_entries == kFreeBatchSize) {
-    if (!FlushFreesLocked())
-      return false;
-    // Flushed the contents of the buffer, reset it for reuse.
-    free_batch_.num_entries = 0;
-  }
-  FreeBatchEntry& current_entry =
-      free_batch_.entries[free_batch_.num_entries++];
-  current_entry.sequence_number = sequence_number;
   current_entry.addr = alloc_address;
   current_entry.heap_id = heap_id;
-  return true;
-}
-
-bool Client::FlushFreesLocked() {
   WireMessage msg = {};
   msg.record_type = RecordType::Free;
-  msg.free_header = &free_batch_;
-  struct timespec ts;
-  if (clock_gettime(CLOCK_MONOTONIC_COARSE, &ts) == 0) {
-    free_batch_.clock_monotonic_coarse_timestamp =
-        static_cast<uint64_t>(base::FromPosixTimespec(ts).count());
-  } else {
-    free_batch_.clock_monotonic_coarse_timestamp = 0;
-  }
-
+  msg.free_header = &current_entry;
   if (!SendWireMessageWithRetriesIfBlocking(msg))
     return false;
   return SendControlSocketByte();
