@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62d09054_ad8cdc9a",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-01T14:48:34Z",
+      "side": 1,
+      "message": "nit: i.e.",
+      "range": {
+        "startLine": 325,
+        "startChar": 56,
+        "endLine": 325,
+        "endChar": 61
+      },
+      "revId": "94cda1cfdd4585cfbbf007ff57490f5a2138c8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa62e45_a66fe524",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-01T14:48:34Z",
+      "side": 1,
+      "message": "nit no full stop.",
+      "range": {
+        "startLine": 325,
+        "startChar": 54,
+        "endLine": 325,
+        "endChar": 55
+      },
+      "revId": "94cda1cfdd4585cfbbf007ff57490f5a2138c8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54d05f7_30bf1add",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-01T14:48:34Z",
+      "side": 1,
+      "message": "I\u0027d rephrase this the same as ancestor above.",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 72
+      },
+      "revId": "94cda1cfdd4585cfbbf007ff57490f5a2138c8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56106722_95da58f5",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-01T14:48:34Z",
+      "side": 1,
+      "message": "as with ancestor.",
+      "range": {
+        "startLine": 337,
+        "startChar": 46,
+        "endLine": 337,
+        "endChar": 50
+      },
+      "revId": "94cda1cfdd4585cfbbf007ff57490f5a2138c8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353b56cb_8abf8dc5",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-01T14:48:34Z",
+      "side": 1,
+      "message": "I don\u0027t think this left join does what we want. The correct thing would be more like: \n\nSELECT\n  *,\n  (\n    SELECT COUNT(*)\n    FROM descendant_slice(interesting_slices.id)\n  ) AS total_descendants\nFROM interesting_slices",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "94cda1cfdd4585cfbbf007ff57490f5a2138c8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bea1e82_87a24cb7",
+        "filename": "src/trace_processor/dynamic/descendant_slice_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-01T14:48:34Z",
+      "side": 1,
+      "message": "aosp/1353615 should allow you to write slice.track_id().eq(slice.track_id()[*start_row].value)",
+      "range": {
+        "startLine": 79,
+        "startChar": 71,
+        "endLine": 82,
+        "endChar": 70
+      },
+      "revId": "94cda1cfdd4585cfbbf007ff57490f5a2138c8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
