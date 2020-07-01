@@ -13,8 +13,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import urllib
+
 
 class TraceProcessorHttp:
 
-  def __init__(self):
-    pass
+  def __init__(self, url):
+    self.url = url
+
+  def notify_eof(self):
+    return urllib.request.urlopen('http://' + self.url + 'status')
+
+  def status(self):
+    return urllib.request.urlopen('http://' + self.url + 'status')
