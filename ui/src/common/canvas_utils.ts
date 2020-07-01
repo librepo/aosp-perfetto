@@ -15,6 +15,9 @@
 export function cropText(str: string, charWidth: number, rectWidth: number) {
   const maxTextWidth = rectWidth - 1;
   let displayText = '';
+  if (str.startsWith('/')) {
+    str = str.substring(str.lastIndexOf('/') + 1);
+  }
   const nameLength = str.length * charWidth;
   if (nameLength < maxTextWidth) {
     displayText = str;
