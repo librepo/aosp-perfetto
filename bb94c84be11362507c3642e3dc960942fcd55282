@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f03b1aa_15349d76",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-01T02:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5995743b_b6ae6ca0",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36fb102f_45af0a73",
         "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9656a6f_aae75214",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-01T02:59:02Z",
+      "side": 1,
+      "message": "The default frame is \u0027unbounded preceding and current\u0027 which means that last_value always \u003d\u003d\u003d value for each row. Somehow with no aggregation function selected in the outer query it was choosing max(last) which is correct whenever the value is always increasing over the range. But incorrect when the value decreases towards the end.",
+      "parentUuid": "36fb102f_45af0a73",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 69
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6a5d7d38_23482eef",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-01T02:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6caf7503_018f004f",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93ef2431_bbbf536b",
         "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "190e14f5_30ce5688",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-01T02:59:02Z",
+      "side": 1,
+      "message": "You\u0027re right, done.",
+      "parentUuid": "93ef2431_bbbf536b",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1521b635_5c148a0b",
         "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2020-06-30T18:26:12Z",
       "side": 1,
       "message": "I\u0027m a bit confused by duration, it looks like this is the same for every row? (Since it\u0027s computed based on the area selected) I see the value of showing the amount of time selected but maybe not duplicated for every row.",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c703e3a_0d523a5e",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-01T02:59:02Z",
+      "side": 1,
+      "message": "Yeah I agree, I was doing a lazy version by showing it for every row but I don\u0027t want to cause confusion so have removed it. I wonder if the time shown in the time axis at the top is enough or if all aggregation panel should include a \u0027time selected\u0027 somewhere.",
+      "parentUuid": "1521b635_5c148a0b",
       "range": {
         "startLine": 87,
         "startChar": 16,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "766e758a_f3e57b9e",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-01T02:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b9192b3_c2991875",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f13d4e7_eb3ccc31",
         "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3297ce_b6eb7d6e",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-01T02:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f13d4e7_eb3ccc31",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 8
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
