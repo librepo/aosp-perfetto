@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "2b06c30b_f550e7fc",
+        "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-01T10:04:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "721bdb94_b0918068",
+      "range": {
+        "startLine": 63,
+        "startChar": 55,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "e1586b53093de4d7088b5f5a66e1a669790f29a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd654a94_391485e4",
         "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "e1586b53093de4d7088b5f5a66e1a669790f29a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "568393f1_6124820b",
+        "filename": "src/trace_processor/dynamic/ancestor_slice_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-01T10:04:07Z",
+      "side": 1,
+      "message": "Done, though I will note that I originally had std::vector\u003cuint32\u003e but went with BitVector for 2 reasons:\n\n1) according to the RowMap function comments BitVector is preferred over std::vector\u003cuint32_t\u003e if you don\u0027t care about duplicates or ordering (which I don\u0027t).\n2) the RowMap insert function[0] implies that the std::vector\u003cuint32_t\u003e should be kept in sorted order. However looking inside the code just uses std::find so the order shouldn\u0027t matter, but I thought that using a vector to get sorted order would require an additional call to std::reverse(), but turns out rowMap does\u0027t need that its just Insert() that requires it.\n\n[0] https://cs.chromium.org/chromium/src/third_party/perfetto/src/trace_processor/containers/row_map.h?l\u003d326\u0026rcl\u003db5d9bdb51608ff58c957d06c32c41a2a3f9e5b83",
+      "parentUuid": "dd654a94_391485e4",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "e1586b53093de4d7088b5f5a66e1a669790f29a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
