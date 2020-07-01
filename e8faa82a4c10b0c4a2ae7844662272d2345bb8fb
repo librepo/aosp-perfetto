@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "900945a7_bf94bbc9",
+        "filename": "src/trace_processor/dynamic/descendant_slice_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-01T12:16:06Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is efficient. I assume that this might be able to magic into a nice search based on the sorted ts, and then quickly filter based on track and depth, but it also might not be efficient.\n\nI wasn\u0027t sure if it would be better then iterating over all slices, or maybe doing just the TS filter and then iterating over all the slices. Thoughts?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "e8faa82a4c10b0c4a2ae7844662272d2345bb8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
