@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "97b60980_9fca3e68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-02T11:21:33Z",
+      "side": 1,
+      "message": "As suggested lets expand this CL description. A good description has a one line summary, then a paragraph or two that explains what changes and why we want that change.\n\nSomething like:\n\nRemove folder paths from name of displayed CPU slices for executables.\n\n\nThis will transform names like /system/bin/executable to executable, improving the readability of the CPU slices when zoomed out by making names more unique (most start with /system/bin or /vender/bin).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "b1cb9f51ae8066cd7afeca87c07b9eec4f3b7190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed54e056_53061322",
         "filename": "ui/src/common/canvas_utils_unittest.ts",
         "patchSetId": 4
