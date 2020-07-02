@@ -15,9 +15,12 @@
 
 from trace_processor_http import TraceProcessorHttp
 
+ADDRESS = 'http://127.0.0.1:9001'
+
 
 def main():
-  tp = TraceProcessorHttp()
+  tp = TraceProcessorHttp(ADDRESS)
+  pass
 
 
 if __name__ == "__main__":
