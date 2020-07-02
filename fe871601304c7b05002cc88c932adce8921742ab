@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5fd55802_becc1f9f",
+        "filename": "ui/src/common/canvas_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-02T09:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4127b4cf_60f55301",
+      "revId": "fe871601304c7b05002cc88c932adce8921742ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2c02c44_fc8e7742",
         "filename": "ui/src/common/canvas_utils_unittest.ts",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "fe871601304c7b05002cc88c932adce8921742ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3404d570_7628f677",
+        "filename": "ui/src/common/canvas_utils_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-02T09:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c02c44_fc8e7742",
+      "range": {
+        "startLine": 18,
+        "startChar": 49,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "fe871601304c7b05002cc88c932adce8921742ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
