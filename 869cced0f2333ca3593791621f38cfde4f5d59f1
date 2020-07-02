@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "71c61381_c7c47a73",
+        "filename": "src/trace_processor/python/trace_processor_http.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-02T17:56:40Z",
+      "side": 1,
+      "message": "I think we should stick to Python 3 support only. Python 2 is very close to dying now and is unsupported in enough places (including by NumPy [1] and Pandas [2]).\n\n[1] https://numpy.org/neps/nep-0014-dropping-python2.7-proposal.html\n[2] https://pandas.pydata.org/pandas-docs/version/0.23.1/install.html",
+      "parentUuid": "1dec8ab9_91a3e044",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "869cced0f2333ca3593791621f38cfde4f5d59f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b751da67_daf325fd",
         "filename": "src/trace_processor/python/trace_processor_http.py",
         "patchSetId": 12
