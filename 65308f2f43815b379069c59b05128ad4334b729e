@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7c4816d_f4e01587",
+        "filename": "src/trace_processor/dynamic/descendant_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-02T12:07:26Z",
+      "side": 1,
+      "message": "nit: aosp/1353615 should allow you to write slice.track_id().eq(slice.track_id()[*start_row].value)",
+      "range": {
+        "startLine": 79,
+        "startChar": 71,
+        "endLine": 82,
+        "endChar": 70
+      },
+      "revId": "65308f2f43815b379069c59b05128ad4334b729e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

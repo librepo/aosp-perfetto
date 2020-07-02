@@ -257,6 +257,30 @@
       "revId": "94cda1cfdd4585cfbbf007ff57490f5a2138c8a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b262a05_63f229c4",
+        "filename": "src/trace_processor/dynamic/descendant_slice_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-02T12:07:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6bea1e82_87a24cb7",
+      "range": {
+        "startLine": 79,
+        "startChar": 71,
+        "endLine": 82,
+        "endChar": 70
+      },
+      "revId": "94cda1cfdd4585cfbbf007ff57490f5a2138c8a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
