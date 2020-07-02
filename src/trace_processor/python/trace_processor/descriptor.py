@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Copyright (C) 2020 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,8 +13,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
 
-class TraceProcessorHttp:
 
-  def __init__(self):
-    pass
+# This function lives in its own module to allow us to use a different
+# mechanism of loading depending on the build system.
+def read_descriptor():
+  ws = os.path.dirname(__file__)
+  with open(os.path.join(ws, 'trace_processor.descriptor'), 'rb') as x:
+    return x.read()

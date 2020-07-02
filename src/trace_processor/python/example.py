@@ -13,11 +13,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from trace_processor_http import TraceProcessorHttp
+from trace_processor.http import TraceProcessorHttp
+from google.protobuf import text_format
 
 
 def main():
   tp = TraceProcessorHttp()
+  print(text_format.MessageToString(tp.status()))
 
 
 if __name__ == "__main__":
