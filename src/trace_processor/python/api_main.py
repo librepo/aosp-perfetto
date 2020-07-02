@@ -14,11 +14,26 @@
 # limitations under the License.
 
 from trace_processor_http import TraceProcessorHttp
+import argparse
 
 
 def main():
-  tp = TraceProcessorHttp()
+  # TODO: Load trace into trace_processor_shell
+
+  # Call functions on the loaded trace
+  tp = TraceProcessorHttp(args.address)
+  tp.notify_eof()
+  print(tp.status())
 
 
 if __name__ == "__main__":
+  parser = argparse.ArgumentParser()
+  parser.add_argument(
+      "-a",
+      "--address",
+      help="Address at which trace_processor is being run, e.g. 127.0.0.1:9001",
+      type=str)
+  parser.add_argument("-f", "--file", help="Absolute path to trace", type=str)
+
+  args = parser.parse_args()
   main()
