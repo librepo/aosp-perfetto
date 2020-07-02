@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "871a4cda_9fcb252a",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f72a94_40a89fbd",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 10,
+        "endChar": 66
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f066356_aaf0bb28",
         "filename": "docs/design-docs/extensions.md",
         "patchSetId": 5
@@ -85,6 +109,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f19e898e_6892ae77",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f066356_aaf0bb28",
+      "range": {
+        "startLine": 15,
+        "startChar": 58,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "6b0e9a7b_56d6aad6",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78860cc6_953499f5",
+      "range": {
+        "startLine": 17,
+        "startChar": 59,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a86cd5d5_8727f028",
         "filename": "docs/design-docs/extensions.md",
         "patchSetId": 5
@@ -131,6 +203,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca3d97d_8e82aecd",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Rephrased to not mention UI, implying that parsing is something that would need to happen anyway.",
+      "parentUuid": "a86cd5d5_8727f028",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +299,54 @@
     },
     {
       "key": {
+        "uuid": "9fd763a5_01cd2fc0",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfeec92_36f8a09c",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20c0f1ec_3aecfa0d",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e973c5_42c18c5f",
+      "range": {
+        "startLine": 41,
+        "startChar": 58,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb766b43_cc70d9e6",
         "filename": "docs/design-docs/extensions.md",
         "patchSetId": 5
@@ -226,6 +370,30 @@
     },
     {
       "key": {
+        "uuid": "d1edfb48_8bc358d1",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb766b43_cc70d9e6",
+      "range": {
+        "startLine": 47,
+        "startChar": 78,
+        "endLine": 47,
+        "endChar": 79
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6517498d_756b4d30",
         "filename": "docs/design-docs/extensions.md",
         "patchSetId": 5
@@ -246,6 +414,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54daf8eb_fa7fd57f",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6517498d_756b4d30",
+      "range": {
+        "startLine": 49,
+        "startChar": 41,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +510,78 @@
     },
     {
       "key": {
+        "uuid": "a067bacd_1269d7b3",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d081ddd1_a0a5f1b6",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c6c1c8_e312b1fc",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2209792_c7ca520c",
+      "range": {
+        "startLine": 50,
+        "startChar": 86,
+        "endLine": 50,
+        "endChar": 87
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f48ceb41_3bf04cc3",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c63d5f1_a70c7cbf",
+      "range": {
+        "startLine": 50,
+        "startChar": 39,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b28d171f_e2c705e1",
         "filename": "docs/design-docs/extensions.md",
         "patchSetId": 5
@@ -338,6 +602,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d2ea62_d83f551c",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b28d171f_e2c705e1",
+      "range": {
+        "startLine": 51,
+        "startChar": 80,
+        "endLine": 51,
+        "endChar": 81
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -388,6 +676,30 @@
     },
     {
       "key": {
+        "uuid": "dd1d7025_a34dca18",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "813f29a0_6b5b1c4f",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9db00b8_204ebead",
         "filename": "protos/perfetto/trace/args_descriptor.proto",
         "patchSetId": 5
@@ -408,6 +720,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ec0041_ae096120",
+        "filename": "protos/perfetto/trace/args_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9db00b8_204ebead",
+      "range": {
+        "startLine": 23,
+        "startChar": 51,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -434,6 +770,30 @@
     },
     {
       "key": {
+        "uuid": "44090631_acaf7b99",
+        "filename": "protos/perfetto/trace/args_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "I\u0027ve made it use FileDescriptorProto but still left the comment about TrackEvent, I think more generic comment would be less useful because it won\u0027t describe the actual reason for this message.",
+      "parentUuid": "c87ebbb9_a68a5f41",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b5bdf2e_b2188d43",
         "filename": "protos/perfetto/trace/args_descriptor.proto",
         "patchSetId": 5
@@ -454,6 +814,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1891492e_47b1823b",
+        "filename": "protos/perfetto/trace/args_descriptor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b5bdf2e_b2188d43",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -480,6 +864,30 @@
     },
     {
       "key": {
+        "uuid": "07502f36_af95b64c",
+        "filename": "protos/perfetto/trace/test_extensions.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065224a2_a7b1a8ca",
+      "range": {
+        "startLine": 28,
+        "startChar": 33,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5909626d_1788f268",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 5
@@ -503,6 +911,30 @@
     },
     {
       "key": {
+        "uuid": "9d84aa04_44ee1ff3",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5909626d_1788f268",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 30
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "479c3bad_bf17812c",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 5
@@ -523,6 +955,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35bf539_862ba364",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479c3bad_bf17812c",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -573,6 +1029,30 @@
     },
     {
       "key": {
+        "uuid": "cc5a1939_884a9e6d",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "I would like to work on the details of reserving ranges later, in the meantime I\u0027ve added a comment describing that there is no way to reserve ranges at the moment and the information would be provided later.",
+      "parentUuid": "8be2dde5_548f1d2d",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00154480_32c179d3",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 5
@@ -596,6 +1076,30 @@
     },
     {
       "key": {
+        "uuid": "798c635c_d23776fd",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Should\u0027ve been negation and an error message. Done the changes.",
+      "parentUuid": "00154480_32c179d3",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f64c0149_fd2a9bb2",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 5
@@ -607,6 +1111,30 @@
       "writtenOn": "2020-06-29T15:52:35Z",
       "side": 1,
       "message": "I wonder if we should integrate this into AddProtoFileDescriptor .. i.e. parse the extension fields (and their respective root messages) in the descriptor passed to AddProtoFileDescriptor().\n\nThat way, we could in theory also support extensions in other (non-root) messages in the future.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 34
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99f5881_e644625b",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong, but I feel like this would complicate the code quite a bit. I\u0027m wary of making the code more complicated in the name of future extensibility which we might not need at all.",
+      "parentUuid": "f64c0149_fd2a9bb2",
       "range": {
         "startLine": 116,
         "startChar": 7,
@@ -708,6 +1236,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c49a18_d1ed7a3d",
+        "filename": "test/trace_processor/track_event_typed_args_args.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-02T16:36:15Z",
+      "side": 1,
+      "message": "My bad, copy-pasted the output and didn\u0027t pay attention to what I actually copy-pasted. Fixed now.",
+      "parentUuid": "6725d85e_3705b06c",
+      "range": {
+        "startLine": 6,
+        "startChar": 38,
+        "endLine": 6,
+        "endChar": 57
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
