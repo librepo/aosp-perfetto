@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c98fc89_e2b3d863",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-02T17:51:26Z",
+      "side": 1,
+      "message": "Can we link close to this documentation on the type of valid target_triplets? or how to research/determine your valid target_triplet?",
+      "revId": "a86afa9ec3bbbba2c4cbddd148466e74044827de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f2b840_8e3e0edc",
+        "filename": "src/trace_processor/importers/gzip/gzip_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-02T17:51:26Z",
+      "side": 1,
+      "message": "unrelated change?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "a86afa9ec3bbbba2c4cbddd148466e74044827de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
