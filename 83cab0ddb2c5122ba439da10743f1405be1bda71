@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8fda529_7fa00756",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-02T10:08:02Z",
+      "side": 1,
+      "message": "Since you\u0027re here :) Mind changing this to say by default we bump the major version on every release and the minor only for cherry picks / hotfixes?\n\nAlso, let\u0027s add a reminder to check the release blocker list: b/savedsearches/5776355",
+      "range": {
+        "startLine": 12,
+        "startChar": 60,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "83cab0ddb2c5122ba439da10743f1405be1bda71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10b5e53_c717cb95",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-02T10:08:02Z",
+      "side": 1,
+      "message": "Maybe remove the \"merge\" part now?",
+      "range": {
+        "startLine": 21,
+        "startChar": 67,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "83cab0ddb2c5122ba439da10743f1405be1bda71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ac2e36e_aea40e7b",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-02T10:08:02Z",
+      "side": 1,
+      "message": "5.x",
+      "range": {
+        "startLine": 35,
+        "startChar": 40,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "83cab0ddb2c5122ba439da10743f1405be1bda71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a1f35b8_164d412b",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-02T10:08:02Z",
+      "side": 1,
+      "message": "Dang, looks like we forgot this step this time :P I can take care of it if you want?",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "83cab0ddb2c5122ba439da10743f1405be1bda71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
