@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60e17323_30c48314",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-02T17:36:00Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "384ad79b73a933c70ea0227c391655acd93f407d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690e9fac_4b0a6d5c",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-02T17:36:00Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 51
+      },
+      "revId": "384ad79b73a933c70ea0227c391655acd93f407d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
