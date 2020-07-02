@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "154db70c_1534a930",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-02T17:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c98fc89_e2b3d863",
+      "revId": "a86afa9ec3bbbba2c4cbddd148466e74044827de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41f2b840_8e3e0edc",
         "filename": "src/trace_processor/importers/gzip/gzip_utils.cc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-07-02T17:51:26Z",
       "side": 1,
       "message": "unrelated change?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "a86afa9ec3bbbba2c4cbddd148466e74044827de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8623d503_c35b1ee4",
+        "filename": "src/trace_processor/importers/gzip/gzip_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-02T17:57:53Z",
+      "side": 1,
+      "message": "It\u0027s actually needed to build for CrOS. not worth it\u0027s own cl. but thanks for checking.",
+      "parentUuid": "41f2b840_8e3e0edc",
       "range": {
         "startLine": 75,
         "startChar": 0,
