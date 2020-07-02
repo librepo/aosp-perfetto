@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ffdea8b0_661e2ac8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-02T19:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b60980_9fca3e68",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "b1cb9f51ae8066cd7afeca87c07b9eec4f3b7190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed54e056_53061322",
         "filename": "ui/src/common/canvas_utils_unittest.ts",
         "patchSetId": 4
