@@ -25,8 +25,7 @@ the code for the new release:
 git fetch origin
 git push origin origin/master:refs/heads/releases/v5.x
 git fetch origin
-git checkout -b releases/v5.x -t origin/master
-git merge <sha1>
+git checkout -b releases/v5.x -t origin/releases/v5.x
 ```
 
 Continue with [building the release](#building-and-tagging-the-release).
@@ -37,7 +36,7 @@ Check out the existing release branch ("4.x" here) and merge in the desired
 revision for the new release, resolving any conflicts you may encounter.
 
 ```bash
-git checkout -b releases/v4.x -t origin/releases/v4.x
+git checkout -b releases/v5.x -t origin/releases/v5.x
 ```
 
 If you only want to introduce one or two patches in the new release, consider
@@ -91,6 +90,13 @@ git commit --amend
    it ("vX.Y" being the new version).
 
 ```bash
+# This brings the branch up to date with the CL landed in the step above.
+git pull
+
+git status
+# Should print: Your branch is up to date with 'origin/releases/v5.x'.
+# Do NOT proceed if your branch has diverged from origin/releases/vX.X
+
 git tag -a -m "Perfetto vX.Y" vX.Y
 git push origin vX.Y
 ```
