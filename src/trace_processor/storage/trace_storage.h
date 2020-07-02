@@ -543,6 +543,13 @@ class TraceStorage {
     return &cpu_profile_stack_sample_table_;
   }
 
+  const tables::PerfSampleTable& perf_sample_table() const {
+    return perf_sample_table_;
+  }
+  tables::PerfSampleTable* mutable_perf_sample_table() {
+    return &perf_sample_table_;
+  }
+
   const tables::SymbolTable& symbol_table() const { return symbol_table_; }
 
   tables::SymbolTable* mutable_symbol_table() { return &symbol_table_; }
@@ -792,6 +799,7 @@ class TraceStorage {
       &string_pool_, nullptr};
   tables::CpuProfileStackSampleTable cpu_profile_stack_sample_table_{
       &string_pool_, nullptr};
+  tables::PerfSampleTable perf_sample_table_{&string_pool_, nullptr};
   tables::PackageListTable package_list_table_{&string_pool_, nullptr};
   tables::ProfilerSmapsTable profiler_smaps_table_{&string_pool_, nullptr};
 
