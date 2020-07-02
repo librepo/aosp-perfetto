@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08a45be8_012e3cb1",
+        "filename": "src/trace_processor/python/api_main.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-02T14:57:39Z",
+      "side": 1,
+      "message": "I would use argparse [1] to take in the address as a command line argument.\n\n[1] https://docs.python.org/3/library/argparse.html",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "869cced0f2333ca3593791621f38cfde4f5d59f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c12c3c89_b8502dc9",
+        "filename": "src/trace_processor/python/api_main.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-02T14:57:39Z",
+      "side": 1,
+      "message": "Here, I think it would be good to take a path a trace as an argument (using argparse from above), open the file and call parse/notify_eof reading chunks and then maybe print the result of status ?\n\nEventually I envisage this file eventually becoming is an example script which shows people how to use the API. What I suggested above would probably be a good foundation for that and we\u0027ll evolve this example as the API evolves.",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "869cced0f2333ca3593791621f38cfde4f5d59f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
