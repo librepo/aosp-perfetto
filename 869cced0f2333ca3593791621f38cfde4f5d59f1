@@ -45,6 +45,98 @@
       "revId": "869cced0f2333ca3593791621f38cfde4f5d59f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed050e5_bf6cb30e",
+        "filename": "src/trace_processor/python/trace_processor_http.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-02T17:04:59Z",
+      "side": 1,
+      "message": "nit: python3 to match the other file",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "869cced0f2333ca3593791621f38cfde4f5d59f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dec8ab9_91a3e044",
+        "filename": "src/trace_processor/python/trace_processor_http.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-02T17:04:59Z",
+      "side": 1,
+      "message": "There\u0027s some support in tools/compat.py for making this backwards compatible with python2. It might be awkward to import that from here but you could do the same\n\ntry:\n  from urllib.request import urlretrieve\nexcept ImportError:\n  from urllib import urlretrieve\n\ntrick here. Alternatively if this is only ever going to support python3 it might be good to have an explicit assert/error message explaining that.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "869cced0f2333ca3593791621f38cfde4f5d59f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b751da67_daf325fd",
+        "filename": "src/trace_processor/python/trace_processor_http.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-02T17:04:59Z",
+      "side": 1,
+      "message": "nit: If this will run in python2 then class TraceProcessorHttp(object):\n(See https://stackoverflow.com/questions/4015417/python-class-inherits-object/9448136)",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "869cced0f2333ca3593791621f38cfde4f5d59f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46293cc0_9442616f",
+        "filename": "src/trace_processor/python/trace_processor_http.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-02T17:04:59Z",
+      "side": 1,
+      "message": "Using a context manager might be slightly better for these, e.g something like:\n\nwith request.urlopen(req) as f:\n  return f.read()\n\nPython will close the file descriptor when it gets gc\u0027ed so the current implementation doesn\u0027t leak anything but this way makes it explicit.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "869cced0f2333ca3593791621f38cfde4f5d59f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
