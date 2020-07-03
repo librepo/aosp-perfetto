@@ -218,6 +218,7 @@ if (!build_with_chromium) {
     complete_static_lib = true
     public_deps = [
       "gn:default_deps",
+      "src/trace_processor/importers/memory_tracker:graph_processor",
       "src/tracing:client_api",
       "src/tracing:platform_posix",
     ]
@@ -251,6 +252,7 @@ if (build_with_chromium) {
       "protos/perfetto/trace/interned_data:zero",
       "protos/perfetto/trace/profiling:zero",
       "protos/perfetto/trace/track_event:zero",
+      "src/trace_processor/importers/memory_tracker:graph_processor",
     ]
     if (enable_perfetto_ipc) {
       deps += [

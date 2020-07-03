@@ -717,6 +717,18 @@ filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/importers/memory_tracker:graph_processor
+filegroup(
+    name = "src_trace_processor_importers_memory_tracker_graph_processor",
+    srcs = [
+        "src/trace_processor/importers/memory_tracker/graph.cc",
+        "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "src/trace_processor/importers/memory_tracker/memory_allocator_dump_guid.cc",
+        "src/trace_processor/importers/memory_tracker/raw_allocator_dump.cc",
+        "src/trace_processor/importers/memory_tracker/raw_process_memory_dump.cc",
+    ],
+)
+
 # GN target: //src/trace_processor/importers:common
 filegroup(
     name = "src_trace_processor_importers_common",
@@ -998,6 +1010,11 @@ filegroup(
         "src/trace_processor/importers/json/json_trace_tokenizer.h",
         "src/trace_processor/importers/json/json_tracker.cc",
         "src/trace_processor/importers/json/json_tracker.h",
+        "src/trace_processor/importers/memory_tracker/graph.cc",
+        "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "src/trace_processor/importers/memory_tracker/memory_allocator_dump_guid.cc",
+        "src/trace_processor/importers/memory_tracker/raw_allocator_dump.cc",
+        "src/trace_processor/importers/memory_tracker/raw_process_memory_dump.cc",
         "src/trace_processor/importers/proto/android_probes_module.cc",
         "src/trace_processor/importers/proto/android_probes_module.h",
         "src/trace_processor/importers/proto/android_probes_parser.cc",
@@ -2735,6 +2752,7 @@ perfetto_cc_library(
         ":src_ipc_common",
         ":src_ipc_host",
         ":src_protozero_protozero",
+        ":src_trace_processor_importers_memory_tracker_graph_processor",
         ":src_tracing_client_api_without_backends",
         ":src_tracing_common",
         ":src_tracing_core_core",
