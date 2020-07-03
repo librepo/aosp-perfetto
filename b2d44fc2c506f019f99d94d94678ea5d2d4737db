@@ -16,6 +16,24 @@
       "revId": "b2d44fc2c506f019f99d94d94678ea5d2d4737db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d9e3af_f486021b",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-03T06:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643aba15_482aab5f",
+      "revId": "b2d44fc2c506f019f99d94d94678ea5d2d4737db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
