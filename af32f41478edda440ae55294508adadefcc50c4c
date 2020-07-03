@@ -22,6 +22,30 @@
       "revId": "af32f41478edda440ae55294508adadefcc50c4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62beaf2b_c99aeb06",
+        "filename": "src/trace_processor/python/api_main.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-03T12:33:55Z",
+      "side": 1,
+      "message": "Ah yes, missed that line whilst moving",
+      "parentUuid": "83ec67ba_3f79d876",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "af32f41478edda440ae55294508adadefcc50c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
