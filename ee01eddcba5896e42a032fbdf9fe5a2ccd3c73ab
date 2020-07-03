@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e242d955_4f822d63",
+        "filename": "test/trace_processor/perf_sample.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-03T16:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed05180_ea7dcd7f",
+      "range": {
+        "startLine": 18,
+        "startChar": 26,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "ee01eddcba5896e42a032fbdf9fe5a2ccd3c73ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69cd18db_25731abd",
         "filename": "test/trace_processor/perf_sample.sql",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "12dea9a9_fffaab2c",
+        "filename": "test/trace_processor/perf_sample.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-03T16:17:57Z",
+      "side": 1,
+      "message": "this was a shorthand for parent_id, I\u0027ve not written it out fully to avoid the ambiguity.",
+      "parentUuid": "69cd18db_25731abd",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "ee01eddcba5896e42a032fbdf9fe5a2ccd3c73ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80285f8c_b751a0b3",
         "filename": "test/trace_processor/perf_sample.sql",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "ee01eddcba5896e42a032fbdf9fe5a2ccd3c73ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74fadcb9_e4fed67d",
+        "filename": "test/trace_processor/perf_sample.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-03T16:17:57Z",
+      "side": 1,
+      "message": "How about now? Also, do tell if capitalisation of keywords is important for consistency with the rest of TP.",
+      "parentUuid": "80285f8c_b751a0b3",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "ee01eddcba5896e42a032fbdf9fe5a2ccd3c73ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
