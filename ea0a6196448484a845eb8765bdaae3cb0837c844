@@ -1147,6 +1147,30 @@
     },
     {
       "key": {
+        "uuid": "4b115315_f8f58bae",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T08:19:18Z",
+      "side": 1,
+      "message": "It\u0027s totally fine to say that we only support extensions at the root for now, if the alternative is much more complicated 😊\n\nIn that case, if you move the utils into the context, let\u0027s name them track_event_args_table_utils_ or alike (since we would only support serializing track events as root message).",
+      "parentUuid": "a99f5881_e644625b",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 34
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75ddcc4b_665f0552",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 5
