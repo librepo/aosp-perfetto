@@ -164,6 +164,30 @@
       "revId": "ee01eddcba5896e42a032fbdf9fe5a2ccd3c73ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95789d18_9806ccfe",
+        "filename": "test/trace_processor/perf_sample.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-03T17:01:21Z",
+      "side": 1,
+      "message": "Should be closer to your examples now, though I was still going mostly by feel (esp wrt the recursive query nesting). Thanks.",
+      "parentUuid": "65052624_bf0fd4c0",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "ee01eddcba5896e42a032fbdf9fe5a2ccd3c73ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
