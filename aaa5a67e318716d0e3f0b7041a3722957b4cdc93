@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c725a342_13014c8d",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8013,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-03T15:11:56Z",
+      "side": 1,
+      "message": "Highlighting that this ends up changing the android unittest logging style. Not sure if it\u0027ll make a difference (the async logging is supposed to be more heavyweight) on the runtime, or have other side-effects.\n\nI take it this is more accidental (due to the hack we use to propagate DPERFETTO_ANDROID_ASYNC_SAFE_LOG to Android.bp), rather than necessary? How hard would this be to avoid for the unittest?",
+      "range": {
+        "startLine": 8013,
+        "startChar": 1,
+        "endLine": 8013,
+        "endChar": 40
+      },
+      "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
