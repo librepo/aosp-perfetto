@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7279a1bd_4e1caa53",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-03T13:44:36Z",
+      "side": 1,
+      "message": "I am not sure I follow.\n\nin heapprofd_init_session:\n1. relaxed store service_heap_id\n2. release store enabled\n\nhere:\n3. acquire load enabled \u003d\u003e acquires service_heap_id\n4. relaxed load service_heap_id \u003d\u003e guaranteed value from 1.",
+      "parentUuid": "332e5707_1e923115",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 63
+      },
+      "revId": "9180ce09d238f0f83fa6811cf1335c3bb7675571",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30e62d0a_48683519",
         "filename": "src/profiling/memory/client_ext.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-03T13:00:23Z",
       "side": 1,
       "message": "Sorry just realising this now, this code kind of implies we could reach this line and have heapprofiling be already enabled for this heap. But in that case we\u0027re going to stomp service_heap_id? It seems like either we\u0027ll break the existing collection or we\u0027ll get some incorrect data between when the service attempts to enable this heap and when this sets the correct service_heap_id",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 60
+      },
+      "revId": "9180ce09d238f0f83fa6811cf1335c3bb7675571",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ca1156_9fc23712",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-03T13:44:36Z",
+      "side": 1,
+      "message": "What do you mean stomp? This is for the case where there was a stale Client, so we hadn\u0027t unregistered the heaps yet. In 478 above we unset the g_client_ptr. Also, we know that client is not connected because of 472, so any calls to it don\u0027t really matter anymore.\n\nThe if is just to prevent calling the callback when it hadn\u0027t been called with (false) inbetween.",
+      "parentUuid": "30e62d0a_48683519",
       "range": {
         "startLine": 517,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "9180ce09d238f0f83fa6811cf1335c3bb7675571",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31b6e921_e089caca",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-03T13:44:36Z",
+      "side": 1,
+      "message": "Added comment to top of this file:\n\n  // End to end tests for heapprofd.\n  // None of these tests currently pass on non-Android, but we still build most\n  // of it as a best-effort way to maintain the out-of-tree build.",
+      "parentUuid": "87f9346d_cf5e749d",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 459,
+        "endChar": 43
+      },
+      "revId": "9180ce09d238f0f83fa6811cf1335c3bb7675571",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
