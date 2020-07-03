@@ -22,6 +22,30 @@
       "revId": "b5fc14bad2c4e535af7284456663c2f9f931719c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f31212_e93addf5",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-03T16:17:10Z",
+      "side": 1,
+      "message": "resolving (done with a common root table instead)",
+      "parentUuid": "dd9ed65b_19ef58a8",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 47
+      },
+      "revId": "b5fc14bad2c4e535af7284456663c2f9f931719c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
