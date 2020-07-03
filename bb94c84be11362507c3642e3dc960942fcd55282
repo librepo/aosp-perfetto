@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "496cab24_2f273fbf",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-03T06:28:38Z",
+      "side": 1,
+      "message": "Done. While I was touching the CSS I also fixed the way tabs appear if there are too many of them to fit.",
+      "parentUuid": "f21353b9_46287cae",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "bb94c84be11362507c3642e3dc960942fcd55282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b9192b3_c2991875",
         "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
         "patchSetId": 3
