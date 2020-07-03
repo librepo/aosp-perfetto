@@ -1,0 +1,387 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a3abf07_dedc3452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "This is *really* solid work! Thank you 😊\n\nI\u0027ve done a first high-level pass. A few comments below. I agree with Primiano, it would be great if we could upload a patchset with the original (copied to the right place) files, so we can more easily spot what changed. You should be able to upload such a patchset from another local branch if you\u0027d like, by:\n\n # git checkout -tb copied_files master\n # (copy original files)\n # git cl issue 1354698\n # git cl upload\n\nThis should attach a new patch set to this change. Afterwards, you can go back to your old branch (with all the changes in this CL) and \"git cl upload\" again, which will add yet another patchset with all your changes.",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb7a1214_e0039442",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: empty line before c++ header section\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2638e283_d3832868",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: empty line before c++ header section",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9522eb9d_63bfd807",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: Please use either // or /* */ comments here.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d8a065_479ff5ac",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: reflow the comments to match the line length",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 12
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a7377e_d7a2c07b",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/memory_allocator_dump_guid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: empty line before c++ header section",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5894ddd_a89c3104",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_allocator_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: empty line before c++ header section",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024c9fdb_d3ff73d5",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: empty line before c++ header section",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c0949e_82524d04",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: instead add \"importers/memory_tracker:graph_processor\" to the \"deps \u003d [...]\" section 😊",
+      "range": {
+        "startLine": 202,
+        "startChar": 36,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954ee360_cd3ed6ef",
+        "filename": "src/trace_processor/importers/memory_tracker/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "do we need this here?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17b03486_e155a0aa",
+        "filename": "src/trace_processor/importers/memory_tracker/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "sounds like these are already included (in trace_processor/BUILD.gn)",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c26c1dda_be82fd5f",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "do we need this? (see below comment about avoiding streams where possible)",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d423eae5_141efd46",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "All the DCHECKS should become PERFETTO_DCHECK.\n\nWe don\u0027t have a DCHECK_EQ equivalent in perfetto directly, but you should be able to use PERFETTO_DCHECK(.. \u003d\u003d ..) instead.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 56
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39c4f59_ef756a6c",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "please remove left over code.",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 16
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e459fdc_ef15f077",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: empty line before c++ header section",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7503b00a_6e112818",
+        "filename": "src/trace_processor/importers/memory_tracker/memory_allocator_dump_guid.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "IIRC, trace processor code doesn\u0027t like c++ streams (as they have a very large binary size footprint). Can we use sprintf or other StringWriter [1] instead?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/ext/base/string_writer.h;l\u003d36",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c56819_b1efd8ed",
+        "filename": "src/trace_processor/importers/memory_tracker/raw_process_memory_dump.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: add an empty line before the C++ header section\n\nI also don\u0027t remember 100%, but I think we prefer to include \u003cX.h\u003e instead of \u003ccX\u003e where available (stdio.h + stdlib.h in this case).",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a49a3e_0e316b19",
+        "filename": "src/trace_processor/importers/memory_tracker/raw_process_memory_dump.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "same - please avoid streams",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a01c98b7_a2a96161",
+        "filename": "src/trace_processor/importers/memory_tracker/raw_process_memory_dump_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-03T13:48:13Z",
+      "side": 1,
+      "message": "nit: empty line before",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
