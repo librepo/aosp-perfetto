@@ -215,6 +215,7 @@ perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
     ":client",
+    ":client_ext",
     ":daemon",
     ":wire_protocol",
     "../../../gn:default_deps",
@@ -228,6 +229,7 @@ perfetto_unittest_source_set("unittests") {
   ]
   sources = [
     "bookkeeping_unittest.cc",
+    "client_ext_unittest.cc",
     "client_unittest.cc",
     "heapprofd_producer_unittest.cc",
     "page_idle_checker_unittest.cc",
