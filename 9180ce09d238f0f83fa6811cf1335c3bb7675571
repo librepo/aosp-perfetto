@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "332e5707_1e923115",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-03T13:00:23Z",
+      "side": 1,
+      "message": "Will we silently discard mallocs with service_heap_id \u003d\u003d 0? Otherwise it seems like this should be acquire/release also",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 63
+      },
+      "revId": "9180ce09d238f0f83fa6811cf1335c3bb7675571",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e62d0a_48683519",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-03T13:00:23Z",
+      "side": 1,
+      "message": "Sorry just realising this now, this code kind of implies we could reach this line and have heapprofiling be already enabled for this heap. But in that case we\u0027re going to stomp service_heap_id? It seems like either we\u0027ll break the existing collection or we\u0027ll get some incorrect data between when the service attempts to enable this heap and when this sets the correct service_heap_id",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 60
+      },
+      "revId": "9180ce09d238f0f83fa6811cf1335c3bb7675571",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f9346d_cf5e749d",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-03T13:00:23Z",
+      "side": 1,
+      "message": "Bit confused about this, should the whole test be ifdef\u0027ed out/disabled on non-android? It seems like either this test doesn\u0027t pass on host or it does pass on host but then are the assertions actually checking anything if they work even without all this code?",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 459,
+        "endChar": 43
+      },
+      "revId": "9180ce09d238f0f83fa6811cf1335c3bb7675571",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
