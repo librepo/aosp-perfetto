@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83ec67ba_3f79d876",
+        "filename": "src/trace_processor/python/api_main.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-03T12:30:27Z",
+      "side": 1,
+      "message": "I think this is in the wrong place?",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "af32f41478edda440ae55294508adadefcc50c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
