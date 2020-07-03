@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a5f79f_0c215b2c",
+        "filename": "src/trace_processor/python/api_main.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-03T11:35:48Z",
+      "side": 1,
+      "message": "Generally imports in Python scripts we have are sorted and grouped in the following way: \n1. Standard library imports\n2. Third-party imports\n3. Application-specific imports\n\nSo for consistency, I\u0027d put the import argparse off in its own line (with an empty line following it) above the TraceProcessorHttp line",
+      "range": {
+        "startLine": 16,
+        "startChar": 51,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "f5dfad1b096b672be6b488c3ec48b57d53976cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b65e7dfa_5918358d",
+        "filename": "src/trace_processor/python/api_main.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-03T11:35:48Z",
+      "side": 1,
+      "message": "nit: this code should probably live in main itself rather than here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "f5dfad1b096b672be6b488c3ec48b57d53976cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c71b934_07d7ab70",
+        "filename": "src/trace_processor/python/trace_processor_http.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-03T11:35:48Z",
+      "side": 1,
+      "message": "nit: I think we should use the same context logic as above.",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "f5dfad1b096b672be6b488c3ec48b57d53976cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ffbc11_0a49cb2a",
+        "filename": "src/trace_processor/python/trace_processor_http.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-03T11:35:48Z",
+      "side": 1,
+      "message": "nit: as above.",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "f5dfad1b096b672be6b488c3ec48b57d53976cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
