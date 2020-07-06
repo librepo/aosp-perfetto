@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b789e7d_bab73524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-06T17:32:34Z",
+      "side": 1,
+      "message": "lgtm % these couple of things",
+      "revId": "d7a02c936deb3ceef77b944213af8001d11dddd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2ae7ba1_9f51baab",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-06T17:32:34Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "d7a02c936deb3ceef77b944213af8001d11dddd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7983c43_8907b7d3",
+        "filename": "ui/src/controller/trace_error_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-06T17:32:34Z",
+      "side": 1,
+      "message": "nit: you can use backticks (multiline strings) here if you want, ttheen you wouldn\u0027t have to escape the single quotes or line break this.",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "d7a02c936deb3ceef77b944213af8001d11dddd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9179ecc2_e0765a70",
+        "filename": "ui/src/controller/trace_error_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-06T17:32:34Z",
+      "side": 1,
+      "message": "Can you get data loss for legitimate overruns?",
+      "range": {
+        "startLine": 33,
+        "startChar": 51,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "d7a02c936deb3ceef77b944213af8001d11dddd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f50ccb_254581b8",
+        "filename": "ui/src/controller/trace_error_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-06T17:32:34Z",
+      "side": 1,
+      "message": "You probably only want this to happen once, by setting some boolean in the then branch or something. At the moment I think this happens all the time.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "d7a02c936deb3ceef77b944213af8001d11dddd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
