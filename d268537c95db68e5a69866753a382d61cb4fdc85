@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d088addb_c306fe56",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T17:08:00Z",
+      "side": 1,
+      "message": "instead of doing this and having to maintain them by hand I\u0027d create something tht is easier to reason about and deal with in future, something like:\n\nstruct LifecycleEvent {\n  uint32_t field_id;  // From proto\n  uint32_t max_size \u003d 1; // 1 by defaault unles overwritten\n  bool written_into_trace;\n  base::CircularQueue\u003cint64_t\u003e timestamps;\n};\nvector\u003cLifecycleEvent\u003e lifecycle_events;\n\nthen you do:\n\nAddLifecycleEvent(uint32_t field_id);\nwhich under the hoods simply iterates over the vector to find the exisitng even (if any), or adds a new one.\n\nBy default I\u0027d make max_size\u003d1 for any event. The way I\u0027d deal with things like all_data_source_flushed is that in the session ctor, I\u0027d pre-create the entry setting the right max-size.\nSo the logic of AddLifecycleEvent would be: if the event id doesn\u0027t exist, create it with max-size 1. In any case  append and eventually erase_front(size() - max_size)\n\nThis requires less edits in future and removes chances of getting it wrong then.",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 0
+      },
+      "revId": "d268537c95db68e5a69866753a382d61cb4fdc85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
