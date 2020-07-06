@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba088a0f_ac8d7c92",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-06T12:08:45Z",
+      "side": 1,
+      "message": "You could inline this on 146 even and get rid of this variable",
+      "range": {
+        "startLine": 155,
+        "startChar": 22,
+        "endLine": 155,
+        "endChar": 54
+      },
+      "revId": "6fd759f0965a3cbf76672a9c6e528ac9689a0ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e3d5f1_182aacbf",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-06T12:08:45Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 177,
+        "startChar": 32,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "6fd759f0965a3cbf76672a9c6e528ac9689a0ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37401cd4_37b03d63",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-06T12:08:45Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "6fd759f0965a3cbf76672a9c6e528ac9689a0ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
