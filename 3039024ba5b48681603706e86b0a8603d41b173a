@@ -22,6 +22,30 @@
       "revId": "3039024ba5b48681603706e86b0a8603d41b173a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf18e8a2_60562b69",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-06T15:43:52Z",
+      "side": 0,
+      "message": "As discussed offline, the trace processor completely ignores this timestamp as this data is processed during the tokenization phase so we should be able to safely never emit the root timestamp",
+      "parentUuid": "2508eac1_b05428fd",
+      "range": {
+        "startLine": 1695,
+        "startChar": 7,
+        "endLine": 1698,
+        "endChar": 14
+      },
+      "revId": "3039024ba5b48681603706e86b0a8603d41b173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
