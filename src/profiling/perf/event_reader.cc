@@ -333,6 +333,9 @@ ParsedSample EventReader::ParseSampleRecord(uint32_t cpu,
       size_t payload_sz = static_cast<size_t>(filled_stack_size);
       sample.stack.resize(payload_sz);
       memcpy(sample.stack.data(), stack_start, payload_sz);
+
+      // remember whether the stack sample is (most likely) truncated
+      sample.stack_maxed = (filled_stack_size == max_stack_size);
     }
   }
 
