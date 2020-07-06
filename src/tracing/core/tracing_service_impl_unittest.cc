@@ -1394,7 +1394,7 @@ TEST_F(TracingServiceImplTest, WriteIntoFileAndStopOnMaxSize) {
   // Trace read clock snapshot
   // Trace synchronisation
   // All data source started (TracingServiceEvent)
-  static const int kNumPreamblePackets = 6;
+  static const int kNumPreamblePackets = 8;
   static const int kNumTestPackets = 9;
   static const char kPayload[] = "1234567890abcdef-";
 
