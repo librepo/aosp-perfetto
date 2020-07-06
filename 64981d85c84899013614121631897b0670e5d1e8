@@ -36,6 +36,46 @@
     },
     {
       "key": {
+        "uuid": "93bb2916_55c9d851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "Looks great, thanks for the work.\nOnly looked at the struct definitions, the graph processor review will be easier once you upload the original and modified copies of the file in different patches. Thanks!",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ed33ae7_47c34645",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/allocator_dump_edge.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "Sorry about the confusion. I think Primiano preferred to rename these to\n\nAllocatorDumpEdge -\u003e MemoryGraphEdge\nAllocatorDump -\u003e RawMemoryGraphNode\nAllocatorDumpEntry -\u003e MemoryNodeEntry\nMemoryGraphNodeId, etc",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb7a1214_e0039442",
         "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
         "patchSetId": 1
@@ -133,6 +173,29 @@
     },
     {
       "key": {
+        "uuid": "f081869e_1eb5b6e0",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/memory_allocator_dump_guid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "i *think* this method might not be needed by graph processor. please check and remove is possible.",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5894ddd_a89c3104",
         "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_allocator_dump.h",
         "patchSetId": 1
@@ -150,6 +213,75 @@
     },
     {
       "key": {
+        "uuid": "4e5c7d55_a11c7f1e",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_allocator_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "The idea is to treat these as structs, without any logic. Since we know the full state of the object at creation time, I think it would be better if we just removed all the setters/modifiers and keep only the getters (const methods), and move all setters to constructor parameters. Please let me know if that doesn\u0027t work for some reason.",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc0d476_042f44b7",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_allocator_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "i think this can be removed",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336cd0c9_5601f63c",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_allocator_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "can you remove these functions and add \"std::vector\u003cAllocatordumpEntry\u003e\u0026\u0026 entries\" as argument to the constructor?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 80
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "024c9fdb_d3ff73d5",
         "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_dump.h",
         "patchSetId": 1
@@ -161,6 +293,75 @@
       "writtenOn": "2020-07-03T13:48:13Z",
       "side": 1,
       "message": "nit: empty line before c++ header section",
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951e18b3_09bc1ba4",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "same comment as the above file, i think you can remove all non-const methods, and add constructor parameters.\n\nRawProcessMemoryDump(LevelOfDetail level_of_detail_,\n  AllocatorDumpEdgesMap\u0026\u0026 allocator_dumps_edges,\n  AllocatorDumpsMap\u0026\u0026 allocator_dumps)\n\nand keep getters.\n\n\nIf you feel it looks weird, then maybe we can have 2 methods:\nAddNode(Node) {\n  nodes_.insert();\n}\nAddEdge() {\n  edges_.insert();\n}\n\nbut passing to constructor should just work fine..",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2def68c0_8aacf082",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "These both can be removed from here since the chrome side code that calls this will already have created a dump \"guid\" for all dumps. So, it just needs to pass the guid directly to constructor and this class does not need to create new guids for each dump node.\n\nThe other client that uses this code will be the trace processor in perfetto side, which will have ids from the trace proto, which was also created by chrome side while writing trace.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75a32fa_eb3b4600",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "nit: remove.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 29
+      },
       "revId": "64981d85c84899013614121631897b0670e5d1e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -379,6 +580,23 @@
         "endLine": 24,
         "endChar": 17
       },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4248dd_b97a5199",
+        "filename": "src/trace_processor/importers/memory_tracker/raw_process_memory_dump_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-06T23:17:10Z",
+      "side": 1,
+      "message": "This test will probably be not needed if we removed all logic from the class.",
       "revId": "64981d85c84899013614121631897b0670e5d1e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
