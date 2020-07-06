@@ -6250,6 +6250,47 @@ filegroup {
   ],
 }
 
+// GN: //src/profiling/memory:client_ext_unittest
+cc_library_static {
+  name: "perfetto_src_profiling_memory_client_ext_unittest",
+  srcs: [
+    ":perfetto_include_perfetto_base_base",
+    ":perfetto_include_perfetto_ext_base_base",
+    ":perfetto_include_perfetto_profiling_normalize",
+    ":perfetto_src_base_base",
+    ":perfetto_src_base_unix_socket",
+    ":perfetto_src_profiling_common_proc_utils",
+    ":perfetto_src_profiling_memory_client",
+    ":perfetto_src_profiling_memory_client_ext",
+    ":perfetto_src_profiling_memory_ring_buffer",
+    ":perfetto_src_profiling_memory_scoped_spinlock",
+    ":perfetto_src_profiling_memory_wire_protocol",
+    "src/profiling/memory/client_ext_unittest.cc",
+  ],
+  shared_libs: [
+    "libbase",
+    "libprocinfo",
+    "libunwindstack",
+  ],
+  static_libs: [
+    "libgmock",
+    "libgtest",
+  ],
+  whole_static_libs: [
+    "perfetto_gtest_logcat_printer",
+  ],
+  export_include_dirs: [
+    "include",
+    "include/perfetto/base/build_configs/android_tree",
+  ],
+  defaults: [
+    "perfetto_defaults",
+  ],
+  cflags: [
+    "-DPERFETTO_ANDROID_ASYNC_SAFE_LOG",
+  ],
+}
+
 // GN: //src/profiling/memory:daemon
 filegroup {
   name: "perfetto_src_profiling_memory_daemon",
@@ -7820,6 +7861,7 @@ cc_test {
     ":perfetto_src_profiling_common_unwind_support",
     ":perfetto_src_profiling_deobfuscator",
     ":perfetto_src_profiling_memory_client",
+    ":perfetto_src_profiling_memory_client_ext",
     ":perfetto_src_profiling_memory_daemon",
     ":perfetto_src_profiling_memory_ring_buffer",
     ":perfetto_src_profiling_memory_ring_buffer_unittests",
@@ -7926,6 +7968,7 @@ cc_test {
   static_libs: [
     "libgmock",
     "libgtest",
+    "perfetto_src_profiling_memory_client_ext_unittest",
   ],
   whole_static_libs: [
     "perfetto_gtest_logcat_printer",
@@ -8008,6 +8051,7 @@ cc_test {
     "-DGOOGLE_PROTOBUF_NO_RTTI",
     "-DGOOGLE_PROTOBUF_NO_STATIC_INITIALIZER",
     "-DHAVE_HIDDEN",
+    "-DPERFETTO_ANDROID_ASYNC_SAFE_LOG",
   ],
   include_dirs: [
     "bionic/libc/kernel",
