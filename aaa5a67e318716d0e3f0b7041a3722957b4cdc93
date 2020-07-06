@@ -70,6 +70,30 @@
       "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68dc1340_cf6a90eb",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8013,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-06T14:48:14Z",
+      "side": 1,
+      "message": "It only gets propagated to *this* test now, which is what we want, no?",
+      "parentUuid": "f071fabe_dbe166f3",
+      "range": {
+        "startLine": 8013,
+        "startChar": 1,
+        "endLine": 8013,
+        "endChar": 40
+      },
+      "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
