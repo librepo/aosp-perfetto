@@ -519,6 +519,20 @@ bool TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
     return false;
   }
 
+  if (cfg.trigger_config().trigger_mode() ==
+          TraceConfig::TriggerConfig::STOP_TRACING &&
+      cfg.write_into_file()) {
+    // We don't support this usecase because there are subtle assumptions which
+    // break around TracingServiceEvents and windowed sorting (i.e. if we don't
+    // drain the events in ReadBuffers because we are waiting for STOP_TRACING,
+    // we can end up queueing up a lot of TracingServiceEvents and emitting them
+    // wildy out of order breaking windowed sorting in trace processor).
+    PERFETTO_ELOG(
+        "Specifiying trigger mode STOP_TRACING and write_into_file together is "
+        "unsupported");
+    return false;
+  }
+
   std::unordered_set<std::string> triggers;
   for (const auto& trigger : cfg.trigger_config().triggers()) {
     if (!triggers.insert(trigger.name()).second) {
@@ -901,18 +915,21 @@ bool TracingServiceImpl::StartTracing(TracingSessionID tsid) {
 
   tracing_session->state = TracingSession::STARTED;
 
+  SnapshotLifecyleEvent(tracing_session, &tracing_session->tracing_started,
+                        true);
+
   // Periodically snapshot clocks, stats, sync markers while the trace is
   // active. The snapshots are emitted on the future ReadBuffers() calls, which
   // means that:
   //  (a) If we're streaming to a file (or to a consumer) while tracing, we
   //      write snapshots periodically into the trace.
   //  (b) If ReadBuffers() is only called after tracing ends, we emit the latest
-  //      snapshot into the trace. For clock snapshots, we keep track of a
-  //      snapshot recorded at the beginning of the session as well as the most
+  //      snapshot into the trace. For clock snapshots, we keep track of all
+  //      snapshot recorded at lifecycle events as well as the most
   //      recent snapshot that showed significant new drift between different
   //      clocks. This way, we emit useful snapshots for both stop-when-full and
   //      ring-buffer tracing modes.
-  PeriodicSnapshotTask(tracing_session, /*is_initial_snapshot=*/true);
+  PeriodicSnapshotTask(tracing_session);
 
   // Trigger delayed task if the trace is time limited.
   const uint32_t trace_duration_ms = tracing_session->config.duration_ms();
@@ -1130,8 +1147,11 @@ void TracingServiceImpl::MaybeNotifyAllDataSourcesStarted(
     return;
 
   PERFETTO_DLOG("All data sources started");
+
+  SnapshotLifecyleEvent(tracing_session,
+                        &tracing_session->all_data_source_started, true);
+
   tracing_session->did_notify_all_data_source_started = true;
-  tracing_session->time_all_data_source_started = base::GetBootTimeNs();
   tracing_session->consumer_maybe_null->OnAllDataSourcesStarted();
 }
 
@@ -1423,6 +1443,13 @@ void TracingServiceImpl::CompleteFlush(TracingSessionID tsid,
                                 producer_id_and_producer.second);
     }
   }
+
+  auto* flushed_events = &tracing_session->all_data_sources_flushed;
+  if (flushed_events->capacity() == flushed_events->size())
+    flushed_events->pop_front();
+  flushed_events->emplace_back();
+  SnapshotLifecyleEvent(tracing_session, &flushed_events->back(), true);
+
   callback(success);
 }
 
@@ -1685,21 +1712,10 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
   std::vector<TracePacket> packets;
   packets.reserve(1024);  // Just an educated guess to avoid trivial expansions.
 
-  if (!tracing_session->initial_clock_snapshot_.empty()) {
-    EmitClockSnapshot(tracing_session,
-                      std::move(tracing_session->initial_clock_snapshot_),
-                      /*set_root_timestamp=*/true, &packets);
+  for (auto& snapshot : tracing_session->clock_snapshots_to_emit) {
+    EmitClockSnapshot(tracing_session, std::move(snapshot), &packets);
   }
-
-  if (!tracing_session->last_clock_snapshot_.empty()) {
-    // We don't want to put a root timestamp in periodic clock snapshot packets
-    // as they may be emitted very out of order with respect to the actual trace
-    // packets, since consuming the trace may happen at any point after it
-    // starts.
-    EmitClockSnapshot(tracing_session,
-                      std::move(tracing_session->last_clock_snapshot_),
-                      /*set_root_timestamp=*/false, &packets);
-  }
+  tracing_session->clock_snapshots_to_emit.clear();
 
   if (tracing_session->should_emit_sync_marker) {
     SnapshotSyncMarker(&packets);
@@ -1712,8 +1728,22 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
   }
   if (!tracing_session->config.builtin_data_sources().disable_system_info())
     MaybeEmitSystemInfo(tracing_session, &packets);
-  if (!tracing_session->config.builtin_data_sources().disable_service_events())
-    MaybeEmitServiceEvents(tracing_session, &packets);
+  if (!tracing_session->config.builtin_data_sources()
+           .disable_service_events()) {
+    using TSE = protos::pbzero::TracingServiceEvent;
+    MaybeEmitLifecycleEvent(&tracing_session->all_data_source_started,
+                            TSE::kAllDataSourcesStartedFieldNumber, &packets);
+    MaybeEmitLifecycleEvent(&tracing_session->tracing_started,
+                            TSE::kTracingStartedFieldNumber, &packets);
+    MaybeEmitLifecycleEvent(&tracing_session->all_data_sources_stopped,
+                            TSE::kAllDataSourcesStoppedFieldNumber, &packets);
+
+    for (auto& event : tracing_session->all_data_sources_flushed) {
+      MaybeEmitLifecycleEvent(&event, TSE::kAllDataSourcesFlushedFieldNumber,
+                              &packets);
+    }
+    tracing_session->all_data_sources_flushed.clear();
+  }
 
   size_t packets_bytes = 0;  // SUM(slice.size() for each slice in |packets|).
   size_t total_slices = 0;   // SUM(#slices in |packets|).
@@ -1798,6 +1828,19 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
       packets.emplace_back(std::move(packet));
     }  // for(packets...)
   }    // for(buffers...)
+
+  if (!tracing_session->config.builtin_data_sources()
+           .disable_service_events()) {
+    using TSE = protos::pbzero::TracingServiceEvent;
+
+    // We don't bother snapshotting clocks here because we wouldn't emit it
+    // and we shouldn't have significant drift from last_periodic_clock_snapshot
+    // in any case.
+    TracingSession::LifecycleEvent event;
+    SnapshotLifecyleEvent(tracing_session, &event, false);
+    MaybeEmitLifecycleEvent(
+        &event, TSE::kReadTracingBuffersCompletedFieldNumber, &packets);
+  }
 
   const bool has_more = did_hit_threshold;
 
@@ -2394,16 +2437,18 @@ void TracingServiceImpl::UpdateMemoryGuardrail() {
 #endif
 }
 
-void TracingServiceImpl::PeriodicSnapshotTask(TracingSession* tracing_session,
-                                              bool is_initial_snapshot) {
+void TracingServiceImpl::PeriodicSnapshotTask(TracingSession* tracing_session) {
   tracing_session->should_emit_sync_marker = true;
   tracing_session->should_emit_stats = true;
 
   if (!tracing_session->config.builtin_data_sources()
            .disable_clock_snapshotting()) {
-    if (is_initial_snapshot)
-      SnapshotClocks(&tracing_session->initial_clock_snapshot_);
-    SnapshotClocks(&tracing_session->last_clock_snapshot_);
+    bool did_update =
+        SnapshotClocks(&tracing_session->last_periodic_clock_snapshot);
+    if (did_update) {
+      tracing_session->clock_snapshots_to_emit.emplace_back(
+          tracing_session->last_periodic_clock_snapshot);
+    }
   }
 
   uint32_t interval_ms =
@@ -2422,8 +2467,7 @@ void TracingServiceImpl::PeriodicSnapshotTask(TracingSession* tracing_session,
           return;
         if (tracing_session_ptr->state != TracingSession::STARTED)
           return;
-        weak_this->PeriodicSnapshotTask(tracing_session_ptr,
-                                        /*is_initial_snapshot=*/false);
+        weak_this->PeriodicSnapshotTask(tracing_session_ptr);
       },
       interval_ms - (base::GetWallTimeMs().count() % interval_ms));
 }
@@ -2448,7 +2492,23 @@ void TracingServiceImpl::SnapshotSyncMarker(std::vector<TracePacket>* packets) {
   packets->back().AddSlice(&sync_marker_packet_[0], sync_marker_packet_size_);
 }
 
-void TracingServiceImpl::SnapshotClocks(
+void TracingServiceImpl::SnapshotLifecyleEvent(
+    TracingSession* session,
+    TracingSession::LifecycleEvent* event,
+    bool snapshot_clocks) {
+  event->time = base::GetBootTimeNs();
+
+  if (snapshot_clocks &&
+      !session->config.builtin_data_sources().disable_clock_snapshotting()) {
+    auto* snapshots = &session->clock_snapshots_to_emit;
+    if (snapshots->capacity() == snapshots->size())
+      snapshots->pop_front();
+    snapshots->emplace_back();
+    SnapshotClocks(&snapshots->back());
+  }
+}
+
+bool TracingServiceImpl::SnapshotClocks(
     TracingSession::ClockSnapshotData* snapshot_data) {
   // Minimum drift that justifies replacing a prior clock snapshot that hasn't
   // been emitted into the trace yet (see comment below).
@@ -2534,27 +2594,19 @@ void TracingServiceImpl::SnapshotClocks(
       }
     }
     if (!update_snapshot)
-      return;
+      return false;
     snapshot_data->clear();
   }
 
   *snapshot_data = std::move(new_snapshot_data);
+  return true;
 }
 
 void TracingServiceImpl::EmitClockSnapshot(
     TracingSession* tracing_session,
     TracingSession::ClockSnapshotData snapshot_data,
-    bool set_root_timestamp,
     std::vector<TracePacket>* packets) {
   protozero::HeapBuffered<protos::pbzero::TracePacket> packet;
-  if (set_root_timestamp) {
-    // First timestamp from the snapshot is the default time domain (BOOTTIME on
-    // systems that support it, or walltime otherwise).
-    PERFETTO_DCHECK(snapshot_data[0].first ==
-                    protos::gen::BUILTIN_CLOCK_BOOTTIME);
-    packet->set_timestamp(snapshot_data[0].second);
-  }
-
   auto* snapshot = packet->set_clock_snapshot();
 
   protos::gen::BuiltinClock trace_clock =
@@ -2656,17 +2708,20 @@ void TracingServiceImpl::MaybeEmitSystemInfo(
   SerializeAndAppendPacket(packets, packet.SerializeAsArray());
 }
 
-void TracingServiceImpl::MaybeEmitServiceEvents(
-    TracingSession* tracing_session,
+void TracingServiceImpl::MaybeEmitLifecycleEvent(
+    TracingSession::LifecycleEvent* event,
+    int32_t field_id,
     std::vector<TracePacket>* packets) {
-  int64_t all_start_ns = tracing_session->time_all_data_source_started.count();
-  if (!tracing_session->did_emit_all_data_source_started && all_start_ns > 0) {
-    tracing_session->did_emit_all_data_source_started = true;
+  int64_t event_ns = event->time.count();
+  if (!event->did_emit && event_ns > 0) {
+    event->did_emit = true;
     protozero::HeapBuffered<protos::pbzero::TracePacket> packet;
-    packet->set_timestamp(static_cast<uint64_t>(all_start_ns));
+    packet->set_timestamp(static_cast<uint64_t>(event_ns));
     packet->set_trusted_uid(static_cast<int32_t>(uid_));
     packet->set_trusted_packet_sequence_id(kServicePacketSequenceID);
-    packet->set_service_event()->set_all_data_sources_started(true);
+
+    auto* service_event = packet->set_service_event();
+    service_event->AppendVarInt(static_cast<uint32_t>(field_id), 1);
     SerializeAndAppendPacket(packets, packet.SerializeAsArray());
   }
 }
@@ -3263,6 +3318,8 @@ TracingServiceImpl::TracingSession::TracingSession(
     : id(session_id),
       consumer_maybe_null(consumer),
       consumer_uid(consumer->uid_),
-      config(new_config) {}
+      config(new_config),
+      all_data_sources_flushed(kMaxFlushLifecycleEvents),
+      clock_snapshots_to_emit(kMaxClockSnapshotsToEmit) {}
 
 }  // namespace perfetto

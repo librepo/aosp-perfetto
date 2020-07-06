@@ -28,6 +28,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/circular_queue.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -68,6 +69,8 @@ class TracingServiceImpl : public TracingService {
   static constexpr uint8_t kSyncMarker[] = {0x82, 0x47, 0x7a, 0x76, 0xb2, 0x8d,
                                             0x42, 0xba, 0x81, 0xdc, 0x33, 0x32,
                                             0x6d, 0x57, 0xa0, 0x79};
+  static constexpr uint32_t kMaxFlushLifecycleEvents = 64;
+  static constexpr uint32_t kMaxClockSnapshotsToEmit = 16;
 
   // The implementation behind the service endpoint exposed to each producer.
   class ProducerEndpointImpl : public TracingService::ProducerEndpoint {
@@ -491,23 +494,38 @@ class TracingServiceImpl : public TracingService {
     // Packets that failed validation of the TrustedPacket.
     uint64_t invalid_packets = 0;
 
-    // Set to true on the first call to OnAllDataSourcesStarted().
+    // Set to true on the first call to MaybeNotifyAllDataSourcesStarted().
     bool did_notify_all_data_source_started = false;
-    bool did_emit_all_data_source_started = false;
-    base::TimeNanos time_all_data_source_started = {};
+
+    // Generic holder for single-emission lifecycle events.
+    struct LifecycleEvent {
+      bool did_emit = false;
+      base::TimeNanos time = {};
+    };
+
+    // The following structs correspond to the associated event in
+    // TracingServiceEvent. Emitted into the trace when the consumer next calls
+    // ReadBuffers().
+    LifecycleEvent all_data_source_started = {};
+    LifecycleEvent tracing_started = {};
+    LifecycleEvent all_data_sources_stopped = {};
+
+    // Flush events are special because they can happen multiple times between
+    // ReadBuffer calls. We still reuse the LifecycleEvent struct to use common
+    // functions which operate on LifecycleEvent.
+    base::CircularQueue<LifecycleEvent> all_data_sources_flushed;
 
     using ClockSnapshotData =
         std::vector<std::pair<uint32_t /*clock_id*/, uint64_t /*ts*/>>;
 
-    // Initial clock snapshot, captured at trace start time (when state goes to
-    // TracingSession::STARTED). Emitted into the trace when the consumer first
-    // begins reading the trace.
-    ClockSnapshotData initial_clock_snapshot_;
+    // Tracks all the clock snapshots to emit into the trace. Cleared when the
+    // consumer next calls ReadBuffers().
+    base::CircularQueue<ClockSnapshotData> clock_snapshots_to_emit;
 
-    // Most recent clock snapshot, captured periodically after the trace was
-    // started. Emitted into the trace when the consumer next calls
-    // ReadBuffers().
-    ClockSnapshotData last_clock_snapshot_;
+    // Most recent periodic clock snapshot. This is not emitted into the trace
+    // but a copy will be placed inside |clock_snapshots_to_emit| and emitted if
+    // significant drift is detected between the periodic snapshots.
+    ClockSnapshotData last_periodic_clock_snapshot;
 
     State state = DISABLED;
 
@@ -555,17 +573,20 @@ class TracingServiceImpl : public TracingService {
                               TracingSession* tracing_session,
                               DataSourceInstance* instance,
                               bool disable_immediately);
-  void PeriodicSnapshotTask(TracingSession* tracing_session,
-                            bool is_initial_snapshot);
+  void PeriodicSnapshotTask(TracingSession* tracing_session);
   void SnapshotSyncMarker(std::vector<TracePacket>*);
-  void SnapshotClocks(TracingSession::ClockSnapshotData*);
+  void SnapshotLifecyleEvent(TracingSession*,
+                             TracingSession::LifecycleEvent*,
+                             bool snapshot_clocks);
+  bool SnapshotClocks(TracingSession::ClockSnapshotData*);
   void EmitClockSnapshot(TracingSession* tracing_session,
                          TracingSession::ClockSnapshotData,
-                         bool set_root_timestamp,
                          std::vector<TracePacket>*);
   void SnapshotStats(TracingSession*, std::vector<TracePacket>*);
   TraceStats GetTraceStats(TracingSession* tracing_session);
-  void MaybeEmitServiceEvents(TracingSession*, std::vector<TracePacket>*);
+  void MaybeEmitLifecycleEvent(TracingSession::LifecycleEvent*,
+                               int32_t field_id,
+                               std::vector<TracePacket>*);
   void MaybeEmitTraceConfig(TracingSession*, std::vector<TracePacket>*);
   void MaybeEmitSystemInfo(TracingSession*, std::vector<TracePacket>*);
   void MaybeEmitReceivedTriggers(TracingSession*, std::vector<TracePacket>*);
