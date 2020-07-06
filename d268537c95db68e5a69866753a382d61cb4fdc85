@@ -22,6 +22,30 @@
       "revId": "d268537c95db68e5a69866753a382d61cb4fdc85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145c7a19_cc8258aa",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-06T18:33:40Z",
+      "side": 1,
+      "message": "Really like the design. Have implemented in latest PS - PTAL :)",
+      "parentUuid": "d088addb_c306fe56",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 0
+      },
+      "revId": "d268537c95db68e5a69866753a382d61cb4fdc85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
