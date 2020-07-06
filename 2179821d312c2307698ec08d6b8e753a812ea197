@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b5e6f22_01e2b3c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-06T17:57:35Z",
+      "side": 1,
+      "message": "Beware the textproto is a 10 MB of text (1.3MB binary trace) and seems to crash the gerrit UI in the browser. I did it this way because this is just so much complexity in writing a good test case for this metric. Though If you don\u0027t want a full complexity trace checked in I could remove a lot of events and trim this down to a smaller proto maybe?",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
