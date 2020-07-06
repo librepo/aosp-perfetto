@@ -16,6 +16,23 @@
       "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4a3ddd_48362538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-06T18:14:17Z",
+      "side": 1,
+      "message": "Metric looks fine to me. My only concern is the size of the trace - 540k lines means we are never going to open that trace textproto in reality. In situations like this, we usually prefer to add a binary trace instead - you can do that using tools/add_test_trace.sh.\n\nThere\u0027s examples in the index file you can follow about how to refer to that as well.",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
