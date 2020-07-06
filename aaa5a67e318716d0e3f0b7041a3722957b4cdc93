@@ -46,6 +46,30 @@
       "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f071fabe_dbe166f3",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8013,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-06T14:46:33Z",
+      "side": 1,
+      "message": "The flag still seems to be propagating (which is kinda WAI, since we do want the async safe logging to be viral wrt the actual heapprofd_client library\u0027s contents).\n\nI\u0027m not sure what to suggest here. I wonder whether we can use a single source set, and two build targets (one for tests, one for the proper client)... Sounds like a recipe for eventual \"didn\u0027t test the actual code\" issues though.",
+      "parentUuid": "deefc5b9_e1023c75",
+      "range": {
+        "startLine": 8013,
+        "startChar": 1,
+        "endLine": 8013,
+        "endChar": 40
+      },
+      "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
