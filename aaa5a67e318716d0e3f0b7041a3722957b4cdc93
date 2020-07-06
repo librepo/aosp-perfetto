@@ -22,6 +22,30 @@
       "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deefc5b9_e1023c75",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8013,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-06T09:07:16Z",
+      "side": 1,
+      "message": "I made the test a `static_library` so it gets built separately in the Android.bp. PTAL.",
+      "parentUuid": "c725a342_13014c8d",
+      "range": {
+        "startLine": 8013,
+        "startChar": 1,
+        "endLine": 8013,
+        "endChar": 40
+      },
+      "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
