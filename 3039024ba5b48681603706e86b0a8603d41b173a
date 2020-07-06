@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2508eac1_b05428fd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-06T15:21:21Z",
+      "side": 0,
+      "message": "Do we no longer care about this?",
+      "range": {
+        "startLine": 1695,
+        "startChar": 7,
+        "endLine": 1698,
+        "endChar": 14
+      },
+      "revId": "3039024ba5b48681603706e86b0a8603d41b173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

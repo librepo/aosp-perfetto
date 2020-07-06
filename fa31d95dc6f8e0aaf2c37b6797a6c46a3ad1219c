@@ -16,6 +16,29 @@
       "revId": "fa31d95dc6f8e0aaf2c37b6797a6c46a3ad1219c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cd3017e_aac44bb9",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 6140,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-06T15:21:21Z",
+      "side": 1,
+      "message": "Beware that this assumes that the producer didn\u0027t write some arbitrary timestamp in their packets.\n\nE.g. Chrome will emit events with timestamps provided to it by the OS (think an input event with the timestamps given by the touch screen driver), which will be emitted if tracing is active when Chrome receives the event from the OS, regardless of whether the OS-provided timestamp was before or after the tracing session started.",
+      "range": {
+        "startLine": 6140,
+        "startChar": 20,
+        "endLine": 6140,
+        "endChar": 38
+      },
+      "revId": "fa31d95dc6f8e0aaf2c37b6797a6c46a3ad1219c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00166fc6_b2ff6d6f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-06T15:21:21Z",
+      "side": 1,
+      "message": "nit: strike \"i\" 😊",
+      "range": {
+        "startLine": 531,
+        "startChar": 15,
+        "endLine": 531,
+        "endChar": 16
+      },
+      "revId": "c0fb6955850eb6d6c56af8bf0598e6f419e3d7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c474a9fc_d0028754",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-06T15:21:21Z",
+      "side": 1,
+      "message": "maybe: For clock snapshots, we keep track of the snapshot recorded at the beginning of the session (initial_clock_snapshot above), as well as the most recent sampled snapshots that showed significant new drift between different clocks. The latter clock snapshots are sampled periodically and at lifecycle events.",
+      "range": {
+        "startLine": 935,
+        "startChar": 35,
+        "endLine": 938,
+        "endChar": 34
+      },
+      "revId": "c0fb6955850eb6d6c56af8bf0598e6f419e3d7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2094ac5_00074364",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-06T15:21:21Z",
+      "side": 1,
+      "message": "nit: TracingServiceEvent (below too)",
+      "range": {
+        "startLine": 1757,
+        "startChar": 10,
+        "endLine": 1757,
+        "endChar": 13
+      },
+      "revId": "c0fb6955850eb6d6c56af8bf0598e6f419e3d7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a755150_b78316eb",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-06T15:21:21Z",
+      "side": 1,
+      "message": "nit: .. but only ..",
+      "range": {
+        "startLine": 530,
+        "startChar": 13,
+        "endLine": 530,
+        "endChar": 14
+      },
+      "revId": "c0fb6955850eb6d6c56af8bf0598e6f419e3d7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
