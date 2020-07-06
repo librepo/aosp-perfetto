@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66361d77_f0fbf196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "Thanks, agreed it looks way better. Some comments here and there, will do another pass tomorrow morning with a fresher mind, as this is tricky.\nSeems to be headinig in the right direction though, thanks so much",
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2485465_123bee2b",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 6139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "\"This is always emitted before the \"all_data_source_started\" event.\"\n\nAlso move at the top before that (even if the sequence of field ids end up being 2, 1, 3, ... doesn\u0027t matter, what matters is the order in which humans need the definitions).",
+      "range": {
+        "startLine": 6139,
+        "startChar": 61,
+        "endLine": 6139,
+        "endChar": 62
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad2f9129_b2d3ee81",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 6145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "ditto, move at the end (so that the order in which these are defined reflect the logical order in which events should be expectex).",
+      "range": {
+        "startLine": 6145,
+        "startChar": 9,
+        "endLine": 6145,
+        "endChar": 25
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d528b32_1ccfbde8",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 6148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "s/will/can/",
+      "range": {
+        "startLine": 6148,
+        "startChar": 47,
+        "endLine": 6148,
+        "endChar": 51
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0925e2a_35908d3e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "shoudln\u0027t this be kStartTracing ?",
+      "range": {
+        "startLine": 928,
+        "startChar": 43,
+        "endLine": 928,
+        "endChar": 76
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc48f71_5c77398d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "why this? You are iterating on the last N elements of a vector, but always adding the size of the last element?",
+      "range": {
+        "startLine": 1871,
+        "startChar": 29,
+        "endLine": 1871,
+        "endChar": 35
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15811877_07d972e8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "add a little comment saying this is the id of the event field in TracingServiceEvent / .proto ?",
+      "range": {
+        "startLine": 2482,
+        "startChar": 56,
+        "endLine": 2482,
+        "endChar": 64
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483e767f_5ffbcd33",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2501,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "do this before so you don\u0027t end up pathologically doubling the size to the re-shrink, ie..:\n\nif (size() \u003e\u003d max_size)\n  event-\u003etimestamps.erase_front(1 + size() - max_size);\nemplace_back(GetBootTime())",
+      "range": {
+        "startLine": 2500,
+        "startChar": 1,
+        "endLine": 2501,
+        "endChar": 78
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e3389f_726f20f1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2504,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "shoudl we move this check within SnapshotClocksIntoRingBuffer() instead of adding it at every call sit?E",
+      "range": {
+        "startLine": 2503,
+        "startChar": 25,
+        "endLine": 2504,
+        "endChar": 59
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a906bd0_c83eb0c8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2516,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "i am not  fully sure I understand what this logic is trying to do? mind expaanding with a comment?\nEDIT aaaah there are aaa lot of subtleties here:\n1.  Coomment the fact that you are doing a deliberate copy\n2. Explain that SnapshotClocks will return true/false depending on the fact thta clocks drifted enough from last time.",
+      "range": {
+        "startLine": 2514,
+        "startChar": 5,
+        "endLine": 2516,
+        "endChar": 63
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c56cfa_d12a9d67",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2517,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "did you check that SnapClocks returns true if the snapshot is initially empty ? (just wondering if it does something like \"MONO\u003d0, BOOT\u003d0, diff\u003d0, hence no change\", or the like)",
+      "range": {
+        "startLine": 2517,
+        "startChar": 7,
+        "endLine": 2517,
+        "endChar": 17
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb917ca_18081c5e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "add a comment\n// Clocks drifted enough since last_snapshot. See comment in SnapshotClocks",
+      "range": {
+        "startLine": 2519,
+        "startChar": 4,
+        "endLine": 2519,
+        "endChar": 8
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc9b0d3_73213785",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "imho I find the snapshot vs snapshots very hard to read (for a while I though you were std::move-ing a vector).\nmaybe s/snapshots/snap_buffer/  or something like that?",
+      "range": {
+        "startLine": 2520,
+        "startChar": 4,
+        "endLine": 2520,
+        "endChar": 49
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba54c96_a86165e5",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "add a little comment explaining the semantic of the return value?",
+      "range": {
+        "startLine": 2527,
+        "startChar": 0,
+        "endLine": 2527,
+        "endChar": 4
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1da4dd7_41f73333",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "define inline. initializing two integers is not worth the complexity of a function call, it\u0027s strictly more code :)",
+      "range": {
+        "startLine": 501,
+        "startChar": 58,
+        "endLine": 501,
+        "endChar": 59
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1673c895_7b3c702c",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "\u003d 1 ?",
+      "range": {
+        "startLine": 501,
+        "startChar": 49,
+        "endLine": 501,
+        "endChar": 57
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0884c9f_1c2d34b3",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "is populated (otherwise I\u0027m a bit confused if you aare talking about inserting into this buffer or inserting from this buffer into the trace)",
+      "range": {
+        "startLine": 526,
+        "startChar": 14,
+        "endLine": 526,
+        "endChar": 30
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0194ee5_8884991e",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-06T20:04:48Z",
+      "side": 1,
+      "message": "+clocks (drift)",
+      "range": {
+        "startLine": 527,
+        "startChar": 40,
+        "endLine": 527,
+        "endChar": 45
+      },
+      "revId": "ad69327a4d720572bf751d2e25295288b15c4354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
