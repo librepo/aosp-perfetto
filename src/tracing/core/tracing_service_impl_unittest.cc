@@ -1389,12 +1389,14 @@ TEST_F(TracingServiceImplTest, WriteIntoFileAndStopOnMaxSize) {
 
   // The preamble packets are:
   // Trace start clock snapshot
+  // Trace most recent clock snapshot
+  // Trace synchronisation
   // Config
   // SystemInfo
-  // Trace read clock snapshot
-  // Trace synchronisation
+  // Tracing started (TracingServiceEvent)
   // All data source started (TracingServiceEvent)
-  static const int kNumPreamblePackets = 6;
+  // Tracing disabled (TracingServiceEvent)
+  static const int kNumPreamblePackets = 8;
   static const int kNumTestPackets = 9;
   static const char kPayload[] = "1234567890abcdef-";
 
