@@ -20,6 +20,7 @@
 #include <memory>
 #include <vector>
 
+#include "perfetto/protozero/field.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/types/destructible.h"
 
@@ -45,6 +46,7 @@ class TraceSorter;
 class TraceStorage;
 class TrackTracker;
 class JsonTracker;
+class ProtoToArgsTable;
 
 class TraceProcessorContext {
  public:
@@ -105,6 +107,8 @@ class TraceProcessorContext {
   std::vector<ProtoImporterModule*> modules_by_field;
   std::vector<std::unique_ptr<ProtoImporterModule>> modules;
   FtraceModule* ftrace_module = nullptr;
+
+  std::unique_ptr<ProtoToArgsTable> proto_to_args_table_;
 };
 
 }  // namespace trace_processor

@@ -201,6 +201,16 @@ message TrackEvent {
   optional ChromeFrameReporter chrome_frame_reporter = 32;
   // New argument types go here :)
 
+  // Extension range for typed events defined externally.
+  // See docs/design-docs/extensions.md for more details.
+  //
+  // Extension support is work-in-progress, in the future the way to reserve a
+  // subrange for a particular project will be described here and in the design
+  // document linked above.
+  //
+  // Range 9900 to 10000 is reserved for testing purposes.
+  extensions 1000 to 10000;
+
   // ---------------------------------------------------------------------------
   // Deprecated / legacy event fields, which will be removed in the future:
   // ---------------------------------------------------------------------------
