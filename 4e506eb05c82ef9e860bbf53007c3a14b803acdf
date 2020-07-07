@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2897d22_0d90b1cd",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-07T18:20:41Z",
+      "side": 1,
+      "message": "attempt_unwind?",
+      "range": {
+        "startLine": 318,
+        "startChar": 7,
+        "endLine": 318,
+        "endChar": 21
+      },
+      "revId": "4e506eb05c82ef9e860bbf53007c3a14b803acdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afb4e420_4c6a76fd",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-07T18:20:41Z",
+      "side": 1,
+      "message": "Potentially\n\n  if (unwind.error_code \u003d\u003d unwindstack::ERROR_INVALID_MAP) {\n    if (!sample.stack_maxed) {\n        ...\n    } else {\n        random log\n    }\n  }\n\nis more to the point? your call",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 3
+      },
+      "revId": "4e506eb05c82ef9e860bbf53007c3a14b803acdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
