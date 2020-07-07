@@ -171,7 +171,8 @@ TEST(SubprocessTest, StartAndWait) {
   EXPECT_EQ(p.returncode(), 128 + SIGKILL);
 }
 
-TEST(SubprocessTest, PollBehavesProperly) {
+// TODO(b/158484911): Re-enable once problem is fixed.
+TEST(SubprocessTest, DISABLED_PollBehavesProperly) {
   Subprocess p({"sh", "-c", "echo foobar"});
   p.args.stdout_mode = Subprocess::kBuffer;
   p.args.input = "ignored";
