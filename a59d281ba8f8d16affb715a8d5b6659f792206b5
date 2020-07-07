@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b89841_82b42fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-07T16:04:05Z",
+      "side": 1,
+      "message": "WDYT, does this read better than the loop? Thanks in advance.",
+      "revId": "a59d281ba8f8d16affb715a8d5b6659f792206b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
