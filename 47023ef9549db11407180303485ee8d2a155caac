@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e0a12a_2e4c0e9f",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:52:33Z",
+      "side": 1,
+      "message": "+upstream",
+      "range": {
+        "startLine": 6,
+        "startChar": 34,
+        "endLine": 6,
+        "endChar": 35
+      },
+      "revId": "47023ef9549db11407180303485ee8d2a155caac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b1442b_8d58a6c9",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:52:33Z",
+      "side": 1,
+      "message": "not sure this sentence adds a lot of content, I\u0027d remove it",
+      "range": {
+        "startLine": 6,
+        "startChar": 36,
+        "endLine": 6,
+        "endChar": 63
+      },
+      "revId": "47023ef9549db11407180303485ee8d2a155caac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe6c17a5_37412ebd",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:52:33Z",
+      "side": 1,
+      "message": "+ \"(the binary representation of the extended proto schema)",
+      "range": {
+        "startLine": 35,
+        "startChar": 66,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "47023ef9549db11407180303485ee8d2a155caac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c458129_b1d78f49",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:52:33Z",
+      "side": 1,
+      "message": "+the",
+      "range": {
+        "startLine": 35,
+        "startChar": 48,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "47023ef9549db11407180303485ee8d2a155caac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4313af_52e563d5",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:52:33Z",
+      "side": 1,
+      "message": "an ExtensionDescriptor packet (link to /docs/reference/trace-packet-proto.autogen#ExtensionDescriptpor)",
+      "range": {
+        "startLine": 36,
+        "startChar": 26,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "47023ef9549db11407180303485ee8d2a155caac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9aea623_71585b68",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:52:33Z",
+      "side": 1,
+      "message": "why switching to the merged trace here?\n(this would also require some deps +\u003d )",
+      "range": {
+        "startLine": 113,
+        "startChar": 17,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "47023ef9549db11407180303485ee8d2a155caac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f53ec25_afb17efd",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:52:33Z",
+      "side": 1,
+      "message": "minor thing but I\u0027d start from 1000, I can see other 68 extension coming up organically through the years :)",
+      "range": {
+        "startLine": 212,
+        "startChar": 13,
+        "endLine": 212,
+        "endChar": 16
+      },
+      "revId": "47023ef9549db11407180303485ee8d2a155caac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
