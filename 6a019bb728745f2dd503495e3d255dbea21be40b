@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "ef2928b4_2727358a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:16:45Z",
+      "side": 1,
+      "message": "Thanks! Primiano: question for you in the comments below.",
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01e96e76_95ae9f01",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 26
@@ -56,6 +73,30 @@
       "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "906eb5f2_4ba4deff",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 6132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e96e76_95ae9f01",
+      "range": {
+        "startLine": 6132,
+        "startChar": 7,
+        "endLine": 6132,
+        "endChar": 10
+      },
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "00ed246c_9aa13fe5",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 6138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2c1038_b7fa1491",
+      "range": {
+        "startLine": 6138,
+        "startChar": 50,
+        "endLine": 6138,
+        "endChar": 51
+      },
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf54f28c_184e80f6",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 26
@@ -102,6 +167,30 @@
       "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5698bdf2_649f699b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf54f28c_184e80f6",
+      "range": {
+        "startLine": 922,
+        "startChar": 41,
+        "endLine": 923,
+        "endChar": 61
+      },
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +217,30 @@
     },
     {
       "key": {
+        "uuid": "67100af1_90134477",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3334a973_76948129",
+      "range": {
+        "startLine": 1731,
+        "startChar": 4,
+        "endLine": 1731,
+        "endChar": 19
+      },
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8917d295_74aa6d4e",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 26
@@ -151,6 +264,30 @@
     },
     {
       "key": {
+        "uuid": "6b4a06d6_11dfd553",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:16:45Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "8917d295_74aa6d4e",
+      "range": {
+        "startLine": 2505,
+        "startChar": 4,
+        "endLine": 2505,
+        "endChar": 37
+      },
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68ffe8a5_a851f4fd",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 26
@@ -162,6 +299,24 @@
       "writtenOn": "2020-07-07T16:49:55Z",
       "side": 1,
       "message": "should we use a different sequence number for this from e.g. clock snapshots, since those can still be emitted out of order with these events?",
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2e8930_cbbff1af",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2786,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:16:45Z",
+      "side": 1,
+      "message": "We already sort of had this problem re triggers so not sure if this is something we want to address in this patchset (see MaybeEmitReceivedTriggers). Thoughts primaino@?",
+      "parentUuid": "68ffe8a5_a851f4fd",
       "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
