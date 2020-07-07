@@ -56,6 +56,30 @@
       "revId": "8fa4ca7317586744a130a0afac06a3fe1b6cc704",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de755948_839be4b9",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-07T12:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9e5a04_cacfb7ed",
+      "range": {
+        "startLine": 164,
+        "startChar": 15,
+        "endLine": 164,
+        "endChar": 18
+      },
+      "revId": "8fa4ca7317586744a130a0afac06a3fe1b6cc704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
