@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5df6f09a_dfc2da28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T11:45:53Z",
+      "side": 1,
+      "message": "This feels like a bug and something we should log if it happens - Eric to confirm.",
+      "revId": "8fa4ca7317586744a130a0afac06a3fe1b6cc704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
