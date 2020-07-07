@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afb825d7_0013fb64",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T11:50:35Z",
+      "side": 1,
+      "message": "This DCHECK should be simplified now.",
+      "range": {
+        "startLine": 263,
+        "startChar": 5,
+        "endLine": 265,
+        "endChar": 45
+      },
+      "revId": "aa0686febbcc9d6dba8157f27cf6683e663196fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
