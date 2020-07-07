@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d298a90_413b2118",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-07T18:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2897d22_0d90b1cd",
+      "range": {
+        "startLine": 318,
+        "startChar": 7,
+        "endLine": 318,
+        "endChar": 21
+      },
+      "revId": "4e506eb05c82ef9e860bbf53007c3a14b803acdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afb4e420_4c6a76fd",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "4e506eb05c82ef9e860bbf53007c3a14b803acdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2eaf3a9_fdd7339c",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-07T18:48:26Z",
+      "side": 1,
+      "message": "Tried that, but it ends up harder to read due to extra indentation (the reparsing needs an extra scope for the scoped metatrace object). This version is, imo, better at keeping the happy \"if x -\u003e reparse \u0026 reunwind\" case more condensed.",
+      "parentUuid": "afb4e420_4c6a76fd",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 3
+      },
+      "revId": "4e506eb05c82ef9e860bbf53007c3a14b803acdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
