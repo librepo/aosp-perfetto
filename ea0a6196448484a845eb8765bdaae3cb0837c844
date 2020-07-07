@@ -253,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "844cf5c8_efc470c8",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T13:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c9272b6_c6c3b928",
+      "range": {
+        "startLine": 36,
+        "startChar": 53,
+        "endLine": 36,
+        "endChar": 67
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19e973c5_42c18c5f",
         "filename": "docs/design-docs/extensions.md",
         "patchSetId": 5
@@ -1171,6 +1195,30 @@
     },
     {
       "key": {
+        "uuid": "7703b602_47bb1435",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T13:40:59Z",
+      "side": 1,
+      "message": "So it\u0027s true that we do support only extensions on root message, but in principle it can be any other message, not necessarily TrackEvent. I have clarified the comment.",
+      "parentUuid": "4b115315_f8f58bae",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 34
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ddcc4b_665f0552",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 5
@@ -1191,6 +1239,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e585ba_a71788cf",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T13:40:59Z",
+      "side": 1,
+      "message": "I think this is n/a due to comment on adjacent thread",
+      "parentUuid": "75ddcc4b_665f0552",
+      "range": {
+        "startLine": 201,
+        "startChar": 21,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -1217,6 +1289,30 @@
     },
     {
       "key": {
+        "uuid": "a6f1b7b4_1505fe97",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T13:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c0392b_bfe616ca",
+      "range": {
+        "startLine": 191,
+        "startChar": 14,
+        "endLine": 191,
+        "endChar": 30
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d4613a3_8c55f578",
         "filename": "src/trace_processor/types/trace_processor_context.h",
         "patchSetId": 5
@@ -1237,6 +1333,30 @@
       "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333251d7_18fc70b7",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T13:40:59Z",
+      "side": 1,
+      "message": "n/a, I have changed the code and the ConstBytes are not stored anymore",
+      "parentUuid": "0d4613a3_8c55f578",
+      "range": {
+        "startLine": 114,
+        "startChar": 25,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "ea0a6196448484a845eb8765bdaae3cb0837c844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
