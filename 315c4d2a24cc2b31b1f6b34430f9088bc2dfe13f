@@ -16,6 +16,29 @@
       "revId": "315c4d2a24cc2b31b1f6b34430f9088bc2dfe13f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3fa66a_24b67227",
+        "filename": "test/trace_processor/scroll_jank_general_validation.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T11:49:06Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "315c4d2a24cc2b31b1f6b34430f9088bc2dfe13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
