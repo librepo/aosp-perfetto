@@ -33,6 +33,24 @@
       "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3bc699d_489c0d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-07T09:19:44Z",
+      "side": 1,
+      "message": "Awesome I tried to find an example that used a non-textproto file, but didn\u0027t see one. That is because its in the data directory.",
+      "parentUuid": "ad4a3ddd_48362538",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
