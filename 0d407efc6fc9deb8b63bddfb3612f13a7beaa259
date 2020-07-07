@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5d9d62a_01ec6d16",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-07T18:00:08Z",
+      "side": 1,
+      "message": "note: I wanted to make sure the frame vectors get moved around (instead of accidental copies), but that pulled in a bunch of cpp boilerplate.\n\nCould make this back into a 2-field aggregate struct, but then it\u0027s not as obvious that we should never be copying the vectors.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 54
+      },
+      "revId": "0d407efc6fc9deb8b63bddfb3612f13a7beaa259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
