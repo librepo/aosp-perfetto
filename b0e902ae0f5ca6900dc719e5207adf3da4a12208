@@ -22,6 +22,30 @@
       "revId": "b0e902ae0f5ca6900dc719e5207adf3da4a12208",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "645cd4b2_8e1f592d",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-07T18:48:11Z",
+      "side": 1,
+      "message": "TBH, feels excessive. The calculation is written out, so the properties should be obvious by inspection, and I don\u0027t expect this to become configurable/changed.\n\nI could write it out as 0xff00 instead though, not sure if that\u0027s clearer or not. Keeping as is under the assumption that it wasn\u0027t a strong request.",
+      "parentUuid": "25d07437_b690a2db",
+      "range": {
+        "startLine": 183,
+        "startChar": 32,
+        "endLine": 183,
+        "endChar": 62
+      },
+      "revId": "b0e902ae0f5ca6900dc719e5207adf3da4a12208",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
