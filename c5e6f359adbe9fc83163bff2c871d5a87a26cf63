@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71bb9811_48ab8c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T16:01:29Z",
+      "side": 1,
+      "message": "Cool looks good overall - just some small nits here and there.",
+      "revId": "c5e6f359adbe9fc83163bff2c871d5a87a26cf63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99974f12_983f1543",
+        "filename": "BUILD.extras",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T16:01:29Z",
+      "side": 1,
+      "message": "nit: for consistency of formatting, this should be unindented.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "c5e6f359adbe9fc83163bff2c871d5a87a26cf63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c53790c_0450eb7a",
+        "filename": "src/trace_processor/python/trace_processor/http.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T16:01:29Z",
+      "side": 1,
+      "message": "nit: leftover?",
+      "range": {
+        "startLine": 18,
+        "startChar": 32,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "c5e6f359adbe9fc83163bff2c871d5a87a26cf63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98946c3_0ad7dfd3",
+        "filename": "src/trace_processor/python/trace_processor/http.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T16:01:29Z",
+      "side": 1,
+      "message": "Is the decode + encode combo necessary? Can you not just remove both calls and it would be the same as calling both?",
+      "range": {
+        "startLine": 31,
+        "startChar": 40,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "c5e6f359adbe9fc83163bff2c871d5a87a26cf63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
