@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "416c6c7f_abb0164b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T16:27:07Z",
+      "side": 1,
+      "message": "Yup I did smoke test and it works well. Trying to write up the unittests now.",
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
