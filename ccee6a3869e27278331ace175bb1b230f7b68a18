@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "0cb60228_71ec65a1",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3325db7_73dfc9e0",
+      "range": {
+        "startLine": 34,
+        "startChar": 80,
+        "endLine": 34,
+        "endChar": 96
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "184534d8_4f08b3af",
         "filename": "docs/design-docs/extensions.md",
         "patchSetId": 9
@@ -62,6 +86,30 @@
       "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0975a521_4cec5983",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "184534d8_4f08b3af",
+      "range": {
+        "startLine": 41,
+        "startChar": 73,
+        "endLine": 41,
+        "endChar": 100
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "941a7b24_ad92190b",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "114d50b0_75360786",
+      "range": {
+        "startLine": 46,
+        "startChar": 77,
+        "endLine": 46,
+        "endChar": 90
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1df43371_b0bc63b9",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 9
@@ -108,6 +180,30 @@
       "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5029fb52_78a65fd3",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Oh this is actually a leftover that\u0027s not needed, sorry about that. I\u0027ve removed it.",
+      "parentUuid": "1df43371_b0bc63b9",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "216aec41_0f3c0d8a",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f45137_f437982d",
+      "range": {
+        "startLine": 58,
+        "startChar": 47,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38972e5f_e642e4cf",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 9
@@ -154,6 +274,30 @@
       "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e60b48_eb81844f",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Oh, didn\u0027t know that, fixed.",
+      "parentUuid": "38972e5f_e642e4cf",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 75
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "12097732_244450f6",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7caf285_634b60b0",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 71
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "351a6aac_c2e731b7",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 9
@@ -200,6 +368,30 @@
       "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4911383a_7dc343b7",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Yeah I was looking for function like this, but was confused with documentation I\u0027ve been able to find. Fixed now.",
+      "parentUuid": "351a6aac_c2e731b7",
+      "range": {
+        "startLine": 70,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +418,30 @@
     },
     {
       "key": {
+        "uuid": "24692712_c32a3d03",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2dd8634_7552ad9d",
+      "range": {
+        "startLine": 96,
+        "startChar": 58,
+        "endLine": 115,
+        "endChar": 7
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bb2848f_48ec0a95",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 9
@@ -246,6 +462,30 @@
       "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089b0a7f_fa2f3f3c",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb2848f_48ec0a95",
+      "range": {
+        "startLine": 188,
+        "startChar": 59,
+        "endLine": 194,
+        "endChar": 5
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +512,30 @@
     },
     {
       "key": {
+        "uuid": "ff01accd_ab44dae3",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eeaa64c_cce24d62",
+      "range": {
+        "startLine": 195,
+        "startChar": 10,
+        "endLine": 202,
+        "endChar": 68
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5f86921_2beaa729",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 9
@@ -283,6 +547,30 @@
       "writtenOn": "2020-07-07T16:56:55Z",
       "side": 1,
       "message": "It feels a bit weird this is done outside. Should this not be handled by the InternFieldIntoArgsTable function?",
+      "range": {
+        "startLine": 239,
+        "startChar": 53,
+        "endLine": 242,
+        "endChar": 5
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0734453_8e00106b",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "The only way I see it can be done inside is to pass a mutable reference into the function, assuming it would work for integer stored in the map. Is this what you have in mind?",
+      "parentUuid": "d5f86921_2beaa729",
       "range": {
         "startLine": 239,
         "startChar": 53,
@@ -341,6 +629,54 @@
     },
     {
       "key": {
+        "uuid": "60acbcc8_d17f9224",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "I\u0027ll keep in mind in the future, for now setter is gone.",
+      "parentUuid": "02292aaf_877faf78",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65eb8ecb_9f4b2420",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Sorry, this is leftover code, which I\u0027ve removed.",
+      "parentUuid": "d70bbb85_71d7699c",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 64
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "987617c5_0309551a",
         "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
         "patchSetId": 9
@@ -361,6 +697,30 @@
       "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21e6315_8a041cb5",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-07T17:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987617c5_0309551a",
+      "range": {
+        "startLine": 189,
+        "startChar": 72,
+        "endLine": 196,
+        "endChar": 5
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
