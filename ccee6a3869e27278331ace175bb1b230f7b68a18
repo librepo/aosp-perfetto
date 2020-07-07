@@ -583,6 +583,30 @@
     },
     {
       "key": {
+        "uuid": "6ccc1bcf_1f100892",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:37:23Z",
+      "side": 1,
+      "message": "Right I\u0027d pass a pointer to the int actually (since we don\u0027t really use mutable refs in Perfetto even tho style guide says its ok).",
+      "parentUuid": "f0734453_8e00106b",
+      "range": {
+        "startLine": 239,
+        "startChar": 53,
+        "endLine": 242,
+        "endChar": 5
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d70bbb85_71d7699c",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 9

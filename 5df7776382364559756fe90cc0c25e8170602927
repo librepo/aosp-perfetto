@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1efb052a_2950be29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:37:23Z",
+      "side": 1,
+      "message": "Another round but it\u0027s almost there I think.",
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07f2ce71_f73750ee",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:37:23Z",
+      "side": 1,
+      "message": "nit: FieldDescriptorProto::Decoder",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28e6901_5dd27835",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:37:23Z",
+      "side": 1,
+      "message": "This should probably be immediately after the fn call",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83cfed03_982c8d6d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:37:23Z",
+      "side": 1,
+      "message": "For non-Destructible sublcasses, the convention is usually to instantiate the fields of the context in TraceProcessorStorageImpl\u0027s constructor.",
+      "range": {
+        "startLine": 191,
+        "startChar": 75,
+        "endLine": 194,
+        "endChar": 5
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d3ecde_9dcd570c",
+        "filename": "src/trace_processor/types/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:37:23Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 31,
+        "startChar": 41,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b2480f_cf533770",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:37:23Z",
+      "side": 1,
+      "message": "nit: left over?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 37
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de4acad_ffb5ebe4",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T19:37:23Z",
+      "side": 1,
+      "message": "I\u0027d move this above all the destructible fields above.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 57
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
