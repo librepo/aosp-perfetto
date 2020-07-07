@@ -393,6 +393,8 @@ int64_t Client::SendWireMessageWithRetriesIfBlocking(const WireMessage& msg) {
       break;
     }
   }
+  if (!client_config_.block_client && base::IsAgain(EAGAIN))
+    shmem_.SetHitTimeout();
   PERFETTO_PLOG("Failed to write to shared ring buffer. Disconnecting.");
   return -1;
 }
