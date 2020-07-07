@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b417b592_575d5494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-07T12:27:26Z",
+      "side": 1,
+      "message": "I think this would be a \"bug\" in the trace - the problem here is that we have a begin + end event, both separately telling you \"I need to be a virtual slice because my thread time is valid\" (by setting a flag on the event). If the begin slice doesn\u0027t set this flag, but the end slice does, we end up in this broken state where the end slice tries to find a virtual slice for the event that doesn\u0027t exist. It\u0027s a malformed trace - probably OK to ignore .. or log or increment an error stat for this.",
+      "parentUuid": "5df6f09a_dfc2da28",
+      "revId": "8fa4ca7317586744a130a0afac06a3fe1b6cc704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e9e5a04_cacfb7ed",
         "filename": "src/trace_processor/storage/trace_storage.h",
         "patchSetId": 1
