@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bb838f6_b344c3b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-07T16:51:00Z",
+      "side": 1,
+      "message": "LGTM, with some optional nits on code structure.",
+      "revId": "e87185f1702eab2dfdc8b2caca6c4985ddf21150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44783175_866c97ba",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-07T16:51:00Z",
+      "side": 1,
+      "message": "optional: highlighted part could be lifted into a lambda with the total_size as an argument, no strong feelings whether it\u0027s more readable that way vs duped though. Fine with either, but suspect that the lambda might be marginally better (details of the buffer acquisition are fine to abstract away from the buffer-writing parts).",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "e87185f1702eab2dfdc8b2caca6c4985ddf21150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f25940_f1447630",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-07T16:51:00Z",
+      "side": 1,
+      "message": "optional: something like the following may, or may not, be more readable:\n\nchar *wr_ptr \u003d buf.data;\nmemcpy(wr_ptr, \u0026msg.record_type, sizeof(msg.record_type));\nwr_ptr +\u003d sizeof(msg.record_type);\nmemcpy(wr_ptr, msg.alloc_header, sizeof(*msg.alloc_header));\nwr_ptr +\u003d sizeof(*msg.alloc_header);\nUnsafeMemcpy(wr_ptr, msg.payload, msg.payload_size);\nwr_ptr +\u003d msg.payload_size;\nPERFETTO_DCHECK(wr_ptr \u003d\u003d buf.data + total_size);\n\n(there\u0027s also memPcpy, but I think it\u0027s a surprising function given how easy it is to overlook the one char)",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "e87185f1702eab2dfdc8b2caca6c4985ddf21150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
