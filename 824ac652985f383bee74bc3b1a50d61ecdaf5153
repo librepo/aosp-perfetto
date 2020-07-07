@@ -16,6 +16,92 @@
       "revId": "824ac652985f383bee74bc3b1a50d61ecdaf5153",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa85101_5c4984b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:41:25Z",
+      "side": 1,
+      "message": "Nice. Some minor comment left byt other than that LGTM.\nWouldn\u0027t mind if Eric did a pass as well as this is quite subtle.\nDid you also do some smoke test and checked that the raw trace looks sensible?",
+      "revId": "824ac652985f383bee74bc3b1a50d61ecdaf5153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71d2b033_427a51f3",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:41:25Z",
+      "side": 1,
+      "message": "shouldn\u0027t we sort them by timestamp though? This is going to emit them out of order, which IMHO can be surprising, as they come from the same sequence.\nI\u0027d so here something like:\n\nvector\u003cpair\u003cint64_t, string\u003e\u003e events;\nfor(event) {\n  for (ts) {\n    events.emplace_back(ts, ... SerializeAsString())\n  }\n  event.clear()\n}\nclear\n\nstd::sort(events, [...]sort_by_ts);\nfor (ts, packet)\n  append(packet)",
+      "range": {
+        "startLine": 2768,
+        "startChar": 0,
+        "endLine": 2768,
+        "endChar": 57
+      },
+      "revId": "824ac652985f383bee74bc3b1a50d61ecdaf5153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0392eeba_676ac664",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3376,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:41:25Z",
+      "side": 1,
+      "message": "add a small comment explpainig why this is special (history) and the others aare not added.",
+      "range": {
+        "startLine": 3376,
+        "startChar": 2,
+        "endLine": 3376,
+        "endChar": 18
+      },
+      "revId": "824ac652985f383bee74bc3b1a50d61ecdaf5153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788b386e_9c30e2a1",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-07T13:41:25Z",
+      "side": 1,
+      "message": "small nit, if you move this up (or field_id down), the struct packs better (uint32, uint32, object)",
+      "range": {
+        "startLine": 514,
+        "startChar": 15,
+        "endLine": 514,
+        "endChar": 23
+      },
+      "revId": "824ac652985f383bee74bc3b1a50d61ecdaf5153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
