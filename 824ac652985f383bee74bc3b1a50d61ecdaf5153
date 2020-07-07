@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2ef0020_fbf7b9f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-07T12:43:02Z",
+      "side": 1,
+      "message": "Thanks for the detailed review. Thinking a bit more about how to test this - I have some ideas but need to think a bit more on them.",
+      "revId": "824ac652985f383bee74bc3b1a50d61ecdaf5153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
