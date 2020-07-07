@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b4bf9be0_cf0ebcc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-07T12:19:47Z",
+      "side": 1,
+      "message": "I did warn you, do you not read the note to the reviewer? When I sent this for review? 😄\n\nBut also I didn\u0027t know we had a way to do binary traces. Lalit already pointed me to it so all good now.",
+      "parentUuid": "5f8f7065_dcc9dea4",
+      "revId": "315c4d2a24cc2b31b1f6b34430f9088bc2dfe13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3fa66a_24b67227",
         "filename": "test/trace_processor/scroll_jank_general_validation.sql",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "315c4d2a24cc2b31b1f6b34430f9088bc2dfe13f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f222bada_049579c3",
+        "filename": "test/trace_processor/scroll_jank_general_validation.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-07T12:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3fa66a_24b67227",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "315c4d2a24cc2b31b1f6b34430f9088bc2dfe13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

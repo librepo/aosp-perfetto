@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "9e9d93a0_0a0534ac",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-07T12:19:47Z",
+      "side": 1,
+      "message": "Forgot to copy the description from the previous version.",
+      "parentUuid": "df55946a_44a7f580",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f44ec8b_4dcb93e1",
         "filename": "src/trace_processor/metrics/chrome/scroll_jank.sql",
         "patchSetId": 2
@@ -121,6 +139,24 @@
       "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1243ed9_1322b4ec",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-07T12:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f44ec8b_4dcb93e1",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -159,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "4f6df47e_e9183d6f",
+        "filename": "test/trace_processor/scroll_jank.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-07T12:19:47Z",
+      "side": 1,
+      "message": "This is a test that prevents some change in importing from breaking out metric (these are the rows that matter most to our metric). It should be updated whenever you enter a new golden trace, and should be blindly updated, but if you change the definition of say \"jank\" you should reason about what changes you see here and if it makes sense. Because you can see clearly here what is being compared to what causing the jank.\n\nI started with the second test (so to me its the first test), and I agree that one is better in general because I manually reasoned about the outcomes and so it verifies our metric works as expected. But I think there are a lot of things you could break without triggering that test (like changing which ones are janky). This checks the output of the final table so I think makes sense in addition.\n\nHowever I\u0027m happy to remove if you guys feel strongly because I feel sort of meh 😊",
+      "parentUuid": "d43a7d43_a1ff692c",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f08999e_2c71e9ee",
         "filename": "test/trace_processor/scroll_jank_general_validation.sql",
         "patchSetId": 2
@@ -179,6 +233,30 @@
       "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae5efdd_956ef735",
+        "filename": "test/trace_processor/scroll_jank_general_validation.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-07T12:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f08999e_2c71e9ee",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
