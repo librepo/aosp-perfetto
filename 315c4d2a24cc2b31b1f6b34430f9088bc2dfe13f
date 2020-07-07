@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f8f7065_dcc9dea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-07T10:01:36Z",
+      "side": 1,
+      "message": "Hm, should we make the .textproto file for the test a binary proto file instead? I ended up killing my tab trying to \"expand all\" diffs. 500k lines is a bit crazy 😄",
+      "revId": "315c4d2a24cc2b31b1f6b34430f9088bc2dfe13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

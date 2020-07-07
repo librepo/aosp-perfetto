@@ -69,6 +69,80 @@
       "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d98f032a_73ca8b6f",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-07T10:01:36Z",
+      "side": 1,
+      "message": "Do we have any copyright headers in these files (should we?)\n\nAnother suggestion: maybe add a top-level comment what this metric is used for and what its output looks like 😊",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f44ec8b_4dcb93e1",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-07T10:01:36Z",
+      "side": 1,
+      "message": "nit: lots of empty lines here 😄",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d43a7d43_a1ff692c",
+        "filename": "test/trace_processor/scroll_jank.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-07T10:01:36Z",
+      "side": 1,
+      "message": "Hm, is this really a useful test? Do the exact values here matter?\n\nBasically, I can see that we will just blindly update this golden file whenever we change the metric slightly. As a reviewer, it seems hard to reason about whether the values here make sense 😄\n\nI like the idea of your second test more (i.e. check for sensible values / counts instead). Could we apply this here too (e.g. count how many janky scrolls with valid values there are or something like that)?",
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f08999e_2c71e9ee",
+        "filename": "test/trace_processor/scroll_jank_general_validation.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-07T10:01:36Z",
+      "side": 1,
+      "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "2179821d312c2307698ec08d6b8e753a812ea197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
