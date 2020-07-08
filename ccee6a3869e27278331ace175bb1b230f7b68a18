@@ -607,6 +607,30 @@
     },
     {
       "key": {
+        "uuid": "e5ef080f_b6fec3f7",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-08T23:30:20Z",
+      "side": 1,
+      "message": "I\u0027ve tried that and it doesn\u0027t work, it doesn\u0027t look like the undelying map value is changed if I take returned pointer and increment it.",
+      "parentUuid": "6ccc1bcf_1f100892",
+      "range": {
+        "startLine": 239,
+        "startChar": 53,
+        "endLine": 242,
+        "endChar": 5
+      },
+      "revId": "ccee6a3869e27278331ace175bb1b230f7b68a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d70bbb85_71d7699c",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 9
