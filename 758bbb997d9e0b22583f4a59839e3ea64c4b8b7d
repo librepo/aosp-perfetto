@@ -56,6 +56,30 @@
       "revId": "758bbb997d9e0b22583f4a59839e3ea64c4b8b7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a75945c_57de5702",
+        "filename": "src/trace_processor/rpc/rpc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T14:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a65d072_6a18a615",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "758bbb997d9e0b22583f4a59839e3ea64c4b8b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
