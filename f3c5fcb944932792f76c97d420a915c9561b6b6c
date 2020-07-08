@@ -16,6 +16,24 @@
       "revId": "f3c5fcb944932792f76c97d420a915c9561b6b6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7722a44_91ffbe3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-08T13:59:45Z",
+      "side": 1,
+      "message": "This should be almost a 1 to 1 port, and scroll_flow_event.out seems to back that up since I generated the values for a lot of those columns from the previous version of our metric.\n\nException is we didn\u0027t have ancestor_slice before so anything related to that changed.",
+      "parentUuid": "ab4b98e3_acdcc7ea",
+      "revId": "f3c5fcb944932792f76c97d420a915c9561b6b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
