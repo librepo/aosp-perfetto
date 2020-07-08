@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "18117f96_cde1e98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T11:03:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4f1eef2_7ab2f405",
+      "revId": "ae72b685d3ef2f1759cb1b52d468d82e2870ab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f230e23b_c4aeea0e",
         "filename": "src/trace_processor/metrics/metrics.cc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-07-08T10:14:11Z",
       "side": 1,
       "message": "Can I just say I have no idea what this does :) probably working as intended though.",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 27
+      },
+      "revId": "ae72b685d3ef2f1759cb1b52d468d82e2870ab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "becbc1ff_456d06d7",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T11:03:13Z",
+      "side": 1,
+      "message": "It just causes the return value of RUN_METRIC to be a single null. It was implicitly the case before but just wanted to make it a bit more explicit.",
+      "parentUuid": "f230e23b_c4aeea0e",
       "range": {
         "startLine": 610,
         "startChar": 0,
@@ -56,6 +98,24 @@
       "revId": "ae72b685d3ef2f1759cb1b52d468d82e2870ab1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd42d700_96a42b6b",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T11:03:13Z",
+      "side": 1,
+      "message": "Currently there\u0027s no good place to put it beyond the \"running tests\" doc so I\u0027ve added a short section there. Eventually we probably want to pull it out into either the common tasks page or part of the trace processor page. Leaving that to a future CL tho.",
+      "parentUuid": "25f8377d_a5489522",
+      "revId": "ae72b685d3ef2f1759cb1b52d468d82e2870ab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
