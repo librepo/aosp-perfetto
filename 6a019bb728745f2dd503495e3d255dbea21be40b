@@ -359,6 +359,24 @@
     },
     {
       "key": {
+        "uuid": "bdae53b0_d43cae95",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2786,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T11:46:32Z",
+      "side": 1,
+      "message": "Added a comment as Eric suggested. We can look at this down the line if this becomes a problem.",
+      "parentUuid": "f6e046bf_ac82bef8",
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "650d35ad_fcab5f34",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 26
