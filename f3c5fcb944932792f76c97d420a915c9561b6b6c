@@ -34,6 +34,24 @@
       "revId": "f3c5fcb944932792f76c97d420a915c9561b6b6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dfc23b7_7b097031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-08T14:00:58Z",
+      "side": 1,
+      "message": "Oh also found a bug where we weren\u0027t outputting the last row in scroll_flow_event in the old metric because it was missing from scroll_flow_general_validation.sql.",
+      "parentUuid": "c7722a44_91ffbe3f",
+      "revId": "f3c5fcb944932792f76c97d420a915c9561b6b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
