@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab4b98e3_acdcc7ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T13:57:32Z",
+      "side": 1,
+      "message": "From my perspective everything seems reasonable. Will let Eric comment more about the details of the metric.",
+      "revId": "f3c5fcb944932792f76c97d420a915c9561b6b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
