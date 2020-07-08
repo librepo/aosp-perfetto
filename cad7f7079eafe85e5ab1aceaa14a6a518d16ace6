@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a24bb4c_35a71270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T14:31:11Z",
+      "side": 1,
+      "message": "Sami, got a sec? Bunch of small GN changes for CrOS (context in https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/2251681)",
+      "revId": "cad7f7079eafe85e5ab1aceaa14a6a518d16ace6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
