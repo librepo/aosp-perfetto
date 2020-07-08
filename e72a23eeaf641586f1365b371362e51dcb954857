@@ -16,6 +16,138 @@
       "revId": "e72a23eeaf641586f1365b371362e51dcb954857",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42fc4b71_7b745641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T11:58:05Z",
+      "side": 1,
+      "message": "You rock! LGTM with minor comments",
+      "revId": "e72a23eeaf641586f1365b371362e51dcb954857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c475e132_250b3bd3",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T11:58:05Z",
+      "side": 1,
+      "message": "here and elsewhere I\u0027d call it cmdline. argv implies it\u0027s a vector. cmdline aalso makes it clearer imho where it comes from (/proc/pid/cmdline)",
+      "range": {
+        "startLine": 95,
+        "startChar": 56,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "e72a23eeaf641586f1365b371362e51dcb954857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2364ea54_f6e64407",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T11:58:05Z",
+      "side": 1,
+      "message": "the join seems a bit overkill, can this just be:\nstd::string cmdline;\nfor (auto arg_it \u003d args; arg_it;) {\n  argv +\u003d *arg_it\n  if (++arg_it)\n     argv +\u003d \" \";\n}\n\n?",
+      "range": {
+        "startLine": 227,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 55
+      },
+      "revId": "e72a23eeaf641586f1365b371362e51dcb954857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c788f378_e55a2a71",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T11:58:05Z",
+      "side": 1,
+      "message": "cmdline",
+      "range": {
+        "startLine": 95,
+        "startChar": 36,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "e72a23eeaf641586f1365b371362e51dcb954857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdaa6c8_f04b2701",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T11:58:05Z",
+      "side": 1,
+      "message": "cmdline",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "e72a23eeaf641586f1365b371362e51dcb954857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619a28ef_e2df57fa",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T11:58:05Z",
+      "side": 1,
+      "message": "Cmdline\nAlso cana you move this after the thread line?\nThis could be long and I feel people want to see Process/thread first and the eventually the cmdline",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "e72a23eeaf641586f1365b371362e51dcb954857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
