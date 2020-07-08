@@ -33,6 +33,24 @@
       "revId": "0b81007941c4237853f504e24a9eaf3e4dd8bd97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e85b22e_2a8bebfd",
+        "filename": "test/trace_processor/scroll_jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T11:30:05Z",
+      "side": 1,
+      "message": "I don\u0027t think create table actually produces a line in output. it\u0027s only drop table which does so/",
+      "parentUuid": "07aec495_674e1bc5",
+      "revId": "0b81007941c4237853f504e24a9eaf3e4dd8bd97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
