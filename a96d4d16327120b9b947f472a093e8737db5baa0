@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27d829a6_45dec2a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T19:05:43Z",
+      "side": 1,
+      "message": "Generally the first line of a commit message should be a very short (\u003c80 character) summary of the CL. The rest of the description should be in a paragraph below: see for example aosp/1358149\n\nI\u0027d change this CL desc to be something like this\n\ntp: more build rule changes for Python library\n\nThis CL does the following:\n* Move data dep into library rule.\n* Add empty library rules for use in G3.\n* Move protobuf imports into separate imports.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 116
+      },
+      "revId": "a96d4d16327120b9b947f472a093e8737db5baa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "755c2e6a_1c6bc4c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T19:05:43Z",
+      "side": 1,
+      "message": "Looks good with a couple of small nit.",
+      "revId": "a96d4d16327120b9b947f472a093e8737db5baa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66fcb330_3a7ab309",
+        "filename": "BUILD.extras",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-08T19:05:43Z",
+      "side": 1,
+      "message": "nit: I\u0027d add a small comment before these just to explain why we need them. Something like:\nNoop targets used to represent targets of the protobuf library. These will be rewritten in Google3 to be dependencies on the real targets.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 1
+      },
+      "revId": "a96d4d16327120b9b947f472a093e8737db5baa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
