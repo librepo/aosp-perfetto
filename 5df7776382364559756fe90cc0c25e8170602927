@@ -19,6 +19,109 @@
     },
     {
       "key": {
+        "uuid": "73430a4b_8bea3334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "Thank you, Andrew! I think this is close to submission ready 😊",
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b097a0b_7222d6fc",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "nit: reflow to 80 chars in this file please 😊",
+      "range": {
+        "startLine": 35,
+        "startChar": 100,
+        "endLine": 35,
+        "endChar": 114
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "929f241d_98ba8d20",
+        "filename": "protos/perfetto/trace/test_extensions.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "nit: what\u0027s the specific harness? (e.g. just \"in tools/diff_test_trace_processor.py\")",
+      "range": {
+        "startLine": 24,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 68
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c847cbf0_4ba8ebe2",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "FWIW, I\u0027d do this by adding specific subranges here directly instead. For example:\n\n// Reserved for future extension use. Contact perfetto-dev@googlegroups.com if you are\n// interested in a subrange for your project.\nextensions 1000 to 9899;\n// For testing purposes.\nextensions 9900 to 10000;\n\nMaybe also explain what \"testing purposes\" are in this context, e.g. is it OK to use them for local tracing, but without guarantee that there won\u0027t be conflicts between different data sources? or should they only be used for integration/unit tests?\n\n\nAnd when we later add e.g. a subrange for chrome, this would become:\n\nextensions 1000 to 1100; // Chrome\nextensions 1100 to 9899; // future\nextensions 9900 to 10000; // testing",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 57
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c67073_d84ea626",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "Mind adding a TODO that we should also parse other fields / messages / enums than the extension definition itself? 😊",
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07f2ce71_f73750ee",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 10
@@ -39,6 +142,46 @@
       "revId": "5df7776382364559756fe90cc0c25e8170602927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9075e326_195045b4",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "nit: maybe add a comment:\n// Unknown field in the base message. Check if it is a known extension field.",
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0fd4b3e_3ce1cbf5",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "It does feel like there\u0027s a lot of duplicated logic / similar code here currently, and we\u0027ll probably need more of it in the future. I wonder if there\u0027s a way we can reduce the complexity here (not in this patch, but a future one).\n\nFor example, would it be possible (and simpler?) to \"merge\" the extension descriptors into the descriptor of the message that they are extending in the pool (not sure how feasible that is), so that they appear just like any other field in the base message descriptor (and could be found via FindFieldIdxByTag)? That might allow us to treat them no different than any other field when we parse a message here or elsewhere.",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +208,23 @@
     },
     {
       "key": {
+        "uuid": "cf21c88a_58fbd965",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "Not directly related to your change, but it seems we don\u0027t support primitive root message fields here currently? Looks like we assume that this field has a nested message type.\n\nIs that true or am I missing something? If true, would you mind adding a check for the field type here and bailing out if it is not a nested message type? (+ maybe a TODO to handle this better in the future)",
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83cfed03_982c8d6d",
         "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
         "patchSetId": 10
@@ -81,6 +241,53 @@
         "startChar": 75,
         "endLine": 194,
         "endChar": 5
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f6d0fd_39cace72",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "Though this one is really only needed if we have a proto trace.. I guess the overhead of constructing it all the time isn\u0027t huge, just wondering if there\u0027s already a place where we constructor trace-format-specific context parts?",
+      "parentUuid": "83cfed03_982c8d6d",
+      "range": {
+        "startLine": 191,
+        "startChar": 75,
+        "endLine": 194,
+        "endChar": 5
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb5e46e_ce400e7a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "nit: no need for {}\n\n(In some files we use single-line braces, in others we don\u0027t. It\u0027s not super consistent. But we can try to be consistent within individual files :P)",
+      "range": {
+        "startLine": 240,
+        "startChar": 42,
+        "endLine": 240,
+        "endChar": 43
       },
       "revId": "5df7776382364559756fe90cc0c25e8170602927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -151,6 +358,23 @@
         "endLine": 111,
         "endChar": 57
       },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b3ddba_7b396d11",
+        "filename": "test/trace_processor/track_event_typed_args.textproto",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T09:58:47Z",
+      "side": 1,
+      "message": "would be worth adding an \"unknown\" extension field here, i.e. one that exists in TestExtension but isn\u0027t described in the extension_descriptor in this trace, and verify that it is ignored / doesn\u0027t break anything?",
       "revId": "5df7776382364559756fe90cc0c25e8170602927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
