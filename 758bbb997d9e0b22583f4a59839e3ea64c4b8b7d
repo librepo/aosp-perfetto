@@ -16,6 +16,46 @@
       "revId": "758bbb997d9e0b22583f4a59839e3ea64c4b8b7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5054e351_77779a40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T14:09:52Z",
+      "side": 1,
+      "message": "LGTM to unblock Andi.\nExpect that endpoint to change to Transfer-Encoding: chunked (one batch per chunk)",
+      "revId": "758bbb997d9e0b22583f4a59839e3ea64c4b8b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a65d072_6a18a615",
+        "filename": "src/trace_processor/rpc/rpc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T14:09:52Z",
+      "side": 1,
+      "message": "add a DEPRECATED/Legacy comment?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "758bbb997d9e0b22583f4a59839e3ea64c4b8b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
