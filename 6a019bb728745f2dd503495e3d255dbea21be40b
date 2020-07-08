@@ -323,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "a9060afb_4b5e1501",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2786,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-08T07:53:41Z",
+      "side": 1,
+      "message": "If we don\u0027t care, maybe we could call out in the comment here that the lifecycle events can still be emitted out of order with other service-emitted events on the same packet sequence.",
+      "parentUuid": "2f2e8930_cbbff1af",
+      "revId": "6a019bb728745f2dd503495e3d255dbea21be40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "650d35ad_fcab5f34",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 26
