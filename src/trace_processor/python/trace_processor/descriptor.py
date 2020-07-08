@@ -19,6 +19,12 @@ import os
 # This function lives in its own module to allow us to use a different
 # mechanism of loading depending on the build system.
 def read_descriptor():
-  ws = os.path.dirname(__file__)
-  with open(os.path.join(ws, 'trace_processor.descriptor'), 'rb') as x:
-    return x.read()
+  try:
+    ws = '/google_src/head/depot/google3/third_party/perfetto/src/'\
+          'trace_processor/python/trace_processor/trace_processor.descriptor'
+    with gfile.Open(file_path, "rb") as x:
+      return x.read()
+  except NameError:
+    ws = os.path.dirname(__file__)
+    with open(os.path.join(ws, 'trace_processor.descriptor'), 'rb') as x:
+      return x.read()
