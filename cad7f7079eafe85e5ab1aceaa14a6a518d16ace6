@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "93cbd7cd_7b160e22",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T15:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f16a4a1b_d6309bbe",
+      "range": {
+        "startLine": 21,
+        "startChar": 33,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "cad7f7079eafe85e5ab1aceaa14a6a518d16ace6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "144bac8c_53732720",
         "filename": "gn/standalone/toolchain/BUILD.gn",
         "patchSetId": 2
@@ -87,6 +111,30 @@
       "writtenOn": "2020-07-08T14:48:24Z",
       "side": 1,
       "message": "Also add external_ldflags here?",
+      "range": {
+        "startLine": 257,
+        "startChar": 56,
+        "endLine": 257,
+        "endChar": 69
+      },
+      "revId": "cad7f7079eafe85e5ab1aceaa14a6a518d16ace6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82013006_812dbba4",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-08T15:16:24Z",
+      "side": 1,
+      "message": "oh well spotted thanks! Done.",
+      "parentUuid": "144bac8c_53732720",
       "range": {
         "startLine": 257,
         "startChar": 56,
