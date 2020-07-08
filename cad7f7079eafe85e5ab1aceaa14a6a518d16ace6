@@ -33,6 +33,69 @@
       "revId": "cad7f7079eafe85e5ab1aceaa14a6a518d16ace6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63f8d510_f864268a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-08T14:48:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cad7f7079eafe85e5ab1aceaa14a6a518d16ace6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a4a1b_d6309bbe",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-08T14:48:24Z",
+      "side": 1,
+      "message": "s/it/it\u0027s/",
+      "range": {
+        "startLine": 21,
+        "startChar": 33,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "cad7f7079eafe85e5ab1aceaa14a6a518d16ace6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "144bac8c_53732720",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-08T14:48:24Z",
+      "side": 1,
+      "message": "Also add external_ldflags here?",
+      "range": {
+        "startLine": 257,
+        "startChar": 56,
+        "endLine": 257,
+        "endChar": 69
+      },
+      "revId": "cad7f7079eafe85e5ab1aceaa14a6a518d16ace6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
