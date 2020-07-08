@@ -16,6 +16,23 @@
       "revId": "0b81007941c4237853f504e24a9eaf3e4dd8bd97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07aec495_674e1bc5",
+        "filename": "test/trace_processor/scroll_jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-08T11:10:59Z",
+      "side": 1,
+      "message": "Don\u0027t see the change I would expect for the .out for scroll_jank. Perhaps fine if the tests pass.",
+      "revId": "0b81007941c4237853f504e24a9eaf3e4dd8bd97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
