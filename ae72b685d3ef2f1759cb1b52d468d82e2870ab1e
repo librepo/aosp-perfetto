@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4f1eef2_7ab2f405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-08T10:14:11Z",
+      "side": 1,
+      "message": "All the .out files which use the table hack need the new line removed from the top since this seems to not need it anymore.",
+      "revId": "ae72b685d3ef2f1759cb1b52d468d82e2870ab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f230e23b_c4aeea0e",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-08T10:14:11Z",
+      "side": 1,
+      "message": "Can I just say I have no idea what this does :) probably working as intended though.",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 27
+      },
+      "revId": "ae72b685d3ef2f1759cb1b52d468d82e2870ab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25f8377d_a5489522",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-08T10:14:11Z",
+      "side": 1,
+      "message": "This magical column sounds like a wonderful thing for documentation of writing trace processor diff tests. Do we have docs on that?",
+      "revId": "ae72b685d3ef2f1759cb1b52d468d82e2870ab1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
