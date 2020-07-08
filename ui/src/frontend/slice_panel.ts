@@ -51,6 +51,7 @@ export class SliceDetailsPanel extends Panel {
               m('tr',
                 m('th', `Process`),
                 m('td', `${threadInfo.procName} [${threadInfo.pid}]`)),
+              m('tr', m('th', `Argv`), m('td', threadInfo.argv)),
               m('tr',
                 m('th', `Thread`),
                 m('td',

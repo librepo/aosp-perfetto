@@ -19,6 +19,7 @@
 #include <set>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/traced/sys_stats_counters.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
@@ -216,14 +217,23 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
     // If the parent pid is kthreadd's pid, even though this pid is of a
     // "process", we want to treat it as being a child thread of kthreadd.
     if (ppid == kKthreaddPid) {
-      context_->process_tracker->SetProcessMetadata(kKthreaddPid, base::nullopt,
-                                                    kKthreaddName);
+      context_->process_tracker->SetProcessMetadata(
+          kKthreaddPid, base::nullopt, kKthreaddName, base::StringView());
       context_->process_tracker->UpdateThread(pid, kKthreaddPid);
     } else {
       auto args = proc.cmdline();
       base::StringView argv0 = args ? *args : base::StringView();
+
+      std::vector<std::string> argv_vec;
+      for (auto arg_it = args; arg_it; ++arg_it) {
+        argv_vec.emplace_back(base::StringView(*arg_it).ToStdString());
+      }
+      std::string argv_str = base::Join(argv_vec, " ");
+      base::StringView argv =
+          args ? base::StringView(argv_str) : base::StringView();
+
       UniquePid upid =
-          context_->process_tracker->SetProcessMetadata(pid, ppid, argv0);
+          context_->process_tracker->SetProcessMetadata(pid, ppid, argv0, argv);
       if (proc.has_uid()) {
         context_->process_tracker->SetProcessUid(
             upid, static_cast<uint32_t>(proc.uid()));
