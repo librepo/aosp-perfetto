@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2250be92_b7eaea50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040868
+      },
+      "writtenOn": "2020-07-08T18:09:44Z",
+      "side": 1,
+      "message": "there is also cppflags to be inserted.  we could manually smash them into cflags/cxxflags, but usually build systems support it directly.",
+      "revId": "824be148ce2142dec74c7d4c97343bde40a1ae8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
