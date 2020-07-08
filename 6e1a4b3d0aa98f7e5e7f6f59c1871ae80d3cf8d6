@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cc3cd88_9f1c10af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-08T15:47:47Z",
+      "side": 1,
+      "message": "Sorry, edited the wrong CSS file.",
+      "revId": "6e1a4b3d0aa98f7e5e7f6f59c1871ae80d3cf8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
