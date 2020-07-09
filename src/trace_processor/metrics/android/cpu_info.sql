@@ -16,6 +16,13 @@
 
 SELECT RUN_METRIC('android/power_profile_data.sql');
 
+CREATE TABLE IF NOT EXISTS cluster_core_type AS
+    SELECT 0 as cluster, 'little' as core_type
+    UNION ALL
+    SELECT 1, 'big'
+    UNION ALL
+    SELECT 2, 'bigger';
+
 CREATE VIEW IF NOT EXISTS core_cluster_per_cpu AS
 SELECT DISTINCT cpu, cluster
 FROM power_profile pp
@@ -26,10 +33,12 @@ WHERE EXISTS (
 CREATE VIEW IF NOT EXISTS core_type_per_cpu AS
 SELECT
   cpu,
-  CASE cluster
-    WHEN 0 THEN 'little'
-    WHEN 1 THEN 'big'
-    WHEN 2 THEN 'bigger'
-    ELSE 'unknown'
-  END core_type
-FROM core_cluster_per_cpu;
+  core_type
+FROM core_cluster_per_cpu JOIN cluster_core_type USING(cluster);
+
+CREATE VIEW IF NOT EXISTS cluster_power AS
+SELECT DISTINCT core_type, freq, power
+FROM power_profile pp JOIN cluster_core_type USING(cluster)
+WHERE EXISTS (
+  SELECT 1 FROM metadata
+  WHERE name = 'android_build_fingerprint' AND str_value LIKE '%' || pp.device || '%');
