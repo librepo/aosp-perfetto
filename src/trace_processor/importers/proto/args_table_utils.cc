@@ -40,21 +40,10 @@ util::Status ProtoToArgsTable::AddProtoFileDescriptor(
                                         proto_descriptor_array_size);
 }
 
-void ProtoToArgsTable::AddExtensionFileDescriptor(
+util::Status ProtoToArgsTable::AddExtensionFileDescriptor(
     const uint8_t* descriptor_array,
     size_t descriptor_array_size) {
-  // TODO(ddrone): parse message and enum definitions as well.
-  protos::pbzero::FileDescriptorProto::Decoder file_decoder(
-      descriptor_array, descriptor_array_size);
-  for (auto type = file_decoder.message_type(); type; ++type) {
-    protos::pbzero::DescriptorProto::Decoder message_decoder(*type);
-    for (auto field = message_decoder.extension(); field; ++field) {
-      protos::pbzero::FieldDescriptorProto::Decoder decoder(*field);
-
-      auto descriptor = CreateFieldFromDecoder(decoder);
-      extension_fields_.emplace(descriptor.number(), descriptor);
-    }
-  }
+  return pool_.AddFromFileDescriptor(descriptor_array, descriptor_array_size);
 }
 
 util::Status ProtoToArgsTable::InternProtoFieldsIntoArgsTable(
@@ -79,12 +68,17 @@ util::Status ProtoToArgsTable::InternProtoFieldsIntoArgsTable(
     if (it == fields.end()) {
       // Unknown field in the base message. Checking whether it is a known
       // extension field.
-      auto extensions_it = extension_fields_.find(f.id());
-      if (extensions_it == extension_fields_.end()) {
+      auto field_idx = descriptor.FindFieldIdxByTag(f.id());
+      if (!field_idx) {
         continue;
       }
 
-      auto field = extensions_it->second;
+      auto field = descriptor.fields()[*field_idx];
+      if (!field.is_extension()) {
+        // Only extension fields are handled reflectively.
+        continue;
+      }
+
       if (field.type() ==
           perfetto::protos::pbzero::FieldDescriptorProto::TYPE_MESSAGE) {
         return util::Status(

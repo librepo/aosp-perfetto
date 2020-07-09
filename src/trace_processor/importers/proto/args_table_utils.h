@@ -114,8 +114,8 @@ class ProtoToArgsTable {
 
   // Register root message extension file descriptor. Support for extensions of
   // nested messages is not available.
-  void AddExtensionFileDescriptor(const uint8_t* descriptor_array,
-                                  size_t descriptor_array_size);
+  util::Status AddExtensionFileDescriptor(const uint8_t* descriptor_array,
+                                          size_t descriptor_array_size);
 
   // Given a view of bytes that represent a serialized protozero message of
   // |type| we will parse each field into the Args table using RowId |row|,
@@ -199,7 +199,6 @@ class ProtoToArgsTable {
   std::string key_prefix_;
   std::string flat_key_prefix_;
   TraceProcessorContext* context_;
-  std::unordered_map<int, FieldDescriptor> extension_fields_;
 };
 
 }  // namespace trace_processor
