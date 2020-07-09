@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "18a60c89_b44366c7",
+        "filename": "docs/design-docs/extensions.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-09T10:23:45Z",
+      "side": 1,
+      "message": "I don\u0027t mind, maybe this is even better? 😊 I just use a vscode extension [1] that maps ALT+q to reflow of the current paragraph for these things. It\u0027s rather simple, but usually gets the job done.\n\n[1] https://marketplace.visualstudio.com/items?itemName\u003dstkb.rewrap",
+      "parentUuid": "d17877b4_2787e99c",
+      "range": {
+        "startLine": 35,
+        "startChar": 100,
+        "endLine": 35,
+        "endChar": 114
+      },
+      "revId": "5df7776382364559756fe90cc0c25e8170602927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "929f241d_98ba8d20",
         "filename": "protos/perfetto/trace/test_extensions.proto",
         "patchSetId": 10
