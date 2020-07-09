@@ -22,6 +22,30 @@
       "revId": "b768fc5061ceb9a5c00f0c7d1d99f3dd09703430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bba9a1b_d3db67d6",
+        "filename": "src/trace_processor/metrics/android/cpu_info.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-07-09T16:12:11Z",
+      "side": 1,
+      "message": "Lalit, what do you think?",
+      "parentUuid": "3262d2a8_a8eacedf",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "b768fc5061ceb9a5c00f0c7d1d99f3dd09703430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
