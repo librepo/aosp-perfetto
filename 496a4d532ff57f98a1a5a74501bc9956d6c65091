@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d794ceb7_ce530f70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-09T15:03:34Z",
+      "side": 1,
+      "message": "A small fix for GetTraceStats(). Unfortunately not easy to test since the in-process backend connects immediately :P",
+      "revId": "496a4d532ff57f98a1a5a74501bc9956d6c65091",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
