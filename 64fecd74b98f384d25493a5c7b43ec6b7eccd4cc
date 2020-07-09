@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5c512fc_49c6c73c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-09T16:04:42Z",
+      "side": 1,
+      "message": "Hi Lalit, can you PTAL whether the code makes sense generally? I\u0027m a bit confused whether the order of evaluation matters here (as in, is it safe to factor out a function for one file) and about the original third pass in AddFromFileDescriptorSet",
+      "revId": "64fecd74b98f384d25493a5c7b43ec6b7eccd4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
