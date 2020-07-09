@@ -211,10 +211,24 @@ source_set("client") {
   ]
 }
 
+static_library("client_ext_unittest") {
+  testonly = true
+  deps = [
+    ":client",
+    ":client_ext",
+    "../../../gn:default_deps",
+    "../../../gn:gtest_and_gmock",
+    "../../../src/base",
+  ]
+  sources = [ "client_ext_unittest.cc" ]
+}
+
 perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
     ":client",
+    ":client_ext",
+    ":client_ext_unittest",
     ":daemon",
     ":wire_protocol",
     "../../../gn:default_deps",
