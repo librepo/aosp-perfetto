@@ -16,6 +16,24 @@
       "revId": "64fecd74b98f384d25493a5c7b43ec6b7eccd4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03534137_25c21ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-09T16:30:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this is safe because protoc doesn\u0027t guarantee that imports come before the files they are imported by. So imagine this situation:\n\na.proto:\nimport b.proto\n\nextend X {\n ...\n}\n\nb.proto:\nmessage X {\n...\n}\n\nI don\u0027t think it\u0027s guaranteed that b.proto will appear before a.proto in the descriptor set. That\u0027s why I structured the code where I make a full pass on the set for each stage.\n\nThis is the same reason the third pass exists at all - we wait until the very end before resolving the links between field types and the messages they depend on.",
+      "parentUuid": "c5c512fc_49c6c73c",
+      "revId": "64fecd74b98f384d25493a5c7b43ec6b7eccd4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
