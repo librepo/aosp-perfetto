@@ -1,0 +1,598 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d3ec0864_d5f4fcfd",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "38ab5c42_5d469051",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "88a90913_d70db061",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ef555f35_4af3b7e0",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 387,
+        "startChar": 55,
+        "endLine": 387,
+        "endChar": 64
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9757e077_829166c0",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 391,
+        "startChar": 47,
+        "endLine": 391,
+        "endChar": 56
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "decdd389_c285b685",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 392,
+        "startChar": 44,
+        "endLine": 392,
+        "endChar": 53
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e849ea46_8d929b4d",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 396,
+        "startChar": 41,
+        "endLine": 396,
+        "endChar": 50
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2e496efe_2a9685ce",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 398,
+        "startChar": 54,
+        "endLine": 398,
+        "endChar": 63
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f85d9d1_011ae393",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 400,
+        "startChar": 42,
+        "endLine": 400,
+        "endChar": 51
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2b7c254d_70743bcc",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 402,
+        "startChar": 38,
+        "endLine": 402,
+        "endChar": 47
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4948b16c_d642bf0a",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 404,
+        "startChar": 38,
+        "endLine": 404,
+        "endChar": 47
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c6744d83_1271292f",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 406,
+        "startChar": 38,
+        "endLine": 406,
+        "endChar": 47
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a753d2da_6a19249c",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 420,
+        "startChar": 54,
+        "endLine": 420,
+        "endChar": 63
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "96e0e375_a1f151ce",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 422,
+        "startChar": 38,
+        "endLine": 422,
+        "endChar": 47
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7a164375_401721f5",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 424,
+        "startChar": 38,
+        "endLine": 424,
+        "endChar": 47
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f7c819e_c90ae237",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 427,
+        "startChar": 47,
+        "endLine": 427,
+        "endChar": 56
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2deff5d7_98ecce4b",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 428,
+        "startChar": 51,
+        "endLine": 428,
+        "endChar": 60
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "88389d15_fa61da5a",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 430,
+        "startChar": 10,
+        "endLine": 430,
+        "endChar": 19
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bdb8962c_dac6b5fa",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 431,
+        "startChar": 52,
+        "endLine": 431,
+        "endChar": 61
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0af439af_f0441509",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 433,
+        "startChar": 28,
+        "endLine": 433,
+        "endChar": 37
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e836b7f0_8c045dc0",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 440,
+        "startChar": 56,
+        "endLine": 440,
+        "endChar": 65
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003820932",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354698?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "100143cd_131bd82e",
+        "filename": "src/trace_processor/importers/memory_tracker/process_memory_dump_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-10T12:31:50Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 443,
+        "startChar": 52,
+        "endLine": 443,
+        "endChar": 61
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
