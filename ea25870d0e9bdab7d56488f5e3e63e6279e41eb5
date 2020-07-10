@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cbe2a61e_ec65996b",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "(1) Good catch. Done.\n\n(2) Yes",
+      "parentUuid": "2cc88057_727aac3d",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91af6573_f7fd8aba",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6ac70b57_8ca090eb",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91af6573_f7fd8aba",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8a71f5f_337fe027",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 10
@@ -68,6 +116,30 @@
       "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603154eb_d5e30254",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Actually, let\u0027s close them. This is not a hot-path and it can\u0027t hurt.",
+      "parentUuid": "d8a71f5f_337fe027",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "e91a5cbe_9a4aee22",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115edd30_e2817992",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4060d363_02fd3abd",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "489e456c_62a05b55",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84de7308_e41ee294",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 10
@@ -163,6 +283,54 @@
     },
     {
       "key": {
+        "uuid": "e349824f_f7337ddd",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Made srv_socket nonblocking. The client socket can remain blocking, because it\u0027s used in a blocking fashion in the thread.",
+      "parentUuid": "c0d48930_277ca889",
+      "range": {
+        "startLine": 119,
+        "startChar": 40,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18503cee_b063cd9e",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84de7308_e41ee294",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06cecf25_4e52f0b1",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 10
@@ -183,6 +351,30 @@
       "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067c6afd_eddb4cb3",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06cecf25_4e52f0b1",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 42
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "745ff34a_bab5b305",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2be032_959db0b1",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 40
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cf7946f_3c71a3bc",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 10
@@ -223,6 +439,24 @@
       "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ac7645_0bdb586e",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf7946f_3c71a3bc",
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -246,6 +480,30 @@
       "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6671940_f71e386d",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T21:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f58aba6a_6953faf7",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 30
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
