@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecafc943_14020282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-10T19:39:40Z",
+      "side": 1,
+      "message": "LGTM - this will really help us have fewer users asking why the UI is broken!",
+      "revId": "53934b0d501bc12908930555ec9737fc15431f5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
