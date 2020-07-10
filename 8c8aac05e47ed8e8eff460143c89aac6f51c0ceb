@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd7fa1bf_5664ac16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "First pass. Overall, the approach sounds reasonable, but the implementation is rather hard to navigate. See the comments for specific observations.",
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea02416f_d16418e3",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "So what\u0027s the build story for \"sideloaded\" android builds here? Do we get (and/or need?) the async logging?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a67952_c7dd87c1",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "nit: sending",
+      "range": {
+        "startLine": 38,
+        "startChar": 51,
+        "endLine": 38,
+        "endChar": 57
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00790216_07414bf9",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "naming\u0027s weird, since it\u0027s the socket that exists in the *parent* (i.e. the original process with the client), right?",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428b58d9_53ca9cad",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "The Receive() should already handle EINTR, right?\n\nAlso elsewhere for Receive and Send.",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8753e509_0ca0f446",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "Would the socketpair be blocking by default? Are we guaranteed that the receive won\u0027t get stuck if the poll callback fires (I didn\u0027t look too deep into this, but wanted to check whether this has been considered)?",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777cd9cc_d62700d0",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "nit: this chain of ifs is slightly inconsistent in code structure: first if-body has a return, second doesn\u0027t. Might read better as an if-else chain.",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96453a1_729c97d6",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "Is base::UnixSocket not used because we don\u0027t care about most of the lifecycle events?",
+      "range": {
+        "startLine": 77,
+        "startChar": 27,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d29e57_a9a30f5c",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "why is base::Subprocess insufficient/incorrect here? That was an intentional attempt to never have to see a raw fork() in the diff again. I agree that it turned out to be very complex, but it should still be the default choice going forward. So I\u0027m assuming there\u0027s an actual limitation on why it\u0027s not useable?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 19
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c97a89_bfa52ed5",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "should there be a TODO to make the global state + this manual thread spawning into a ThreadTaskRunner? At least that\u0027s what it looks like is being replicated?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9550d46c_c9cc2bd1",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "nit: /*is_oneshot\u003d*/false",
+      "range": {
+        "startLine": 114,
+        "startChar": 66,
+        "endLine": 114,
+        "endChar": 71
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7219ab6a_2e2b0fcf",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "optional: a very short comment stating that this will be called via \"heapprofd_init_session\", might help figure out how this func ties into the rest of this file.",
+      "range": {
+        "startLine": 136,
+        "startChar": 24,
+        "endLine": 136,
+        "endChar": 39
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db32c492_b3e6b2c6",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "readability nit: the one-byte sends/receives aren\u0027t very obvious by themselves, a short comment stating e.g. \"inform service of the new client session\" (or similar) would be very helpful here (and elsewhere).",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c504744_d0e3ad84",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "nit: some comments still refer to child mode, whereas the code has been changed to refer to is_oneshot_.",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 73
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340b8355_d5bf55d8",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "CHECK or something to verify that we\u0027re hitting at least one if (also, from a readability pov, will help clarify whether hitting both ifs is expected)?",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 31
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af769db5_8047ceb7",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T13:26:54Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like this as-written. It\u0027s introducing an extra dimension to the type of producer, without documenting the implications. Also, from the patch alone, it\u0027s also not clear how much this will be expanded further, or whether it\u0027s the full extent of is_oneshot_.\n\nI gather from the implementation that it\u0027s just a way of separating two types of kChild, but using a bool also implies that oneshot kCentral mode is (intentionally) possible. But I don\u0027t think that mode is desired atm?\n\nNot sure whether it\u0027s a matter of documentation, or an extra HeapprofdMode, but I\u0027m mildly against this \"add an undocumented bool\" approach.\n\nSeparately: nit: it\u0027s unclear from the name alone whether this handles at most one data source, or whether it does not do reconnect (looks like the latter).",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 25
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
