@@ -33,6 +33,24 @@
       "revId": "ba5d22e899e01024ce8a6854292573e8bc67f2c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "769b3150_36e7b5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-10T13:39:54Z",
+      "side": 1,
+      "message": "I hope not. We\u0027ve always advertised \u0027sched\" as the table of choice - the only place sched_slice was mentioned was in the SQL documentation but I\u0027ve changed that to point to sched now.",
+      "parentUuid": "23ee4582_5904ac2a",
+      "revId": "ba5d22e899e01024ce8a6854292573e8bc67f2c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
