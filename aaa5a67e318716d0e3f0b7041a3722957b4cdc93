@@ -94,6 +94,30 @@
       "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cb74a52_323e99b0",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8013,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T14:38:39Z",
+      "side": 1,
+      "message": "Still being propagated to perfetto_unittests as of the latest patchset afaict.\n\n(posting to clarify the state of the patch, we\u0027ve already spoken about this offline)",
+      "parentUuid": "68dc1340_cf6a90eb",
+      "range": {
+        "startLine": 8013,
+        "startChar": 1,
+        "endLine": 8013,
+        "endChar": 40
+      },
+      "revId": "aaa5a67e318716d0e3f0b7041a3722957b4cdc93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
