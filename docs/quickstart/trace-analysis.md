@@ -16,6 +16,10 @@ chmod +x ./trace_processor
 
 # Start the interactive shell
 ./trace_processor trace.pftrace
+
+# Start a local trace processor instance to replace wasm module in the UI
+# Use this if the wasm module ran out of memory when loading your trace
+./trace_processor trace.pftrace --http
 ```
 
 See [Trace Processor docs](/docs/analysis/trace-processor.md) for the full
