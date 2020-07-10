@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cc88057_727aac3d",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "(1) Don\u0027t we still need to waitpid on the initial forked child (the one that in turn calls daemon() to do the \"second fork\", and exits?) to avoid a zombie?\n\n(2) Also, to check my understanding - we do intentionally want the forked producer to be reparented? Is that primarily to expedite reaping if it exits prematurely?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91af6573_f7fd8aba",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "can we please also add the /*noclose\u003d*/ style comments here, I expect that nobody remembers what these stand for offhand.",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8a71f5f_337fe027",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "maybe worth writing down that we\u0027re not bothering with closing all other FDs, presumably because the ctor of a static lib should run early enough to not have to worry about \"never-closed\" descriptors in the parent process.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489e456c_62a05b55",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "optional: add a comment along the lines of \"signal |MonitorFd| in the parent to start a session\"",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "115edd30_e2817992",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "still an unnecessary EINTR?",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84de7308_e41ee294",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "still an unnecessary EINTR?",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d48930_277ca889",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "similar comment to when this was the pattern in MonitorFd - are we guaranteed to not get stuck on this receive (blocking the full task runner)? Specifically, will this only fire exactly when the socket is dead/receiveable?\n\nRelated: would using nonblocking sockets be a bad idea here? I don\u0027t expect that we\u0027d put much pressure on the buffers if it\u0027s a matter of ~1byte per data source session?",
+      "range": {
+        "startLine": 119,
+        "startChar": 40,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cecf25_4e52f0b1",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "Vaguely uneasy about this (thinking whether the \"child mode\" makes some assumptions about having at most one connected peer, or the like). \n\nI trust that you\u0027ve been testing (or will test later) this manually, and multiple data sources work without (obvious) surprises in this configuration.",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 42
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2be032_959db0b1",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "same naming confusion as with the global, should probably be |client_session_sock|",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 40
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf7946f_3c71a3bc",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "still an unnecessary EINTR?",
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f58aba6a_6953faf7",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-10T18:16:33Z",
+      "side": 1,
+      "message": "nit: slightly outdated comment",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 30
+      },
+      "revId": "ea25870d0e9bdab7d56488f5e3e63e6279e41eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
