@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "93c2ca03_3a7840a8",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "No story yet for malloc LD_PRELOAD, that will be a follow up.",
+      "parentUuid": "ea02416f_d16418e3",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7a67952_c7dd87c1",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 6
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "fd786e3f_b258e49b",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a67952_c7dd87c1",
+      "range": {
+        "startLine": 38,
+        "startChar": 51,
+        "endLine": 38,
+        "endChar": 57
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00790216_07414bf9",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 6
@@ -85,6 +133,30 @@
       "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3434d424_e426d40a",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00790216_07414bf9",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +206,54 @@
     },
     {
       "key": {
+        "uuid": "6312352f_c683ab3b",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "428b58d9_53ca9cad",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07bcb4b8_bd7cc315",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Actually, the whole TaskRunner is unnecessary.",
+      "parentUuid": "8753e509_0ca0f446",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "777cd9cc_d62700d0",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 6
@@ -154,6 +274,30 @@
       "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "125a9b77_3389679b",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777cd9cc_d62700d0",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "57870ae1_9ea34161",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Yes, and also that\u0027s what SocketPair gives us.",
+      "parentUuid": "e96453a1_729c97d6",
+      "range": {
+        "startLine": 77,
+        "startChar": 27,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8d29e57_a9a30f5c",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 6
@@ -191,6 +359,30 @@
       "writtenOn": "2020-07-10T13:26:54Z",
       "side": 1,
       "message": "why is base::Subprocess insufficient/incorrect here? That was an intentional attempt to never have to see a raw fork() in the diff again. I agree that it turned out to be very complex, but it should still be the default choice going forward. So I\u0027m assuming there\u0027s an actual limitation on why it\u0027s not useable?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 19
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24bbcdc_f142329f",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "* It does not seem intended for production code that does not exec (as per the entrypoint_for_testing).\n* We don\u0027t actually need the prctl because we have our own logic using the socket disconnect.",
+      "parentUuid": "c8d29e57_a9a30f5c",
       "range": {
         "startLine": 89,
         "startChar": 2,
@@ -226,6 +418,30 @@
     },
     {
       "key": {
+        "uuid": "8bd3a46e_a6ebf2e6",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "We also need the global state in CreateClient below, so I am not sure how that would work. Also with the change above we don\u0027t actually need a TaskRunner.",
+      "parentUuid": "f1c97a89_bfa52ed5",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9550d46c_c9cc2bd1",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 6
@@ -246,6 +462,30 @@
       "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da3c18f_de42b21e",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9550d46c_c9cc2bd1",
+      "range": {
+        "startLine": 114,
+        "startChar": 66,
+        "endLine": 114,
+        "endChar": 71
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +512,30 @@
     },
     {
       "key": {
+        "uuid": "72b14bf9_aa939d1f",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7219ab6a_2e2b0fcf",
+      "range": {
+        "startLine": 136,
+        "startChar": 24,
+        "endLine": 136,
+        "endChar": 39
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db32c492_b3e6b2c6",
         "filename": "src/profiling/memory/client_ext_static.cc",
         "patchSetId": 6
@@ -292,6 +556,30 @@
       "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64901f3a_bc37df45",
+        "filename": "src/profiling/memory/client_ext_static.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db32c492_b3e6b2c6",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +606,30 @@
     },
     {
       "key": {
+        "uuid": "ac06ee33_e60f4b76",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c504744_d0e3ad84",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 73
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "340b8355_d5bf55d8",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 6
@@ -341,6 +653,30 @@
     },
     {
       "key": {
+        "uuid": "603b83d8_99907645",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "not sure that is necessary.",
+      "parentUuid": "340b8355_d5bf55d8",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 31
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af769db5_8047ceb7",
         "filename": "src/profiling/memory/heapprofd_producer.h",
         "patchSetId": 6
@@ -361,6 +697,30 @@
       "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8560fe9a_7654037d",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-10T15:22:12Z",
+      "side": 1,
+      "message": "Ack. I think separating out some code into a delegate is the way to go. Let\u0027s  do that in a follow up.",
+      "parentUuid": "af769db5_8047ceb7",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 25
+      },
+      "revId": "8c8aac05e47ed8e8eff460143c89aac6f51c0ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
