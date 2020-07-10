@@ -16,6 +16,23 @@
       "revId": "ba5d22e899e01024ce8a6854292573e8bc67f2c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23ee4582_5904ac2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-10T13:35:41Z",
+      "side": 1,
+      "message": "LGTM. I assume the fact that it is the \u0027internal_sched_slice\u0027 changing means that no-one should be relying on it?",
+      "revId": "ba5d22e899e01024ce8a6854292573e8bc67f2c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
