@@ -1,6 +1,6 @@
-# Copyright (C) 2018 The Android Open Source Project
+# Copyright(C) 2018 The Android Open Source Project
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
+# Licensed under the Apache License, Version 2.0(the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
@@ -247,6 +247,7 @@ source_set("storage_full") {
     "../../protos/perfetto/trace/interned_data:zero",
     "../protozero",
     "importers:common",
+    "importers/memory_tracker:graph_processor",
     "storage",
     "types",
   ]
@@ -355,6 +356,8 @@ perfetto_unittest_source_set("unittests") {
     "forwarding_trace_parser_unittest.cc",
     "importers/ftrace/sched_event_tracker_unittest.cc",
     "importers/fuchsia/fuchsia_trace_utils_unittest.cc",
+    "importers/memory_tracker/graph_processor_unittest.cc",
+    "importers/memory_tracker/raw_process_memory_node_unittest.cc",
     "importers/proto/args_table_utils_unittest.cc",
     "importers/proto/heap_graph_tracker_unittest.cc",
     "importers/proto/heap_profile_tracker_unittest.cc",
@@ -414,7 +417,7 @@ perfetto_unittest_source_set("unittests") {
     deps += [ "../../gn:jsoncpp" ]
 
     if (!is_win) {
-      # export_json_unittest.cc uses base::TempFile, which is not supported on
+      # export_json_unittest.cc uses base:: TempFile, which is not supported on
       # windows.
       sources += [ "export_json_unittest.cc" ]
       deps += [
