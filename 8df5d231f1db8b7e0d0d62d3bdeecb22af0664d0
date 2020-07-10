@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d7c908d_224a1f73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:01:39Z",
+      "side": 1,
+      "message": "Lets add a second paragraph this is fine for a subject line, but lets add a paragraph that describes what happens now (we get a stack trace) and what happens now (we should a dedicated error box with a suggested workaround).",
+      "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ffeda78_ad57ab94",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:01:39Z",
+      "side": 1,
+      "message": "Remove this line since we have the note below. At most we could say see note below, but I think its fine to just leave it with the top line only.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81d6f43_690d927b",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:01:39Z",
+      "side": 1,
+      "message": "nit: Besides, -\u003e In addition,",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "259cc414_2534a8bc",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:01:39Z",
+      "side": 1,
+      "message": "I know I wrote it but lets remove this part since it makes the sentence awkward 😄",
+      "range": {
+        "startLine": 29,
+        "startChar": 52,
+        "endLine": 29,
+        "endChar": 76
+      },
+      "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de17c0f_b840ab3b",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:01:39Z",
+      "side": 1,
+      "message": "Lets do:\n\nconst description \u003d\n    \u0027This is a limitation of your browser. \u0027 +\n    \u0027...\u0027\n\nI think that will look better because everything has the same indentation (if git cl format --js undoes the change then just close this and let me know don\u0027t need to fight with auto formatting).",
+      "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71adcc06_ec9b5689",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:01:39Z",
+      "side": 1,
+      "message": "Can this be on a new line? Looks a bit cramped in the error dialog box.\n\nFor example:\n\n\u0027\nThis is a limitation of your browser. You can get around this by loading the trace directly in the trace_processor binary.\n\nExample command:\n\u0027\n\nSo that there is a new line between them.",
+      "range": {
+        "startLine": 82,
+        "startChar": 47,
+        "endLine": 82,
+        "endChar": 61
+      },
+      "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1453212f_180cf566",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:01:39Z",
+      "side": 1,
+      "message": "I wonder if we can tell what file we have loaded to make this customized. primiano@ hjd@, is this accessible information? The UI already shows the filename so someone must know. Don\u0027t know if that is easy to reach from here though.",
+      "range": {
+        "startLine": 89,
+        "startChar": 42,
+        "endLine": 89,
+        "endChar": 55
+      },
+      "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
