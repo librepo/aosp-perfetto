@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2fe2b2f_e51acf9d",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T15:23:33Z",
+      "side": 1,
+      "message": "I think if we want to have this line that also include when to use it we should say more stuff probably in a additional paragraph outside the code box. window?\n\nLike\n\nNote on when to use http mode: In http mode the trace will be loaded into the binary and the UI will connect and issue queries over TCP. This can allow arbitrary sized traces to be loaded since there are no memory constraints unlike the WASM module. In addition this can improve performance in the UI as it issues SQL queries or your own SQL queries.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "b0b0751d5e7270d9fb2b1afe576ca73ddd9266ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ffb0d1_8802b27e",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T15:23:33Z",
+      "side": 1,
+      "message": "nit: Lets expand this comment to mention why we sent timeLastReport (to suppress future error messages triggered by this crash and prevent a different error showing a dialog).",
+      "revId": "b0b0751d5e7270d9fb2b1afe576ca73ddd9266ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f11163_94e18311",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T15:23:33Z",
+      "side": 1,
+      "message": "nit: https://perfetto.dev/docs/quickstart/trace-analysis#get-trace-processor\n\nMake sure it focuses on the section with the information.",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "b0b0751d5e7270d9fb2b1afe576ca73ddd9266ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eea96b5_dfc9e57e",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T15:23:33Z",
+      "side": 1,
+      "message": "nit: something is strange about the formatting here. Could we put this into a temp variable to make this easier to read with less indentation?\n\nconst description \u003d \u0027...\u0027;\n\nsort of thing?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 72
+      },
+      "revId": "b0b0751d5e7270d9fb2b1afe576ca73ddd9266ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
