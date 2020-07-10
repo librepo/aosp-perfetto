@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2fc220f_e2d0b47d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:59:09Z",
+      "side": 1,
+      "message": "nit: line break this at 80 characters as well.",
+      "revId": "d61e105d2c72d51e872c41646228147adfcafd0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "824df908_730229ab",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-10T16:59:09Z",
+      "side": 1,
+      "message": "nit: extra unneeded whitespace at the end of this line and line below.",
+      "range": {
+        "startLine": 26,
+        "startChar": 67,
+        "endLine": 26,
+        "endChar": 68
+      },
+      "revId": "d61e105d2c72d51e872c41646228147adfcafd0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
