@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33d127b9_010130c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-07-11T02:05:26Z",
+      "side": 1,
+      "message": "logically lgtm. just some naming nits from me.",
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "962edf13_e3fbae66",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-07-11T02:05:26Z",
+      "side": 1,
+      "message": "gpumem.total would be more intuitive since this id is only for the total counters.",
+      "range": {
+        "startLine": 91,
+        "startChar": 55,
+        "endLine": 91,
+        "endChar": 61
+      },
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d2194b_0c951275",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-07-11T02:05:26Z",
+      "side": 1,
+      "message": "ditto: gpu_mem_total",
+      "range": {
+        "startLine": 1055,
+        "startChar": 50,
+        "endLine": 1055,
+        "endChar": 57
+      },
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84713fe4_1960bd2e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-07-11T02:05:26Z",
+      "side": 1,
+      "message": "What is the behavior here for pid \u003d\u003d 0 which is the global total? Or maybe add a line in the commit message for the global total case.",
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1daeef4a_4d4b7a63",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-07-11T02:05:26Z",
+      "side": 1,
+      "message": "I\u0027d suggest renaming this to gpu_mem_total_name_id_",
+      "range": {
+        "startLine": 148,
+        "startChar": 17,
+        "endLine": 148,
+        "endChar": 33
+      },
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef0af31_74936e71",
+        "filename": "test/synth_common.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-07-11T02:05:26Z",
+      "side": 1,
+      "message": "nit: add a whitespace",
+      "range": {
+        "startLine": 397,
+        "startChar": 40,
+        "endLine": 397,
+        "endChar": 41
+      },
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
