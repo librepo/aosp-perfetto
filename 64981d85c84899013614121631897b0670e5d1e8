@@ -346,6 +346,30 @@
     },
     {
       "key": {
+        "uuid": "530c68b4_51bbd7ac",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/memory_allocator_dump_guid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-11T00:16:54Z",
+      "side": 1,
+      "message": "yes sorry. I was also suggesting to remove the uses of this function from that file too. CreateDump() functions need not exist because they are not const methods.",
+      "parentUuid": "418a9e05_e87008bc",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5894ddd_a89c3104",
         "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_allocator_dump.h",
         "patchSetId": 1
@@ -425,6 +449,30 @@
       "revId": "64981d85c84899013614121631897b0670e5d1e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b26bbd04_48390677",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_allocator_dump.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-11T00:16:54Z",
+      "side": 1,
+      "message": "Fine with keeping trivial getters and setters. my idea was being able to remove all the logic from these classes.",
+      "parentUuid": "5622620f_e77e9a76",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "64981d85c84899013614121631897b0670e5d1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
