@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "b5baf5c6_e702c5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-13T11:15:35Z",
+      "side": 1,
+      "message": "LGTM other than a small thing.",
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "962edf13_e3fbae66",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 1
@@ -76,6 +93,24 @@
       "writtenOn": "2020-07-11T02:05:26Z",
       "side": 1,
       "message": "What is the behavior here for pid \u003d\u003d 0 which is the global total? Or maybe add a line in the commit message for the global total case.",
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241bebab_d4252309",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-13T11:15:35Z",
+      "side": 1,
+      "message": "If pid \u003d\u003d 0 is possible, you need to acccount for that case separately and make it a global counter track.",
+      "parentUuid": "84713fe4_1960bd2e",
       "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
