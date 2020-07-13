@@ -34,6 +34,24 @@
       "revId": "64fecd74b98f384d25493a5c7b43ec6b7eccd4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b56943b_9058b34e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-13T03:23:12Z",
+      "side": 1,
+      "message": "OK, makes sense - I have made some changes in order to keep the similar three-pass structure, but to be able to add extensions defined inside messages, PTAL.",
+      "parentUuid": "03534137_25c21ea6",
+      "revId": "64fecd74b98f384d25493a5c7b43ec6b7eccd4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
