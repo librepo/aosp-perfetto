@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff397bda_65aad94f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-13T10:42:05Z",
+      "side": 1,
+      "message": "Nice, having the extensions work just like regular fields makes sense to me!\nI\u0027ll leave the descriptor.h/cc changes for Lalit to review 😊",
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7806135f_fc255425",
+        "filename": "protos/perfetto/trace/extension_descriptor.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-13T10:42:05Z",
+      "side": 1,
+      "message": "do we still want this to be repeated?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d1a2dd_7ff3d56d",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-13T10:42:05Z",
+      "side": 1,
+      "message": "If we update this to also support primitive/repeated messages, can we simplify the handling of extensions here? e.g.\n\n  for (protozero::Field f \u003d ..) {\n    auto field_idx \u003d descriptor.FindFieldIdxByTag(f.id());\n    if (!field_dx) {\n      continue;  // Unknown field, maybe from an unknown extension.\n    }\n    auto field \u003d descriptor.fields()[*field_idx];\n    if (!field.is_extension() \u0026\u0026\n        std::find(fields.begin(), fields.end(), f.id()) \u003d\u003d fields.end()) {\n      continue;  // Not whitelisted and not an extension field.\n    }\n  \n    // Intern the field.\n    ..\n  }",
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1344ed87_75e9d97d",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-13T10:42:05Z",
+      "side": 1,
+      "message": "nit (preexisting): we should update this to mention that extension fields are also parsed",
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880c6497_3f74e9ad",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-13T10:42:05Z",
+      "side": 1,
+      "message": "nit: no need for {}",
+      "range": {
+        "startLine": 194,
+        "startChar": 22,
+        "endLine": 194,
+        "endChar": 23
+      },
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
