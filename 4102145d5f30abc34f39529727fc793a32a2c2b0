@@ -96,6 +96,29 @@
       "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fcdada_691cb513",
+        "filename": "src/trace_processor/util/descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-13T10:45:38Z",
+      "side": 1,
+      "message": "nit: prefer \"using\" over \"typedef\" 😊",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
