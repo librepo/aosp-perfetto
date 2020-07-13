@@ -117,6 +117,24 @@
     },
     {
       "key": {
+        "uuid": "407930ea_24fd7538",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-07-13T19:27:45Z",
+      "side": 1,
+      "message": "Right now, pid \u003d\u003d 0 is being treated as a normal process and the counters show up fine. I\u0027m doing the special treatment of showing pid \u003d\u003d 0 as a global counter track in AGI.\nThere is however, the chance of hitting this bug https://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/common/event_tracker.cc;l\u003d110\nI have not seen this getting hit while tracing the ftrace events so far, but when the initial counters producer is also enabled,\nSo, to address all these things, the best way would be to create a separate counter table for the global counter values and just use that table when we see a pid \u003d\u003d 0 here. This also means that we are not treating the global value as a process counter but that is indeed the case here.",
+      "parentUuid": "241bebab_d4252309",
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1daeef4a_4d4b7a63",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
         "patchSetId": 1
