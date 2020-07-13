@@ -16,6 +16,23 @@
       "revId": "e39d3473c06ef496f83a933042c04721ed59184a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "599cbcca_2dfe9ca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-13T09:26:00Z",
+      "side": 1,
+      "message": "lgtm (FWIW, I often locally ignore IDE files that are very specific to my own setup by adding them to .git/info/exclude instead. I guess ccls is used by a number of us now, so this should be fine 😊)",
+      "revId": "e39d3473c06ef496f83a933042c04721ed59184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
