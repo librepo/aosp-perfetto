@@ -153,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "1fe4ce93_534e5ed4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-13T20:08:56Z",
+      "side": 1,
+      "message": "Using pid\u003d\u003d0 as a normal process is going to lead to some subtle breakages in trace processor as we assume pid\u003d\u003d0 is the idle process is the idle process. You should just use TrackTracker::InternGlobalCounterTrack and then at the SQL level you can get these sort of tracks using\nSELECT * FROM counter_track where type \u003d \u0027counter_track\u0027",
+      "parentUuid": "fa51e984_2c7a40cc",
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1daeef4a_4d4b7a63",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
         "patchSetId": 1
