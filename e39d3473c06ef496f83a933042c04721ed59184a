@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d875075c_51f67198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-13T06:25:58Z",
+      "side": 1,
+      "message": "Added to .gitignore instead per chat discussion",
+      "revId": "e39d3473c06ef496f83a933042c04721ed59184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
