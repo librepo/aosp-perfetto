@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6f18a2d_5ad72b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-13T05:39:38Z",
+      "side": 1,
+      "message": "Not sure about whether to check it in or add its name .gitignore, WDYT?",
+      "revId": "ea1688022f321d0c61d5c8cd6de3ab7a2bb761aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
