@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3108c7f_51c6441c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-13T19:40:57Z",
+      "side": 1,
+      "message": "LMK if there is someone else I should be adding for review... don\u0027t really spend any time over here in AOSP. Motivation for this patch is to remove deprecated usages of JsonCpp, which I am a maintainer and Chromium OWNER of.",
+      "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
