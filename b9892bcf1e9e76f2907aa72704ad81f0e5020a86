@@ -171,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "160597a7_93792ac8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-07-13T20:20:50Z",
+      "side": 1,
+      "message": "This makes sense to me. `gpu_mem.pid() \u003d\u003d 0` case shouldn\u0027t get utid/upid stuff involved thus not affected by that bug.\n\nHi Adi, could you update accordingly? see `ParseIonStat` above as an example.",
+      "parentUuid": "1fe4ce93_534e5ed4",
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1daeef4a_4d4b7a63",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
         "patchSetId": 1
