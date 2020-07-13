@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "82e0fc25_7cf7f8a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-13T10:58:22Z",
+      "side": 1,
+      "message": "The parsing code looks great! A lot nicer than the previous approach :) LGTM % Eric\u0027s comments.",
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7806135f_fc255425",
         "filename": "protos/perfetto/trace/extension_descriptor.proto",
         "patchSetId": 6
@@ -30,6 +47,30 @@
       "writtenOn": "2020-07-13T10:42:05Z",
       "side": 1,
       "message": "do we still want this to be repeated?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d868fdae_b2c61600",
+        "filename": "protos/perfetto/trace/extension_descriptor.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-13T10:58:22Z",
+      "side": 1,
+      "message": "We probably just want an optional if you\u0027re including the whole set.",
+      "parentUuid": "7806135f_fc255425",
       "range": {
         "startLine": 28,
         "startChar": 2,
