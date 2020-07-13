@@ -16,6 +16,24 @@
       "revId": "230b955a41ef672548bbb6390fcfaa80a06bbc79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2cf9e9b_e50caf4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-13T12:02:31Z",
+      "side": 1,
+      "message": "Thanks for the review.",
+      "parentUuid": "8343f9f2_ba642b59",
+      "revId": "230b955a41ef672548bbb6390fcfaa80a06bbc79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
