@@ -135,6 +135,24 @@
     },
     {
       "key": {
+        "uuid": "fa51e984_2c7a40cc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-07-13T19:29:29Z",
+      "side": 1,
+      "message": "Edit:\nI have not seen this getting hit while tracing the ftrace events so far, but when the initial counters producer is also enabled, one of the process\u0027s counter values get wrongly mapped to pid 0 because of the bug in the link. This is going to be problematic even if we move the global counter to a separate table.",
+      "parentUuid": "407930ea_24fd7538",
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1daeef4a_4d4b7a63",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
         "patchSetId": 1
