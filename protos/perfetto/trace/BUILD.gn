@@ -112,6 +112,10 @@ if (perfetto_build_standalone) {
     generate_descriptor = "trace.descriptor"
     sources = [ "perfetto_trace.proto" ]
   }
+  perfetto_proto_library("descriptor_debug") {
+    proto_generators = [ "debug_descriptor" ]
+    sources = [ "perfetto_trace.proto" ]
+  }
 }
 
 # This target exports perfetto trace protos allowing both host and device

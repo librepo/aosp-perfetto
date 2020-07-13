@@ -36,3 +36,14 @@ perfetto_host_executable("cppgen_plugin") {
     "../../../src/base",
   ]
 }
+
+# A simple plugin to print out the descriptor structure as protoc sees it.
+# Useful for development of other protoc plugins implemented in Perfetto.
+perfetto_host_executable("debug_plugin") {
+  sources = [ "debug_plugin.cc" ]
+  deps = [
+    "../../../gn:default_deps",
+    "../../../gn:protoc_lib",
+    "../../../src/base",
+  ]
+}
