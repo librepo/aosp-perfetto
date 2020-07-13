@@ -188,9 +188,12 @@ util::Status ProtoTraceTokenizer::ParseExtensionDescriptor(
   protos::pbzero::ExtensionDescriptor::Decoder decoder(descriptor.data,
                                                        descriptor.size);
 
-  for (auto extension = decoder.extension_file(); extension; extension++) {
-    context_->proto_to_args_table_->AddExtensionFileDescriptor(
+  for (auto extension = decoder.extension_set(); extension; extension++) {
+    auto result = context_->proto_to_args_table_->AddProtoFileDescriptor(
         extension->data(), extension->size());
+    if (!result.ok()) {
+      return result;
+    }
   }
 
   return util::OkStatus();
