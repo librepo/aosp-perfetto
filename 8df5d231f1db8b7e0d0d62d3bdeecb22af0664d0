@@ -339,6 +339,30 @@
       "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b1a3b65_15433078",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-13T09:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecdd0fb1_b4014e79",
+      "range": {
+        "startLine": 89,
+        "startChar": 42,
+        "endLine": 89,
+        "endChar": 55
+      },
+      "revId": "8df5d231f1db8b7e0d0d62d3bdeecb22af0664d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
