@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "827a4530_984e4fac",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-14T12:32:34Z",
+      "side": 1,
+      "message": "nit: maybe move this into the is_allowed definition, so we avoid the std::find() for extension fields entirely",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "667416e9822e20878c11222de7ac69445ed1dc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460d8e03_1acd8eb9",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-14T12:32:34Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 12
+      },
+      "revId": "667416e9822e20878c11222de7ac69445ed1dc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
