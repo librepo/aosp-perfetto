@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98b81852_5ec6ecab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:07:32Z",
+      "side": 1,
+      "message": "A few comments.",
+      "revId": "21b29e664ea7c5e84e1f37bf5a37f41eb806d2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f56d251_3700b276",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:07:32Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better to just substring the line to get the line number than relying on this null term hack?",
+      "range": {
+        "startLine": 269,
+        "startChar": 39,
+        "endLine": 270,
+        "endChar": 23
+      },
+      "revId": "21b29e664ea7c5e84e1f37bf5a37f41eb806d2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b1189e_2fd932e7",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:07:32Z",
+      "side": 1,
+      "message": "We have string parsing functions in base because all of the std functions have issues we want to avoid.",
+      "range": {
+        "startLine": 273,
+        "startChar": 24,
+        "endLine": 273,
+        "endChar": 31
+      },
+      "revId": "21b29e664ea7c5e84e1f37bf5a37f41eb806d2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec0e06b_e750c7ee",
+        "filename": "src/profiling/symbolizer/local_symbolizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:07:32Z",
+      "side": 1,
+      "message": "If we\u0027re making this publicly visible, I\u0027d choose a sliightly more descriptive name than ParseLine + add a comment that this is only visible for testing.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 76
+      },
+      "revId": "21b29e664ea7c5e84e1f37bf5a37f41eb806d2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
