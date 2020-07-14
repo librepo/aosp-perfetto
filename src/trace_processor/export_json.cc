@@ -25,6 +25,7 @@
 #include <cstring>
 #include <deque>
 #include <limits>
+#include <memory>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/string_splitter.h"
@@ -439,9 +440,13 @@ class JsonExporter {
       if ((!label_filter_ || label_filter_("traceEvents")) &&
           !user_trace_data_.empty()) {
         user_trace_data_ += "]";
-        Json::Reader reader;
+
+        Json::CharReaderBuilder b;
+        auto reader = std::unique_ptr<Json::CharReader>(b.newCharReader());
         Json::Value result;
-        if (reader.parse(user_trace_data_, result)) {
+        if (reader->parse(user_trace_data_.data(),
+                          user_trace_data_.data() + user_trace_data_.length(),
+                          &result, nullptr)) {
           for (const auto& event : result) {
             WriteCommonEvent(event);
           }
@@ -569,9 +574,12 @@ class JsonExporter {
         case Variadic::kBool:
           return variadic.bool_value;
         case Variadic::kJson:
-          Json::Reader reader;
+          Json::CharReaderBuilder b;
+          auto reader = std::unique_ptr<Json::CharReader>(b.newCharReader());
+
           Json::Value result;
-          reader.parse(GetNonNullString(storage_, variadic.json_value), result);
+          std::string v = GetNonNullString(storage_, variadic.json_value);
+          reader->parse(v.data(), v.data() + v.length(), &result, nullptr);
           return result;
       }
       PERFETTO_FATAL("Not reached");  // For gcc.
