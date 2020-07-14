@@ -348,7 +348,7 @@ void HeapprofdProducer::OnTracingSetup() {}
 
 void HeapprofdProducer::SetupDataSource(DataSourceInstanceID id,
                                         const DataSourceConfig& ds_config) {
-  PERFETTO_DLOG("Setting up data source.");
+  PERFETTO_LOG("Setting up data source.");
   if (mode_ == HeapprofdMode::kChild && ds_config.enable_extra_guardrails()) {
     PERFETTO_ELOG("enable_extra_guardrails is not supported on user.");
     return;
@@ -1064,6 +1064,14 @@ void HeapprofdProducer::HandleFreeRecord(FreeRecord free_rec) {
   heap_tracker.RecordFree(entry.addr, entry.sequence_number, 0);
 }
 
+void HeapprofdProducer::Finalize() {
+  if (data_sources_.empty()) {
+    PERFETTO_LOG("Terminating heapprofd.");
+    TerminateProcess(0);
+  }
+  PERFETTO_LOG("Finalizing heapprofd.");
+  is_oneshot_ = true;
+}
 bool HeapprofdProducer::MaybeFinishDataSource(DataSource* ds) {
   if (!ds->process_states.empty() || !ds->rejected_pids.empty() ||
       !ds->shutting_down) {

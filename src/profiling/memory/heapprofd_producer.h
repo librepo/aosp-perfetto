@@ -173,6 +173,8 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   // Specific to mode_ == kChild
   void AdoptSocket(base::ScopedFile fd);
 
+  void Finalize();
+
  private:
   // State of the connection to tracing service (traced).
   enum State {
@@ -281,7 +283,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   // TODO(fmayer): Refactor to make this boolean unnecessary.
   // Whether to terminate this producer after the first data-source has
   // finished.
-  const bool is_oneshot_;
+  bool is_oneshot_;
 
   // State of connection to the tracing service.
   State state_ = kNotStarted;
