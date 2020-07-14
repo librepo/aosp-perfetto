@@ -223,6 +223,10 @@ __attribute__((visibility("default"))) uint32_t heapprofd_register_heap(
   if (next_id >= perfetto::base::ArraySize(g_heaps)) {
     return 0;
   }
+
+  if (next_id == kMinHeapId)
+    perfetto::profiling::EnableHeapprofd();
+
   HeapprofdHeapInfoInternal& heap = GetHeap(next_id);
   memcpy(&heap.info, info, n);
   heap.ready.store(true, std::memory_order_release);
