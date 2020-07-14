@@ -77,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "22351d2b_f951130c",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T15:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e8a27d_6fd57e4f",
+      "range": {
+        "startLine": 86,
+        "startChar": 29,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf5313ea_964da5bf",
         "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
         "patchSetId": 1
@@ -94,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "0bce6d5a_2c91f5ec",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T15:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf5313ea_964da5bf",
+      "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68cf9081_f87eef01",
         "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
         "patchSetId": 1
@@ -108,6 +150,24 @@
       "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34212d3f_158b6d09",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T15:09:57Z",
+      "side": 1,
+      "message": "Estimate is just for cost estimation for SQLite. It\u0027s more for the cost estimation code to get a sense of the magnitude of the number of rows - I think the sched count is good enough because computing wakeup would be slow here (and this may be called many times).",
+      "parentUuid": "68cf9081_f87eef01",
+      "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
