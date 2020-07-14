@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "c794d7a6_a6b4893e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T19:35:38Z",
+      "side": 1,
+      "message": "Looks like there\u0027s a couple of compile errors at:\nhttps://ci.perfetto.dev/#!/logs/20200714190035--cls-1361245-4--linux-clang-x86_64-bazel\nand\nhttps://ci.perfetto.dev/#!/logs/20200714190035--cls-1361245-4--linux-gcc7-x86_64-release\n\nThe Bazel one should just be a matter of updating the list of files in bazel/jsoncpp.BUILD. The GCC one may require some code changes because it\u0027s complaining about some deprecated classes still in use.",
+      "revId": "047f701a01ec7fed447faeb33474be24e259e409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28ea5fed_131d9889",
         "filename": "tools/install-build-deps",
         "patchSetId": 4
