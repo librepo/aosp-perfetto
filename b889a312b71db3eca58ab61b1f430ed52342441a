@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcbf51b1_80f3fafd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T17:03:31Z",
+      "side": 1,
+      "message": "The diff ended up being huge but most are just renames - the important changes are the introduciton of the new index and include_index files + the change to the diff testing script. Everything else is a straight rename.\n\nPTAL thanks!",
+      "revId": "b889a312b71db3eca58ab61b1f430ed52342441a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
