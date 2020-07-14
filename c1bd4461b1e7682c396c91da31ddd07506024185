@@ -16,6 +16,80 @@
       "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c1ba0c4_2c5a99cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-14T14:34:35Z",
+      "side": 1,
+      "message": "+2 after small fixes. This significantly increases load time, such a better user experience :)",
+      "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5e8a27d_6fd57e4f",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-14T14:34:35Z",
+      "side": 1,
+      "message": "sched_wakeup",
+      "range": {
+        "startLine": 86,
+        "startChar": 29,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5313ea_964da5bf",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-14T14:34:35Z",
+      "side": 1,
+      "message": "Consider interning once and storing stringid?",
+      "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68cf9081_f87eef01",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-14T14:34:35Z",
+      "side": 1,
+      "message": "I don\u0027t know what the estimate is used for but do you also need to count the wakeups?",
+      "revId": "c1bd4461b1e7682c396c91da31ddd07506024185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
