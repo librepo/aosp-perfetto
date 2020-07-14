@@ -67,6 +67,24 @@
       "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d4f05e1_76453322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-14T18:36:17Z",
+      "side": 1,
+      "message": "I pulled version 1.7.6 down using the tool and it fails due to an issue with exceptions disabled... when its built with G3 does it enable exceptions or have an overriden json_value.cpp? In Chrome, we used to do the latter to get around this exception issue. I released 1.9.1 upstream to resolve this issue.\n\nThe error I\u0027m seeing should 100% repro even without these code changes:\n\n../../buildtools/jsoncpp/src/lib_json/json_value.cpp:210:3: error: cannot use \u0027throw\u0027 with exceptions disabled\n  throw RuntimeError(msg);\n  ^\n../../buildtools/jsoncpp/src/lib_json/json_value.cpp:214:3: error: cannot use \u0027throw\u0027 with exceptions disabled\n  throw LogicError(msg);\n  ^\n\nUpdated the bazel DEPS.",
+      "parentUuid": "bbe71668_31204c96",
+      "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

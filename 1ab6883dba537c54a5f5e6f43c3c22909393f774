@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "272aeb4a_23614bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-14T18:36:17Z",
+      "side": 1,
+      "message": "Fixed the build issue, updated the bazel dependencies, and did some minor cleanup to the install-build-deps script, which has some bad practices in it.",
+      "revId": "1ab6883dba537c54a5f5e6f43c3c22909393f774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
