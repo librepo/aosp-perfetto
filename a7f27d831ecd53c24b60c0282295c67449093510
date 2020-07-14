@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94eaf1d5_8bc929a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-14T15:13:04Z",
+      "side": 1,
+      "message": "Since we are deploying staging more often it seems easier this way.",
+      "revId": "a7f27d831ecd53c24b60c0282295c67449093510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
