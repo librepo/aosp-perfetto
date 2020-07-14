@@ -38,7 +38,7 @@ SOURCE_TARGET = {
     'protos/perfetto/metrics/custom_options.proto':
         'src/trace_processor/metrics/custom_options.descriptor.h',
   'protos/perfetto/trace_processor/trace_processor.proto':
-        'src/trace_processor/python/trace_processor/trace_processor.descriptor',
+        'src/trace_processor/python/utils/trace_processor.descriptor',
 }
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
