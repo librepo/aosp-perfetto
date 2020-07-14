@@ -16,6 +16,23 @@
       "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19c4ddc3_0f3fe83d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:38:13Z",
+      "side": 1,
+      "message": "+Eric and Mikhail who maintain the JSON exporter codepath.",
+      "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
