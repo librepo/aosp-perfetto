@@ -33,6 +33,23 @@
       "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe71668_31204c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:45:04Z",
+      "side": 1,
+      "message": "Just checked - G3 seems to have the usage of the classes you\u0027re adding here so that\u0027s good. It is however a few versions behind the standalone version (G3 is on 1.7.6) so just want to confirm that version should also be OK?\n\nHowever, our standalone Bazel build will probably break with this change because we also need an update of bazel/deps.bzl with the Git SHA of the version you\u0027re pointing to.\n\nThe version of jsoncpp in the Android tree is also 1.0.0 but thankfully we don\u0027t build against that so we should be good there.",
+      "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
