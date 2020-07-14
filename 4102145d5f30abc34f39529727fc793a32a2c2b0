@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "eafb2642_be4c6daf",
+        "filename": "protos/perfetto/trace/extension_descriptor.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-14T09:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d868fdae_b2c61600",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54d1a2dd_7ff3d56d",
         "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
         "patchSetId": 6
@@ -100,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "32592ca7_23fac9a7",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-14T09:08:37Z",
+      "side": 1,
+      "message": "It looks like this is actually possible with minimal changes - InternFieldIntoArgsTable can do the same job as InternProtoIntoArgsTable does. I\u0027ve done the change.\n\nAfter this, InternProtoIntoArgsTable is only used in unit tests, but changing these in order to use the new function is a bit tricky, so I\u0027d clean that up in a separate follow-up CL.",
+      "parentUuid": "54d1a2dd_7ff3d56d",
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1344ed87_75e9d97d",
         "filename": "src/trace_processor/importers/proto/args_table_utils.h",
         "patchSetId": 6
@@ -114,6 +156,24 @@
       "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10704572_5ca9fa9c",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-14T09:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1344ed87_75e9d97d",
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "cad4c4c5_30d938d7",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-14T09:08:37Z",
+      "side": 1,
+      "message": "Changed to use RETURN_IF_ERROR instead",
+      "parentUuid": "880c6497_3f74e9ad",
+      "range": {
+        "startLine": 194,
+        "startChar": 22,
+        "endLine": 194,
+        "endChar": 23
+      },
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83fcdada_691cb513",
         "filename": "src/trace_processor/util/descriptors.h",
         "patchSetId": 6
@@ -160,6 +244,30 @@
       "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb1ffdb_ebf41afb",
+        "filename": "src/trace_processor/util/descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-14T09:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83fcdada_691cb513",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "4102145d5f30abc34f39529727fc793a32a2c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
