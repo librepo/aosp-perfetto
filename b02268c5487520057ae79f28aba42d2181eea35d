@@ -16,6 +16,23 @@
       "revId": "b02268c5487520057ae79f28aba42d2181eea35d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "909628ce_d869da22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-14T23:59:51Z",
+      "side": 1,
+      "message": "Thanks for the quick fix! ",
+      "revId": "b02268c5487520057ae79f28aba42d2181eea35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
