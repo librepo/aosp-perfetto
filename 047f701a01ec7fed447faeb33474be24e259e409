@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66ec5e36_1c60d41b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-14T18:50:49Z",
+      "side": 1,
+      "message": "updated to use namedtuple.",
+      "revId": "047f701a01ec7fed447faeb33474be24e259e409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28ea5fed_131d9889",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-14T18:50:49Z",
+      "side": 1,
+      "message": "This file already imports namedtuple but doesn\u0027t use it. This change improves readability elsewhere and helps document assumptions about these tuples in usage.",
+      "revId": "047f701a01ec7fed447faeb33474be24e259e409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6836d7d_904dba8a",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-14T18:50:49Z",
+      "side": 1,
+      "message": "This is a pycodestyle recommended fix:\n\nhttps://www.flake8rules.com/rules/E713.html",
+      "revId": "047f701a01ec7fed447faeb33474be24e259e409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
