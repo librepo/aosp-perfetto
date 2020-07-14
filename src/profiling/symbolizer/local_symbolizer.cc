@@ -248,14 +248,17 @@ class ScopedMmap {
 };
 
 bool ParseLine(std::string line, std::string* file_name, uint32_t* line_no) {
-  base::StringSplitter sp(std::move(line), ':');
-  if (!sp.Next())
+  size_t col_pos = line.rfind(':');
+  if (col_pos == std::string::npos || col_pos == 0)
     return false;
-  *file_name = sp.cur_token();
-  if (!sp.Next())
+  size_t row_pos = line.rfind(':', col_pos - 1);
+  if (row_pos == std::string::npos || row_pos == 0)
     return false;
+  *file_name = line.substr(0, row_pos);
+  line[col_pos] = '\0';
+
   char* endptr;
-  auto parsed_line_no = strtoll(sp.cur_token(), &endptr, 10);
+  auto parsed_line_no = strtoll(&line[row_pos + 1], &endptr, 10);
   if (parsed_line_no >= 0)
     *line_no = static_cast<uint32_t>(parsed_line_no);
   return *endptr == '\0' && parsed_line_no >= 0;
