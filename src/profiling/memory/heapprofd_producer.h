@@ -117,7 +117,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
 
   HeapprofdProducer(HeapprofdMode mode,
                     base::TaskRunner* task_runner,
-                    bool is_oneshot);
+                    bool exit_when_done);
   ~HeapprofdProducer() override;
 
   // Producer Impl:
@@ -172,6 +172,8 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   // the on-connection callback.
   // Specific to mode_ == kChild
   void AdoptSocket(base::ScopedFile fd);
+
+  void Finalize();
 
  private:
   // State of the connection to tracing service (traced).
@@ -281,7 +283,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   // TODO(fmayer): Refactor to make this boolean unnecessary.
   // Whether to terminate this producer after the first data-source has
   // finished.
-  const bool is_oneshot_;
+  bool exit_when_done_;
 
   // State of connection to the tracing service.
   State state_ = kNotStarted;
