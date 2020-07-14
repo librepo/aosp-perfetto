@@ -22,6 +22,30 @@
       "revId": "50bb636f4aa61aa4ca1d715b43f6b7e8e09db84c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451279d0_293056f5",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-14T11:39:01Z",
+      "side": 1,
+      "message": "I think that might be a good idea, but I do not like interpreting an empty vector to mean \"allow all fields\", because in this case implementing \"only parse all extensions\" is going to be weird. I can replace vector reference with pointer, nullptr meaning \"parse all fields\", wdyt?",
+      "parentUuid": "25e643b5_f19350ea",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "50bb636f4aa61aa4ca1d715b43f6b7e8e09db84c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
