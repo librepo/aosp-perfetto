@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "366089da_d984835a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:25:49Z",
+      "side": 1,
+      "message": "One last thing and LGTM otherwise.",
+      "revId": "f66e981604fd13c648d5657c68aff14f9b514da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7256853_4b5cbc8f",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:25:49Z",
+      "side": 1,
+      "message": "nit: style guide suggests acronyms should only capitalise first letter",
+      "range": {
+        "startLine": 262,
+        "startChar": 5,
+        "endLine": 262,
+        "endChar": 28
+      },
+      "revId": "f66e981604fd13c648d5657c68aff14f9b514da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
