@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50759290_ee955b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-14T18:32:27Z",
+      "side": 1,
+      "message": "Here\u0027s a fix for the missing cpp bindings problem. The amalgamation ends up looking like this: https://android-review.googlesource.com/c/platform/external/perfetto/+/1362629",
+      "revId": "7386a428ff0ca8bee41a3997303d21f4b15e1867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
