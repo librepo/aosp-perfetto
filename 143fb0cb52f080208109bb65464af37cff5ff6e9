@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c87ea8_3675ab72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-14T09:22:16Z",
+      "side": 1,
+      "message": "Nice :) Extension parsing has become automagical 😄",
+      "revId": "143fb0cb52f080208109bb65464af37cff5ff6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaf82dba_a75df2b9",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-14T09:22:16Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 71,
+        "startChar": 47,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "143fb0cb52f080208109bb65464af37cff5ff6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3bdac4f_c8fc03ae",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-14T09:22:16Z",
+      "side": 1,
+      "message": "typo: standard (or: regular?)",
+      "range": {
+        "startLine": 71,
+        "startChar": 57,
+        "endLine": 71,
+        "endChar": 65
+      },
+      "revId": "143fb0cb52f080208109bb65464af37cff5ff6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
