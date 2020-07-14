@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # Copyright (C) 2020 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,7 +14,8 @@
 
 import argparse
 
-from trace_processor.http import TraceProcessorHttp
+from utils.http import TraceProcessorHttp
+from trace_processor import TraceProcessor
 
 
 def main():
@@ -27,17 +27,16 @@ def main():
       help="Address at which trace_processor is being run, e.g. 127.0.0.1:9001",
       required=True,
       type=str)
-  parser.add_argument(
-      "-f", "--file", help="Absolute path to trace", required=True, type=str)
+  parser.add_argument("-f", "--file", help="Absolute path to trace", type=str)
   args = parser.parse_args()
 
   # TODO(@aninditaghosh): Load trace into trace_processor_shell
 
   # Call functions on the loaded trace
-  tp = TraceProcessorHttp(args.address)
-  tp.notify_eof()
-  print(tp.execute_query('select name from slice limit 10'))
-  print(tp.status())
+  tp = TraceProcessor(args.address)
+  res_it = tp.query('select * from slice limit 10')
+  for row in res_it:
+    print(row.name)
 
 
 if __name__ == "__main__":
