@@ -83,23 +83,6 @@ util::Status ProtoToArgsTable::InternProtoFieldsIntoArgsTable(
   return util::OkStatus();
 }
 
-util::Status ProtoToArgsTable::InternProtoIntoArgsTable(
-    const protozero::ConstBytes& cb,
-    const std::string& type,
-    ArgsTracker::BoundInserter* inserter,
-    PacketSequenceStateGeneration* sequence_state,
-    const std::string& key_prefix) {
-  key_prefix_.assign(key_prefix);
-  flat_key_prefix_.assign(key_prefix);
-
-  ParsingOverrideState state{context_, sequence_state};
-  auto result = InternProtoIntoArgsTableInternal(cb, type, inserter, state);
-
-  key_prefix_.clear();
-  flat_key_prefix_.clear();
-  return result;
-}
-
 util::Status ProtoToArgsTable::InternFieldIntoArgsTable(
     const FieldDescriptor& field_descriptor,
     int repeated_field_number,
