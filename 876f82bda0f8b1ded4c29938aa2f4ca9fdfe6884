@@ -85,6 +85,24 @@
       "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e38f69d_d8013f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T19:00:24Z",
+      "side": 1,
+      "message": "G3 does a couple of things: there\u0027s a patch to disable some floating exceptions and also the JSON_USE_EXCEPTION is omitted.",
+      "parentUuid": "8d4f05e1_76453322",
+      "revId": "876f82bda0f8b1ded4c29938aa2f4ca9fdfe6884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
