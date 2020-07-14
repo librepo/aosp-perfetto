@@ -661,6 +661,12 @@ h3 {
                 font-size: 24px;
             }
         }
+        span.anch {
+            padding-top: 100ppx;
+        }
+        *:target .anch {
+            background-color: #ecba2a;
+        }
         *:hover .anchor {
             opacity: 1;
         }
@@ -682,9 +688,6 @@ h3 {
             }
             tr {
                 height: 20px;
-            }
-            tr:target {
-                background-color: #ecba2a;
             }
             thead {
                 text-align: left;
