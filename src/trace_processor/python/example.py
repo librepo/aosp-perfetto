@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # Copyright (C) 2020 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,28 +15,37 @@
 import argparse
 
 from trace_processor.http import TraceProcessorHttp
+from .trace_processor import TraceProcessor
 
 
 def main():
   # Parse arguments passed from command line
-  parser = argparse.ArgumentParser()
-  parser.add_argument(
-      "-a",
-      "--address",
-      help="Address at which trace_processor is being run, e.g. 127.0.0.1:9001",
-      required=True,
-      type=str)
-  parser.add_argument(
-      "-f", "--file", help="Absolute path to trace", required=True, type=str)
-  args = parser.parse_args()
+  # parser = argparse.ArgumentParser()
+  # parser.add_argument(
+  #     "-a",
+  #     "--address",
+  #     help="Address at which trace_processor is being run, e.g. 127.0.0.1:9001",
+  #     required=True,
+  #     type=str)
+  # parser.add_argument(
+  #     "-f", "--file", help="Absolute path to trace", required=True, type=str)
+  # args = parser.parse_args()
 
   # TODO(@aninditaghosh): Load trace into trace_processor_shell
 
   # Call functions on the loaded trace
-  tp = TraceProcessorHttp(args.address)
-  tp.notify_eof()
-  print(tp.execute_query('select name from slice limit 10'))
-  print(tp.status())
+  tp = TraceProcessor('127.0.0.1:9001')
+  res_it = tp.query('select * from slice limit 10')
+  for row in res_it:
+    print(row.name + '/t:/t' + row.dur)
+
+  # tp = TraceProcessorHttp('127.0.0.1:9001')
+  # result = tp.execute_query('select * from slice limit 10')
+  # print(result)
+  # print(result.batch)
+  # print(result.batch[0])
+  # for num, string in enumerate(result.batch[0].string_cells.split('\0')):
+  #   print(num, string)
 
 
 if __name__ == "__main__":
