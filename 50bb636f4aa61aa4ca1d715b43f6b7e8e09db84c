@@ -70,6 +70,30 @@
       "revId": "50bb636f4aa61aa4ca1d715b43f6b7e8e09db84c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a70deed_2b73115b",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-07-14T13:58:18Z",
+      "side": 1,
+      "message": "For history: discussed that pointer makes sense elsewhere.",
+      "parentUuid": "1f79f270_035f7f54",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "50bb636f4aa61aa4ca1d715b43f6b7e8e09db84c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
