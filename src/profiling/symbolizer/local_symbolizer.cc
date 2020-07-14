@@ -247,20 +247,6 @@ class ScopedMmap {
   void* ptr_;
 };
 
-bool ParseLine(std::string line, std::string* file_name, uint32_t* line_no) {
-  base::StringSplitter sp(std::move(line), ':');
-  if (!sp.Next())
-    return false;
-  *file_name = sp.cur_token();
-  if (!sp.Next())
-    return false;
-  char* endptr;
-  auto parsed_line_no = strtoll(sp.cur_token(), &endptr, 10);
-  if (parsed_line_no >= 0)
-    *line_no = static_cast<uint32_t>(parsed_line_no);
-  return *endptr == '\0' && parsed_line_no >= 0;
-}
-
 std::string SplitBuildID(const std::string& hex_build_id) {
   if (hex_build_id.size() < 3) {
     PERFETTO_DFATAL_OR_ELOG("Invalid build-id (< 3 char) %s",
@@ -272,6 +258,23 @@ std::string SplitBuildID(const std::string& hex_build_id) {
 }
 
 }  // namespace
+
+bool ParseLine(std::string line, std::string* file_name, uint32_t* line_no) {
+  size_t col_pos = line.rfind(':');
+  if (col_pos == std::string::npos || col_pos == 0)
+    return false;
+  size_t row_pos = line.rfind(':', col_pos - 1);
+  if (row_pos == std::string::npos || row_pos == 0)
+    return false;
+  *file_name = line.substr(0, row_pos);
+  line[col_pos] = '\0';
+
+  char* endptr;
+  auto parsed_line_no = strtoll(&line[row_pos + 1], &endptr, 10);
+  if (parsed_line_no >= 0)
+    *line_no = static_cast<uint32_t>(parsed_line_no);
+  return *endptr == '\0' && parsed_line_no >= 0;
+}
 
 base::Optional<std::string> LocalBinaryFinder::FindBinary(
     const std::string& abspath,
