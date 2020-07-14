@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "c045b0db_4a9d1878",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-14T11:20:49Z",
+      "side": 1,
+      "message": "Done. Even though I disagree with classifying this as a \"hack\".",
+      "parentUuid": "2f56d251_3700b276",
+      "range": {
+        "startLine": 269,
+        "startChar": 39,
+        "endLine": 270,
+        "endChar": 23
+      },
+      "revId": "21b29e664ea7c5e84e1f37bf5a37f41eb806d2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60b1189e_2fd932e7",
         "filename": "src/profiling/symbolizer/local_symbolizer.cc",
         "patchSetId": 3
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "939a97fc_db84c71b",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-14T11:20:49Z",
+      "side": 1,
+      "message": "I can use the CStringToUInt64, but it expands to the same thing that we have here. So it\u0027s readability rather than avoiding issues.",
+      "parentUuid": "60b1189e_2fd932e7",
+      "range": {
+        "startLine": 273,
+        "startChar": 24,
+        "endLine": 273,
+        "endChar": 31
+      },
+      "revId": "21b29e664ea7c5e84e1f37bf5a37f41eb806d2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fec0e06b_e750c7ee",
         "filename": "src/profiling/symbolizer/local_symbolizer.h",
         "patchSetId": 3
@@ -85,6 +133,30 @@
       "revId": "21b29e664ea7c5e84e1f37bf5a37f41eb806d2b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a325a453_923caf8f",
+        "filename": "src/profiling/symbolizer/local_symbolizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-14T11:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec0e06b_e750c7ee",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 76
+      },
+      "revId": "21b29e664ea7c5e84e1f37bf5a37f41eb806d2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
