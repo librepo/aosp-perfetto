@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "ff49deff_700c3455",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-07-14T01:36:12Z",
+      "side": 1,
+      "message": "this lgtm. For the text in the UI, yes, GPU Memory under that proc track would be intuitive enough for total, but I prefer being explicit for the storage id here.",
+      "parentUuid": "8ffd9b9d_7f62615e",
+      "range": {
+        "startLine": 91,
+        "startChar": 55,
+        "endLine": 91,
+        "endChar": 61
+      },
+      "revId": "b9892bcf1e9e76f2907aa72704ad81f0e5020a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8d2194b_0c951275",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 1
