@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "324092bf_6bf17788",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-14T20:28:38Z",
+      "side": 1,
+      "message": "Lalit: Did you mean to return result here? I was reading some code and came across this line, and was confused by it.",
+      "revId": "fdd70eae32678d702c5be6d5de646de8b1f96fcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
