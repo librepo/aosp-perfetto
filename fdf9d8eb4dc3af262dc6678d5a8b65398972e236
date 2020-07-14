@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12de1c35_39e8ca2e",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-14T11:09:33Z",
+      "side": 1,
+      "message": "nit: at this point, you could just return the value here - maybe leave this for a cleanup in the enxt CL given this is passed all the CIs.",
+      "range": {
+        "startLine": 192,
+        "startChar": 43,
+        "endLine": 194,
+        "endChar": 39
+      },
+      "revId": "fdf9d8eb4dc3af262dc6678d5a8b65398972e236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
