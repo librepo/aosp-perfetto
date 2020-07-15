@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "269cd69a_fb0837d2",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-15T19:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90bbe05d_a1f846b6",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 10
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "287e23a4_2bab0097",
         "filename": "src/trace_processor/python/trace_processor/api.py",
         "patchSetId": 19
@@ -62,6 +86,30 @@
       "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "502246ed_fdb64eb1",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-15T19:11:42Z",
+      "side": 1,
+      "message": "As the variables are static, I need to use self to access them otherwise the program thinks the variables haven\u0027t been defined within the scope of the function.",
+      "parentUuid": "287e23a4_2bab0097",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "353a26b3_0f8573a0",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-15T19:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c87e9b1e_f25f2fe0",
+      "range": {
+        "startLine": 59,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0c79c34_616cc0e2",
         "filename": "src/trace_processor/python/trace_processor/api.py",
         "patchSetId": 19
@@ -108,6 +180,30 @@
       "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e68cf06d_363073d7",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-15T19:11:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0c79c34_616cc0e2",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
