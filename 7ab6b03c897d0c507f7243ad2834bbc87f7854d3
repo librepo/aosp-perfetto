@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "746c7e23_5f592b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1730345
+      },
+      "writtenOn": "2020-07-15T19:30:03Z",
+      "side": 1,
+      "message": "Confirmed that fixes the protos::gen::ProcessDescriptor issue that I ran into.",
+      "revId": "7ab6b03c897d0c507f7243ad2834bbc87f7854d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
