@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fd9c45b_d684f5cb",
+        "filename": "heapprofd_client_api.map.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T15:24:30Z",
+      "side": 1,
+      "message": "Would it make sense to place this in the heapprofid folder than polluting the global namespace?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 9
+      },
+      "revId": "60589958ce55e7cf1a51a3c0fac2b7d487568e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
