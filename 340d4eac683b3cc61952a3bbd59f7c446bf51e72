@@ -16,6 +16,75 @@
       "revId": "340d4eac683b3cc61952a3bbd59f7c446bf51e72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "532959d7_8bf61b26",
+        "filename": "tools/serialize_test_trace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-15T08:40:18Z",
+      "side": 1,
+      "message": "and not args.descriptor?",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "340d4eac683b3cc61952a3bbd59f7c446bf51e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a60e035_fe8f3939",
+        "filename": "tools/serialize_test_trace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-15T08:40:18Z",
+      "side": 1,
+      "message": "and not args.out?",
+      "range": {
+        "startLine": 42,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "340d4eac683b3cc61952a3bbd59f7c446bf51e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6300743_6922fa39",
+        "filename": "tools/serialize_test_trace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-15T08:40:18Z",
+      "side": 1,
+      "message": "nit: Either .. or? \"Exactly one\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "340d4eac683b3cc61952a3bbd59f7c446bf51e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
