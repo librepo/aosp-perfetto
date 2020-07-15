@@ -43,6 +43,14 @@ class SliceTracker {
       StringId name,
       SetArgsCallback args_callback = SetArgsCallback());
 
+  // Unnestable slices are slices which do not have any concept of nesting so
+  // starting a new slice when a slice already exists leads to no new slice
+  // being added. The number of times a begin event is seen is tracked as well
+  // as the latest time we saw a begin event. For legacy Android use only. See
+  // the comment in SystraceParser::ParseSystracePoint for information on why
+  // this method exists.
+  void BeginLegacyUnnestable(tables::SliceTable::Row row);
+
   void BeginGpu(tables::GpuSliceTable::Row row,
                 SetArgsCallback args_callback = SetArgsCallback());
 
@@ -95,7 +103,19 @@ class SliceTracker {
   void FlushPendingSlices();
 
  private:
-  using SlicesStack = std::vector<std::pair<uint32_t /* row */, ArgsTracker>>;
+  struct SliceInfo {
+    SliceInfo(uint32_t r, TraceProcessorContext* ctx)
+        : row(r), args_tracker(ctx) {}
+
+    uint32_t row = 0;
+    ArgsTracker args_tracker;
+
+    // These field is only valid for legacy unnestable slices.
+    uint32_t legacy_unnestable_begin_count = 0;
+    int64_t legacy_unnestable_last_begin_ts = 0;
+  };
+
+  using SlicesStack = std::vector<SliceInfo>;
   using StackMap = std::unordered_map<TrackId, SlicesStack>;
 
   base::Optional<uint32_t> StartSlice(int64_t timestamp,
@@ -120,6 +140,9 @@ class SliceTracker {
   // Timestamp of the previous event. Used to discard events arriving out
   // of order.
   int64_t prev_timestamp_ = 0;
+
+  const StringId legacy_unnestable_begin_count_string_id_;
+  const StringId legacy_unnestable_last_begin_ts_string_id_;
 
   TraceProcessorContext* const context_;
   StackMap stacks_;
