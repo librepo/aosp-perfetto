@@ -16,6 +16,23 @@
       "revId": "6b95558cb914ab82a664d3bdd3e7d839884e18f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1181c2a_13b538fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-15T13:48:04Z",
+      "side": 1,
+      "message": "LGTM, assuming you\u0027ve tried it out !",
+      "revId": "6b95558cb914ab82a664d3bdd3e7d839884e18f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
