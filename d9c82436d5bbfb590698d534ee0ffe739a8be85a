@@ -16,6 +16,69 @@
       "revId": "d9c82436d5bbfb590698d534ee0ffe739a8be85a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae71c8fd_ed916edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-15T09:30:32Z",
+      "side": 1,
+      "message": "Thanks a lot for the update it all looks good but can we avoid c++ streams unless there is no alternative? See comment below",
+      "revId": "d9c82436d5bbfb590698d534ee0ffe739a8be85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b2dbead_bac531cc",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-15T09:30:32Z",
+      "side": 1,
+      "message": "Can we avoid C++ streams plz? The last time we tried to use them they had unreasonable binary size impact (see comment in http://r.android.com/589153)",
+      "range": {
+        "startLine": 345,
+        "startChar": 5,
+        "endLine": 345,
+        "endChar": 28
+      },
+      "revId": "d9c82436d5bbfb590698d534ee0ffe739a8be85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "273c8abe_93993ece",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-15T09:30:32Z",
+      "side": 1,
+      "message": "Dependency",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "d9c82436d5bbfb590698d534ee0ffe739a8be85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
