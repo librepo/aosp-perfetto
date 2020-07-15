@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67848c97_6dfa274c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:04:11Z",
+      "side": 1,
+      "message": "Another small set of nits.",
+      "revId": "f905ae15bdcc71bb35359ff0a5b4c8e9baf2bf70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae4ca8a4_1f24f56d",
+        "filename": "BUILD",
+        "patchSetId": 16
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:04:11Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t need this anymore.",
+      "range": {
+        "startLine": 3323,
+        "startChar": 9,
+        "endLine": 3323,
+        "endChar": 56
+      },
+      "revId": "f905ae15bdcc71bb35359ff0a5b4c8e9baf2bf70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd81df5_a76203d4",
+        "filename": "src/trace_processor/python/__init__.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:04:11Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need this file anymore afaik.",
+      "revId": "f905ae15bdcc71bb35359ff0a5b4c8e9baf2bf70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d66094_25e10740",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:04:11Z",
+      "side": 1,
+      "message": "So I\u0027d pull out each of these numbers as a constant in the class referring to where this is coming from. So:\nQUERY_CELL_VARINT_FIELD_ID \u003d 2\nQUERY_CELL_FLOAT_FIELD_ID \u003d 3\netc.\n\nAnd I\u0027d also add a comment mentioning that the values of these constants should match the QueryResponse message at protos/perfetto/trace_processor/trace_processor.proto",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "f905ae15bdcc71bb35359ff0a5b4c8e9baf2bf70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6c88b2_3befd47a",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:04:11Z",
+      "side": 1,
+      "message": "So instead of storing this row, I was thinking we could construct it in __next__ and return it straight away.",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "f905ae15bdcc71bb35359ff0a5b4c8e9baf2bf70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6e3d75_f562eaf8",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:04:11Z",
+      "side": 1,
+      "message": "nit: I\u0027d structure this as an early return instead of if/else. So:\nif response.error:\n  raise Exception(response.error)\nreturn response.metrics\n\nThe less the nesting in code, generally the better :)",
+      "range": {
+        "startLine": 71,
+        "startChar": 48,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "f905ae15bdcc71bb35359ff0a5b4c8e9baf2bf70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
