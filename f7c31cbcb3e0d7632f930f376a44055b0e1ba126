@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38ef966c_eedbf1d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T11:46:51Z",
+      "side": 1,
+      "message": "Please ignore all the renamed files - as part of aosp/1362626 there are still a bunch of tests in a \"legacy\" folder and I\u0027m creating new folders and moving them over in CLs where I add new diff tests.\n\nPTAL thanks!",
+      "revId": "f7c31cbcb3e0d7632f930f376a44055b0e1ba126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
