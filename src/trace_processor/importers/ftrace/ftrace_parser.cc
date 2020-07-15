@@ -177,7 +177,18 @@ void FtraceParser::ParseFtraceStats(ConstBytes blob) {
     // of wrapping. Ensure that we are not overflowing to avoid ubsan
     // complaining.
     double oldest_event_ts = cpu_stats.oldest_event_ts() * 1e9;
-    if (oldest_event_ts >= std::numeric_limits<int64_t>::max()) {
+    // We cannot use static_cast<double>(std::numeric_limits<int64_t>::max())
+    // here because the conversion would round *up* to 9223372036854775808,
+    // which is not representable as an integer anymore. Hardcode large
+    // value that is representable as both an int64_t and a float.
+    // >>> f = float(9223372036854775808)
+    // >>> int((f - 2 ** (63 - 53)))
+    // 9223372036854774784
+    constexpr double kMaxInt64Double = 9223372036854774784.;
+    static_assert(static_cast<int64_t>(kMaxInt64Double) <=
+                      std::numeric_limits<int64_t>::max(),
+                  "max float must be <= max int64_t");
+    if (oldest_event_ts >= kMaxInt64Double) {
       storage->SetIndexedStats(stats::ftrace_cpu_oldest_event_ts_begin + phase,
                                cpu, std::numeric_limits<int64_t>::max());
     } else {
