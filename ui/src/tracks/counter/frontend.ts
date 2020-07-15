@@ -80,15 +80,18 @@ class CounterTrack extends Track<Config, Data> {
     const {timeScale, visibleWindowTime} = globals.frontendLocalState;
     const data = this.data();
 
-    if (data === undefined) return;  // Can't possibly draw anything.
+    // Can't possibly draw anything.
+    if (data === undefined || data.timestamps.length === 0) {
+      return;
+    }
 
-    assertTrue(data.timestamps.length === data.values.length);
+    assertTrue(data.timestamps.length === data.minValues.length);
+    assertTrue(data.timestamps.length === data.maxValues.length);
+    assertTrue(data.timestamps.length === data.lastValues.length);
 
-    const endPx = Math.floor(timeScale.timeToPx(visibleWindowTime.end));
+    const startPx = Math.floor(timeScale.timeToPx(visibleWindowTime.start));
+    const endPx = Math.ceil(timeScale.timeToPx(visibleWindowTime.end));
     const zeroY = MARGIN_TOP + RECT_HEIGHT / (data.minimumValue < 0 ? 2 : 1);
-
-    let lastX = Math.floor(timeScale.timeToPx(data.timestamps[0]));
-    let lastY = zeroY;
 
     // Quantize the Y axis to quarters of powers of tens (7.5K, 10K, 12.5K).
     const maxValue = Math.max(data.maximumValue, 0);
@@ -122,23 +125,48 @@ class CounterTrack extends Track<Config, Data> {
     // back from 360deg back to 180deg.
     const expCapped = Math.min(Math.max(exp - 3), 9);
     const hue = (180 - Math.floor(expCapped * (180 / 6)) + 360) % 360;
-
     ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
     ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
-    ctx.beginPath();
-    ctx.moveTo(lastX, lastY);
-    for (let i = 0; i < data.values.length; i++) {
-      const value = data.values[i];
-      const startTime = data.timestamps[i];
-      const nextY = zeroY - Math.round(((value - yMin) / yRange) * RECT_HEIGHT);
-      if (nextY === lastY) continue;
 
-      lastX = Math.floor(timeScale.timeToPx(startTime));
-      ctx.lineTo(lastX, lastY);
-      ctx.lineTo(lastX, nextY);
-      lastY = nextY;
+    const firstPositiveIdx =
+        data.timestamps.findIndex(ts => timeScale.timeToPx(ts) >= 0);
+    const firstIterationIdx = Math.max(firstPositiveIdx - 1, 0);
+
+    const firstX =
+        Math.floor(timeScale.timeToPx(data.timestamps[firstIterationIdx]));
+
+    ctx.beginPath();
+    ctx.moveTo(Math.max(startPx, firstX), zeroY);
+
+    const calculateY = (value: number) => {
+      return zeroY - Math.round(((value - yMin) / yRange) * RECT_HEIGHT);
+    };
+
+    let lastDrawnY = zeroY;
+    for (let i = firstIterationIdx; i < data.timestamps.length; i++) {
+      const minValue = data.minValues[i];
+      const maxValue = data.maxValues[i];
+      const lastValue = data.lastValues[i];
+      const ts = data.timestamps[i];
+
+      const x = Math.max(startPx, Math.floor(timeScale.timeToPx(ts)));
+
+      const minY = calculateY(minValue);
+      const maxY = calculateY(maxValue);
+      const lastY = calculateY(lastValue);
+
+      ctx.lineTo(x, lastDrawnY);
+      if (minY === maxY) {
+        assertTrue(lastY === minY);
+        ctx.lineTo(x, lastY);
+      } else {
+        ctx.lineTo(x, minY);
+        ctx.lineTo(x, maxY);
+        ctx.lineTo(x, lastY);
+      }
+      lastDrawnY = lastY;
     }
-    ctx.lineTo(endPx, lastY);
+    ctx.lineTo(endPx, lastDrawnY);
     ctx.lineTo(endPx, zeroY);
     ctx.closePath();
     ctx.fill();
@@ -231,7 +259,7 @@ class CounterTrack extends Track<Config, Data> {
     const [left, right] = searchSegment(data.timestamps, time);
     this.hoveredTs = left === -1 ? undefined : data.timestamps[left];
     this.hoveredTsEnd = right === -1 ? undefined : data.timestamps[right];
-    this.hoveredValue = left === -1 ? undefined : data.values[left];
+    this.hoveredValue = left === -1 ? undefined : data.lastValues[left];
   }
 
   onMouseOut() {
