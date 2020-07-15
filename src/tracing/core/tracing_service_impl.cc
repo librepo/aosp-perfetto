@@ -3201,9 +3201,6 @@ void TracingServiceImpl::ProducerEndpointImpl::CommitData(
     service_->NotifyFlushDoneForProducer(id_, req_untrusted.flush_request_id());
   }
 
-  // Keep this invocation last. ProducerIPCService::CommitData() relies on this
-  // callback being invoked within the same callstack and not posted. If this
-  // changes, the code there needs to be changed accordingly.
   if (callback)
     callback();
 }
