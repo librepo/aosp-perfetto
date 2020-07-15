@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "d289a58b_1aba2fa8",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T19:16:43Z",
+      "side": 1,
+      "message": "Then I think it would be more correct to do TraceProcessor.CONSTANT instead of self. self implies it\u0027s a variable on this object which is not accurate.",
+      "parentUuid": "502246ed_fdb64eb1",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c87e9b1e_f25f2fe0",
         "filename": "src/trace_processor/python/trace_processor/api.py",
         "patchSetId": 19
@@ -204,6 +228,30 @@
       "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e353c66a_ec62ba3f",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T19:16:43Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "e68cf06d_363073d7",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
