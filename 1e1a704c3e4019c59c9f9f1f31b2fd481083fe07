@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87483d6f_d05f004f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:43:42Z",
+      "side": 1,
+      "message": "Last few nits but LGTM otherwise!",
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90bbe05d_a1f846b6",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:43:42Z",
+      "side": 1,
+      "message": "Maybe add a comment indicating how the fields on this class will be set?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 10
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287e23a4_2bab0097",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:43:42Z",
+      "side": 1,
+      "message": "nit: here and below: because this is on the class, you don\u0027t need the \"self.\" part.",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87e9b1e_f25f2fe0",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:43:42Z",
+      "side": 1,
+      "message": "I\u0027d inverse the if statement here again. So:\nif self.__next_index \u003e\u003d lenm(self.__cels):\n  raise StopIteration\n...",
+      "range": {
+        "startLine": 59,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c79c34_616cc0e2",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T18:43:42Z",
+      "side": 1,
+      "message": "nit: don\u0027t need the self. here either I think.",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "1e1a704c3e4019c59c9f9f1f31b2fd481083fe07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
