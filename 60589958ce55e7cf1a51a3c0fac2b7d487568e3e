@@ -22,6 +22,30 @@
       "revId": "60589958ce55e7cf1a51a3c0fac2b7d487568e3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9fe45c0_8d37efeb",
+        "filename": "heapprofd_client_api.map.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-15T15:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd9c45b_d684f5cb",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 9
+      },
+      "revId": "60589958ce55e7cf1a51a3c0fac2b7d487568e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
