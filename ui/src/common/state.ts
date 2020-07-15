@@ -302,6 +302,10 @@ export interface State {
 
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  // Metrics
+  runMetricRequest: string[] | undefined;
+  metricsResult: string | undefined;
 }
 
 export const defaultTraceTime = {

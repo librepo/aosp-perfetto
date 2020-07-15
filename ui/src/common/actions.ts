@@ -630,6 +630,18 @@ export const StateActions = {
 
   setAnalyzePageQuery(state: StateDraft, args: {query: string}): void {
     state.analyzePageQuery = args.query;
+  },
+
+  requestRunMetric(state: StateDraft, args: {metricNames: string[]}): void {
+    state.runMetricRequest = args.metricNames;
+  },
+
+  resolveRunMetricRequest(state: StateDraft, args: {}): void {
+    state.runMetricRequest = undefined;
+  },
+
+  setMetricsResult(state: StateDraft, args: {result: string}): void {
+    state.metricsResult = args.result;
   }
 };
 
