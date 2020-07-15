@@ -3318,7 +3318,9 @@ perfetto_py_binary(
 
 perfetto_py_library(
     name = "trace_processor_py",
-    srcs = glob(['src/trace_processor/python/trace_processor/*.py']),
+    srcs = glob([
+        'src/trace_processor/python/trace_processor/*.py', 
+        'src/trace_processor/python/trace_processor.py',]),
     data = [
         "src/trace_processor/python/trace_processor/trace_processor.descriptor"
     ],
