@@ -68,8 +68,13 @@ class CounterTrackController extends TrackController<Config, Data> {
         `);
       }
 
-      const maxDurResult = await this.query(
-          `select max(dur) from ${this.tableName('counter_view')}`);
+      const maxDurResult = await this.query(`
+          select 
+            max(
+              iif(dur != -1, dur, (select end_ts from trace_bounds) - ts)
+            )
+          from ${this.tableName('counter_view')}
+      `);
       if (maxDurResult.numRecords === 1) {
         this.maxDurNs = maxDurResult.columns[0].longValues![0];
       }
@@ -84,14 +89,45 @@ class CounterTrackController extends TrackController<Config, Data> {
     }
 
     const rawResult = await this.query(`
+      with track_counters as (
+        select
+          ts,
+          id,
+          (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
+          value
+        from ${this.tableName('counter_view')}
+        where
+          ts >= ${startNs} - ${this.maxDurNs} and
+          ts <= ${endNs}
+      ),
+      track_counters_with_last_value as (
+        select
+          tsq,
+          value,
+          last_value(id) over win as lastId,
+          last_value(value) over win as lastValue
+        from track_counters
+        window win as (partition by tsq)
+      ),
+      grouped_counters as (
+        select
+          tsq,
+          count(1) as cnt,
+          min(value) as minValue,
+          max(value) as maxValue,
+          lastId as lastId,
+          lastValue as lastValue
+        from track_counters_with_last_value
+        group by tsq
+        order by tsq
+      )
       select
-        (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
-        max(value),
-        id,
-        value
-      from ${this.tableName('counter_view')}
-      where ts >= ${startNs - this.maxDurNs} and ts <= ${endNs}
-      group by tsq
+        tsq,
+        minValue,
+        maxValue,
+        lastValue,
+        iif(cnt = 1, lastId, -1) as id
+      from grouped_counters
     `);
 
     const numRows = slowlyCountRows(rawResult);
@@ -105,14 +141,26 @@ class CounterTrackController extends TrackController<Config, Data> {
       resolution,
       timestamps: new Float64Array(numRows),
       ids: new Float64Array(numRows),
-      values: new Float64Array(numRows),
+      minValues: new Float64Array(numRows),
+      maxValues: new Float64Array(numRows),
+      lastValues: new Float64Array(numRows),
     };
 
-    const it = iter({'tsq': NUM, 'id': NUM, 'value': NUM}, rawResult);
+    const it = iter(
+        {
+          'tsq': NUM,
+          'id': NUM,
+          'minValue': NUM,
+          'maxValue': NUM,
+          'lastValue': NUM
+        },
+        rawResult);
     for (let i = 0; it.valid(); ++i, it.next()) {
       data.timestamps[i] = fromNs(it.row.tsq);
       data.ids[i] = it.row.id;
-      data.values[i] = it.row.value;
+      data.minValues[i] = it.row.minValue;
+      data.maxValues[i] = it.row.maxValue;
+      data.lastValues[i] = it.row.lastValue;
     }
 
     return data;
