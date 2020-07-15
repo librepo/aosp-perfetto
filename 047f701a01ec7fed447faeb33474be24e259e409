@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "f2796237_cce912e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-15T00:28:19Z",
+      "side": 1,
+      "message": "I was surprised to not see any deprecation warnings, missed some instances of FastWriter usage.\n\nShould be good to go now... tested bazel changes with the ci script: \"test/ci/bazel_tests.sh\"\n\nWe may have some more back and forth depending on what else breaks, but fingers crossed!",
+      "parentUuid": "c794d7a6_a6b4893e",
+      "revId": "047f701a01ec7fed447faeb33474be24e259e409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28ea5fed_131d9889",
         "filename": "tools/install-build-deps",
         "patchSetId": 4
