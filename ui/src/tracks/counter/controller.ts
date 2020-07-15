@@ -86,7 +86,7 @@ class CounterTrackController extends TrackController<Config, Data> {
     const rawResult = await this.query(`
       select
         (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
-        max(value),
+        max(dur),
         id,
         value
       from ${this.tableName('counter_view')}
