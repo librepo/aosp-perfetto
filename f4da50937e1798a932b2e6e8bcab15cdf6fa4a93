@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69e66f61_14c62f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-15T22:24:11Z",
+      "side": 1,
+      "message": "Just glancing through this - looks neat. Will review in depth tomorrow.\n\n+Anindita because we may need to modify the Python API after this lands because this CL decouples the ComputeMetricResult proto from the TraceMetrics proto. This means we\u0027ll probably need to check in the metrics descriptor and use that in the Python API.",
+      "revId": "f4da50937e1798a932b2e6e8bcab15cdf6fa4a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
