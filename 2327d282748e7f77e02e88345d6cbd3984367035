@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73eb04d5_18aae7a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-15T09:25:09Z",
+      "side": 1,
+      "message": "add a Cheery-picked from XXXX line?",
+      "revId": "2327d282748e7f77e02e88345d6cbd3984367035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6310575_39717e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-15T09:25:09Z",
+      "side": 1,
+      "message": "LGTM with one comment! thanks",
+      "revId": "2327d282748e7f77e02e88345d6cbd3984367035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
