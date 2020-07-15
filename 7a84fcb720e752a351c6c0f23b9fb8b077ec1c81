@@ -16,6 +16,24 @@
       "revId": "7a84fcb720e752a351c6c0f23b9fb8b077ec1c81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2da45854_e67a53be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-15T16:02:38Z",
+      "side": 1,
+      "message": "Renamed static -\u003e standalone. PTAL.",
+      "parentUuid": "4f56c791_d503de7b",
+      "revId": "7a84fcb720e752a351c6c0f23b9fb8b077ec1c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
