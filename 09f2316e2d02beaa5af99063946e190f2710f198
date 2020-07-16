@@ -16,6 +16,69 @@
       "revId": "09f2316e2d02beaa5af99063946e190f2710f198",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "741f2dbf_a7a36526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-16T09:44:01Z",
+      "side": 1,
+      "message": "Thanks for looking into this. Some comment below",
+      "revId": "09f2316e2d02beaa5af99063946e190f2710f198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb11f136_7ada7530",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-16T09:44:01Z",
+      "side": 1,
+      "message": "imho this should be something like\n\nBeginLegacyUnnestable{\n  - mark the TrackInfo a legacy_unntstable\n  - if stack \u003d\u003d 0, call Begin().\n}",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "09f2316e2d02beaa5af99063946e190f2710f198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96b73a2_ca586559",
+        "filename": "src/trace_processor/importers/common/slice_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-16T09:44:01Z",
+      "side": 1,
+      "message": "imho it\u0027s a bit contra-intuitive to put thiis into a class that is part of a vector, aalthough if you end up hitting this case the vector is effectively never used.\nImho this should be a propperty of the track, something like\nmap\u003ctrackid -\u003e Stack\u003e becomes more\nmap\u003ctrackid -\u003e TrackInfo\u003e\n\nwhere\nTrackInfo contains:\n- The stack vector\n- a bool i_legacy_unnestable\n- whatever you need for legacy unnestable\n\nimho makes the code cleaner to reason about.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "09f2316e2d02beaa5af99063946e190f2710f198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
