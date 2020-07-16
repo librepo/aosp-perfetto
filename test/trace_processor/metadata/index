@@ -1,0 +1,25 @@
+# Ensures process -> package matching works as expected.
+process_metadata_matching.textproto process_metadata_matching.sql process_metadata_matching.out
+
+# Thread table
+thread_main_thread.textproto thread_main_thread.sql thread_main_thread.out
+
+# Config & metadata
+config_metadata.textproto metadata.sql config_metadata.out
+trigger_packet_trace.textproto triggers_packets.sql triggers_packets_trigger_packet_trace.out
+
+# CPU info
+cpu_info.textproto cpu.sql cpu.out
+cpu_info.textproto cpu_freq.sql cpu_freq.out
+
+# Trace size
+../../data/android_sched_and_ps.pb trace_size.sql android_sched_and_ps_trace_size.out
+
+# Package list handling
+android_package_list.py android_package_list android_package_list.out
+
+# Json output
+../../data/memory_counters.pb trace_metadata trace_metadata.json.out
+
+# Processes in the trace as a metric
+process_uids.textproto android_task_names android_task_names.out
