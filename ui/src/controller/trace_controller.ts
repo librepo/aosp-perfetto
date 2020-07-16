@@ -24,7 +24,7 @@ import {
 } from '../common/actions';
 import {Engine} from '../common/engine';
 import {HttpRpcEngine} from '../common/http_rpc_engine';
-import {NUM, NUM_NULL, rawQueryToRows, STR_NULL} from '../common/protos';
+import {NUM, NUM_NULL, rawQueryToRows, STR_NULL, ConsoleErrorMetric, TraceMetrics} from '../common/protos';
 import {
   EngineMode,
   SCROLLING_TRACK_GROUP,
@@ -83,6 +83,11 @@ import {
 } from './trace_stream';
 import {TrackControllerArgs, trackControllerRegistry} from './track_controller';
 
+(self as any).ConsoleErrorMetric = ConsoleErrorMetric;  // For debugging.
+(self as any).TraceMetrics = TraceMetrics;  // For debugging.
+
+
+
 type States = 'init'|'loading_trace'|'ready';
 
 interface ThreadSliceTrack {
@@ -96,7 +101,16 @@ interface ThreadSliceTrack {
 // trace opened in the UI (for now only one trace is supported).
 export class TraceController extends Controller<States> {
   private readonly engineId: string;
-  private engine?: Engine;
+  private engine_?: Engine;
+
+  private set engine(e: Engine | undefined) {
+    (self as any).__engine = e; // debugging.
+    this.engine_ = e;
+  }
+
+  private get engine(): Engine | undefined {
+    return this.engine_;
+  }
 
   constructor(engineId: string) {
     super('init');

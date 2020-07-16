@@ -1,0 +1,16 @@
+// Copyright 2019 Google LLC.
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+// TODO(crbug.com/1012687): Ideally we won't need this second import.
+import "protos/perfetto/metrics/custom_options.proto";
+
+message ConsoleErrorMetric {
+  optional int64 all_errors = 1 [(unit) = "count_smallerIsBetter"];
+  optional int64 js_errors = 2 [(unit) = "count_smallerIsBetter"];
+  optional int64 network_errors = 3 [(unit) = "count_smallerIsBetter"];
+}
+

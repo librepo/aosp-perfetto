@@ -25,6 +25,12 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "protos/perfetto/common/descriptor.pbzero.h"
+#include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
+
+
+
 namespace protozero {
 struct ConstBytes;
 }
@@ -139,6 +145,29 @@ class DescriptorPool {
   const std::vector<ProtoDescriptor>& descriptors() const {
     return descriptors_;
   }
+
+  // TODO: uninline.
+  std::vector<uint8_t> SerializeAsDescriptorProtoArray() {
+    protozero::HeapBuffered<protos::pbzero::GetMetricDescriptorsResult> result;
+    for (auto& desc: descriptors()) {
+      protos::pbzero::DescriptorProto* proto_descriptor =
+        result->add_proto_descriptor();
+      proto_descriptor->set_name(desc.full_name());
+      for (auto& field: desc.fields()) {
+        protos::pbzero::FieldDescriptorProto* field_descriptor =
+          proto_descriptor->add_field();
+        field_descriptor->set_name(field.name());
+        field_descriptor->set_number(static_cast<int32_t>(field.number()));  // TODO: unsigned to signed!
+        field_descriptor->set_label(field.is_repeated() ?
+          protos::pbzero::FieldDescriptorProto::LABEL_REPEATED :
+          protos::pbzero::FieldDescriptorProto::LABEL_OPTIONAL);
+        field_descriptor->set_type_name(field.resolved_type_name());
+        field_descriptor->set_type(static_cast<protos::pbzero::FieldDescriptorProto_Type>(field.type()));
+      }
+    }
+    return result.SerializeAsArray();
+  }
+
 
  private:
   void AddNestedProtoDescriptors(const std::string& package_name,

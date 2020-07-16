@@ -14,6 +14,7 @@
 
 import {assertFalse, assertTrue} from '../base/logging';
 import * as protos from '../gen/protos';
+// import { load } from "protobufjs";
 
 // Aliases protos to avoid the super nested namespaces.
 // See https://www.typescriptlang.org/docs/handbook/namespaces.html#aliases
@@ -52,6 +53,10 @@ import RawQueryResult = protos.perfetto.protos.RawQueryResult;
 import StatusResult = protos.perfetto.protos.StatusResult;
 import ComputeMetricArgs = protos.perfetto.protos.ComputeMetricArgs;
 import ComputeMetricResult = protos.perfetto.protos.ComputeMetricResult;
+import GetMetricDescriptorsArgs = protos.perfetto.protos.GetMetricDescriptorsArgs;
+import GetMetricDescriptorsResult = protos.perfetto.protos.GetMetricDescriptorsResult;
+import ConsoleErrorMetric = protos.perfetto.protos.ConsoleErrorMetric;
+import TraceMetrics = protos.perfetto.protos.TraceMetrics;
 
 // TODO(hjd): Maybe these should go in their own file.
 export interface Row { [key: string]: number|string; }
@@ -204,6 +209,10 @@ export function*
   }
 }
 
+(self as any).__protos = protos; // Debugging.
+// (self as any).__load = load; // Debugging.
+
+
 export {
   AndroidLogConfig,
   AndroidLogId,
@@ -214,6 +223,9 @@ export {
   ConsumerPort,
   ComputeMetricArgs,
   ComputeMetricResult,
+  GetMetricDescriptorsArgs,
+  GetMetricDescriptorsResult,
+  ConsoleErrorMetric,
   DataSourceConfig,
   FtraceConfig,
   HeapprofdConfig,
@@ -234,5 +246,6 @@ export {
   StatusResult,
   SysStatsConfig,
   TraceConfig,
+  TraceMetrics,
   VmstatCounters,
 };
