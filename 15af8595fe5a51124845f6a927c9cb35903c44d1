@@ -1,0 +1,584 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b69726d_471cb4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "lgtm after addressing the comments. Most comments are about the documentation of the API, apart from nits. Please also wait for Eric or Primiano to approve as well.",
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ad369ea_3a5caac2",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "update the copyright on only the newly added files. When modifying or renaming files, the copyright year is left the same. So, this should be left 2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa6c66c_dba74094",
+        "filename": "include/perfetto/ext/trace_processor/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "do not update year here as well.",
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22153334_374762bb",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "can this be const method?",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 18
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25937e13_ae3e45d4",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "please make it const reference.",
+      "range": {
+        "startLine": 297,
+        "startChar": 25,
+        "endLine": 297,
+        "endChar": 32
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7959a8d_e934993c",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph_processor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "nit: RawMemoryNodeMap",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e178f296_0892f683",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/memory_allocator_node_guid.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "please update to MemoryAllocatorNodeId, as mentioned in earlier comment.\nand all names in this class to id instead of guid.",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431b88cf_f3af2ca9",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "replace with:\n\n// Describes the level of detail of the memory graph.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 46
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eac75f9_61adfa0b",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "// A node marked weak will be discarded if there is no ownership edge exists from a non-weak node.",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 59
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42dbc7ff_e4eaa2b6",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "nit: just \"In the UI\".\n\nTraceViewer is the old UI and we do not want reference to it in the new API.",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ece8487_8121afbe",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "please remove this comment.",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d382f2_12bf83b3",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "remove this constructor if unused. if used, then remove the comment.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 52
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069ae4cb_3986bd22",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "remove this part of comment. the rest 2 statement still make sense in this API.",
+      "range": {
+        "startLine": 126,
+        "startChar": 40,
+        "endLine": 128,
+        "endChar": 65
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cba7ec4_47419b2a",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "same as above. please replace all reference to id instead of guid.",
+      "range": {
+        "startLine": 131,
+        "startChar": 26,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0831eb_afb34dd2",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "I *think* this function is unsued as well. please remove if possible.",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcc4bff_cfc618ba",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "i dont see this method used by any code in chrome or perfetto side. this can be removed I believe.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b663f4_7762040d",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "nit: just call it level_of_detail() here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ba3d885_06bdccc5",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "can you make both of these const?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e584a9_e595c4c9",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "year need not change\nalso the spaces were removed by mistake here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2bb22d0_9f6244f9",
+        "filename": "src/trace_processor/importers/memory_tracker/graph.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "std::make_unique\u003cProcess\u003e(kNullProcessId, this)",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 67
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a6bb08_c485e77d",
+        "filename": "src/trace_processor/importers/memory_tracker/graph.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "remove comment.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 80
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90cb01ba_9cbc6001",
+        "filename": "src/trace_processor/importers/memory_tracker/graph.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "make_unique",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac3bda9f_dc3ed85c",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 57
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f739616_71aedfa0",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "make_unique",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c77175b_3dadcc39",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "nit: kSizeEntryName",
+      "range": {
+        "startLine": 210,
+        "startChar": 39,
+        "endLine": 210,
+        "endChar": 43
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff178589_bd62e2ed",
+        "filename": "src/trace_processor/importers/memory_tracker/raw_memory_graph_node.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T20:29:56Z",
+      "side": 1,
+      "message": "newline",
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
