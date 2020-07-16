@@ -190,8 +190,9 @@
 }
 
 .error {
-    padding-left: 10px;
-    color: #ee8f4b;
+    position: absolute;
+    right: 10px;
+    color: #EF6C00;
     &:hover {
         cursor:pointer;
     }

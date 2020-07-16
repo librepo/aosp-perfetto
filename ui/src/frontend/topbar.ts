@@ -245,7 +245,8 @@ class TraceErrorIcon implements m.ClassComponent {
     const errors = globals.traceErrors;
     if (!errors || mode === COMMAND) return;
     return m(
-        '.error',
+        'a.error',
+        {href: '#!/info'},
         m('i.material-icons',
           {
             onclick: () => {
@@ -259,7 +260,7 @@ class TraceErrorIcon implements m.ClassComponent {
                 globals
                     .traceErrors} import errors detected. Click for more info.`,
           },
-          'warning'));
+          'announcement'));
   }
 }
 
