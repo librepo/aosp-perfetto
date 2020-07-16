@@ -30,6 +30,7 @@
     .omnibox {
         @include omnibox-width();
         @include transition(0.25s);
+        grid-area: omnibox;
         display: grid;
         grid-template-areas: "icon input stepthrough";
         grid-template-columns: 34px auto max-content;
@@ -186,6 +187,14 @@
                 background: hsl(210, 98%, 63%);
             }
         }
+    }
+}
+
+.error {
+    padding-left: 10px;
+    color: #ee8f4b;
+    &:hover {
+        cursor:pointer;
     }
 }
 
