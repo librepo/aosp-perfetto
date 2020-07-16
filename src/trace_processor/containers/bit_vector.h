@@ -367,7 +367,7 @@ class BitVector {
   // largest type which we can assume to be present on all platforms.
   class BitWord {
    public:
-    static constexpr uint32_t kBits = 64;
+    static constexpr uint16_t kBits = 64;
 
     // Returns whether the bit at the given index is set.
     bool IsSet(uint32_t idx) const {
@@ -457,6 +457,17 @@ class BitVector {
     void Set(uint32_t start, uint32_t end) {
       uint32_t diff = end - start;
       word_ |= (MaskAllBitsSetUntil(diff) << static_cast<uint64_t>(start));
+    }
+
+    // Iterates through all bits in this word and invokes |fn| with whether
+    // the bit is true or not.
+    template <typename Fn = void(bool)>
+    void IterateAllBits(Fn fn) const {
+      uint64_t w = word_;
+      for (uint32_t i = 0; i < kBits; ++i) {
+        fn(w & 1ull);
+        w >>= 1ull;
+      }
     }
 
    private:
@@ -657,6 +668,15 @@ class BitVector {
       return b;
     }
 
+    // Iterates through all bits in this block and invokes |fn| with whether
+    // the bit is true or not.
+    template <typename Fn = void(bool is_set)>
+    void IterateAllBits(Fn fn) const {
+      for (uint32_t i = 0; i < kWords; ++i) {
+        words_[i].IterateAllBits(fn);
+      }
+    }
+
    private:
     std::array<BitWord, kWords> words_{};
   };
@@ -713,14 +733,11 @@ class BitVector {
   static Address IndexToAddress(uint32_t idx) {
     Address a;
     a.block_idx = idx / Block::kBits;
-
-    uint16_t bit_idx_inside_block = idx % Block::kBits;
-    a.block_offset.word_idx = bit_idx_inside_block / BitWord::kBits;
-    a.block_offset.bit_idx = bit_idx_inside_block % BitWord::kBits;
+    a.block_offset = IndexInBlockToBlockOffset(idx % Block::kBits);
     return a;
   }
 
-  static uint32_t AddressToIndex(Address addr) {
+  static constexpr uint32_t AddressToIndex(Address addr) {
     return addr.block_idx * Block::kBits +
            addr.block_offset.word_idx * BitWord::kBits +
            addr.block_offset.bit_idx;
@@ -747,6 +764,15 @@ class BitVector {
   // Converts a block index to a index in the BitVector.
   static constexpr uint32_t BlockToIndex(uint32_t block) {
     return block * Block::kBits;
+  }
+
+  static BlockOffset IndexInBlockToBlockOffset(uint16_t idx) {
+    PERFETTO_DCHECK(idx < Block::kBits);
+
+    BlockOffset block_offset;
+    block_offset.word_idx = idx / BitWord::kBits;
+    block_offset.bit_idx = idx % BitWord::kBits;
+    return block_offset;
   }
 
   uint32_t size_ = 0;

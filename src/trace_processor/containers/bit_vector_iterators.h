@@ -92,17 +92,18 @@ class BaseIterator {
     OnBlockChange(old_block, new_block);
   }
 
-  // Handles flushing count changes and modified blocks to the bitvector
-  // and caching the new block.
-  void OnBlockChange(uint32_t old_block, uint32_t new_block);
-
   uint32_t size() const { return size_; }
 
   const BitVector& bv() const { return *bv_; }
+  BitVector* mutable_bv() { return bv_; }
 
  private:
   BaseIterator(const BaseIterator&) = delete;
   BaseIterator& operator=(const BaseIterator&) = delete;
+
+  // Handles flushing count changes and modified blocks to the bitvector
+  // and caching the new block.
+  void OnBlockChange(uint32_t old_block, uint32_t new_block);
 
   BitVector::BlockOffset block_offset() const {
     uint16_t bit_idx_inside_block = index_ % BitVector::Block::kBits;
@@ -158,14 +159,19 @@ class SetBitsIterator : public BaseIterator {
 
   // Increments the iterator to point to the next set bit.
   void Next() {
-    // If we are out of bounds, just bail out.
-    if (PERFETTO_UNLIKELY(++set_bit_index_ >= set_bit_count_))
-      return;
+    ++batch_index_;
+    ++set_bit_index_;
 
-    if (PERFETTO_UNLIKELY(set_bit_index_ % kBatchSize == 0))
-      ReadSetBitBatch(batch_.back() + 1);
+    if (PERFETTO_UNLIKELY(batch_index_ >= batch_count_)) {
+      if (PERFETTO_UNLIKELY(set_bit_index_ >= set_bit_count_))
+        return;
 
-    SetIndex(batch_[set_bit_index_ % kBatchSize]);
+      auto addr = BitVector::IndexToAddress(batch_[batch_count_ - 1]);
+      batch_count_ = ReadSetBitBatch(addr.block_idx + 1);
+      batch_index_ = 0;
+    }
+
+    SetIndex(batch_[batch_index_]);
   }
 
   // Returns whether the iterator is valid.
@@ -183,14 +189,20 @@ class SetBitsIterator : public BaseIterator {
   //
   // This batch of indices is used on the fast path to quickly jump between
   // set bits.
-  void ReadSetBitBatch(uint32_t start_idx);
+  uint32_t ReadSetBitBatch(uint32_t start_block);
+
+  uint32_t batch_index_ = 0;
+  uint32_t batch_count_ = 0;
 
   uint32_t set_bit_index_ = 0;
   uint32_t set_bit_count_ = 0;
 
   // Contains an array of indexes; each index points to a set bit in the
   // bitvector.
-  std::array<uint32_t, kBatchSize> batch_;
+  // The size of this array is +1 of the batch size as in |ReadSetBitBatch| we
+  // may write an index one past the end of the array (this is because we
+  // want the fast path of |ReadSetBitBatch| to be branch free.)
+  std::array<uint32_t, kBatchSize + 1> batch_;
 };
 
 }  // namespace internal

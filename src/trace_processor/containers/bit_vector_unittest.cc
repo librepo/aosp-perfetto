@@ -411,6 +411,44 @@ TEST(BitVectorUnittest, Range) {
   ASSERT_EQ(bv.GetNumBitsSet(), 341u);
 }
 
+TEST(BitVectorUnittest, IterateSetBitsAllOnes) {
+  BitVector bv(2048, true);
+
+  auto it = bv.IterateSetBits();
+  for (uint32_t i = 0; i < 2048; ++i) {
+    ASSERT_TRUE(it);
+    ASSERT_EQ(i, it.ordinal());
+    ASSERT_EQ(it.index(), i);
+    ASSERT_TRUE(it.IsSet());
+
+    it.Next();
+  }
+}
+
+TEST(BitVectorUnittest, IterateSetBitsZerosOnesAlternate) {
+  BitVector bv(1024, false);
+  bv.Resize(2048, true);
+  bv.Resize(3191, false);
+  bv.Resize(4097, true);
+
+  auto it = bv.IterateSetBits();
+  for (uint32_t i = 1024; i < 2048; ++i) {
+    ASSERT_TRUE(it);
+    ASSERT_EQ(it.index(), i);
+    ASSERT_TRUE(it.IsSet());
+
+    it.Next();
+  }
+
+  for (uint32_t i = 3191; i < 4097; ++i) {
+    ASSERT_TRUE(it);
+    ASSERT_EQ(it.index(), i);
+    ASSERT_TRUE(it.IsSet());
+
+    it.Next();
+  }
+}
+
 TEST(BitVectorUnittest, QueryStressTest) {
   BitVector bv;
   std::vector<bool> bool_vec;

@@ -71,11 +71,18 @@ AllBitsIterator::AllBitsIterator(const BitVector* bv)
 
 SetBitsIterator::SetBitsIterator(const BitVector* bv)
     : BaseIterator(const_cast<BitVector*>(bv)) {
+  // Ensure that we can never end up in the state where we can't make any
+  // progress because the number of bits in a block is greater than our
+  // batch size. If the bits were all one in a block, we would always return
+  // out of ReadSetBitBatch without doing anything.
+  static_assert(BitVector::Block::kBits <= kBatchSize,
+                "SetBitIterator batch size too small");
+
   set_bit_count_ = bv->GetNumBitsSet();
 
   if (set_bit_count_ > 0) {
-    // Read a batch of set bit indices starting at index 0.
-    ReadSetBitBatch(0);
+    // Read a batch of set bit indices starting at block 0.
+    batch_count_ = ReadSetBitBatch(0);
 
     // Fast forward the iterator to the first index in the freshly read
     // batch of set bots.
@@ -83,50 +90,56 @@ SetBitsIterator::SetBitsIterator(const BitVector* bv)
   }
 }
 
-void SetBitsIterator::ReadSetBitBatch(uint32_t start_idx) {
-  PERFETTO_DCHECK(set_bit_index_ % kBatchSize == 0);
+uint32_t SetBitsIterator::ReadSetBitBatch(uint32_t block_start) {
+  const auto& counts = bv().counts_;
+  const auto& blocks = bv().blocks_;
 
-  uint32_t set_bit_count_until_i = set_bit_index_;
-  for (uint32_t i = start_idx; i < size(); ++i) {
-    auto addr = BitVector::IndexToAddress(i);
+  // The precondition for this function is that the previous batch of
+  // set bits ended at the start of this block. Verify this is the case.
+  PERFETTO_DCHECK(set_bit_index_ == counts[block_start]);
 
-    // Compute the count to the end of the block noting that the last block
-    // needs to use |set_bit_count_| and not the next count in the vector
-    // because that is OOB.
-    uint32_t set_bits_to_end_of_block =
-        addr.block_idx == bv().counts_.size() - 1
-            ? set_bit_count_
-            : bv().counts_[addr.block_idx + 1];
+  uint32_t batch_count = 0;
+  for (uint32_t i = block_start; i < blocks.size(); ++i) {
+    // Find out how many bits are set in this block.
+    uint32_t end_count =
+        i == blocks.size() - 1 ? set_bit_count_ : counts[i + 1];
+    uint32_t count_in_block = end_count - counts[i];
 
-    // Optimization: If the count of set bits to the end of the block is the
-    // same as the count to the current index, we can just skip the whole
-    // block without iterating through the bits inside.
-    if (set_bits_to_end_of_block == set_bit_count_until_i) {
-      static constexpr BitVector::BlockOffset kLastBlockOffset = {
-          BitVector::Block::kWords - 1, BitVector::BitWord::kBits - 1};
-
-      i = BitVector::AddressToIndex({addr.block_idx, kLastBlockOffset});
-      continue;
-    }
-
-    // If the bit is not set, just bail out.
-    const auto& block = bv().blocks_[addr.block_idx];
-    if (!block.IsSet(addr.block_offset))
+    // If no bits are set, we can just skip the entire block.
+    if (count_in_block == 0)
       continue;
 
-    // Update |batch_| with the index of the current bit.
-    uint32_t batch_idx = set_bit_count_until_i++ % kBatchSize;
-    batch_[batch_idx] = i;
+    // If there's no space in in the batch for the number of set bits
+    // in this block, we have to just skip this block.
+    if (batch_count + count_in_block > kBatchSize)
+      break;
 
-    // If we've reached as many indicies as the batch can store, just
-    // return.
-    if (PERFETTO_UNLIKELY(batch_idx == kBatchSize - 1))
-      return;
+    // The code below may write one more than |batch_count| because we want to
+    // be branch free and not have to check the whether we've hit the
+    // count_in_block set bits.
+    static_assert(kBatchSize < std::tuple_size<decltype(batch_)>::value,
+                  "Need to have extra byte for branch free code");
+
+    // To make the code branch free, we constantly write the current index in
+    // the bitvector into the batch vector. However, we only increment the index
+    // when the bit is set.
+    //
+    // In other words, this means we keep overwriting the same index over and
+    // over again for every 0 bit and only move to the next index when we see
+    // a 1 bit.
+    uint32_t bv_index = i * BitVector::Block::kBits;
+    blocks[i].IterateAllBits([&batch_count, &bv_index, this](bool is_set) {
+      batch_[batch_count] = bv_index++;
+      batch_count += is_set;
+    });
   }
 
-  // We should only get here when we've managed to read all the set bits.
-  // End of batch should return from the body of the loop.
-  PERFETTO_DCHECK(set_bit_count_until_i == set_bit_count_);
+  // The static assert in the constructor ensures that we always have the
+  // ability to write one block to the batch (even if every bit is set).
+  // However, the batch size should not be more than the size of the array.
+  PERFETTO_DCHECK(batch_count != 0);
+  PERFETTO_DCHECK(batch_count <= kBatchSize);
+  return batch_count;
 }
 
 }  // namespace internal
