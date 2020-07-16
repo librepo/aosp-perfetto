@@ -45,7 +45,9 @@ void UnsafeMemcpy(char* dest, const char* src, size_t n)
 }
 }  // namespace
 
-int64_t SendWireMessage(SharedRingBuffer* shmem, const WireMessage& msg) {
+__attribute__((no_sanitize("memory"))) int64_t SendWireMessage(
+    SharedRingBuffer* shmem,
+    const WireMessage& msg) {
   switch (msg.record_type) {
     case RecordType::Malloc: {
       PERFETTO_DCHECK(msg.free_header == nullptr);
