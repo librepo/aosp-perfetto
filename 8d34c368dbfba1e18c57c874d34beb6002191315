@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "368040d5_eea23d2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1730810
+      },
+      "writtenOn": "2020-07-16T16:22:12Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: Presubmit-Ready+1\n\u003e \n\u003e This change is ready for review.\n\nhello",
+      "revId": "8d34c368dbfba1e18c57c874d34beb6002191315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
