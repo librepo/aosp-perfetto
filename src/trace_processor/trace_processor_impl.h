@@ -31,6 +31,7 @@
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
 
 #include "src/trace_processor/metrics/metrics.h"
@@ -110,7 +111,6 @@ class TraceProcessorImpl : public TraceProcessor,
   std::string current_trace_name_;
   uint64_t bytes_parsed_ = 0;
 };
-
 
 }  // namespace trace_processor
 }  // namespace perfetto

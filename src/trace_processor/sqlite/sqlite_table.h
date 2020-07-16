@@ -30,6 +30,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/sqlite/query_constraints.h"
+#include "src/trace_processor/tp_metatrace.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -273,12 +274,14 @@ class SqliteTable : public sqlite3_vtab {
       return static_cast<TCursor*>(c)->Filter(c->table_->qc_cache_, v, history);
     };
     module->xNext = [](sqlite3_vtab_cursor* c) {
+      // PERFETTO_TP_TRACE("TABLE_XNEXT");
       return static_cast<TCursor*>(c)->Next();
     };
     module->xEof = [](sqlite3_vtab_cursor* c) {
       return static_cast<TCursor*>(c)->Eof();
     };
     module->xColumn = [](sqlite3_vtab_cursor* c, sqlite3_context* a, int b) {
+      // PERFETTO_TP_TRACE("TABLE_XCOLUMN");
       return static_cast<TCursor*>(c)->Column(a, b);
     };
     module->xRowid = [](sqlite3_vtab_cursor* c, sqlite3_int64* r) {

@@ -98,7 +98,7 @@ inline TimeNanos GetThreadCPUTimeNs() {
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WASM)
 
 inline TimeNanos GetWallTimeNs() {
-  return TimeNanos(static_cast<uint64_t>(emscripten_get_now()) * 1000000);
+  return TimeNanos(static_cast<uint64_t>(emscripten_get_now() * 1000000));
 }
 
 inline TimeNanos GetThreadCPUTimeNs() {

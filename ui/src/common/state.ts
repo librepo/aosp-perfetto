@@ -302,6 +302,11 @@ export interface State {
 
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  /**
+   * Metatracing
+   */
+  metatracingEnabled: boolean;
 }
 
 export const defaultTraceTime = {
@@ -743,6 +748,8 @@ export function createEmptyState(): State {
     availableAdbDevices: [],
 
     chromeCategories: undefined,
+
+    metatracingEnabled: false,
   };
 }
 

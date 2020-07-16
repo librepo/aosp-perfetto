@@ -629,6 +629,9 @@ util::Status ComputeMetrics(TraceProcessor* tp,
     const auto& sql_metric = *metric_it;
     auto queries = base::SplitString(sql_metric.sql, ";\n");
     for (const auto& query : queries) {
+      PERFETTO_TP_TRACE("EXECUTE_METRIC_QUERY", [&query](metatrace::Record* r) {
+        r->AddArg("SQL", query);
+      });
       PERFETTO_DLOG("Executing query: %s", query.c_str());
       auto prep_it = tp->ExecuteQuery(query);
       prep_it.Next();
@@ -641,7 +644,7 @@ util::Status ComputeMetrics(TraceProcessor* tp,
     auto output_query =
         "SELECT * FROM " + sql_metric.output_table_name.value() + ";";
     PERFETTO_DLOG("Executing output query: %s", output_query.c_str());
-    PERFETTO_TP_TRACE("COMPUTE_METRIC_QUERY", [&](metatrace::Record* r) {
+    PERFETTO_TP_TRACE("COMPUTE_METRIC_OUTPUT_QUERY", [&](metatrace::Record* r) {
       r->AddArg("SQL", output_query);
     });
 

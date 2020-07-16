@@ -28,6 +28,7 @@
 #include "perfetto/trace_processor/iterator.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/tp_metatrace.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -52,6 +53,7 @@ class IteratorImpl {
 
   // Methods called by the base Iterator class.
   bool Next() {
+    PERFETTO_TP_TRACE("CURSOR_NEXT");
     // Delegate to the cc file to prevent trace_storage.h include in this file.
     if (!called_next_) {
       RecordFirstNextInSqlStats();
@@ -70,6 +72,7 @@ class IteratorImpl {
   }
 
   SqlValue Get(uint32_t col) {
+    PERFETTO_TP_TRACE("CURSOR_GET");
     auto column = static_cast<int>(col);
     auto col_type = sqlite3_column_type(*stmt_, column);
     SqlValue value;

@@ -75,6 +75,17 @@ export abstract class Engine {
    */
   abstract rawComputeMetric(computeMetricArgs: Uint8Array): Promise<Uint8Array>;
 
+  /*
+   * Enables metatracing of trace processor
+   */
+  abstract enableMetatrace(): Promise<void>;
+
+  /*
+   * Disables metatracing in trace processor and returns the proto-encoded
+   * metatrace.
+   */
+  abstract disableAndReadMetatrace(): Promise<Uint8Array>;
+
   /**
    * Shorthand for sending a SQL query to the engine.
    * Deals with {,un}marshalling of request/response args.
