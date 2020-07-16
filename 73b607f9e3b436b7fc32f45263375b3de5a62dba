@@ -22,6 +22,30 @@
       "revId": "73b607f9e3b436b7fc32f45263375b3de5a62dba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26a76e1_1b9c198c",
+        "filename": "infra/ci/sandbox/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-16T10:35:30Z",
+      "side": 0,
+      "message": "This actively causes issues now as gcc++-7 has been removed from testing and is only available on stable. The only issue with removing this is that clang is a bit older but I think that\u0027s a reasonable tradeoff given we also compile with hermetic clang.",
+      "parentUuid": "4bb3b5cc_f6ed3a72",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "73b607f9e3b436b7fc32f45263375b3de5a62dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
