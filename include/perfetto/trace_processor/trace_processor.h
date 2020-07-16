@@ -87,6 +87,8 @@ class PERFETTO_EXPORT TraceProcessor : public TraceProcessorStorage {
   // more information on the format of the metatrace.
   virtual void EnableMetatrace() = 0;
 
+  virtual std::vector<uint8_t> GetMetricDescriptors() = 0;
+
   // Disables "meta-tracing" of trace processor and writes the trace as a
   // sequence of |TracePackets| into |trace_proto| returning the status of this
   // read.

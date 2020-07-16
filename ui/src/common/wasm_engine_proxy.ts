@@ -114,6 +114,10 @@ export class WasmEngineProxy extends Engine {
         'trace_processor_compute_metric', rawComputeMetric);
   }
 
+  rawGetMetricDescriptors(): Promise<Uint8Array> {
+    throw new Error('Not implemented yet');
+  }
+
   async enableMetatrace(): Promise<void> {
     await this.queueRequest(
         'trace_processor_enable_metatrace', new Uint8Array());

@@ -18,7 +18,8 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-import "protos/perfetto/metrics/metrics.proto";
+import "protos/perfetto/common/descriptor.proto";
+
 
 // This file defines the schema for {,un}marshalling arguments and return values
 // when interfacing to the trace processor binary interface.
@@ -92,7 +93,10 @@ message ComputeMetricArgs {
 
 // Output for the /compute_metric endpoint.
 message ComputeMetricResult {
-  optional perfetto.protos.TraceMetrics metrics = 1;
+  // This is meant to contain a perfetto.protos.TraceMetrics. That type is
+  // not used because we don't want to generate protozero code for that. We
+  // use a separate reflection based mechanism to encode/decode metrics.
+  optional bytes metrics = 1;
   optional string error = 2;
 }
 
@@ -111,4 +115,10 @@ message DisableAndReadMetatraceResult {
   // to avoid adding a dependency on trace.proto.
   optional bytes metatrace = 1;
   optional string error = 2;
+}
+
+message GetMetricDescriptorsArgs {}
+
+message GetMetricDescriptorsResult {
+  repeated DescriptorProto proto_descriptor = 1;
 }

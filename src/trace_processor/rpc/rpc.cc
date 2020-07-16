@@ -257,6 +257,16 @@ std::vector<uint8_t> Rpc::ComputeMetric(const uint8_t* data, size_t len) {
   return result.SerializeAsArray();
 }
 
+std::vector<uint8_t> Rpc::GetMetricDescriptors(const uint8_t*, size_t) {
+  std::vector<uint8_t> result;
+  if (!trace_processor_) {
+    // TODO: Maybe also set an error? Maybe trace processor protos should be
+    // wrapped in something more generic that has an error field.
+    return result;
+  }
+  return trace_processor_->GetMetricDescriptors();
+}
+
 void Rpc::EnableMetatrace() {
   if (!trace_processor_)
     return;

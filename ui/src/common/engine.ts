@@ -16,9 +16,14 @@ import {
   ComputeMetricArgs,
   ComputeMetricResult,
   RawQueryArgs,
-  RawQueryResult
+  RawQueryResult,
+  GetMetricDescriptorsArgs,
+  GetMetricDescriptorsResult
 } from './protos';
 import {TimeSpan} from './time';
+import './protobuf-light';
+
+declare var protobuf: any;
 
 export interface LoadingTracker {
   beginLoading(): void;
@@ -28,6 +33,25 @@ export interface LoadingTracker {
 export class NullLoadingTracker implements LoadingTracker {
   beginLoading(): void {}
   endLoading(): void {}
+}
+
+const wireToJsType = {
+  1: 'double',
+  2: 'float',
+  5: "int32",
+  13: "uint32",
+  17: "sint32",
+  7: "fixed32",
+  15: "sfixed32",
+  3: "int64",
+  4: "uint64",
+  18: "sint64",
+  6: "fixed64",
+  16: "sfixed64",
+  9: "string",
+  8: "bool",
+  12: "bytes",
+  11: Object // TYPE_MESSAGE
 }
 
 /**
@@ -75,6 +99,12 @@ export abstract class Engine {
    */
   abstract rawComputeMetric(computeMetricArgs: Uint8Array): Promise<Uint8Array>;
 
+  /*
+   * TODO: Comment.
+   */
+  abstract rawGetMetricDescriptors(getMetricArgs: Uint8Array): Promise<Uint8Array>;
+
+
   /**
    * Shorthand for sending a SQL query to the engine.
    * Deals with {,un}marshalling of request/response args.
@@ -106,6 +136,58 @@ export abstract class Engine {
     const argsEncoded = ComputeMetricArgs.encode(args).finish();
     const respEncoded = await this.rawComputeMetric(argsEncoded);
     return ComputeMetricResult.decode(respEncoded);
+  }
+
+  consumeDescriptors(descs: GetMetricDescriptorsResult): protobuf.Namespace {
+    const root = new protobuf.Root();
+    for (const desc of descs.protoDescriptor) {
+      const name = desc.name;
+      if (!name) throw Error('Received descriptor with empty name!');
+      // We want fully qualified names.
+      if (name[0] !== '.') throw Error('Descriptor name must start with "."');
+      const pieces = name.substring(1).split('.');
+      let curr_namespace: any = root;
+      while (pieces.length > 1) {
+        const curr_piece = pieces.shift()!;
+        let next_namespace = curr_namespace.lookup(curr_piece);
+        if (!next_namespace) {
+          next_namespace = new protobuf.Namespace(curr_piece)
+          curr_namespace.add(next_namespace)
+        }
+        curr_namespace = next_namespace;
+      }
+      const msg_desc = new protobuf.Type(pieces.shift());
+      curr_namespace.add(msg_desc);
+      if (!desc.field) continue;
+      for (const field of desc.field) {
+        const {name, number, type, typeName, label} = field;
+        if (!name) throw Error("Received field with empty name");
+        if (!number) throw Error("Received field with empty number");
+        if (!label) throw Error("Received field with empty label");
+        // TODO: Fix
+        const rule = label === 3 ? "repeated" : "optional";
+        // TODO: Fix
+        if (!typeName) {
+          if (!type) throw new Error("type and typeName cannot both be empty");
+          if (type === 11 /* MESSAGE */) {
+            throw new Error("type cannot be TYPE_MESSAGE when typeName is empty");
+          }
+          const jsType = (wireToJsType as any)[type];  // Fix.
+          msg_desc.add(new protobuf.Field(name, number, jsType, rule));
+        } else {
+          msg_desc.add(new protobuf.Field(name, number, typeName, rule));
+        }
+      }
+    }
+
+    return root;
+  }
+
+  async getMetricDescriptors(): Promise<GetMetricDescriptorsResult> {
+    const args = new GetMetricDescriptorsArgs();
+    const argsEncoded = GetMetricDescriptorsArgs.encode(args).finish();
+    const respEncoded = await this.rawGetMetricDescriptors(argsEncoded);
+    return GetMetricDescriptorsResult.decode(respEncoded);
   }
 
   async queryOneRow(query: string): Promise<number[]> {
