@@ -129,6 +129,29 @@
     },
     {
       "key": {
+        "uuid": "024f2018_ff3fe9cc",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/memory_allocator_node_guid.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-16T08:19:16Z",
+      "side": 1,
+      "message": "sorry missed this in previous review. GUID has caused confusion in the past because the id is not really 128bit globally unique. Could you please rename to MemoryAllocatorNodeId?",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "060c848f0635283ad9fc855fa3ee10ff44a85d81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49280cbc_c92ab0f2",
         "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
         "patchSetId": 3
