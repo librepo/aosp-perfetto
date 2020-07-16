@@ -48,7 +48,6 @@ double MeanForArray(const uint64_t array[], size_t size) {
     total += array[i];
   }
   return static_cast<double>(total / size);
-
 }
 
 }  //  namespace
@@ -181,7 +180,8 @@ void Watchdog::CheckMemory(uint64_t rss_bytes) {
   // Add the current stat value to the ring buffer and check that the mean
   // remains under our threshold.
   if (memory_window_bytes_.Push(rss_bytes)) {
-    if (memory_window_bytes_.Mean() > static_cast<double>(memory_limit_bytes_)) {
+    if (memory_window_bytes_.Mean() >
+        static_cast<double>(memory_limit_bytes_)) {
       PERFETTO_ELOG(
           "Memory watchdog trigger. Memory window of %f bytes is above the "
           "%" PRIu64 " bytes limit.",

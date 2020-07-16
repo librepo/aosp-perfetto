@@ -114,24 +114,14 @@ uint32_t SetBitsIterator::ReadSetBitBatch(uint32_t block_start) {
     if (batch_count + count_in_block > kBatchSize)
       break;
 
-    // The code below may write one more than |batch_count| because we want to
-    // be branch free and not have to check the whether we've hit the
-    // count_in_block set bits.
-    static_assert(kBatchSize < std::tuple_size<decltype(batch_)>::value,
-                  "Need to have extra byte for branch free code");
-
-    // To make the code branch free, we constantly write the current index in
-    // the bitvector into the batch vector. However, we only increment the index
-    // when the bit is set.
-    //
-    // In other words, this means we keep overwriting the same index over and
-    // over again for every 0 bit and only move to the next index when we see
-    // a 1 bit.
-    uint32_t bv_index = i * BitVector::Block::kBits;
-    blocks[i].IterateAllBits([&batch_count, &bv_index, this](bool is_set) {
-      batch_[batch_count] = bv_index++;
-      batch_count += is_set;
-    });
+    auto fn = [this, &batch_count, i](uint32_t idx) {
+      batch_[batch_count++] = i * BitVector::Block::kBits + idx;
+    };
+    if (count_in_block >= BitVector::Block::kBits - 8) {
+      blocks[i].IterateSetBits<true>(fn);
+    } else {
+      blocks[i].IterateSetBits<false>(fn);
+    }
   }
 
   // The static assert in the constructor ensures that we always have the

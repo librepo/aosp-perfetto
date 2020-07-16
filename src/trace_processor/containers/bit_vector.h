@@ -459,14 +459,24 @@ class BitVector {
       word_ |= (MaskAllBitsSetUntil(diff) << static_cast<uint64_t>(start));
     }
 
-    // Iterates through all bits in this word and invokes |fn| with whether
-    // the bit is true or not.
-    template <typename Fn = void(bool)>
-    void IterateAllBits(Fn fn) const {
-      uint64_t w = word_;
-      for (uint32_t i = 0; i < kBits; ++i) {
-        fn(w & 1ull);
-        w >>= 1ull;
+    template <bool most_ones, typename Fn = void(uint32_t)>
+    void IterateSetBits(Fn fn) const {
+      if ((false)) {
+        uint32_t idx = 0;
+        for (uint64_t w = ~word_; w != 0; w &= w - 1) {
+          uint32_t next_zero = static_cast<uint32_t>(__builtin_ctzll(w));
+          for (; idx < next_zero; ++idx) {
+            fn(idx);
+          }
+          ++idx;
+        }
+        for (; idx < 64; ++idx) {
+          fn(idx);
+        }
+      } else {
+        for (uint64_t w = word_; w != 0; w &= w - 1) {
+          fn(static_cast<uint32_t>(__builtin_ctzll(w)));
+        }
       }
     }
 
@@ -668,12 +678,11 @@ class BitVector {
       return b;
     }
 
-    // Iterates through all bits in this block and invokes |fn| with whether
-    // the bit is true or not.
-    template <typename Fn = void(bool is_set)>
-    void IterateAllBits(Fn fn) const {
+    template <bool most_ones, typename Fn = void(uint32_t idx)>
+    void IterateSetBits(Fn fn) const {
       for (uint32_t i = 0; i < kWords; ++i) {
-        words_[i].IterateAllBits(fn);
+        words_[i].IterateSetBits<most_ones>(
+            [i, fn](uint32_t bit_idx) { fn(i * BitWord::kBits + bit_idx); });
       }
     }
 
