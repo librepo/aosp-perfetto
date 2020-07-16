@@ -22,6 +22,30 @@
       "revId": "01cc52189f72487ef0343a25bf098f768e2ad8f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d19820a_2a96d368",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-16T13:04:54Z",
+      "side": 1,
+      "message": "I tried that. That\u0027s not possible, because that decides that the overload is ambiguous. We\u0027d have to add a new name.\n\nAlso this makes the potential truncation more explicit at the usage point.",
+      "parentUuid": "90214fb6_8cd790bb",
+      "range": {
+        "startLine": 694,
+        "startChar": 27,
+        "endLine": 694,
+        "endChar": 38
+      },
+      "revId": "01cc52189f72487ef0343a25bf098f768e2ad8f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
