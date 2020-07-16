@@ -26,6 +26,11 @@
 
 namespace perfetto {
 namespace profiling {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-macros"
+#define ART_LIBS \
+  { "libart.so", "libartd.so" }
+#pragma GCC diagnostic pop
 
 StackOverlayMemory::StackOverlayMemory(std::shared_ptr<unwindstack::Memory> mem,
                                        uint64_t sp,
@@ -96,9 +101,9 @@ UnwindingMetadata::UnwindingMetadata(base::ScopedFile maps_fd,
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
       ,
       jit_debug(std::unique_ptr<unwindstack::JitDebug>(
-          new unwindstack::JitDebug(fd_mem))),
+          new unwindstack::JitDebug(fd_mem, ART_LIBS))),
       dex_files(std::unique_ptr<unwindstack::DexFiles>(
-          new unwindstack::DexFiles(fd_mem)))
+          new unwindstack::DexFiles(fd_mem, ART_LIBS)))
 #endif
 {
   if (!fd_maps.Parse())
@@ -110,10 +115,10 @@ void UnwindingMetadata::ReparseMaps() {
   fd_maps.Reset();
   fd_maps.Parse();
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-  jit_debug =
-      std::unique_ptr<unwindstack::JitDebug>(new unwindstack::JitDebug(fd_mem));
-  dex_files =
-      std::unique_ptr<unwindstack::DexFiles>(new unwindstack::DexFiles(fd_mem));
+  jit_debug = std::unique_ptr<unwindstack::JitDebug>(
+      new unwindstack::JitDebug(fd_mem, ART_LIBS));
+  dex_files = std::unique_ptr<unwindstack::DexFiles>(
+      new unwindstack::DexFiles(fd_mem, ART_LIBS));
 #endif
 }
 
