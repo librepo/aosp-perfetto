@@ -69,6 +69,23 @@
       "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efbdba70_9f739fb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T16:15:01Z",
+      "side": 1,
+      "message": "Going to go ahead and submit this. A nudge for the jsoncpp authors to consider supporting a non-stream based interface though would be much appreciated in any case :) ",
+      "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
