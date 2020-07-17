@@ -39,6 +39,30 @@
       "revId": "79d85b7d610888553be23e2e8fe4006b1c376f08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0783a049_a1e8c319",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b67fbb_0bf364b3",
+      "range": {
+        "startLine": 307,
+        "startChar": 15,
+        "endLine": 307,
+        "endChar": 18
+      },
+      "revId": "79d85b7d610888553be23e2e8fe4006b1c376f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
