@@ -34,6 +34,24 @@
       "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38bfbc2f_cfd68ce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T10:34:38Z",
+      "side": 1,
+      "message": "We don\u0027t build with JSON support in the Android tree IIRC, so this isn\u0027t a problem.",
+      "parentUuid": "1d09fc57_073563fc",
+      "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
