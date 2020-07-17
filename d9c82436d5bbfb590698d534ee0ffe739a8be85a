@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "88e08ffe_af665ddc",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-17T03:26:08Z",
+      "side": 1,
+      "message": "Hmmm... currently updating and avoiding deprecated declarations means that\u0027s a no. It\u0027s either or. I can try to nudge things on the JsonCpp side to all for a streamless writer class, if it\u0027s a dealbreaker that means we can\u0027t update for now. LMK what you think.",
+      "parentUuid": "0b2dbead_bac531cc",
+      "range": {
+        "startLine": 345,
+        "startChar": 5,
+        "endLine": 345,
+        "endChar": 28
+      },
+      "revId": "d9c82436d5bbfb590698d534ee0ffe739a8be85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "273c8abe_93993ece",
         "filename": "tools/install-build-deps",
         "patchSetId": 5
@@ -79,6 +103,30 @@
       "revId": "d9c82436d5bbfb590698d534ee0ffe739a8be85a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81088d9a_90a6ce7f",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-17T03:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "273c8abe_93993ece",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "d9c82436d5bbfb590698d534ee0ffe739a8be85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

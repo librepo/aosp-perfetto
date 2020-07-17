@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "583e7ee6_c349db88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1729085
+      },
+      "writtenOn": "2020-07-17T03:26:08Z",
+      "side": 1,
+      "message": "Yeah unfortunately there isn\u0027t a non-stream solution for writing in newer JsonCpp versions.\n\nIf this is a dealbreaker please LMK, I\u0027d love to get this updated but I also understand.",
+      "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
