@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5cbebf83_5182b43c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-17T11:09:56Z",
+      "side": 1,
+      "message": "well spotted, done.",
+      "parentUuid": "b59d56c9_9ccee463",
+      "revId": "b5ef0d1505dcbae712a75f824986d28a6080db4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7a3fb13_f2f41fbc",
         "filename": "ui/src/frontend/topbar.ts",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "b5ef0d1505dcbae712a75f824986d28a6080db4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578f98f6_e850566c",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-17T11:09:56Z",
+      "side": 1,
+      "message": "ah well spotted, done",
+      "parentUuid": "c7a3fb13_f2f41fbc",
+      "range": {
+        "startLine": 252,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 18
+      },
+      "revId": "b5ef0d1505dcbae712a75f824986d28a6080db4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
