@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "2ced6bdb_be4400b9",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "605f600b_ac266b1f",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 78
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21afbb5a_978c0fa9",
         "filename": "src/trace_processor/importers/common/process_tracker.cc",
         "patchSetId": 1
@@ -62,6 +86,30 @@
       "revId": "338d805235385e201bea9a43549a562a205b8025",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af8f8b4_717921d4",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21afbb5a_978c0fa9",
+      "range": {
+        "startLine": 99,
+        "startChar": 32,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "51c9f7e9_947b3a7c",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "I added it to ensure that we never overwrite a non-empty name with an empty one. But probably we can just return on empty name in the UpdateThreadName, then we won\u0027t need the kEmpty priority.",
+      "parentUuid": "d173972e_7527ba59",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47ad6fd_f96022ae",
         "filename": "src/trace_processor/importers/common/process_tracker.h",
         "patchSetId": 1
@@ -108,6 +180,30 @@
       "revId": "338d805235385e201bea9a43549a562a205b8025",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c922170_a707040a",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47ad6fd_f96022ae",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "94d31e85_7f45b96f",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96d63a3_e97d51b3",
+      "range": {
+        "startLine": 58,
+        "startChar": 46,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e00d422c_41eb3f93",
         "filename": "src/trace_processor/importers/common/process_tracker.h",
         "patchSetId": 1
@@ -154,6 +274,30 @@
       "revId": "338d805235385e201bea9a43549a562a205b8025",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af9a19a_f0b1c040",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e00d422c_41eb3f93",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "456ae2b2_799f3b30",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d7b12f3_5447c57e",
+      "range": {
+        "startLine": 1353,
+        "startChar": 40,
+        "endLine": 1353,
+        "endChar": 56
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e1f77eb_8c25aa6f",
         "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
         "patchSetId": 1
@@ -200,6 +368,30 @@
       "revId": "338d805235385e201bea9a43549a562a205b8025",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6334413_f85900f2",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1f77eb_8c25aa6f",
+      "range": {
+        "startLine": 109,
+        "startChar": 35,
+        "endLine": 109,
+        "endChar": 62
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -246,6 +438,54 @@
       "revId": "338d805235385e201bea9a43549a562a205b8025",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d6f9d0_f84470fd",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97fa9d7_4dc9c2a8",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d886d3c8_b5c3e3fe",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-17T16:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c217bdee_c70ec8b0",
+      "range": {
+        "startLine": 71,
+        "startChar": 55,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
