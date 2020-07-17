@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ece4ab2d_a92985c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T14:22:11Z",
+      "side": 1,
+      "message": "One comment on the storage of the priority mapping.\n\nI\u0027ll leave the non-TrackDescriptor priorities for Lalit to check 😊",
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21afbb5a_978c0fa9",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T14:22:11Z",
+      "side": 1,
+      "message": "nit: no need for {}",
+      "range": {
+        "startLine": 99,
+        "startChar": 32,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d173972e_7527ba59",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T14:22:11Z",
+      "side": 1,
+      "message": "Do we need this if we have kOther?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00d422c_41eb3f93",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T14:22:11Z",
+      "side": 1,
+      "message": "nit: than",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d7b12f3_5447c57e",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T14:22:11Z",
+      "side": 1,
+      "message": "This probably should have a separate priority (kTrackDescriptorThreadType or similar), with a priority below the name of a ThreadDescriptor above.",
+      "range": {
+        "startLine": 1353,
+        "startChar": 40,
+        "endLine": 1353,
+        "endChar": 56
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97fa9d7_4dc9c2a8",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T14:22:11Z",
+      "side": 1,
+      "message": "not sure if it makes sense to store this into the table.. should we track the thread name priorities in a vector (utid as index mapping to name_priority) inside the ProcessTracker instead?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
