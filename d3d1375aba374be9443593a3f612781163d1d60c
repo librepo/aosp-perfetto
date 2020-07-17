@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "beef613d_2f955169",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_task.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-17T13:35:38Z",
+      "side": 1,
+      "message": "lol done.",
+      "parentUuid": "7ea969b8_bf98349a",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a8176a9_edc8119b",
         "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_task.sql",
         "patchSetId": 1
@@ -56,6 +80,24 @@
       "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1816a44_ff90ee6e",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_task.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-17T13:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8176a9_edc8119b",
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "80c2e86f_c30f99f3",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_task.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-17T13:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2fd9d2_cb99012b",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 9
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6821ae7_24f7cfd6",
         "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_touch_move.sql",
         "patchSetId": 1
@@ -102,6 +168,30 @@
       "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95009a5f_1df26c2a",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_touch_move.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-17T13:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6821ae7_24f7cfd6",
+      "range": {
+        "startLine": 49,
+        "startChar": 58,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "58ef31e1_c3f8d7f8",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_touch_move.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-17T13:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4b7f6d_6fa99a38",
+      "range": {
+        "startLine": 79,
+        "startChar": 24,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e95401b_81a4cdc6",
         "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_touch_move.sql",
         "patchSetId": 1
@@ -139,6 +253,30 @@
       "writtenOn": "2020-07-17T09:29:57Z",
       "side": 1,
       "message": "nice stuff 😊",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "664ffc86_64f9d454",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_touch_move.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-17T13:35:38Z",
+      "side": 1,
+      "message": "Yeah a lot cleaner then the old code... for reference:\n\n```\n SELECT\n          min(slice_id) AS gestureScrollFlowSliceId,\n          ts AS gestureScrollFlowTs,\n          track_id AS gestureScrollFlowTrackId,\n          EXTRACT_ARG(arg_set_id, \"chrome_latency_info.trace_id\")\n              AS gestureScrollFlowTraceId,\n          (\n            SELECT\n              id\n            FROM slice in_query\n            WHERE\n              in_query.depth \u003d 0 AND\n              in_query.track_id \u003d out_query.track_id AND\n              in_query.ts \u003c out_query.ts AND\n              in_query.ts + in_query.dur \u003e out_query.ts\n          ) AS gestureScrollFlowSlice\n        FROM slice out_query\n        WHERE\n          name \u003d \"LatencyInfo.Flow\" AND\n          EXTRACT_ARG(arg_set_id, \"chrome_latency_info.step\") IS NULL\n        GROUP BY gestureScrollFlowTraceId\n```",
+      "parentUuid": "9e95401b_81a4cdc6",
       "range": {
         "startLine": 95,
         "startChar": 4,
