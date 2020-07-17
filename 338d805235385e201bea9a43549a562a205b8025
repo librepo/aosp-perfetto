@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "605f600b_ac266b1f",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T14:26:19Z",
+      "side": 1,
+      "message": "This can come from ftrace so it should really be the caller setting the priority here.",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 78
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21afbb5a_978c0fa9",
         "filename": "src/trace_processor/importers/common/process_tracker.cc",
         "patchSetId": 1
@@ -58,6 +81,52 @@
         "startChar": 2,
         "endLine": 33,
         "endChar": 8
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a47ad6fd_f96022ae",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T14:26:19Z",
+      "side": 1,
+      "message": "Add explicit numbers for the enum fields?",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96d63a3_e97d51b3",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T14:26:19Z",
+      "side": 1,
+      "message": "I\u0027d remove the thread_name_id here honestly and force people to call UpdateThreadName so we\u0027re super explicit about priority assigned here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 46,
+        "endLine": 65,
+        "endChar": 0
       },
       "revId": "338d805235385e201bea9a43549a562a205b8025",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -111,6 +180,29 @@
     },
     {
       "key": {
+        "uuid": "8e1f77eb_8c25aa6f",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T14:26:19Z",
+      "side": 1,
+      "message": "This is still ftrace",
+      "range": {
+        "startLine": 109,
+        "startChar": 35,
+        "endLine": 109,
+        "endChar": 62
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c97fa9d7_4dc9c2a8",
         "filename": "src/trace_processor/tables/metadata_tables.h",
         "patchSetId": 1
@@ -125,6 +217,29 @@
       "range": {
         "startLine": 72,
         "startChar": 0,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "338d805235385e201bea9a43549a562a205b8025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c217bdee_c70ec8b0",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T14:26:19Z",
+      "side": 1,
+      "message": "This is an implementaton detail of process tracking so really should not be exposed outside of proicess tracker. I\u0027d store this there.",
+      "range": {
+        "startLine": 71,
+        "startChar": 55,
         "endLine": 72,
         "endChar": 55
       },
