@@ -18,7 +18,15 @@ SELECT
   -- Each trace_id (in our example trace not true in general) has 8 steps. There
   -- are 139 scrolls. So we expect 1112 rows in total 72 of which are janky.
   (
-    SELECT COUNT(*) FROM scroll_jank
+    SELECT
+      COUNT(*)
+    FROM (
+      SELECT
+        trace_id,
+        COUNT(*)
+      FROM scroll_flow_event
+      GROUP BY trace_id
+    )
   ) AS total_scroll_updates,
   (
     SELECT COUNT(*) FROM scroll_flow_event
