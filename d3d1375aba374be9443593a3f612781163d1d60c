@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd3efffc_b4b347b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T09:29:57Z",
+      "side": 1,
+      "message": "looking great % couple of nits. Thanks for the comments all around 😊",
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ea969b8_bf98349a",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_task.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T09:29:57Z",
+      "side": 1,
+      "message": "ubernit: extend these lines to 80 chars?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8176a9_edc8119b",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_task.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T09:29:57Z",
+      "side": 1,
+      "message": "nit: -- Grab the last LatencyInfo.Flow for each trace_id on the browser main.",
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2fd9d2_cb99012b",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_task.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T09:29:57Z",
+      "side": 1,
+      "message": "nit: consistent False/FALSE (and True/TRUE) capitalization 😊",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 9
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6821ae7_24f7cfd6",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_touch_move.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T09:29:57Z",
+      "side": 1,
+      "message": "nit: figure",
+      "range": {
+        "startLine": 49,
+        "startChar": 58,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4b7f6d_6fa99a38",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_touch_move.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T09:29:57Z",
+      "side": 1,
+      "message": "typo: begin",
+      "range": {
+        "startLine": 79,
+        "startChar": 24,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e95401b_81a4cdc6",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_blocking_touch_move.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T09:29:57Z",
+      "side": 1,
+      "message": "nice stuff 😊",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "d3d1375aba374be9443593a3f612781163d1d60c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
