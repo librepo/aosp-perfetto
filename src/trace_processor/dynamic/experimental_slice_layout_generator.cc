@@ -104,7 +104,8 @@ tables::SliceTable::Id ExperimentalSliceLayoutGenerator::InsertSlice(
     std::map<tables::SliceTable::Id, tables::SliceTable::Id>& id_map,
     tables::SliceTable::Id id,
     base::Optional<tables::SliceTable::Id> parent_id) {
-  if (parent_id) {
+  if (parent_id && id_map.find(parent_id.value()) != id_map.end()) {
+    // Check if parent_id exists to avoid negative duration parent slices.
     tables::SliceTable::Id root_id = id_map[parent_id.value()];
     id_map[id] = root_id;
     return root_id;
@@ -175,6 +176,14 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
     uint32_t depth = depth_col[i];
     int64_t start = ts_col[i];
     int64_t dur = dur_col[i];
+    if (dur < 0) {
+      // We do not want negative duration slices to be considered, otherwise
+      // they get treated as infinitely long and skew the depths for all the
+      // remaining slices.
+      // This is particularly useful for Frame events where negative duration
+      // slices can pop in at the end of a trace or due to missing events.
+      continue;
+    }
     int64_t end = start + dur;
     InsertSlice(id_map, id, parent_id);
     std::map<tables::SliceTable::Id, GroupInfo>::iterator it;
@@ -262,8 +271,10 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
     TrackId track_id = track_id_col[i];
     tables::SliceTable::Id id = id_col[i];
     uint32_t depth = depth_col[i];
-    if (selected.count(track_id) == 0) {
-      // Don't care about depth for slices from non-selected tracks:
+    if (selected.count(track_id) == 0 || id_map.find(id) == id_map.end()) {
+      // Don't care about depth for
+      //    1) slices from non-selected tracks
+      //    2) negative duration slices
       layout_depth_column->Append(0);
       // We (ab)use this column to also filter out all the slices we don't care
       // about by giving it a different value.

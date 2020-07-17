@@ -251,6 +251,31 @@ TEST(ExperimentalSliceLayoutGeneratorTest, FilterOutTracks) {
 )");
 }
 
+TEST(ExperimentalSliceLayoutGeneratorTest, NegativeDurationSlices) {
+  StringPool pool;
+  tables::SliceTable slice_table(&pool, nullptr);
+  StringId name1 = pool.InternString("Slice1");
+  StringId name2 = pool.InternString("Slice2");
+  StringId name3 = pool.InternString("slice3");
+
+  auto a = Insert(&slice_table, 0 /*ts*/, -1 /*dur*/, 1 /*track_id*/, name1,
+                  base::nullopt);
+  auto b = Insert(&slice_table, 0 /*ts*/, 5 /*dur*/, 2 /*track_id*/, name2,
+                  base::nullopt);
+  auto c = Insert(&slice_table, 2 /*ts*/, 6 /*dur*/, 1 /*track_id*/, name3, a);
+  base::ignore_result(b);
+  base::ignore_result(c);
+
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  std::unique_ptr<Table> table = gen.ComputeTable(
+      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")}}, {});
+  ExpectOutput(*table, R"(
+#####
+
+  ######
+)");
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
