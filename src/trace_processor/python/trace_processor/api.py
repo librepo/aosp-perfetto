@@ -12,7 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import time
+import os
+
 from .http import TraceProcessorHttp
+from .shell import load_shell
 
 
 class TraceProcessor:
@@ -73,7 +77,21 @@ class TraceProcessor:
       return row
 
   def __init__(self, uri):
-    self.http = TraceProcessorHttp(uri)
+    if uri.startswith('localhost'):
+      self.http = TraceProcessorHttp(uri)
+    else:
+      self.http = TraceProcessorHttp(load_shell())
+      time.sleep(2)
+
+      file = open(uri, 'rb')
+      f_size = os.path.getsize(uri)
+      bytes_read = 0
+      while (bytes_read < f_size):
+        chunk = file.read(32 * 1024 * 1024)
+        self.http.parse(chunk)
+        bytes_read += chunk.__sizeof__()
+      file.close()
+      self.http.notify_eof()
 
   def query(self, sql):
     response = self.http.execute_query(sql)
