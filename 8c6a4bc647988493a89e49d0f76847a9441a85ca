@@ -52,6 +52,23 @@
       "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01796608_89d194c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T11:34:17Z",
+      "side": 1,
+      "message": "+1 I commented above that we don\u0027t build with JSON in Android tree.",
+      "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
