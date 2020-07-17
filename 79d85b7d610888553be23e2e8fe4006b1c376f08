@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd205937_43fc346e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-17T12:49:13Z",
+      "side": 1,
+      "message": "Nice, LGTM with a minor comment",
+      "revId": "79d85b7d610888553be23e2e8fe4006b1c376f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8b67fbb_0bf364b3",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-17T12:49:13Z",
+      "side": 1,
+      "message": "replace accident :)",
+      "range": {
+        "startLine": 307,
+        "startChar": 15,
+        "endLine": 307,
+        "endChar": 18
+      },
+      "revId": "79d85b7d610888553be23e2e8fe4006b1c376f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
