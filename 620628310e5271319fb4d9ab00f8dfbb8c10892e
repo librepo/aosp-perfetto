@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d137b3d1_f72019f7",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-17T10:13:30Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll try this out once its landed to verify but looks good.",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 35
+      },
+      "revId": "620628310e5271319fb4d9ab00f8dfbb8c10892e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
