@@ -16,6 +16,24 @@
       "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d09fc57_073563fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-17T10:32:48Z",
+      "side": 1,
+      "message": "I just checked and the binary impact on this is 12K so I guess we can live with it and doesn\u0027t justify more roadbumps for your effort (I\u0027m always for staying up to date with 3p libraries).\n\nThere\u0027s only one Q I have: does this code still build with v1.0.0 ?\nThis code is also built in the android tree, where we use Android\u0027s external/jsoncpp, which seems stuck @ v1.0.0.\nTBH TreeHugger seems happy so I guess it just work?\nAre you aware about anything that would make this not compatible with v1.0.0?",
+      "parentUuid": "583e7ee6_c349db88",
+      "revId": "8c6a4bc647988493a89e49d0f76847a9441a85ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
