@@ -12,7 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import time
+from multiprocessing import Process, Queue
+
 from .http import TraceProcessorHttp
+from .shell import load_shell
 
 
 class TraceProcessor:
@@ -73,7 +77,11 @@ class TraceProcessor:
       return row
 
   def __init__(self, uri):
-    self.http = TraceProcessorHttp(uri)
+    if uri.startswith('localhost'):
+      self.http = TraceProcessorHttp(uri)
+    else:
+      self.http = TraceProcessorHttp(load_shell(uri))
+      time.sleep(5)
 
   def query(self, sql):
     response = self.http.execute_query(sql)

@@ -13,7 +13,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from urllib import request
+from urllib import request, error
+import json
 
 from .protos import ProtoFactory
 

@@ -24,7 +24,7 @@ def main():
   parser.add_argument(
       "-a",
       "--address",
-      help="Address at which trace_processor is being run, e.g. 127.0.0.1:9001",
+      help="Address at which trace_processor is being run, e.g. localhost:9001",
       required=True,
       type=str)
   parser.add_argument(
@@ -34,7 +34,7 @@ def main():
   # TODO(@aninditaghosh): Load trace into trace_processor_shell
 
   # Call functions on the loaded trace
-  tp = TraceProcessor(args.address)
+  tp = TraceProcessor(args.file)
   res_it = tp.query('select * from slice limit 10')
   for row in res_it:
     print(row.name)
