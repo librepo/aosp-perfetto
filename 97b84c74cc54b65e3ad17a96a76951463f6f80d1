@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a47b838b_48a4459f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T16:09:56Z",
+      "side": 1,
+      "message": "Just one last comment.",
+      "revId": "97b84c74cc54b65e3ad17a96a76951463f6f80d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "572d2ab9_551ff532",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T16:09:56Z",
+      "side": 1,
+      "message": "Because this is the only place in trace processor where the thread table should be added to, I\u0027d DCHECK that the size matches the new utid and emplace_back here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 65
+      },
+      "revId": "97b84c74cc54b65e3ad17a96a76951463f6f80d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
