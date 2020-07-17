@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "aa5cccef_61d86efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-17T14:11:04Z",
+      "side": 1,
+      "message": "LG with minor comment",
+      "revId": "e5cc028faa829bba775856042d63ce0ecc6f3e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0566961c_abc329b0",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
         "patchSetId": 2
@@ -35,6 +52,29 @@
         "startChar": 7,
         "endLine": 172,
         "endChar": 30
+      },
+      "revId": "e5cc028faa829bba775856042d63ce0ecc6f3e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5edf93d4_acaef1e7",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-17T14:11:04Z",
+      "side": 1,
+      "message": "I am not sure we should raise an error for this. I think we established this can just happen on phones. Pepole will file bugs otherwise",
+      "range": {
+        "startLine": 152,
+        "startChar": 56,
+        "endLine": 152,
+        "endChar": 62
       },
       "revId": "e5cc028faa829bba775856042d63ce0ecc6f3e21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
