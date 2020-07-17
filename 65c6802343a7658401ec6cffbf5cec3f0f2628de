@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04b3596_07079655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T18:12:43Z",
+      "side": 1,
+      "message": "Overall makes sense. Some comments below.",
+      "revId": "65c6802343a7658401ec6cffbf5cec3f0f2628de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e27942ba_d809f445",
+        "filename": "src/trace_processor/python/example.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T18:12:43Z",
+      "side": 1,
+      "message": "I think this TODO can be removed now :)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 63
+      },
+      "revId": "65c6802343a7658401ec6cffbf5cec3f0f2628de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58912c96_e725566c",
+        "filename": "src/trace_processor/python/example.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T18:12:43Z",
+      "side": 1,
+      "message": "Now that we have both address and file apis, I\u0027d add some error checking code (after removing the required\u003dTrue above) to do the following:\n1. If only address is specified, do what you do now.\n2. If both address and file are specified, pass both to the TraceProcessor class. In the constructor there, don\u0027t create a subprocess - instead connect to the address and parse the file.\n3. If only file is specified, do what you do now.\n4. If neither are specified, throw an exception :D",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "65c6802343a7658401ec6cffbf5cec3f0f2628de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e71cdf2e_769fe4ab",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T18:12:43Z",
+      "side": 1,
+      "message": "This feels a little brittle. Can we instead use something like [1] to parse the uri and see what the type is?\n\n[1] https://docs.python.org/3/library/urllib.parse.html",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "65c6802343a7658401ec6cffbf5cec3f0f2628de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8fd820_6250efbc",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T18:12:43Z",
+      "side": 1,
+      "message": "So sleeping here feels off (I was suggesting more as a temporary thing earlier).\n\nInstead of this, load_shell should poll localhost:9001 until a response is returned.",
+      "range": {
+        "startLine": 83,
+        "startChar": 50,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "65c6802343a7658401ec6cffbf5cec3f0f2628de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a292af3f_3ef07c81",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T18:12:43Z",
+      "side": 1,
+      "message": "Becuase we plan on overloading this logic in G3, I\u0027d pull this into a separate file as with the other G3 specific code.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "65c6802343a7658401ec6cffbf5cec3f0f2628de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6530b6fb_ec9a59b2",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-17T18:12:43Z",
+      "side": 1,
+      "message": "Because we also have shell as a data dependency in standalone Bazel, I\u0027d try and open trace_processor_shell first and see if it exists. If it does, I\u0027d Popen that instead of downloading/running the perfetto.dev version.",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "65c6802343a7658401ec6cffbf5cec3f0f2628de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
