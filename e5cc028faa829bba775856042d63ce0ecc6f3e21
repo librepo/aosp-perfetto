@@ -16,6 +16,52 @@
       "revId": "e5cc028faa829bba775856042d63ce0ecc6f3e21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0566961c_abc329b0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T13:19:43Z",
+      "side": 1,
+      "message": "nit: first_ftrace_packet_seen_ or something similar (since the parser can\u0027t be a packet :))",
+      "range": {
+        "startLine": 172,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 30
+      },
+      "revId": "e5cc028faa829bba775856042d63ce0ecc6f3e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae816449_7c48ee5a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-17T13:19:43Z",
+      "side": 1,
+      "message": "nit: \"so\"?",
+      "range": {
+        "startLine": 1756,
+        "startChar": 61,
+        "endLine": 1756,
+        "endChar": 63
+      },
+      "revId": "e5cc028faa829bba775856042d63ce0ecc6f3e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
