@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b59d56c9_9ccee463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-17T10:17:06Z",
+      "side": 1,
+      "message": "Looks so good!\n\nCurrently the query in trace_error_controller.ts that decides whether the error icon appears is:\nSELECT sum(value) FROM stats WHERE severity \u003d \u0027error\u0027\nSo you may want to update it to include data loss.\n\nLGTM after that",
+      "revId": "b5ef0d1505dcbae712a75f824986d28a6080db4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7a3fb13_f2f41fbc",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-17T10:17:06Z",
+      "side": 1,
+      "message": "This is now unnecessary",
+      "range": {
+        "startLine": 252,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 18
+      },
+      "revId": "b5ef0d1505dcbae712a75f824986d28a6080db4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
