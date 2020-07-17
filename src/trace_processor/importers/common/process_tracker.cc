@@ -35,6 +35,9 @@ UniqueTid ProcessTracker::StartNewThread(base::Optional<int64_t> timestamp,
   tables::ThreadTable::Row row;
   row.tid = tid;
   row.name = thread_name_id;
+  row.name_priority = static_cast<uint32_t>(thread_name_id.is_null()
+                                                ? ThreadNamePriority::kEmpty
+                                                : ThreadNamePriority::kOther);
   row.start_ts = timestamp;
 
   auto* thread_table = context_->storage->mutable_thread_table();
@@ -89,19 +92,19 @@ UniqueTid ProcessTracker::GetOrCreateThread(uint32_t tid) {
 }
 
 UniqueTid ProcessTracker::UpdateThreadName(uint32_t tid,
-                                           StringId thread_name_id) {
+                                           StringId thread_name_id,
+                                           ThreadNamePriority priority) {
   auto* thread_table = context_->storage->mutable_thread_table();
   auto utid = GetOrCreateThread(tid);
-  if (!thread_name_id.is_null())
+  if (thread_name_id.is_null()) {
+    priority = ThreadNamePriority::kEmpty;
+  }
+  if (static_cast<uint32_t>(priority) >= thread_table->name_priority()[utid]) {
     thread_table->mutable_name()->Set(utid, thread_name_id);
+    thread_table->mutable_name_priority()->Set(utid,
+                                               static_cast<uint32_t>(priority));
+  }
   return utid;
-}
-
-void ProcessTracker::SetThreadNameIfUnset(UniqueTid utid,
-                                          StringId thread_name_id) {
-  auto* thread_table = context_->storage->mutable_thread_table();
-  if (thread_table->name()[utid].is_null())
-    thread_table->mutable_name()->Set(utid, thread_name_id);
 }
 
 bool ProcessTracker::IsThreadAlive(UniqueTid utid) {

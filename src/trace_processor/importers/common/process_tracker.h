@@ -26,6 +26,17 @@
 namespace perfetto {
 namespace trace_processor {
 
+// Thread names can come from different sources, and we don't always want to
+// overwrite the previously set name. This enum determines the priority of
+// different sources.
+enum class ThreadNamePriority {
+  kEmpty,
+  kOther,
+  kFtrace,
+  kProcessTree,
+  kTrackDescriptor,
+};
+
 class ProcessTracker {
  public:
   explicit ProcessTracker(TraceProcessorContext*);
@@ -65,14 +76,11 @@ class ProcessTracker {
   // Returns the thread utid (or creates a new entry if not present)
   UniqueTid GetOrCreateThread(uint32_t tid);
 
-  // Called when a sched switch event is seen in the trace. Retrieves the
-  // UniqueTid that matches the tid or assigns a new UniqueTid and stores
-  // the thread_name_id.
-  virtual UniqueTid UpdateThreadName(uint32_t tid, StringId thread_name_id);
-
-  // Assigns the given name to the thread identified |utid| if it does not
-  // have a name yet.
-  virtual void SetThreadNameIfUnset(UniqueTid utid, StringId thread_name_id);
+  // Assigns the given name to the thread if the new name has a higher priority
+  // that the existing one. Returns the utid of the thread.
+  virtual UniqueTid UpdateThreadName(uint32_t tid,
+                                     StringId thread_name_id,
+                                     ThreadNamePriority priority);
 
   // Called when a thread is seen the process tree. Retrieves the matching utid
   // for the tid and the matching upid for the tgid and stores both.
