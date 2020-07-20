@@ -16,6 +16,29 @@
       "revId": "a7f27d831ecd53c24b60c0282295c67449093510",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a587e0a4_7b7094be",
+        "filename": "ui/deploy",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-20T16:05:06Z",
+      "side": 1,
+      "message": "Maybe we should just delete these, if you set `--debug` and `--prod` you\u0027ll get a debug version not a release version.",
+      "range": {
+        "startLine": 22,
+        "startChar": 46,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "a7f27d831ecd53c24b60c0282295c67449093510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
