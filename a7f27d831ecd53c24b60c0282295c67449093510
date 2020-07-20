@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "8949d764_ddd4bb2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-20T16:10:14Z",
+      "side": 1,
+      "message": "(lgtm % that one comment)",
+      "revId": "a7f27d831ecd53c24b60c0282295c67449093510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a587e0a4_7b7094be",
         "filename": "ui/deploy",
         "patchSetId": 1
