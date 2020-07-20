@@ -35,10 +35,11 @@ def main():
 
   # Call functions on the loaded trace
   tp = TraceProcessor(args.address)
-  res_it = tp.query('select * from slice limit 10')
-  for row in res_it:
-    print(row.name)
+  # res_it = tp.query('select * from slice limit 10')
+  # for row in res_it:
+  #   print(row.name)
   am_metrics = tp.metric(['android_mem'])
+  print(am_metrics)
 
 
 if __name__ == "__main__":
