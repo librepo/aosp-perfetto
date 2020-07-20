@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e773ca7_0cef0a6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:18:48Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure one of the reasons you were seeing a lot of unfinished slices was because of aosp/1363629.\n\nI\u0027m not 100% on whether this change would be needed after that one.",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
