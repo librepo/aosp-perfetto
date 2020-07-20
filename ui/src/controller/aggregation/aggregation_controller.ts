@@ -33,6 +33,9 @@ export abstract class AggregationController extends Controller<'main'> {
   abstract async createAggregateView(
       engine: Engine, area: TimestampedAreaSelection): Promise<boolean>;
 
+  abstract async getDescription(engine: Engine, area: TimestampedAreaSelection):
+      Promise<string>;
+
   abstract getTabName(): string;
   abstract getDefaultSorting(): Sorting;
   abstract getColumnDefinitions(): ColumnDef[];
@@ -78,7 +81,12 @@ export abstract class AggregationController extends Controller<'main'> {
       const viewExists =
           await this.createAggregateView(this.args.engine, selectedArea);
       if (!viewExists) {
-        return {tabName: this.getTabName(), columns: [], strings: []};
+        return {
+          tabName: this.getTabName(),
+          columns: [],
+          strings: [],
+          description: ''
+        };
       }
     }
 
@@ -95,9 +103,10 @@ export abstract class AggregationController extends Controller<'main'> {
 
     const numRows = +result.numRecords;
     const columns = defs.map(def => this.columnFromColumnDef(def, numRows));
-
-    const data:
-        AggregateData = {tabName: this.getTabName(), columns, strings: []};
+    const description =
+        await this.getDescription(this.args.engine, selectedArea);
+    const data: AggregateData =
+        {tabName: this.getTabName(), columns, strings: [], description};
 
     const stringIndexes = new Map<string, number>();
     function internString(str: string) {

@@ -47,6 +47,7 @@ export interface ColumnDef {
 export interface AggregateData {
   tabName: string;
   columns: Column[];
+  description: string;
   // For string interning.
   strings: string[];
 }

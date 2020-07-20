@@ -55,6 +55,10 @@ export class CpuAggregationController extends AggregationController {
     await engine.query(query);
     return true;
   }
+  async getDescription(_: Engine, _s: TimestampedAreaSelection):
+      Promise<string> {
+    return '';
+  }
 
   getTabName() {
     return 'CPU Slices';

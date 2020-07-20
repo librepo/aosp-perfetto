@@ -15,6 +15,7 @@
 import {ColumnDef} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
 import {Sorting, TimestampedAreaSelection} from '../../common/state';
+import {translateState} from '../../common/thread_state';
 import {toNs} from '../../common/time';
 import {
   Config,
@@ -25,6 +26,8 @@ import {globals} from '../globals';
 import {AggregationController} from './aggregation_controller';
 
 export class ThreadAggregationController extends AggregationController {
+  private utids?: number[];
+
   async createAggregateView(
       engine: Engine, selectedArea: TimestampedAreaSelection) {
     await engine.query(`drop view if exists ${this.kind};`);
@@ -33,15 +36,15 @@ export class ThreadAggregationController extends AggregationController {
 
     // TODO(taylori): Thread state tracks should have a real track id in the
     // trace processor.
-    const utids = [];
+    this.utids = [];
     for (const trackId of area.tracks) {
       const track = globals.state.tracks[trackId];
       // Track will be undefined for track groups.
       if (track !== undefined && track.kind === THREAD_STATE_TRACK_KIND) {
-        utids.push((track.config as Config).utid);
+        this.utids.push((track.config as Config).utid);
       }
     }
-    if (utids.length === 0) return false;
+    if (this.utids.length === 0) return false;
 
     const query = `create view ${this.kind} as
       SELECT process.name as process_name, pid, thread.name as thread_name, tid,
@@ -52,13 +55,38 @@ export class ThreadAggregationController extends AggregationController {
       FROM process
       JOIN thread USING(upid)
       JOIN thread_state USING(utid)
-      WHERE utid IN (${utids}) AND
+      WHERE utid IN (${this.utids}) AND
       thread_state.ts + thread_state.dur > ${toNs(area.startSec)} AND
       thread_state.ts < ${toNs(area.endSec)}
       GROUP BY utid, state`;
 
     await engine.query(query);
     return true;
+  }
+
+  async getDescription(engine: Engine, selectedArea: TimestampedAreaSelection):
+      Promise<string> {
+    const area = selectedArea.area;
+    if (area === undefined) return '';
+    if (this.utids === undefined || this.utids.length === 0) return '';
+    const query = `select state, sum(dur) as total_dur from process
+      JOIN thread USING(upid)
+      JOIN thread_state USING(utid)
+      WHERE utid IN (${this.utids}) AND thread_state.ts + thread_state.dur > ${
+        toNs(area.startSec)} AND
+      thread_state.ts < ${toNs(area.endSec)}
+      GROUP BY state`;
+    const result = await engine.query(query);
+    const numRows = +result.numRecords;
+    let out = 'State summary: ';
+
+    for (let row = 0; row < numRows; row++) {
+      out += translateState(result.columns[0].stringValues![row]);
+      out += ': ';
+      out += `${result.columns[1].longValues![row] / 1000000}`;
+      out += ' ms ';
+    }
+    return out;
   }
 
   getColumnDefinitions(): ColumnDef[] {

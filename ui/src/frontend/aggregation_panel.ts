@@ -31,6 +31,7 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
     return m(
         '.details-panel',
         m('.details-panel-heading.aggregation',
+          this.showDescription(attrs.data.description),
           this.showTimeRange(),
           m('table',
             m('tr',
@@ -94,6 +95,11 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
     if (area === undefined) return undefined;
     const rangeDurationMs = (area.endSec - area.startSec) * 1e3;
     return m('.time-range', `Selected range: ${rangeDurationMs.toFixed(6)} ms`);
+  }
+
+  showDescription(description: string) {
+    if (description === undefined) return undefined;
+    return m('.description', description);
   }
 
   renderCanvas() {}
