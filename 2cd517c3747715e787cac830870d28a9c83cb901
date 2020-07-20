@@ -16,6 +16,161 @@
       "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2fb6210_1038f092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-20T12:08:59Z",
+      "side": 1,
+      "message": "LGTM modulo the newly introduced client and producer methods having overly vague names given their restricted use.\n\nSeparately, mildly unsure how the extra tests will impact treehugger flakiness (but it\u0027s the usual tradeoff of full coverage vs runtime/flakiness, so we\u0027ll just have to keep an eye on the latter in practice).",
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f072e45a_5233b5ea",
+        "filename": "src/profiling/memory/client_ext_factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-20T12:08:59Z",
+      "side": 1,
+      "message": "Worth calling this more specifically (e.g. StartHeapprofdIfStatic), as long as it\u0027s only relevant to one configuration?\n\nOtherwise, this seems overly opaque (e.g. \"why is EnableHeapprofd empty?\") to unfamiliar readers.",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab7ebb4_d68dfcac",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-20T12:08:59Z",
+      "side": 1,
+      "message": "here and elsewhere:|pid| always seems to be used as a u64, with many scattered casts. How about casting to u64 here, to avoid the rest of the casts?",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 31
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d743c384_e8dc487d",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-20T12:08:59Z",
+      "side": 1,
+      "message": "nitty nit: missing linebreak",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 1
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea9f8225_a862dc2b",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-20T12:08:59Z",
+      "side": 1,
+      "message": "optional nitty nit: missing linebreak",
+      "range": {
+        "startLine": 1071,
+        "startChar": 0,
+        "endLine": 1071,
+        "endChar": 1
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd77d9c4_3e5732b4",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-20T12:08:59Z",
+      "side": 1,
+      "message": "Can we find a better name, or at least comment the purpose of this function? I can see its purpose while looking at the diff, but would otherwise find it confusing (in that it\u0027s only used in static heapprofd producer instances, and otherwise is N/A).",
+      "range": {
+        "startLine": 176,
+        "startChar": 7,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74fba7d4_33c3ad8d",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-20T12:08:59Z",
+      "side": 1,
+      "message": "Would be nice to have a very short comment stating which operations were flagged by MSAN. Useful both as a reminder to ourselves (if e.g. this gets refactored further), but also for unfamiliar readers. Separately, it shows that the suppression is understood and intentional.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
