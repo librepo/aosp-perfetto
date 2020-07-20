@@ -315,6 +315,30 @@
       "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "551bdcbf_4143b4ea",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-20T12:54:43Z",
+      "side": 1,
+      "message": "So do we still need the no_sanitize attribute? To clarify, I was suggesting adding an explanatory comment in the code.",
+      "parentUuid": "8bc23ba5_d4d5c1b2",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
