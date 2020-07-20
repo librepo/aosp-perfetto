@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78c925ad_cf00ff89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-20T13:07:57Z",
+      "side": 1,
+      "message": "Based on aosp/1325116\n\nOnly version1 for now, version2 in the following CLs\n\n\n\nFor now, it is not working in case if Begin() of flow_tracker and Begin() of the slice_tracker happen on the same timestamp but flow_tracker Begin() triggered first\n\nexample:\n{ph:\"s\", ts: 1000005, ...},\n{ph:\"B\", ts: 1000005, ...}, \u003c\u003d this slice is enclosing for the previous flow event\n{ph:\"E\", ts: 1000010, ...},\n{ph:\"f\", ts: 1000015, ...},\n{ph:\"X\", ts: 1000020, ...},",
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
