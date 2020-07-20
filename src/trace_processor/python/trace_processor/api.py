@@ -12,7 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from urllib.error import URLError
+
 from .http import TraceProcessorHttp
+from .parse import parse_file
+from .shell import load_shell
 
 
 class TraceProcessor:
@@ -72,8 +76,18 @@ class TraceProcessor:
       self.__next_index = self.__next_index + len(self.__column_names)
       return row
 
-  def __init__(self, uri):
-    self.http = TraceProcessorHttp(uri)
+  def __init__(self, uri, file_path=None):
+    try:
+      tp = TraceProcessorHttp(uri)
+      tp.status()
+      if file_path:
+        parse_file(tp, file_path)
+    except URLError:
+      url, self.subprocess = load_shell()
+      tp = TraceProcessorHttp(url)
+      parse_file(tp, uri)
+
+    self.http = tp
 
   def query(self, sql):
     response = self.http.execute_query(sql)
@@ -85,3 +99,6 @@ class TraceProcessor:
     if response.error:
       raise Exception(response.error)
     return response.metrics
+
+  def close(self):
+    self.subprocess.kill()
