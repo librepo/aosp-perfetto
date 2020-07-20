@@ -24,6 +24,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
+#include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
@@ -62,6 +63,7 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
   ProcessTracker* procs = context_->process_tracker.get();
   TraceStorage* storage = context_->storage.get();
   SliceTracker* slice_tracker = context_->slice_tracker.get();
+  FlowTracker* flow_tracker = context_->flow_tracker.get();
 
   auto& ph = value["ph"];
   if (!ph.isString())
@@ -70,14 +72,18 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
 
   base::Optional<uint32_t> opt_pid;
   base::Optional<uint32_t> opt_tid;
+  base::Optional<std::string> opt_id;
 
   if (value.isMember("pid"))
     opt_pid = json::CoerceToUint32(value["pid"]);
   if (value.isMember("tid"))
     opt_tid = json::CoerceToUint32(value["tid"]);
+  if (value.isMember("id"))
+    opt_id = value["id"].asCString();
 
   uint32_t pid = opt_pid.value_or(0);
   uint32_t tid = opt_tid.value_or(pid);
+  std::string id = opt_id.value_or("");
 
   base::StringView cat = value.isMember("cat")
                              ? base::StringView(value["cat"].asCString())
@@ -97,6 +103,7 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
                                inserter);
     }
   };
+  // todo: should we get track_id outside of the switch?
   switch (phase) {
     case 'B': {  // TRACE_EVENT_BEGIN.
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
@@ -116,6 +123,23 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
       slice_tracker->Scoped(timestamp, track_id, cat_id, name_id,
                             opt_dur.value(), args_inserter);
+      break;
+    }
+    case 's': {  // TRACE_EVENT_FLOW_START
+      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      flow_tracker->Begin(track_id, id);
+      break;
+    }
+    case 't': {  // TRACE_EVENT_FLOW_STEP
+      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      flow_tracker->Step(track_id, id);
+      break;
+    }
+    case 'f': {  // TRACE_EVENT_FLOW_END
+      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      bool bind_enclosing_slice =
+          value.isMember("bp") && strcmp(value["bp"].asCString(), "e") == 0;
+      flow_tracker->End(track_id, id, bind_enclosing_slice);
       break;
     }
     case 'M': {  // Metadata events (process and thread names).
