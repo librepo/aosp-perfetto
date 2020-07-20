@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "5ed9b984_a213bbbd",
+        "filename": "src/profiling/memory/client_ext_factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T12:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f072e45a_5233b5ea",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ab7ebb4_d68dfcac",
         "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
         "patchSetId": 6
@@ -79,6 +103,30 @@
       "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a66e61f_320deaf6",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T12:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab7ebb4_d68dfcac",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 31
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "f820c02a_a35e598a",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T12:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d743c384_e8dc487d",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 1
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea9f8225_a862dc2b",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 6
@@ -125,6 +197,30 @@
       "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c393eda0_fdf20b30",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T12:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea9f8225_a862dc2b",
+      "range": {
+        "startLine": 1071,
+        "startChar": 0,
+        "endLine": 1071,
+        "endChar": 1
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "c3c9dc70_2c7d1e5e",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T12:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd77d9c4_3e5732b4",
+      "range": {
+        "startLine": 176,
+        "startChar": 7,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74fba7d4_33c3ad8d",
         "filename": "src/profiling/memory/wire_protocol.cc",
         "patchSetId": 6
@@ -171,6 +291,30 @@
       "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc23ba5_d4d5c1b2",
+        "filename": "src/profiling/memory/wire_protocol.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T12:47:40Z",
+      "side": 1,
+      "message": "Oh, I think this was from when we left the unused space of the requested allocations uninitialized. I changed that to memset to 0, because it\u0027s not in a hotpath.",
+      "parentUuid": "74fba7d4_33c3ad8d",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "2cd517c3747715e787cac830870d28a9c83cb901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
