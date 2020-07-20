@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36a87572_f28c896b",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-20T14:44:43Z",
+      "side": 1,
+      "message": "Is the mode env var new in this cl? Should it be documented somewhere?",
+      "range": {
+        "startLine": 41,
+        "startChar": 28,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e0de816_e61e7361",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-20T14:44:43Z",
+      "side": 1,
+      "message": "It\u0027s not clear how to set this or what the valid modes are from this error message.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2426ad14_403ee67c",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-20T14:44:43Z",
+      "side": 1,
+      "message": "nit: unneeded?",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6866df7_5e6c7b82",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-20T14:44:43Z",
+      "side": 1,
+      "message": "Did you want to wrap in PERFETTO_EINTR?",
+      "range": {
+        "startLine": 357,
+        "startChar": 21,
+        "endLine": 357,
+        "endChar": 25
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
