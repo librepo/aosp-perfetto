@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d92b3c63_e3916df8",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T14:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a87572_f28c896b",
+      "range": {
+        "startLine": 41,
+        "startChar": 28,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e0de816_e61e7361",
         "filename": "src/profiling/symbolizer/local_symbolizer.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc184a3_a58e807f",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T14:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e0de816_e61e7361",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b3d6cf8b_d50514ca",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T14:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2426ad14_403ee67c",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6866df7_5e6c7b82",
         "filename": "src/profiling/symbolizer/local_symbolizer.cc",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b81625b_79c593dd",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-20T14:55:30Z",
+      "side": 1,
+      "message": "Can do for consistency, but block device file reads never give you EINTR.",
+      "parentUuid": "d6866df7_5e6c7b82",
+      "range": {
+        "startLine": 357,
+        "startChar": 21,
+        "endLine": 357,
+        "endChar": 25
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
