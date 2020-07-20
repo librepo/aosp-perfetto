@@ -42,7 +42,9 @@ class TraceProcessorHttp:
     with request.urlopen(req) as f:
       result = self.protos.ComputeMetricResult()
       result.ParseFromString(f.read())
-      return result
+    metrics = self.protos.TraceMetrics()
+    metrics.ParseFromString(result.metrics)
+    return result, metrics
 
   def parse(self, chunk):
     req = request.Request(self.url + '/parse', data=chunk)

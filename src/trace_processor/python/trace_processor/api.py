@@ -93,14 +93,16 @@ class TraceProcessor:
 
   def query(self, sql):
     response = self.http.execute_query(sql)
+    if response.error:
+      raise Exception(response.error)
     return TraceProcessor.QueryResultIterator(response.column_names,
                                               response.batch)
 
   def metric(self, metrics):
-    response = self.http.compute_metric(metrics)
+    response, metrics = self.http.compute_metric(metrics)
     if response.error:
       raise Exception(response.error)
-    return response.metrics
+    return metrics
 
   # TODO(@aninditaghosh): Investigate context managers for
   # cleaner usage
