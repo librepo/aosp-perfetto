@@ -16,6 +16,138 @@
       "revId": "eadee1227ce026576a5d091861b230473eecff16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fafe25c7_e1fcdf95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-20T13:32:28Z",
+      "side": 1,
+      "message": "Just transferred some comments from the other CL.\n\nGoing to dive in more depth shortly.",
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86012db9_e7372d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-20T13:32:28Z",
+      "side": 1,
+      "message": "Thanks as discussed lets get this working the same as catapult but fine to start the review.",
+      "parentUuid": "78c925ad_cf00ff89",
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9987d255_5a66cefc",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-20T13:32:28Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff89b58_e568d09e",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-20T13:32:28Z",
+      "side": 1,
+      "message": "Note: transferring Erics comment:\n\n```\nNote that the newer flows (v2 API) in the JSON model can have multiple consumers: https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2178\n\nIf we want to support v2 events, we ought to handle this here. If you decide not to handle v2 for now, please add a TODO documenting this requirement here.\n```\n\nSince this is just version 1 lets add a TODO that mentions that this needs different handling in version 2.",
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef812904_d6442429",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-20T13:32:28Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "568b9d45_0812c32b",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-20T13:32:28Z",
+      "side": 1,
+      "message": "So the flow id as Eric said in Ken\u0027s patch is more complicated for version 1.\n\nit is the id, cat and name: https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2270\n\nEric\u0027s comment:\n\n```\nFlow IDs in the v1 JSON model also include the event category and name next to the event\u0027s ID:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2270\n\nWe have to consider this when matching flows here.\n\n(In the v2 model, these are NOT included in the ID, instead it is only the bind_id.)\n```\n\nSo the match logic is a little more complex then id \u0026\u0026 track_id match.\n\nIn version 2 the id is just bind_id (possibly scoped).",
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d471cfd_004e5094",
+        "filename": "src/trace_processor/tables/flow_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-20T13:32:28Z",
+      "side": 1,
+      "message": "Note this means its just a free standing table of\n\nslice id in to slice id out,\n\nI think we might want to to make this a descendant of the slice table and treat flow events as instant events, let me talk to lalitm@ and clarify.",
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
