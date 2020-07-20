@@ -34,6 +34,23 @@
       "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60172389_4bbef459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T21:23:08Z",
+      "side": 1,
+      "message": "I think in that case instead of filtering out unfinished duration slices, we should treat them as having zero duration for the purposes of this algorithm so they still take up a layout depth if the UI chooses to draw them with 1px duration.",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
