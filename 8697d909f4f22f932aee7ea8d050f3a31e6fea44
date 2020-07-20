@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aea5134_067a51e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T14:11:57Z",
+      "side": 1,
+      "message": "Lg overall - some more comments.",
+      "revId": "8697d909f4f22f932aee7ea8d050f3a31e6fea44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18216bc7_908e1887",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T14:11:57Z",
+      "side": 1,
+      "message": "See my comment on previous patchset about how we could change this constructor to be a bit nicer.",
+      "range": {
+        "startLine": 79,
+        "startChar": 42,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "8697d909f4f22f932aee7ea8d050f3a31e6fea44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb8e7e5_a1881811",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T14:11:57Z",
+      "side": 1,
+      "message": "I think for now we can leave it at a close function but down the line, we should also look at context managers [1] so we can use trace processor inside a with block. I\u0027d leave a TODO to investigate context managers here.\n\n[1] https://docs.python.org/3/reference/datamodel.html#with-statement-context-managers",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 26
+      },
+      "revId": "8697d909f4f22f932aee7ea8d050f3a31e6fea44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b2e645_acfe3627",
+        "filename": "src/trace_processor/python/trace_processor/parse.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T14:11:57Z",
+      "side": 1,
+      "message": "nit: add a small comment about where this constant is coming from (matching the Perfetto UI.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "8697d909f4f22f932aee7ea8d050f3a31e6fea44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca92f0f7_3db9ffb3",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T14:11:57Z",
+      "side": 1,
+      "message": "So this path will be relative from the current working directory which is error prone as it can change depending on where the user is calling the binary from (you can test this by cding into your home directory and calling the example binary from there)\n\nUnfortunately, Bazel doesn\u0027t seem to have any way of getting the path to a data dependency in a friendly way [1]\n\nHaving gone down a rabbit hole I discovered [2] and specifically [3] whose documentation is out of date and you need to reference [4] for usage.\n\nSafe to say this is pretty messy to do something which should be pretty standard part of a data dependency :/\n\nIn summary I think we should probably get rid of this special logic for Bazel altogether and always try and download. I\u0027d add a TODO to maybe revisit in the future if we have time.\n\n[1] https://github.com/bazelbuild/bazel/issues/2339\n[2] https://github.com/bazelbuild/rules_python\n[3] https://github.com/bazelbuild/rules_python/blob/master/python/runfiles/runfiles.py\n[4] https://github.com/bazelbuild/bazel/blob/master/tools/python/runfiles/runfiles.py",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "8697d909f4f22f932aee7ea8d050f3a31e6fea44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1050c8ed_4eaaec06",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T14:11:57Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed for the Bazel path either AFAIK.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "8697d909f4f22f932aee7ea8d050f3a31e6fea44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

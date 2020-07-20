@@ -160,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "d93cf098_1a6d7013",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T14:11:57Z",
+      "side": 1,
+      "message": "So part of the problem I think is coming from that the path is being passed as the url which is probably not what we want. I would make more sense to use keyword args in the example script to define whether the URI or filepath is being passed.\n\nSo: tp \u003d TraceProcessor(uri\u003dargs.address, file_path\u003dargs.file)\n\nand maybe moving the handling of uri\u003d\u003dNone and file_path\u003d\u003dNone to the TraceProcessor constructor.\n\nBeing explicit makes it easier to understand what the API is doing exactly.",
+      "parentUuid": "b0cb6aa1_088fd268",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb0654e4_f9f34b83",
         "filename": "src/trace_processor/python/trace_processor/parse.py",
         "patchSetId": 4
