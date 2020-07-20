@@ -51,6 +51,24 @@
       "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0aacfbf7_43bb964a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-07-20T21:39:01Z",
+      "side": 1,
+      "message": "That will need a full overhaul of the frame events because of the very assumption that a zero duration slice is an instant event. I just found out that you had created an instants table recently. Moving the frame instant events to that table and the slices to frame_slice would be an ideal solution but the work that\u0027s needed for making this is going to be a lot. Right now both instant and slices go into the frame_slice table which is derived from slice_table. Allowing both actual zero duration slices as well as instant events as zero duration slices is going to be a tough job.",
+      "parentUuid": "60172389_4bbef459",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
