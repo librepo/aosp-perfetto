@@ -187,6 +187,30 @@
       "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a089a01_3074e17a",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-20T15:17:06Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "6b81625b_79c593dd",
+      "range": {
+        "startLine": 357,
+        "startChar": 21,
+        "endLine": 357,
+        "endChar": 25
+      },
+      "revId": "7bdff70dca2200499d6b7a0703007c0997e5d4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

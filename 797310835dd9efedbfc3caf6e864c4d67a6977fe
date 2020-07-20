@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff645b41_44094dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-20T15:17:06Z",
+      "side": 1,
+      "message": "Might be worth putting something in the release notes also but up to you :)",
+      "revId": "797310835dd9efedbfc3caf6e864c4d67a6977fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
