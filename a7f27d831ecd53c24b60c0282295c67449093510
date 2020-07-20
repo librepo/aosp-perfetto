@@ -56,6 +56,30 @@
       "revId": "a7f27d831ecd53c24b60c0282295c67449093510",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ce2c2d_4ae51138",
+        "filename": "ui/deploy",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-20T16:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a587e0a4_7b7094be",
+      "range": {
+        "startLine": 22,
+        "startChar": 46,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "a7f27d831ecd53c24b60c0282295c67449093510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
