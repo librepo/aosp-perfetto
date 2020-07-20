@@ -69,6 +69,23 @@
       "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b78b792_82446d0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T21:54:21Z",
+      "side": 1,
+      "message": "No no I\u0027m not suggesting we change anything on the data model. Instants is a temporary table I haven\u0027t got round to migrating - new code should always treat zero duration slices as instants.\n\nI\u0027m talking specifically about this algorithm: instead of making zero duration slices not contribute to the layout depth at all, can we have them increment the depth for zero duration (i.e. they won\u0027t impact the layout depth of future slices)",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
