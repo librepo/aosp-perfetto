@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a3df28_02e34195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "Heading in the right direction but some more comments below :)",
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32bfb791_9b382608",
+        "filename": "src/trace_processor/python/example.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "Nit: either remove commented code or readd this back.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5867b8fd_3fc64404",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "nit: imports should be sorted.",
+      "range": {
+        "startLine": 17,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae2b140_e392c3f1",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "nit: do we need this here?",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0654e4_f9f34b83",
+        "filename": "src/trace_processor/python/trace_processor/parse.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "nit: extract this out as a constant.",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34592e3_829001be",
+        "filename": "src/trace_processor/python/trace_processor/parse.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "nit: len(chunk)",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4876f545_1b328441",
+        "filename": "src/trace_processor/python/trace_processor/parse.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "nit: the file should be scoped with a with block instead of manually trying to close it.",
+      "range": {
+        "startLine": 19,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60712158_5fca876d",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "nit: we should probably have the same naming scheme for the function in vendor file (so maybe something like load_shell_vendor).",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef154a13_fc19688f",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "Why glob? can you not just use os.exists or os.file.is_path?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 70
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f51a961_52c70c98",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "This section is a bit inconsistent about whether the file is open or closed at the end. Also manually trying to close files is quite error-prone and can lead to leaks.\n\nWhat I\u0027d do is consistently scope files using with blocks and only store the file name in each branch (because that\u0027s all you need below).",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b695195_060cbfbe",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "This is only needed for the non-vendor case.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 53
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6537b49_dea1e9e6",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "We should probably return this handle to trace processor and define an explicit close function on the TraceProcessor class which kills this process.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 64
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b74293c_ff2109e9",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-20T11:14:00Z",
+      "side": 1,
+      "message": "I would add a sleep(1) here just to avoid hundreds of requests back to back.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 11
+      },
+      "revId": "8899c5a70e0299118bcacab55024acc50cdaceed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
