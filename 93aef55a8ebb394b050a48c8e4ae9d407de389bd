@@ -16,6 +16,24 @@
       "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db86b31_9f270171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-07-20T21:20:57Z",
+      "side": 1,
+      "message": "\u003e I\u0027m pretty sure one of the reasons you were seeing a lot of unfinished slices was because of aosp/1363629.\nI believe frame tracer doesn\u0027t fall under the un-nestable category. The slices created are artificial ones based off of instant events received. At the end of a trace, some instant events just don\u0027t make it through. And this is just one reason for this behavior. I\u0027m also seeing some missed instant events which could be an issue with the producer. These are the reasons why this CL is needed.\n\nI compared with and without this CL(includes your change) and the problem still persists without this CL.",
+      "parentUuid": "8e773ca7_0cef0a6b",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
