@@ -16,20 +16,26 @@ from google.protobuf import descriptor_pb2
 from google.protobuf import message_factory
 from google.protobuf.descriptor_pool import DescriptorPool
 
-from .descriptor import read_descriptor
+from .descriptor import read_metrics_descriptor, read_tp_descriptor
 
 
 class ProtoFactory:
 
   def __init__(self):
-    descriptor_bytes = read_descriptor()
+    tp_descriptor_bytes = read_tp_descriptor()
+    tp_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
+    tp_file_desc_set_pb2.MergeFromString(tp_descriptor_bytes)
 
-    file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
-    file_desc_set_pb2.MergeFromString(descriptor_bytes)
+    metrics_descriptor_bytes = read_metrics_descriptor()
+    metrics_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
+    metrics_file_desc_set_pb2.MergeFromString(metrics_descriptor_bytes)
 
     self.descriptor_pool = DescriptorPool()
 
-    for f_desc_pb2 in file_desc_set_pb2.file:
+    for f_desc_pb2 in tp_file_desc_set_pb2.file:
+      self.descriptor_pool.Add(f_desc_pb2)
+
+    for f_desc_pb2 in metrics_file_desc_set_pb2.file:
       self.descriptor_pool.Add(f_desc_pb2)
 
     def create_message_factory(message_type):
@@ -43,3 +49,4 @@ class ProtoFactory:
         'perfetto.protos.ComputeMetricResult')
     self.RawQueryArgs = create_message_factory('perfetto.protos.RawQueryArgs')
     self.QueryResult = create_message_factory('perfetto.protos.QueryResult')
+    self.TraceMetrics = create_message_factory('perfetto.protos.TraceMetrics')

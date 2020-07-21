@@ -97,10 +97,8 @@ class TraceProcessor:
                                               response.batch)
 
   def metric(self, metrics):
-    response = self.http.compute_metric(metrics)
-    if response.error:
-      raise Exception(response.error)
-    return response.metrics
+    metrics = self.http.compute_metric(metrics)
+    return metrics
 
   # TODO(@aninditaghosh): Investigate context managers for
   # cleaner usage
