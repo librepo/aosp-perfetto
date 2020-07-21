@@ -26,6 +26,11 @@ def main():
       "--address",
       help="Address at which trace_processor is being run, e.g. localhost:9001",
       type=str)
+  parser.add_argument(
+      "-b",
+      "--binary",
+      help="Absolute path to a trace processor binary",
+      type=str)
   parser.add_argument("-f", "--file", help="Absolute path to trace", type=str)
   args = parser.parse_args()
 
@@ -33,11 +38,12 @@ def main():
   if args.address == None and args.file == None:
     raise Exception("You must specify an address or a file path to trace")
   elif args.address == None:
-    tp = TraceProcessor(file_path=args.file)
+    tp = TraceProcessor(file_path=args.file, bin_path=args.binary)
   elif args.file == None:
-    tp = TraceProcessor(uri=args.address)
+    tp = TraceProcessor(addr=args.address)
   else:
-    tp = TraceProcessor(uri=args.address, file_path=args.file)
+    tp = TraceProcessor(
+        addr=args.address, file_path=args.file, bin_path=args.binary)
 
   # Call functions on the loaded trace
   res_it = tp.query('select * from slice limit 10')
