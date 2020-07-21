@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e1d87ae_db4486ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T17:29:32Z",
+      "side": 1,
+      "message": "One last nit.",
+      "revId": "9fd1bb8bd8ceaf4b5a58de3ce038ccd47f5f2517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2c96645_24ab993b",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T17:29:32Z",
+      "side": 1,
+      "message": "I think if this is the case, we should probably throw an error instead of silently downloading the new binary. I\u0027d throw an exception in this case telling the user the specified binary was not valid.",
+      "range": {
+        "startLine": 33,
+        "startChar": 31,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "9fd1bb8bd8ceaf4b5a58de3ce038ccd47f5f2517",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
