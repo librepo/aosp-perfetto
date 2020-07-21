@@ -752,6 +752,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be53453e_fda0f187",
+        "filename": "src/trace_processor/tables/flow_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T13:46:04Z",
+      "side": 1,
+      "message": "Ah my reading of our plan doc for the tables was the flow inherited from the events table, but if that isn\u0027t the case and instead the image was just trying to say it contains two event_ids then that makes sense.",
+      "parentUuid": "a88e417b_a5c3e175",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
