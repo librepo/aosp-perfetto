@@ -531,6 +531,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db0650e_107738fa",
+        "filename": "src/trace_processor/tables/flow_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T13:18:57Z",
+      "side": 1,
+      "message": "Not sure I follow here - is there a reason for making \"flow\" a child table of \"slice\"? Since \"flow\" connects two slices, that seems a little weird 😊\n\nI was under the impression that where we eventually want to end up is that \"slice_in\" and \"slice_out\" become instead \"event_in\" and \"event_out\", once we have the \"event\" table (which would be a parent of \"slice\").",
+      "parentUuid": "315c8593_994798fc",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
