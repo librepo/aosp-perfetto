@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2cf78d1_1a5fa09e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T12:50:18Z",
+      "side": 1,
+      "message": "LGTM! The documentation on the functions is a nice touch :)",
+      "revId": "504f37a61f4eaae8068cf4ac775ffe6135f7ebe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
