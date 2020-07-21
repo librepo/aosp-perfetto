@@ -40,10 +40,11 @@ def main():
     tp = TraceProcessor(uri=args.address, file_path=args.file)
 
   # Call functions on the loaded trace
-  res_it = tp.query('select * from slice limit 10')
-  for row in res_it:
-    print(row.name)
+  # res_it = tp.query('select * from slice limit 10')
+  # for row in res_it:
+  #   print(row.name)
   am_metrics = tp.metric(['android_mem'])
+  print(am_metrics)
   tp.close()
 
 
