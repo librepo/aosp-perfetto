@@ -54,6 +54,92 @@
     },
     {
       "key": {
+        "uuid": "109ddc5f_bab34d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "Did a quick pass - will let the pending comments be resolve before I dig more into the logic of flow tracker.\n\nAlso, we should add some diff tests alongside the unittests to verify the whole e2e parsing is working correctly.",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ae612a8_ab238e3e",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "Generally prefer to structure if statements where you\u0027re doing stats stuff (where you probably don\u0027t want the rest of the function to be run) as follows:\n\nif (!open_slice_id) {\n  context_-\u003estorage-\u003eIncrementStats(stats::flow_no_enclosing_slice);\n  return;\n}\nif (flow_to_slice_map_.count(flow_id) !\u003d 0) {\n  context_-\u003estorage-\u003eIncrementStats(stats::flow_duplicate_id);\n  return;\n}\nflow_to_slice_map_[flow_id] \u003d open_slice_id.value();\n\nThis makes it obvious that they are error cases.",
+      "range": {
+        "startLine": 33,
+        "startChar": 71,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad75b0e0_f4d5ed7c",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 43,
+        "startChar": 58,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02634b4_e6ee4505",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "I\u0027d invert this if statement and early return on the !bind_enclosing_slice branch,",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85b22661_75f774d4",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -70,6 +156,29 @@
         "startChar": 9,
         "endLine": 64,
         "endChar": 13
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09526c4_cc6e2c1f",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "As above,",
+      "range": {
+        "startLine": 60,
+        "startChar": 73,
+        "endLine": 66,
+        "endChar": 12
       },
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -123,6 +232,47 @@
       "side": 1,
       "message": "The benefit is lower memory usage, I don\u0027t think it effects the algorithm much to delete the combined_to_flow_id_map_, but CombinedId is also just three ints so not much of a saving.\n\nThough I believe the only caller of these methods are the slice tracker in the StackPush/StackPop methods so maybe the slightly messy interface to pass the variables is fine.",
       "parentUuid": "7050ff30_69703793",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288961e8_ec4d3150",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "This would also break the logic of GetFlowId below which assigns a FlowId based on the size of the map. If we do decide to delete from the map, we should use a monotonic counter for flow ids instead.",
+      "parentUuid": "1c603365_a2a4c638",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cbd7060_6a3c42c1",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "auto* pending_flow_ids \u003d \u0026pending_flow_ids_map_[track_id];\n\nWIthout taking the pointer to the map element, you\u0027re taking a copy and so the clear below has no actual effect :D",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 23
+      },
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -429,6 +579,29 @@
     },
     {
       "key": {
+        "uuid": "1dcff173_47fe3c00",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "nit: return here and remove the indentation on else branch below.",
+      "range": {
+        "startLine": 448,
+        "startChar": 22,
+        "endLine": 450,
+        "endChar": 73
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b6d21e4_e18feaca",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 2
@@ -546,6 +719,30 @@
       "side": 1,
       "message": "Not sure I follow here - is there a reason for making \"flow\" a child table of \"slice\"? Since \"flow\" connects two slices, that seems a little weird 😊\n\nI was under the impression that where we eventually want to end up is that \"slice_in\" and \"slice_out\" become instead \"event_in\" and \"event_out\", once we have the \"event\" table (which would be a parent of \"slice\").",
       "parentUuid": "315c8593_994798fc",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88e417b_a5c3e175",
+        "filename": "src/trace_processor/tables/flow_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T13:32:05Z",
+      "side": 1,
+      "message": "Yeah flow should definitely not be a child of slice. I think what\u0027s here is what we discussed as being correct.",
+      "parentUuid": "2db0650e_107738fa",
       "range": {
         "startLine": 30,
         "startChar": 0,
