@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4a36d087_eb2e2566",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "+1 its always good to have\n\n1 short sentence on what this patch is.\n\nA paragraph or two about the problem/the solution in this patch.\n\nAnd in this case since this is just version 1 a mention of version 2 might be worth it.",
+      "parentUuid": "6f5de66c_09c217c9",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7a9a24b_fee523d0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -36,6 +54,23 @@
     },
     {
       "key": {
+        "uuid": "51827f34_2a9fe995",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "I believe there was a TODO here to not erase this on the previous CL for version 2. We should call that out.\n\n// TODO(andrewbb): Don\u0027t erase the flow_id if we\u0027re a version 2 event.\n\n```\nNote that the newer flows (v2 API) in the JSON model can have multiple consumers: https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2178\n\nIf we want to support v2 events, we ought to handle this here. If you decide not to handle v2 for now, please add a TODO documenting this requirement here.\n```",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7050ff30_69703793",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -47,6 +82,70 @@
       "writtenOn": "2020-07-21T08:53:28Z",
       "side": 1,
       "message": "I wonder if we should also delete the entry from combined_to_flow_id_map_ in this case.\n\nFor that, it would be more useful to have the {source_id, cat, name} all passed as args to this function too - otherwise looking up the flow in combined_to_flow_id_map_ is rather tricky.\n\nSo maybe we should just add those params to these methods?",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c603365_a2a4c638",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "The benefit is lower memory usage, I don\u0027t think it effects the algorithm much to delete the combined_to_flow_id_map_, but CombinedId is also just three ints so not much of a saving.\n\nThough I believe the only caller of these methods are the slice tracker in the StackPush/StackPop methods so maybe the slightly messy interface to pass the variables is fine.",
+      "parentUuid": "7050ff30_69703793",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652a3cbf_d64c392b",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "If you make this\n\nOnSliceEnd(TrackId, SliceId) {}\n\nThat should be fine and not give warnings about unused variables.",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5fb531_7faa1fb4",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "nit: remove this comment pretty clear from an empty body 😊",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 20
+      },
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -110,6 +209,30 @@
       "writtenOn": "2020-07-21T08:50:33Z",
       "side": 1,
       "message": "nit: GetFlowIdForV1Event or similar\n\nThe alternative is to have all the Begin(),Step(),End() methods take those params and add a comment that they are for legacy V1 flows.",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189c8ebe_a9ad05e4",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "Probably makes some sense to keep it within the flow tracker.",
+      "parentUuid": "d3358435_f98ebc03",
       "range": {
         "startLine": 47,
         "startChar": 9,
@@ -191,6 +314,98 @@
     },
     {
       "key": {
+        "uuid": "313a7f8d_bd500cb6",
+        "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd266e3_afa44da2",
+        "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "We should add versions of this test to slice tracker instead of flow tracker.\n\nBecause these tests ensure our API for FlowTracker does what we expect, but not that the SliceTracker uses FlowTracker correctly.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d8efe8_bbd2526a",
+        "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "nit typo: pending",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 22
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc67980_cd758293",
+        "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "😊",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 19
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b6d21e4_e18feaca",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 2
@@ -214,6 +429,30 @@
     },
     {
       "key": {
+        "uuid": "7638db71_26d8c982",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "Are version one ids always integers? I know bind_id is, but ID is a string because you can\u0027t represent large numbers in json, so it isn\u0027t clear to me that an id is always an integer. The trace event format doc just says\n\n```\nYou can emit async events from different processes and different threads.  Each async event has an additional required parameter id.  We consider the events with the same category and id as events from the same event tree. An optional scope string can be specified to avoid id conflicts\n```\n\nAnd doesn\u0027t even bother to mention id in relation to flow events.",
+      "parentUuid": "6b6d21e4_e18feaca",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fdaef0c_6cf7a568",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 2
@@ -225,6 +464,47 @@
       "writtenOn": "2020-07-21T08:50:33Z",
       "side": 1,
       "message": "I\u0027d remove this 😊\n\nIn general, what we\u0027re missing here is support for async events, which wouldn\u0027t receive a thread track, and thus would use a different way to get the track.\n\nAlternatively, replace it with something like:\n\n// TODO(andrewbb): Support importing async events, flow events v2.",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3978459b_b84ec25c",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "I think this is more a:\n\n// question for reviewers: then an action todo.\n\nAs I noted in my other comment metadata doesn\u0027t have thread tracks already, so we\u0027d already need to special case it, and as we add more support for custom tracks that will become more common so likely don\u0027t need to move it out.",
+      "parentUuid": "6fdaef0c_6cf7a568",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315c8593_994798fc",
+        "filename": "src/trace_processor/tables/flow_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "+lalitm@\n\nWe discussed having this be a child of the slice table.\n\nShould we do that? And if so how do we fill in the other fields.\n\nMost fields make sense but I think we would treat them as instant events? \n\nThis was simpler when it was just a child of the event table and all we needed was event_id, timestamp, and name.\n\nBut dur of -1 I think works (since v1 flow events don\u0027t have duration they bind to other slices), all flow events have a track so that is fine.\n\nThoughts? Though I worry about the UI drawing the instant events and us later drawing the flows connected to the the bound slice...\n\nv2 flow events have a duration (because they are scoped trace events with begin and end) so for that is easy, its just the slice + these two fields.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true

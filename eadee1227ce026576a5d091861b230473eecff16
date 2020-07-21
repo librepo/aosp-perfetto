@@ -200,6 +200,46 @@
     },
     {
       "key": {
+        "uuid": "e33d9fb8_6cd449af",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "These + id above make up the flow id for version 1 events.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9ce2ae_0f3cfb91",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-21T12:30:55Z",
+      "side": 1,
+      "message": "Looks like it might make sense though I notice that the metadata events don\u0027t need it so we\u0027d need to be careful there.",
+      "revId": "eadee1227ce026576a5d091861b230473eecff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d471cfd_004e5094",
         "filename": "src/trace_processor/tables/flow_tables.h",
         "patchSetId": 1
