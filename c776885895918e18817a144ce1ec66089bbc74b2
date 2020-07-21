@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "7050ff30_69703793",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:53:28Z",
+      "side": 1,
+      "message": "I wonder if we should also delete the entry from combined_to_flow_id_map_ in this case.\n\nFor that, it would be more useful to have the {source_id, cat, name} all passed as args to this function too - otherwise looking up the flow in combined_to_flow_id_map_ is rather tricky.\n\nSo maybe we should just add those params to these methods?",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "996a8f51_1efa8973",
         "filename": "src/trace_processor/importers/common/flow_tracker.h",
         "patchSetId": 2
