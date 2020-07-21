@@ -112,7 +112,6 @@ class CounterTrackController extends TrackController<Config, Data> {
     `);
 
     const numRows = slowlyCountRows(rawResult);
-
     const data: Data = {
       start,
       end,

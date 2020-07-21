@@ -144,16 +144,12 @@ class CounterTrack extends Track<Config, Data> {
 
     let lastDrawnY = zeroY;
     for (let i = firstIterationIdx; i < data.timestamps.length; i++) {
-      const minValue = data.minValues[i];
-      const maxValue = data.maxValues[i];
-      const lastValue = data.lastValues[i];
       const ts = data.timestamps[i];
-
       const x = Math.max(startPx, Math.floor(timeScale.timeToPx(ts)));
 
-      const minY = calculateY(minValue);
-      const maxY = calculateY(maxValue);
-      const lastY = calculateY(lastValue);
+      const minY = calculateY(data.minValues[i]);
+      const maxY = calculateY(data.maxValues[i]);
+      const lastY = calculateY(data.lastValues[i]);
 
       ctx.lineTo(x, lastDrawnY);
       if (minY === maxY) {
