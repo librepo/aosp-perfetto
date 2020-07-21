@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d451750_d8f2bc16",
+        "filename": "src/trace_processor/python/trace_processor/metrics.descriptor",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T11:36:15Z",
+      "side": 0,
+      "message": "I think you also need to add this file to the BUILD file as a data dependency so we can depend on this in G3",
+      "revId": "026b1e2be09a8cd8ced37f99e771eca00ea439b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9450dc_01ec1802",
+        "filename": "src/trace_processor/python/trace_processor/metrics_descriptor.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T11:36:15Z",
+      "side": 0,
+      "message": "I think having both descriptor loading functions in the same file makes sense rather than splitting them up.",
+      "revId": "026b1e2be09a8cd8ced37f99e771eca00ea439b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

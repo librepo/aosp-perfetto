@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1c797b_1ee221ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T11:36:15Z",
+      "side": 1,
+      "message": "Looks great! just a few small nits.",
+      "revId": "3a3a1bc54af757c2d0be9158916bee6a713eca87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aba4a22a_8da649ff",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T11:36:15Z",
+      "side": 1,
+      "message": "Would it make more sense to move these into the http class?",
+      "range": {
+        "startLine": 95,
+        "startChar": 43,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "3a3a1bc54af757c2d0be9158916bee6a713eca87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c02491_5c055ece",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T11:36:15Z",
+      "side": 1,
+      "message": "nit: as above",
+      "range": {
+        "startLine": 102,
+        "startChar": 57,
+        "endLine": 104,
+        "endChar": 37
+      },
+      "revId": "3a3a1bc54af757c2d0be9158916bee6a713eca87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
