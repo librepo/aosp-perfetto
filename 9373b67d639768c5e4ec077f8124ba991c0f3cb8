@@ -16,6 +16,23 @@
       "revId": "9373b67d639768c5e4ec077f8124ba991c0f3cb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2bd9c76_3481da57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T13:43:57Z",
+      "side": 1,
+      "message": "lgtm % CI failures",
+      "revId": "9373b67d639768c5e4ec077f8124ba991c0f3cb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
