@@ -21,7 +21,9 @@ export interface Data extends TrackData {
   minimumValue: number;
   timestamps: Float64Array;
   ids: Float64Array;
-  values: Float64Array;
+  minValues: Float64Array;
+  maxValues: Float64Array;
+  lastValues: Float64Array;
 }
 
 export interface Config {
