@@ -43,8 +43,15 @@ std::unique_ptr<PosixSharedMemory> PosixSharedMemory::Create(size_t size) {
   base::ScopedFile fd;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   bool is_memfd = false;
+  bool memfd_has_sealing_support = true;
   fd.reset(static_cast<int>(syscall(__NR_memfd_create, "perfetto_shmem",
                                     MFD_CLOEXEC | MFD_ALLOW_SEALING)));
+  if (!fd) {
+    PERFETTO_DPLOG("memfd_create() failed. Trying again without sealing.");
+    fd.reset(static_cast<int>(syscall(__NR_memfd_create, "perfetto_shmem",
+                                    MFD_CLOEXEC)));
+    memfd_has_sealing_support = false;
+  }
   is_memfd = !!fd;
 
   if (!fd) {
@@ -60,7 +67,7 @@ std::unique_ptr<PosixSharedMemory> PosixSharedMemory::Create(size_t size) {
   int res = ftruncate(fd.get(), static_cast<off_t>(size));
   PERFETTO_CHECK(res == 0);
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  if (is_memfd) {
+  if (is_memfd && memfd_has_sealing_support) {
     res = fcntl(*fd, F_ADD_SEALS, F_SEAL_SHRINK | F_SEAL_GROW | F_SEAL_SEAL);
     PERFETTO_DCHECK(res == 0);
   }
