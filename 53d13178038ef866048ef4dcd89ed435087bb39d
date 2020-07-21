@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccafab3e_6f546d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-21T11:17:28Z",
+      "side": 1,
+      "message": "Just added the events to the systrace line parser. Please re-LGTM",
+      "revId": "53d13178038ef866048ef4dcd89ed435087bb39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
