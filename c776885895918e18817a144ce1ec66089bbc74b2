@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f5de66c_09c217c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "Lets add some more detail about:\n- what exactly this patch adds support for\n- what the plan is for future extension of this support",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a9a24b_fee523d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "Thanks Andrii!\n\nLalit, it probably also makes sense for you to take a peek at this.\n\n+Primiano FYI as well 😊",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "996a8f51_1efa8973",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "nit: we don\u0027t use the std:: prefix for stdint types",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d649952a_8000909e",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "uint32/64_t source_id",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3358435_f98ebc03",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "nit: GetFlowIdForV1Event or similar\n\nThe alternative is to have all the Begin(),Step(),End() methods take those params and add a comment that they are for legacy V1 flows.",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad5e57e_e4d0a4a1",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need this comment if you name the struct \"V1CombinedFlowId\" or similar 😊",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15bbeecd_d393309a",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "source_id",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f14e76_a9603a7f",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "Should this be just uint32_t or uint64_t?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6d21e4_e18feaca",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "I think we should be able to parse id into an integer here, rather than interning it as a string",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdaef0c_6cf7a568",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-21T08:50:33Z",
+      "side": 1,
+      "message": "I\u0027d remove this 😊\n\nIn general, what we\u0027re missing here is support for async events, which wouldn\u0027t receive a thread track, and thus would use a different way to get the track.\n\nAlternatively, replace it with something like:\n\n// TODO(andrewbb): Support importing async events, flow events v2.",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
