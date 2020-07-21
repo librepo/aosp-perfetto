@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f4c1ff8_14af105f",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T18:07:57Z",
+      "side": 1,
+      "message": "This needs to be in the None case because isfile(None) should definitely be false :D",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "7c8e165b35bbaf33b605d192bffd870dd27182dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
