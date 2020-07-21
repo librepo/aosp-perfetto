@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6117cb30_3dfec72d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T12:31:17Z",
+      "side": 1,
+      "message": "Couple of small nits but LGTM apart from that!",
+      "revId": "f1890fe69d4e1ab2b3fbc7c829ed0a17cc105d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f0762ce_fb6590c3",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T12:31:17Z",
+      "side": 1,
+      "message": "nit: can just return this directly",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "f1890fe69d4e1ab2b3fbc7c829ed0a17cc105d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7010bdc2_38ac87f8",
+        "filename": "src/trace_processor/python/trace_processor/protos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T12:31:17Z",
+      "side": 1,
+      "message": "Just to make it a bit clearer, I\u0027d group this as follows:\ndeclare pool\n\nall trace processor descriptor loading code\n\nall metrics descriptor loading code\n\nThat way it\u0027s super obvious to a reader of the code what\u0027s happening.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "f1890fe69d4e1ab2b3fbc7c829ed0a17cc105d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
