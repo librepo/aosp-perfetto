@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ec0a52c_2ba44be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T17:12:06Z",
+      "side": 1,
+      "message": "Just a few nits; LGTM otherwise.",
+      "revId": "a8099262a7de80ef59d2a918bc6d766a875399df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a770779_dae2a9d1",
+        "filename": "src/trace_processor/python/example.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T17:12:06Z",
+      "side": 1,
+      "message": "Just realised: we should change all the arg \u003d\u003d None to be arg is None. I don\u0027t think equality on None is well defined.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "a8099262a7de80ef59d2a918bc6d766a875399df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2ef41b_00a35803",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T17:12:06Z",
+      "side": 1,
+      "message": "I would put this in the else branch to make clear the control flow here.",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "a8099262a7de80ef59d2a918bc6d766a875399df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "746e8815_d712fbe5",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-21T17:12:06Z",
+      "side": 1,
+      "message": "shell_path is None",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "a8099262a7de80ef59d2a918bc6d766a875399df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
