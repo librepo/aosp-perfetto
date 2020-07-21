@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48cbd6de_b7996aca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-21T16:59:32Z",
+      "side": 1,
+      "message": "still looks good to me.",
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7887e2a3_7c9d88a4",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-21T16:59:32Z",
+      "side": 1,
+      "message": "nit: id, comments too",
+      "range": {
+        "startLine": 60,
+        "startChar": 60,
+        "endLine": 60,
+        "endChar": 64
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3697d6c_d804a80d",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_memory_graph_node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-21T16:59:32Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 56,
+        "startChar": 35,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39973b5f_7f9d58c8",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-07-21T16:59:32Z",
+      "side": 1,
+      "message": "you do not need get() ? and above too?\nunique_ptr implements * and bool operator.",
+      "range": {
+        "startLine": 70,
+        "startChar": 45,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
