@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Anindita Ghosh <aninditaghosh@google.com>
+Submitted-at: Tue, 21 Jul 2020 15:31:35 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1367358
+Project: platform/external/perfetto
+Branch: refs/heads/master
