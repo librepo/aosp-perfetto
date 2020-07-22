@@ -104,6 +104,24 @@
       "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "518d035b_7fe16cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-22T11:27:05Z",
+      "side": 1,
+      "message": "Since the Perfetto UI does want to show these sort of slices, I think it\u0027s best if we allow the query to choose whether to include these slices or not.\n\nTo that end I\u0027ve sent aosp/1370058 which should also solve the problem - you can just pass `dur \u003e 0` as a constraint to the layout generator and it should do the same as this CL.\n\nThe context for why the Perfetto UI wants to display instants as slices is that Chrome supports instants nested inside a slice stack. So you can have something like the following:\n\n  [       slice     ]\n    [i]\n\n(where i is an instant) For this reason, we preserve instants as being part of the slice stack; this is the main reason why instants are part of the slice table in the first place.",
+      "parentUuid": "8654d879_113d35e9",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
