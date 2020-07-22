@@ -50,6 +50,24 @@
       "revId": "5478c415a577e8acf638f4557266af366b60abec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb07406_8aa32805",
+        "filename": "ui/src/tracks/cpu_freq/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-22T12:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79396f15_aa6146b5",
+      "revId": "5478c415a577e8acf638f4557266af366b60abec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
