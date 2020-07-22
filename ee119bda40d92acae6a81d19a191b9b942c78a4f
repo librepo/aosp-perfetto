@@ -50,6 +50,24 @@
       "revId": "ee119bda40d92acae6a81d19a191b9b942c78a4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd6eb421_ae49cd91",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-22T10:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8deab0_18adb955",
+      "revId": "ee119bda40d92acae6a81d19a191b9b942c78a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
