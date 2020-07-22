@@ -16,6 +16,40 @@
       "revId": "ee119bda40d92acae6a81d19a191b9b942c78a4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5882415_75bb3de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-22T09:23:41Z",
+      "side": 1,
+      "message": "LGTM after nit",
+      "revId": "ee119bda40d92acae6a81d19a191b9b942c78a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b8deab0_18adb955",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-22T09:23:41Z",
+      "side": 1,
+      "message": "We have toNs() and fromNs() helper methods in time.ts to make this more explicit",
+      "revId": "ee119bda40d92acae6a81d19a191b9b942c78a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
