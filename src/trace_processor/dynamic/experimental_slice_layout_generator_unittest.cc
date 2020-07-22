@@ -251,6 +251,74 @@ TEST(ExperimentalSliceLayoutGeneratorTest, FilterOutTracks) {
 )");
 }
 
+TEST(ExperimentalSliceLayoutGeneratorTest, ZeroAndNegativeOneDuration) {
+  StringPool pool;
+  tables::SliceTable slice_table(&pool, nullptr);
+  StringId name1 = pool.InternString("Slice1");
+  StringId name2 = pool.InternString("Slice2");
+  StringId name3 = pool.InternString("Slice3");
+  StringId name4 = pool.InternString("Slice4");
+  StringId name5 = pool.InternString("Slice5");
+
+  auto a = Insert(&slice_table, 0 /*ts*/, 4 /*dur*/, 1 /*track_id*/, name1,
+                  base::nullopt);
+  auto b = Insert(&slice_table, 0 /*ts*/, 0 /*dur*/, 1 /*track_id*/, name2, a);
+  auto p = Insert(&slice_table, 3 /*ts*/, -1 /*dur*/, 2 /*track_id*/, name3,
+                  base::nullopt);
+  auto q = Insert(&slice_table, 3 /*ts*/, 2 /*dur*/, 2 /*track_id*/, name4, p);
+  auto r = Insert(&slice_table, 6 /*ts*/, 2 /*dur*/, 2 /*track_id*/, name4, p);
+  // This slice should be ignored as it's not in the filter below:
+  Insert(&slice_table, 0 /*ts*/, 9 /*dur*/, 3 /*track_id*/, name5,
+         base::nullopt);
+  base::ignore_result(b);
+  base::ignore_result(q);
+  base::ignore_result(r);
+
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  std::unique_ptr<Table> table = gen.ComputeTable(
+      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")}}, {});
+  ExpectOutput(*table, R"(
+####
+
+
+   ## ##
+)");
+}
+
+TEST(ExperimentalSliceLayoutGeneratorTest, UpfrontFiltering) {
+  StringPool pool;
+  tables::SliceTable slice_table(&pool, nullptr);
+  StringId name1 = pool.InternString("Slice1");
+  StringId name2 = pool.InternString("Slice2");
+  StringId name3 = pool.InternString("Slice3");
+  StringId name4 = pool.InternString("Slice4");
+  StringId name5 = pool.InternString("Slice5");
+
+  auto a = Insert(&slice_table, 0 /*ts*/, 4 /*dur*/, 1 /*track_id*/, name1,
+                  base::nullopt);
+  auto b = Insert(&slice_table, 0 /*ts*/, 0 /*dur*/, 1 /*track_id*/, name2, a);
+  auto p = Insert(&slice_table, 3 /*ts*/, -1 /*dur*/, 2 /*track_id*/, name3,
+                  base::nullopt);
+  auto q = Insert(&slice_table, 3 /*ts*/, 2 /*dur*/, 2 /*track_id*/, name4, p);
+  auto r = Insert(&slice_table, 6 /*ts*/, 2 /*dur*/, 2 /*track_id*/, name4, p);
+  // This slice should be ignored as it's not in the filter below:
+  Insert(&slice_table, 0 /*ts*/, 9 /*dur*/, 3 /*track_id*/, name5,
+         base::nullopt);
+  base::ignore_result(b);
+  base::ignore_result(q);
+  base::ignore_result(r);
+
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  std::unique_ptr<Table> table = gen.ComputeTable(
+      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")},
+       slice_table.dur().gt(0)},
+      {});
+  ExpectOutput(*table, R"(
+####
+   ## ##
+)");
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto

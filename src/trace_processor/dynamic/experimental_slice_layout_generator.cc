@@ -95,7 +95,23 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::ComputeTable(
 
   StringPool::Id filter_id =
       string_pool_->InternString(base::StringView(filter_string));
-  return AddLayoutColumn(*slice_table_, selected_tracks, filter_id);
+
+  // Try and pass any slice table filters up front so we can remove them
+  // before running the layout algorithm.
+  std::vector<Constraint> filtered_constraints;
+  for (const auto& c : cs) {
+    if (c.col_idx >=
+        static_cast<uint32_t>(tables::SliceTable::ColumnIndex::kNumCols))
+      continue;
+    filtered_constraints.emplace_back(c);
+  }
+
+  if (filtered_constraints.empty()) {
+    return AddLayoutColumn(*slice_table_, selected_tracks, filter_id);
+  }
+
+  Table filtered_slice_table = slice_table_->Filter(filtered_constraints);
+  return AddLayoutColumn(filtered_slice_table, selected_tracks, filter_id);
 }
 
 // Build up a table of slice id -> root slice id by observing each
@@ -175,7 +191,7 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
     uint32_t depth = depth_col[i];
     int64_t start = ts_col[i];
     int64_t dur = dur_col[i];
-    int64_t end = start + dur;
+    int64_t end = start + std::max(dur, static_cast<int64_t>(0));
     InsertSlice(id_map, id, parent_id);
     std::map<tables::SliceTable::Id, GroupInfo>::iterator it;
     bool inserted;
