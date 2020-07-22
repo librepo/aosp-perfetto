@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5df947_75eee395",
+        "filename": "ui/src/tracks/counter/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-22T10:57:48Z",
+      "side": 1,
+      "message": "If I understand this correctly, this is making it unselectable if there is more than one value for a bucket. Should we just select one of the values instead - maybe the max?",
+      "revId": "bffe7d249f16650e6677ef9591a8a7bd215b7203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b62efa_a3a7479d",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-22T10:57:48Z",
+      "side": 1,
+      "message": "As discussed, make this consistent so that we either draw all data or only visible data",
+      "revId": "bffe7d249f16650e6677ef9591a8a7bd215b7203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
