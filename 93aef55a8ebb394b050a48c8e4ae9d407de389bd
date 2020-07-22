@@ -86,6 +86,24 @@
       "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8654d879_113d35e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-07-22T00:25:25Z",
+      "side": 1,
+      "message": "It depends on what we are showing in the UI. My take on this would be that its better to not show these slices on the UI because showing them with 1px would mean to the user that the event was actually running only for a short duration unless the user clicks on the slice and sees that the duration was 0. If we are not drawing them, I\u0027m not sure if treating them as zero duration will help/change the logic much.\nMost of the frame events are about finding patterns in the UI, so if you find any extra long slice, it indicates something wrong happened there and people can start digging in this direction. If we start showing these slices, then we need to have special cases to address them specifically and provide more info on why the slice was actually drawn that way. I\u0027m not sure of the use-case outside of frame events. I\u0027m okay with changing the logic if you think that will help things outside of frame events. But with frame events, its designed specifically that zero duration slices will always be treated as instant events, so this will definitely need to be filtered out in the UI anyway.",
+      "parentUuid": "9b78b792_82446d0d",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
