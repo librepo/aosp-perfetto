@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "732d8c08_8a806e3e",
+        "filename": "ui/src/tracks/counter/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-22T11:57:24Z",
+      "side": 1,
+      "message": "Chosen to go with the last value to make it consistent with all the other columns.",
+      "parentUuid": "9a5df947_75eee395",
+      "revId": "bffe7d249f16650e6677ef9591a8a7bd215b7203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8b62efa_a3a7479d",
         "filename": "ui/src/tracks/counter/frontend.ts",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "bffe7d249f16650e6677ef9591a8a7bd215b7203",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ac94215_deb6254e",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-22T11:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8b62efa_a3a7479d",
+      "revId": "bffe7d249f16650e6677ef9591a8a7bd215b7203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
