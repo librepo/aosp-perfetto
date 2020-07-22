@@ -16,7 +16,7 @@ from google.protobuf import descriptor_pb2
 from google.protobuf import message_factory
 from google.protobuf.descriptor_pool import DescriptorPool
 
-from .descriptor import read_metrics_descriptor, read_tp_descriptor
+from .vendor_functions import read_metrics_descriptor, read_tp_descriptor
 
 
 class ProtoFactory:
@@ -29,7 +29,7 @@ class ProtoFactory:
     tp_descriptor_bytes = read_tp_descriptor()
     tp_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
     tp_file_desc_set_pb2.MergeFromString(tp_descriptor_bytes)
-    
+
     for f_desc_pb2 in tp_file_desc_set_pb2.file:
       self.descriptor_pool.Add(f_desc_pb2)
 

@@ -15,8 +15,8 @@
 from urllib.parse import urlparse
 
 from .http import TraceProcessorHttp
-from .parse import parse_file
 from .shell import load_shell
+from .vendor_functions import parse_file
 
 
 class TraceProcessor:
