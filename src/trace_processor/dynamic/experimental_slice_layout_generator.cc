@@ -95,7 +95,23 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::ComputeTable(
 
   StringPool::Id filter_id =
       string_pool_->InternString(base::StringView(filter_string));
-  return AddLayoutColumn(*slice_table_, selected_tracks, filter_id);
+
+  // Try and pass any slice table filters up front so we can remove them
+  // before running the layout algorithm.
+  std::vector<Constraint> filtered_constraints;
+  for (const auto& c : cs) {
+    if (c.col_idx >=
+        static_cast<uint32_t>(tables::SliceTable::ColumnIndex::kNumCols))
+      continue;
+    filtered_constraints.emplace_back(c);
+  }
+
+  if (filtered_constraints.empty()) {
+    return AddLayoutColumn(*slice_table_, selected_tracks, filter_id);
+  }
+
+  Table filtered_slice_table = slice_table_->Filter(filtered_constraints);
+  return AddLayoutColumn(filtered_slice_table, selected_tracks, filter_id);
 }
 
 // Build up a table of slice id -> root slice id by observing each
@@ -104,8 +120,9 @@ tables::SliceTable::Id ExperimentalSliceLayoutGenerator::InsertSlice(
     std::map<tables::SliceTable::Id, tables::SliceTable::Id>& id_map,
     tables::SliceTable::Id id,
     base::Optional<tables::SliceTable::Id> parent_id) {
-  if (parent_id) {
-    tables::SliceTable::Id root_id = id_map[parent_id.value()];
+  if (parent_id && id_map.find(parent_id.value()) != id_map.end()) {
+    // Double check if parent id exsits as it may have been filtered out.
+    tables::SliceTable::Id root_id = id_map.find(parent_id.value())->second;
     id_map[id] = root_id;
     return root_id;
   } else {
@@ -175,7 +192,7 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
     uint32_t depth = depth_col[i];
     int64_t start = ts_col[i];
     int64_t dur = dur_col[i];
-    int64_t end = start + dur;
+    int64_t end = start + std::max(dur, static_cast<int64_t>(0));
     InsertSlice(id_map, id, parent_id);
     std::map<tables::SliceTable::Id, GroupInfo>::iterator it;
     bool inserted;
@@ -271,7 +288,8 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
     } else {
       // Each slice depth is it's current slice depth + root slice depth of the
       // group:
-      layout_depth_column->Append(depth + groups.at(id_map[id]).layout_depth);
+      layout_depth_column->Append(
+          depth + groups.at(id_map.find(id)->second).layout_depth);
       // We must set this to the value we got in the constraint to ensure our
       // rows are not filtered out:
       filter_column->Append(filter_id);
