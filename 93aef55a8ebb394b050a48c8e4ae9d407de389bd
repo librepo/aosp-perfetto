@@ -122,6 +122,24 @@
       "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baeb1d4e_9e8d44ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-07-23T21:17:04Z",
+      "side": 1,
+      "message": "Ah. I see. That idea looks fine to me. If we can just pass the criteria along with the query. Is that CL going anywhere though? IIRC, you said there are some problems with that CL.",
+      "parentUuid": "518d035b_7fe16cbe",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
