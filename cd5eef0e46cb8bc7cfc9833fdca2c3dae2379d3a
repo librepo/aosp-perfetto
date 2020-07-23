@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aff2d46b_8114e2b0",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-23T16:35:26Z",
+      "side": 1,
+      "message": "We unlink above so I guess this is safe. Done",
+      "parentUuid": "84d81d21_0d6bb11c",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 69
+      },
+      "revId": "cd5eef0e46cb8bc7cfc9833fdca2c3dae2379d3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6438aa13_46738f78",
         "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "cd5eef0e46cb8bc7cfc9833fdca2c3dae2379d3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0ab28f_37fd709b",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-23T16:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6438aa13_46738f78",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "cd5eef0e46cb8bc7cfc9833fdca2c3dae2379d3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
