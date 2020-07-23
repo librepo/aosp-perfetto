@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "325d3ff3_edc05bd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a36d087_eb2e2566",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7a9a24b_fee523d0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -94,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "95bd137c_a05bf4d3",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done. I thought that in this code is preferred not to use early return, saw a few similar places in other files. But ok, I like early returns 😊",
+      "parentUuid": "1ae612a8_ab238e3e",
+      "range": {
+        "startLine": 33,
+        "startChar": 71,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad75b0e0_f4d5ed7c",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -114,6 +156,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d47e4b_15a58f23",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad75b0e0_f4d5ed7c",
+      "range": {
+        "startLine": 43,
+        "startChar": 58,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "6cec0fbb_fbba709b",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02634b4_e6ee4505",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85b22661_75f774d4",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -160,6 +250,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db76723_6a22f2ca",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b22661_75f774d4",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "1b1bb60e_4d2140fe",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09526c4_cc6e2c1f",
+      "range": {
+        "startLine": 60,
+        "startChar": 73,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51827f34_2a9fe995",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -200,6 +338,24 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012b8498_8afd5822",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51827f34_2a9fe995",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -256,6 +412,24 @@
     },
     {
       "key": {
+        "uuid": "eebc439b_fa8a24f0",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "I don\u0027t think that we should do that, because the only one requirment for this map is to make FlowId distinct for different triples of strings. And they are also not deleting it in catapult: https://source.chromium.org/search?q\u003df:catapult%20fullFlowId\u0026sq\u003d\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nThey are just showing an error message when id appeared second time with ph:\u0027s\u0027. So I can even delete line 69, as I see it is not needed. (flow_to_slice_map_.erase(flow_id);)",
+      "parentUuid": "288961e8_ec4d3150",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2cbd7060_6a3c42c1",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -276,6 +450,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1ebe5b_a412f2ec",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "omg my bad, just a typo. Done",
+      "parentUuid": "2cbd7060_6a3c42c1",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 23
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -302,6 +500,30 @@
     },
     {
       "key": {
+        "uuid": "0a3dc031_a972117d",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652a3cbf_d64c392b",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f5fb531_7faa1fb4",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -325,6 +547,30 @@
     },
     {
       "key": {
+        "uuid": "7247139b_056fd48f",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5fb531_7faa1fb4",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "996a8f51_1efa8973",
         "filename": "src/trace_processor/importers/common/flow_tracker.h",
         "patchSetId": 2
@@ -345,6 +591,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e989f44d_1864d0fe",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996a8f51_1efa8973",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -418,6 +688,54 @@
     },
     {
       "key": {
+        "uuid": "b1ca0b20_edde65db",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "189c8ebe_a9ad05e4",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca79d068_13211846",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d649952a_8000909e",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad5e57e_e4d0a4a1",
         "filename": "src/trace_processor/importers/common/flow_tracker.h",
         "patchSetId": 2
@@ -438,6 +756,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb8ca37_78598cdf",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad5e57e_e4d0a4a1",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -487,6 +829,54 @@
     },
     {
       "key": {
+        "uuid": "d2b47eb9_244d820b",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15bbeecd_d393309a",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f3f9d5_4b22d94a",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "\"id\" could be string",
+      "parentUuid": "24f14e76_a9603a7f",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "313a7f8d_bd500cb6",
         "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
         "patchSetId": 2
@@ -507,6 +897,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "754e52e0_324504db",
+        "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "313a7f8d_bd500cb6",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -556,6 +970,30 @@
     },
     {
       "key": {
+        "uuid": "d97b1b8a_fa220c81",
+        "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d8efe8_bbd2526a",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 22
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cc67980_cd758293",
         "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
         "patchSetId": 2
@@ -599,6 +1037,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc24f991_fe7f11a4",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dcff173_47fe3c00",
+      "range": {
+        "startLine": 448,
+        "startChar": 22,
+        "endLine": 450,
+        "endChar": 73
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -649,6 +1111,30 @@
     },
     {
       "key": {
+        "uuid": "de35120d_bfb82032",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "If I\u0027m understanding correctly, according to this example, id can be string\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/test_data/flow_simple.json;l\u003d21;drc\u003de02d5ec9e565636ffa696b21959e9fb8d6069e07",
+      "parentUuid": "6b6d21e4_e18feaca",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fdaef0c_6cf7a568",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 2
@@ -681,6 +1167,24 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4213cd56_bed433f4",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T07:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3978459b_b84ec25c",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
