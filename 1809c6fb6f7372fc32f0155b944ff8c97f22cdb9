@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "666a2c37_d3713c8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-23T10:29:28Z",
+      "side": 1,
+      "message": "Just a single perf improvement suggestion",
+      "revId": "1809c6fb6f7372fc32f0155b944ff8c97f22cdb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12638431_2ea860b6",
+        "filename": "src/trace_processor/metrics/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-23T10:29:28Z",
+      "side": 1,
+      "message": "There exists a function called EXTRACT_ARG which means you don\u0027t need to do this join (and probably won\u0027t need the table either.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "1809c6fb6f7372fc32f0155b944ff8c97f22cdb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
