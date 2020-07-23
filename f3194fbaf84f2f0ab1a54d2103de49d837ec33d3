@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "d0490840_41a0188c",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T14:56:27Z",
+      "side": 1,
+      "message": "removed this map, not needed now",
+      "parentUuid": "6aff82c7_774f50fb",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8d6f03a_fb2877d2",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 5
@@ -185,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "11ec7632_b3343fb1",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T14:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6323d92c_b20c8764",
+      "range": {
+        "startLine": 84,
+        "startChar": 56,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "150d5851_5d87af06",
         "filename": "src/trace_processor/importers/common/flow_tracker.h",
         "patchSetId": 5
@@ -273,6 +321,24 @@
     },
     {
       "key": {
+        "uuid": "afd8ce2b_625be005",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T14:56:27Z",
+      "side": 1,
+      "message": "But we are using it outside of FlowTracker (?)\nAnd later this FlowId will be as a bind_id in version 2",
+      "parentUuid": "98e5b5cf_701375d2",
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7589f7c9_11f8ec20",
         "filename": "src/trace_processor/importers/common/flow_tracker.h",
         "patchSetId": 5
@@ -341,6 +407,30 @@
       "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bcbe6be_3c25dc3d",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T14:56:27Z",
+      "side": 1,
+      "message": "Didn\u0027t know about base::Hash, Done",
+      "parentUuid": "9aa6f59d_d1017a53",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

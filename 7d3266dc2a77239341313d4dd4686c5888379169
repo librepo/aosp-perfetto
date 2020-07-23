@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e97b07de_fc86ae1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-23T14:56:27Z",
+      "side": 1,
+      "message": "Remove OnSliceBegin, OnSliceEnd, SetMostRecentSliceOnTrack from FlowTracker, instad of this now SliceTracker calls a callback onSliceBegin, and has a function GetTopmostSliceOnTrack.\n\nAdded parsing of id from string as hex value",
+      "revId": "7d3266dc2a77239341313d4dd4686c5888379169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
