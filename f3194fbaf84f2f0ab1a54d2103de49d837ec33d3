@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "6aff82c7_774f50fb",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-23T11:41:56Z",
+      "side": 1,
+      "message": "+1 the only need is to pass base::nullopt in UpdateMostRecentOpenSliceOnTrack but you could just not call it and that would leave the map lacking that track and all the rest of the logic would be exactly the same.",
+      "parentUuid": "455ac63c_e08c6bbd",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8d6f03a_fb2877d2",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 5
@@ -58,6 +82,93 @@
         "startChar": 56,
         "endLine": 91,
         "endChar": 48
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2a6510_b0bc0ade",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-23T11:41:56Z",
+      "side": 1,
+      "message": "We could probably just use a struct like V1FlowId as the key everywhere. We don\u0027t actually use FlowId outside this class right? We return it here only so they can pass it to the Begin or End functions.\n\nIf instead we had slice tracker pass source_id, cat_id and name_id then we could build these from V1FlowId -\u003e slice.\n\nAnd for V2 later we can either add new functions that take just a bind_id or set name_id and cat_id to the same value and we use the same ID everywhere.",
+      "parentUuid": "a8d6f03a_fb2877d2",
+      "range": {
+        "startLine": 84,
+        "startChar": 56,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150d5851_5d87af06",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-23T11:41:56Z",
+      "side": 1,
+      "message": "I don\u0027t actually know, does perfetto have a policy on \u003cstdint.h\u003e versus \u003ccstdint\u003e I can see both in code searches of perfetto repo.\n\n+lalitm@",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e5b5cf_701375d2",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-23T11:41:56Z",
+      "side": 1,
+      "message": "If we remove the GetFlowIdForV1Event function we could probably remove this from the namespace, and move it into the private area.",
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7589f7c9_11f8ec20",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-23T11:41:56Z",
+      "side": 1,
+      "message": "I wonder if just hashing the parsed integer ID is sufficient. cat.raw_id() and name.raw_id() are sequential numbers they don\u0027t have good randomness properties which could mean that we are wasting our time XORing (XOR doesn\u0027t improve randomness just maintains the amount of randomness put in).\n\nPerhaps if we switch to integer ID just use that as the hash? And check all the fields in the equality? This works well for V2 events which will just be bind_id so a single integer to hash on.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 52
       },
       "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",

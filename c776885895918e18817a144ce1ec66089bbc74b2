@@ -448,6 +448,24 @@
     },
     {
       "key": {
+        "uuid": "b6e18bf9_7e89acd2",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-23T11:41:56Z",
+      "side": 1,
+      "message": "Yeah I think catapult is a good template for replicating the import behaviour but we should be on the look out for things to improve the scalability of the ported code.\n\nI wonder how much that error is really useful, since unless that current flow is also open you could actually do something reasonable even if the ID is shared (its a different flow, just mistakenly sharing an ID so you could go ahead and display it), and if it is open then you wouldn\u0027t have deleted it from the map so you could still give the useful error message that they duplicated the ID.\n\nThe cost here is that slice tracker has to look up the fields to pass for v1 flow events and keep a separate counter to assign flow ids. Even if the flows are not v1 flow events, but since the slice tracker only does this in one spot this isn\u0027t that bad. And as for the unique flow id field, its one integer field that would save multiple integer fields stored in the map so probably reasonable.",
+      "parentUuid": "b5162636_8548700f",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cbd7060_6a3c42c1",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -1165,6 +1183,30 @@
       "side": 1,
       "message": "Hm.. you\u0027re right, the JSON format itself may not restrict the ID values. Then again, I don\u0027t think we really want to treat it as a string in TP though. Interning these into the string table isn\u0027t really that useful, and a lot of overhead.\n\nUsually, we write pointer values or integers into the trace event ID field, formatted as a hex string (\"0x80...\") or simple decimal int (123..), see one of the places where we emit it: https://source.chromium.org/chromium/chromium/src/+/master:base/trace_event/trace_event_impl.cc;l\u003d241.\n\nAnd example trace: https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/test_data/flow.json;l\u003d5\n\nI don\u0027t think we need to support any other IDs here, unless someone asks and has a very good reason why they can\u0027t emit numeric IDs.\n\nSo I\u0027d check if value[\"id\"] is an integer or string. If it\u0027s an int, just use it as-is as numeric ID. If it\u0027s a string, try to parse it as a hex value and use that. If parsing the string fails, increment an error stat (I\u0027d add a new one) and skip the event.",
       "parentUuid": "de35120d_bfb82032",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4283e26_77449383",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-23T11:41:56Z",
+      "side": 1,
+      "message": "+1 if we\u0027re sure that id should always be parse-able as an integer we should do that since bind_id will be, and someone can always use the legacy viewer if they have issues while they file a bug for us to handle string IDs.",
+      "parentUuid": "4fc666e2_40ab8522",
       "range": {
         "startLine": 94,
         "startChar": 28,
