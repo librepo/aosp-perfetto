@@ -16,6 +16,24 @@
       "revId": "dd4afd2e85039b5bb74d90cf00487311ee51b84a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88710c83_3ff03dd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-23T15:40:07Z",
+      "side": 1,
+      "message": "Oh yeah, thanks for noticing this. I was sure I had scanned the code for other uses, but I forgot that there was also another method SetThreadNameIfUnset before my patch.",
+      "parentUuid": "75c5925d_c32e7ef6",
+      "revId": "dd4afd2e85039b5bb74d90cf00487311ee51b84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
