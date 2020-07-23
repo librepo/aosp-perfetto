@@ -34,6 +34,23 @@
       "revId": "6965aec9f244d4ad0c8a405a95b1886a55e5a4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ad5b50c_5b9ad7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-23T16:19:34Z",
+      "side": 1,
+      "message": "Sorry misspoke - not sched but ftrace. This code:\n  auto new_utid \u003d proc_tracker-\u003eStartNewThread(ts, new_tid);\n  proc_tracker-\u003eUpdateThreadName(new_tid, new_comm,\n                                 ThreadNamePriority::kFtrace);",
+      "revId": "6965aec9f244d4ad0c8a405a95b1886a55e5a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
