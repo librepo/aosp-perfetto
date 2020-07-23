@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "30dc87d8_dc152573",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-23T12:14:03Z",
+      "side": 1,
+      "message": "Yup, keying all the maps by V1FlowId would be fine with me too.\n\nI *think* Lalit may have been referring to the find() and subsequent [] access here though. So if we keep this translation ID, we should do something like this instead:\n  auto it \u003d v1_...find(v1_flow_id);\n  if (it \u003d\u003d v1_...end()) ...\n  return it-\u003esecond;",
+      "parentUuid": "0f2a6510_b0bc0ade",
+      "range": {
+        "startLine": 84,
+        "startChar": 56,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "150d5851_5d87af06",
         "filename": "src/trace_processor/importers/common/flow_tracker.h",
         "patchSetId": 5
