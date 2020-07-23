@@ -16,6 +16,24 @@
       "revId": "6965aec9f244d4ad0c8a405a95b1886a55e5a4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f9d895c_57095f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-23T16:07:20Z",
+      "side": 1,
+      "message": "Can\u0027t find it 😞\n\nIn SchedEventTracker we don\u0027t have utid, we looked for the thread by tid before my patch too.",
+      "parentUuid": "aeaa3150_a2fd4572",
+      "revId": "6965aec9f244d4ad0c8a405a95b1886a55e5a4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
