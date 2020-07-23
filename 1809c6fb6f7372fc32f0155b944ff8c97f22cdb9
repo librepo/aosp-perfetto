@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "b0ee5365_f2e22af5",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-07-23T11:31:44Z",
+      "side": 1,
+      "message": "Include what event is required for this (suspend_resume)?",
+      "range": {
+        "startLine": 39,
+        "startChar": 46,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "1809c6fb6f7372fc32f0155b944ff8c97f22cdb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12638431_2ea860b6",
         "filename": "src/trace_processor/metrics/android/android_batt.sql",
         "patchSetId": 1
