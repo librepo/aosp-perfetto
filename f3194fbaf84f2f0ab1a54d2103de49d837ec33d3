@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c717580d_f53e00ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-23T10:37:21Z",
+      "side": 1,
+      "message": "Overall seems very reasonable. Just a couple of comments/questions.",
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "455ac63c_e08c6bbd",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-23T10:37:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why base::Optional is being used in the map. Can we not just do\n\nusing OpenSliceIdMap \u003d std::unordered_map\u003cTrackId, SliceId\u003e;\n\nand use .find()/.erase() instead of introducing this base::Optional layer?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d6f03a_fb2877d2",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-23T10:37:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure how perf sensitive flows are but you\u0027re doing a double lookup of the map which you should be able to avoid.",
+      "range": {
+        "startLine": 84,
+        "startChar": 56,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
