@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4eaaa9dc_1df9f1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-23T09:46:46Z",
+      "side": 1,
+      "message": "lgtm, this was pretty annoying :)",
+      "revId": "33265b79e5b172adc3240c9733614e66ee33556b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
