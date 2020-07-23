@@ -430,6 +430,24 @@
     },
     {
       "key": {
+        "uuid": "b5162636_8548700f",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-23T08:35:40Z",
+      "side": 1,
+      "message": "Alight, I think in light of needing to keep flow events for v2 in the maps anyway, this is probably fine.\n\nIn general though, catapult isn\u0027t necessarily the best template for these decisions 😊 One of the reasons we are rebuilding trace processing and the UI is that catapult didn\u0027t scale well (for example, because of reasons like accumulating unnecessary state during import).\n\nSo I\u0027d take this as an opportunity to improve on catapult and keep overheads to a minimum 😊\n\nIn terms of map sizes, I could see the number of flow events in the order of 100000s in a reasonable trace, maybe O(million) max. Some of them will share IDs. Ignoring that, the maps would grow into a few mB at most. Not totally insignificant but probably acceptable.",
+      "parentUuid": "eebc439b_fa8a24f0",
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cbd7060_6a3c42c1",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
@@ -1132,6 +1150,30 @@
       "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fc666e2_40ab8522",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-23T08:35:40Z",
+      "side": 1,
+      "message": "Hm.. you\u0027re right, the JSON format itself may not restrict the ID values. Then again, I don\u0027t think we really want to treat it as a string in TP though. Interning these into the string table isn\u0027t really that useful, and a lot of overhead.\n\nUsually, we write pointer values or integers into the trace event ID field, formatted as a hex string (\"0x80...\") or simple decimal int (123..), see one of the places where we emit it: https://source.chromium.org/chromium/chromium/src/+/master:base/trace_event/trace_event_impl.cc;l\u003d241.\n\nAnd example trace: https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/test_data/flow.json;l\u003d5\n\nI don\u0027t think we need to support any other IDs here, unless someone asks and has a very good reason why they can\u0027t emit numeric IDs.\n\nSo I\u0027d check if value[\"id\"] is an integer or string. If it\u0027s an int, just use it as-is as numeric ID. If it\u0027s a string, try to parse it as a hex value and use that. If parsing the string fails, increment an error stat (I\u0027d add a new one) and skip the event.",
+      "parentUuid": "de35120d_bfb82032",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
