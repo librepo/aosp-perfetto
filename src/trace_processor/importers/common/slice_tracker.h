@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
@@ -130,13 +131,18 @@ class SliceTracker {
       SetArgsCallback args_callback,
       std::function<base::Optional<uint32_t>(const SlicesStack&)> finder);
 
-  void MaybeCloseStack(int64_t end_ts, SlicesStack*);
+  void MaybeCloseStack(int64_t end_ts, SlicesStack*, TrackId track_id);
 
   base::Optional<uint32_t> MatchingIncompleteSliceIndex(
       const SlicesStack& stack,
       StringId name,
       StringId category);
+
   int64_t GetStackHash(const SlicesStack&);
+
+  void StackPop(TrackId track_id);
+  void StackPush(TrackId track_id, uint32_t slice_idx);
+  void FlowTrackerUpdate(TrackId track_id);
 
   // Timestamp of the previous event. Used to discard events arriving out
   // of order.
