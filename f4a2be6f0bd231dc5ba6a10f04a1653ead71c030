@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bab5770_8b34a944",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-23T16:48:53Z",
+      "side": 1,
+      "message": "ah another thing, since you are here can ou add a : errno \u003d 0; just before the sendfile?",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "f4a2be6f0bd231dc5ba6a10f04a1653ead71c030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
