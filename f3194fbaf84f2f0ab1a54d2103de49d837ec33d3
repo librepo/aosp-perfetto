@@ -136,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "6a18738a_de663eae",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-23T11:45:04Z",
+      "side": 1,
+      "message": "Should use stdint.h - any place which uses cstdint is a mistake",
+      "parentUuid": "150d5851_5d87af06",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98e5b5cf_701375d2",
         "filename": "src/trace_processor/importers/common/flow_tracker.h",
         "patchSetId": 5
@@ -164,6 +188,30 @@
       "writtenOn": "2020-07-23T11:41:56Z",
       "side": 1,
       "message": "I wonder if just hashing the parsed integer ID is sufficient. cat.raw_id() and name.raw_id() are sequential numbers they don\u0027t have good randomness properties which could mean that we are wasting our time XORing (XOR doesn\u0027t improve randomness just maintains the amount of randomness put in).\n\nPerhaps if we switch to integer ID just use that as the hash? And check all the fields in the equality? This works well for V2 events which will just be bind_id so a single integer to hash on.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "f3194fbaf84f2f0ab1a54d2103de49d837ec33d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0d8521_6b7f6fc2",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-23T11:45:04Z",
+      "side": 1,
+      "message": "We can use base::Hash which uses FNV1a",
+      "parentUuid": "7589f7c9_11f8ec20",
       "range": {
         "startLine": 63,
         "startChar": 0,
