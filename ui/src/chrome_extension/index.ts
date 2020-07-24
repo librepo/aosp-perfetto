@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {stringToUint8Array} from '../base/string_utils';
+import {base64Decode} from '../base/string_utils';
 import {ChromeTracingController} from './chrome_tracing_controller';
 
 let chromeTraceController: ChromeTracingController|undefined = undefined;
@@ -35,10 +35,10 @@ function onUIMessage(
   }
   console.assert(chromeTraceController !== undefined);
   if (!chromeTraceController) return;
-  // ChromeExtensionConsumerPort sends the request data as string because
-  // chrome.runtime.port doesn't support ArrayBuffers.
+  // ChromeExtensionConsumerPort sends the request data as base64 encoded string
+  // because chrome.runtime.port doesn't support ArrayBuffers.
   const requestDataArray: Uint8Array = message.requestData ?
-      stringToUint8Array(message.requestData) :
+      base64Decode(message.requestData) :
       new Uint8Array();
   chromeTraceController.handleCommand(message.method, requestDataArray);
 }

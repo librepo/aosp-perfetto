@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {stringToUint8Array, uint8ArrayToString} from '../base/string_utils';
+import {base64Decode, base64Encode} from '../base/string_utils';
 
 import {
   ConsumerPortResponse,
@@ -45,6 +45,10 @@ function isStatus(obj: Typed): obj is ChromeExtensionStatus {
 // to the frontend. This is needed because we can't directly talk with the
 // extension from a web-worker, so we use a MessagePort to communicate with the
 // frontend, that will consecutively forward it to the extension.
+// Messages to/from extensions need to be JSON serializable. ArrayBuffers are
+// not supported. For this reason here we Base64 encode/decode buffers.
+// See https://developer.chrome.com/extensions/messaging#simple
+
 export class ChromeExtensionConsumerPort extends RpcConsumerPort {
   private extensionPort: MessagePort;
 
@@ -71,16 +75,13 @@ export class ChromeExtensionConsumerPort extends RpcConsumerPort {
       // chrome.runtime.port. A string is sent instead, and here converted to
       // an ArrayBuffer.
       const slice = message.data.slices[0].data as unknown as string;
-      message.data.slices[0].data = stringToUint8Array(slice);
+      message.data.slices[0].data = base64Decode(slice);
     }
     this.sendMessage(message.data);
   }
 
   handleCommand(method: string, requestData: Uint8Array): void {
-    const buffer = uint8ArrayToString(requestData);
-    // We need to encode the buffer as a string because the message port doesn't
-    // fully support sending ArrayBuffers (they are converted to objects with
-    // indexes as keys).
-    this.extensionPort.postMessage({method, requestData: buffer});
+    const reqB64 = base64Encode(requestData);
+    this.extensionPort.postMessage({method, requestData: reqB64});
   }
 }

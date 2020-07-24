@@ -12,23 +12,61 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export function uint8ArrayToBase64(buffer: Uint8Array): string {
-  return btoa(uint8ArrayToString(buffer));
-}
+import {
+  decode as b64Decode,
+  encode as b64Encode,
+  length as b64Len
+} from '@protobufjs/base64';
+import {
+  length as utf8Len,
+  read as utf8Read,
+  write as utf8Write
+} from '@protobufjs/utf8';
 
-// This function will not handle correctly buffers with a large number of
-// elements due to a js limitation on the number of arguments of a function.
-// The apply will in fact do a call like
-// 'String.fromCharCode(buffer[0],buffer[1],...)'.
-export function uint8ArrayToString(buffer: Uint8Array): string {
-  return String.fromCharCode.apply(null, Array.from(buffer));
-}
+import {assertTrue} from './logging';
 
-export function stringToUint8Array(str: string): Uint8Array {
-  const bufView = new Uint8Array(new ArrayBuffer(str.length));
-  const strLen = str.length;
-  for (let i = 0; i < strLen; i++) {
-    bufView[i] = str.charCodeAt(i);
+// TextDecoder/Decoder requires the full DOM and isn't available in all types
+// of tests. Use fallback implementation from protbufjs.
+let UTF8Decoder: {decode: (buf: Uint8Array) => string;};
+let UTF8Encoder: {encode: (str: string) => Uint8Array;};
+try {
+  UTF8Decoder = new TextDecoder('utf-8');
+  UTF8Encoder = new TextEncoder();
+} catch (_) {
+  if (typeof process === 'undefined') {
+    // Silence the warning when we know we are running under NodeJS.
+    console.warn(
+        'Using fallback UTF8 Encoder/Decoder, This should happen only in ' +
+        'tests and NodeJS-based environments, not in browsers.');
   }
-  return bufView;
+  UTF8Decoder = {decode: (buf: Uint8Array) => utf8Read(buf, 0, buf.length)};
+  UTF8Encoder = {
+    encode: (str: string) => {
+      const arr = new Uint8Array(utf8Len(str));
+      const written = utf8Write(str, arr, 0);
+      assertTrue(written === arr.length);
+      return arr;
+    }
+  };
+}
+
+export function base64Encode(buffer: Uint8Array): string {
+  return b64Encode(buffer, 0, buffer.length);
+}
+
+export function base64Decode(str: string): Uint8Array {
+  const arr = new Uint8Array(b64Len(str));
+  const written = b64Decode(str, arr, 0);
+  assertTrue(written === arr.length);
+  return arr;
+}
+
+export function utf8Encode(str: string): Uint8Array {
+  return UTF8Encoder.encode(str);
+}
+
+// Note: not all byte sequences can be converted to<>from UTF8. This can be
+// used only with valid unicode strings, not arbitrary byte buffers.
+export function utf8Decode(buffer: Uint8Array): string {
+  return UTF8Decoder.decode(buffer);
 }
