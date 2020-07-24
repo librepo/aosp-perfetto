@@ -342,7 +342,7 @@ export class FrontendLocalState {
   // Whenever start/end px of the timeScale is changed, update
   // the resolution.
   updateLocalLimits(pxStart: number, pxEnd: number) {
-    this.timeScale.setLimitsPx(pxStart, pxEnd);
+    this.timeScale.setLimitsPx(Math.max(0, pxStart), Math.max(0, pxEnd));
     this.updateResolution();
   }
 }
