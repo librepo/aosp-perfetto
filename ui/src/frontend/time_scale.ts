@@ -35,6 +35,10 @@ export class TimeScale {
   }
 
   private updateSlope() {
+    if (this._endPx === this._startPx) {
+      this.secPerPx = 0;
+      return;
+    }
     this.secPerPx = this.timeBounds.duration / (this._endPx - this._startPx);
   }
 
