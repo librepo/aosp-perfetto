@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c638d796_6bf044ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-07-24T10:33:41Z",
+      "side": 1,
+      "message": "Lalit, mind approving this again?",
+      "revId": "642b835c9b2de5cc5fcd1bce68f6bd16ae2c4c7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
