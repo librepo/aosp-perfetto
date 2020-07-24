@@ -300,6 +300,8 @@ export interface State {
   lastRecordingError?: string;
   recordingStatus?: string;
 
+  updateChromeCategories: boolean;
+
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
 }
@@ -741,6 +743,8 @@ export function createEmptyState(): State {
     extensionInstalled: false,
     recordingTarget: getDefaultRecordingTargets()[0],
     availableAdbDevices: [],
+
+    updateChromeCategories: false,
 
     chromeCategories: undefined,
   };

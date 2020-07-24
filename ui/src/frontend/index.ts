@@ -51,6 +51,7 @@ import {TraceInfoPage} from './trace_info_page';
 import {ViewerPage} from './viewer_page';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
+let extensionPort: chrome.runtime.Port|undefined;
 
 /**
  * The API the main thread exposes to the controller.
@@ -168,6 +169,13 @@ class FrontendApi {
     this.redraw();
   }
 
+  publishUpdateChromeCategories(args: {update: boolean}) {
+    if (args.update === true) {
+      fetchChromeTracingCategoriesFromExtension();
+    }
+    this.redraw();
+  }
+
   publishSearch(args: SearchSummary) {
     globals.searchSummary = args;
     this.redraw();
@@ -209,9 +217,10 @@ function setExtensionAvailability(available: boolean) {
   }));
 }
 
-function fetchChromeTracingCategoriesFromExtension(
-    extensionPort: chrome.runtime.Port) {
-  extensionPort.postMessage({method: 'GetCategories'});
+function fetchChromeTracingCategoriesFromExtension() {
+  if (extensionPort) {
+    extensionPort.postMessage({method: 'GetCategories'});
+  }
 }
 
 function onExtensionMessage(message: object) {
@@ -270,7 +279,7 @@ function main() {
 
   // We proxy messages between the extension and the controller because the
   // controller's worker can't access chrome.runtime.
-  const extensionPort = window.chrome && chrome.runtime ?
+  extensionPort = window.chrome && chrome.runtime ?
       chrome.runtime.connect(EXTENSION_ID) :
       undefined;
 
@@ -288,7 +297,6 @@ function main() {
           onExtensionMessage(message);
           extensionLocalChannel.port2.postMessage(message);
         });
-    fetchChromeTracingCategoriesFromExtension(extensionPort);
   }
 
   updateAvailableAdbDevices();
