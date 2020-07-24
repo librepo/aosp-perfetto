@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8769eb2_d722809f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-24T14:07:54Z",
+      "side": 1,
+      "message": "Thanks for the contribution! :) Added a few comments below, maybe Isabelle can help you if you have questions while I\u0027m out.",
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3edb9a1e_8257bf36",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-24T14:07:54Z",
+      "side": 1,
+      "message": "I\u0027d call this just updateChromeCategories() - and remove the \"target\" arg.\n\nThen you can just set \"state.updateChromeCategories \u003d true;\" below",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 27
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409be94a_74938009",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-24T14:07:54Z",
+      "side": 1,
+      "message": "If we do what I mention in the comment below, I don\u0027t think we would need this here.",
+      "range": {
+        "startLine": 605,
+        "startChar": 4,
+        "endLine": 606,
+        "endChar": 74
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69774506_05a4a1b2",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-24T14:07:54Z",
+      "side": 1,
+      "message": "nit: group together with chromeCategories (i.e. remove this newline)",
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15b2207_6d97b26c",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-24T14:07:54Z",
+      "side": 1,
+      "message": "nit: group together with chromeCategories (i.e. remove this newline)",
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66582818_59ae525a",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-24T14:07:54Z",
+      "side": 1,
+      "message": "I think we should make this request to the extension from the RecordController instead.\n\nThe way I\u0027d do that is the following:\n\n(1) You set state.updateChromeCategories to true as you do right now.\n(2) In RecordControler\u0027s run() [1], you check if this.app.state.updateChromeCategories is true\n(3) If it is, you issue a GetCategories command to this.consumerPort, by calling this.consumerPort.getCategories() and you set this.app.state.updateChromeCategories to false.\n(4) Eventually you get a reply from the extension in RecordController\u0027s onConsumerPortResponse() [2].\n(5) To recognize this message, you\u0027ll have to add a type to consumer_port_types.ts [3] with type \"GetCategoriesResponse\". The extension should already send the correct response [4], we just don\u0027t have the code to handle it yet in the RecordController.\n(6) Add a branch to onConsumerPortResponse() [2] which handles the GetCategoriesResponse and publishes the chrome categories to the frontend, via Actions.setChromeCategories().\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/record_controller.ts;l\u003d590\n[2] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/record_controller.ts;l\u003d622\n[3] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/consumer_port_types.ts\n[4] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/chrome_extension/chrome_tracing_controller.ts;l\u003d204",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 47
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb203833_3ad3af16",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-24T14:07:54Z",
+      "side": 1,
+      "message": "nit: use \"isChromeTarget(recordingTarget)\" instead 😊",
+      "range": {
+        "startLine": 824,
+        "startChar": 6,
+        "endLine": 824,
+        "endChar": 32
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
