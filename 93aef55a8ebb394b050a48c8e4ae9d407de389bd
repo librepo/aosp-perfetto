@@ -140,6 +140,24 @@
       "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43669d6c_30ec15b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-24T11:39:15Z",
+      "side": 1,
+      "message": "Yes there are problems with that CL - mainly around the fact that if you pass timestamp constraints, the layout code changes so you get jumps in the computed depth as you pan and zoom.\n\nI was going to discuss with Hector (I think they had a better idea on what to do) but they\u0027re out of office today so we\u0027ll discuss on Monday.",
+      "parentUuid": "baeb1d4e_9e8d44ed",
+      "revId": "93aef55a8ebb394b050a48c8e4ae9d407de389bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
