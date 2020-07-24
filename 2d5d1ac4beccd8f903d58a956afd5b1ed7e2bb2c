@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ca9f567_18ba1f49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-24T13:25:54Z",
+      "side": 1,
+      "message": "plz format this as\n\nOne line \u003c 72 char to summarize\n\\n (blank line)\ndescription (in this case might end up being empty)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 84
+      },
+      "revId": "2d5d1ac4beccd8f903d58a956afd5b1ed7e2bb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8c78732_cebb6e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-24T13:25:54Z",
+      "side": 1,
+      "message": "Hello and welcome to the codebase!\nThanks for your cl. Some suggestions below",
+      "revId": "2d5d1ac4beccd8f903d58a956afd5b1ed7e2bb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccac9819_67d5444f",
+        "filename": "gn/standalone/write_ui_dist_file_map.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-24T13:25:54Z",
+      "side": 1,
+      "message": "just .encode(\u0027ascii\u0027)\n\n- The result of b64encode is always guaranteed to stay in the ascii range\n- Not sure why you need to detect python2 vs 3, .encode(\u0027ascii\u0027) seems to work in both cases without special logic",
+      "range": {
+        "startLine": 75,
+        "startChar": 33,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "2d5d1ac4beccd8f903d58a956afd5b1ed7e2bb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
