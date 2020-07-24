@@ -62,6 +62,30 @@
       "revId": "2d5d1ac4beccd8f903d58a956afd5b1ed7e2bb2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d254cb_50350d32",
+        "filename": "gn/standalone/write_ui_dist_file_map.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-24T16:36:41Z",
+      "side": 1,
+      "message": "You are right, just .encode(\u0027ascii\u0027) was enough",
+      "parentUuid": "ccac9819_67d5444f",
+      "range": {
+        "startLine": 75,
+        "startChar": 33,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "2d5d1ac4beccd8f903d58a956afd5b1ed7e2bb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
