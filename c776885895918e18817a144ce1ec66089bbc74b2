@@ -983,6 +983,30 @@
     },
     {
       "key": {
+        "uuid": "9b3e4445_791cdd96",
+        "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-27T10:27:50Z",
+      "side": 1,
+      "message": "No explicit interaction between FlowTracker and SLiceTracker anymore, the only thing that SlicaTracker is doing now, is calling on_slice_begin_callback_",
+      "parentUuid": "dbd266e3_afa44da2",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "c776885895918e18817a144ce1ec66089bbc74b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60d8efe8_bbd2526a",
         "filename": "src/trace_processor/importers/common/flow_tracker_unittest.cc",
         "patchSetId": 2
