@@ -18,11 +18,11 @@ import subprocess
 import time
 from urllib import request, error
 
-from .loader import get_loader
+import loader
 
 
 def load_shell(bin_path=None):
-  shell_path = get_loader().get_shell_path(bin_path=bin_path)
+  shell_path = loader.get_loader().get_shell_path(bin_path=bin_path)
   p = subprocess.Popen([shell_path, '-D'], stdout=subprocess.DEVNULL)
 
   while True:

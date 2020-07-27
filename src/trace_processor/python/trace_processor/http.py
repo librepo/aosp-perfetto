@@ -15,13 +15,13 @@
 
 from urllib import request
 
-from .protos import ProtoFactory
+import protos
 
 
 class TraceProcessorHttp:
 
   def __init__(self, url):
-    self.protos = ProtoFactory()
+    self.protos = protos.ProtoFactory()
     self.url = 'http://' + url
 
   def execute_query(self, query):

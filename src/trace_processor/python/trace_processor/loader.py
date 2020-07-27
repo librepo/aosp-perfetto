@@ -68,7 +68,7 @@ class LoaderStandalone:
 # Return vendor class if it exists before falling back on LoaderStandalone
 def get_loader():
   try:
-    from .loader_vendor import LoaderVendor
-    return LoaderVendor
+    import loader_vendor
+    return loader_vendor.LoaderVendor
   except ModuleNotFoundError:
     return LoaderStandalone

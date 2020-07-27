@@ -16,7 +16,7 @@ from google.protobuf import descriptor_pb2
 from google.protobuf import message_factory
 from google.protobuf.descriptor_pool import DescriptorPool
 
-from .loader import get_loader
+import loader
 
 
 class ProtoFactory:
@@ -26,7 +26,7 @@ class ProtoFactory:
     self.descriptor_pool = DescriptorPool()
 
     # Load trace processor descriptor and add to descriptor pool
-    tp_descriptor_bytes = get_loader().read_tp_descriptor()
+    tp_descriptor_bytes = loader.get_loader().read_tp_descriptor()
     tp_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
     tp_file_desc_set_pb2.MergeFromString(tp_descriptor_bytes)
 
@@ -34,7 +34,7 @@ class ProtoFactory:
       self.descriptor_pool.Add(f_desc_pb2)
 
     # Load metrics descriptor and add to descriptor pool
-    metrics_descriptor_bytes = get_loader().read_metrics_descriptor()
+    metrics_descriptor_bytes = loader.get_loader().read_metrics_descriptor()
     metrics_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
     metrics_file_desc_set_pb2.MergeFromString(metrics_descriptor_bytes)
 
@@ -55,3 +55,5 @@ class ProtoFactory:
     self.RawQueryArgs = create_message_factory('perfetto.protos.RawQueryArgs')
     self.QueryResult = create_message_factory('perfetto.protos.QueryResult')
     self.TraceMetrics = create_message_factory('perfetto.protos.TraceMetrics')
+    self.CellsBatch = create_message_factory(
+        'perfetto.protos.QueryResult.CellsBatch')
