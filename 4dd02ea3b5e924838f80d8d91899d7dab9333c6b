@@ -16,6 +16,63 @@
       "revId": "4dd02ea3b5e924838f80d8d91899d7dab9333c6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73f5f6d1_6b9de521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-27T09:36:39Z",
+      "side": 1,
+      "message": "Looks good, couple of small comments 😊",
+      "revId": "4dd02ea3b5e924838f80d8d91899d7dab9333c6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c5b30b4_4967f5bf",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-27T09:36:39Z",
+      "side": 1,
+      "message": "Can negative pxStart/pxEnd happen? It seems like that would be a bug in the caller (not that we shouldn\u0027t clamp this here but maybe the problem goes deeper)",
+      "revId": "4dd02ea3b5e924838f80d8d91899d7dab9333c6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8548aeb4_5d2af551",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-27T09:36:39Z",
+      "side": 1,
+      "message": "We end up dividing by secPerPx below so I think this might cause issues elsewhere, maybe we need to enforce this._endPx - this._startPx \u003e\u003d 1?",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "4dd02ea3b5e924838f80d8d91899d7dab9333c6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
