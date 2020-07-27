@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68564f5b_d8d42bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-07-27T14:55:59Z",
+      "side": 1,
+      "message": "PTAL, a new setting needed for https://chromium-review.googlesource.com/c/chromium/src/+/2292473.",
+      "revId": "feb2c35c6ce48ed08cb64b5a54b4493bcce2c276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
