@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "72a714be_f8266f5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "nit: note",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8557154_a903a401",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "nit: about new -\u003e about any new",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "146cd814_c5bbbd6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "nit: database table \"flow\" Support -\u003e database table \"flow\" and support ...",
+      "range": {
+        "startLine": 13,
+        "startChar": 47,
+        "endLine": 13,
+        "endChar": 69
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a58636ea_4cb84f49",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -16,6 +85,195 @@
       "revId": "83c195d3584097313b70706c62b8535661894e3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71011771_033d432b",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "This error is onlycCorrect if all slices come before flows even if they share the same ts right?\n\nFor example if we have:\n\n{ flow_event ts: 1}\n{ slice_event ts: 1}\n\nThis code would report it as stats::flow_no_enclosing_slice where I believe catapult would happily display it. Should we either handle that case or add a TODO (TODO if we feel this is a rare case and we\u0027re happy for it to be broken for now).",
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8b5362_5e68934c",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "This logic is often repeated, should we have a private member function that removes this duplication?\n\nin Begin, Step, and End?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671fec3f_0d115dc2",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "nit: I think these two variables |iter| and |stack| could be const, especially stack. Iter less important",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 6
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ca59bd_f37dffe8",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "This test is good but we should also have a test that ensures that it calls OnSliceBegin callback.\n\nSo the test should set a lambda that sets a test counter for each time slice begin is called. And call it two to three times.",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 48
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d501b0_7d3a04c6",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "nit: MaybeExtractIdFromJsonValue",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69289e50_c5adc0fe",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "Why does this function need to be static? Can\u0027t it just be a free function?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76adf76e_7b13a2f3",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "Is this needed?\n\nCStringToUInt64 uses strtoull https://en.cppreference.com/w/cpp/string/byte/strtoul\n\nWhich knows how to handle the 0x prefix, so we should be able to just call c_string, 16 as below no? Does this fail?",
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec67891_d7ff883d",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "Can we add a diff test here? We should use maybe the flow_simple.json trace from cataput test data.\n\ndiff tests are sort of documented here: https://perfetto.dev/docs/contributing/common-tasks#new-metric",
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae61b300_33c26cdf",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T10:57:40Z",
+      "side": 1,
+      "message": "nit: let\u0027s make this variable name |opt_source_id| so the type is clear.\n\nHere and below.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 10
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
