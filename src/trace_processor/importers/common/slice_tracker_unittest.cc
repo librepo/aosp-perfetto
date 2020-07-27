@@ -305,6 +305,37 @@ TEST(SliceTrackerTest, EndEventOutOfOrder) {
   EXPECT_EQ(context.storage->slice_table().depth()[3], 0u);
 }
 
+TEST(SliceTrackerTest, GetTopmostSliceOnTrack) {
+  TraceProcessorContext context;
+  context.storage.reset(new TraceStorage());
+  SliceTracker tracker(&context);
+
+  TrackId track{1u};
+  TrackId track2{2u};
+
+  EXPECT_EQ(tracker.GetTopmostSliceOnTrack(track), base::nullopt);
+
+  tracker.Begin(100, track, StringId::Raw(11), StringId::Raw(11));
+  SliceId slice1 = context.storage->slice_table().id()[0];
+
+  EXPECT_EQ(tracker.GetTopmostSliceOnTrack(track).value(), slice1);
+
+  tracker.Begin(120, track, StringId::Raw(22), StringId::Raw(22));
+  SliceId slice2 = context.storage->slice_table().id()[1];
+
+  EXPECT_EQ(tracker.GetTopmostSliceOnTrack(track).value(), slice2);
+
+  EXPECT_EQ(tracker.GetTopmostSliceOnTrack(track2), base::nullopt);
+
+  tracker.End(140, track, StringId::Raw(22), StringId::Raw(22));
+
+  EXPECT_EQ(tracker.GetTopmostSliceOnTrack(track).value(), slice1);
+
+  tracker.End(150, track, StringId::Raw(11), StringId::Raw(11));
+
+  EXPECT_EQ(tracker.GetTopmostSliceOnTrack(track), base::nullopt);
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
