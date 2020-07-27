@@ -585,6 +585,11 @@ export class RecordController extends Controller<'main'> implements Consumer {
       }
     });
 
+    if (this.app.state.updateChromeCategories === true) {
+      // this.consumerPort.GetCategories()
+      this.app.state.updateChromeCategories = false;
+    }
+
     // If the recordingInProgress boolean state is different, it means that we
     // have to start or stop recording a trace.
     if (this.app.state.recordingInProgress === this.recordingInProgress) return;
@@ -634,7 +639,11 @@ export class RecordController extends Controller<'main'> implements Consumer {
       if (percentage) {
         globals.publish('BufferUsage', {percentage});
       }
-    } else {
+    }
+    // else if (isGetCategoriesResponse(data)) {
+    //   Actions.setChromeCategories(data);
+    // }
+    else {
       console.error('Unrecognized consumer port response:', data);
     }
   }
