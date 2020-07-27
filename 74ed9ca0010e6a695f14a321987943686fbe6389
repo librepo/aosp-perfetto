@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ae81e3d_013dc31b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-27T18:36:14Z",
+      "side": 1,
+      "message": "Can confirm this fixes the glinux laptop workflow for me as well, but required manually cleaning ui/node_modules.\n\nLeaving this comment as unresolved for now, as I believe Primiano\u0027s about to stack a patch that adds the node_modules clearing step to the dependency fetching script. It\u0027d be better to merge the two together.\n\nThanks for figuring this out.",
+      "revId": "74ed9ca0010e6a695f14a321987943686fbe6389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
