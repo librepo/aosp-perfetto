@@ -21,7 +21,7 @@ import {App} from './globals';
 
 export function escapeQuery(s: string): string {
   // See https://www.sqlite.org/lang_expr.html#:~:text=A%20string%20constant
-  return `'%${s.replace('\'', '\'\'')}%'`;
+  return `'${s.replace('\'', '\'\'')}'`;
 }
 
 export interface SearchControllerArgs {
@@ -86,7 +86,7 @@ export class SearchController extends Controller<'main'> {
         newSpan.end + newSpan.duration);
     this.previousResolution = newResolution;
     this.previousSearch = newSearch;
-    if (newSearch === '' || newSearch.length < 4) {
+    if (newSearch === '') {
       this.app.publish('Search', {
         tsStarts: new Float64Array(0),
         tsEnds: new Float64Array(0),
@@ -103,16 +103,24 @@ export class SearchController extends Controller<'main'> {
       return;
     }
 
+    let searchLiteral = escapeQuery(newSearch);
+    searchLiteral = searchLiteral.replace('*', '%');
+    searchLiteral = searchLiteral.replace('|', ' or ');
+    searchLiteral = searchLiteral.replace('&', ' and ');
+
+    console.log('SEARCH', searchLiteral);
+
     const startNs = Math.round(newSpan.start * 1e9);
     const endNs = Math.round(newSpan.end * 1e9);
     this.updateInProgress = true;
     const computeSummary =
-        this.update(newSearch, startNs, endNs, newResolution).then(summary => {
-          this.app.publish('Search', summary);
-        });
+        this.update(searchLiteral, startNs, endNs, newResolution)
+            .then(summary => {
+              this.app.publish('Search', summary);
+            });
 
     const computeResults =
-        this.specificSearch(newSearch).then(searchResults => {
+        this.specificSearch(searchLiteral).then(searchResults => {
           this.app.publish('SearchResult', searchResults);
         });
 
@@ -126,11 +134,9 @@ export class SearchController extends Controller<'main'> {
   onDestroy() {}
 
   private async update(
-      search: string, startNs: number, endNs: number,
+      searchLiteral: string, startNs: number, endNs: number,
       resolution: number): Promise<SearchSummary> {
     const quantumNs = Math.round(resolution * 10 * 1e9);
-
-    const searchLiteral = escapeQuery(search);
 
     startNs = Math.floor(startNs / quantumNs) * quantumNs;
 
@@ -184,8 +190,7 @@ export class SearchController extends Controller<'main'> {
     return summary;
   }
 
-  private async specificSearch(search: string) {
-    const searchLiteral = escapeQuery(search);
+  private async specificSearch(searchLiteral: string) {
     // TODO(hjd): we should avoid recomputing this every time. This will be
     // easier once the track table has entries for all the tracks.
     const cpuToTrackId = new Map();
@@ -226,7 +231,8 @@ export class SearchController extends Controller<'main'> {
       0 as utid
       from slice
       inner join track on slice.track_id = track.id
-      and slice.name like ${searchLiteral}
+      where slice.name like ${searchLiteral}
+        or slice.category like ${searchLiteral}
     order by ts`);
 
     const numRows = +rawResult.numRecords;
