@@ -170,6 +170,30 @@
     },
     {
       "key": {
+        "uuid": "966ff573_d68bbb2e",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T14:26:12Z",
+      "side": 1,
+      "message": "Hmm I see I missed that, though that leaves Step and End as questionably still duplicated code. I suppose that is fine, when it was 3 definitely needed to be brought out, two maybe not worth it. Especially since you still need to check the returned value.",
+      "parentUuid": "a26acdfe_4e71c12c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "671fec3f_0d115dc2",
         "filename": "src/trace_processor/importers/common/slice_tracker.cc",
         "patchSetId": 8
