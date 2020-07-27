@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "98016b82_a1828746",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-27T14:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71011771_033d432b",
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e8b5362_5e68934c",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 8
@@ -116,6 +134,30 @@
       "writtenOn": "2020-07-27T10:57:40Z",
       "side": 1,
       "message": "This logic is often repeated, should we have a private member function that removes this duplication?\n\nin Begin, Step, and End?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26acdfe_4e71c12c",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-27T14:13:44Z",
+      "side": 1,
+      "message": "But the logic is not actually the same. In Begin it is !\u003d, and in Step and End it is \u003d\u003d",
+      "parentUuid": "6e8b5362_5e68934c",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -151,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "44473206_8d201999",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-27T14:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "671fec3f_0d115dc2",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 6
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05ca59bd_f37dffe8",
         "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
         "patchSetId": 8
@@ -171,6 +237,30 @@
       "revId": "83c195d3584097313b70706c62b8535661894e3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75da5982_fd0f6f6d",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-27T14:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05ca59bd_f37dffe8",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 48
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -217,6 +307,54 @@
       "revId": "83c195d3584097313b70706c62b8535661894e3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71aad1e_8ec95aac",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-27T14:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69289e50_c5adc0fe",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06853324_0a2abb45",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-27T14:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93d501b0_7d3a04c6",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -292,6 +430,30 @@
       "revId": "83c195d3584097313b70706c62b8535661894e3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d30609_a40d4cfc",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1721261
+      },
+      "writtenOn": "2020-07-27T14:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae61b300_33c26cdf",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 10
+      },
+      "revId": "83c195d3584097313b70706c62b8535661894e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
