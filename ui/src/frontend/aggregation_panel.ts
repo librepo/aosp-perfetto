@@ -15,9 +15,14 @@
 import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
-import {AggregateData, Column} from '../common/aggregation_data';
+import {
+  AggregateData,
+  Column,
+  ThreadStateSummary
+} from '../common/aggregation_data';
 import {translateState} from '../common/thread_state';
 
+import {colorForState, textColorForState} from './colorizer';
 import {globals} from './globals';
 import {Panel} from './panel';
 
@@ -31,6 +36,9 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
     return m(
         '.details-panel',
         m('.details-panel-heading.aggregation',
+          attrs.kind === 'thread_state_aggregation' ?
+              this.showStateSummary(attrs.data.extra as ThreadStateSummary) :
+              null,
           this.showTimeRange(),
           m('table',
             m('tr',
@@ -94,6 +102,36 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
     if (area === undefined) return undefined;
     const rangeDurationMs = (area.endSec - area.startSec) * 1e3;
     return m('.time-range', `Selected range: ${rangeDurationMs.toFixed(6)} ms`);
+  }
+
+  // Thread state aggregation panel only
+  showStateSummary(data: ThreadStateSummary) {
+    if (data === undefined) return undefined;
+    const states = [];
+    for (let i = 0; i < data.states.length; i++) {
+      const st = data.states[i];
+      const val = data.values[i];
+      const color = colorForState(st);
+      const width = val / data.totalMs * 100;
+      states.push(
+          m('.state',
+            {
+              style: {
+                background: `hsl(${color.h},${color.s}%,${color.l}%)`,
+                color: `${textColorForState(st)}`,
+                width: `${width}%`
+              }
+            },
+            m('.hover-state',
+              {
+                style: {
+                  background: `hsl(${color.h},${color.s}%,${color.l}%)`,
+                  color: `${textColorForState(st)}`
+                }
+              },
+              `${translateState(st)}: ${val} ms`)));
+    }
+    return m('.states', states);
   }
 
   renderCanvas() {}

@@ -60,6 +60,11 @@ export class CpuAggregationController extends AggregationController {
     return 'CPU Slices';
   }
 
+  async getExtra(_engine: Engine, _area: TimestampedAreaSelection):
+      Promise<{}> {
+    return {};
+  }
+
   getDefaultSorting(): Sorting {
     return {column: 'total_dur', direction: 'DESC'};
   }

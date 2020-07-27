@@ -134,6 +134,11 @@ export class CounterAggregationController extends AggregationController {
     ];
   }
 
+  async getExtra(_engine: Engine, _area: TimestampedAreaSelection):
+      Promise<{}> {
+    return {};
+  }
+
   getTabName() {
     return 'Counters';
   }
