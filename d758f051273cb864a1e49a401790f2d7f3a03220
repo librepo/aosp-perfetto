@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1f3963a_2b6fc2e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-27T20:50:22Z",
+      "side": 1,
+      "message": "Ching, could you check this patch.\nIf I did everything correctly with this patch you can set\nis_system_compiler\u003dtrue and that should stop invoking the find_llvm.py script.\n",
+      "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
