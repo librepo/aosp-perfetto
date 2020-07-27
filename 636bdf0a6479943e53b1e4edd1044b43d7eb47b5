@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c34e23a2_636ce59a",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T14:31:38Z",
+      "side": 1,
+      "message": "nit: make these as separate expectations\n\nEXPECT_TRUE(track_records.empty());\nEXPECT_TRUE(slice_records.empty());\n\nThat way when the test fails its immediately apparent which was the cause (or both).",
+      "revId": "636bdf0a6479943e53b1e4edd1044b43d7eb47b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1137214b_138d8bd1",
+        "filename": "src/trace_processor/importers/common/slice_tracker_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-27T14:31:38Z",
+      "side": 1,
+      "message": "Should we expect that as the calls to tracker.Begin happen we see the ones get added? And we should probably close the slices as well to make it look like a real usage of the API.\n\nSo \n\n```\ntracker.Begin(100, track1, StringId::Raw(11), StringId::Raw(11));\nASSERT_EQ(1, context.storage-\u003eslice_table().id().size());\nSliceId slice1 \u003d context.storage-\u003eslice_table().id()[0];\nEXPECT_THAT(track_records, ElementsAre(TrackId{1u}));\nEXPECT_THAT(slice_records, ElementsAre(slice1));\ntracker.End()\n```\n\nRepeat for each one with the last ones as they currently are.",
+      "revId": "636bdf0a6479943e53b1e4edd1044b43d7eb47b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
