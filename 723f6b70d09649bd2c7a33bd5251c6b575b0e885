@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "699e9d9b_29723437",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-27T09:36:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3edb9a1e_8257bf36",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 27
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "409be94a_74938009",
         "filename": "ui/src/common/actions.ts",
         "patchSetId": 1
@@ -82,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "80453d8a_3e8370db",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-27T09:36:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "69774506_05a4a1b2",
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c15b2207_6d97b26c",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 1
@@ -99,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "72b2cef5_c0446637",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-27T09:36:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c15b2207_6d97b26c",
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66582818_59ae525a",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 1
@@ -110,6 +170,30 @@
       "writtenOn": "2020-07-24T14:07:54Z",
       "side": 1,
       "message": "I think we should make this request to the extension from the RecordController instead.\n\nThe way I\u0027d do that is the following:\n\n(1) You set state.updateChromeCategories to true as you do right now.\n(2) In RecordControler\u0027s run() [1], you check if this.app.state.updateChromeCategories is true\n(3) If it is, you issue a GetCategories command to this.consumerPort, by calling this.consumerPort.getCategories() and you set this.app.state.updateChromeCategories to false.\n(4) Eventually you get a reply from the extension in RecordController\u0027s onConsumerPortResponse() [2].\n(5) To recognize this message, you\u0027ll have to add a type to consumer_port_types.ts [3] with type \"GetCategoriesResponse\". The extension should already send the correct response [4], we just don\u0027t have the code to handle it yet in the RecordController.\n(6) Add a branch to onConsumerPortResponse() [2] which handles the GetCategoriesResponse and publishes the chrome categories to the frontend, via Actions.setChromeCategories().\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/record_controller.ts;l\u003d590\n[2] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/record_controller.ts;l\u003d622\n[3] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/consumer_port_types.ts\n[4] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/chrome_extension/chrome_tracing_controller.ts;l\u003d204",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 47
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34204587_9e638cea",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-27T09:36:13Z",
+      "side": 1,
+      "message": "(1) ok\n(2) ok\n(3) this.consumerPort.getCategories() doesn\u0027t exist inside record_controller.ts\n(4) ok\n(5) I tried with `export interface GetCategoriesResponse extends Typed {}` but every other type is like `export interface GetTraceStatsResponse extends Typed, perfetto.protos.IGetTraceStatsResponse {}` and perfetto.protos is only generated somewhere, I don\u0027t know how to also add GetCategoriesResponse.\n(6) So do i have to make a `globals.publish(\u0027UpdateChromeCategories\u0027, {update: true});` or `Actions.setChromeCategories(data)`. If it\u0027s the second one, i\u0027m not using UpdateChromeCategories anywhere, so should I remove it from globals?",
+      "parentUuid": "66582818_59ae525a",
       "range": {
         "startLine": 174,
         "startChar": 6,
@@ -142,6 +226,30 @@
       "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bcbf09a_36de2266",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-27T09:36:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb203833_3ad3af16",
+      "range": {
+        "startLine": 824,
+        "startChar": 6,
+        "endLine": 824,
+        "endChar": 32
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
