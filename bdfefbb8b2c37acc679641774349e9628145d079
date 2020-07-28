@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b3cf5e7_b1a06a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-07-28T16:15:16Z",
+      "side": 1,
+      "message": "LGTM\n\nDoes the fix also make sense in other occurrences of fopen() in our code?\ne.g. smaps parser in art/perfetto_hprof/perfetto_hprof.cc seems to be just \"r\"",
+      "revId": "bdfefbb8b2c37acc679641774349e9628145d079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
