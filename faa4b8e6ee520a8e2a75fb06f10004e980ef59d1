@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27e6df8_77d00beb",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-28T15:20:52Z",
+      "side": 1,
+      "message": "nit: maybe Introduced in Android \u003e\u003d something, also custom allocator supost probably deserves an entry in the CHANGELOG at some point",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 51
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "898dac62_fc364909",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-28T15:20:52Z",
+      "side": 1,
+      "message": "People setting both all_heaps and manually specifying some heaps are probably making a mistake, maybe we should log in that case.",
+      "range": {
+        "startLine": 353,
+        "startChar": 30,
+        "endLine": 353,
+        "endChar": 39
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81d68cb_a6f540c6",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-28T15:20:52Z",
+      "side": 1,
+      "message": "You dropped a `break;` here but I think it still makes sense",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 7
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9417b781_b923d3a9",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-28T15:20:52Z",
+      "side": 1,
+      "message": "Might be nice to have some additional error handling here since this is coming from another process, we could check heap_name is non-empty, entry.heap_id \u003e 0, and either unknown or the same name as last time it was recorded, enforce heap_name is terminated etc",
+      "range": {
+        "startLine": 1092,
+        "startChar": 0,
+        "endLine": 1095,
+        "endChar": 60
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23fe15af_adcca906",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-28T15:20:52Z",
+      "side": 1,
+      "message": "nit: with the other src/profiling/memory includes",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
