@@ -12,12 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {assertExists} from 'src/base/logging';
+
+import {Stream, StreamEvent} from '../base/stream';
+
 import {
   ComputeMetricArgs,
   ComputeMetricResult,
   RawQueryArgs,
-  RawQueryResult
+  RawQueryResult,
 } from './protos';
+import {QueryResult} from './query_result';
 import {TimeSpan} from './time';
 
 export interface LoadingTracker {
@@ -28,6 +33,11 @@ export interface LoadingTracker {
 export class NullLoadingTracker implements LoadingTracker {
   beginLoading(): void {}
   endLoading(): void {}
+}
+
+// Internal interface between Engine and RPC (wasm or http)
+export interface BatchedQueryResultSink {
+  onResultBatch(queryArgs: Uint8Array): void;
 }
 
 /**
@@ -65,7 +75,15 @@ export abstract class Engine {
   abstract restoreInitialTables(): void;
 
   /*
+   * Performs a SQL query and retruns a stream of proto-encoded QueryResult(s).
+   * Each QueryResult contains a batch of rows (or an error).
+   * The first batch contains also the column names and other metadata.
+   */
+  abstract streamingQuery(queryArgs: Uint8Array): Stream<Uint8Array>;
+
+  /*
    * Performs a SQL query and retruns a proto-encoded RawQueryResult object.
+   * DEPRECATED. Used streamingQuery instead.
    */
   abstract rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array>;
 
@@ -94,6 +112,29 @@ export abstract class Engine {
     } finally {
       this.loadingTracker.endLoading();
     }
+  }
+
+  queryV2(sqlQuery: string, userQuery = false): QueryResult {
+    const args = new RawQueryArgs();  // TODO use other object.
+    args.sqlQuery = sqlQuery;
+    args.timeQueuedNs = Math.floor(performance.now() * 1e6);
+    const argsEncoded = RawQueryArgs.encode(args).finish();
+    const respStream = this.streamingQuery(argsEncoded);
+    const result = new QueryResult();
+    respStream.attachStreamReader((evt: StreamEvent<Uint8Array>) => {
+      if (evt.error !== undefined) {
+        if (!userQuery) {
+          // Query failed, throw an error since it was not a user query
+          throw new Error(`Query error "${sqlQuery}": ${result.error}`);
+        } else {
+          // result.
+          // TODO serialize error somehow. DNS
+        }
+      } else {
+        result.appendQueryResult(assertExists(evt.data));
+      }
+    });
+    return result;
   }
 
   /**

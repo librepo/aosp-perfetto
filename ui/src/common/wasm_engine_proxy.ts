@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {defer, Deferred} from '../base/deferred';
 import {assertTrue} from '../base/logging';
+import {createStream, Stream} from '../base/stream';
 import {WasmBridgeRequest, WasmBridgeResponse} from '../engine/wasm_bridge';
 
 import {Engine, LoadingTracker} from './engine';
@@ -65,7 +65,8 @@ export function warmupWasmEngine(): void {
 
 interface PendingRequest {
   id: number;
-  respHandler: Deferred<Uint8Array>;
+  respStream: Stream<Uint8Array>;
+  // respHandler: Deferred<Uint8Array>;
 }
 
 /**
@@ -89,14 +90,15 @@ export class WasmEngineProxy extends Engine {
     // We don't care about the response data (the method is actually a void). We
     // just want to linearize and wait for the call to have been completed on
     // the worker.
-    await this.queueRequest('trace_processor_parse', reqData);
+    await this.queueRequest('trace_processor_parse', reqData).waitOne();
   }
 
   async notifyEof(): Promise<void> {
     // We don't care about the response data (the method is actually a void). We
     // just want to linearize and wait for the call to have been completed on
     // the worker.
-    await this.queueRequest('trace_processor_notify_eof', new Uint8Array());
+    await this.queueRequest('trace_processor_notify_eof', new Uint8Array())
+        .waitOne();
   }
 
   restoreInitialTables(): Promise<void> {
@@ -105,23 +107,59 @@ export class WasmEngineProxy extends Engine {
     throw new Error('restoreInitialTables() not supported by the WASM engine');
   }
 
+  streamingQuery(queryArgs: Uint8Array): Stream<Uint8Array> {
+    return this.queueRequest('trace_processor_query', queryArgs);
+  }
+
+  // DEPRECATED. Use streamingQuery intead.
   rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array> {
-    return this.queueRequest('trace_processor_raw_query', rawQueryArgs);
+    return this.queueRequest('trace_processor_raw_query', rawQueryArgs)
+        .waitOne();
+    // const stream = this.queueRequest('trace_processor_raw_query',
+    // rawQueryArgs); const promise = defer<Uint8Array>(); let mergedResult :
+    // Uint8Array | undefined = undefined;
+
+    // // The stream reader attached to the result will concatenate the result
+    // // buffers and return it
+    // stream.attachStreamReader((evt: StreamEvent<Uint8Array>) => {
+    //   if (evt.error !== undefined) {
+    //     promise.reject(evt.error);
+    //     return;
+    //   }
+    //   if (evt.data !== undefined) {
+    //     if (mergedResult === undefined) {
+    //       mergedResult = evt.data;
+    //     } else {
+    //       const oldArr = mergedResult!;
+    //       mergedResult = new Uint8Array(oldArr.length + evt.data.length);
+    //       mergedResult.set(oldArr);
+    //       mergedResult.set(evt.data, /*offset=*/oldArr.length);
+    //     }
+    //     if (evt.eof) {
+    //       promise.resolve(mergedResult);
+    //       return;
+    //     }
+    //   }
+    // });
+    // return promise;
   }
 
   rawComputeMetric(rawComputeMetric: Uint8Array): Promise<Uint8Array> {
-    return this.queueRequest(
-        'trace_processor_compute_metric', rawComputeMetric);
+    return this.queueRequest('trace_processor_compute_metric', rawComputeMetric)
+        .waitOne();
   }
 
   async enableMetatrace(): Promise<void> {
-    await this.queueRequest(
-        'trace_processor_enable_metatrace', new Uint8Array());
+    await this
+        .queueRequest('trace_processor_enable_metatrace', new Uint8Array())
+        .waitOne();
   }
 
   disableAndReadMetatrace(): Promise<Uint8Array> {
-    return this.queueRequest(
-        'trace_processor_disable_and_read_metatrace', new Uint8Array());
+    return this
+        .queueRequest(
+            'trace_processor_disable_and_read_metatrace', new Uint8Array())
+        .waitOne();
   }
 
   // Enqueues a request to the worker queue via postMessage(). The returned
@@ -129,13 +167,13 @@ export class WasmEngineProxy extends Engine {
   // with the paylad of the response, a proto-encoded object which wraps the
   // method return value (e.g., RawQueryResult for SQL query results).
   private queueRequest(methodName: string, reqData: Uint8Array):
-      Deferred<Uint8Array> {
-    const respHandler = defer<Uint8Array>();
+      Stream<Uint8Array> {
+    const respStream = createStream<Uint8Array>();
     const id = this.nextRequestId++;
     const request: WasmBridgeRequest = {id, methodName, data: reqData};
-    this.pendingRequests.push({id, respHandler});
+    this.pendingRequests.push({id, respStream});
     this.worker.postMessage(request);
-    return respHandler;
+    return respStream;
   }
 
   onMessage(m: MessageEvent) {
@@ -147,9 +185,9 @@ export class WasmEngineProxy extends Engine {
     // they came in.
     assertTrue(request.id === response.id);
     if (response.aborted) {
-      request.respHandler.reject('WASM module crashed');
+      request.respStream.reject(new Error('WASM module crashed'));
     } else {
-      request.respHandler.resolve(response.data);
+      request.respStream.append(response.data, response.hasMore);
     }
   }
 }
