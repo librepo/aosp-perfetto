@@ -49,4 +49,12 @@ export interface AggregateData {
   columns: Column[];
   // For string interning.
   strings: string[];
+  // Some aggregations will have extra info to display;
+  extra: {};
+}
+
+export interface ThreadStateSummary {
+  states: string[];
+  values: Float64Array;
+  totalMs: number;
 }
