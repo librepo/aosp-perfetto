@@ -16,6 +16,24 @@
       "revId": "a917a6018bae89b3f2b6b024d1fa0c967bf709ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e160290_abbde625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-28T10:57:11Z",
+      "side": 1,
+      "message": "No, this just makes it work if the caller uses a new header but no new features.  This way, if all you set is the heap_name, you do not need to bother with finding the correct header.\n\nIt\u0027s supposed to work a bit like optional proto fields.",
+      "parentUuid": "efd4fcd8_8dd139a7",
+      "revId": "a917a6018bae89b3f2b6b024d1fa0c967bf709ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
