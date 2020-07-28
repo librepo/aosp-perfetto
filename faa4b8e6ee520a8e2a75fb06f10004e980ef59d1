@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "90f5a489_e80b6b3a",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-28T15:38:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a27e6df8_77d00beb",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 51
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "898dac62_fc364909",
         "filename": "src/profiling/memory/client_ext.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578b00ae_65fa1b56",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-28T15:38:38Z",
+      "side": 1,
+      "message": "We never enter the loop in that case. Logging this in the service.",
+      "parentUuid": "898dac62_fc364909",
+      "range": {
+        "startLine": 353,
+        "startChar": 30,
+        "endLine": 353,
+        "endChar": 39
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "203b1446_ef28c4bb",
+        "filename": "src/profiling/memory/client_ext.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-28T15:38:38Z",
+      "side": 1,
+      "message": "That was on purpose. The loop condition is now !matched \u0026\u0026 j \u003c num_heaps",
+      "parentUuid": "a81d68cb_a6f540c6",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 7
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9417b781_b923d3a9",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "116e01b4_e0eebfdc",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-28T15:38:38Z",
+      "side": 1,
+      "message": "Most of these are quite benign, added force truncation into unwinding.cc and some sanity checking (mostly useful for debugging) here.",
+      "parentUuid": "9417b781_b923d3a9",
+      "range": {
+        "startLine": 1092,
+        "startChar": 0,
+        "endLine": 1095,
+        "endChar": 60
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23fe15af_adcca906",
         "filename": "src/profiling/memory/heapprofd_producer.h",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb437c70_784a970d",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-28T15:38:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23fe15af_adcca906",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "faa4b8e6ee520a8e2a75fb06f10004e980ef59d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
