@@ -59,6 +59,11 @@ export class HttpRpcEngine extends Engine {
     await this.enqueueRequest('restore_initial_tables');
   }
 
+  streamingQuery(queryArgs: Uint8Array): Promise<Uint8Array> {
+    return this.enqueueRequest('query', queryArgs);
+  }
+
+  // DEPRECATED. Use streamingQuery intead.
   rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array> {
     return this.enqueueRequest('raw_query', rawQueryArgs);
   }

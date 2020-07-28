@@ -105,6 +105,11 @@ export class WasmEngineProxy extends Engine {
     throw new Error('restoreInitialTables() not supported by the WASM engine');
   }
 
+  streamingQuery(queryArgs: Uint8Array): Promise<Uint8Array> {
+    return this.queueRequest('trace_processor_query', queryArgs);
+  }
+
+  // DEPRECATED. Use streamingQuery intead.
   rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array> {
     return this.queueRequest('trace_processor_raw_query', rawQueryArgs);
   }

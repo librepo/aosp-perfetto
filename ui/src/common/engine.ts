@@ -16,8 +16,9 @@ import {
   ComputeMetricArgs,
   ComputeMetricResult,
   RawQueryArgs,
-  RawQueryResult
+  RawQueryResult,
 } from './protos';
+import {QueryResult} from './query_result';
 import {TimeSpan} from './time';
 
 export interface LoadingTracker {
@@ -65,7 +66,13 @@ export abstract class Engine {
   abstract restoreInitialTables(): void;
 
   /*
+   * Performs a SQL query and retruns a proto-encoded QueryResult object.
+   */
+  abstract streamingQuery(queryArgs: Uint8Array): Promise<Uint8Array>;
+
+  /*
    * Performs a SQL query and retruns a proto-encoded RawQueryResult object.
+   * DEPRECATED. Used streamingQuery instead.
    */
   abstract rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array>;
 
@@ -94,6 +101,19 @@ export abstract class Engine {
     } finally {
       this.loadingTracker.endLoading();
     }
+  }
+
+  async queryV2(sqlQuery: string, userQuery = false): Promise<QueryResult> {
+    const args = new RawQueryArgs();  // TODO use other object.
+    args.sqlQuery = sqlQuery;
+    args.timeQueuedNs = Math.floor(performance.now() * 1e6);
+    const argsEncoded = RawQueryArgs.encode(args).finish();
+    const respEncoded = await this.streamingQuery(argsEncoded);
+    const result = new QueryResult();
+    result.appendQueryResult(respEncoded);
+    if (!result.error || userQuery) return result;
+    // Query failed, throw an error since it was not a user query
+    throw new Error(`Query error "${sqlQuery}": ${result.error}`);
   }
 
   /**
