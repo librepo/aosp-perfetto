@@ -526,6 +526,9 @@ message HeapprofdConfig {
   // "malloc".
   repeated string heaps = 20;
 
+  // Sample all heaps registered by target process.
+  optional bool all_heaps = 21;
+
   // Profile all processes eligible for profiling on the system.
   // See
   // https://perfetto.dev/docs/data-sources/native-heap-profiler#heapprofd-targets
