@@ -85,6 +85,24 @@
       "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad9ddc44_e7f7bb24",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-07-28T10:02:22Z",
+      "side": 1,
+      "message": "Yes, chromium also uses the \"host\" to refer the build-time toolchain. I can think of 2 options:\n\n1) Use BUILD_CC as is in this change, but add document to gn help what is_sysptem_compiler assumes from the environment variables. We don\u0027t want perfetto\u0027s GN config to have some arcane feature that depends on some environment variables using inconsistent conventions.\n\n2) Be consistent and forget about GNU convention. We will perform the conversion of terms in the CrOS ebuild.\n\nMaybe vapier@ would like to chime in?",
+      "parentUuid": "f13edb03_0c4d1ee5",
+      "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
