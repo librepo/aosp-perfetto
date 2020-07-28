@@ -16,6 +16,24 @@
       "revId": "15f5e876cae92c4a7a0e7c6a3ee3c3a2c0999dd7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64eabe4e_1e1cd8df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-28T15:03:41Z",
+      "side": 1,
+      "message": "Thank you for cleaning it up. I always hoped that OS_MACOSX one day did go away, eventually it happened :)",
+      "parentUuid": "5c8b036e_3a00051e",
+      "revId": "15f5e876cae92c4a7a0e7c6a3ee3c3a2c0999dd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
