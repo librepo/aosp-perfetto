@@ -22,6 +22,30 @@
       "revId": "231b2cb47bd6c4a944232e4fffabfc11c6ef71eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b55102_d33ef8fc",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-28T14:15:48Z",
+      "side": 1,
+      "message": "This is less magic than having one special-case value for heaps.",
+      "parentUuid": "5d137b60_5e085cd5",
+      "range": {
+        "startLine": 530,
+        "startChar": 16,
+        "endLine": 530,
+        "endChar": 26
+      },
+      "revId": "231b2cb47bd6c4a944232e4fffabfc11c6ef71eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
