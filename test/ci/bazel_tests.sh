@@ -30,3 +30,6 @@ kill $(jobs -p)
 # Check the amalgamated build here to avoid slowing down all the Linux bots.
 echo -e "\n\n***** Testing amalgamated build *****\n"
 tools/test_gen_amalgamated.py
+
+echo -e "\n\n***** Testing trace processor python api *****\n"
+tools/trace_processor/python/api_tests.py
