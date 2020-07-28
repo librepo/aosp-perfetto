@@ -33,6 +33,33 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "89d6bd58_bea6eeb6",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 583,
+        "startChar": 18,
+        "endLine": 583,
+        "endChar": 24
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "ba8d2397_269c2d38",
         "filename": "ui/package-lock.json",
         "patchSetId": 4
@@ -42,6 +69,33 @@
         "id": 1550585
       },
       "writtenOn": "2020-07-28T22:10:14Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 851,
+        "startChar": 18,
+        "endLine": 851,
+        "endChar": 24
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "27a792dd_219a412d",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
       "range": {
@@ -87,6 +141,33 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "8a7a9400_467daebf",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3583,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 3583,
+        "startChar": 22,
+        "endLine": 3583,
+        "endChar": 28
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "da31d4c0_5182695f",
         "filename": "ui/package-lock.json",
         "patchSetId": 4
@@ -96,6 +177,33 @@
         "id": 1550585
       },
       "writtenOn": "2020-07-28T22:10:14Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 3724,
+        "startChar": 18,
+        "endLine": 3724,
+        "endChar": 24
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "21f7ab10_279a43b1",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3724,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
       "range": {
@@ -141,6 +249,33 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "3dfb445e_f980d466",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 4171,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 4171,
+        "startChar": 18,
+        "endLine": 4171,
+        "endChar": 24
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "050237d4_38ed6d4d",
         "filename": "ui/package-lock.json",
         "patchSetId": 4
@@ -150,6 +285,33 @@
         "id": 1550585
       },
       "writtenOn": "2020-07-28T22:10:14Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 4380,
+        "startChar": 18,
+        "endLine": 4380,
+        "endChar": 24
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "240645c2_84ea6d65",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 4380,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
       "range": {
@@ -195,6 +357,33 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "ec05d447_2de88fb4",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 4776,
+        "startChar": 25,
+        "endLine": 4776,
+        "endChar": 31
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "d8852073_c27c0431",
         "filename": "ui/package-lock.json",
         "patchSetId": 4
@@ -204,6 +393,33 @@
         "id": 1550585
       },
       "writtenOn": "2020-07-28T22:10:14Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 6046,
+        "startChar": 14,
+        "endLine": 6046,
+        "endChar": 20
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "24f684ac_bb1903d1",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 6046,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
       "range": {
@@ -249,6 +465,33 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "01685687_624b2524",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 6048,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 6048,
+        "startChar": 55,
+        "endLine": 6048,
+        "endChar": 61
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "7e0911be_bd5bcf41",
         "filename": "ui/package-lock.json",
         "patchSetId": 4
@@ -258,6 +501,33 @@
         "id": 1550585
       },
       "writtenOn": "2020-07-28T22:10:14Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
+      "range": {
+        "startLine": 6164,
+        "startChar": 62,
+        "endLine": 6164,
+        "endChar": 68
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075715",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1374046?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6dc16e50_7146ecf7",
+        "filename": "ui/package-lock.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 6164,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T22:11:42Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027machine code\u0027 or \u0027C/C++ code\u0027; see https://developers.google.com/style/word-list#native for more details.",
       "range": {
