@@ -103,6 +103,24 @@
       "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "475c53fe_217e55e8",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-28T10:48:12Z",
+      "side": 1,
+      "message": "yeah so I can think to an option 3: don\u0027t bake in the names of CXX / CC env vars and expect that the caller sets them explicitly, and add an assert.\nSo I a thinking something like:\n\n\"If you pass is_system_compiler\u003dtrue then you MUST set cc / cxx (and target_cc, target_cxx if you are cross-compiling) to \u0027something\u0027. \u0027Something\u0027 can either be: 1. The actual compiler path (e.g. /path/to/clang) or 2: the name of an env var (e.g. cc\u003d\u0027$BUILD_CC\u0027, target_cc\u003d\u0027$CC\u0027).\n\nI am lukewarm on this. Part of me feels that the case of is_system_compiler + cross-compiling is rare and most users will only care about desktop builds, where CC / CXX are good defaults.\n\nFeedback welcome, both would work for me.",
+      "parentUuid": "ad9ddc44_e7f7bb24",
+      "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
