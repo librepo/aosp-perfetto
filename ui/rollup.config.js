@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import commonjs from 'rollup-plugin-commonjs';
-import nodeResolve from 'rollup-plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import nodeResolve from '@rollup/plugin-node-resolve';
 
 export default {
   output: {name: 'perfetto'},
@@ -24,11 +24,6 @@ export default {
           browser: true,
           preferBuiltins: false,
         }),
-
-        // emscripten conditionally executes require('fs') (likewise for
-        // others), when running under node. Rollup can't find those libraries
-        // so expects these to be present in the global scope, which then fails
-        // at runtime. To avoid this we ignore require('fs') and the like.
         commonjs({
           ignore: [
             'fs',
