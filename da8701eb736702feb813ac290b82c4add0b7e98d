@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca978e8a_9792dd80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T16:49:01Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "da8701eb736702feb813ac290b82c4add0b7e98d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1cc466b_03c40156",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T16:49:01Z",
+      "side": 1,
+      "message": "I\u0027d add a TODO here saying this is a hack and should be removed when we sort out the track addition mega-query.",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 5
+      },
+      "revId": "da8701eb736702feb813ac290b82c4add0b7e98d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
