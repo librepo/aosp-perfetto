@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea16976e_73982232",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-28T22:11:37Z",
+      "side": 1,
+      "message": "Updated the CL to use a gn rule to copy protobufjs (as discussed on discord #ui-dev) This is ready for review now. ",
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
