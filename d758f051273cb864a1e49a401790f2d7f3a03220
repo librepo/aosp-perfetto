@@ -33,6 +33,40 @@
       "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af24ca6c_ef3a9323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-07-28T04:08:41Z",
+      "side": 1,
+      "message": "Thanks for the change. It works on CrOS. I think we need to be careful in using different sets of cross-compilation terms to avoid confusion to users.",
+      "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a2c2daf_dcb940bf",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-07-28T04:08:41Z",
+      "side": 1,
+      "message": "I am not sure it\u0027s a good idea that we introduce new dependency of $BUILD_AR. $BUILD_CC, $BUILD_CXX environment variables, especially when different sets of cross-compilation terms are used in GNU configure (used in CrOS) and perfetto:\nGNU:      build   host   target\nPerfetto  host       target\n(Similar mapping is done when we pass $CHOST as target_triplet in GN args). At least we need to document this, or it could be confusing to anyone who also wants to cross-compile perfetto.",
+      "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
