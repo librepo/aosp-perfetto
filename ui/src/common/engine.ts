@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import * as protobuf from '../gen/protobufjs-light/protobuf';
+
 import {
   ComputeMetricArgs,
   ComputeMetricResult,
@@ -44,6 +46,8 @@ export abstract class Engine {
   private loadingTracker: LoadingTracker;
 
   constructor(tracker?: LoadingTracker) {
+    // This is just for testing. Will not be landed.
+    console.log(new protobuf.Root());
     this.loadingTracker = tracker ? tracker : new NullLoadingTracker();
   }
 
