@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fee6225_6fbadf5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-28T11:54:40Z",
+      "side": 1,
+      "message": "PTAL 😊\nTaking suggestions on a better name than \u0027extra\u0027!\nAlso I tried to get the width to transition nicely, but apparently you can only use width transitions on real number values, not fit-content :(\n",
+      "revId": "cd348be2ffdc76cc9cefc2e1446d3e8f10d980dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
