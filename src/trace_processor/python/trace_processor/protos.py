@@ -18,7 +18,6 @@ from google.protobuf.descriptor_pool import DescriptorPool
 
 from .loader import get_loader
 
-
 class ProtoFactory:
 
   def __init__(self):
@@ -55,3 +54,5 @@ class ProtoFactory:
     self.RawQueryArgs = create_message_factory('perfetto.protos.RawQueryArgs')
     self.QueryResult = create_message_factory('perfetto.protos.QueryResult')
     self.TraceMetrics = create_message_factory('perfetto.protos.TraceMetrics')
+    self.CellsBatch = create_message_factory(
+        'perfetto.protos.QueryResult.CellsBatch')
