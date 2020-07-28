@@ -1,0 +1,43 @@
+This third party directory exists because rollup cannot bundle protobuf with
+reflection support due to circular dependencies (See issue [1].) This means
+importing 'protobufjs/minimal' works, but importing 'protobufjs/light' or full
+does not work. The workaround mentioned in [1] uses regular expression
+substitution to break the dependencies, but it no longer works, and in general
+will be a brittle solution as protobufjs is updated. Instead, in this directory
+we have copied over the amalgamated protobuf.js with the typing.
+
+# Version
+6.9.0 (Copied from ui/package-lock.json)
+
+# Local changes
+After running npm install (part of tools/install-build-deps --ui) to get the
+latest protobufjs, we copy over the amalgamate light protobuf js:
+$ cp ../../../node_modules/protobufjs/dist/light/protobuf.js .
+
+Copy over source maps:
+$ cp ../../../node_modules/protobufjs/dist/light/protobuf.js.map .
+
+Copy over typing (the typing is the same of light vs full.
+protobufjs/light.d.ts simply exports all types from protobuf/index.d.ts):
+$ cp ../../../node_modules/protobufjs/index.d.ts protobuf.d.ts
+
+Comment out the line that exposes the `protobuf` variable globally. We will
+rely on importing it per module:
+
+diff --git a/../../../node_modules/protobufjs/dist/light/protobuf.js b/protobuf.js
+index 2edcb71b6..44a6f6eea 100644
+--- a/../../../node_modules/protobufjs/dist/light/protobuf.js
++++ b/protobuf.js
+@@ -21,7 +21,7 @@
+     var protobuf = $require(entries[0]);
+
+     // Expose globally
+-    protobuf.util.global.protobuf = protobuf;
++    // protobuf.util.global.protobuf = protobuf;
+
+     // Be nice to AMD
+     if (typeof define === "function" && define.amd)
+
+
+# Links
+[1] https://github.com/rollup/rollup/issues/2747

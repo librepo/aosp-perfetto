@@ -20,6 +20,8 @@ import {
 } from './protos';
 import {TimeSpan} from './time';
 
+import * as protobuf from '../third_party/protobufjs-light/protobuf';
+
 export interface LoadingTracker {
   beginLoading(): void;
   endLoading(): void;
@@ -44,6 +46,8 @@ export abstract class Engine {
   private loadingTracker: LoadingTracker;
 
   constructor(tracker?: LoadingTracker) {
+    // This is just for testing. Will not be landed.
+    console.log(new protobuf.Root());
     this.loadingTracker = tracker ? tracker : new NullLoadingTracker();
   }
 
