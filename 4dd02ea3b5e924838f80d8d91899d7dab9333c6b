@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "5714047f_458fa2d9",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-28T10:02:46Z",
+      "side": 1,
+      "message": "It\u0027s when the window size is adjusted to be smaller than the track shell. I don\u0027t think it can happen except when the developer tools window is opened. I think it\u0027s cleaner just to clamp here.",
+      "parentUuid": "7c5b30b4_4967f5bf",
+      "revId": "4dd02ea3b5e924838f80d8d91899d7dab9333c6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8548aeb4_5d2af551",
         "filename": "ui/src/frontend/time_scale.ts",
         "patchSetId": 3
@@ -73,6 +91,30 @@
       "revId": "4dd02ea3b5e924838f80d8d91899d7dab9333c6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217611e2_ebe1c571",
+        "filename": "ui/src/frontend/time_scale.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-07-28T10:02:46Z",
+      "side": 1,
+      "message": "Yeah I ended up landing on enforcing that. I think it is the simplest option.",
+      "parentUuid": "8548aeb4_5d2af551",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "4dd02ea3b5e924838f80d8d91899d7dab9333c6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
