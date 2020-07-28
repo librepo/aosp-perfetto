@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85126fa1_09e09739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-28T07:15:49Z",
+      "side": 1,
+      "message": "Not a big one, accidentally noticed",
+      "revId": "e7ea3ef3be0f167c9353a8da15ed701f91a9dc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
