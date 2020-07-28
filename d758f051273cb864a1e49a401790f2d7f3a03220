@@ -121,6 +121,24 @@
       "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9e3d03_f5f9ac99",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-07-28T11:24:33Z",
+      "side": 1,
+      "message": "Setting is_system_compiler\u003dtrue and also specifying cc, target_cc... is what I am doing in my local ebuild change. This makes it explicit what we are passing to perfetto. So you may choose whichever option that sounds right.",
+      "parentUuid": "475c53fe_217e55e8",
+      "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
