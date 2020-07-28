@@ -24,8 +24,10 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-constexpr uint32_t kColumn =
+constexpr uint32_t kFilterTrackIds =
     ExperimentalSliceLayoutGenerator::kFilterTrackIdsColumnIndex;
+constexpr uint32_t kIncompleteDur =
+    ExperimentalSliceLayoutGenerator::kIncompleteDurColumnIndex;
 
 std::string ToVis(const Table& table) {
   const Column* layout_depth_column = table.GetColumnByName("layout_depth");
@@ -104,7 +106,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, SingleRow) {
   ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
-      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1")}}, {});
+      {Constraint{kFilterTrackIds, FilterOp::kEq, SqlValue::String("1")}}, {});
   ExpectOutput(*table, R"(
  #####
 )");
@@ -122,7 +124,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, DoubleRow) {
   ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
-      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1")}}, {});
+      {Constraint{kFilterTrackIds, FilterOp::kEq, SqlValue::String("1")}}, {});
   ExpectOutput(*table, R"(
  #####
  #####
@@ -145,7 +147,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, MultipleRows) {
   ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
-      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1")}}, {});
+      {Constraint{kFilterTrackIds, FilterOp::kEq, SqlValue::String("1")}}, {});
   ExpectOutput(*table, R"(
  #####
  ####
@@ -175,7 +177,8 @@ TEST(ExperimentalSliceLayoutGeneratorTest, MultipleTracks) {
   ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
-      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")}}, {});
+      {Constraint{kFilterTrackIds, FilterOp::kEq, SqlValue::String("1,2")}},
+      {});
   ExpectOutput(*table, R"(
  ####
  ##
@@ -210,7 +213,8 @@ TEST(ExperimentalSliceLayoutGeneratorTest, MultipleTracksWithGap) {
   ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
-      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")}}, {});
+      {Constraint{kFilterTrackIds, FilterOp::kEq, SqlValue::String("1,2")}},
+      {});
   ExpectOutput(*table, R"(
 #### ####
 ##   ##
@@ -242,12 +246,48 @@ TEST(ExperimentalSliceLayoutGeneratorTest, FilterOutTracks) {
 
   ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
   std::unique_ptr<Table> table = gen.ComputeTable(
-      {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")}}, {});
+      {Constraint{kFilterTrackIds, FilterOp::kEq, SqlValue::String("1,2")}},
+      {});
   ExpectOutput(*table, R"(
 ####
 ##
    ####
    ##
+)");
+}
+
+TEST(ExperimentalSliceLayoutGeneratorTest, IncompleteSliceDurZeroConstraint) {
+  StringPool pool;
+  tables::SliceTable slice_table(&pool, nullptr);
+  StringId name = pool.InternString("slicename");
+
+  auto a = Insert(&slice_table, 0 /*ts*/, -1 /*dur*/, 1 /*track_id*/, name,
+                  base::nullopt);
+  auto b = Insert(&slice_table, 0 /*ts*/, 2 /*dur*/, 1 /*track_id*/, name, a);
+  auto g = Insert(&slice_table, 3 /*ts*/, 4 /*dur*/, 2 /*track_id*/, name,
+                  base::nullopt);
+  auto h = Insert(&slice_table, 3 /*ts*/, -1 /*dur*/, 2 /*track_id*/, name, g);
+  auto p = Insert(&slice_table, 8 /*ts*/, -1 /*dur*/, 3 /*track_id*/, name,
+                  base::nullopt);
+  auto x = Insert(&slice_table, 10 /*ts*/, -1 /*dur*/, 4 /*track_id*/, name,
+                  base::nullopt);
+  auto z = Insert(&slice_table, 12 /*ts*/, 2 /*dur*/, 5 /*track_id*/, name,
+                  base::nullopt);
+  base::ignore_result(b);
+  base::ignore_result(h);
+  base::ignore_result(p);
+  base::ignore_result(x);
+  base::ignore_result(z);
+
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  std::unique_ptr<Table> table = gen.ComputeTable(
+      {Constraint{kFilterTrackIds, FilterOp::kEq,
+                  SqlValue::String("1,2,3,4,5")},
+       Constraint{kIncompleteDur, FilterOp::kEq, SqlValue::Long(0)}},
+      {});
+  ExpectOutput(*table, R"(
+   ####     ##
+##
 )");
 }
 

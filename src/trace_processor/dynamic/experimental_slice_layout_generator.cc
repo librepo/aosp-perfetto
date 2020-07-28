@@ -51,6 +51,9 @@ Table::Schema ExperimentalSliceLayoutGenerator::CreateSchema() {
   schema.columns.emplace_back(Table::Schema::Column{
       "filter_track_ids", SqlValue::Type::kString, false /* is_id */,
       false /* is_sorted */, true /* is_hidden */});
+  schema.columns.emplace_back(Table::Schema::Column{
+      "incomplete_dur", SqlValue::Type::kLong, false /* is_id */,
+      false /* is_sorted */, true /* is_hidden */});
   return schema;
 }
 
@@ -78,10 +81,13 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::ComputeTable(
     const std::vector<Order>&) {
   std::set<TrackId> selected_tracks;
   std::string filter_string = "";
+  int64_t incomplete_dur = -1;
   for (const auto& c : cs) {
     bool is_filter_track_ids = c.col_idx == kFilterTrackIdsColumnIndex;
+    bool is_incomplete_dur = c.col_idx == kIncompleteDurColumnIndex;
     bool is_equal = c.op == FilterOp::kEq;
     bool is_string = c.value.type == SqlValue::kString;
+    bool is_long = c.value.type == SqlValue::kLong;
     if (is_filter_track_ids && is_equal && is_string) {
       filter_string = c.value.AsString();
       for (base::StringSplitter sp(filter_string, ','); sp.Next();) {
@@ -90,6 +96,9 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::ComputeTable(
           selected_tracks.insert(TrackId{maybe.value()});
         }
       }
+    }
+    if (is_incomplete_dur && is_equal && is_long) {
+      incomplete_dur = c.value.AsLong();
     }
   }
 
@@ -183,8 +192,9 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
         std::piecewise_construct, std::forward_as_tuple(id_map[id]),
         std::forward_as_tuple(start, end, depth + 1));
     if (!inserted) {
-      it->second.max_height = std::max(it->second.max_height, depth + 1);
-      it->second.end = std::max(it->second.end, end);
+      GroupInfo& group_info = it->second;
+      group_info.max_height = std::max(group_info.max_height, depth + 1);
+      group_info.end = std::max(group_info.end, end);
     }
   }
 

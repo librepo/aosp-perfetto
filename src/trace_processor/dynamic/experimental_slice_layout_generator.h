@@ -29,7 +29,9 @@ class ExperimentalSliceLayoutGenerator
     : public DbSqliteTable::DynamicTableGenerator {
  public:
   static constexpr uint32_t kFilterTrackIdsColumnIndex =
-      static_cast<uint32_t>(tables::SliceTable::ColumnIndex::arg_set_id) + 2;
+      static_cast<uint32_t>(tables::SliceTable::ColumnIndex::kNumCols) + 1;
+  static constexpr uint32_t kIncompleteDurColumnIndex =
+      static_cast<uint32_t>(tables::SliceTable::ColumnIndex::kNumCols) + 2;
 
   ExperimentalSliceLayoutGenerator(StringPool* string_pool,
                                    const tables::SliceTable* table);
