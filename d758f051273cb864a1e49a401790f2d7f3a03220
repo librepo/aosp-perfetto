@@ -67,6 +67,24 @@
       "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13edb03_0c4d1ee5",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-28T08:59:56Z",
+      "side": 1,
+      "message": "Uh I thought GNU\u0027s \"build\" \u003d\u003d Chromium\u0027s \"host\"?\nI am open to suggestions on naming.\n\nWhat I was trying to capture is the following:\nwhen cross-compiling, these are the the toolchain used to build things for the host (either host-only tools or things that get used by the build process itself, like the protoc compiler).\nWhat would be a good default?",
+      "parentUuid": "0a2c2daf_dcb940bf",
+      "revId": "d758f051273cb864a1e49a401790f2d7f3a03220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
