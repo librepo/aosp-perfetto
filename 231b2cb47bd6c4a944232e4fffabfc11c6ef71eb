@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d137b60_5e085cd5",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-07-28T14:03:00Z",
+      "side": 1,
+      "message": "Why add this complexity vs having heaps support \"*\". The latter would be consistent with systrace app package names.",
+      "range": {
+        "startLine": 530,
+        "startChar": 16,
+        "endLine": 530,
+        "endChar": 26
+      },
+      "revId": "231b2cb47bd6c4a944232e4fffabfc11c6ef71eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
