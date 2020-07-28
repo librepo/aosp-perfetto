@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a2cb0f2_cba86b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T21:30:28Z",
+      "side": 1,
+      "message": "Put some thoughts down - I think it may be worth getting some feedback from Hector as well around how we should structure the tests (in terms of folder setup). I think [1] has some really good ideas on this.\n\n[1] https://www.internalpointers.com/post/run-painless-test-suites-python-unittest",
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6438628_e144c28a",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T21:30:28Z",
+      "side": 1,
+      "message": "I think it may more sense to init these in the constructor. The control flow may not be clear to someone reading this code for the first time (iter is really just a method we have to implement so we do, otherwise, we would just use the constructor directly tbh.",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20555d38_097a0af8",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T21:30:28Z",
+      "side": 1,
+      "message": "nit: don\u0027t need else or extra indentation.",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b532cb01_e70a06a4",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T21:30:28Z",
+      "side": 1,
+      "message": "I think just cells() instead of get_cells() maybe be better naming - the convention is just to use the name directly (except maybe in Java).",
+      "range": {
+        "startLine": 81,
+        "startChar": 44,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efc2637_e4e4a4ec",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T21:30:28Z",
+      "side": 1,
+      "message": "Instead of just _test, I\u0027d call this _unittest just to make clear what type of test it is.",
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df0a84b_9ec6221a",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T21:30:28Z",
+      "side": 1,
+      "message": "So definitely we want to avoid doing this (we used to do this in the diff tests but I managed to get rid of that). The correct way I found to do this is to use the PYTHONPATH environment variable [1]. You can see how I use this in the dif tests.\n\nBecause of this, as the  second comment from [3] suggests, I think the solution may be to have a tools/run_python_api_tests.py script which does the bootstrapping and sets all the environment variables and then runs the various unittests. We can also reuse this script to define the separation of unittest vs integrationtest as well.\n\nFound this article [4] which basically sets out how I think we should do this.\n\n[1] https://docs.python.org/3/using/cmdline.html#envvar-PYTHONPATH\n[2] cs/android/external/perfetto/tools/proto_utils.py;l\u003d66?q\u003df:perfetto%20PYTHONPATH\n[3] https://stackoverflow.com/questions/1896918/running-unittest-with-typical-test-directory-structure\n[4] https://www.internalpointers.com/post/run-painless-test-suites-python-unittest",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f892e0_1ea77ab6",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T21:30:28Z",
+      "side": 1,
+      "message": "I\u0027d consider this the prime example of an integration test so as part of the new structure I proposed above, I\u0027d move this to its own file + add the _integrationtest.py suffix to the file",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 14
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6fc81c_792397dc",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-28T21:30:28Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure of the purpose of this? Definitely a comment about why we\u0027re doing this would be appreciated.",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 44
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
