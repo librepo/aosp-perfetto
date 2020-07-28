@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "902f6561_d53902ff",
+        "filename": "test/trace_processor/parsing/flow_events_small.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-28T12:54:21Z",
+      "side": 1,
+      "message": "nit: remove extra line",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "e389470340f7b9b6ad0c20b708d6d933cf0091cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f0ff4b_ee8f9860",
+        "filename": "test/trace_processor/parsing/flow_events_small.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-28T12:54:21Z",
+      "side": 1,
+      "message": "nit: remove extra line",
+      "revId": "e389470340f7b9b6ad0c20b708d6d933cf0091cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31a5b10_d47b49fb",
+        "filename": "test/trace_processor/parsing/flow_events_small.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-28T12:54:21Z",
+      "side": 1,
+      "message": "Make this query be based on slice_name so we don\u0027t depend on trace processor id assignment.\n\nSo something like\n\nSELECT\n  (SELECT name FROM slice WHERE id \u003d flow.slice_out) AS slice_out,\n  (SELECT name FROM slice WHERE id \u003d flow.slice_in) AS slice_in,\nFROM flow;",
+      "revId": "e389470340f7b9b6ad0c20b708d6d933cf0091cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
