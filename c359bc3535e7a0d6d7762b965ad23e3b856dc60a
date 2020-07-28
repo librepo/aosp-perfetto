@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "904055de_83eaf266",
+        "filename": "tools/heap_profile",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-28T14:58:41Z",
+      "side": 1,
+      "message": "What happens if I set both of these?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 3
+      },
+      "revId": "c359bc3535e7a0d6d7762b965ad23e3b856dc60a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
