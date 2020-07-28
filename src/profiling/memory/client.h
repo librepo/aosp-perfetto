@@ -41,6 +41,21 @@ const char* GetThreadStackBase();
 constexpr uint64_t kInfiniteTries = 0;
 constexpr uint32_t kClientSockTimeoutMs = 1000;
 
+class VforkSentinel {
+ public:
+  VforkSentinel();
+  ~VforkSentinel();
+  bool IsVfork();
+
+  VforkSentinel(const VforkSentinel&) = delete;
+  VforkSentinel& operator=(const VforkSentinel&) = delete;
+  VforkSentinel(VforkSentinel&&) = delete;
+  VforkSentinel& operator=(VforkSentinel&&) = delete;
+
+ private:
+  alignas(4096) char mem_[4096];
+};
+
 // Profiling client, used to sample and record the malloc/free family of calls,
 // and communicate the necessary state to a separate profiling daemon process.
 //
@@ -102,6 +117,11 @@ class Client {
 
   bool IsConnected();
 
+  Client(const Client&) = delete;
+  Client& operator=(const Client&) = delete;
+  Client(Client&&) = delete;
+  Client& operator=(Client&&) = delete;
+
  private:
   const char* GetStackBase();
   bool SendControlSocketByte() PERFETTO_WARN_UNUSED_RESULT;
@@ -130,6 +150,7 @@ class Client {
   const pid_t pid_at_creation_;
   bool detected_fork_ = false;
   bool postfork_return_value_ = false;
+  VforkSentinel vfork_sentinel_;
 };
 
 }  // namespace profiling
