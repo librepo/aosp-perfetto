@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ba9275e4_903411de",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-29T18:00:40Z",
+      "side": 1,
+      "message": "But we need only one producer event, so basically it is correct. I\u0027ve checked this before, but also improved my diff test for this case:\naosp/1377336\n\nAfter Begin() is called, we can call as many End() as we want, because we are not clearing the map now, so all id\u0027s are stored. Also I assume the we can\u0027t have \n\n\n Begin() \u003d\u003d\u003d \u003e Step() \u003d\u003d\u003d \u003e End()\n         \u003d\u003d\u003d \u003e End()\n\nBecause this can bring ambiguity. In our case we interpret this as:\n\n Begin() \u003d\u003d\u003d \u003e Step() \u003d\u003d\u003d \u003e End() \n                      \u003d\u003d\u003d \u003e End()\n\n\nThanks for pointing this out!",
+      "parentUuid": "7d26f448_cb019314",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "041f1e8a8c6b20d126152adbf588c04dd4b941df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2ad6b17_74eaec0d",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 5
@@ -63,6 +87,24 @@
       "revId": "041f1e8a8c6b20d126152adbf588c04dd4b941df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bef68b_d1d921fc",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-29T18:00:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ad6b17_74eaec0d",
+      "revId": "041f1e8a8c6b20d126152adbf588c04dd4b941df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
