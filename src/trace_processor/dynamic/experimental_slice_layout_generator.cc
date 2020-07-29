@@ -95,7 +95,25 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::ComputeTable(
 
   StringPool::Id filter_id =
       string_pool_->InternString(base::StringView(filter_string));
-  return AddLayoutColumn(*slice_table_, selected_tracks, filter_id);
+
+  auto it = computed_columns_cache_.find(filter_id);
+  const ComputedColumns* computed_columns;
+  if (it == computed_columns_cache_.end()) {
+    auto res = computed_columns_cache_.emplace(
+        filter_id,
+        ComputeLayoutColumn(*slice_table_, selected_tracks, filter_id));
+    computed_columns = &res.first->second;
+  } else {
+    computed_columns = &it->second;
+  }
+  return std::unique_ptr<Table>(new Table(
+      slice_table_
+          ->ExtendWithColumn("layout_depth",
+                             computed_columns->layout_depth_column.get(),
+                             TypedColumn<int64_t>::default_flags())
+          .ExtendWithColumn("filter_track_ids",
+                            computed_columns->filter_column.get(),
+                            TypedColumn<StringPool::Id>::default_flags())));
 }
 
 // Build up a table of slice id -> root slice id by observing each
@@ -143,7 +161,8 @@ tables::SliceTable::Id ExperimentalSliceLayoutGenerator::InsertSlice(
 // 3. Go though each slice and give it a layout_depth by summing it's
 //    current depth and the root layout_depth of the stalactite it belongs to.
 //
-std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
+ExperimentalSliceLayoutGenerator::ComputedColumns
+ExperimentalSliceLayoutGenerator::ComputeLayoutColumn(
     const Table& table,
     const std::set<TrackId>& selected,
     StringPool::Id filter_id) {
@@ -253,10 +272,9 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
   }
 
   // Step 3: Add the two new columns layout_depth and filter_track_ids:
-  std::unique_ptr<NullableVector<int64_t>> layout_depth_column(
-      new NullableVector<int64_t>());
-  std::unique_ptr<NullableVector<StringPool::Id>> filter_column(
-      new NullableVector<StringPool::Id>());
+  ComputedColumns columns;
+  columns.layout_depth_column.reset(new NullableVector<int64_t>());
+  columns.filter_column.reset(new NullableVector<StringPool::Id>());
 
   for (uint32_t i = 0; i < table.row_count(); ++i) {
     TrackId track_id = track_id_col[i];
@@ -264,26 +282,21 @@ std::unique_ptr<Table> ExperimentalSliceLayoutGenerator::AddLayoutColumn(
     uint32_t depth = depth_col[i];
     if (selected.count(track_id) == 0) {
       // Don't care about depth for slices from non-selected tracks:
-      layout_depth_column->Append(0);
+      columns.layout_depth_column->Append(0);
       // We (ab)use this column to also filter out all the slices we don't care
       // about by giving it a different value.
-      filter_column->Append(empty_string_id_);
+      columns.filter_column->Append(empty_string_id_);
     } else {
       // Each slice depth is it's current slice depth + root slice depth of the
       // group:
-      layout_depth_column->Append(depth + groups.at(id_map[id]).layout_depth);
+      columns.layout_depth_column->Append(depth +
+                                          groups.at(id_map[id]).layout_depth);
       // We must set this to the value we got in the constraint to ensure our
       // rows are not filtered out:
-      filter_column->Append(filter_id);
+      columns.filter_column->Append(filter_id);
     }
   }
-
-  return std::unique_ptr<Table>(new Table(
-      table
-          .ExtendWithColumn("layout_depth", std::move(layout_depth_column),
-                            TypedColumn<int64_t>::default_flags())
-          .ExtendWithColumn("filter_track_ids", std::move(filter_column),
-                            TypedColumn<StringPool::Id>::default_flags())));
+  return columns;
 }
 
 }  // namespace trace_processor
