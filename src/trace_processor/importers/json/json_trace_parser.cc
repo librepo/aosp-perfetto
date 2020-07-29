@@ -39,10 +39,12 @@ namespace trace_processor {
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 namespace {
 
-base::Optional<uint64_t> MaybeExtractIdFromJsonValue(const Json::Value& value) {
-  if (!value.isMember("id"))
+base::Optional<uint64_t> MaybeExtractIdFromJsonValue(const Json::Value& value,
+                                                     bool version2 = true) {
+  std::string id_key = (version2 ? "bind_id" : "id");
+  if (!value.isMember(id_key))
     return base::nullopt;
-  auto id = value["id"];
+  auto id = value[id_key];
   if (id.isNumeric())
     return id.asUInt64();
   if (!id.isString())
@@ -118,10 +120,27 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
                                inserter);
     }
   };
+
+  auto maybe_add_flow_v2 = [&](TrackId track_id) {
+    auto opt_bind_id = MaybeExtractIdFromJsonValue(value);
+    if (opt_bind_id) {
+      bool flow_out = value.isMember("flow_out") && value["flow_out"].asBool();
+      bool flow_in = value.isMember("flow_in") && value["flow_in"].asBool();
+      if (flow_in && flow_out) {
+        flow_tracker->Step(track_id, FlowId{opt_bind_id.value()});
+      } else if (flow_out) {
+        flow_tracker->Begin(track_id, FlowId{opt_bind_id.value()});
+      } else if (flow_in) {
+        flow_tracker->End(track_id, FlowId{opt_bind_id.value()}, true);
+      }
+    }
+  };
+
   switch (phase) {
     case 'B': {  // TRACE_EVENT_BEGIN.
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
       slice_tracker->Begin(timestamp, track_id, cat_id, name_id, args_inserter);
+      maybe_add_flow_v2(track_id);
       break;
     }
     case 'E': {  // TRACE_EVENT_END.
@@ -137,11 +156,12 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
       slice_tracker->Scoped(timestamp, track_id, cat_id, name_id,
                             opt_dur.value(), args_inserter);
+      maybe_add_flow_v2(track_id);
       break;
     }
     case 's': {  // TRACE_EVENT_FLOW_START
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-      auto opt_source_id = MaybeExtractIdFromJsonValue(value);
+      auto opt_source_id = MaybeExtractIdFromJsonValue(value, false);
       if (opt_source_id) {
         FlowId flow_id = flow_tracker->GetFlowIdForV1Event(
             opt_source_id.value(), cat_id, name_id);
@@ -153,7 +173,7 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
     }
     case 't': {  // TRACE_EVENT_FLOW_STEP
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-      auto opt_source_id = MaybeExtractIdFromJsonValue(value);
+      auto opt_source_id = MaybeExtractIdFromJsonValue(value, false);
       if (opt_source_id) {
         FlowId flow_id = flow_tracker->GetFlowIdForV1Event(
             opt_source_id.value(), cat_id, name_id);
@@ -165,7 +185,7 @@ void JsonTraceParser::ParseTracePacket(int64_t timestamp,
     }
     case 'f': {  // TRACE_EVENT_FLOW_END
       TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-      auto opt_source_id = MaybeExtractIdFromJsonValue(value);
+      auto opt_source_id = MaybeExtractIdFromJsonValue(value, false);
       if (opt_source_id) {
         FlowId flow_id = flow_tracker->GetFlowIdForV1Event(
             opt_source_id.value(), cat_id, name_id);
