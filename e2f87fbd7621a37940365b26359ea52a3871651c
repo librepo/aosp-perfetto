@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e4dafb0_e1b1352e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T10:33:25Z",
+      "side": 1,
+      "message": "So on this change, I was thinking we update getCurResolution instead of all the tracks.",
+      "revId": "e2f87fbd7621a37940365b26359ea52a3871651c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
