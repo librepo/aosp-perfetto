@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "7dee24a6_2d0d4f3f",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6438628_e144c28a",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20555d38_097a0af8",
         "filename": "src/trace_processor/python/trace_processor/api.py",
         "patchSetId": 22
@@ -62,6 +86,30 @@
       "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72850b8_321ea70e",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20555d38_097a0af8",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "78411e89_c49a6d98",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b532cb01_e70a06a4",
+      "range": {
+        "startLine": 81,
+        "startChar": 44,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9800b152_9445963c",
         "filename": "test/ci/linux_tests.sh",
         "patchSetId": 22
@@ -99,6 +171,30 @@
       "writtenOn": "2020-07-29T10:51:55Z",
       "side": 1,
       "message": "I get the following error when trying to run test/trace_processor/python/api_test.py:\n\n\u003e\u003e\u003e import trace_processor.protos as protos\nTraceback (most recent call last):\n  File \"\u003cstdin\u003e\", line 1, in \u003cmodule\u003e\n  File \"/Users/hjd/src/perfetto/src/trace_processor/python/trace_processor/protos.py\", line 15, in \u003cmodule\u003e\n    from google.protobuf import descriptor_pb2\nModuleNotFoundError: No module named \u0027google\u0027\n\nDo I need to do something locally/does it work on the CI?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f021ac33_34224fd8",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Hmm that\u0027s odd, it works fine on the CI",
+      "parentUuid": "9800b152_9445963c",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -128,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "9a1215e8_5a68455b",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6efc2637_e4e4a4ec",
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1df0a84b_9ec6221a",
         "filename": "test/trace_processor/python/api_test.py",
         "patchSetId": 22
@@ -148,6 +262,30 @@
       "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546388f5_cf32e3c5",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df0a84b_9ec6221a",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "e60dfc31_676389f7",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451877b2_1b19b4d4",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f12746e_55d5bcd5",
         "filename": "test/trace_processor/python/api_test.py",
         "patchSetId": 22
@@ -194,6 +356,30 @@
       "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8db2343_e8074852",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f12746e_55d5bcd5",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +406,30 @@
     },
     {
       "key": {
+        "uuid": "3d2bf210_940f9c19",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78facd3d_cc2771f2",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7079b23b_8b33d756",
         "filename": "test/trace_processor/python/api_test.py",
         "patchSetId": 22
@@ -240,6 +450,54 @@
       "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a1aa10_ebff12e7",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7079b23b_8b33d756",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e10103d_805eee0b",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7079b23b_8b33d756",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +524,30 @@
     },
     {
       "key": {
+        "uuid": "e8fc4444_5bd707a6",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2503ffae_732a815b",
+      "range": {
+        "startLine": 96,
+        "startChar": 18,
+        "endLine": 96,
+        "endChar": 75
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83141b86_a4710d10",
         "filename": "test/trace_processor/python/api_test.py",
         "patchSetId": 22
@@ -289,6 +571,30 @@
     },
     {
       "key": {
+        "uuid": "20f6a941_bda43e31",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83141b86_a4710d10",
+      "range": {
+        "startLine": 99,
+        "startChar": 28,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8f892e0_1ea77ab6",
         "filename": "test/trace_processor/python/api_test.py",
         "patchSetId": 22
@@ -309,6 +615,30 @@
       "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc5b6bb_dc6ad61c",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8f892e0_1ea77ab6",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 14
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -355,6 +685,54 @@
       "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40984a69_e9710918",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6fc81c_792397dc",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 44
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7c14796_989bda68",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-29T14:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83ea4c54_c8bdef95",
+      "range": {
+        "startLine": 116,
+        "startChar": 47,
+        "endLine": 116,
+        "endChar": 57
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
