@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "22573c89_33553441",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-29T19:42:39Z",
+      "side": 1,
+      "message": "Ah, makes sense - you\u0027re right about Begin(). I think the old trace viewer would choose between these two examples based on the timestamps of the events. That is:\n\n Begin1 \u003d\u003e End1\n        \u003d\u003e Step1 \u003d\u003e End2\n\nis chosen over\n\n Begin1 \u003d\u003e Step1 \u003d\u003e End1\n                 \u003d\u003e End2\n\nif End1\u0027s timetamp is before Step1\u0027s. I\u0027m not sure if this is important enough to keep compatible though.",
+      "parentUuid": "ba9275e4_903411de",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "041f1e8a8c6b20d126152adbf588c04dd4b941df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2ad6b17_74eaec0d",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 5
