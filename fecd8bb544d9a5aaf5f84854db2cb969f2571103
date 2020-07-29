@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "876f464d_f8be4fdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-29T11:57:10Z",
+      "side": 1,
+      "message": "Lets expand the commit message into the standard \n\nsummary\n\n\u003cparagraph explanation\u003e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "fecd8bb544d9a5aaf5f84854db2cb969f2571103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd8994d_1e7bb935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-29T11:57:10Z",
+      "side": 1,
+      "message": "Lets for sure add a diff test of version 2 events as well.",
+      "revId": "fecd8bb544d9a5aaf5f84854db2cb969f2571103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebfa9ce3_adb5656a",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-29T11:57:10Z",
+      "side": 1,
+      "message": "This function should probably be called MaybeExtractFlowIdFromJsonValue or something similar. It no longer is just \"id\" but it is about getting the flow identifier.\n\nThough FlowId has a name collision so perhaps \"MaybeExtractFlowIdentifer\"?",
+      "revId": "fecd8bb544d9a5aaf5f84854db2cb969f2571103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1a95e7_739fd044",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-29T11:57:10Z",
+      "side": 1,
+      "message": "Should this be a member function function that takes a const Json::Value\u0026 and a TraceId, and even passing a pointer to the flow_tracker would be fine.\n\nAlthough can we get this to be part of the OnSliceBegin? And decide in that callback?",
+      "revId": "fecd8bb544d9a5aaf5f84854db2cb969f2571103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d667984b_9dbce859",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-29T11:57:10Z",
+      "side": 1,
+      "message": "Should we have an else ERROR here?",
+      "revId": "fecd8bb544d9a5aaf5f84854db2cb969f2571103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057355a0_0a978b88",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-29T11:57:10Z",
+      "side": 1,
+      "message": "nit: \", false\" -\u003e \", /* version2 \u003d */ false\"",
+      "revId": "fecd8bb544d9a5aaf5f84854db2cb969f2571103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "c879ea487b01d46b18bdc6042297182f0512bf0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d689e6_ba658010",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-29T11:57:10Z",
+      "side": 0,
+      "message": "I mean flow ids should be unique and not reused, but this might not be the case for all traces. Just because a test trace doesn\u0027t increase in errors doesn\u0027t mean the format doesn\u0027t allow it. The real question is what does the spec say.\n\nAnd the spec is really vague: https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview#heading\u003dh.jh64i9l3vwa1\n\nIn the async section it explains how an ID is a cat + id field pair and is used to form a tree, but I don\u0027t see anywhere that it explicitly says that flow_ids aren\u0027t allowed to be reused for v1.\n\nBut in many ways this is probably not worth spending to much time, if it works for our test traces, but doesn\u0027t work in reality we\u0027ll have to wait for someone to file a bug report.",
+      "parentUuid": "2f0d49e7_335d2610",
+      "revId": "c879ea487b01d46b18bdc6042297182f0512bf0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
