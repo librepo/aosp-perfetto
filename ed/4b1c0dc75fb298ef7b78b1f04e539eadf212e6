@@ -1,0 +1,9 @@
+Bypass-Presubmit+1: Florian Mayer <fmayer@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Wed, 29 Jul 2020 10:13:46 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1374396
+Project: platform/external/perfetto
+Branch: refs/heads/master
