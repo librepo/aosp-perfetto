@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c618d62a_65ae30cb",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T16:22:36Z",
+      "side": 1,
+      "message": "Can we extract the result from the proto here (or throw an error if the error field is set?)",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "8cb5d2cd350e4df96cadba3c842efeab9a6db700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
