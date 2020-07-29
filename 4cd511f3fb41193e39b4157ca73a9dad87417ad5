@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "710692cd_ac026cb2",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-29T14:18:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92cc1ec4_98538b18",
+      "range": {
+        "startLine": 150,
+        "startChar": 44,
+        "endLine": 150,
+        "endChar": 62
+      },
+      "revId": "4cd511f3fb41193e39b4157ca73a9dad87417ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e860bc8f_8d549df1",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2020-07-29T13:39:51Z",
       "side": 1,
       "message": "Add a  PERFETTO_DCHECK(json::IsJsonSupported()); line like the other function has.",
+      "revId": "4cd511f3fb41193e39b4157ca73a9dad87417ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f464c257_2791652e",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-29T14:18:33Z",
+      "side": 1,
+      "message": "Do we need that? It is called only from ParseTracePacket, which already has this check",
+      "parentUuid": "e860bc8f_8d549df1",
       "revId": "4cd511f3fb41193e39b4157ca73a9dad87417ad5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true

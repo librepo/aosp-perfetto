@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "a89939e4_e7cb8d00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-29T14:18:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd8994d_1e7bb935",
+      "revId": "fecd8bb544d9a5aaf5f84854db2cb969f2571103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebfa9ce3_adb5656a",
         "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
         "patchSetId": 1
