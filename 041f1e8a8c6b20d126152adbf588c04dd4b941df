@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "4ba20671_0c69f157",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-29T19:56:50Z",
+      "side": 1,
+      "message": "Ah, I see, yeah. That how it works here too. It will bind all End()s to the most recent Begin() or Step() with the same bind_id, so basically we can have many End()s and then one Step().",
+      "parentUuid": "22573c89_33553441",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "041f1e8a8c6b20d126152adbf588c04dd4b941df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2ad6b17_74eaec0d",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 5
