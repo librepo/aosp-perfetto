@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f0d49e7_335d2610",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-29T11:41:08Z",
+      "side": 0,
+      "message": "Not sure that we need this at all (even for version1). I removed this line and loaded https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/test_data/flow.json;l\u003d23?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F , the number of errors and content of flow table were the same",
+      "revId": "c879ea487b01d46b18bdc6042297182f0512bf0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
