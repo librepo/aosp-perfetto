@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74d80fb0_2a3c59f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T14:39:04Z",
+      "side": 1,
+      "message": "Overall looks great! Just some small nits but LGTM otherwise.",
+      "revId": "4449332fc5282579ce3ea0d58c0b0bd2f037623f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb5689a1_1501e8dc",
+        "filename": "tools/run_python_api_tests.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T14:39:04Z",
+      "side": 1,
+      "message": "I think you should move all of these to the main() function just to make it clear that it\u0027s happening as part of the test runner.",
+      "range": {
+        "startLine": 22,
+        "startChar": 70,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "4449332fc5282579ce3ea0d58c0b0bd2f037623f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892f7b26_51f0a4b7",
+        "filename": "tools/run_python_api_tests.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T14:39:04Z",
+      "side": 1,
+      "message": "I would just pass in ROOT_DIR as the environment variable to allow tests to use different traces as they want without needing to add new env variables.",
+      "range": {
+        "startLine": 35,
+        "startChar": 54,
+        "endLine": 37,
+        "endChar": 63
+      },
+      "revId": "4449332fc5282579ce3ea0d58c0b0bd2f037623f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

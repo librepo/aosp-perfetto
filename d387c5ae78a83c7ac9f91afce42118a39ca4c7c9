@@ -207,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "8b3cc04a_35b5623e",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T14:39:04Z",
+      "side": 1,
+      "message": "You need to install protobuf library using pip - we do this automatically in the CI\n\nI have thoughts on how we can make the whole Python API more hermetic using pipenv and virutalenv but we should tackle that in the polish phase of things.",
+      "parentUuid": "f021ac33_34224fd8",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6efc2637_e4e4a4ec",
         "filename": "test/trace_processor/python/api_test.py",
         "patchSetId": 22
