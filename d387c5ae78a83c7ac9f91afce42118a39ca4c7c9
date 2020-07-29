@@ -88,6 +88,29 @@
     },
     {
       "key": {
+        "uuid": "9800b152_9445963c",
+        "filename": "test/ci/linux_tests.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-29T10:51:55Z",
+      "side": 1,
+      "message": "I get the following error when trying to run test/trace_processor/python/api_test.py:\n\n\u003e\u003e\u003e import trace_processor.protos as protos\nTraceback (most recent call last):\n  File \"\u003cstdin\u003e\", line 1, in \u003cmodule\u003e\n  File \"/Users/hjd/src/perfetto/src/trace_processor/python/trace_processor/protos.py\", line 15, in \u003cmodule\u003e\n    from google.protobuf import descriptor_pb2\nModuleNotFoundError: No module named \u0027google\u0027\n\nDo I need to do something locally/does it work on the CI?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6efc2637_e4e4a4ec",
         "filename": "test/trace_processor/python/api_test.py",
         "patchSetId": 22
@@ -121,6 +144,144 @@
         "startChar": 15,
         "endLine": 21,
         "endChar": 62
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451877b2_1b19b4d4",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-29T10:51:55Z",
+      "side": 1,
+      "message": "nit: test_one_batch",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f12746e_55d5bcd5",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-29T10:51:55Z",
+      "side": 1,
+      "message": "nit: test_many_batches",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78facd3d_cc2771f2",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-29T10:51:55Z",
+      "side": 1,
+      "message": "Is possible to do CellType.MY_ENUM_VALUE? (or something like that)",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7079b23b_8b33d756",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-29T10:51:55Z",
+      "side": 1,
+      "message": "nit: test_trace_file",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2503ffae_732a815b",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-29T10:51:55Z",
+      "side": 1,
+      "message": "I think this relies on being in the right directory when we run api_test.py (i.e. this will work if you do \"test/trace_processor/python/api_test.py\" but not if you do \"cd test; trace_processor/python/api_test.py\"). It\u0027s normally better if tests work the same no matter what the current directory is.\n\nOften we can achieve this by working out the position of the file we want (example_android_trace_30s.pb in this case) relative to the location of the script itself (__file__ in Python), here is an example of doing that: https://source.corp.google.com/aosp-android10/external/perfetto/tools/load_tool;l\u003d23?q\u003d__file__\u0026sq\u003dpackage:android%20f:external%2Fperfetto",
+      "range": {
+        "startLine": 96,
+        "startChar": 18,
+        "endLine": 96,
+        "endChar": 75
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83141b86_a4710d10",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-29T10:51:55Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 99,
+        "startChar": 28,
+        "endLine": 99,
+        "endChar": 35
       },
       "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -167,6 +328,29 @@
         "startChar": 23,
         "endLine": 116,
         "endChar": 44
+      },
+      "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ea4c54_c8bdef95",
+        "filename": "test/trace_processor/python/api_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-29T10:51:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure you want this, if the test fails we should exit with a non-zero status code.",
+      "range": {
+        "startLine": 116,
+        "startChar": 47,
+        "endLine": 116,
+        "endChar": 57
       },
       "revId": "d387c5ae78a83c7ac9f91afce42118a39ca4c7c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
