@@ -99,6 +99,24 @@
       "revId": "4cd511f3fb41193e39b4157ca73a9dad87417ad5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3b6833_6d34a8b9",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-07-29T14:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "064b9f98_092cfbd8",
+      "revId": "4cd511f3fb41193e39b4157ca73a9dad87417ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
