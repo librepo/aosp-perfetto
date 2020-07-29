@@ -81,6 +81,24 @@
       "revId": "4cd511f3fb41193e39b4157ca73a9dad87417ad5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "064b9f98_092cfbd8",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-29T14:25:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t hurt and prevents mistakes down the line.\n\nDCHECKs are compiled out of the release code.",
+      "parentUuid": "f464c257_2791652e",
+      "revId": "4cd511f3fb41193e39b4157ca73a9dad87417ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
