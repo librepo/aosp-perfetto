@@ -39,8 +39,10 @@ SOURCE_TARGET = {
         'src/trace_processor/metrics/chrome/all_chrome_metrics.descriptor.h',
     'protos/perfetto/trace_processor/trace_processor.proto':
         'src/trace_processor/python/trace_processor/trace_processor.descriptor',
-      'protos/perfetto/metrics/metrics.proto':
+    'protos/perfetto/metrics/metrics.proto':
         'src/trace_processor/python/trace_processor/metrics.descriptor',
+    'protos/perfetto/trace/trace.proto':
+        'src/trace_processor/python/trace_processor/trace.descriptor',
 }
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))

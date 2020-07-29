@@ -3312,6 +3312,7 @@ perfetto_py_library(
     data = [
         "src/trace_processor/python/trace_processor/trace_processor.descriptor",
         "src/trace_processor/python/trace_processor/metrics.descriptor",
+        "src/trace_processor/python/trace_processor/trace.descriptor",
         ":trace_processor_shell",
     ],
     deps = [

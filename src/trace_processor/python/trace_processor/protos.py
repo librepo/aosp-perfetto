@@ -41,6 +41,14 @@ class ProtoFactory:
     for f_desc_pb2 in metrics_file_desc_set_pb2.file:
       self.descriptor_pool.Add(f_desc_pb2)
 
+    # Load trace descriptor and add to descriptor pool
+    trace_descriptor_bytes = get_loader().read_trace_descriptor()
+    trace_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
+    trace_file_desc_set_pb2.MergeFromString(trace_descriptor_bytes)
+
+    for f_desc_pb2 in trace_file_desc_set_pb2.file:
+      self.descriptor_pool.Add(f_desc_pb2)
+
     def create_message_factory(message_type):
       message_desc = self.descriptor_pool.FindMessageTypeByName(message_type)
       return message_factory.MessageFactory().GetPrototype(message_desc)
@@ -55,3 +63,6 @@ class ProtoFactory:
     self.RawQueryArgs = create_message_factory('perfetto.protos.RawQueryArgs')
     self.QueryResult = create_message_factory('perfetto.protos.QueryResult')
     self.TraceMetrics = create_message_factory('perfetto.protos.TraceMetrics')
+    self.DisableAndReadMetatraceResult = create_message_factory(
+        'perfetto.protos.DisableAndReadMetatraceResult')
+    self.Trace = create_message_factory('perfetto.protos.Trace')

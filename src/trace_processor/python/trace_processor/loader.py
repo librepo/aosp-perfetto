@@ -38,6 +38,11 @@ class LoaderStandalone:
     with open(os.path.join(ws, 'metrics.descriptor'), 'rb') as x:
       return x.read()
 
+  def read_trace_descriptor():
+    ws = os.path.dirname(__file__)
+    with open(os.path.join(ws, 'trace.descriptor'), 'rb') as x:
+      return x.read()
+
   def parse_file(tp_http, file_path):
     with open(file_path, 'rb') as f:
       f_size = os.path.getsize(file_path)
