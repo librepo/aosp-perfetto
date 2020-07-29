@@ -50,6 +50,24 @@
       "revId": "4106d222b4e20cfa40afb7c7e7d0a365286034d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c212b0_dfe71520",
+        "filename": "docs/contributing/build-instructions.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-29T12:40:49Z",
+      "side": 1,
+      "message": "Fair. removed that part.",
+      "parentUuid": "2cdb8f4a_74d63e72",
+      "revId": "4106d222b4e20cfa40afb7c7e7d0a365286034d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
