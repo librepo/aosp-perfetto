@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7245b1b5_a82e983f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T14:57:04Z",
+      "side": 1,
+      "message": "LGTM from my side! Would wait for Hector to approve as well :)",
+      "revId": "cc353b68b9f0244b38702767268f103d1c8f8db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
