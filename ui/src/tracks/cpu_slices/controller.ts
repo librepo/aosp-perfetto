@@ -12,56 +12,98 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {assertTrue} from '../../base/logging';
 import {fromNs, toNs} from '../../common/time';
-
 import {
   TrackController,
   trackControllerRegistry
 } from '../../controller/track_controller';
 
-import {Config, CPU_SLICE_TRACK_KIND, Data, SliceData} from './common';
+import {Config, CPU_SLICE_TRACK_KIND, Data} from './common';
 
 class CpuSliceTrackController extends TrackController<Config, Data> {
   static readonly kind = CPU_SLICE_TRACK_KIND;
+
+  private cachedBucketNs = Number.MAX_SAFE_INTEGER;
   private maxDurNs = 0;
+
+  async onSetup() {
+    await this.query(`
+      create view ${this.tableName('sched')} as
+      select
+        ts,
+        dur,
+        utid,
+        id
+      from sched
+      where cpu = ${this.config.cpu} and utid != 0
+    `);
+
+    const rawResult = await this.query(`
+      select max(dur), count(1)
+      from ${this.tableName('sched')}
+    `);
+    this.maxDurNs = rawResult.columns[0].longValues![0];
+
+    const rowCount = rawResult.columns[1].longValues![0];
+    const bucketNs = this.shouldCacheQuantizedTable(rowCount);
+    if (bucketNs === undefined) {
+      return;
+    }
+    await this.query(`
+      create table ${this.tableName('sched_cached')} as
+      select
+        (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
+        ts,
+        max(dur) as dur,
+        utid,
+        id
+      from ${this.tableName('sched')}
+      group by tsq
+      order by tsq
+    `);
+    this.cachedBucketNs = bucketNs;
+  }
 
   async onBoundsChange(start: number, end: number, resolution: number):
       Promise<Data> {
+    const resolutionNs = toNs(resolution);
+
+    // The resolution should always be a power of two for the logic of this
+    // function to make sense.
+    assertTrue(Math.log2(resolutionNs) % 1 === 0);
+
     const startNs = toNs(start);
     const endNs = toNs(end);
+    const bucketNs = Math.round(resolutionNs * this.pxSize());
 
-    const pxSize = this.pxSize();
+    const isCached = this.cachedBucketNs <= bucketNs;
+    const subIntervals = bucketNs / this.cachedBucketNs;
 
-    // ns per quantization bucket (i.e. ns per pixel). /2 * 2 is to force it to
-    // be an even number, so we can snap in the middle.
-    const bucketNs = Math.round(resolution * 1e9 * pxSize / 2) * 2;
+    const queryTsq = isCached ?
+        `tsq / ${subIntervals} * ${subIntervals}` :
+        `(ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs}`;
+    const queryTable =
+        isCached ? this.tableName('sched_cached') : this.tableName('sched');
+    const constainColumn = isCached ? 'tsq' : 'ts';
 
-    if (this.maxDurNs === 0) {
-      const query = `SELECT max(dur) FROM sched WHERE cpu = ${this.config.cpu}`;
-      const rawResult = await this.query(query);
-      if (rawResult.numRecords === 1) {
-        this.maxDurNs = rawResult.columns[0].longValues![0];
-      }
-    }
-
-    const query = `
-      SELECT
-        (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
+    const rawResult = await this.query(`
+      select
+        ${queryTsq} as tsq,
         ts,
-        max(dur),
+        max(dur) as dur,
         utid,
         id
-      FROM sched
-      WHERE cpu = ${this.config.cpu} AND 
-        ts >= (${startNs - this.maxDurNs}) AND
-        ts <= ${endNs} AND
-        utid != 0
-      GROUP BY tsq`;
-    const rawResult = await this.query(query);
+      from ${queryTable}
+      where
+        ${constainColumn} >= ${startNs - this.maxDurNs} and
+        ${constainColumn} <= ${endNs}
+      group by tsq
+      order by tsq
+    `);
 
     const numRows = +rawResult.numRecords;
-    const slices: SliceData = {
-      kind: 'slice',
+    const slices: Data = {
       start,
       end,
       resolution,
@@ -93,6 +135,10 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     }
 
     return slices;
+  }
+
+  async onDestroy() {
+    await this.query(`drop table if exists ${this.tableName('sched_cached')}`);
   }
 }
 
