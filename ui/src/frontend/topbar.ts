@@ -117,7 +117,7 @@ class Omnibox implements m.ClassComponent {
                     v, commandMode ? 'COMMAND' : 'SEARCH');
                 if (mode === SEARCH) {
                   globals.frontendLocalState.setSearchIndex(-1);
-                  displayStepThrough = v.length >= 4;
+                  displayStepThrough = true;
                   globals.rafScheduler.scheduleFullRedraw();
                 }
               }),
