@@ -115,6 +115,12 @@ class TraceProcessor:
     """
     return self.http.compute_metric(metrics)
 
+  def enable_metatrace(self):
+    return self.http.enable_metatrace()
+
+  def disable_and_read_metatrace(self):
+    return self.http.disable_and_read_metatrace()
+
   # TODO(@aninditaghosh): Investigate context managers for
   # cleaner usage
   def close(self):
