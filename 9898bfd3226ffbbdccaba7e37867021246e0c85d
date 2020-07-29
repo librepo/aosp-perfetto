@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f6402c1_0496a299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T17:04:22Z",
+      "side": 1,
+      "message": "Just a couple more nits",
+      "revId": "9898bfd3226ffbbdccaba7e37867021246e0c85d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b8aca3b_96bcc12e",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T17:04:22Z",
+      "side": 1,
+      "message": "nit: enabled.\nAlso add a comment that we don\u0027t return the proto but just the serialized bytes directly.",
+      "range": {
+        "startLine": 127,
+        "startChar": 34,
+        "endLine": 127,
+        "endChar": 40
+      },
+      "revId": "9898bfd3226ffbbdccaba7e37867021246e0c85d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8b57f8_dce93582",
+        "filename": "src/trace_processor/python/trace_processor/http.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-29T17:04:22Z",
+      "side": 1,
+      "message": "For consistency, doing this here is fine but leave a todo pointing to b/162168559",
+      "range": {
+        "startLine": 79,
+        "startChar": 67,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "9898bfd3226ffbbdccaba7e37867021246e0c85d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
