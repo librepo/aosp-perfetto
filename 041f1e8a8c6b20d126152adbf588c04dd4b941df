@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e95204d_7a6239cb",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-29T17:24:43Z",
+      "side": 1,
+      "message": "Doesn\u0027t this also need updating now, to support the multi-flow-consumer case? - we would have to distinguish between v1 and v2 probably (v1 doesn\u0027t support this).\n\nref.\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2178",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "041f1e8a8c6b20d126152adbf588c04dd4b941df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ad6b17_74eaec0d",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-29T17:24:43Z",
+      "side": 1,
+      "message": "(same for this)",
+      "revId": "041f1e8a8c6b20d126152adbf588c04dd4b941df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
