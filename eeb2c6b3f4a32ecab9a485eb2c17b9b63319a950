@@ -19,6 +19,103 @@
     },
     {
       "key": {
+        "uuid": "c6f1a7ee_0167949c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "Nice thanks! A few last comments, primarily on build files and nits. Otherwise lgtm to land once these are addressed.",
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff22c79e_bf3cb03b",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "Do we need this here?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 69
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc318c5_0711b684",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "I think this should be in deps, not public_deps.\n\nAnd we will want to add \"include/perfetto/ext/trace_processor/importers/memory_tracker\" in public_deps instead.\n\nFor this, you will also need a new BUILD.gn file in include/perfetto/ext/trace_processor/importers/memory_tracker with a source_set listing all the headers in the directory.",
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20fa749_a0aef5a6",
+        "filename": "include/perfetto/ext/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "please revert",
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44049f4f_5bc7144a",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "Can we use perfetto\u0027s base::ProcessId instead of pid_t (everywhere) and avoid the ifdef?\nhttps://source.chromium.org/chromium/chromium/src/+/master:base/process/process_handle.h\n\nor maybe even better, just use a fixed uint32_t or uint64_t instead, since in theory the graph we process here could be recorded on an OS that is !\u003d the OS that perfetto is built on.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7887e2a3_7c9d88a4",
         "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
         "patchSetId": 6
@@ -65,6 +162,126 @@
     },
     {
       "key": {
+        "uuid": "d3d4619a_e7e05e19",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "please revert",
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477d0034_9ce2a67a",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "Do we need this here currently? If this is so that we can compile the unittests target below, please just add the dependency there.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 47
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1479ca55_dcc099c4",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "probably need a dep here on importers/memory_tracker:graph_processor",
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b843132_d7cb3766",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "please revert",
+      "range": {
+        "startLine": 420,
+        "startChar": 43,
+        "endLine": 420,
+        "endChar": 44
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d875b921_35a944a9",
+        "filename": "src/trace_processor/importers/memory_tracker/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "nit: space before.",
+      "range": {
+        "startLine": 3,
+        "startChar": 48,
+        "endLine": 3,
+        "endChar": 49
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "051e6df6_a6cb78e0",
+        "filename": "src/trace_processor/importers/memory_tracker/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "also add a public_dep on\n\"../../../../include/perfetto/ext/trace_processor/importers/memory_tracker\"",
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39973b5f_7f9d58c8",
         "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
         "patchSetId": 6
@@ -81,6 +298,98 @@
         "startChar": 45,
         "endLine": 70,
         "endChar": 51
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "373f7e19_b96f2c01",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "nit: we use {} for if statements with an else branch",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 548,
+        "endChar": 31
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "396302bd_857ca89d",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 563,
+        "startChar": 24,
+        "endLine": 566,
+        "endChar": 42
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d747f761_b6714bf7",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_processor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 581,
+        "startChar": 23,
+        "endLine": 584,
+        "endChar": 41
+      },
+      "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f701e9ad_3b1e9dc5",
+        "filename": "src/trace_processor/importers/memory_tracker/raw_process_memory_node_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:17:17Z",
+      "side": 1,
+      "message": "Do we need all this?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
       },
       "revId": "eeb2c6b3f4a32ecab9a485eb2c17b9b63319a950",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
