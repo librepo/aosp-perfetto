@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1876534_81cc5efb",
+        "filename": "src/trace_processor/metrics/android/android_proxy_power.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-30T15:42:22Z",
+      "side": 1,
+      "message": "Maybe add a comment above this view explaining why utid \u003d\u003d 0 isn\u0027t a real thread?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "910027faf41537753e81b88cd90b6e721360f006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
