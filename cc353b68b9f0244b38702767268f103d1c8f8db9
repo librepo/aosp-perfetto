@@ -16,6 +16,132 @@
       "revId": "cc353b68b9f0244b38702767268f103d1c8f8db9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f084a36_a05f7162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T15:55:18Z",
+      "side": 1,
+      "message": "Nice! Test looks good, just a couple of minor things.",
+      "revId": "cc353b68b9f0244b38702767268f103d1c8f8db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54c5cba5_bc78cef5",
+        "filename": "test/trace_processor/python/api_integrationtest.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T15:55:18Z",
+      "side": 1,
+      "message": "nit: these kinds of comments are not that valuable, it\u0027s normally better for comments to focus on things that wouldn\u0027t be clear to someone reading though the code. Often that\u0027s why something was done rather than what was done (unless the what was done is very complicated).",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "cc353b68b9f0244b38702767268f103d1c8f8db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ea200b_a478649d",
+        "filename": "test/trace_processor/python/api_integrationtest.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T15:55:18Z",
+      "side": 1,
+      "message": "The assertIsInstance assertions here are probably overly restrictive. Often \na goal for Python is code is for it to be duck-typed: that is to say it shouldn\u0027t matter if row.type is actually a str or a magic object that just happens to behaves exactly like a string. It\u0027s not a big deal right now but imagine this test file grows to have 100s of tests and one day we do something like instead of row.type returning a str it returns MyMagicStrOptimisedForRowType. We don\u0027t want to have to go though the code base updating 100s of assertions which don\u0027t matter to our users.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "cc353b68b9f0244b38702767268f103d1c8f8db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538a0aed_8ed32baa",
+        "filename": "test/trace_processor/python/api_unittest.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T15:55:18Z",
+      "side": 1,
+      "message": "Would be nice to have some tests for other edge cases, for example:\n- an empty batch (no values)\n- an invalid batch that doesn\u0027t decode as a proto\n- an invalid batch that decodes as a proto but breaks some assumption\n  (same number of cells in each column for example)",
+      "revId": "cc353b68b9f0244b38702767268f103d1c8f8db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cac421a_824bc0e8",
+        "filename": "test/trace_processor/python/api_unittest.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T15:55:18Z",
+      "side": 1,
+      "message": "It might be worth extracting these constants so at the top of the file so you don\u0027t have to repeat them all the time.",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 66
+      },
+      "revId": "cc353b68b9f0244b38702767268f103d1c8f8db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "822cfff4_0d30d94f",
+        "filename": "test/trace_processor/python/api_unittest.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T15:55:18Z",
+      "side": 1,
+      "message": "dito here w.r.t. assertIsInstance",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "cc353b68b9f0244b38702767268f103d1c8f8db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
