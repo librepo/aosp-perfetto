@@ -176,7 +176,7 @@ Subprocess::Subprocess(std::initializer_list<std::string> _args)
     : args(_args) {}
 
 Subprocess::Subprocess(Subprocess&&) noexcept = default;
-Subprocess& Subprocess::operator=(Subprocess&&) = default;
+// Subprocess& Subprocess::operator=(Subprocess&&) = default;
 
 Subprocess::~Subprocess() {
   if (status_ == kRunning)
@@ -415,8 +415,8 @@ void Subprocess::TryReadStdoutAndErr() {
   }
 }
 
-void Subprocess::KillAndWaitForTermination() {
-  kill(pid_, SIGKILL);
+void Subprocess::KillAndWaitForTermination(int sig_num) {
+  kill(pid_, sig_num ? sig_num : SIGKILL);
   Wait();
 }
 
