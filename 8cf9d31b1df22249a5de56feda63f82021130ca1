@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcadbadd_60050ad6",
+        "filename": "gn/standalone/build_tool_wrapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-30T21:16:45Z",
+      "side": 1,
+      "message": "Note: Added this here because I found it really useful for debugging when it complained about path not found.",
+      "revId": "8cf9d31b1df22249a5de56feda63f82021130ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

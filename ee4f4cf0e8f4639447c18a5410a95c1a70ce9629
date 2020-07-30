@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c0b8e2e9_3b910ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-30T21:16:45Z",
+      "side": 1,
+      "message": "Thank you so much for the thorough review and taking the time to research this more!",
+      "parentUuid": "9555b1a1_6859cd32",
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73535514_696e77f6",
         "filename": "ui/BUILD.gn",
         "patchSetId": 4
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "5da7ae51_e9e5d4f9",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-30T21:16:45Z",
+      "side": 1,
+      "message": "Ah that\u0027s unfortunate. I replaced it with a python script - I hope it works now. Thanks for checking whether it works on mac.",
+      "parentUuid": "73535514_696e77f6",
+      "range": {
+        "startLine": 582,
+        "startChar": 5,
+        "endLine": 582,
+        "endChar": 14
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea7b901a_53a27574",
         "filename": "ui/package.json",
         "patchSetId": 4
@@ -79,6 +121,30 @@
       "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0601b0e7_49310488",
+        "filename": "ui/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-30T21:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7b901a_53a27574",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

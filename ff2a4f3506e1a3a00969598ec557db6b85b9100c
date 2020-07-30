@@ -22,6 +22,30 @@
       "revId": "ff2a4f3506e1a3a00969598ec557db6b85b9100c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b119b6c_05be2d94",
+        "filename": "ui/rollup.config.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-30T21:16:45Z",
+      "side": 0,
+      "message": "Sorry that was removed by mistake! Fixed.",
+      "parentUuid": "e231a5e5_df098ca0",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 74
+      },
+      "revId": "ff2a4f3506e1a3a00969598ec557db6b85b9100c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
