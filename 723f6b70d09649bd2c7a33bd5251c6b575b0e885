@@ -206,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "4a110de1_88c833f3",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-30T09:40:48Z",
+      "side": 1,
+      "message": "Ah, you\u0027re quite right - ConsumerPort is a type generated from https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/ipc/consumer_port.proto .\n\nI think the correct way to solve this would be to use the QueryServiceState method:\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/ipc/consumer_port.proto;l\u003d108\n\nHowever, we would have to modify the extension to support this new method and respond with a QueryServiceStateResponse (https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/ipc/consumer_port.proto;l\u003d232), which contains some data source descriptors. We can supply the category list this way via TrackEventDescriptor: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/common/data_source_descriptor.proto;l\u003d49\n\nThis is rather complicated, though. The simpler alternative is to call into extensionPort from record_controller.ts directly instead. That is:\n\nInstead of (3), use extensionPort.postMessage({method: \u0027GetCategories\u0027}).\nInstead of (4,5,6), you handle the reply in ChromeExtensionConsumerPort.onExtensionMessage in chrome_proxy_record_controller.ts [5] and publish the chrome categories update from there.\n\nThat\u0027s probably going to be simpler for now. WDYT?\n\n[5] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/chrome_proxy_record_controller.ts;l\u003d62",
+      "parentUuid": "34204587_9e638cea",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 47
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb203833_3ad3af16",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
