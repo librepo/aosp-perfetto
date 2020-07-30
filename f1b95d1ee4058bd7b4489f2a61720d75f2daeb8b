@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc83bd39_8974ee5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T12:23:33Z",
+      "side": 1,
+      "message": "lgtm but I think there is some gn issue:\n\n[00:00:36] [233/233] link protoc\n[00:00:36] Running tools/check_include_violations\n[00:00:36] Running tools/check_proto_comments\n[00:00:36] Running tools/fix_include_guards --check-only\n[00:00:36] Running tools/gen_bazel --check-only\n[00:00:36] Running tools/gen_android_bp --check-only\n[00:00:36] Running tools/gen_merged_protos --check-only\n[00:00:36] Running tools/ninja -C out/tmp.protoc protoc\n[00:00:36] Running tools/gen_binary_descriptors --protoc out/tmp.protoc/protoc --check-only\n[00:00:36] ++ rm -rf out/tmp.protoc\n[00:00:36] + tools/gn gen out/dist \u0027--args\u003dis_debug\u003dfalse is_asan\u003dtrue is_lsan\u003dtrue target_cpu\u003d\"x86\" cc_wrapper\u003d\"ccache\"\u0027 --check\n[00:00:38] ERROR at //src/profiling/memory/heapprofd_producer.cc:39:11: Include not allowed.\n[00:00:38] #include \"src/tracing/core/tracing_service_impl.h\"\n[00:00:38]           ^--------------------------------------\n[00:00:38] It is not in any dependency of\n[00:00:38]   //src/profiling/memory:daemon\n[00:00:38] The include file is in the target(s):\n[00:00:38]   //src/tracing/core:service\n[00:00:38] which should somehow be reachable.",
+      "revId": "f1b95d1ee4058bd7b4489f2a61720d75f2daeb8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
