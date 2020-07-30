@@ -32,9 +32,8 @@ message ClockSnapshot {
       MONOTONIC_COARSE = 4;
       MONOTONIC_RAW = 5;
       BOOTTIME = 6;
+      // DO NOT USE 7 OR 8.
       BUILTIN_CLOCK_MAX_ID = 63;
-
-      reserved 7, 8;
     }
 
     // Clock IDs have the following semantic:
