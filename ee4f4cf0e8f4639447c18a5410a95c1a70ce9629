@@ -16,6 +16,69 @@
       "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9555b1a1_6859cd32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T11:30:36Z",
+      "side": 1,
+      "message": "Sorry for taking long to review this, I was trying to see if I could find a better trick for this but no luck :(\n\nWe should think about moving away from rollup, these issues are getting silly at this point (https://github.com/rollup/rollup/issues/2712 was the same kind of thing and that only got fixed because the upstream module happened to change) and it\u0027s not even fast.\n\nIn the immediate term I\u0027m fine to land this although we have to sort out the sed bit to work on Mac somehow. ",
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73535514_696e77f6",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T11:30:36Z",
+      "side": 1,
+      "message": "There\u0027s no /bin/sed on Mac:\n\n➜  perfetto git:(dproy-rollup) tools/ninja -C out/r ui\nninja: Entering directory `out/r\u0027\n[26/198] ACTION //ui:copy_protobufjs(//gn/standalone/toolchain:gcc_like)\nFAILED: obj/ui/.copy_protobufjs.stamp\npython ../../gn/standalone/build_tool_wrapper.py --stamp obj/ui/.copy_protobufjs.stamp /bin/sed -e /protobuf.util.global.protobuf\\ \u003d\\ protobuf/\\ s\\|\\^\\|//\\| -i obj/ui/gen/protobufjs-light/protobuf.js\nError running: \"/bin/sed\" (No such file or directory)\nPATH\u003d/Users/hjd/google-cloud-sdk/bin:/Users/hjd/bin:/Users/hjd/homebrew/bin:/Users/hjd/depot_tools:/usr/local/git/current/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin\n[29/198] ACTION //ui:protos_to_js(//gn/standalone/toolchain:gcc_like)\nninja: build stopped: subcommand failed.\n\nChanging to /usr/bin/sed doesn\u0027t runs into something else:\n\n➜  perfetto git:(dproy-rollup) ✗ tools/ninja -C out/r ui\nninja: Entering directory `out/r\u0027\n[1/1] Regenerating ninja files\n[21/161] ACTION //ui:copy_protobufjs(//gn/standalone/toolchain:gcc_like)\nFAILED: obj/ui/.copy_protobufjs.stamp\npython ../../gn/standalone/build_tool_wrapper.py --stamp obj/ui/.copy_protobufjs.stamp /usr/bin/sed -e /protobuf.util.global.protobuf\\ \u003d\\ protobuf/\\ s\\|\\^\\|//\\| -i  obj/ui/gen/protobufjs-light/protobuf.js\nsed: -i may not be used with stdin\n\nHistorically I\u0027ve found Mac sed and gnu sed to be quite incompatible especially the \u0027-i\u0027 option see https://source.corp.google.com/piper///depot/google3/third_party/perfetto/tools/add_test_trace.sh;l\u003d76?q\u003d%22Cannot%20easily%20use%20sed%20-i,%20it%20has%20different%20syntax%20on%20Linux%20vs%20Mac.%22 for example.\n\nHonestly the easiest thing might be make a tiny python script for this :(",
+      "range": {
+        "startLine": 582,
+        "startChar": 5,
+        "endLine": 582,
+        "endChar": 14
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7b901a_53a27574",
+        "filename": "ui/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T11:30:36Z",
+      "side": 1,
+      "message": "I think we can remove these old versions",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "ee4f4cf0e8f4639447c18a5410a95c1a70ce9629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
