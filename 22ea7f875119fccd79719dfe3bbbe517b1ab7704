@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff63787c_fe92183b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T16:06:10Z",
+      "side": 1,
+      "message": "lgtm % a few small things",
+      "revId": "22ea7f875119fccd79719dfe3bbbe517b1ab7704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f10652ff_be187a9e",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T16:06:10Z",
+      "side": 1,
+      "message": "nit: small naming thing, shouldCacheQuantizedTable really sounds to me like this would return bool, maybe cachedBucketSizeNs or something might be better? Up to you though.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 27
+      },
+      "revId": "22ea7f875119fccd79719dfe3bbbe517b1ab7704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8274453_f6028d77",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T16:06:10Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 189,
+        "startChar": 70,
+        "endLine": 189,
+        "endChar": 73
+      },
+      "revId": "22ea7f875119fccd79719dfe3bbbe517b1ab7704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43f9ae2_bc0bae47",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T16:06:10Z",
+      "side": 1,
+      "message": "10 or 7?",
+      "range": {
+        "startLine": 190,
+        "startChar": 20,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "22ea7f875119fccd79719dfe3bbbe517b1ab7704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88bfcaae_ec48c94e",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T16:06:10Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 52
+      },
+      "revId": "22ea7f875119fccd79719dfe3bbbe517b1ab7704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389bed9f_587f3f53",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T16:06:10Z",
+      "side": 1,
+      "message": "Should this be rounded to a whole number of ns?",
+      "range": {
+        "startLine": 208,
+        "startChar": 11,
+        "endLine": 208,
+        "endChar": 49
+      },
+      "revId": "22ea7f875119fccd79719dfe3bbbe517b1ab7704",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
