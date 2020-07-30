@@ -36,6 +36,7 @@
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "src/profiling/memory/unwound_messages.h"
 #include "src/profiling/memory/wire_protocol.h"
+#include "src/tracing/core/tracing_service_impl.h"
 
 namespace perfetto {
 namespace profiling {
@@ -433,7 +434,10 @@ void HeapprofdProducer::SetupDataSource(DataSourceInstanceID id,
   HeapprofdConfigToClientConfiguration(heapprofd_config, &cli_config);
   data_source.config = heapprofd_config;
   data_source.normalized_cmdlines = std::move(normalized_cmdlines.value());
-  data_source.stop_timeout_ms = ds_config.stop_timeout_ms();
+  data_source.stop_timeout_ms =
+      ds_config.stop_timeout_ms()
+          ? ds_config.stop_timeout_ms()
+          : TracingServiceImpl::kDataSourceStopTimeoutMs;
   data_source.start_cputime_sec = start_cputime_sec;
 
   InterningOutputTracker::WriteFixedInterningsPacket(
