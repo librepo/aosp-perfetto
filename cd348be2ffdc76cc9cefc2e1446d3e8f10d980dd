@@ -16,6 +16,87 @@
       "revId": "cd348be2ffdc76cc9cefc2e1446d3e8f10d980dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e52161e2_3ffac341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T11:06:54Z",
+      "side": 1,
+      "message": "Couldn\u0027t think of anything better and given this is temporary extra seems okay, sad-times about the transitions :(",
+      "parentUuid": "1fee6225_6fbadf5a",
+      "revId": "cd348be2ffdc76cc9cefc2e1446d3e8f10d980dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af1bbd8_2d74ba47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T11:06:54Z",
+      "side": 1,
+      "message": "lgtm % what we discussed offline",
+      "revId": "cd348be2ffdc76cc9cefc2e1446d3e8f10d980dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "781f7ab0_e97e626b",
+        "filename": "ui/src/common/aggregation_data.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T11:06:54Z",
+      "side": 1,
+      "message": "nit: Maybe TheadStateExtra or something to make this clear it goes in the extra field.",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "cd348be2ffdc76cc9cefc2e1446d3e8f10d980dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b3e431_189dc055",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-30T11:06:54Z",
+      "side": 1,
+      "message": "As discussed offline would be great if this `kind` was on the extras field and bit more generic.",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 53
+      },
+      "revId": "cd348be2ffdc76cc9cefc2e1446d3e8f10d980dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
