@@ -16,6 +16,46 @@
       "revId": "3ac77bbd86e6a192f882c8bd64cc0086870881ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55ff3594_3cb8cc87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-30T21:20:15Z",
+      "side": 1,
+      "message": "Actually sorry just one small nit I noticed",
+      "revId": "3ac77bbd86e6a192f882c8bd64cc0086870881ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a115a8f_d0ee9954",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-07-30T21:20:15Z",
+      "side": 1,
+      "message": "I think we should cache this in the constructor to avoid doing all the descriptor parsing every time.",
+      "range": {
+        "startLine": 126,
+        "startChar": 14,
+        "endLine": 126,
+        "endChar": 29
+      },
+      "revId": "3ac77bbd86e6a192f882c8bd64cc0086870881ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
