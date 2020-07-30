@@ -16,6 +16,7 @@ from urllib.parse import urlparse
 
 from .http import TraceProcessorHttp
 from .loader import get_loader
+from .protos import ProtoFactory
 from .shell import load_shell
 
 class TraceProcessor:
@@ -101,6 +102,9 @@ class TraceProcessor:
       A class which can iterate through each row of the results table
     """
     response = self.http.execute_query(sql)
+    if response.error:
+      raise Exception(response.error)
+
     return TraceProcessor.QueryResultIterator(response.column_names,
                                               response.batch)
 
@@ -113,7 +117,13 @@ class TraceProcessor:
     Returns:
       The metrics data as a proto message
     """
-    return self.http.compute_metric(metrics)
+    response = self.http.compute_metric(metrics)
+    if response.error:
+      raise Exception(response.error)
+
+    metrics = ProtoFactory().TraceMetrics()
+    metrics.ParseFromString(response.metrics)
+    return metrics
 
   def enable_metatrace(self):
     """Enable metatrace for the currently running trace_processor.
@@ -125,7 +135,11 @@ class TraceProcessor:
     trace_processor. This must be enabled before attempting to disable. This
     returns the serialized bytes of the metatrace data directly.
     """
-    return self.http.disable_and_read_metatrace()
+    response = self.http.disable_and_read_metatrace()
+    if response.error:
+      raise Exception(response.error)
+
+    return response.metatrace
 
   # TODO(@aninditaghosh): Investigate context managers for
   # cleaner usage
