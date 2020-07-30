@@ -159,7 +159,7 @@ class Subprocess {
 
   explicit Subprocess(std::initializer_list<std::string> exec_cmd = {});
   Subprocess(Subprocess&&) noexcept;
-  Subprocess& operator=(Subprocess&&);
+  Subprocess& operator=(Subprocess&&) = delete;
   ~Subprocess();  // It will KillAndWaitForTermination() if still alive.
 
   // Starts the subprocess but doesn't wait for its termination. The caller
@@ -183,8 +183,8 @@ class Subprocess {
 
   Status Poll();
 
-  // Sends a SIGKILL and wait to see the process termination.
-  void KillAndWaitForTermination();
+  // Sends a signal (SIGKILL if not specified) and wait for process termination.
+  void KillAndWaitForTermination(int sig_num = 0);
 
   PlatformProcessId pid() const { return pid_; }
   Status status() const { return status_; }

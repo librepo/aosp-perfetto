@@ -60,4 +60,20 @@ message TestConfig {
   optional bool send_batch_on_register = 5;
 
   optional DummyFields dummy_fields = 6;
+
+  // The fields below are used by //test/stress_test.
+
+  // How many writer threads each producer process should spawn.
+  optional uint32 num_threads = 7;
+
+  // The size of the payload written on each iteration.
+  optional double payload_mean = 8;
+  optional double payload_stddev = 9;
+
+  // The target rate in iterations/sec.
+  optional double rate_mean = 10;
+  optional double rate_stddev = 11;
+
+  optional uint32 payload_write_time_ms = 12;
+  // TODO DNS throttle payload.
 }
