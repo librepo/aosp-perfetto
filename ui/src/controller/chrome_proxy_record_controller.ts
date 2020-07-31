@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {stringToUint8Array, uint8ArrayToString} from '../base/string_utils';
+import {Actions} from '../common/actions';
 
 import {
   ConsumerPortResponse,
@@ -20,6 +21,7 @@ import {
   isReadBuffersResponse,
   Typed
 } from './consumer_port_types';
+import {globals} from './globals';
 import {Consumer, RpcConsumerPort} from './record_controller_interfaces';
 
 export interface ChromeExtensionError extends Typed {
@@ -30,8 +32,12 @@ export interface ChromeExtensionStatus extends Typed {
   status: string;
 }
 
-export type ChromeExtensionMessage =
-    ChromeExtensionError|ChromeExtensionStatus|ConsumerPortResponse;
+export interface GetCategoriesResponse extends Typed {
+  categories: string[];
+}
+
+export type ChromeExtensionMessage = ChromeExtensionError|ChromeExtensionStatus|
+    ConsumerPortResponse|GetCategoriesResponse;
 
 function isError(obj: Typed): obj is ChromeExtensionError {
   return obj.type === 'ChromeExtensionError';
@@ -61,6 +67,12 @@ export class ChromeExtensionConsumerPort extends RpcConsumerPort {
     }
     if (isStatus(message.data)) {
       this.sendStatus(message.data.status);
+      return;
+    }
+
+    if (message.data.type === 'GetCategoriesResponse') {
+      const categories = message.data as GetCategoriesResponse;
+      globals.dispatch(Actions.setChromeCategories(categories));
       return;
     }
 
