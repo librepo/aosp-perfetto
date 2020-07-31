@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99e06a04_ae59c3e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-31T14:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a20427_32f0cc36",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "43bf32fb097db53b9e198cd68d5332acb1f29299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0a3e42b_c057cc34",
         "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "04fd485f_dde9f70b",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-31T14:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a3e42b_c057cc34",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 7
+      },
+      "revId": "43bf32fb097db53b9e198cd68d5332acb1f29299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf5952a6_2b69054f",
         "filename": "src/trace_processor/importers/proto/heap_graph_tracker.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "43bf32fb097db53b9e198cd68d5332acb1f29299",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d3fdb0_97b08230",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-31T14:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf5952a6_2b69054f",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 32
+      },
+      "revId": "43bf32fb097db53b9e198cd68d5332acb1f29299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
