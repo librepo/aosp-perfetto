@@ -858,6 +858,8 @@ class JsonExporter {
           if (duration_ns > 0) {
             event["ph"] = "X";
             event["dur"] = Json::Int64(duration_ns / 1000);
+            SliceId slice_id = slices.id()[i];
+            MaybeExportFlowEventForSlice(slice_id, event);
           } else {
             // If the slice didn't finish, the duration may be negative. Only
             // write a begin event without end event in this case.
@@ -1291,6 +1293,54 @@ class JsonExporter {
     }
 
     return util::OkStatus();
+  }
+
+  // traverse flows graph up to the root node (slice) and return its id
+  SliceId FindRootSliceIdForFlow(uint32_t flow_row) {
+    // todo(andrewbb): we can add caching here, it will
+    // allow us not to traverse the same path many times
+    const auto& flows = storage_->flow_table();
+    SliceId current_slice_id = flows.slice_out()[flow_row];
+    // todo(andrewbb): maybe add some sort of stopping if infinity loop found
+    // but basically infinity loop is impossible
+    while (true) {
+      auto opt_prev_flow_row = flows.slice_in().IndexOf(current_slice_id.value);
+      if (!opt_prev_flow_row) {
+        break;
+      }
+      auto prev_flow_row = opt_prev_flow_row.value();
+      current_slice_id = flows.slice_out()[prev_flow_row];
+    }
+    return current_slice_id;
+  }
+
+  void MaybeExportFlowEventForSlice(SliceId slice_id, Json::Value& event) {
+    const auto& flows = storage_->flow_table();
+    auto opt_flow_out_row = flows.slice_out().IndexOf(slice_id.value);
+    auto opt_flow_in_row = flows.slice_in().IndexOf(slice_id.value);
+    // todo(andrewbb): we can reduce code duplication, but it will cost
+    // readability
+    if (opt_flow_out_row && opt_flow_in_row) {
+      auto flow_out_row = opt_flow_out_row.value();
+      SliceId root_slice_id = FindRootSliceIdForFlow(flow_out_row);
+      event["bind_id"] = Json::Int64(root_slice_id.value);
+      event["flow_in"] = true;
+      event["flow_out"] = true;
+    }
+
+    if (opt_flow_in_row) {
+      auto flow_in_row = opt_flow_in_row.value();
+      SliceId root_slice_id = FindRootSliceIdForFlow(flow_in_row);
+      event["bind_id"] = Json::Int64(root_slice_id.value);
+      event["flow_in"] = true;
+    }
+
+    if (opt_flow_out_row) {
+      auto flow_out_row = opt_flow_out_row.value();
+      SliceId root_slice_id = FindRootSliceIdForFlow(flow_out_row);
+      event["bind_id"] = Json::Int64(root_slice_id.value);
+      event["flow_out"] = true;
+    }
   }
 
   uint32_t UpidToPid(UniquePid upid) {
