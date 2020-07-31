@@ -117,15 +117,20 @@ void PerfettoCmd::SaveOutputToIncidentTraceOrCrash() {
   base::ScopedFile staging_fd =
       base::OpenFile(kTempIncidentTracePath, O_CREAT | O_EXCL | O_RDWR, 0666);
   PERFETTO_CHECK(staging_fd);
+
+  int fd = fileno(*trace_out_stream_);
   off_t offset = 0;
+  size_t remaining = static_cast<size_t>(bytes_written_);
   errno = 0;
-  auto wsize = sendfile(*staging_fd, fileno(*trace_out_stream_), &offset,
-                        static_cast<size_t>(bytes_written_));
-  if (wsize != static_cast<ssize_t>(bytes_written_)) {
-    PERFETTO_FATAL("sendfile() failed wsize (%zd) and bytes_written_ (%" PRIu64
-                   ") not equal",
-                   wsize, bytes_written_);
+  while (remaining) {
+    auto wsize = sendfile(*staging_fd, fd, offset, remaining);
+    if (wsize < 0) {
+      PERFETTO_FATAL("sendfile() failed wsize=%zd, off=%zd, initial=%" PRIu64
+                     ", remaining=%" PRIu64);
+    }
+    remaining -= wsize;
   }
+
   staging_fd.reset();
   PERFETTO_CHECK(rename(kTempIncidentTracePath, kIncidentTracePath) == 0);
   // Note: not calling fsync(2), as we're not interested in the file being
