@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "006dd809_6579cf17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-31T08:09:41Z",
+      "side": 1,
+      "message": "I\u0027ll leave to hjd@ to do a final pass but from a quick look LGTM",
+      "revId": "8cf9d31b1df22249a5de56feda63f82021130ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcadbadd_60050ad6",
         "filename": "gn/standalone/build_tool_wrapper.py",
         "patchSetId": 5
@@ -13,6 +30,23 @@
       "writtenOn": "2020-07-30T21:16:45Z",
       "side": 1,
       "message": "Note: Added this here because I found it really useful for debugging when it complained about path not found.",
+      "revId": "8cf9d31b1df22249a5de56feda63f82021130ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1612dc_255379fc",
+        "filename": "tools/modify_protobufjs.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-31T08:09:41Z",
+      "side": 1,
+      "message": "Can we move this to gn/standalone ? The other build-related helper scripts are there.\nAlso we are moving everything to python 3, does this work with both p2 and p3? If so put python3 in the shebang here",
       "revId": "8cf9d31b1df22249a5de56feda63f82021130ca1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
