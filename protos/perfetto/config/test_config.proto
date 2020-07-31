@@ -60,4 +60,24 @@ message TestConfig {
   optional bool send_batch_on_register = 5;
 
   optional DummyFields dummy_fields = 6;
+
+  // The fields below are used by //test/stress_test.
+
+  // How many writer threads each producer process should spawn.
+  optional uint32 num_threads = 7;
+
+  // The size of the payload written on each iteration.
+  optional double payload_mean = 8;
+  optional double payload_stddev = 9;
+
+  // The target rate in events/sec.
+  // E.g. if payload_mean = 500 (bytes) and rate_mean = 1000 (Hz), each thread
+  // will write 500 KB / sec approximately (% stalling).
+  optional double rate_mean = 10;
+  optional double rate_stddev = 11;
+
+  // If non-zero each worker will slow down the writing of the payload:
+  // it writes half payload, sleep payload_write_time_ms, then write the other
+  // half.
+  optional uint32 payload_write_time_ms = 12;
 }
