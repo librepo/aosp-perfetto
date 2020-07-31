@@ -16,6 +16,23 @@
       "revId": "b1aa928bec08b21d18ab4e2c90bf701ce97c5842",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2908fd4b_bab27e48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-31T11:11:44Z",
+      "side": 1,
+      "message": "Hmm I still get the same error in the bug if I open those traces with\nhttps://storage.googleapis.com/perfetto-ci-artifacts/20200731104722--cls-1382517-2--ui-clang-x86_64-debug/ui/index.html#!/viewer",
+      "revId": "b1aa928bec08b21d18ab4e2c90bf701ce97c5842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
