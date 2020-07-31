@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "95a0b08e_78f99ca3",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-31T10:52:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "409be94a_74938009",
+      "range": {
+        "startLine": 605,
+        "startChar": 4,
+        "endLine": 606,
+        "endChar": 74
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69774506_05a4a1b2",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 1
@@ -227,6 +251,54 @@
       "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8fb5e2d_7f6c7a1d",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-31T10:52:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a110de1_88c833f3",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 47
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42045897_f0300484",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-07-31T10:52:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a110de1_88c833f3",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 47
+      },
+      "revId": "723f6b70d09649bd2c7a33bd5251c6b575b0e885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
