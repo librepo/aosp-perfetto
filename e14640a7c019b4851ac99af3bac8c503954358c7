@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c63a7c0a_d61b22e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:38:29Z",
+      "side": 1,
+      "message": "Nice thanks! Almost ready to land!",
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "124b5942_b57e0794",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:38:29Z",
+      "side": 1,
+      "message": "nit: rename this to \"update\" or something similar",
+      "range": {
+        "startLine": 602,
+        "startChar": 54,
+        "endLine": 602,
+        "endChar": 60
+      },
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ecbe98_30902e29",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:38:29Z",
+      "side": 1,
+      "message": "Let\u0027s factor this out into a helper similar to e.g. isStatus():\n\n  function isGetCategoriesResponse(obj: Typed): obj is GetCategoriesResponse {\n    return obj.type \u003d\u003d\u003d \u0027GetCategoriesResponse\u0027;\n  }\n\nThen, you won\u0027t need the cast below anymore (because of the typescript annotation \"obj is GetCategoriesResponse\" on the helper, the type of \"message.data\" is implicitly verified to be GetCategoriesResponse):\n\n  if (isGetCategoriesResponse(message.data)) {\n    globals.dispatch(Actions.setChromeCategories(message.data);\n    return;\n  }",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9365fa6b_0f2ac85a",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:38:29Z",
+      "side": 1,
+      "message": "let\u0027s add a TODO comment above this:\n\n// TODO(eseckler): Use ConsumerPort\u0027s QueryServiceState instead of posting a custom extension message to retrieve the category list.",
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba36f434_fe9d83b8",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:38:29Z",
+      "side": 1,
+      "message": "Could you test what happens if the extension is not installed and you try this?\nIf it breaks with an error, maybe you need to put this inside an if:\n\n  if (this.app.state.extensionInstalled) {\n    this.extensionPort.postMessage({method: \u0027GetCategories\u0027});\n  }",
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6fffab4_7b1b79c4",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:38:29Z",
+      "side": 1,
+      "message": "I think we can revert this (make it a local const object again below)",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 49
+      },
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5911685a_9817ceec",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:38:29Z",
+      "side": 1,
+      "message": "nit: revert",
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
