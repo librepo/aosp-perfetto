@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "2640fd4e_dd42e618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:47:48Z",
+      "side": 1,
+      "message": "Btw, to land this patch, it seems you\u0027ll need to resolve a merge conflict.\n\nOne way to do that is to:\n\n  # git status\n  \u003c-- make sure everything is committed on your branch\n  # git checkout master\n  # git pull\n  \u003c-- updates master from origin/master\n  # git checkout my_branch\n  \u003c-- assumes that my_branch tracks \"master\"\n  # git pull --rebase\n  \u003c-- resolve any merge conflicts, if there are any. If there were conflicts then:\n    # git add .\n    # git rebase --continue\n  \u003c-- rebase complete, now upload a new patch set:\n  # git cl upload -t \"rebase\"\n",
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "124b5942_b57e0794",
         "filename": "ui/src/common/actions.ts",
         "patchSetId": 3
