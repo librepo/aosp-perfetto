@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d129fd73_84606211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-07-31T16:12:46Z",
+      "side": 1,
+      "message": "Thanks for all the comments :) I think I\u0027ll need one last +2 on the latest patch to submit it. ",
+      "revId": "1a6e4f4a1410eb1a9a4040ab7d9d7f6d0425bad0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
