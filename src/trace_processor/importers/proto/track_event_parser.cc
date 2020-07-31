@@ -24,6 +24,7 @@
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
+#include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/json/json_utils.h"
@@ -558,6 +559,7 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           kPendingThreadDuration, event_data_->thread_instruction_count,
           kPendingThreadInstructionDelta);
+      MaybeParseFlowEvent();
     }
 
     return util::OkStatus();
@@ -603,9 +605,33 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           thread_duration_ns, event_data_->thread_instruction_count,
           legacy_event_.thread_instruction_delta());
+      MaybeParseFlowEvent();
     }
 
     return util::OkStatus();
+  }
+
+  void MaybeParseFlowEvent() {
+    if (!legacy_event_.has_bind_id()) {
+      return;
+    }
+    if (!legacy_event_.has_flow_direction()) {
+      storage_->IncrementStats(stats::flow_without_direction);
+      return;
+    }
+
+    auto bind_id = legacy_event_.bind_id();
+    if (legacy_event_.flow_direction() == LegacyEvent::FLOW_OUT) {
+      context_->flow_tracker->Begin(track_id_, bind_id);
+    } else if (legacy_event_.flow_direction() == LegacyEvent::FLOW_INOUT) {
+      context_->flow_tracker->Step(track_id_, bind_id);
+    } else if (legacy_event_.flow_direction() == LegacyEvent::FLOW_IN) {
+      context_->flow_tracker->End(track_id_, bind_id, true);
+    } else {
+      // todo(andrewbb): probably better flow_invalid_direction? But is it
+      // possible?
+      storage_->IncrementStats(stats::flow_without_direction);
+    }
   }
 
   util::Status ParseThreadInstantEvent() {
@@ -845,37 +871,9 @@ class TrackEventParser::EventImporter {
                        ArgsTracker::UpdatePolicy::kSkipIfExists);
     }
 
-    // TODO(eseckler): Parse legacy flow events into flow events table once we
-    // have a design for it.
-    if (legacy_event_.has_bind_id()) {
-      inserter->AddArg(parser_->legacy_event_bind_id_key_id_,
-                       Variadic::UnsignedInteger(legacy_event_.bind_id()));
-    }
-
     if (legacy_event_.bind_to_enclosing()) {
       inserter->AddArg(parser_->legacy_event_bind_to_enclosing_key_id_,
                        Variadic::Boolean(true));
-    }
-
-    if (legacy_event_.flow_direction()) {
-      StringId value = kNullStringId;
-      switch (legacy_event_.flow_direction()) {
-        case LegacyEvent::FLOW_IN:
-          value = parser_->flow_direction_value_in_id_;
-          break;
-        case LegacyEvent::FLOW_OUT:
-          value = parser_->flow_direction_value_out_id_;
-          break;
-        case LegacyEvent::FLOW_INOUT:
-          value = parser_->flow_direction_value_inout_id_;
-          break;
-        default:
-          PERFETTO_ELOG("Unknown flow direction: %d",
-                        legacy_event_.flow_direction());
-          break;
-      }
-      inserter->AddArg(parser_->legacy_event_flow_direction_key_id_,
-                       Variadic::String(value));
     }
   }
 
