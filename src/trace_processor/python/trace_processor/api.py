@@ -13,6 +13,9 @@
 # limitations under the License.
 
 from urllib.parse import urlparse
+import numpy as np
+import pandas as pd
+
 
 from .http import TraceProcessorHttp
 from .loader import get_loader
