@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8ec9e87f_349c5707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-31T16:22:33Z",
+      "side": 1,
+      "message": "ptal, thanks!",
+      "revId": "67aa9edfd8525ac51c09f943b79d0d77fd0d7fc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dad198e_43aa188c",
         "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
         "patchSetId": 3
