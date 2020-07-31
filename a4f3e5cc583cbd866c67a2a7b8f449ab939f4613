@@ -39,6 +39,30 @@
       "revId": "a4f3e5cc583cbd866c67a2a7b8f449ab939f4613",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd8dc780_ab204359",
+        "filename": "src/trace_processor/python/trace_processor/http.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-07-31T10:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4b7297_37971aba",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "a4f3e5cc583cbd866c67a2a7b8f449ab939f4613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
