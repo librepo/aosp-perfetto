@@ -557,6 +557,10 @@ export class RecordController extends Controller<'main'> implements Consumer {
   }
 
   run() {
+    if (this.app.state.updateChromeCategories === true) {
+      this.extensionPort.postMessage({method: 'GetCategories'});
+      globals.dispatch(Actions.setUpdateChromeCategories({target: false}));
+    }
     if (this.app.state.recordConfig === this.config &&
         this.app.state.recordingInProgress === this.recordingInProgress) {
       return;
