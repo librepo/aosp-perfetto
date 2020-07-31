@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a1425b6_42962c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-07-31T11:09:40Z",
+      "side": 1,
+      "message": "LGTM assuming the translation makes sense. I never checked that.\nLet me try open the attached trace with the build artifacts here",
+      "revId": "b1aa928bec08b21d18ab4e2c90bf701ce97c5842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
