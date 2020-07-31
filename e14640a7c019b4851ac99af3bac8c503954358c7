@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a878a42a_b733470a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T12:43:34Z",
+      "side": 1,
+      "message": "nit: let\u0027s update this to be a bit more descriptive, e.g.:\n\nui: Query Chrome categories only when Chrome becomes recording target.\n\nIn the past, we were querying the extension for available Chrome\ncategories right after connecting to the extension. The side\neffect of this is that Chrome shows a security prompt whenever you\nopen the UI (\"Perfetto UI started debugging this browser\").\n\nThis patch moves querying for categories into record controller, and\ninitiates the query only after Chrome is selected as recording\ntarget in the recording page. This way, the security prompt is\nshown only when you are about to record a trace from Chrome.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "e14640a7c019b4851ac99af3bac8c503954358c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c63a7c0a_d61b22e2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
