@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dad198e_43aa188c",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-07-31T15:44:56Z",
+      "side": 1,
+      "message": "random driveby: Are we sure this can\u0027t hit EINTR? If so, please add a comment why, otherwise wrap in PERFETTO_EINTR.",
+      "range": {
+        "startLine": 133,
+        "startChar": 17,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "67aa9edfd8525ac51c09f943b79d0d77fd0d7fc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
