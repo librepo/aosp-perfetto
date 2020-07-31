@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import numpy as np
+import pandas as pd
 from urllib.parse import urlparse
 
 from .http import TraceProcessorHttp
@@ -39,60 +41,54 @@ class TraceProcessor:
   QUERY_CELL_STRING_FIELD_ID = 4
   QUERY_CELL_BLOB_FIELD_ID = 5
 
-  # This is the class returned to the user and contains one row of the
-  # resultant query. Each column name is stored as an attribute of this
-  # class, with the value corresponding to the column name and row in
-  # the query results table.
-  class Row:
-    pass
-
   class QueryResultIterator:
 
-    def __init__(self, column_names, batches):
-      self.__batches = batches
-      self.__column_names = column_names
-      self.__batch_index = 0
-      self.__next_index = 0
+    def __init__(self):
+      pass
+
+    def parse_query(self, column_names, batches):
+      batch_index = 0
+      next_index = 0
       # TODO(aninditaghosh): Revisit string cells for larger traces
-      self.__string_cells = batches[0].string_cells.split('\0')
+      string_cells = batches[0].string_cells.split('\0')
 
-    def get_cell_list(self, proto_index):
-      if proto_index == TraceProcessor.QUERY_CELL_VARINT_FIELD_ID:
-        return self.__batches[self.__batch_index].varint_cells
-      elif proto_index == TraceProcessor.QUERY_CELL_FLOAT64_FIELD_ID:
-        return self.__batches[self.__batch_index].float64_cells
-      elif proto_index == TraceProcessor.QUERY_CELL_STRING_FIELD_ID:
-        return self.__string_cells
-      elif proto_index == TraceProcessor.QUERY_CELL_BLOB_FIELD_ID:
-        return self.__batches[self.__batch_index].blob_cells
-      else:
-        return None
+      def get_cell_list(proto_index):
+        if proto_index == TraceProcessor.QUERY_CELL_VARINT_FIELD_ID:
+          return batches[batch_index].varint_cells
+        elif proto_index == TraceProcessor.QUERY_CELL_FLOAT64_FIELD_ID:
+          return batches[batch_index].float64_cells
+        elif proto_index == TraceProcessor.QUERY_CELL_STRING_FIELD_ID:
+          return string_cells
+        elif proto_index == TraceProcessor.QUERY_CELL_BLOB_FIELD_ID:
+          return batches[batch_index].blob_cells
+        else:
+          return None
 
-    def cells(self):
-      return self.__batches[self.__batch_index].cells
+      def cells():
+        return batches[batch_index].cells
 
-    def __iter__(self):
-      return self
+      # Populate the dataframe with the query results
+      df = pd.DataFrame(columns=column_names)
 
-    def __next__(self):
-      # If all cells are read, then check if last batch before raising
-      # StopIteration
-      if self.__next_index >= len(self.cells()):
-        if self.__batches[self.__batch_index].is_last_batch:
-          raise StopIteration
-        self.__batch_index += 1
-        self.__next_index = 0
-        self.__string_cells = self.__batches[
-            self.__batch_index].string_cells.split('\0')
+      while True:
+        # If all cells are read, then check if last batch before
+        # returning the populated dataframe
+        if next_index >= len(cells()):
+          if batches[batch_index].is_last_batch:
+            return df
+          batch_index += 1
+          next_index = 0
+          string_cells = batches[batch_index].string_cells.split('\0')
 
-      row = TraceProcessor.Row()
-      for num, column_name in enumerate(self.__column_names):
-        cell_list = self.get_cell_list(self.cells()[self.__next_index + num])
-        if cell_list is not None:
-          val = cell_list.pop(0)
-        setattr(row, column_name, val or None)
-      self.__next_index = self.__next_index + len(self.__column_names)
-      return row
+        row = []
+        for num, column_name in enumerate(column_names):
+          cell_list = get_cell_list(cells()[next_index + num])
+          if cell_list is not None:
+            val = cell_list.pop(0)
+          row.append(val or None)
+        df.loc[-1] = row
+        df.index = df.index + 1
+        next_index = next_index + len(column_names)
 
   def __init__(self, addr=None, file_path=None, bin_path=None):
     # Load trace_processor_shell or access via given address
@@ -124,8 +120,8 @@ class TraceProcessor:
     if response.error:
       raise TraceProcessorException(response.error)
 
-    return TraceProcessor.QueryResultIterator(response.column_names,
-                                              response.batch)
+    return TraceProcessor.QueryResultIterator().parse_query(
+        response.column_names, response.batch)
 
   def metric(self, metrics):
     """Returns the metrics data corresponding to the passed in trace metric.
