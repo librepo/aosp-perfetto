@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebedb7ea_c9d146e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-31T16:10:00Z",
+      "side": 1,
+      "message": "Code makes sense to me but there is still the security angle to consider.\n\nPrimiano: Is it okay to relax seals on P? There is a good write up on the motivation at b/162563894. P predates producer-provided SMBs (context b/148841422) so I think this would allow malicious producers  to resize the SMB possibly crashing traced.",
+      "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
