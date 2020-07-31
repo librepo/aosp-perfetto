@@ -385,6 +385,8 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
       syscall_tracker->SetArchitecture(kX86_64);
     } else if (machine == "i686") {
       syscall_tracker->SetArchitecture(kX86);
+    } else if (machine == "armv7l") {
+      syscall_tracker->SetArchitecture(kAarch32);
     } else {
       PERFETTO_ELOG("Unknown architecture %s", machine.ToStdString().c_str());
     }
