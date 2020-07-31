@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c05dd1d_22f5a1e2",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-31T11:57:45Z",
+      "side": 1,
+      "message": "nit: TraceProcessorException",
+      "range": {
+        "startLine": 106,
+        "startChar": 50,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "228427ca9e5bc1a2b87c8c9e57188eaac3c76230",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c928bc32_c3aa1a8a",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-31T11:57:45Z",
+      "side": 1,
+      "message": "nit: TraceProcessorException",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 23
+      },
+      "revId": "228427ca9e5bc1a2b87c8c9e57188eaac3c76230",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bac8259_e9902c6a",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-31T11:57:45Z",
+      "side": 1,
+      "message": "TraceProcessorException",
+      "range": {
+        "startLine": 148,
+        "startChar": 72,
+        "endLine": 149,
+        "endChar": 13
+      },
+      "revId": "228427ca9e5bc1a2b87c8c9e57188eaac3c76230",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
