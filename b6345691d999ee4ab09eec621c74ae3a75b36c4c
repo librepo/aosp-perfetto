@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15cab4a2_9d6b8efd",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-31T13:23:37Z",
+      "side": 1,
+      "message": "I think this defaults to \u0027in\u0027 right?\n\nMight also be good to call out in the comment that we don\u0027t need to worry about the multiple flows incoming or outcoming because in the json this slice is just a in/out regardless of the number.",
+      "range": {
+        "startLine": 1321,
+        "startChar": 43,
+        "endLine": 1321,
+        "endChar": 63
+      },
+      "revId": "b6345691d999ee4ab09eec621c74ae3a75b36c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
