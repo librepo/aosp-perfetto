@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24a20427_32f0cc36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-07-31T14:34:08Z",
+      "side": 1,
+      "message": "I\u0027d outline which in the commit msg - it\u0027s just arrays and strings right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "43bf32fb097db53b9e198cd68d5332acb1f29299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a3e42b_c057cc34",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-07-31T14:34:08Z",
+      "side": 1,
+      "message": "Once we\u0027re done, clear the array to save some heap space? Also please add an error stat for the deferred ones that did not get resolved",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 7
+      },
+      "revId": "43bf32fb097db53b9e198cd68d5332acb1f29299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5952a6_2b69054f",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-07-31T14:34:08Z",
+      "side": 1,
+      "message": "deferred_size_objects_for_type ? Also maybe a comment as to why",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 32
+      },
+      "revId": "43bf32fb097db53b9e198cd68d5332acb1f29299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
