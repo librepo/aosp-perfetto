@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e1f0427_17daddbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T13:01:53Z",
+      "side": 1,
+      "message": "Nice, I\u0027m happy with this % last nits. Thank you! 😊",
+      "revId": "2f34c771c0f550678899bf76b0945e4443c76eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "500c7615_cc940ff5",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T13:01:53Z",
+      "side": 1,
+      "message": "nit: revert :P",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "2f34c771c0f550678899bf76b0945e4443c76eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b62d5e_eb9f43c3",
+        "filename": "src/trace_processor/importers/memory_tracker/graph_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-07-31T13:01:53Z",
+      "side": 1,
+      "message": "nit: please update to use the perfetto copyright header 😊",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "2f34c771c0f550678899bf76b0945e4443c76eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
