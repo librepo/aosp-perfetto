@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb5f9cb4_25df09a5",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-31T10:38:02Z",
+      "side": 1,
+      "message": "Definitely a good thought, do you have an idea how much time this takes on a larger trace to export?\n \nWe\u0027re also going to have to much later build SQL operators that do this, so worth thinking about how we can do this most efficiently, but for export its sort of a one time cost so isn\u0027t as pressing as long as it isn\u0027t dominating the export time.",
+      "range": {
+        "startLine": 1300,
+        "startChar": 0,
+        "endLine": 1301,
+        "endChar": 56
+      },
+      "revId": "3190fb3c12c4b44fa43fcaf49fb9b95d695eb8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5624d7e5_5dfee2ea",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-31T10:38:02Z",
+      "side": 1,
+      "message": "We can just do\n\nfor (auto opt_prev_flow_row \u003d ...; opt_prev_flow_row; opt_prev_flow_row \u003d ...);\n\nno?\n\nOr\n\nauto opt_prev_flow_row \u003d ...\nwhile (opt_prev_flow_row) {\n\n  opt_prev_flow_row \u003d ...\n}\n\n\nAs you said a valid flow event has to have a start which means nothing can connect to it, so we shouldn\u0027t be able to get into infinite loops.",
+      "range": {
+        "startLine": 1304,
+        "startChar": 0,
+        "endLine": 1305,
+        "endChar": 48
+      },
+      "revId": "3190fb3c12c4b44fa43fcaf49fb9b95d695eb8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d35732e_6b7bed97",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-31T10:38:02Z",
+      "side": 1,
+      "message": "I think you can have the best of both worlds here.\n\n\nauto add_flow_to_event \u003d [\u0026] (int64 bind_id, bool flow_in, bool flow_out) {\n  event[\"bind_id\"] \u003d ...\n  if (flow_in) {\n    event[\"flow_in\"] \u003d ...\n  }\n  if (flow_out) { ... }\n\n}",
+      "range": {
+        "startLine": 1321,
+        "startChar": 0,
+        "endLine": 1322,
+        "endChar": 18
+      },
+      "revId": "3190fb3c12c4b44fa43fcaf49fb9b95d695eb8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b642f53f_6c463661",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-31T10:38:02Z",
+      "side": 1,
+      "message": "What about v1 flow events?\n\nYou need to check the |id|[0] oneof right? And version 1 won\u0027t have flow direction either.\n\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/trace/track_event/track_event.proto;l\u003d289;drc\u003d46b12a95bbe7997149362e3fd6ebd77a7bcc3511?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "revId": "3190fb3c12c4b44fa43fcaf49fb9b95d695eb8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2aad35_8a321e55",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-31T10:38:02Z",
+      "side": 1,
+      "message": "You should be able to make this a switch statement.\n\nswitch (legacy_event_.flow_direction()) {\n  case LegacyEvent::FlowOut:\n    ...\n  ...\n  case LegacyEvent::Unspecified:\n    I believe it can happen on version 1 flow events, but shouldn\u0027t happen on v2 events.",
+      "revId": "3190fb3c12c4b44fa43fcaf49fb9b95d695eb8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1328d7c5_9500e061",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-07-31T10:38:02Z",
+      "side": 1,
+      "message": "This is flow event related as well, but version 1 only.",
+      "range": {
+        "startLine": 874,
+        "startChar": 3,
+        "endLine": 877,
+        "endChar": 5
+      },
+      "revId": "3190fb3c12c4b44fa43fcaf49fb9b95d695eb8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
