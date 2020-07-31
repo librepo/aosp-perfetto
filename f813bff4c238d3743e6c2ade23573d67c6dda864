@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d0fd0f_d2ca47cc",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-31T09:56:14Z",
+      "side": 1,
+      "message": "Might be nice to have a subclass of Exception for this library and throw that instead, that way it\u0027s easy for people to catch just exceptions from this library when they call a method.",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "f813bff4c238d3743e6c2ade23573d67c6dda864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3e0303_6a3b79b4",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-31T09:56:14Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 37
+      },
+      "revId": "f813bff4c238d3743e6c2ade23573d67c6dda864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a14c0a_1ec7e53d",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-07-31T09:56:14Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 144,
+        "startChar": 12,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "f813bff4c238d3743e6c2ade23573d67c6dda864",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
