@@ -26,7 +26,7 @@ To run the tests in watch mode:
 $ out/debug/ui_unittests --watch
 ```
 
-Finally run:
+Finally run
 
 ```bash
 $ ./ui/run-dev-server out/debug
