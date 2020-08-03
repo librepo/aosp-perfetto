@@ -24,6 +24,7 @@
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
+#include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/json/json_utils.h"
@@ -164,6 +165,12 @@ class TrackEventParser::EventImporter {
         return ParseThreadEndEvent();
       case 'X':  // TRACE_EVENT_PHASE_COMPLETE.
         return ParseThreadCompleteEvent();
+      case 's':  // TRACE_EVENT_FLOW_BEGIN.
+        return ParseFlowBeginEventV1();
+      case 't':  // TRACE_EVENT_FLOW_STEP.
+        return ParseFlowStepEventV1();
+      case 'f':  // TRACE_EVENT_FLOW_END.
+        return ParseFlowEndEventV1();
       case 'i':
       case 'I':  // TRACE_EVENT_PHASE_INSTANT.
         return ParseThreadInstantEvent();
@@ -558,6 +565,7 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           kPendingThreadDuration, event_data_->thread_instruction_count,
           kPendingThreadInstructionDelta);
+      MaybeParseFlowEvent();
     }
 
     return util::OkStatus();
@@ -603,9 +611,68 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           thread_duration_ns, event_data_->thread_instruction_count,
           legacy_event_.thread_instruction_delta());
+      MaybeParseFlowEvent();
     }
 
     return util::OkStatus();
+  }
+
+  uint64_t GetLegacyEventId() {
+    uint64_t legacy_id = 0;
+    if (legacy_event_.has_unscoped_id())
+      legacy_id = legacy_event_.unscoped_id();
+    if (legacy_event_.has_global_id())
+      legacy_id = legacy_event_.global_id();
+    if (legacy_event_.has_local_id())
+      legacy_id = legacy_event_.local_id();
+    return legacy_id;
+  }
+
+  util::Status ParseFlowBeginEventV1() {
+    FlowId flow_id = context_->flow_tracker->GetFlowIdForV1Event(
+        GetLegacyEventId(), category_id_, name_id_);
+    context_->flow_tracker->Begin(track_id_, flow_id);
+    return util::OkStatus();
+  }
+
+  util::Status ParseFlowStepEventV1() {
+    FlowId flow_id = context_->flow_tracker->GetFlowIdForV1Event(
+        GetLegacyEventId(), category_id_, name_id_);
+    context_->flow_tracker->Step(track_id_, flow_id);
+    return util::OkStatus();
+  }
+
+  util::Status ParseFlowEndEventV1() {
+    FlowId flow_id = context_->flow_tracker->GetFlowIdForV1Event(
+        GetLegacyEventId(), category_id_, name_id_);
+    bool bind_enclosing_slice = legacy_event_.bind_to_enclosing();
+    context_->flow_tracker->End(track_id_, flow_id, bind_enclosing_slice);
+    return util::OkStatus();
+  }
+
+  void MaybeParseFlowEvent() {
+    if (!legacy_event_.has_bind_id()) {
+      return;
+    }
+    if (!legacy_event_.has_flow_direction()) {
+      storage_->IncrementStats(stats::flow_without_direction);
+      return;
+    }
+
+    auto bind_id = legacy_event_.bind_id();
+    switch (legacy_event_.flow_direction()) {
+      case LegacyEvent::FLOW_OUT:
+        context_->flow_tracker->Begin(track_id_, bind_id);
+        break;
+      case LegacyEvent::FLOW_INOUT:
+        context_->flow_tracker->Step(track_id_, bind_id);
+        break;
+      case LegacyEvent::FLOW_IN:
+        context_->flow_tracker->End(track_id_, bind_id, true);
+        break;
+      default:
+        storage_->IncrementStats(stats::flow_without_direction);
+    }
   }
 
   util::Status ParseThreadInstantEvent() {
@@ -843,39 +910,6 @@ class TrackEventParser::EventImporter {
       inserter->AddArg(parser_->legacy_event_passthrough_utid_id_,
                        Variadic::UnsignedInteger(*legacy_passthrough_utid_),
                        ArgsTracker::UpdatePolicy::kSkipIfExists);
-    }
-
-    // TODO(eseckler): Parse legacy flow events into flow events table once we
-    // have a design for it.
-    if (legacy_event_.has_bind_id()) {
-      inserter->AddArg(parser_->legacy_event_bind_id_key_id_,
-                       Variadic::UnsignedInteger(legacy_event_.bind_id()));
-    }
-
-    if (legacy_event_.bind_to_enclosing()) {
-      inserter->AddArg(parser_->legacy_event_bind_to_enclosing_key_id_,
-                       Variadic::Boolean(true));
-    }
-
-    if (legacy_event_.flow_direction()) {
-      StringId value = kNullStringId;
-      switch (legacy_event_.flow_direction()) {
-        case LegacyEvent::FLOW_IN:
-          value = parser_->flow_direction_value_in_id_;
-          break;
-        case LegacyEvent::FLOW_OUT:
-          value = parser_->flow_direction_value_out_id_;
-          break;
-        case LegacyEvent::FLOW_INOUT:
-          value = parser_->flow_direction_value_inout_id_;
-          break;
-        default:
-          PERFETTO_ELOG("Unknown flow direction: %d",
-                        legacy_event_.flow_direction());
-          break;
-      }
-      inserter->AddArg(parser_->legacy_event_flow_direction_key_id_,
-                       Variadic::String(value));
     }
   }
 
