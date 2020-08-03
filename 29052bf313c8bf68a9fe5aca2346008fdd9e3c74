@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f03a984d_c44b83fb",
+        "filename": "src/trace_processor/python/example.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-03T15:18:03Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "29052bf313c8bf68a9fe5aca2346008fdd9e3c74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3e260e_a7c46611",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-03T15:18:03Z",
+      "side": 1,
+      "message": "Is it possible to make pandas API\u0027s optional (only supported if pandas is installed I mean). numpy in particular is quite a heavy weight dependency that not everyone might want to install.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "29052bf313c8bf68a9fe5aca2346008fdd9e3c74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
