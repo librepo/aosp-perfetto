@@ -20,11 +20,13 @@ import {
   CallsiteInfo,
   HeapProfileFlamegraphViewingOption
 } from '../common/state';
+import {globals} from '../controller/globals';
 import {ConvertTrace, ConvertTraceToPprof} from '../controller/trace_converter';
 
 import {DEFAULT_VIEWING_OPTION} from './flamegraph_util';
 import {
   AdbRecordingTarget,
+  createEmptyRecordConfig,
   createEmptyState,
   EngineMode,
   LogsPagination,
@@ -616,6 +618,20 @@ export const StateActions = {
 
   setChromeCategories(state: StateDraft, args: {categories: string[]}): void {
     state.chromeCategories = args.categories;
+  },
+
+  updateConfigUI(state: StateDraft, args: {}) {
+    console.log(state, args);
+    globals.publish('UpdateConfigsUI', {});
+  },
+
+  setIndexConfigToUse(state: StateDraft, args: {index: number}): void {
+    state.indexConfigToUse = args.index;
+    // clean the current recordConfig if the current selected config has been
+    // just deleted
+    if (args.index === -1) {
+      state.recordConfig = createEmptyRecordConfig();
+    }
   },
 
   setLastRecordingError(state: StateDraft, args: {error?: string}): void {

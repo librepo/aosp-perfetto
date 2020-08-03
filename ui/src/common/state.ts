@@ -302,6 +302,8 @@ export interface State {
 
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+
+  indexConfigToUse: number;
 }
 
 export const defaultTraceTime = {
@@ -743,6 +745,8 @@ export function createEmptyState(): State {
     availableAdbDevices: [],
 
     chromeCategories: undefined,
+
+    indexConfigToUse: -1,
   };
 }
 
