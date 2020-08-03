@@ -22,6 +22,30 @@
       "revId": "a19bc01a111e5b63b9d4cde13a90d3e63e651e7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df4503c_4b4f010a",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-03T13:27:07Z",
+      "side": 1,
+      "message": "I agree with the sentiment, overall I\u0027d:\n1. Remove the todo\n2. Remove the fflush (if I follow the code correctly, the packet_writer_.reset(); in FinalizeTraceAndExit does it (if you want add a comment on the call site to make it explicit(\n3. Keep the fseek (maybe move it after the fd\u003d to keep it together with the rest). I am not 100% sure whether we need it but for sure it doesn\u0027t harm so not worth asking ourselves this question in future.",
+      "parentUuid": "e3a044fb_958ade9f",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 62
+      },
+      "revId": "a19bc01a111e5b63b9d4cde13a90d3e63e651e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
