@@ -217,6 +217,30 @@
       "revId": "a29bfd9ea01bf571e5b2cd0597d6ba13421fd49f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03fb1bbb_c0e9c8e4",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-08-03T13:40:11Z",
+      "side": 1,
+      "message": "re 1ms: err, right, but the sleep still looks very arbitrary. I am still in favour of removing it.\nre: ENOMEM: yes, but even if it happens, we shouldn\u0027t be overly reactionary-to/cautious-of it, imo.\nre: forward progress: not sure if 0 is possible, but it\u0027s also not documented as impossible, and I definitely don\u0027t want to rely on assumptions here... Ok, let\u0027s go with the overall userspace timeout.",
+      "parentUuid": "c68ffd09_9aa45f9f",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 44
+      },
+      "revId": "a29bfd9ea01bf571e5b2cd0597d6ba13421fd49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
