@@ -15,7 +15,7 @@
 
 import unittest
 
-from trace_processor.api import TraceProcessor
+from trace_processor.api import query_result_iterator
 from trace_processor.protos import ProtoFactory
 
 
@@ -42,13 +42,12 @@ class TestQueryResultIterator(unittest.TestCase):
     batch.is_last_batch = True
 
     # Get result from api function
-    qr_iterator = TraceProcessor.QueryResultIterator(['foo_id', 'foo_num'],
-                                                     [batch])
+    qr_dataframe = query_result_iterator(['foo_id', 'foo_num'], [batch])
 
     # Assert results are as expected
-    for num, row in enumerate(qr_iterator):
-      self.assertEqual(row.foo_id, str_values[num])
-      self.assertEqual(row.foo_num, int_values[num])
+    for num, row in qr_dataframe.iterrows():
+      self.assertEqual(row['foo_id'], str_values[num])
+      self.assertEqual(row['foo_num'], int_values[num])
 
   def test_many_batches(self):
     # Construct expected results
@@ -77,13 +76,13 @@ class TestQueryResultIterator(unittest.TestCase):
     batch_2.is_last_batch = True
 
     # Get result from api function
-    qr_iterator = TraceProcessor.QueryResultIterator(['foo_id', 'foo_num'],
-                                                     [batch_1, batch_2])
+    qr_dataframe = query_result_iterator(['foo_id', 'foo_num'],
+                                         [batch_1, batch_2])
 
     # Assert results are as expected
-    for num, row in enumerate(qr_iterator):
-      self.assertEqual(row.foo_id, str_values[num])
-      self.assertEqual(row.foo_num, int_values[num])
+    for num, row in qr_dataframe.iterrows():
+      self.assertEqual(row['foo_id'], str_values[num])
+      self.assertEqual(row['foo_num'], int_values[num])
 
   def test_empty_batch(self):
     # Create cells batch to populate QueryResult
@@ -91,24 +90,20 @@ class TestQueryResultIterator(unittest.TestCase):
     batch.is_last_batch = True
 
     # Get result from api function
-    qr_iterator = TraceProcessor.QueryResultIterator([], [batch])
+    qr_dataframe = query_result_iterator([], [batch])
 
     # Assert results are as expected
-    for num, row in enumerate(qr_iterator):
-      self.assertIsNone(row.foo_id)
-      self.assertIsNone(row.foo_num)
+    for num, row in qr_dataframe.iterrows():
+      self.assertIsNone(row['foo_id'])
+      self.assertIsNone(row['foo_num'])
 
   def test_invalid_batch(self):
     # Create cells batch to populate QueryResult
     batch = ProtoFactory().CellsBatch()
 
-    # Get result from api function
-    qr_iterator = TraceProcessor.QueryResultIterator([], [batch])
-
     # Assert results are as expected
-    with self.assertRaises(Exception):
-      for row in qr_iterator:
-        pass
+    with self.assertRaises(IndexError):
+      qr_dataframe = query_result_iterator([], [batch])
 
   def test_incorrect_cells_batch(self):
     str_values = ['bar1', 'bar2']
@@ -123,14 +118,9 @@ class TestQueryResultIterator(unittest.TestCase):
     batch.string_cells = "\0".join(str_values)
     batch.is_last_batch = True
 
-    # Get result from api function
-    qr_iterator = TraceProcessor.QueryResultIterator(['foo_id', 'foo_num'],
-                                                     [batch])
-
     # Assert results are as expected
-    with self.assertRaises(Exception):
-      for row in qr_iterator:
-        pass
+    with self.assertRaises(IndexError):
+      qr_dataframe = query_result_iterator(['foo_id', 'foo_num'], [batch])
 
   def test_incorrect_columns_batch(self):
     int_values = [100, 200]
@@ -143,11 +133,7 @@ class TestQueryResultIterator(unittest.TestCase):
     batch.varint_cells.extend(int_values)
     batch.is_last_batch = True
 
-    # Get result from api function
-    qr_iterator = TraceProcessor.QueryResultIterator(
-        ['foo_id', 'foo_num', 'foo_dur', 'foo_ms'], [batch])
-
     # Assert results are as expected
-    with self.assertRaises(Exception):
-      for row in qr_iterator:
-        pass
+    with self.assertRaises(IndexError):
+      qr_dataframe = query_result_iterator(
+          ['foo_id', 'foo_num', 'foo_dur', 'foo_ms'], [batch])
