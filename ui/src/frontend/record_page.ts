@@ -29,6 +29,7 @@ import {
   RecordingTarget
 } from '../common/state';
 import {MAX_TIME, RecordMode} from '../common/state';
+import {RecordConfig} from '../common/state';
 import {AdbOverWebUsb} from '../controller/adb';
 
 import {globals} from './globals';
@@ -834,6 +835,56 @@ function Instructions(cssClass: string) {
       recordingLog());
 }
 
+interface Config {
+  title: string;
+  data: RecordConfig;
+}
+
+interface Configs {
+  configs: Config[];
+}
+
+function getLocalConfig() {
+  window.localStorage.removeItem('configs');
+
+  const configLocalStorage = window.localStorage.getItem('configs');
+  if (configLocalStorage) {
+    const configs: Configs = JSON.parse(configLocalStorage);
+    return configs.configs.map((item) => {
+      return m('button', item.title);
+    });
+  } else {
+    const configs: Configs = {configs: []};
+    window.localStorage.setItem('configs', JSON.stringify(configs));
+  }
+  return [];
+}
+
+function Configurations(cssClass: string) {
+  return m(
+      `.record-section${cssClass}`,
+      m('header', 'Save and Load configurations'),
+      m('.buttons',
+        m('button',
+          {
+            onclick: () => {
+              const configLocalStorage = window.localStorage.getItem('configs');
+              if (configLocalStorage) {
+                const configs: Configs = JSON.parse(configLocalStorage);
+                const config: Config = {
+                  title: new Date().toJSON(),
+                  data: globals.state.recordConfig
+                };
+                configs.configs.push(config);
+                window.localStorage.setItem('configs', JSON.stringify(configs));
+              }
+            }
+          },
+          'Save')),
+      m('.buttons', m('button', {onclick: () => {}}, 'Load')),
+      getLocalConfig());
+}
+
 function BufferUsageProgressBar() {
   if (!globals.state.recordingInProgress) return [];
 
@@ -1147,7 +1198,12 @@ function recordMenu(routePage: string) {
           m(`li${routePage === 'instructions' ? '.active' : ''}`,
             m('i.material-icons.rec', 'fiber_manual_record'),
             m('.title', 'Instructions'),
-            m('.sub', 'Generate config and instructions')))),
+            m('.sub', 'Generate config and instructions'))),
+        m('a[href="#!/record?p=config"]',
+          m(`li${routePage === 'config' ? '.active' : ''}`,
+            m('i.material-icons', 'tune'),
+            m('.title', 'Save/Load Config'),
+            m('.sub', 'Save and Load local configurations')))),
       m('header', 'Probes'),
       m('ul', isChromeTarget(target) ? [chromeProbe] : [
         m('a[href="#!/record?p=cpu"]',
@@ -1190,6 +1246,7 @@ export const RecordPage = createPage({
     const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
       buffers: RecSettings,
       instructions: Instructions,
+      config: Configurations,
       cpu: CpuSettings,
       gpu: GpuSettings,
       power: PowerSettings,
