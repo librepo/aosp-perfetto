@@ -16,6 +16,29 @@
       "revId": "ecd5fc23c3fb8ce4e7f5e49135baeb84396f0724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad850d21_92a920eb",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-03T13:52:58Z",
+      "side": 1,
+      "message": "Unfortunately you can\u0027t import code from ui/src/frontend/* from ui/src/controller/*, as they run in separate threads with subtly different APIs provided by the underlying Javascript. Doing so causes errors like this one: https://storage.googleapis.com/perfetto-ci-artifacts/20200803121256--cls-1382518-7--ui-clang-x86_64-release/ui/index.html. We ought to have a presubmit that would catch this, one day we\u0027ll get to it. I\u0027ve uploaded the fix for this issue at: https://android-review.googlesource.com/c/platform/external/perfetto/+/1382428/",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ecd5fc23c3fb8ce4e7f5e49135baeb84396f0724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
