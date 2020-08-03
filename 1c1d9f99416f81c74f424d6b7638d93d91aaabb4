@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "baa5f19f_8b5f7e29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-03T21:32:03Z",
+      "side": 1,
+      "message": "mostly looks good. let me look at this once i review the chrome side. thanks",
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f1c36ba_2fbbd7c9",
         "filename": "protos/perfetto/trace/memory_graph.proto",
         "patchSetId": 1
@@ -48,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "e902db39_4711ab74",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-03T21:32:03Z",
+      "side": 1,
+      "message": "yeah this comment is not needed. This is just to instruct the reader to check is the doc missed any fields.",
+      "parentUuid": "5a60590b_9d96271b",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9c1be89_ab1893dc",
         "filename": "protos/perfetto/trace/memory_graph.proto",
         "patchSetId": 1
@@ -76,6 +117,46 @@
       "writtenOn": "2020-08-03T06:46:38Z",
       "side": 1,
       "message": "nit: remove additional empty line (one is enough)",
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f70d76_2e7bb9ee",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-03T21:32:03Z",
+      "side": 1,
+      "message": "This is unresolved in the doc, but please change this to enum instead of string.\n\nenum Units {\n  BYTES \u003d 0;\n  COUNT \u003d 1;\n  USPECIFIED \u003d 3;\n}\n\noptional Units units \u003d 2;",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86525119_6342e86a",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-03T21:32:03Z",
+      "side": 1,
+      "message": "could you add this additional comment:\n// Node with id |source_id| owns the node with id |target_id|, and has the effect of attributing the memory usage of target to source. |importance| is optional and relevant only for the cases of co-ownership, where it acts as a z-index: the owner with the highest importance will be attributed target\u0027s memory.",
       "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
