@@ -112,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "c43d5ce9_5c686f55",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-03T14:29:16Z",
+      "side": 1,
+      "message": "I don\u0027t think that example is possible: https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2205;drc\u003d32c9791b8a182069f8dacc7dfbab1762c11e77b4\n\nI believe the flow would just be tossed out as invalid in the old importer.",
+      "parentUuid": "7b3eb4a2_e6cb7798",
+      "range": {
+        "startLine": 1325,
+        "startChar": 28,
+        "endLine": 1325,
+        "endChar": 50
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49f448f2_defcaa52",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
