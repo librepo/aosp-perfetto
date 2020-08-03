@@ -160,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "d1fe7c8c_de91c19a",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-03T15:02:08Z",
+      "side": 1,
+      "message": "I can\u0027t see how we can bind multiple bind_id for version 2 (we can have only one bind_id field per slice begin event). But I see that it is probably possible for version 1, yeah",
+      "parentUuid": "e16fb487_0d9adeae",
+      "range": {
+        "startLine": 1325,
+        "startChar": 28,
+        "endLine": 1325,
+        "endChar": 50
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49f448f2_defcaa52",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
