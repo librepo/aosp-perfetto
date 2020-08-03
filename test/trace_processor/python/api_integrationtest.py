@@ -27,14 +27,14 @@ class TestApi(unittest.TestCase):
         file_path=os.path.join(os.environ["ROOT_DIR"], 'test', 'data',
                                'example_android_trace_30s.pb'),
         bin_path=os.environ["SHELL_PATH"])
-    qr_iterator = tp.query('select * from slice limit 10')
+    qr_dataframe = tp.query('select * from slice limit 10')
     dur_result = [
         178646, 119740, 58073, 155000, 173177, 20209377, 3589167, 90104, 275312,
         65313
     ]
 
-    for num, row in enumerate(qr_iterator):
-      self.assertEqual(row.type, 'internal_slice')
-      self.assertEqual(row.dur, dur_result[num])
+    for num, row in qr_dataframe.iterrows():
+      self.assertEqual(row['type'], 'internal_slice')
+      self.assertEqual(row['dur'], dur_result[num])
 
     tp.close()
