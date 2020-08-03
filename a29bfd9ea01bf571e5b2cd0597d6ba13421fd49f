@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0966fd64_6622d5ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-03T08:48:07Z",
+      "side": 1,
+      "message": "Thanks a lot for this. Some comments below",
+      "revId": "a29bfd9ea01bf571e5b2cd0597d6ba13421fd49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39049ad8_5c5191a1",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-03T08:48:07Z",
+      "side": 1,
+      "message": "since you are here, add a `errno \u003d 0` just before the sendfile call, so becomes less misleading if it fails again.",
+      "revId": "a29bfd9ea01bf571e5b2cd0597d6ba13421fd49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca994943_04bc3746",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-03T08:48:07Z",
+      "side": 1,
+      "message": "mind adding a DCHECK(offset + remaining \u003d\u003d bytes_written_)? Helps me reasoning about this code",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 13
+      },
+      "revId": "a29bfd9ea01bf571e5b2cd0597d6ba13421fd49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954fd58b_c5f57aaa",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-03T08:48:07Z",
+      "side": 1,
+      "message": "This I\u0027d tweak a little bit as:\n\n1. while(remaining) -\u003e for(;;)\n2. Aftter line 139 do:\n   remaining -\u003d wsize;\n   if (remaining \u003c\u003d 0) break; (technically if sendfile succeeds but takes 10.1s you shouldn\u0027t FATAL because it managed to succeed in time)\n3. Then also add a sleep between retries (to avoid that if the system is temporarily out of memory we take the CPU for 10s), so overall I\u0027d do something like:\n\n\nfor(;;) {\n  errno \u003d 0;\n  wsize \u003d sendfile(...)\n  remaining -\u003d wsize;\n  if (remaining \u003c\u003d 0) break;\n  if ( \u003e timeout)\n    FATAL(...)\n  std::this_thread::sleep_for(std::chrono::milliseconds(1));\n}",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 44
+      },
+      "revId": "a29bfd9ea01bf571e5b2cd0597d6ba13421fd49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
