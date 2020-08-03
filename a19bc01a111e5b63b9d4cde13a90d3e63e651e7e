@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3a044fb_958ade9f",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-08-03T12:13:27Z",
+      "side": 1,
+      "message": "optional: do we still think this is necessary? I\u0027d get rid of the TODO now (or we\u0027ll never get to it) - either rephrase the comment as a defensive measure, or remove the checks.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 62
+      },
+      "revId": "a19bc01a111e5b63b9d4cde13a90d3e63e651e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
