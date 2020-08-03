@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6fef3a10_478af442",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T14:19:48Z",
+      "side": 1,
+      "message": "do we still need this?",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33013f71_7b73abb9",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
@@ -48,6 +65,29 @@
     },
     {
       "key": {
+        "uuid": "7b3eb4a2_e6cb7798",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T14:19:48Z",
+      "side": 1,
+      "message": "Hm.. This assumes that there\u0027s only a single root node for all flow-connected nodes, right?\n\nThe model in TP itself doesn\u0027t really guarantee that, e.g. you could have:\n  | SLICE_A | --1--\u003e |         |        |         | --4--\u003e | SLICE_E |\n                     | SLICE_C | --3--\u003e | SLICE_D | \n  | SLICE_B | --2--\u003e |         |        |         | --5--\u003e | SLICE_F |\n\nHow do you backtrack from e.g. D or F?\n\nFWIW, some alternatives I could think of:\n(a) Continue to import the legacy flow event attributes into the raw table + slice args and export from there. This would ensure we don\u0027t break anything for existing instrumentation, but we would be missing support for new-style flow events from TrackEvent.\n\n(b) Store the original bind_id (or v1 flow event \"id\") with each entry in the flow table and use that during export as ID. Again would only work well with legacy flow events.\n\n(c) Export only 1-to-1 flows (as v1 flow events) and rely on the bind-to-enclosing mechanism. In this case, the index of the row in the \"flow\" table becomes the ID of the flow. In the example above, slice C would have 3 flows: (id: 1, phase: f, bp: e), (id: 2, phase: f, bp: e), (id: 3, phase: s). This would probably work with all types of flow events (legacy v1+v2 as well as TrackEvent flows). But the JSON would likely grow a bit compared to what it is now.\n\n(d) Use a combination of (a) + (c) or (b) + (c) to keep JSON trace size small but still support all flow events.\n\nwdyt?",
+      "range": {
+        "startLine": 1325,
+        "startChar": 28,
+        "endLine": 1325,
+        "endChar": 50
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49f448f2_defcaa52",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -71,6 +111,40 @@
     },
     {
       "key": {
+        "uuid": "989f3abb_82237570",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T14:19:48Z",
+      "side": 1,
+      "message": "see code around here for how the different legacy_event IDs are handled",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2028c4_13b31f4d",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T14:19:48Z",
+      "side": 1,
+      "message": "should we also call MaybeParseFlowEvent here?",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa1dc5a_c9891b14",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -88,6 +162,29 @@
     },
     {
       "key": {
+        "uuid": "90928dbc_2de44c5f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T14:19:48Z",
+      "side": 1,
+      "message": "Hm, local IDs should in theory take into account the process ID (see above where we handle global/local/unscoped ID for async events). But I\u0027m not sure how this works for flows.\n\nAFAICT catapult doesn\u0027t seem to support id2 on flow events (global_id/local_id are set inside event.id2 in the json format). Yet we also seem to write some flow events with TRACE_ID_LOCAL, so not sure.\n\nMaybe considering them all to be globally scoped is fine, but we should add a comment here why we think that\u0027s ok.",
+      "range": {
+        "startLine": 624,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 43
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f50a6000_a66bc07b",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -99,6 +196,29 @@
       "writtenOn": "2020-08-03T14:14:22Z",
       "side": 1,
       "message": "I wonder if we made a\n\nflow_id GetV1FlowId() function.\n\nAnd made Begin, Step and End all return util::OkStatus() if it would be less cluttered to do.\n\n case \u0027s\u0027:  // TRACE_EVENT_PHASE_FLOW_BEGIN.\n    return context_-\u003eflow_tracker-\u003eBegin(track_id_, GetV1FlowId());\n ...",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d828a40d_7c157830",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T14:19:48Z",
+      "side": 1,
+      "message": "/*bind_enclosing_slice\u003d*/true",
+      "range": {
+        "startLine": 671,
+        "startChar": 56,
+        "endLine": 671,
+        "endChar": 60
+      },
       "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
