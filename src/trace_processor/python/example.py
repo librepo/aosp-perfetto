@@ -46,10 +46,11 @@ def main():
         addr=args.address, file_path=args.file, bin_path=args.binary)
 
   # Call functions on the loaded trace
-  res_it = tp.query('select * from slice limit 10')
-  for row in res_it:
-    print(row.name)
-  am_metrics = tp.metric(['android_mem'])
+  res = tp.query('select * from slice limit 10')
+  print(res.to_string())
+  # for index, row in res.iterrows():
+  #   print(row['name'])
+  # am_metrics = tp.metric(['android_mem'])
   tp.close()
 
 
