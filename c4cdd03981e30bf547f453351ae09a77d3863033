@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33013f71_7b73abb9",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-03T14:14:22Z",
+      "side": 1,
+      "message": "Did you ever see how long we spend in this function?\n\nMy suggestion would be to record a trace with a lot of flow events (toplevel.flow and input categories enabled). Than take a trace that is on the large size (200 MB or something). And export it to JSON with and without and see if this adds export significant time.\n\nIt would be pretty easy to add a caching of SliceId -\u003e rootSliceIdForFlow() if needed.",
+      "range": {
+        "startLine": 1300,
+        "startChar": 0,
+        "endLine": 1301,
+        "endChar": 56
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b83e6a_e74a95f4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-03T14:14:22Z",
+      "side": 1,
+      "message": "This default to \u0027in\u0027 not \u0027any\u0027 if both exist. And defaulting to \u0027in\u0027 makes sense, since we want to find the root (the first flow_out event) the flow_in slice will be one step closer to the root.",
+      "range": {
+        "startLine": 1323,
+        "startChar": 44,
+        "endLine": 1323,
+        "endChar": 47
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f448f2_defcaa52",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-03T14:14:22Z",
+      "side": 1,
+      "message": "nit: this is actually TRACE_EVENT_PHASE_.* here and below.\n\nThis is defined in chromium here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/webrtc/rtc_base/trace_event.h\nAnd perfetto here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/tracing/track_event_legacy.h;l\u003d86;drc\u003dd4e0aadfce0df20f5b006c952205e71e9cfe4dde",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 42
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa1dc5a_c9891b14",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-03T14:14:22Z",
+      "side": 1,
+      "message": "This is a oneof field (only one of these can be set). Could we make this a if else if?",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50a6000_a66bc07b",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-03T14:14:22Z",
+      "side": 1,
+      "message": "I wonder if we made a\n\nflow_id GetV1FlowId() function.\n\nAnd made Begin, Step and End all return util::OkStatus() if it would be less cluttered to do.\n\n case \u0027s\u0027:  // TRACE_EVENT_PHASE_FLOW_BEGIN.\n    return context_-\u003eflow_tracker-\u003eBegin(track_id_, GetV1FlowId());\n ...",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
