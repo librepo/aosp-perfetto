@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "7adafbd6_68a57438",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-03T14:28:56Z",
+      "side": 1,
+      "message": "But is it possible to have two slices that flows into another one? If i\u0027m not wrong, we can\u0027t have two Begin()s with the same bind_id -\u003e wich implicitly means that we can\u0027t consume multiple flows? Or am I wrong?\n\nFor details: \nstats::flow_duplicate_id\nsrc/trace_processor/importers/common/flow_tracker.cc:47",
+      "parentUuid": "7b3eb4a2_e6cb7798",
+      "range": {
+        "startLine": 1325,
+        "startChar": 28,
+        "endLine": 1325,
+        "endChar": 50
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49f448f2_defcaa52",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
