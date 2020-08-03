@@ -193,6 +193,10 @@ class FrontendApi {
     this.redraw();
   }
 
+  publishUpdateConfigsUI(_: {}) {
+    this.redraw();
+  }
+
   private redraw(): void {
     if (globals.state.route &&
         globals.state.route !== this.router.getRouteFromHash()) {
