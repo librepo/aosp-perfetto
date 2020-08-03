@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f0e42c5_9bfd9f34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-03T16:26:41Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "fe7693a01363ebb2a1b3d02e640f24de381be38f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd81fa30_fb8e3707",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -13,6 +36,23 @@
       "writtenOn": "2020-08-03T16:04:10Z",
       "side": 1,
       "message": "It\u0027s only something \"hacky\", just to see if the flow of the program is correct, and decide which path is the best to develop it",
+      "revId": "fe7693a01363ebb2a1b3d02e640f24de381be38f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a85181a2_18fd5980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-03T16:26:41Z",
+      "side": 1,
+      "message": "I\u0027m super excited for this feature!\n\nBefore jumping in I think it might be great to have a one-pager explaining how the UX and design will work. There are couple of specific issues I have noticed so far:\n\n- I\u0027m not sure we can store the currentIndex on state, as it\u0027s a property of\n- We should have a story for versioning of the configs, if we load a config saved in the old version of the UI in a new version of the UI (or the reverse) will run into a bunch of problems.\n",
       "revId": "fe7693a01363ebb2a1b3d02e640f24de381be38f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
