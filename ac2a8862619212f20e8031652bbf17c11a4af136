@@ -16,6 +16,46 @@
       "revId": "ac2a8862619212f20e8031652bbf17c11a4af136",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "478f601a_66cf66cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-03T15:13:51Z",
+      "side": 1,
+      "message": "Packages come, packages go :)\nThanks! LGTM with a comment.\n",
+      "revId": "ac2a8862619212f20e8031652bbf17c11a4af136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af15ede5_e6a05a40",
+        "filename": "ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-03T15:13:51Z",
+      "side": 1,
+      "message": "since you are here cna you remove this.\nI am pretty convinced that Nico added this intending to work on that but never got to that, so this should be unused.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "ac2a8862619212f20e8031652bbf17c11a4af136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
