@@ -1,0 +1,10 @@
+Bypass-Presubmit+1: Hector Dearman <hjd@google.com>
+Code-Review+2: Isabelle Taylor <taylori@google.com>
+Code-Review+2: Hector Dearman <hjd@google.com>
+Code-Review-1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Presubmit-Ready+1: Hector Dearman <hjd@google.com>
+Submitted-by: Hector Dearman <hjd@google.com>
+Submitted-at: Mon, 03 Aug 2020 14:09:56 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1382428
+Project: platform/external/perfetto
+Branch: refs/heads/master
