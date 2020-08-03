@@ -16,6 +16,24 @@
       "revId": "af2eeeae30603b3d2625226ccd9a5c56a1badb22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ec0124_bcb2b09d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-03T22:06:41Z",
+      "side": 1,
+      "message": "BTW, I did not open anything in Chrome, so both renderer processes should be launched for Gmail. The follow-up changes to get app\u0027s usage will filter out Chrome processes.",
+      "parentUuid": "433116c9_6221f6c3",
+      "revId": "af2eeeae30603b3d2625226ccd9a5c56a1badb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
