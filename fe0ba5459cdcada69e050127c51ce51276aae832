@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd2b3610_26a9369c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-08-03T19:11:39Z",
+      "side": 1,
+      "message": "Added some deduping to descriptor pool. PTAL! ",
+      "revId": "fe0ba5459cdcada69e050127c51ce51276aae832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
