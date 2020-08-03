@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5936c8af_60bea78d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-08-03T15:22:48Z",
+      "side": 1,
+      "message": "PTAL. I came across this because I was trying to pass the descriptors to the UI from trace processor, and I realized all the extension fields were repeated many times.",
+      "revId": "8d3e15e09a4db3415c2e6bec9dd4e6d2996638b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
