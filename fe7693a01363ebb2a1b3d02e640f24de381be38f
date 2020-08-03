@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd81fa30_fb8e3707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-03T16:04:10Z",
+      "side": 1,
+      "message": "It\u0027s only something \"hacky\", just to see if the flow of the program is correct, and decide which path is the best to develop it",
+      "revId": "fe7693a01363ebb2a1b3d02e640f24de381be38f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
