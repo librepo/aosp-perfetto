@@ -233,6 +233,30 @@
     },
     {
       "key": {
+        "uuid": "a7c6513e_b8ef3a13",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-03T14:34:04Z",
+      "side": 1,
+      "message": "\"id\" is only used for v1 flow events and not \"id2\", and you can\u0027t really find v1 flow events in chromium anymore. So I feel like in reality v1 flow event would be placed in unscoped_id.\n\nI\u0027m going to try adding in some TRACE_EVENT_FLOW_BEGIN events and recording a trace to see what the proto looks like.\n\nI\u0027ll try it with some using TRACE_ID_LOCAL if it supports it.",
+      "parentUuid": "90928dbc_2de44c5f",
+      "range": {
+        "startLine": 624,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 43
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f50a6000_a66bc07b",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
