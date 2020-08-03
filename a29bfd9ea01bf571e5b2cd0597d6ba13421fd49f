@@ -241,6 +241,30 @@
       "revId": "a29bfd9ea01bf571e5b2cd0597d6ba13421fd49f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cca1ee3_b5ddf150",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-03T15:00:53Z",
+      "side": 1,
+      "message": "removed sleep",
+      "parentUuid": "03fb1bbb_c0e9c8e4",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 44
+      },
+      "revId": "a29bfd9ea01bf571e5b2cd0597d6ba13421fd49f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
