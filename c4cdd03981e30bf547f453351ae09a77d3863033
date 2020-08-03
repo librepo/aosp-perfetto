@@ -136,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "e16fb487_0d9adeae",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T14:51:48Z",
+      "side": 1,
+      "message": "Maybe it\u0027s not possible with the same flow id/bind_id in catapult, but you can attach many flows with different IDs to the same event even in catapult (IIRC).\n\nIn trace processor\u0027s table model, they will just show up as multiple rows with the same slice ID in the in or out column. Since you don\u0027t have the original flow id / bind_id anymore, you have to deal with this somehow.\n\nI think the graph I drew is possible to exist in the trace processor and also in catapult / JSON (e.g. consider all the flows between the slices to have different event IDs in JSON). It\u0027s definitely also supported in the TrackEvent proto model (again with multiple flow IDs).",
+      "parentUuid": "c43d5ce9_5c686f55",
+      "range": {
+        "startLine": 1325,
+        "startChar": 28,
+        "endLine": 1325,
+        "endChar": 50
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49f448f2_defcaa52",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -245,6 +269,30 @@
       "side": 1,
       "message": "\"id\" is only used for v1 flow events and not \"id2\", and you can\u0027t really find v1 flow events in chromium anymore. So I feel like in reality v1 flow event would be placed in unscoped_id.\n\nI\u0027m going to try adding in some TRACE_EVENT_FLOW_BEGIN events and recording a trace to see what the proto looks like.\n\nI\u0027ll try it with some using TRACE_ID_LOCAL if it supports it.",
       "parentUuid": "90928dbc_2de44c5f",
+      "range": {
+        "startLine": 624,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 43
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd07371_0c5d9007",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T14:51:48Z",
+      "side": 1,
+      "message": "AFAICT v1 events still exist in chromium (TRACE_EVENT_FLOW_* macros), and it seems like some of these trace points use TRACE_ID_LOCAL. Example: https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/core/probe/core_probes.cc;l\u003d55?q\u003dtrace_event_flow_\n\nNot sure if they are already broken :P .. The way I read the old catapult code, it just looks at the id field (unscoped_id) and not id2 for v1 events..",
+      "parentUuid": "a7c6513e_b8ef3a13",
       "range": {
         "startLine": 624,
         "startChar": 4,
