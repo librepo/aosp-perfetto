@@ -16,6 +16,52 @@
       "revId": "6799b407d74df90bb20e1f3eb89af4addd3accfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b92f051_d5127292",
+        "filename": "ui/src/tracks/cpu_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-03T16:01:57Z",
+      "side": 1,
+      "message": "Thinking about this more, can this work? The data can\u0027t be sorted by both data.ends and data.starts so one of them will be out of order and then searchSegment won\u0027t work",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 76
+      },
+      "revId": "6799b407d74df90bb20e1f3eb89af4addd3accfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9a9b1e_e28babbd",
+        "filename": "ui/src/tracks/process_scheduling/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-03T16:01:57Z",
+      "side": 1,
+      "message": "I think there is some small bug with this, sometimes when I\u0027m scrolling the left to right a process summary slice disappears when it still should be on screen.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "6799b407d74df90bb20e1f3eb89af4addd3accfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
