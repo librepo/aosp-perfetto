@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f1c36ba_2fbbd7c9",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T06:46:38Z",
+      "side": 1,
+      "message": "nit: remove whitespace at end of line (also on line 32).\n\nIf you run \"git cl format\" before upload, these formatting problems should be resolved automatically. (\"git cl upload\" should also warn you about this..)",
+      "range": {
+        "startLine": 27,
+        "startChar": 69,
+        "endLine": 27,
+        "endChar": 70
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a60590b_9d96271b",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T06:46:38Z",
+      "side": 1,
+      "message": "// TODO(crbug.com/1098746): ...\n\nDo we actually need to add other metadata here? If not, can we remove the comment. If yes, should we add the fields now?",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c1be89_ab1893dc",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T06:46:38Z",
+      "side": 1,
+      "message": "nit: remove whitespace at end of line",
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9843811_e804e3c0",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T06:46:38Z",
+      "side": 1,
+      "message": "nit: remove additional empty line (one is enough)",
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46af8be8_f0488641",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T06:46:38Z",
+      "side": 1,
+      "message": "nit: remove unnecessary comment or make it:\n\n  // TODO(crbug.com/1098746): Add other metadata if needed for JSON exporting.\n\nI\u0027m not sure you need it though, so I think I\u0027d remove it.",
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96196f5e_0351b84d",
+        "filename": "protos/perfetto/trace/profiling/smaps.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T06:46:38Z",
+      "side": 1,
+      "message": "nit: remove unnecessary comment",
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2c8d9d_99a0a9e2",
+        "filename": "protos/perfetto/trace/profiling/smaps.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T06:46:38Z",
+      "side": 1,
+      "message": "let\u0027s remove these for now, we can add them later if needed",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 83
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43a385e_6c8edce3",
+        "filename": "protos/perfetto/trace/profiling/smaps.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-03T06:46:38Z",
+      "side": 1,
+      "message": "nit: remove or move it to line 32 and make it:\n\n  // TODO(crbug.com/1098746): Consider encoding this as incremental values.",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
