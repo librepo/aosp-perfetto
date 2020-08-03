@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "433116c9_6221f6c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-03T22:03:54Z",
+      "side": 1,
+      "message": "Hello Eric,\n\nCould you please take a look? I tested this on several gmail traces (the one in the example is 10 seconds long).\n\nbefore the change:\n\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"estimated_webview_app_power_usage\": [\n      {\n        \"app_name\": \"com.google.android.gm\",\n        \"webview_power_mas\": 30.874304\n      }\n    ]\n  }\n}\n\nafter the change:\n\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"estimated_webview_app_power_usage\": [\n      {\n        \"app_name\": \"com.android.chrome\",\n        \"webview_power_mas\": 0.287699\n      },\n      {\n        \"app_name\": \"com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1\",\n        \"webview_power_mas\": 204.356449\n      },\n      {\n        \"app_name\": \"com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2\",\n        \"webview_power_mas\": 129.955125\n      },\n      {\n        \"app_name\": \"com.google.android.gm\",\n        \"webview_power_mas\": 157.383680\n      }\n    ]\n  }\n}\n\nThanks!",
+      "revId": "af2eeeae30603b3d2625226ccd9a5c56a1badb22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

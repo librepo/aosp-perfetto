@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41e0188f_93e1d72d",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-03T22:03:54Z",
+      "side": 1,
+      "message": "Note: slices with \u0027android_webview,toplevel\u0027 category are filtered out since they shouldn\u0027t include Looper events (AFAICT):\n\nhttps://source.chromium.org/search?q\u003d%22android_webview,toplevel%22\u0026sq\u003d\u0026ss\u003dchromium",
+      "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
