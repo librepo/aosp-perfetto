@@ -106,6 +106,24 @@
       "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f51919_bd8ea6b7",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-04T20:35:01Z",
+      "side": 1,
+      "message": "Here are the names of events I got for \u0027category \u003d \u0027Java\u0027 and depth \u003d 0\u0027:\n\nCleanupReference.LazyHolder.handleMessage\nChildProcessConnection.ChildServiceConnection.onServiceConnected\nsendTouchEvent\n\nThe first one is logged by WebView and the remaining two are common code (ChildProcessConnection seems to be renderer-related so might not add anything to the browser usage, and sendTouchEvent is used in android_webview and components/embedder_support).\n\nLooking at traces from other apps and scenarios might show us some other events which would need to be filtered out.",
+      "parentUuid": "e4afe6e1_cef300d8",
+      "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
