@@ -34,6 +34,24 @@
       "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac6a7fca_f585cf79",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-04T07:31:28Z",
+      "side": 1,
+      "message": "Ah I see now that those Looper events I was looking at should have category \"toplevel\". Where do the looper events come from with \"android_webview\" category?\n\nBtw, should we also include regular Looper events (from toplevel) from renderer processes? Since there they most certainly do belong to webview? Or should we just disregard renderer process slices entirely and report the full process power use as webview\u0027s?",
+      "parentUuid": "22354a8d_67399f07",
+      "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
