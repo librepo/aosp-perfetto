@@ -70,6 +70,24 @@
       "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce563ca2_13df6c8a",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-04T18:55:27Z",
+      "side": 1,
+      "message": "Adding top-level Java slices gives us a bit more information: 149.839555 mAs (with the Java condition) vs 149.393080 mAs (without the Java condition) for the browser process (different, but similar 10 second example with \u0027Java\u0027 category enabled).\nThe total usage for all gmail\u0027s processes (including renderers) was 442.532190 mAs, and phone\u0027s total usage was 955.575007 mAs.",
+      "parentUuid": "2f160376_3716d26f",
+      "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
