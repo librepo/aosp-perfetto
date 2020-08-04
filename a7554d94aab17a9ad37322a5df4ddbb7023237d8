@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d7db93a5_99db7c6b",
+        "filename": "BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-04T12:14:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this is needed? Let\u0027s discuss offline.",
+      "range": {
+        "startLine": 3302,
+        "startChar": 12,
+        "endLine": 3302,
+        "endChar": 37
+      },
+      "revId": "a7554d94aab17a9ad37322a5df4ddbb7023237d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1470b6f7_fc22e2a4",
         "filename": "BUILD",
         "patchSetId": 3
@@ -13,6 +36,30 @@
       "writtenOn": "2020-08-04T09:43:10Z",
       "side": 1,
       "message": "Should these be plumbed via perfetto_cfg.bzl (https://source.corp.google.com/piper///depot/google3/third_party/perfetto/google/perfetto_cfg.bzl?q\u003dperfetto_cfg.bzl\u0026sq\u003dpackage:piper%20file:%2F%2Fdepot%2Fgoogle3%20-file:google3%2Fexperimental) so it\u0027s possible to make this work outside of g3?",
+      "range": {
+        "startLine": 3283,
+        "startChar": 0,
+        "endLine": 3304,
+        "endChar": 1
+      },
+      "revId": "a7554d94aab17a9ad37322a5df4ddbb7023237d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3cbf203_341dd8fb",
+        "filename": "BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-04T12:14:02Z",
+      "side": 1,
+      "message": "That may be a good idea to do yes. I thihnk that should be done in a separate change tho.",
+      "parentUuid": "1470b6f7_fc22e2a4",
       "range": {
         "startLine": 3283,
         "startChar": 0,
