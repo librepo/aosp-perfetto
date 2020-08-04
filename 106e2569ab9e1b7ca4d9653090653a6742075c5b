@@ -124,6 +124,24 @@
       "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58bb91e0_8df22552",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-04T23:11:48Z",
+      "side": 1,
+      "message": "I am planning to record some more traces from different apps and will make any necessary adjustments in a follow-up CL if it\u0027s OK.",
+      "parentUuid": "31f51919_bd8ea6b7",
+      "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
