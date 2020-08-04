@@ -16,6 +16,24 @@
       "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22354a8d_67399f07",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-04T07:18:00Z",
+      "side": 1,
+      "message": "Hm, but this does mean that you include Looper events in general in this calculation right?\n\nAFAIU the problem with this is that Chromium\u0027s instrumentation of the main thread Looper (in the browser/hosting app\u0027s process) doesn\u0027t distinguish between tasks running on the Looper that were posted by webview or by the hosting app. Likely it will be primarily the latter (hosting app tasks). So not sure if it makes sense to include these here in general?\n\n(I believe the category of the trace event doesn\u0027t really say anything in this case. For reference, the Looper instrumentation is implemented here: https://source.chromium.org/chromium/chromium/src/+/master:base/android/java/src/org/chromium/base/TraceEvent.java;l\u003d39)",
+      "parentUuid": "41e0188f_93e1d72d",
+      "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
