@@ -146,6 +146,53 @@
     },
     {
       "key": {
+        "uuid": "68e574b9_ef2f33c0",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-04T06:57:15Z",
+      "side": 1,
+      "message": "To follow up, please use the proto enum conventions, i.e.:\n\n  enum Units {\n    UNITS_UNSPECIFIED \u003d 0;\n    UNITS_BYTES \u003d 1;\n    UNITS_COUNT \u003d 2;\n  }",
+      "parentUuid": "b1f70d76_2e7bb9ee",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7241263_fe1e7d12",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-04T06:57:15Z",
+      "side": 1,
+      "message": "did we decide on using an enum or string here? +ssid?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86525119_6342e86a",
         "filename": "protos/perfetto/trace/memory_graph.proto",
         "patchSetId": 1
