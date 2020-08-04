@@ -88,6 +88,24 @@
       "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4afe6e1_cef300d8",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-04T20:10:24Z",
+      "side": 1,
+      "message": "Sounds good - I assume you checked that the additional events included are actually related to WebView work? 😊",
+      "parentUuid": "ce563ca2_13df6c8a",
+      "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
