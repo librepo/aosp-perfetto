@@ -52,6 +52,24 @@
       "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f160376_3716d26f",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-04T16:42:45Z",
+      "side": 1,
+      "message": "As far as I understand from reading the code, events logged from Java would have either \u0027Java\u0027 or \u0027toplevel\u0027 category:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:base/android/trace_event_binding.h\n\nSo it looks like \u0027android_webview\u0027 events would be logged from C++ and not have any Looper events. I will do some local testing to get more information.\n\nRegarding renderer processes: I agree that we could add the usage for the whole process to webview\u0027s usage. As far as I understand, the process descriptor does not change during the lifetime of the process, so it should accurately reflect which app this renderer process was launched for.",
+      "parentUuid": "ac6a7fca_f585cf79",
+      "revId": "106e2569ab9e1b7ca4d9653090653a6742075c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
