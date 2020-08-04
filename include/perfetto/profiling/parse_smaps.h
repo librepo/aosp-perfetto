@@ -36,6 +36,8 @@ struct SmapsEntry {
   int64_t size_kb = -1;
   int64_t private_dirty_kb = -1;
   int64_t swap_kb = -1;
+  int64_t range_start = -1;
+  int64_t range_end = -1;
   std::string pathname;
 };
 
@@ -107,6 +109,17 @@ static bool ParseSmapsLine(char* line,
     const char* last_token_begin = FindNthToken(line, 5u, size);
     if (last_token_begin)
       state->current_entry.pathname.assign(last_token_begin);
+
+    char* endptr = nullptr;
+    auto range_start = static_cast<int64_t>(strtoll(line, &endptr, 16));
+    if (*endptr != '-')
+      return false;
+    auto range_end = static_cast<int64_t>(strtoll(endptr + 1, &endptr, 16));
+    if (*endptr != ' ')
+      return false;
+    state->current_entry.range_start = range_start;
+    state->current_entry.range_end = range_end;
+
     state->parsed_header = true;
     return true;
   }

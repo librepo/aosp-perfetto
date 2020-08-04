@@ -28,7 +28,8 @@ namespace profiling {
 bool operator==(const SmapsEntry& a, const SmapsEntry& b);
 bool operator==(const SmapsEntry& a, const SmapsEntry& b) {
   return a.pathname == b.pathname && a.size_kb == b.size_kb &&
-         a.private_dirty_kb == b.private_dirty_kb && a.swap_kb == b.swap_kb;
+         a.private_dirty_kb == b.private_dirty_kb && a.swap_kb == b.swap_kb &&
+         a.range_start == b.range_start && a.range_end == b.range_end;
 }
 
 namespace {
@@ -48,16 +49,22 @@ TEST(ParseSmapsTest, Smoke) {
   cat1.size_kb = 8;
   cat1.private_dirty_kb = 0;
   cat1.swap_kb = 0;
+  cat1.range_start = 0x5614e178c000;
+  cat1.range_end = 0x5614e178e000;
   SmapsEntry cat2;
   cat2.pathname = "/bin/cat";
   cat2.size_kb = 8;
   cat2.private_dirty_kb = 0;
   cat2.swap_kb = 0;
+  cat2.range_start = 0x5614e1793000;
+  cat2.range_end = 0x5614e1795000;
   SmapsEntry heap;
   heap.pathname = "[heap stuff]";
   heap.size_kb = 132;
   heap.private_dirty_kb = 8;
   heap.swap_kb = 4;
+  heap.range_start = 0x5614e184c000;
+  heap.range_end = 0x5614e186d000;
   EXPECT_THAT(entries, ElementsAre(cat1, cat2, heap));
 }
 
@@ -75,16 +82,22 @@ TEST(ParseSmapsTest, SmokeNoEol) {
   cat1.size_kb = 8;
   cat1.private_dirty_kb = 0;
   cat1.swap_kb = 0;
+  cat1.range_start = 0x5614e178c000;
+  cat1.range_end = 0x5614e178e000;
   SmapsEntry cat2;
   cat2.pathname = "/bin/cat";
   cat2.size_kb = 8;
   cat2.private_dirty_kb = 0;
   cat2.swap_kb = 0;
+  cat2.range_start = 0x5614e1793000;
+  cat2.range_end = 0x5614e1795000;
   SmapsEntry heap;
   heap.pathname = "[heap stuff]";
   heap.size_kb = 132;
   heap.private_dirty_kb = 8;
   heap.swap_kb = 4;
+  heap.range_start = 0x5614e184c000;
+  heap.range_end = 0x5614e186d000;
   EXPECT_THAT(entries, ElementsAre(cat1, cat2, heap));
 }
 
