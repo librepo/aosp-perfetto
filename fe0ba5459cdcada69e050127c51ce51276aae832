@@ -16,6 +16,46 @@
       "revId": "fe0ba5459cdcada69e050127c51ce51276aae832",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01dad914_a7239603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-04T12:21:11Z",
+      "side": 1,
+      "message": "Overall looks good. Just one small nit.",
+      "revId": "fe0ba5459cdcada69e050127c51ce51276aae832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "895b5284_c762dfa7",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-04T12:21:11Z",
+      "side": 1,
+      "message": "nit: generally if there\u0027s an early return or continue, we don\u0027t keep the else branch to reduce the amount of indentation.",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "fe0ba5459cdcada69e050127c51ce51276aae832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
