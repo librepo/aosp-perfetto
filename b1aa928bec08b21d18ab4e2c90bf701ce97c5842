@@ -33,6 +33,23 @@
       "revId": "b1aa928bec08b21d18ab4e2c90bf701ce97c5842",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e3b7e5b_b3f373f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-04T12:23:40Z",
+      "side": 1,
+      "message": "Checked with a trace from fmayer, mapping seems right.",
+      "revId": "b1aa928bec08b21d18ab4e2c90bf701ce97c5842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
