@@ -56,7 +56,7 @@ class TempFile {
 
 class TempDir {
  public:
-  static TempDir Create();
+  static TempDir Create(bool autoremove = true);
 
   TempDir(TempDir&&) noexcept;
   TempDir& operator=(TempDir&&);
@@ -70,6 +70,7 @@ class TempDir {
   TempDir& operator=(const TempDir&) = delete;
 
   std::string path_;
+  bool autoremove_;
 };
 
 }  // namespace base

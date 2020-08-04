@@ -19,9 +19,10 @@
 
 #include "perfetto/base/build_config.h"
 
-// This is a #if as opposite to a GN condition, because GN conditions aren't propagated when
-// translating to Bazel or other build systems, as they get resolved at translation time. Without
-// this, the Bazel build breaks on Windows.
+// This is a #if as opposite to a GN condition, because GN conditions aren't
+// propagated when translating to Bazel or other build systems, as they get
+// resolved at translation time. Without this, the Bazel build breaks on
+// Windows.
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
@@ -116,7 +117,8 @@ class Subprocess {
   enum OutputMode {
     kInherit = 0,  // Inherit's the caller process stdout/stderr.
     kDevNull,      // dup() onto /dev/null
-    kBuffer        // dup() onto a pipe and move it into the output() buffer.
+    kBuffer,       // dup() onto a pipe and move it into the output() buffer.
+    kFd,           // dup() onto the passed args.fd.
   };
 
   // Input arguments for configuring the subprocess behavior.
@@ -153,13 +155,27 @@ class Subprocess {
     OutputMode stdout_mode = kInherit;
     OutputMode stderr_mode = kInherit;
 
+    base::ScopedFile out_fd;
+
     // Returns " ".join(exec_cmd), quoting arguments.
     std::string GetCmdString() const;
   };
 
+  struct ResourceUsage {
+    uint32_t cpu_utime_ms = 0;
+    uint32_t cpu_stime_ms = 0;
+    uint32_t max_rss_kb = 0;
+    uint32_t min_page_faults = 0;
+    uint32_t maj_page_faults = 0;
+    uint32_t vol_ctx_switch = 0;
+    uint32_t invol_ctx_switch = 0;
+
+    uint32_t cpu_time_ms() const { return cpu_utime_ms + cpu_stime_ms; }
+  };
+
   explicit Subprocess(std::initializer_list<std::string> exec_cmd = {});
   Subprocess(Subprocess&&) noexcept;
-  Subprocess& operator=(Subprocess&&);
+  Subprocess& operator=(Subprocess&&) = delete;
   ~Subprocess();  // It will KillAndWaitForTermination() if still alive.
 
   // Starts the subprocess but doesn't wait for its termination. The caller
@@ -183,8 +199,8 @@ class Subprocess {
 
   Status Poll();
 
-  // Sends a SIGKILL and wait to see the process termination.
-  void KillAndWaitForTermination();
+  // Sends a signal (SIGKILL if not specified) and wait for process termination.
+  void KillAndWaitForTermination(int sig_num = 0);
 
   PlatformProcessId pid() const { return pid_; }
   Status status() const { return status_; }
@@ -193,6 +209,7 @@ class Subprocess {
   // This contains both stdout and stderr (if the corresponding _mode ==
   // kBuffer). It's non-const so the caller can std::move() it.
   std::string& output() { return output_; }
+  const ResourceUsage& rusage() const { return *rusage_; }
 
   Args args;
 
@@ -214,6 +231,7 @@ class Subprocess {
   int returncode_ = -1;
   std::string output_;  // Stdin+stderr. Only when kBuffer.
   std::thread waitpid_thread_;
+  std::unique_ptr<ResourceUsage> rusage_;
 };
 
 }  // namespace base
