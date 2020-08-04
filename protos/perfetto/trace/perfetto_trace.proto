@@ -6509,6 +6509,9 @@ message HeapGraphType {
   // Size of objects of this type.
   optional uint64 object_size = 4;
   optional uint64 superclass_id = 5;
+  // Indices for InternedData.field_names for the name of the field referring
+  // to the object.
+  repeated uint64 reference_field_id = 6 [packed = true];
 }
 
 message HeapGraphObject {
@@ -6521,7 +6524,9 @@ message HeapGraphObject {
   optional uint64 self_size = 3;
 
   // Indices for InternedData.field_names for the name of the field referring
-  // to the object.
+  // to the object. For Android S+ and for instances of normal classes (e.g.
+  // not instances of java.lang.Class or arrays), this is instead set in the
+  // corresponding HeapGraphType, and this is left empty.
   repeated uint64 reference_field_id = 4 [packed = true];
 
   // Ids of the Object that is referred to.
