@@ -79,8 +79,9 @@ TempFile::TempFile(TempFile&&) noexcept = default;
 TempFile& TempFile::operator=(TempFile&&) = default;
 
 // static
-TempDir TempDir::Create() {
+TempDir TempDir::Create(bool autoremove) {
   TempDir temp_dir;
+  temp_dir.autoremove_ = autoremove;
   temp_dir.path_.assign(kSysTmpPath);
   temp_dir.path_.append("/perfetto-XXXXXXXX");
   PERFETTO_CHECK(mkdtemp(&temp_dir.path_[0]));
@@ -90,7 +91,8 @@ TempDir TempDir::Create() {
 TempDir::TempDir() = default;
 
 TempDir::~TempDir() {
-  PERFETTO_CHECK(rmdir(path_.c_str()) == 0);
+  if (autoremove_)
+    PERFETTO_CHECK(rmdir(path_.c_str()) == 0);
 }
 
 }  // namespace base
