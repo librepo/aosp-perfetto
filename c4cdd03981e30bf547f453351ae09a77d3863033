@@ -408,6 +408,24 @@
     },
     {
       "key": {
+        "uuid": "d0e27962_9db7d4d2",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-05T14:01:50Z",
+      "side": 1,
+      "message": "I think leave it without, we\u0027ll need to add support for the new version of flows so we can have flows with async tracks, but not for v2 flows.",
+      "parentUuid": "934ab8e2_6d4a8bcf",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa1dc5a_c9891b14",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
