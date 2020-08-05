@@ -86,8 +86,8 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
 void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   connected_ = false;
-  // TODO: handle more graceful.
-  PERFETTO_ELOG("Cannot connect to traced. Is it running?");
+  // TODO: handle more gracefully.
+  PERFETTO_ELOG("UNIX socket connection to traced lost");
 }
 
 void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
