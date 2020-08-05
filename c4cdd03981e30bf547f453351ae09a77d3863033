@@ -555,6 +555,24 @@
     },
     {
       "key": {
+        "uuid": "c0b8aad5_3a52d45e",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-05T10:13:43Z",
+      "side": 1,
+      "message": "Returned errors are handled here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;l\u003d1414\n\nThey cause a log and an error stat increment.\n\nIt would be fine returning a util::Status form FlowTracker::Begin, I think. It\u0027s up to the caller how to handle it (and any errors). In this case, returning it from Import() would be fine, I think. But (as I mentioned in the other comment), you\u0027ll also want to call ParseLegacyEventAsRawEvent() for these events somewhere 😊",
+      "parentUuid": "d76f9744_8d811a86",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d828a40d_7c157830",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
