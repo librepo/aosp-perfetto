@@ -69,6 +69,24 @@
       "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae1bd37_215c5711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1734075
+      },
+      "writtenOn": "2020-08-05T11:40:42Z",
+      "side": 1,
+      "message": "Okay I see. The problem that remains for us is that perfetto is statically linked for CTS, so any change applied on our side would not affect the CTS tests and they would still fail.\nI guess we could work around this by silently dropping the sealing requests on kernel side, not sure though if this would have other negative side effects.",
+      "parentUuid": "b0de5519_fd38f9b6",
+      "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
