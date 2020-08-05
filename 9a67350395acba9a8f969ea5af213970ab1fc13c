@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa8c1728_8e90c5b7",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-05T14:14:25Z",
+      "side": 1,
+      "message": "Don\u0027t mind. I\u0027d say we\u0027re pretty sure that catapult would ignore it currently, so not importing it into raw is probably fine (I\u0027d say ~90% risk free :P). But so would be importing and exporting it (99% risk free :P). Your choice 😊",
+      "parentUuid": "3b824b5c_a60e7bf1",
+      "revId": "9a67350395acba9a8f969ea5af213970ab1fc13c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8971d1b_ab96d759",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 10
