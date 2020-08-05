@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28c224af_4812e29d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-05T12:12:07Z",
+      "side": 1,
+      "message": "I\u0027m happy if Stephen is 😊",
+      "revId": "70fd547a345b2a75f85e21d451afc59603485bb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f87c1ec_dc3d0a4e",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-05T12:12:07Z",
+      "side": 1,
+      "message": "nit: TODO",
+      "range": {
+        "startLine": 623,
+        "startChar": 7,
+        "endLine": 623,
+        "endChar": 11
+      },
+      "revId": "70fd547a345b2a75f85e21d451afc59603485bb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1beae69_f8b73dc3",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-05T12:12:07Z",
+      "side": 1,
+      "message": "nit: return the result of this\n\n(and maybe add a TODO to remove this once the JSON export is switched over to the flow table)",
+      "range": {
+        "startLine": 651,
+        "startChar": 4,
+        "endLine": 651,
+        "endChar": 30
+      },
+      "revId": "70fd547a345b2a75f85e21d451afc59603485bb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
