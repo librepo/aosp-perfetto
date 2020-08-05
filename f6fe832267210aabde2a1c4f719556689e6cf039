@@ -19,6 +19,92 @@
     },
     {
       "key": {
+        "uuid": "13223c9c_b0d526de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-05T11:12:03Z",
+      "side": 1,
+      "message": "Very neat!",
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "511a5049_cf3e3c91",
+        "filename": "include/perfetto/ext/base/temp_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-05T11:12:03Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d5a966_71a343cc",
+        "filename": "protos/perfetto/config/stress_test_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-05T11:12:03Z",
+      "side": 1,
+      "message": "nit: We also sleep once per nesting level. Maybe that should be only for the top one?",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d78c230_89150c59",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-05T11:12:03Z",
+      "side": 1,
+      "message": "STDERR",
+      "range": {
+        "startLine": 128,
+        "startChar": 28,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74de326e_1999e61a",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 9
@@ -35,6 +121,29 @@
         "startChar": 0,
         "endLine": 188,
         "endChar": 61
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f417eae_424d4350",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-05T11:12:03Z",
+      "side": 1,
+      "message": "Accidental?",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 3
       },
       "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -88,6 +197,29 @@
     },
     {
       "key": {
+        "uuid": "4541fed5_7a3e1954",
+        "filename": "test/stress_test/stress_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-05T11:12:03Z",
+      "side": 1,
+      "message": "As a future improvement it\u0027d be cool to get an ftrace log of the benchmark too (via traced_probes).",
+      "range": {
+        "startLine": 153,
+        "startChar": 39,
+        "endLine": 153,
+        "endChar": 45
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "049e300d_278152f6",
         "filename": "test/stress_test/stress_test.cc",
         "patchSetId": 9
@@ -127,6 +259,29 @@
         "startChar": 25,
         "endLine": 173,
         "endChar": 51
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "319d8078_595e9408",
+        "filename": "test/stress_test/stress_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-05T11:12:03Z",
+      "side": 1,
+      "message": "Should we verify the tracing service stats too?",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 11
       },
       "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
