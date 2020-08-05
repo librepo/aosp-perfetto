@@ -478,6 +478,30 @@
     },
     {
       "key": {
+        "uuid": "52365279_ee1227a2",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-05T10:05:13Z",
+      "side": 1,
+      "message": "I compiled an example chromium and verified that they are broken. catapult does not know how to connect those flows when they use TRACE_ID_LOCAL or TRACE_ID_GLOBAL.\n\nI think we should just leave a comment that this isn\u0027t supported by us or catapult for v1 flow events to provide ids like that, but that support could be added if needed.",
+      "parentUuid": "cdd07371_0c5d9007",
+      "range": {
+        "startLine": 624,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 43
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f50a6000_a66bc07b",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -507,6 +531,24 @@
       "side": 1,
       "message": "we could do that, but then the switch statement will be a bit ugly, and if we will want to handle local/global id\u0027s differently, we will probably add more logic to the existing functions, also we probably will need to add some stats increments (?)\n\nAnd wouldn\u0027t it be odd to add util::OkStatus() in trackers, because as I see there is no other function that returns that in trackers",
       "parentUuid": "f50a6000_a66bc07b",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76f9744_8d811a86",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-05T10:05:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow that.\n\nAll the local/global ids logic would be wrapped up in GetV1FlowId() so wouldn\u0027t mess up the switch statement, and the return is a single direct call to flow tracker.\n\nAnd honestly there are error conditions for Begin/Step/End() since we increment errors inside those functions silently. I don\u0027t know if they should be reported as \"ParseTrackEvent errors\" as they would be after returning form this Import call, but I think its not unreasonable for the function to return a status (it doesn\u0027t always unconditionally succeed).\n\nEric what is the threshold that TraceProcessor wants for this Import() method to return an error? Its non-fatal and continues parsing others, so if anything is invalid should we return an error so that the parse errors get incremented?\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;l\u003d1413;drc\u003d8d3351f2b93dc4fef60b794c47ec22ebf54f3e8b",
+      "parentUuid": "42f472b5_b798ae83",
       "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
