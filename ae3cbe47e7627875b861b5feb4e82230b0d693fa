@@ -123,6 +123,24 @@
       "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231d7760_8d5e12b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-05T12:53:16Z",
+      "side": 1,
+      "message": "Ahhh I see, makes sense, thanks for the explanation.\nYeah it\u0027s very unfortunate.\nI think a this point eitehr you emulate the full memfd surface (by pretending seals are there) or just let it fall back on /datA/local/tmp.\nCan\u0027tt hink of another option",
+      "parentUuid": "74e9595e_4c864314",
+      "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
