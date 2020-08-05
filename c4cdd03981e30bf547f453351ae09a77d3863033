@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c6978d9a_011ee4d1",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "Moved to another CL",
+      "parentUuid": "6fef3a10_478af442",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33013f71_7b73abb9",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "489499ee_d1835e6b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "Moved to another CL",
+      "parentUuid": "33013f71_7b73abb9",
+      "range": {
+        "startLine": 1300,
+        "startChar": 0,
+        "endLine": 1301,
+        "endChar": 56
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15b83e6a_e74a95f4",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
@@ -79,6 +121,30 @@
       "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc203d53_48bbd27a",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "Moved to another CL",
+      "parentUuid": "15b83e6a_e74a95f4",
+      "range": {
+        "startLine": 1323,
+        "startChar": 44,
+        "endLine": 1323,
+        "endChar": 47
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +267,30 @@
     },
     {
       "key": {
+        "uuid": "771f8213_d67e361b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "Moved to another CL",
+      "parentUuid": "d1fe7c8c_de91c19a",
+      "range": {
+        "startLine": 1325,
+        "startChar": 28,
+        "endLine": 1325,
+        "endChar": 50
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49f448f2_defcaa52",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -221,6 +311,30 @@
       "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49c0799_418bdb9c",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49f448f2_defcaa52",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 42
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +386,24 @@
       "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14253972_f7f4ffbc",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa1dc5a_c9891b14",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -363,6 +495,24 @@
     },
     {
       "key": {
+        "uuid": "42f472b5_b798ae83",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "we could do that, but then the switch statement will be a bit ugly, and if we will want to handle local/global id\u0027s differently, we will probably add more logic to the existing functions, also we probably will need to add some stats increments (?)\n\nAnd wouldn\u0027t it be odd to add util::OkStatus() in trackers, because as I see there is no other function that returns that in trackers",
+      "parentUuid": "f50a6000_a66bc07b",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d828a40d_7c157830",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -383,6 +533,30 @@
       "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d06f81_9d0f67ed",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d828a40d_7c157830",
+      "range": {
+        "startLine": 671,
+        "startChar": 56,
+        "endLine": 671,
+        "endChar": 60
+      },
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

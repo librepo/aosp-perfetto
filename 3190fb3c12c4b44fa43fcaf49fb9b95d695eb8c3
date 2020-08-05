@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b538e27f_0343fdb2",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T09:27:45Z",
+      "side": 1,
+      "message": "Moved to another CL",
+      "parentUuid": "cb5f9cb4_25df09a5",
+      "range": {
+        "startLine": 1300,
+        "startChar": 0,
+        "endLine": 1301,
+        "endChar": 56
+      },
+      "revId": "3190fb3c12c4b44fa43fcaf49fb9b95d695eb8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5624d7e5_5dfee2ea",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
