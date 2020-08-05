@@ -390,6 +390,24 @@
     },
     {
       "key": {
+        "uuid": "934ab8e2_6d4a8bcf",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T12:16:27Z",
+      "side": 1,
+      "message": "I forget what we decided. Leave it without MaybeParseFlowEvent for now?",
+      "parentUuid": "1f2028c4_13b31f4d",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa1dc5a_c9891b14",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 3
@@ -612,6 +630,24 @@
       "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0776f062_086b7d39",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-05T12:16:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0b8aad5_3a52d45e",
+      "revId": "c4cdd03981e30bf547f453351ae09a77d3863033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
