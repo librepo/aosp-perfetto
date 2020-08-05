@@ -87,6 +87,24 @@
       "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2abcca2f_84f1d9a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-05T12:01:58Z",
+      "side": 1,
+      "message": "Wait I am confused. THe perfetot services are NOT linked in the CTS. The memfd call is made by the service (part of /system) which sends back the file descriptor to the test code.\nMaybe I am missing something but can you point me to the call path where the CTS binary calls memfd_Create? (maybe it\u0027s linked just because it\u0027s in base but it should never be called by the CTS).",
+      "parentUuid": "cae1bd37_215c5711",
+      "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
