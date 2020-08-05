@@ -51,6 +51,24 @@
       "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0de5519_fd38f9b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-05T11:34:13Z",
+      "side": 1,
+      "message": "Ah I forgot about that.\nAt this point the best thing to do for the upstream code is to not keep not supporting memfd for kernels \u003c3.17. Unfortunately I am not sure how we can deal with everything here upstream.\n\nGiven this, my best suggesiton is that you do this memfd fallback only in your own branch (not in AOSP) and going forward you maintain some patches on top where you override that memfd-create (or just up-rev your kernel in future).\n\nUnfortunately I don\u0027t think  there is a viable way forward where we can not call memfd_create in \u003c3.16 but at the same time call it on your specific kernel version.",
+      "parentUuid": "01fadd1d_9b0b9087",
+      "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
