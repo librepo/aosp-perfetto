@@ -105,6 +105,24 @@
       "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e9595e_4c864314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1734075
+      },
+      "writtenOn": "2020-08-05T12:50:57Z",
+      "side": 1,
+      "message": "Yeah sorry my comment was unclear. So posix_shared_memory.cc is used in the perfetto and perfetto_unittests binaries, and the static library perfetto_src_tracing_ipc. The latter one is linked into CtsPerfettoTestCases and CtsPerfettoProducerApp. The producer links it via the shared library libperfettocts_jni actually. If I understand correctly, the shared memory calls from CTS producer side happen in producer_ipc_client_impl.cc (maybe also other places), which is again part of the static perfetto_src_tracing_ipc - and the code ends up in both perfetto and the CTS apps.",
+      "parentUuid": "2abcca2f_84f1d9a3",
+      "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
