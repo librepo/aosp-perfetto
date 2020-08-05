@@ -221,6 +221,9 @@ function main() {
   const extensionLocalChannel = new MessageChannel();
   const errorReportingChannel = new MessageChannel();
 
+  gtag('js', new Date());
+  gtag('config', 'UA-137828855-1', {'anonymize_ip': true});
+
   errorReportingChannel.port2.onmessage = (e) =>
       maybeShowErrorDialog(`${e.data}`);
 
