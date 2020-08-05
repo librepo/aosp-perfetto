@@ -29,6 +29,7 @@ import {
   RecordingTarget
 } from '../common/state';
 import {MAX_TIME, RecordMode} from '../common/state';
+import {RecordConfig} from '../common/state';
 import {AdbOverWebUsb} from '../controller/adb';
 
 import {globals} from './globals';
@@ -834,6 +835,158 @@ function Instructions(cssClass: string) {
       recordingLog());
 }
 
+interface Config {
+  title: string;
+  data: RecordConfig;
+}
+
+interface Configs {
+  configs: Config[];
+}
+
+let indexConfigToUse = -1;
+let titleConfig = '';
+
+function getLocalConfig() {
+  // window.localStorage.removeItem('configs');
+
+  const configLocalStorage = window.localStorage.getItem('configs');
+  if (configLocalStorage) {
+    const configs: Configs = JSON.parse(configLocalStorage);
+
+    if (configs.configs.length === 0) {
+      return [];
+    }
+
+    // display all the configurations saved
+    return configs.configs.map((item, idx) => {
+      return m(
+          'div',
+          {
+            style: {
+              // height: "100%",
+              width: '100%',
+              margin: '10px'
+            },
+          },
+          [
+            m('button',
+              {
+                style: {
+                  background: idx === indexConfigToUse ? 'green' : null,
+                  height: '100%',
+                  width: '80%',
+                },
+                onclick: () => {
+                  indexConfigToUse = idx;
+                  loadConfig(item.data);
+                }
+              },
+              item.title),
+            m('button',
+              {
+                style: {margin: '10px', background: 'red'},
+                onclick: () => {
+                  deleteConfigByIndex(configs, idx);
+                }
+              },
+              'delete'),
+            // m('button', {
+            //   style: {margin: "10px"},
+            //   onclick: () => {
+            //     // renameConfigByIndex(configs, idx);
+            //   }
+            // }, "rename")
+          ]);
+    });
+  } else {
+    const configs: Configs = {configs: []};
+    window.localStorage.setItem('configs', JSON.stringify(configs));
+  }
+  return [];
+}
+
+function loadConfig(config: RecordConfig) {
+  // remove the keys that are not in both globals.state.recordConfig and config
+  const newConfig: RecordConfig = config;
+  const missingKeys: string[] = [];
+  Object.entries(config).forEach(([key, _]) => {
+    if (globals.state.recordConfig[key] === undefined) {
+      missingKeys.push(key);
+      delete newConfig[key];
+    }
+  });
+
+  if (missingKeys.length > 0) {
+    console.log(
+        'When importing the config some keys where missing.\n \
+        Missing key from config:',
+        missingKeys.join(' '));
+  }
+
+  globals.dispatch(Actions.setRecordConfig({config: newConfig}));
+}
+
+function deleteConfigByIndex(configs: Configs, idx: number) {
+  configs.configs.splice(idx, 1);
+  window.localStorage.setItem('configs', JSON.stringify(configs));
+
+  if (idx === indexConfigToUse) {
+    indexConfigToUse = -1;
+  } else if (idx < indexConfigToUse) {
+    indexConfigToUse--;
+  }
+
+  globals.rafScheduler.scheduleFullRedraw();
+}
+
+function saveCurrentConfig() {
+  const configLocalStorage = window.localStorage.getItem('configs');
+  let configs: Configs;
+  if (configLocalStorage) {
+    configs = JSON.parse(configLocalStorage);
+  } else {
+    configs = {configs: []};
+  }
+
+  const config: Config = {
+    title: titleConfig.length === 0 ? new Date().toJSON() : titleConfig,
+    data: globals.state.recordConfig
+  };
+
+  configs.configs.push(config);
+  window.localStorage.setItem('configs', JSON.stringify(configs));
+
+  titleConfig = '';
+
+  globals.rafScheduler.scheduleFullRedraw();
+}
+
+function Configurations(cssClass: string) {
+  return m(
+      `.record-section${cssClass}`,
+      m('header', 'Save and Load configurations'),
+      m('.buttons',
+        [
+          m('input', {
+            value: titleConfig,
+            placeholder: 'Title for config',
+            oninput() {
+              titleConfig = this.value;
+            }
+          }),
+          m('button',
+            {
+              style: {margin: '10px'},
+              onclick: () => {
+                saveCurrentConfig();
+              }
+            },
+            'Save current config')
+        ]),
+      getLocalConfig());
+}
+
 function BufferUsageProgressBar() {
   if (!globals.state.recordingInProgress) return [];
 
@@ -1147,7 +1300,12 @@ function recordMenu(routePage: string) {
           m(`li${routePage === 'instructions' ? '.active' : ''}`,
             m('i.material-icons.rec', 'fiber_manual_record'),
             m('.title', 'Instructions'),
-            m('.sub', 'Generate config and instructions')))),
+            m('.sub', 'Generate config and instructions'))),
+        m('a[href="#!/record?p=config"]',
+          m(`li${routePage === 'config' ? '.active' : ''}`,
+            m('i.material-icons', 'tune'),
+            m('.title', 'Save/Load Config'),
+            m('.sub', 'Save and Load local configurations')))),
       m('header', 'Probes'),
       m('ul', isChromeTarget(target) ? [chromeProbe] : [
         m('a[href="#!/record?p=cpu"]',
@@ -1190,6 +1348,7 @@ export const RecordPage = createPage({
     const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
       buffers: RecSettings,
       instructions: Instructions,
+      config: Configurations,
       cpu: CpuSettings,
       gpu: GpuSettings,
       power: PowerSettings,
