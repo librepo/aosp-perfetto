@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59576d0f_5c5c0069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-08-05T19:46:07Z",
+      "side": 1,
+      "message": "Lalit, PTAL. I decided to remove the chrome metric with the same name from perfetto (clashing with this [1]) until we figure out a better solution for loading protos at runtime that can shadow preloaded protos. I realized this was already emitting errors from the libprotobuf descriptorpool in the chromium tbmv3 runner, but the errors were non-fatal so telemetry was hiding them. \n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:tools/perf/core/tbmv3/metrics/console_error_metric.proto",
+      "revId": "a71cd305993cbe18dc798a2357c36c682788c2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
