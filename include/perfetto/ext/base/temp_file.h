@@ -24,6 +24,8 @@
 namespace perfetto {
 namespace base {
 
+std::string GetSysTempDir();
+
 class TempFile {
  public:
   static TempFile CreateUnlinked();
@@ -70,6 +72,7 @@ class TempDir {
   TempDir& operator=(const TempDir&) = delete;
 
   std::string path_;
+  bool autoremove_;
 };
 
 }  // namespace base
