@@ -24,6 +24,7 @@
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
+#include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/json/json_utils.h"
@@ -164,6 +165,12 @@ class TrackEventParser::EventImporter {
         return ParseThreadEndEvent();
       case 'X':  // TRACE_EVENT_PHASE_COMPLETE.
         return ParseThreadCompleteEvent();
+      case 's':  // TRACE_EVENT_PHASE_FLOW_BEGIN.
+        return ParseFlowBeginEventV1();
+      case 't':  // TRACE_EVENT_PHASE_FLOW_STEP.
+        return ParseFlowStepEventV1();
+      case 'f':  // TRACE_EVENT_PHASE_FLOW_END.
+        return ParseFlowEndEventV1();
       case 'i':
       case 'I':  // TRACE_EVENT_PHASE_INSTANT.
         return ParseThreadInstantEvent();
@@ -558,6 +565,7 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           kPendingThreadDuration, event_data_->thread_instruction_count,
           kPendingThreadInstructionDelta);
+      MaybeParseFlowEvent();
     }
 
     return util::OkStatus();
@@ -603,9 +611,69 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           thread_duration_ns, event_data_->thread_instruction_count,
           legacy_event_.thread_instruction_delta());
+      MaybeParseFlowEvent();
     }
 
     return util::OkStatus();
+  }
+
+  uint64_t GetLegacyEventId() {
+    if (legacy_event_.has_unscoped_id())
+      return legacy_event_.unscoped_id();
+    else if (legacy_event_.has_global_id())
+      return legacy_event_.global_id();
+    else if (legacy_event_.has_local_id())
+      return legacy_event_.local_id();
+    // todo (andrewbb): should we add some sort of handlig here? or 0 is ok?
+    return 0;
+  }
+
+  util::Status ParseFlowBeginEventV1() {
+    FlowId flow_id = context_->flow_tracker->GetFlowIdForV1Event(
+        GetLegacyEventId(), category_id_, name_id_);
+    context_->flow_tracker->Begin(track_id_, flow_id);
+    return util::OkStatus();
+  }
+
+  util::Status ParseFlowStepEventV1() {
+    FlowId flow_id = context_->flow_tracker->GetFlowIdForV1Event(
+        GetLegacyEventId(), category_id_, name_id_);
+    context_->flow_tracker->Step(track_id_, flow_id);
+    return util::OkStatus();
+  }
+
+  util::Status ParseFlowEndEventV1() {
+    FlowId flow_id = context_->flow_tracker->GetFlowIdForV1Event(
+        GetLegacyEventId(), category_id_, name_id_);
+    bool bind_enclosing_slice = legacy_event_.bind_to_enclosing();
+    context_->flow_tracker->End(track_id_, flow_id, bind_enclosing_slice);
+    return util::OkStatus();
+  }
+
+  void MaybeParseFlowEvent() {
+    if (!legacy_event_.has_bind_id()) {
+      return;
+    }
+    if (!legacy_event_.has_flow_direction()) {
+      storage_->IncrementStats(stats::flow_without_direction);
+      return;
+    }
+
+    auto bind_id = legacy_event_.bind_id();
+    switch (legacy_event_.flow_direction()) {
+      case LegacyEvent::FLOW_OUT:
+        context_->flow_tracker->Begin(track_id_, bind_id);
+        break;
+      case LegacyEvent::FLOW_INOUT:
+        context_->flow_tracker->Step(track_id_, bind_id);
+        break;
+      case LegacyEvent::FLOW_IN:
+        context_->flow_tracker->End(track_id_, bind_id,
+                                    /* bind_enclosing_slice = */ true);
+        break;
+      default:
+        storage_->IncrementStats(stats::flow_without_direction);
+    }
   }
 
   util::Status ParseThreadInstantEvent() {
