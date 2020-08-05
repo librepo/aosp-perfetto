@@ -33,6 +33,24 @@
       "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01fadd1d_9b0b9087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1734075
+      },
+      "writtenOn": "2020-08-05T10:19:15Z",
+      "side": 1,
+      "message": "On master perfetto doesn\u0027t use memfd_create on kernel version \u003c 3.17, see https://android.googlesource.com/platform/external/perfetto/+/14a22db5853116c902bef4bee973bde3bd1f954a/src/tracing/ipc/memfd.cc#52.\nSo this patch wouldn\u0027t have an effect there.\n\nOn our kernel with the backported memfd_create we didn\u0027t experience the segfault that is mentioned in the code on master.\n\nWhat\u0027s you suggestion for master here?",
+      "parentUuid": "4ed90f9e_4228cfe4",
+      "revId": "ae3cbe47e7627875b861b5feb4e82230b0d693fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
