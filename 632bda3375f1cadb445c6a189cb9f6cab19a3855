@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "e18666de_9d4d0496",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aed8e6f5_3d5c022f",
+      "range": {
+        "startLine": 834,
+        "startChar": 10,
+        "endLine": 834,
+        "endChar": 16
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab6db15d_801afc39",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -88,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "6d0b174a_92716745",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56c1cd71_27118cbf",
+      "range": {
+        "startLine": 846,
+        "startChar": 9,
+        "endLine": 846,
+        "endChar": 23
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55e3e255_118f3d46",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -108,6 +156,30 @@
       "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da2601f_468467b5",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "55e3e255_118f3d46",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 847,
+        "endChar": 47
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "ffc5f972_207194a2",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "805ec04c_9b47620f",
+      "range": {
+        "startLine": 849,
+        "startChar": 58,
+        "endLine": 849,
+        "endChar": 65
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3f971a6_14903391",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -154,6 +250,30 @@
       "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a1e7fd0_6d5d07b3",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3f971a6_14903391",
+      "range": {
+        "startLine": 857,
+        "startChar": 7,
+        "endLine": 857,
+        "endChar": 14
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "595807db_9aa2fd56",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "I found an hacky solution but it works",
+      "parentUuid": "a5c3e927_926677f5",
+      "range": {
+        "startLine": 863,
+        "startChar": 17,
+        "endLine": 863,
+        "endChar": 23
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ac0c93f_b627a93e",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -200,6 +344,30 @@
       "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f757e65b_456a9a8d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ac0c93f_b627a93e",
+      "range": {
+        "startLine": 890,
+        "startChar": 15,
+        "endLine": 895,
+        "endChar": 27
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +394,30 @@
     },
     {
       "key": {
+        "uuid": "6a57c02d_56935024",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f4479e23_4cee4bfa",
+      "range": {
+        "startLine": 906,
+        "startChar": 5,
+        "endLine": 906,
+        "endChar": 11
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a145205_a40a48a4",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -237,6 +429,30 @@
       "writtenOn": "2020-08-06T08:36:02Z",
       "side": 1,
       "message": "you\u0027re only covering keys that were in config but not in globals.state.recordConfig. We probably also need to check this the other way around, i.e. keys that exist in globals.state.recordConfig but not in config.\n\nFWIW, it might make more sense to compare against the \"default\" config (createEmptyRecordConfig()) rather than globals.state.recordConfig. Then anything that isn\u0027t set in |config| should be copied over from the default config.\n\nAnother aspect I\u0027m not sure about: Do we need to implement this comparison only on the top-level properties of the RecordConfig objects? I think right now we don\u0027t have sub-dicts in the RecordConfig right? (+hjd/taylori :))\n\nLast thing: I\u0027d also add a:\n// TODO(bsebastien): Also check that types of properties match.",
+      "range": {
+        "startLine": 909,
+        "startChar": 2,
+        "endLine": 914,
+        "endChar": 5
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5addf17f_b2459b06",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Change to use createEmptyRecordConfig",
+      "parentUuid": "1a145205_a40a48a4",
       "range": {
         "startLine": 909,
         "startChar": 2,
@@ -266,6 +482,24 @@
     },
     {
       "key": {
+        "uuid": "097304b9_39d1d929",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2aed5f44_6dd33a70",
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abbf9322_db026edd",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -289,6 +523,30 @@
     },
     {
       "key": {
+        "uuid": "523aa8a8_f6b5ca18",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "abbf9322_db026edd",
+      "range": {
+        "startLine": 918,
+        "startChar": 9,
+        "endLine": 918,
+        "endChar": 58
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2f78f12_ca44c478",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -300,6 +558,30 @@
       "writtenOn": "2020-08-06T08:36:02Z",
       "side": 1,
       "message": "An alternative may be to enforce that configs have unique names and you store the name of the selected config instead of the index. That way, you wouldn\u0027t need this index manipulation on delete. Not sure if that\u0027s more or less complex though 😊",
+      "range": {
+        "startLine": 933,
+        "startChar": 4,
+        "endLine": 933,
+        "endChar": 20
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84da234c_41e07ae6",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "This is the fastest way, or otherwise I have to keep track both the index and the title",
+      "parentUuid": "f2f78f12_ca44c478",
       "range": {
         "startLine": 933,
         "startChar": 4,
@@ -332,6 +614,30 @@
       "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d23eeaf8_2ab4e98d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e7496db_08efa2ae",
+      "range": {
+        "startLine": 964,
+        "startChar": 28,
+        "endLine": 964,
+        "endChar": 32
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -386,6 +692,30 @@
       "writtenOn": "2020-08-06T08:36:02Z",
       "side": 1,
       "message": "not sure we need this .. it\u0027s a bit too long for the hover effect to look nicely.",
+      "range": {
+        "startLine": 1304,
+        "startChar": 23,
+        "endLine": 1304,
+        "endChar": 57
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dde34d1_41b30559",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T13:50:49Z",
+      "side": 1,
+      "message": "Manage local configs?",
+      "parentUuid": "ce3a3e3d_1cf637ae",
       "range": {
         "startLine": 1304,
         "startChar": 23,
