@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62fbf24b_fb2e6798",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T14:01:35Z",
+      "side": 1,
+      "message": "should we check instead for existence of the key in the object? i.e.\n  if (key in newConfig) { .. } else { .. }\n\nIt\u0027s not implausible for a property in the empty config to be undefined by default (but still exist as valid property).",
+      "range": {
+        "startLine": 899,
+        "startChar": 8,
+        "endLine": 899,
+        "endChar": 36
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b040e808_e1f4a721",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T14:01:35Z",
+      "side": 1,
+      "message": "nit: add a whitespace after the colon",
+      "range": {
+        "startLine": 911,
+        "startChar": 21,
+        "endLine": 911,
+        "endChar": 22
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
