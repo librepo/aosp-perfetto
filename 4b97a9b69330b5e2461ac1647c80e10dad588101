@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e7ee47c2_54361175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T13:34:03Z",
+      "side": 1,
+      "message": "I wonder if we could just export the flows after everything else. Catapult has to sort the events anyway during import (and I think the way flows seem to work it buffers them all up and handles them after all events were imported)\n\nSo.. Maybe we could just iterate the flow table once and emit the entries directly into the JSON? This way, we wouldn\u0027t need the intermediary map. Might at least be worth trying and seeing if the catapult import is fine with that.\n\nBtw, Stephen mentioned recently that using v1 flow events might be problematic when you have two slices with the same timestamp on the same thread. I think this is still something we have to keep an eye on, but I also think that the order in which we export the flow events doesn\u0027t affect this (because catapult handles flow events in a separate import phase and looks up the slice for a v1 event by ts [1]). My hope is that flow event slices are unlikely to have the same timestamp as another slice... 😊\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;l\u003d2121",
+      "parentUuid": "201ec4ed_5bf45dc6",
+      "revId": "4b97a9b69330b5e2461ac1647c80e10dad588101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2c0e5d2_9b170dd9",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1

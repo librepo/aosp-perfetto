@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4980bd91_d554d3b7",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T13:34:03Z",
+      "side": 1,
+      "message": "Do we still need this (and the calls to it)? I\u0027d assume we can get rid of it now too.",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 31
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417599d9_09a01390",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T13:34:03Z",
+      "side": 1,
+      "message": "nit: thread_tracks",
+      "range": {
+        "startLine": 1022,
+        "startChar": 16,
+        "endLine": 1022,
+        "endChar": 22
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b66bd02_3660c906",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T13:34:03Z",
+      "side": 1,
+      "message": "nit: opt_thread_track_idx (this way it\u0027s clear that we only do this for thread slices).\n\nalso add a comment above this early-out similar to:\n// JSON/catapult only supports flow events attached to thread-track slices.",
+      "range": {
+        "startLine": 1030,
+        "startChar": 9,
+        "endLine": 1030,
+        "endChar": 22
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02f76a0_7525034a",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T13:34:03Z",
+      "side": 1,
+      "message": "Hm, are the categories/names of these flow events important? If the original events came from v1, do we need to keep the original event names here somehow?\n\nIt might be worth checking a Chrome trace converted from proto the \"old\" and \"new\" way and comparing how the flows show up in the legacy UI (and also check that the filter boxes for flow categories under the \"Flow events\" button in the top right still work).\n\nI\u0027d make sure that the trace includes some v1 events: https://source.chromium.org/search?q\u003dtrace_event_flow_begin%20-f:trace_event%20-f:traceevent%20-f:track_event\n\nand also some v2 events (that\u0027s easier, there are many more of those).\n\nAnd then compare between old and new export for both v1 and v2 events.\n\n(If the categories/names of v1 flow events are not important and they get those from their parent slices, maybe we can just leave them empty / unset.)",
+      "range": {
+        "startLine": 1039,
+        "startChar": 19,
+        "endLine": 1040,
+        "endChar": 73
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf46c939_30a31993",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T13:34:03Z",
+      "side": 1,
+      "message": "We don\u0027t need this anymore now right? (same in the other return from this method)",
+      "range": {
+        "startLine": 635,
+        "startChar": 13,
+        "endLine": 635,
+        "endChar": 39
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
