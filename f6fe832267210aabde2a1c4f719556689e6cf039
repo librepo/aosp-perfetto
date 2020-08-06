@@ -435,6 +435,30 @@
     },
     {
       "key": {
+        "uuid": "df5e8c1d_daefaab7",
+        "filename": "test/stress_test/stress_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-06T14:40:14Z",
+      "side": 1,
+      "message": "Nvm too many local variables to do this.",
+      "parentUuid": "8648ca03_6583678a",
+      "range": {
+        "startLine": 168,
+        "startChar": 45,
+        "endLine": 168,
+        "endChar": 73
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1f77cf0_ab294555",
         "filename": "test/stress_test/stress_test.cc",
         "patchSetId": 9
