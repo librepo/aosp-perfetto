@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e1a7e73_1148812b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T14:21:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62fbf24b_fb2e6798",
+      "range": {
+        "startLine": 899,
+        "startChar": 8,
+        "endLine": 899,
+        "endChar": 36
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b040e808_e1f4a721",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a2e0486_20b58b50",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-06T14:21:50Z",
+      "side": 1,
+      "message": "The comma in console.* add by its self a space, so like console.log(\"hel\", \"lo\") is \"hel lo\". But I will add the space anyway",
+      "parentUuid": "b040e808_e1f4a721",
+      "range": {
+        "startLine": 911,
+        "startChar": 21,
+        "endLine": 911,
+        "endChar": 22
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
