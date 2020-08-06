@@ -24,6 +24,7 @@ class TestQueryResultIterator(unittest.TestCase):
   # defined under trace_processor.proto
   CELL_VARINT = ProtoFactory().CellsBatch().CELL_VARINT
   CELL_STRING = ProtoFactory().CellsBatch().CELL_STRING
+  CELL_INVALID = ProtoFactory().CellsBatch().CELL_INVALID
 
   def test_one_batch(self):
     # Construct expected results
@@ -151,3 +152,173 @@ class TestQueryResultIterator(unittest.TestCase):
     with self.assertRaises(Exception):
       for row in qr_iterator:
         pass
+
+  def test_invalid_cell_type(self):
+    # Construct expected results
+    int_values = [100, 200]
+
+    # Create cells batch to populate QueryResult
+    batch = ProtoFactory().CellsBatch()
+    batch.cells.extend([
+        TestQueryResultIterator.CELL_INVALID,
+        TestQueryResultIterator.CELL_VARINT
+    ])
+    batch.varint_cells.extend(int_values)
+    batch.is_last_batch = True
+
+    # Get result from api function
+    qr_iterator = TraceProcessor.QueryResultIterator(['foo_id', 'foo_num'],
+                                                     [batch])
+
+    # Assert results are as expected
+    with self.assertRaises(Exception):
+      for row in qr_iterator:
+        pass
+
+  def test_one_batch_as_pandas(self):
+    # Construct expected results
+    int_values = [100, 200]
+    str_values = ['bar1', 'bar2']
+
+    # Create cells batch to populate QueryResult
+    batch = ProtoFactory().CellsBatch()
+    batch.cells.extend([
+        TestQueryResultIterator.CELL_STRING,
+        TestQueryResultIterator.CELL_VARINT,
+        TestQueryResultIterator.CELL_STRING, TestQueryResultIterator.CELL_VARINT
+    ])
+    batch.varint_cells.extend(int_values)
+    batch.string_cells = "\0".join(str_values)
+    batch.is_last_batch = True
+
+    # Get result from api function
+    qr_iterator = TraceProcessor.QueryResultIterator(['foo_id', 'foo_num'],
+                                                     [batch])
+    qr_df = qr_iterator.as_pandas()
+
+    # Assert results are as expected
+    for num, row in qr_df.iterrows():
+      self.assertEqual(row['foo_id'], str_values[num])
+      self.assertEqual(row['foo_num'], int_values[num])
+
+  def test_many_batches_as_pandas(self):
+    # Construct expected results
+    int_values = [100, 200, 300, 400]
+    str_values = ['bar1', 'bar2', 'bar3', 'bar4']
+
+    # Create cells batches to populate QueryResult
+    batch_1 = ProtoFactory().CellsBatch()
+    batch_1.cells.extend([
+        TestQueryResultIterator.CELL_STRING,
+        TestQueryResultIterator.CELL_VARINT,
+        TestQueryResultIterator.CELL_STRING, TestQueryResultIterator.CELL_VARINT
+    ])
+    batch_1.varint_cells.extend(int_values[:2])
+    batch_1.string_cells = "\0".join(str_values[:2])
+    batch_1.is_last_batch = False
+
+    batch_2 = ProtoFactory().CellsBatch()
+    batch_2.cells.extend([
+        TestQueryResultIterator.CELL_STRING,
+        TestQueryResultIterator.CELL_VARINT,
+        TestQueryResultIterator.CELL_STRING, TestQueryResultIterator.CELL_VARINT
+    ])
+    batch_2.varint_cells.extend(int_values[2:])
+    batch_2.string_cells = "\0".join(str_values[2:])
+    batch_2.is_last_batch = True
+
+    # Get result from api function
+    qr_iterator = TraceProcessor.QueryResultIterator(['foo_id', 'foo_num'],
+                                                     [batch_1, batch_2])
+    qr_df = qr_iterator.as_pandas()
+
+    # Assert results are as expected
+    for num, row in qr_df.iterrows():
+      self.assertEqual(row['foo_id'], str_values[num])
+      self.assertEqual(row['foo_num'], int_values[num])
+
+  def test_empty_batch_as_pandas(self):
+    # Create cells batch to populate QueryResult
+    batch = ProtoFactory().CellsBatch()
+    batch.is_last_batch = True
+
+    # Get result from api function
+    qr_iterator = TraceProcessor.QueryResultIterator([], [batch])
+    qr_df = qr_iterator.as_pandas()
+
+    # Assert results are as expected
+    for num, row in qr_df.iterrows():
+      self.assertEqual(row['foo_id'], str_values[num])
+      self.assertEqual(row['foo_num'], int_values[num])
+
+  def test_invalid_batch_as_pandas(self):
+    # Create cells batch to populate QueryResult
+    batch = ProtoFactory().CellsBatch()
+
+    # Get result from api function
+    qr_iterator = TraceProcessor.QueryResultIterator([], [batch])
+
+    # Assert results are as expected
+    with self.assertRaises(Exception):
+      qr_df = qr_iterator.as_pandas()
+
+  def test_incorrect_cells_batch_as_pandas(self):
+    str_values = ['bar1', 'bar2']
+
+    # Create cells batch to populate QueryResult
+    batch = ProtoFactory().CellsBatch()
+    batch.cells.extend([
+        TestQueryResultIterator.CELL_STRING,
+        TestQueryResultIterator.CELL_VARINT,
+        TestQueryResultIterator.CELL_STRING, TestQueryResultIterator.CELL_VARINT
+    ])
+    batch.string_cells = "\0".join(str_values)
+    batch.is_last_batch = True
+
+    # Get result from api function
+    qr_iterator = TraceProcessor.QueryResultIterator(['foo_id', 'foo_num'],
+                                                     [batch])
+
+    # Assert results are as expected
+    with self.assertRaises(Exception):
+      qr_df = qr_iterator.as_pandas()
+
+  def test_incorrect_columns_batch_as_pandas(self):
+    int_values = [100, 200]
+
+    # Create cells batch to populate QueryResult
+    batch = ProtoFactory().CellsBatch()
+    batch.cells.extend([
+        TestQueryResultIterator.CELL_VARINT, TestQueryResultIterator.CELL_VARINT
+    ])
+    batch.varint_cells.extend(int_values)
+    batch.is_last_batch = True
+
+    # Get result from api function
+    qr_iterator = TraceProcessor.QueryResultIterator(
+        ['foo_id', 'foo_num', 'foo_dur', 'foo_ms'], [batch])
+
+    # Assert results are as expected
+    with self.assertRaises(Exception):
+      qr_df = qr_iterator.as_pandas()
+
+  def test_invalid_cell_type_as_pandas(self):
+    # Construct expected results
+    int_values = [100, 200]
+
+    # Create cells batch to populate QueryResult
+    batch = ProtoFactory().CellsBatch()
+    batch.cells.extend([
+        TestQueryResultIterator.CELL_INVALID,
+        TestQueryResultIterator.CELL_VARINT
+    ])
+    batch.varint_cells.extend(int_values)
+    batch.is_last_batch = True
+
+    # Get result from api function
+    qr_iterator = TraceProcessor.QueryResultIterator(['foo_id', 'foo_num'],
+                                                     [batch])
+
+    # Assert results are as expected
+    with self.assertRaises(Exception):
+      qr_df = qr_iterator.as_pandas()
