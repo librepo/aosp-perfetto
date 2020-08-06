@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e994ad73_840c4e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Thank you this is going to make a huge difference!",
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eadfa199_254aa566",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Maybe add a comment about S+ vs R",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38da1834_8f656e33",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Please add a comment w.r.t. applicability (we should not expect this to work for all traces)",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 64
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40329d9a_e999ca39",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Is the else condition problematic here? (assuming we have ingested all interned types before ever calling this, it is)",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 25
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ea393ae_6fe0264c",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Given we will need to maintain two versions of this for the long run, I am wondering whether it would make sense / be cleaner and more maintainable to instantiate a different tracker object depending on the input.",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 57
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31e3a49_96e6a475",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Should we remove it from the deferred objects once resolved?",
+      "range": {
+        "startLine": 614,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 21
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d1abd3_f3dee1c9",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Could we name this better?",
+      "range": {
+        "startLine": 623,
+        "startChar": 15,
+        "endLine": 623,
+        "endChar": 17
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aef3445_4e00b152",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Is this an error condition? If I am reading this right, this should go through all references for the object exactly once, so we are actually trying to resolve a reference for which we do not have the type. Maybe handling this in GetSuperClass is sufficient",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 29
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7a5d9c_96475a63",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-06T08:13:22Z",
+      "side": 1,
+      "message": "Maybe we should retire this for S+ given we already have the data? (not in this CL, just a TODO)",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 71
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
