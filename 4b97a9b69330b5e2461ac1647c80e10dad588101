@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1498d942_79670bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-06T10:18:33Z",
+      "side": 1,
+      "message": "Still WIP, but would be glad to see your reviews.\nAs we discussed exporting flows as v1 events.\n\nAlso I decided to generate all flows at once and then writing them to json.\n\nMy first approach was to generate them while we are exporting slices (inside the loop), but \nthen I hit some difficulties with generating flow_id properly and was not sure about performance, because if we are generating flows for each slice individually then we are doing a lot of queries to flow_table like Filter({flows.slice_in().eq(slice_id)}), it can be slow I think",
+      "revId": "4b97a9b69330b5e2461ac1647c80e10dad588101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
