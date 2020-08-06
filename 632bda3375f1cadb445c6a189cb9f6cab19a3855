@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "50efeaf0_52b95fe2",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T15:03:25Z",
+      "side": 1,
+      "message": "Would rather avoid this if possible, I foresee some UX and technical issues with this. For example if you open a second tab and delete a config the index may be out of bounds or point to the wrong config.\n\nMaybe a better scheme could be to generate a unique key when you save the config, this key could be set on the actual config object (in the UI state). That would allow you to know which SavedConfig a Config was derived from.\n\ncurrentConfig\u003dfoo \u0026 localStorage !contains(foo) \u003d\u003e Another tab deleted this\ncurrentConfig\u003dfoo \u0026 localStorage contains(foo) \u0026 currentConfig \u003d\u003d localStorage[foo] \u003d\u003e Great! the configs match and no modifications, highlight this config\ncurrentConfig\u003dfoo \u0026 localStorage contains(foo) \u0026 currentConfig !\u003d localStorage[foo] \u003d\u003e currentConfig was derived from foo but at some point got changed, lets show a \"Has been modified\" badge on this config\n\nIf we still end up with this I think storing this on the globals object would still be an improvement, then at least all globals badness is centralised in one place.",
+      "parentUuid": "ab6db15d_801afc39",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 844,
+        "endChar": 21
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56c1cd71_27118cbf",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -513,6 +537,30 @@
     },
     {
       "key": {
+        "uuid": "cc97eb7e_3dea95d0",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T15:03:25Z",
+      "side": 1,
+      "message": "Regarding the subdicts, we should either support them or ensure that someone won\u0027t accidentally to the Config without fixing this in future. For example we could probably write a typescript typecheck here that would break if someone added a subdict to the config without updating this code.",
+      "parentUuid": "5addf17f_b2459b06",
+      "range": {
+        "startLine": 909,
+        "startChar": 2,
+        "endLine": 914,
+        "endChar": 5
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2aed5f44_6dd33a70",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -706,6 +754,24 @@
     },
     {
       "key": {
+        "uuid": "46d7d07f_73f0a792",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T15:03:25Z",
+      "side": 1,
+      "message": "Yes please!",
+      "parentUuid": "a3c930db_7c7798db",
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f69cc04_4f2a978f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -717,6 +783,30 @@
       "writtenOn": "2020-08-06T08:36:02Z",
       "side": 1,
       "message": "nit: capitalize like the other titles, i.e. \"Save/load config\".\n\nhjd, taylori: any opinions on the exact wording here?",
+      "range": {
+        "startLine": 1303,
+        "startChar": 25,
+        "endLine": 1303,
+        "endChar": 41
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a50b88b_e0100eab",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T15:03:25Z",
+      "side": 1,
+      "message": "Maybe \"Saved configs\"",
+      "parentUuid": "5f69cc04_4f2a978f",
       "range": {
         "startLine": 1303,
         "startChar": 25,
@@ -797,6 +887,29 @@
       "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e4583af_8988bb16",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T15:03:25Z",
+      "side": 1,
+      "message": "UX wise ideally the config (and the Instructions) page would be seperated somehow from the other tabs as they are not really the same type of thing as the other tabs.",
+      "range": {
+        "startLine": 1346,
+        "startChar": 0,
+        "endLine": 1347,
+        "endChar": 29
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
