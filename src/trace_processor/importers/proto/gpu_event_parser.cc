@@ -112,7 +112,11 @@ GpuEventParser::GpuEventParser(TraceProcessorContext* context)
                              "UNKNOWN_SEVERITY") /* must be last */}},
       vk_event_track_id_(context->storage->InternString("Vulkan Events")),
       vk_event_scope_id_(context->storage->InternString("vulkan_events")),
-      vk_queue_submit_id_(context->storage->InternString("vkQueueSubmit")) {}
+      vk_queue_submit_id_(context->storage->InternString("vkQueueSubmit")),
+      gpu_mem_total_global_id_(
+          context->storage->InternString("gpumemtotal.global")),
+      gpu_mem_total_process_id_(
+          context->storage->InternString("gpumemtotal.process")) {}
 
 void GpuEventParser::ParseGpuCounterEvent(int64_t ts, ConstBytes blob) {
   protos::pbzero::GpuCounterEvent::Decoder event(blob.data, blob.size);
@@ -725,6 +729,20 @@ void GpuEventParser::ParseVulkanApiEvent(int64_t ts, ConstBytes blob) {
                        Variadic::Integer(event.tid()));
     };
     context_->slice_tracker->ScopedGpu(row, args_callback);
+  }
+}
+
+void GpuEventParser::ParseGpuMemTotalEvent(int64_t ts, ConstBytes blob) {
+  protos::pbzero::GpuMemTotalEvent::Decoder event(blob.data, blob.size);
+  if (gpu_mem_total.pid() == 0) {
+    TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+        gpu_mem_total_global_id_);
+    context_->event_tracker->PushCounter(ts, gpu_mem_total.size(), track);
+  } else {
+    UniqueTid utid =
+        context_->process_tracker->GetOrCreateThread(gpu_mem_total.pid());
+    context_->event_tracker->PushProcessCounterForThread(
+        ts, gpu_mem_total.size(), gpu_mem_total_process_id_, utid);
   }
 }
 
