@@ -1,0 +1,462 @@
+08/06/2020 14:30:37.400 OPENED
+08/06/2020 14:30:37.915 UPDATE_CHECK
+08/06/2020 14:30:38.168 NO_UPDATE_AVAILABLE
+08/06/2020 14:30:38.171 adb STREAM_OPEN: host:version
+08/06/2020 14:30:38.174 adb STREAM_CLOSE: host:version
+08/06/2020 14:30:38.175 adb STREAM_OPEN: host:track-devices-l
+08/06/2020 14:30:38.177 adb STREAM_OPEN: host-serial:99051FFBA00CVP:features
+08/06/2020 14:30:38.178 adb STREAM_CLOSE: host-serial:99051FFBA00CVP:features
+08/06/2020 14:30:38.179 [99051FFBA00CVP] adb DEVICE_CONNECTED
+08/06/2020 14:30:38.180 [99051FFBA00CVP] DEVICE_CONNECTED
+08/06/2020 14:30:38.190 [99051FFBA00CVP] adb STREAM_OPEN: shell:getprop
+08/06/2020 14:30:38.193 SILENT_ERROR: RemoteDeviceProxyDeviceInspector: connect ECONNREFUSED 127.0.0.1:8091
+08/06/2020 14:30:38.194 SILENT_ERROR: Failed to connect to remote device proxy server: connect ECONNREFUSED 127.0.0.1:8091
+08/06/2020 14:30:38.197 DEVICE_CONNECTED
+08/06/2020 14:30:38.198 [<EMPTY_SERIAL_NUMBER>] DEVICE_INSPECTED: BAD_DESCRIPTION
+08/06/2020 14:30:38.234 [99051FFBA00CVP] adb STREAM_CLOSE: shell:getprop
+08/06/2020 14:30:38.238 [99051FFBA00CVP (coral)] DEVICE_INSPECTED: ADB<DEVICE> (coral): google/coral/coral:11/MASTER/eng.zzyiwe.20200727.214327:eng/dev-keys
+08/06/2020 14:30:40.187 [99051FFBA00CVP (coral)] flash<1> PREPARING (0ms)
+08/06/2020 14:30:40.424 [99051FFBA00CVP (coral)] flash<1> START <UNKNOWN_BUILD>/coral-eng NON_RELEASE_KEY (237ms)
+08/06/2020 14:30:40.591 [99051FFBA00CVP (coral)] adb STREAM_OPEN: reboot:bootloader
+08/06/2020 14:30:48.781 [99051FFBA00CVP (coral)] adb STREAM_CLOSE: reboot:bootloader
+08/06/2020 14:30:48.783 [99051FFBA00CVP (coral)] adb DEVICE_DISCONNECTED
+08/06/2020 14:30:48.783 [99051FFBA00CVP (coral)] DEVICE_DISCONNECTED
+08/06/2020 14:30:52.773 [99051FFBA00CVP] fastboot CONNECTING
+08/06/2020 14:30:52.774 [99051FFBA00CVP] DEVICE_CONNECTED
+08/06/2020 14:30:52.884 [99051FFBA00CVP] fastboot CONNECTED
+08/06/2020 14:30:52.887 [99051FFBA00CVP] fastboot getvar:product
+08/06/2020 14:30:52.933 [99051FFBA00CVP] fastboot getvar:product => OKAY: coral (46ms)
+08/06/2020 14:30:52.934 [99051FFBA00CVP] fastboot getvar:serialno
+08/06/2020 14:30:53.002 [99051FFBA00CVP] fastboot getvar:serialno => OKAY: 99051FFBA00CVP (68ms)
+08/06/2020 14:30:53.003 [99051FFBA00CVP] fastboot getvar:is-userspace
+08/06/2020 14:30:53.072 [99051FFBA00CVP] fastboot getvar:is-userspace => OKAY: no (69ms)
+08/06/2020 14:30:53.073 [99051FFBA00CVP] fastboot DISCONNECTING
+08/06/2020 14:30:53.075 [99051FFBA00CVP] fastboot DISCONNECTED
+08/06/2020 14:30:53.075 [99051FFBA00CVP (coral)] DEVICE_INSPECTED: FASTBOOT<BOOTLOADER> (coral)
+08/06/2020 14:30:53.076 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:30:53.193 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:30:53.195 [99051FFBA00CVP (coral)] fastboot getvar:product
+08/06/2020 14:30:53.242 [99051FFBA00CVP (coral)] fastboot getvar:product => OKAY: coral (47ms)
+08/06/2020 14:30:53.244 [99051FFBA00CVP (coral)] fastboot getvar:battery-soc-ok
+08/06/2020 14:30:53.314 [99051FFBA00CVP (coral)] fastboot getvar:battery-soc-ok => OKAY: yes (70ms)
+08/06/2020 14:30:53.316 [99051FFBA00CVP (coral)] fastboot getvar:version-bootloader
+08/06/2020 14:30:53.382 [99051FFBA00CVP (coral)] fastboot getvar:version-bootloader => OKAY: c2f2-0.3-6524852 (65ms)
+08/06/2020 14:30:53.383 [99051FFBA00CVP (coral)] fastboot getvar:version-baseband
+08/06/2020 14:30:53.452 [99051FFBA00CVP (coral)] fastboot getvar:version-baseband => OKAY: g8150-00063-200513-B-6489858 (68ms)
+08/06/2020 14:30:53.454 [99051FFBA00CVP (coral)] fastboot getvar:unlocked
+08/06/2020 14:30:53.526 [99051FFBA00CVP (coral)] fastboot getvar:unlocked => OKAY: yes (72ms)
+08/06/2020 14:30:53.527 [99051FFBA00CVP (coral)] fastboot getvar:unlocked
+08/06/2020 14:30:53.596 [99051FFBA00CVP (coral)] fastboot getvar:unlocked => OKAY: yes (69ms)
+08/06/2020 14:30:53.597 [99051FFBA00CVP (coral)] fastboot getvar:secure
+08/06/2020 14:30:53.662 [99051FFBA00CVP (coral)] fastboot getvar:secure => OKAY: yes (65ms)
+08/06/2020 14:30:53.664 [99051FFBA00CVP (coral)] fastboot getvar:partition-size:cache
+08/06/2020 14:30:53.732 [99051FFBA00CVP (coral)] fastboot getvar:partition-size:cache => FAIL: variable not found (67ms)
+08/06/2020 14:30:53.744 [99051FFBA00CVP (coral)] fastboot getvar:partition-size:userdata
+08/06/2020 14:30:53.803 [99051FFBA00CVP (coral)] fastboot getvar:partition-size:userdata => OKAY: 0xC7FFFB000 (58ms)
+08/06/2020 14:30:53.803 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:userdata
+08/06/2020 14:30:53.873 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:userdata => OKAY: raw (68ms)
+08/06/2020 14:30:53.892 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:30:53.893 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:30:53.894 [99051FFBA00CVP (coral)] flash<1> EXECUTING <UNKNOWN_BUILD>/coral-eng NON_RELEASE_KEY (14s)
+08/06/2020 14:31:45.978 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:31:46.059 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:31:46.062 [99051FFBA00CVP (coral)] fastboot getvar:product
+08/06/2020 14:31:46.116 [99051FFBA00CVP (coral)] fastboot getvar:product => OKAY: coral (53ms)
+08/06/2020 14:31:46.116 [99051FFBA00CVP (coral)] fastboot getvar:product
+08/06/2020 14:31:46.178 [99051FFBA00CVP (coral)] fastboot getvar:product => OKAY: coral (61ms)
+08/06/2020 14:31:46.178 [99051FFBA00CVP (coral)] fastboot getvar:version-bootloader
+08/06/2020 14:31:46.247 [99051FFBA00CVP (coral)] fastboot getvar:version-bootloader => OKAY: c2f2-0.3-6524852 (69ms)
+08/06/2020 14:31:46.248 [99051FFBA00CVP (coral)] fastboot getvar:version-baseband
+08/06/2020 14:31:46.318 [99051FFBA00CVP (coral)] fastboot getvar:version-baseband => OKAY: g8150-00063-200513-B-6489858 (70ms)
+08/06/2020 14:31:46.319 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:31:46.320 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:31:46.321 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:31:46.439 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:31:46.441 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:31:46.488 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (47ms)
+08/06/2020 14:31:46.489 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:boot
+08/06/2020 14:31:46.558 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:boot => OKAY: yes (69ms)
+08/06/2020 14:31:46.559 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:31:46.628 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (69ms)
+08/06/2020 14:31:46.630 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:31:46.698 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (67ms)
+08/06/2020 14:31:46.698 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:boot_a
+08/06/2020 14:31:46.768 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:boot_a => OKAY: raw (69ms)
+08/06/2020 14:31:46.775 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:boot_a
+08/06/2020 14:31:46.838 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:boot_a => FAIL: variable not found (63ms)
+08/06/2020 14:31:46.840 [99051FFBA00CVP (coral)] fastboot download:04000000
+08/06/2020 14:31:46.908 [99051FFBA00CVP (coral)] fastboot download:04000000: DATA(04000000)
+08/06/2020 14:31:48.490 [99051FFBA00CVP (coral)] fastboot download:04000000 => OKAY:  (2s)
+08/06/2020 14:31:48.496 [99051FFBA00CVP (coral)] fastboot flash:boot_a
+08/06/2020 14:31:48.887 [99051FFBA00CVP (coral)] fastboot flash:boot_a => OKAY:  (391ms)
+08/06/2020 14:31:48.888 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:31:48.889 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:31:48.894 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:31:49.001 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:31:49.002 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:31:49.048 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (46ms)
+08/06/2020 14:31:49.049 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:dtbo
+08/06/2020 14:31:49.118 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:dtbo => OKAY: yes (69ms)
+08/06/2020 14:31:49.119 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:31:49.188 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (68ms)
+08/06/2020 14:31:49.189 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:31:49.258 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (68ms)
+08/06/2020 14:31:49.259 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:dtbo_a
+08/06/2020 14:31:49.328 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:dtbo_a => OKAY: raw (68ms)
+08/06/2020 14:31:49.336 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:dtbo_a
+08/06/2020 14:31:49.398 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:dtbo_a => FAIL: variable not found (62ms)
+08/06/2020 14:31:49.402 [99051FFBA00CVP (coral)] fastboot download:00800000
+08/06/2020 14:31:49.468 [99051FFBA00CVP (coral)] fastboot download:00800000: DATA(00800000)
+08/06/2020 14:31:49.709 [99051FFBA00CVP (coral)] fastboot download:00800000 => OKAY:  (306ms)
+08/06/2020 14:31:49.710 [99051FFBA00CVP (coral)] fastboot flash:dtbo_a
+08/06/2020 14:31:49.900 [99051FFBA00CVP (coral)] fastboot flash:dtbo_a => OKAY:  (190ms)
+08/06/2020 14:31:49.900 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:31:49.901 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:31:49.902 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:31:50.020 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:31:50.020 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:31:50.068 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (48ms)
+08/06/2020 14:31:50.069 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:vbmeta
+08/06/2020 14:31:50.138 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:vbmeta => OKAY: yes (69ms)
+08/06/2020 14:31:50.139 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:31:50.209 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (69ms)
+08/06/2020 14:31:50.209 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:31:50.278 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (68ms)
+08/06/2020 14:31:50.279 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:vbmeta_a
+08/06/2020 14:31:50.348 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:vbmeta_a => OKAY: raw (69ms)
+08/06/2020 14:31:50.356 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:vbmeta_a
+08/06/2020 14:31:50.418 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:vbmeta_a => FAIL: variable not found (62ms)
+08/06/2020 14:31:50.420 [99051FFBA00CVP (coral)] fastboot download:00002000
+08/06/2020 14:31:50.488 [99051FFBA00CVP (coral)] fastboot download:00002000: DATA(00002000)
+08/06/2020 14:31:50.558 [99051FFBA00CVP (coral)] fastboot download:00002000 => OKAY:  (138ms)
+08/06/2020 14:31:50.559 [99051FFBA00CVP (coral)] fastboot flash:vbmeta_a
+08/06/2020 14:31:50.636 [99051FFBA00CVP (coral)] fastboot flash:vbmeta_a => OKAY:  (77ms)
+08/06/2020 14:31:50.636 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:31:50.637 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:31:50.638 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:31:50.750 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:31:50.750 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:31:50.798 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (48ms)
+08/06/2020 14:31:50.799 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:vbmeta_system
+08/06/2020 14:31:50.868 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:vbmeta_system => OKAY: yes (69ms)
+08/06/2020 14:31:50.869 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:31:50.939 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (70ms)
+08/06/2020 14:31:50.940 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:31:51.008 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (67ms)
+08/06/2020 14:31:51.009 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:vbmeta_system_a
+08/06/2020 14:31:51.078 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:vbmeta_system_a => OKAY: raw (69ms)
+08/06/2020 14:31:51.080 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:vbmeta_system_a
+08/06/2020 14:31:51.148 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:vbmeta_system_a => FAIL: variable not found (68ms)
+08/06/2020 14:31:51.150 [99051FFBA00CVP (coral)] fastboot download:00001000
+08/06/2020 14:31:51.218 [99051FFBA00CVP (coral)] fastboot download:00001000: DATA(00001000)
+08/06/2020 14:31:51.288 [99051FFBA00CVP (coral)] fastboot download:00001000 => OKAY:  (138ms)
+08/06/2020 14:31:51.289 [99051FFBA00CVP (coral)] fastboot flash:vbmeta_system_a
+08/06/2020 14:31:51.366 [99051FFBA00CVP (coral)] fastboot flash:vbmeta_system_a => OKAY:  (77ms)
+08/06/2020 14:31:51.366 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:31:51.367 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:31:51.369 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:31:51.480 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:31:51.481 [99051FFBA00CVP (coral)] fastboot reboot-fastboot
+08/06/2020 14:31:51.528 [99051FFBA00CVP (coral)] fastboot reboot-fastboot => OKAY:  (47ms)
+08/06/2020 14:31:51.640 [99051FFBA00CVP (coral)] DEVICE_DISCONNECTED
+08/06/2020 14:31:51.640 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:31:51.641 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:32:06.649 [99051FFBA00CVP] fastboot CONNECTING
+08/06/2020 14:32:06.650 [99051FFBA00CVP] DEVICE_CONNECTED
+08/06/2020 14:32:06.653 [99051FFBA00CVP] fastboot CONNECTED
+08/06/2020 14:32:06.654 [99051FFBA00CVP] fastboot getvar:product
+08/06/2020 14:32:06.654 [99051FFBA00CVP] fastboot getvar:product => OKAY: coral (0ms)
+08/06/2020 14:32:06.655 [99051FFBA00CVP] fastboot getvar:serialno
+08/06/2020 14:32:06.656 [99051FFBA00CVP] fastboot getvar:serialno => OKAY: 99051FFBA00CVP (1ms)
+08/06/2020 14:32:06.656 [99051FFBA00CVP] fastboot getvar:is-userspace
+08/06/2020 14:32:06.657 [99051FFBA00CVP] fastboot getvar:is-userspace => OKAY: yes (1ms)
+08/06/2020 14:32:06.658 [99051FFBA00CVP] fastboot DISCONNECTING
+08/06/2020 14:32:06.659 [99051FFBA00CVP] fastboot DISCONNECTED
+08/06/2020 14:32:06.660 [99051FFBA00CVP (coral)] DEVICE_INSPECTED: FASTBOOT<FASTBOOTD> (coral)
+08/06/2020 14:32:06.661 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:32:06.662 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:32:06.664 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name
+08/06/2020 14:32:06.666 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name => OKAY: super (1ms)
+08/06/2020 14:32:06.666 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:32:06.667 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (1ms)
+08/06/2020 14:32:06.667 [99051FFBA00CVP (coral)] fastboot download:000012f0
+08/06/2020 14:32:06.668 [99051FFBA00CVP (coral)] fastboot download:000012f0: DATA(000012f0)
+08/06/2020 14:32:06.669 [99051FFBA00CVP (coral)] fastboot download:000012f0 => OKAY:  (1ms)
+08/06/2020 14:32:06.670 [99051FFBA00CVP (coral)] fastboot update-super:super
+08/06/2020 14:32:06.689 [99051FFBA00CVP (coral)] fastboot update-super:super => OKAY: Successfully updated partition table (19ms)
+08/06/2020 14:32:06.690 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:32:06.690 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:32:06.691 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:32:06.693 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:32:06.693 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:32:06.694 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (1ms)
+08/06/2020 14:32:06.695 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:product
+08/06/2020 14:32:06.696 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:product => OKAY: yes (1ms)
+08/06/2020 14:32:06.696 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:32:06.697 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (0ms)
+08/06/2020 14:32:06.697 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:product_a
+08/06/2020 14:32:06.699 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:product_a => OKAY: yes (1ms)
+08/06/2020 14:32:06.700 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name
+08/06/2020 14:32:06.700 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name => OKAY: super (0ms)
+08/06/2020 14:32:06.701 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:product_a:0
+08/06/2020 14:32:06.704 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:product_a:0 => OKAY: Partition resized (3ms)
+08/06/2020 14:32:06.705 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:32:06.705 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:32:06.706 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:32:06.707 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:32:06.707 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:32:06.708 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (0ms)
+08/06/2020 14:32:06.708 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system
+08/06/2020 14:32:06.710 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system => OKAY: yes (2ms)
+08/06/2020 14:32:06.710 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:32:06.711 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (1ms)
+08/06/2020 14:32:06.711 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_a
+08/06/2020 14:32:06.712 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_a => OKAY: yes (1ms)
+08/06/2020 14:32:06.713 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name
+08/06/2020 14:32:06.713 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name => OKAY: super (0ms)
+08/06/2020 14:32:06.713 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_a:0
+08/06/2020 14:32:06.719 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_a:0 => OKAY: Partition resized (5ms)
+08/06/2020 14:32:06.719 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:32:06.720 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:32:06.721 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:32:06.723 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:32:06.723 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:32:06.724 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (1ms)
+08/06/2020 14:32:06.724 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system_ext
+08/06/2020 14:32:06.726 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system_ext => OKAY: yes (2ms)
+08/06/2020 14:32:06.727 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:32:06.727 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (0ms)
+08/06/2020 14:32:06.728 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_ext_a
+08/06/2020 14:32:06.730 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_ext_a => OKAY: yes (2ms)
+08/06/2020 14:32:06.730 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name
+08/06/2020 14:32:06.731 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name => OKAY: super (1ms)
+08/06/2020 14:32:06.732 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_ext_a:0
+08/06/2020 14:32:06.737 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_ext_a:0 => OKAY: Partition resized (5ms)
+08/06/2020 14:32:06.738 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:32:06.738 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:32:06.739 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:32:06.741 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:32:06.741 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:32:06.742 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (0ms)
+08/06/2020 14:32:06.742 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system
+08/06/2020 14:32:06.745 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system => OKAY: yes (2ms)
+08/06/2020 14:32:06.745 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:32:06.746 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (0ms)
+08/06/2020 14:32:06.748 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_b
+08/06/2020 14:32:06.750 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_b => OKAY: yes (2ms)
+08/06/2020 14:32:06.751 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name
+08/06/2020 14:32:06.752 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name => OKAY: super (1ms)
+08/06/2020 14:32:06.752 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_b:0
+08/06/2020 14:32:06.758 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_b:0 => OKAY: Partition resized (5ms)
+08/06/2020 14:32:06.759 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:32:06.760 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:32:06.761 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:32:06.763 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:32:06.763 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:32:06.764 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (1ms)
+08/06/2020 14:32:06.764 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:vendor
+08/06/2020 14:32:06.766 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:vendor => OKAY: yes (2ms)
+08/06/2020 14:32:06.767 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:32:06.767 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (0ms)
+08/06/2020 14:32:06.768 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:vendor_a
+08/06/2020 14:32:06.770 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:vendor_a => OKAY: yes (2ms)
+08/06/2020 14:32:06.771 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name
+08/06/2020 14:32:06.772 [99051FFBA00CVP (coral)] fastboot getvar:super-partition-name => OKAY: super (1ms)
+08/06/2020 14:32:06.773 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:vendor_a:0
+08/06/2020 14:32:06.778 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:vendor_a:0 => OKAY: Partition resized (5ms)
+08/06/2020 14:32:06.779 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:32:06.781 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:32:06.782 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:32:06.784 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:32:06.784 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:32:06.785 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (1ms)
+08/06/2020 14:32:06.785 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:product
+08/06/2020 14:32:06.787 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:product => OKAY: yes (2ms)
+08/06/2020 14:32:06.788 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:32:06.789 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (1ms)
+08/06/2020 14:32:06.789 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:32:06.790 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (0ms)
+08/06/2020 14:32:06.790 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:product_a
+08/06/2020 14:32:06.792 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:product_a => OKAY: raw (1ms)
+08/06/2020 14:32:06.813 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:product_a
+08/06/2020 14:32:06.815 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:product_a => OKAY: yes (2ms)
+08/06/2020 14:32:06.815 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:product_a:2047127552
+08/06/2020 14:32:06.822 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:product_a:2047127552 => OKAY: Partition resized (6ms)
+08/06/2020 14:32:06.824 [99051FFBA00CVP (coral)] fastboot download:0ffff058
+08/06/2020 14:32:06.962 [99051FFBA00CVP (coral)] fastboot download:0ffff058: DATA(0ffff058)
+08/06/2020 14:32:13.024 [99051FFBA00CVP (coral)] fastboot download:0ffff058 => OKAY:  (6s)
+08/06/2020 14:32:13.028 [99051FFBA00CVP (coral)] fastboot flash:product_a
+08/06/2020 14:32:14.469 [99051FFBA00CVP (coral)] fastboot flash:product_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:32:14.471 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:32:14.626 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:32:20.683 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:32:20.687 [99051FFBA00CVP (coral)] fastboot flash:product_a
+08/06/2020 14:32:22.013 [99051FFBA00CVP (coral)] fastboot flash:product_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:32:22.014 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:32:22.168 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:32:28.246 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:32:28.250 [99051FFBA00CVP (coral)] fastboot flash:product_a
+08/06/2020 14:32:29.609 [99051FFBA00CVP (coral)] fastboot flash:product_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:32:29.611 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:32:29.765 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:32:35.857 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:32:35.861 [99051FFBA00CVP (coral)] fastboot flash:product_a
+08/06/2020 14:32:37.183 [99051FFBA00CVP (coral)] fastboot flash:product_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:32:37.184 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:32:37.340 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:32:43.415 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:32:43.421 [99051FFBA00CVP (coral)] fastboot flash:product_a
+08/06/2020 14:32:44.899 [99051FFBA00CVP (coral)] fastboot flash:product_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:32:44.901 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:32:45.055 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:32:51.137 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:32:51.141 [99051FFBA00CVP (coral)] fastboot flash:product_a
+08/06/2020 14:32:52.486 [99051FFBA00CVP (coral)] fastboot flash:product_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:32:52.487 [99051FFBA00CVP (coral)] fastboot download:0ffff088
+08/06/2020 14:32:52.642 [99051FFBA00CVP (coral)] fastboot download:0ffff088: DATA(0ffff088)
+08/06/2020 14:32:58.746 [99051FFBA00CVP (coral)] fastboot download:0ffff088 => OKAY:  (6s)
+08/06/2020 14:32:58.750 [99051FFBA00CVP (coral)] fastboot flash:product_a
+08/06/2020 14:33:00.086 [99051FFBA00CVP (coral)] fastboot flash:product_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:33:00.087 [99051FFBA00CVP (coral)] fastboot download:09a150b8
+08/06/2020 14:33:00.178 [99051FFBA00CVP (coral)] fastboot download:09a150b8: DATA(09a150b8)
+08/06/2020 14:33:03.833 [99051FFBA00CVP (coral)] fastboot download:09a150b8 => OKAY:  (4s)
+08/06/2020 14:33:03.837 [99051FFBA00CVP (coral)] fastboot flash:product_a
+08/06/2020 14:33:04.696 [99051FFBA00CVP (coral)] fastboot flash:product_a => OKAY: Flashing succeeded (858ms)
+08/06/2020 14:33:04.698 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:33:04.699 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:33:04.705 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:33:04.709 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:33:04.710 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:33:04.712 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (1ms)
+08/06/2020 14:33:04.713 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system
+08/06/2020 14:33:04.719 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system => OKAY: yes (6ms)
+08/06/2020 14:33:04.720 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:33:04.720 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (0ms)
+08/06/2020 14:33:04.721 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:33:04.722 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (1ms)
+08/06/2020 14:33:04.722 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:system_a
+08/06/2020 14:33:04.724 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:system_a => OKAY: raw (2ms)
+08/06/2020 14:33:04.741 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_a
+08/06/2020 14:33:04.749 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_a => OKAY: yes (7ms)
+08/06/2020 14:33:04.749 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_a:855470080
+08/06/2020 14:33:04.755 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_a:855470080 => OKAY: Partition resized (6ms)
+08/06/2020 14:33:04.756 [99051FFBA00CVP (coral)] fastboot download:0ffff058
+08/06/2020 14:33:04.934 [99051FFBA00CVP (coral)] fastboot download:0ffff058: DATA(0ffff058)
+08/06/2020 14:33:11.026 [99051FFBA00CVP (coral)] fastboot download:0ffff058 => OKAY:  (6s)
+08/06/2020 14:33:11.030 [99051FFBA00CVP (coral)] fastboot flash:system_a
+08/06/2020 14:33:12.432 [99051FFBA00CVP (coral)] fastboot flash:system_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:33:12.433 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:33:12.585 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:33:18.724 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:33:18.728 [99051FFBA00CVP (coral)] fastboot flash:system_a
+08/06/2020 14:33:20.159 [99051FFBA00CVP (coral)] fastboot flash:system_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:33:20.161 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:33:20.314 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:33:26.407 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:33:26.412 [99051FFBA00CVP (coral)] fastboot flash:system_a
+08/06/2020 14:33:27.746 [99051FFBA00CVP (coral)] fastboot flash:system_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:33:27.748 [99051FFBA00CVP (coral)] fastboot download:02d350a0
+08/06/2020 14:33:27.777 [99051FFBA00CVP (coral)] fastboot download:02d350a0: DATA(02d350a0)
+08/06/2020 14:33:28.855 [99051FFBA00CVP (coral)] fastboot download:02d350a0 => OKAY:  (1s)
+08/06/2020 14:33:28.859 [99051FFBA00CVP (coral)] fastboot flash:system_a
+08/06/2020 14:33:29.159 [99051FFBA00CVP (coral)] fastboot flash:system_a => OKAY: Flashing succeeded (298ms)
+08/06/2020 14:33:29.160 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:33:29.161 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:33:29.167 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:33:29.171 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:33:29.172 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:33:29.173 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (0ms)
+08/06/2020 14:33:29.174 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system_ext
+08/06/2020 14:33:29.187 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system_ext => OKAY: yes (12ms)
+08/06/2020 14:33:29.188 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:33:29.189 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (1ms)
+08/06/2020 14:33:29.190 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:33:29.191 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (1ms)
+08/06/2020 14:33:29.192 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:system_ext_a
+08/06/2020 14:33:29.194 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:system_ext_a => OKAY: raw (1ms)
+08/06/2020 14:33:29.201 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_ext_a
+08/06/2020 14:33:29.203 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_ext_a => OKAY: yes (2ms)
+08/06/2020 14:33:29.203 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_ext_a:279658496
+08/06/2020 14:33:29.211 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_ext_a:279658496 => OKAY: Partition resized (7ms)
+08/06/2020 14:33:29.212 [99051FFBA00CVP (coral)] fastboot download:0ffff058
+08/06/2020 14:33:29.396 [99051FFBA00CVP (coral)] fastboot download:0ffff058: DATA(0ffff058)
+08/06/2020 14:33:35.452 [99051FFBA00CVP (coral)] fastboot download:0ffff058 => OKAY:  (6s)
+08/06/2020 14:33:35.457 [99051FFBA00CVP (coral)] fastboot flash:system_ext_a
+08/06/2020 14:33:36.796 [99051FFBA00CVP (coral)] fastboot flash:system_ext_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:33:36.798 [99051FFBA00CVP (coral)] fastboot download:009cc088
+08/06/2020 14:33:36.806 [99051FFBA00CVP (coral)] fastboot download:009cc088: DATA(009cc088)
+08/06/2020 14:33:37.038 [99051FFBA00CVP (coral)] fastboot download:009cc088 => OKAY:  (239ms)
+08/06/2020 14:33:37.038 [99051FFBA00CVP (coral)] fastboot flash:system_ext_a
+08/06/2020 14:33:37.132 [99051FFBA00CVP (coral)] fastboot flash:system_ext_a => OKAY: Flashing succeeded (93ms)
+08/06/2020 14:33:37.134 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:33:37.135 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:33:37.141 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:33:37.145 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:33:37.146 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:33:37.147 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (1ms)
+08/06/2020 14:33:37.148 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system
+08/06/2020 14:33:37.154 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:system => OKAY: yes (6ms)
+08/06/2020 14:33:37.154 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:33:37.155 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (0ms)
+08/06/2020 14:33:37.156 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:33:37.157 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (1ms)
+08/06/2020 14:33:37.157 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:system_b
+08/06/2020 14:33:37.159 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:system_b => OKAY: raw (2ms)
+08/06/2020 14:33:37.167 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_b
+08/06/2020 14:33:37.169 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:system_b => OKAY: yes (2ms)
+08/06/2020 14:33:37.169 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_b:348160
+08/06/2020 14:33:37.175 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:system_b:348160 => OKAY: Partition resized (6ms)
+08/06/2020 14:33:37.176 [99051FFBA00CVP (coral)] fastboot download:0000f070
+08/06/2020 14:33:37.177 [99051FFBA00CVP (coral)] fastboot download:0000f070: DATA(0000f070)
+08/06/2020 14:33:37.181 [99051FFBA00CVP (coral)] fastboot download:0000f070 => OKAY:  (5ms)
+08/06/2020 14:33:37.182 [99051FFBA00CVP (coral)] fastboot flash:system_b
+08/06/2020 14:33:37.205 [99051FFBA00CVP (coral)] fastboot flash:system_b => OKAY: Flashing succeeded (23ms)
+08/06/2020 14:33:37.205 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:33:37.206 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:33:37.207 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:33:37.208 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:33:37.209 [99051FFBA00CVP (coral)] fastboot getvar:slot-count
+08/06/2020 14:33:37.210 [99051FFBA00CVP (coral)] fastboot getvar:slot-count => OKAY: 2 (0ms)
+08/06/2020 14:33:37.210 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:vendor
+08/06/2020 14:33:37.216 [99051FFBA00CVP (coral)] fastboot getvar:has-slot:vendor => OKAY: yes (5ms)
+08/06/2020 14:33:37.216 [99051FFBA00CVP (coral)] fastboot getvar:current-slot
+08/06/2020 14:33:37.217 [99051FFBA00CVP (coral)] fastboot getvar:current-slot => OKAY: a (1ms)
+08/06/2020 14:33:37.217 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size
+08/06/2020 14:33:37.218 [99051FFBA00CVP (coral)] fastboot getvar:max-download-size => OKAY: 0x10000000 (1ms)
+08/06/2020 14:33:37.218 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:vendor_a
+08/06/2020 14:33:37.220 [99051FFBA00CVP (coral)] fastboot getvar:partition-type:vendor_a => OKAY: raw (2ms)
+08/06/2020 14:33:37.229 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:vendor_a
+08/06/2020 14:33:37.238 [99051FFBA00CVP (coral)] fastboot getvar:is-logical:vendor_a => OKAY: yes (8ms)
+08/06/2020 14:33:37.238 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:vendor_a:822714368
+08/06/2020 14:33:37.243 [99051FFBA00CVP (coral)] fastboot resize-logical-partition:vendor_a:822714368 => OKAY: Partition resized (5ms)
+08/06/2020 14:33:37.244 [99051FFBA00CVP (coral)] fastboot download:0ffff058
+08/06/2020 14:33:37.428 [99051FFBA00CVP (coral)] fastboot download:0ffff058: DATA(0ffff058)
+08/06/2020 14:33:43.511 [99051FFBA00CVP (coral)] fastboot download:0ffff058 => OKAY:  (6s)
+08/06/2020 14:33:43.515 [99051FFBA00CVP (coral)] fastboot flash:vendor_a
+08/06/2020 14:33:45.003 [99051FFBA00CVP (coral)] fastboot flash:vendor_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:33:45.004 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:33:45.157 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:33:51.230 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:33:51.234 [99051FFBA00CVP (coral)] fastboot flash:vendor_a
+08/06/2020 14:33:52.569 [99051FFBA00CVP (coral)] fastboot flash:vendor_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:33:52.571 [99051FFBA00CVP (coral)] fastboot download:0ffff070
+08/06/2020 14:33:52.722 [99051FFBA00CVP (coral)] fastboot download:0ffff070: DATA(0ffff070)
+08/06/2020 14:33:58.816 [99051FFBA00CVP (coral)] fastboot download:0ffff070 => OKAY:  (6s)
+08/06/2020 14:33:58.820 [99051FFBA00CVP (coral)] fastboot flash:vendor_a
+08/06/2020 14:34:00.163 [99051FFBA00CVP (coral)] fastboot flash:vendor_a => OKAY: Flashing succeeded (1s)
+08/06/2020 14:34:00.164 [99051FFBA00CVP (coral)] fastboot download:00e11088
+08/06/2020 14:34:00.174 [99051FFBA00CVP (coral)] fastboot download:00e11088: DATA(00e11088)
+08/06/2020 14:34:00.513 [99051FFBA00CVP (coral)] fastboot download:00e11088 => OKAY:  (348ms)
+08/06/2020 14:34:00.514 [99051FFBA00CVP (coral)] fastboot flash:vendor_a
+08/06/2020 14:34:00.639 [99051FFBA00CVP (coral)] fastboot flash:vendor_a => OKAY: Flashing succeeded (125ms)
+08/06/2020 14:34:00.640 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:34:00.642 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:34:00.646 [99051FFBA00CVP (coral)] fastboot CONNECTING
+08/06/2020 14:34:00.650 [99051FFBA00CVP (coral)] fastboot CONNECTED
+08/06/2020 14:34:00.651 [99051FFBA00CVP (coral)] fastboot reboot
+08/06/2020 14:34:00.652 [99051FFBA00CVP (coral)] fastboot reboot => OKAY: Rebooting (1ms)
+08/06/2020 14:34:00.761 [99051FFBA00CVP (coral)] DEVICE_DISCONNECTED
+08/06/2020 14:34:00.762 [99051FFBA00CVP (coral)] fastboot DISCONNECTING
+08/06/2020 14:34:00.762 [99051FFBA00CVP (coral)] fastboot DISCONNECTED
+08/06/2020 14:34:00.763 [99051FFBA00CVP (coral)] flash<1> COMPLETE <UNKNOWN_BUILD>/coral-eng NON_RELEASE_KEY (3m)
+08/06/2020 14:34:00.765 CLOSED
