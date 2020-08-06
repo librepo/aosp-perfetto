@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7cf0fb68_01de463c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-06T11:23:43Z",
+      "side": 1,
+      "message": "Good point, thanks. Renamed to slice_idx_to_all_flows_map\nDone",
+      "parentUuid": "b2c0e5d2_9b170dd9",
+      "revId": "4b97a9b69330b5e2461ac1647c80e10dad588101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0064311c_94611f64",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
@@ -74,6 +92,30 @@
       "revId": "4b97a9b69330b5e2461ac1647c80e10dad588101",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "713519cb_927ee955",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-06T11:23:43Z",
+      "side": 1,
+      "message": "Oh, yeah, typo.\nDone",
+      "parentUuid": "0064311c_94611f64",
+      "range": {
+        "startLine": 1053,
+        "startChar": 54,
+        "endLine": 1053,
+        "endChar": 58
+      },
+      "revId": "4b97a9b69330b5e2461ac1647c80e10dad588101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
