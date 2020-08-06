@@ -2,6 +2,230 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b75bc43_f0cc1650",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "Would be great to have a bit more detail in the commit message",
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b55a82a7_536b669d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "Could the methods for loading/saving be moved into a separate file with unittests.",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 31
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d01d6dc_150f264f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "This ends up reading from local storage on every frame, I think that we could avoid that by caching the stored configs.",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 847,
+        "endChar": 74
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4244b2_b99ee56c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "We should handle the case where the configs are not valid JSON.",
+      "range": {
+        "startLine": 849,
+        "startChar": 40,
+        "endLine": 849,
+        "endChar": 70
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf796eb9_ac0ce43e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "At the moment the three jobs this code has to do (1. saving/loading configs to local storage, 2. validation, 3. displaying the configs) are all mixed together. It\u0027s normally better design if they can be separated. For example one class to load/save the configs, a method to validate a config, and separate code to render the list of configs. That way each part can be easily tested (or replaced) in isolation.",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 15
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab26d309_0c63fb13",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "Let\u0027s try to put these in the CSS where possible",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 67
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd006447_eadd6d1f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "Rather than this could we add/removed a `.selected` CSS class",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 72
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4da4dc_a2253016",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "Let\u0027s try to put these in the CSS where possible",
+      "range": {
+        "startLine": 867,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 18
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3efd9561_ab494bda",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "Let\u0027s try to put these in the CSS where possible.",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 59
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38be38b2_07d1fa20",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "As you mentioned in our meeting this isn\u0027t sufficient to protect against crashes as the type of keys can change. As soon as this code lands people will being saving configs, from then on until this TODO is resolved we will not able to change the Config type with confidence. I would prefer if we did not land a version of this code that leaves us open to that. Happy to land either the \"load only\" version we discussed, or a version of this that rejects invalid configs (either in part or whole).",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 52
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62fbf24b_fb2e6798",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -117,6 +341,29 @@
       "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c09a85e5_577e19f0",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-06T14:30:10Z",
+      "side": 1,
+      "message": "Let\u0027s try to put these in the CSS where possible",
+      "range": {
+        "startLine": 969,
+        "startChar": 0,
+        "endLine": 969,
+        "endChar": 38
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
