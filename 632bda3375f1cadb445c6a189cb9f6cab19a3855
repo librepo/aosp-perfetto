@@ -1,0 +1,400 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66dec62c_b3d807a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "Ha, seems like you chose to go all-in right away after all 😄 It doesn\u0027t look super complicated at first look, so maybe it\u0027s fine to land the load/store to local storage as V0.\n\nIsabelle or Hector, do you have opinions on the UX part in particular? 😊",
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aed8e6f5_3d5c022f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "nit: NamedRecordConfig or something similar? (also update \"Configs\" interface to match)\n\nmight make sense to move these further up in the file, not sure what the style guidelines for interleaving of types are in typescript? 😊",
+      "range": {
+        "startLine": 834,
+        "startChar": 10,
+        "endLine": 834,
+        "endChar": 16
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab6db15d_801afc39",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "hjd, taylori: Is this a sane place for this state, or do you prefer to encapsulate this somewhere?",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 844,
+        "endChar": 21
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c1cd71_27118cbf",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "nit: maybe \"getSavedConfigList\"?",
+      "range": {
+        "startLine": 846,
+        "startChar": 9,
+        "endLine": 846,
+        "endChar": 23
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e3e255_118f3d46",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 847,
+        "endChar": 47
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "805ec04c_9b47620f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "can we define this key as a constant somewhere and use the constant whenever we operate on it (maybe name it \u0027recordConfigs\u0027 or similar)",
+      "range": {
+        "startLine": 849,
+        "startChar": 58,
+        "endLine": 849,
+        "endChar": 65
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f971a6_14903391",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "nit: comments are sentences - start with a capitalized word and end with a period 😊",
+      "range": {
+        "startLine": 857,
+        "startChar": 7,
+        "endLine": 857,
+        "endChar": 14
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c3e927_926677f5",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "Could we make it so that the rows don\u0027t change height / positions whenever you add/remove a config to the list?",
+      "range": {
+        "startLine": 863,
+        "startChar": 17,
+        "endLine": 863,
+        "endChar": 23
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac0c93f_b627a93e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "I\u0027d replace this with a\n// TODO(bsebastien): Add a way to rename saved configs.\n\nThough I\u0027m also not sure if we really need that, you could just load a config, save it with a new name and then delete the old one.. 😊",
+      "range": {
+        "startLine": 890,
+        "startChar": 15,
+        "endLine": 895,
+        "endChar": 27
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4479e23_4cee4bfa",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "nit: comments are sentences - start with a capitalized word and end with a period 😊",
+      "range": {
+        "startLine": 906,
+        "startChar": 5,
+        "endLine": 906,
+        "endChar": 11
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a145205_a40a48a4",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "you\u0027re only covering keys that were in config but not in globals.state.recordConfig. We probably also need to check this the other way around, i.e. keys that exist in globals.state.recordConfig but not in config.\n\nFWIW, it might make more sense to compare against the \"default\" config (createEmptyRecordConfig()) rather than globals.state.recordConfig. Then anything that isn\u0027t set in |config| should be copied over from the default config.\n\nAnother aspect I\u0027m not sure about: Do we need to implement this comparison only on the top-level properties of the RecordConfig objects? I think right now we don\u0027t have sub-dicts in the RecordConfig right? (+hjd/taylori :))\n\nLast thing: I\u0027d also add a:\n// TODO(bsebastien): Also check that types of properties match.",
+      "range": {
+        "startLine": 909,
+        "startChar": 2,
+        "endLine": 914,
+        "endChar": 5
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aed5f44_6dd33a70",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "add:\n// TODO(bsebastien): Show a warning message to the user in the UI.",
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abbf9322_db026edd",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "nit: maybe instead:\n\nWarning: Loaded config contains incompatible keys.\\n\\\nIt may have been created with an older version of the UI.\\n\\\nIgnored keys: ..",
+      "range": {
+        "startLine": 918,
+        "startChar": 9,
+        "endLine": 918,
+        "endChar": 58
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f78f12_ca44c478",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "An alternative may be to enforce that configs have unique names and you store the name of the selected config instead of the index. That way, you wouldn\u0027t need this index manipulation on delete. Not sure if that\u0027s more or less complex though 😊",
+      "range": {
+        "startLine": 933,
+        "startChar": 4,
+        "endLine": 933,
+        "endChar": 20
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7496db_08efa2ae",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "nit: load",
+      "range": {
+        "startLine": 964,
+        "startChar": 28,
+        "endLine": 964,
+        "endChar": 32
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c930db_7c7798db",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "@hjd/taylori: Should we hide this from \"real users\" somehow until we\u0027re confident it\u0027s ready?",
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f69cc04_4f2a978f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "nit: capitalize like the other titles, i.e. \"Save/load config\".\n\nhjd, taylori: any opinions on the exact wording here?",
+      "range": {
+        "startLine": 1303,
+        "startChar": 25,
+        "endLine": 1303,
+        "endChar": 41
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce3a3e3d_1cf637ae",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T08:36:02Z",
+      "side": 1,
+      "message": "not sure we need this .. it\u0027s a bit too long for the hover effect to look nicely.",
+      "range": {
+        "startLine": 1304,
+        "startChar": 23,
+        "endLine": 1304,
+        "endChar": 57
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
