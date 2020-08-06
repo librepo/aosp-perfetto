@@ -744,6 +744,7 @@ class JsonExporter {
 
   util::Status ExportSlices() {
     const auto& slices = storage_->slice_table();
+    const auto slice_idx_to_all_flows_map = ComputeAllFlows();
     for (uint32_t i = 0; i < slices.row_count(); ++i) {
       // Skip slices with empty category - these are ftrace/system slices that
       // were also imported into the raw table and will be exported from there
@@ -1003,8 +1004,59 @@ class JsonExporter {
           writer_.WriteCommonEvent(event);
         }
       }
+      auto flows_it = slice_idx_to_all_flows_map.find(slices.id()[i].value);
+      if (flows_it != slice_idx_to_all_flows_map.end()) {
+        for (const auto& flow_event : flows_it->second) {
+          writer_.WriteCommonEvent(flow_event);
+        }
+      }
     }
     return util::OkStatus();
+  }
+
+  base::Optional<Json::Value> CreateFlowEventV1(uint32_t flow_id,
+                                                SliceId slice_id,
+                                                bool flow_begin) {
+    Json::Value event;
+    const auto& slices = storage_->slice_table();
+    const auto& tracks = storage_->thread_track_table();
+
+    auto opt_slice_idx = slices.id().IndexOf(slice_id);
+    if (!opt_slice_idx)
+      return base::nullopt;
+    uint32_t slice_idx = opt_slice_idx.value();
+
+    TrackId track_id = storage_->slice_table().track_id()[slice_idx];
+    auto opt_track_idx = tracks.id().IndexOf(track_id);
+    if (!opt_track_idx)
+      return base::nullopt;
+
+    UniqueTid utid = tracks.utid()[opt_track_idx.value()];
+    auto pid_and_tid = UtidToPidAndTid(utid);
+    event["id"] = flow_id;
+    event["pid"] = pid_and_tid.first;
+    event["tid"] = pid_and_tid.second;
+    event["cat"] = GetNonNullString(storage_, slices.category()[slice_idx]);
+    event["name"] = GetNonNullString(storage_, slices.name()[slice_idx]);
+    event["ph"] = (flow_begin ? 's' : 'f');
+    event["ts"] = slices.ts()[slice_idx];
+    return std::move(event);
+  }
+
+  std::unordered_map<uint32_t, std::vector<Json::Value>> ComputeAllFlows() {
+    std::unordered_map<uint32_t, std::vector<Json::Value>> flows;
+    const auto& flow_table = storage_->flow_table();
+    for (uint32_t i = 0; i < flow_table.row_count(); i++) {
+      SliceId slice_out = flow_table.slice_out()[i];
+      SliceId slice_in = flow_table.slice_in()[i];
+      auto out_event = CreateFlowEventV1(i, slice_out, /* flow_begin = */ true);
+      auto in_event = CreateFlowEventV1(i, slice_in, /* flow_begin = */ false);
+      if (out_event)
+        flows[slice_out.value].push_back(out_event.value());
+      if (in_event)
+        flows[slice_in.value].push_back(in_event.value());
+    }
+    return flows;
   }
 
   Json::Value ConvertLegacyRawEventToJson(uint32_t index) {
