@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "8790f2ea_9c84313e",
+        "filename": "include/perfetto/ext/base/temp_file.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "Ah yeah well spotted, it was from a previous attempt I rolled back.",
+      "parentUuid": "511a5049_cf3e3c91",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6d5a966_71a343cc",
         "filename": "protos/perfetto/config/stress_test_config.proto",
         "patchSetId": 9
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "51278de3_ca558483",
+        "filename": "protos/perfetto/config/stress_test_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "Hmm no this is different.\nHere what I want is\n1. write half packet (but leave it \"Open\")\n2. sleep\n3. write the other half (And destroy the handle)\n\nThis is to exercise the code path where a writer writes a packet that spans across different chunks, but it takes a hwile while doing so, so the patch with the size backfill is available only later.",
+      "parentUuid": "b6d5a966_71a343cc",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d78c230_89150c59",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 9
@@ -102,6 +150,30 @@
       "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1355ac50_fc63072d",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d78c230_89150c59",
+      "range": {
+        "startLine": 128,
+        "startChar": 28,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +223,54 @@
     },
     {
       "key": {
+        "uuid": "d6bcc9ec_5f5949bc",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "Yeah fixed it separately in  r.android.com/1393158",
+      "parentUuid": "2f417eae_424d4350",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c5eb5ee_41893d2f",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "yeah addressed in r.android.com/1393158",
+      "parentUuid": "74de326e_1999e61a",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 61
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "846d22d7_fd5e8072",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 9
@@ -174,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "30914484_d9019056",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "Given it\u0027s just a one line and there is only one ionstance in the codebase I\u0027d keep it here",
+      "parentUuid": "846d22d7_fd5e8072",
+      "range": {
+        "startLine": 259,
+        "startChar": 36,
+        "endLine": 263,
+        "endChar": 6
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df89674_dfe0c347",
         "filename": "test/stress_test/stress_test.cc",
         "patchSetId": 9
@@ -194,6 +338,30 @@
       "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf0ce6b_e0ac46aa",
+        "filename": "test/stress_test/stress_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3df89674_dfe0c347",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +411,30 @@
     },
     {
       "key": {
+        "uuid": "8648ca03_6583678a",
+        "filename": "test/stress_test/stress_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "uh a string concatenation? Not sure TBH. Also note that even the base dir is different.\nHow would the function look like?",
+      "parentUuid": "049e300d_278152f6",
+      "range": {
+        "startLine": 168,
+        "startChar": 45,
+        "endLine": 168,
+        "endChar": 73
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1f77cf0_ab294555",
         "filename": "test/stress_test/stress_test.cc",
         "patchSetId": 9
@@ -263,6 +455,30 @@
       "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58caeb43_c1d59a93",
+        "filename": "test/stress_test/stress_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "a1f77cf0_ab294555",
+      "range": {
+        "startLine": 173,
+        "startChar": 25,
+        "endLine": 173,
+        "endChar": 51
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +505,30 @@
     },
     {
       "key": {
+        "uuid": "960c7da8_a86aa2a0",
+        "filename": "test/stress_test/stress_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "I assume you mean losses and all the rest, right?\nGood point, yes, adding a todo.",
+      "parentUuid": "319d8078_595e9408",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 11
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92b775a6_d59b5042",
         "filename": "test/stress_test/stress_test.cc",
         "patchSetId": 9
@@ -309,6 +549,30 @@
       "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0acd3a_9c12570a",
+        "filename": "test/stress_test/stress_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-06T14:35:09Z",
+      "side": 1,
+      "message": "Oh yeah, its because of the thread-destructor causes a flush of the TraceWriter.",
+      "parentUuid": "92b775a6_d59b5042",
+      "range": {
+        "startLine": 235,
+        "startChar": 32,
+        "endLine": 239,
+        "endChar": 5
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
