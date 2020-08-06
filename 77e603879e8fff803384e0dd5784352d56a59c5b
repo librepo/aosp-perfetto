@@ -93,6 +93,30 @@
       "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5a44593_c09cb11a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-06T14:26:58Z",
+      "side": 1,
+      "message": "Ah, didn\u0027t realize it was a comma. No worries in that case 😊 alternatively just + instead of ,",
+      "parentUuid": "8a2e0486_20b58b50",
+      "range": {
+        "startLine": 911,
+        "startChar": 21,
+        "endLine": 911,
+        "endChar": 22
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
