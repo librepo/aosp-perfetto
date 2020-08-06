@@ -1127,6 +1127,8 @@ void FtraceParser::ParseGpuMemTotal(int64_t ts, protozero::ConstBytes data) {
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(gpu_mem_total.size()), track);
   } else {
+    // Process emitting the packet can be different from the pid in the event.
+    context_->process_tracker->GetOrCreateProcess(pid);
     UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
     context_->event_tracker->PushProcessCounterForThread(
         ts, static_cast<double>(gpu_mem_total.size()),
