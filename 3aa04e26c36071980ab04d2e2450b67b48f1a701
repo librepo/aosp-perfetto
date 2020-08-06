@@ -33,6 +33,23 @@
       "revId": "3aa04e26c36071980ab04d2e2450b67b48f1a701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba189eb0_77114047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-06T13:31:08Z",
+      "side": 1,
+      "message": "As discussed offline we should actually add a diff test for importing from proto format. For both v1 and v2 events.",
+      "revId": "3aa04e26c36071980ab04d2e2450b67b48f1a701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
