@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8469c079_fd272c29",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-06T08:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8c1728_8e90c5b7",
+      "revId": "9a67350395acba9a8f969ea5af213970ab1fc13c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8971d1b_ab96d759",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 10
