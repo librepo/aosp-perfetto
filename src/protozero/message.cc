@@ -38,14 +38,13 @@ std::atomic<uint32_t> g_generation;
 
 }  // namespace
 
-// static
-constexpr uint32_t Message::kMaxNestingDepth;
-
 // Do NOT put any code in the constructor or use default initialization.
 // Use the Reset() method below instead. See the header for the reason why.
 
 // This method is called to initialize both root and nested messages.
-void Message::Reset(ScatteredStreamWriter* stream_writer) {
+void Message::Reset(ScatteredStreamWriter* stream_writer,
+                    ObjectArena* arena,
+                    uint16_t depth) {
 // Older versions of libstdcxx don't have is_trivially_constructible.
 #if !defined(__GLIBCXX__) || __GLIBCXX__ >= 20170516
   static_assert(std::is_trivially_constructible<Message>::value,
@@ -55,18 +54,13 @@ void Message::Reset(ScatteredStreamWriter* stream_writer) {
   static_assert(std::is_trivially_destructible<Message>::value,
                 "Message must be trivially destructible");
 
-  static_assert(
-      sizeof(Message::nested_messages_arena_) >=
-          kMaxNestingDepth *
-              (sizeof(Message) - sizeof(Message::nested_messages_arena_)),
-      "Message::nested_messages_arena_ is too small");
-
   stream_writer_ = stream_writer;
+  arena_ = arena;
   size_ = 0;
   size_field_ = nullptr;
   size_already_written_ = 0;
-  nested_message_ = nullptr;
-  nesting_depth_ = 0;
+  // nested_message_ = nullptr;
+  nesting_depth_ = depth;
   finalized_ = false;
 #if PERFETTO_DCHECK_IS_ON()
   handle_ = nullptr;
@@ -79,8 +73,7 @@ void Message::AppendString(uint32_t field_id, const char* str) {
 }
 
 void Message::AppendBytes(uint32_t field_id, const void* src, size_t size) {
-  if (nested_message_)
-    EndNestedMessage();
+  MaybeEndNestedMessage();
 
   PERFETTO_DCHECK(size < proto_utils::kMaxMessageLength);
   // Write the proto preamble (field id, type and length of the field).
@@ -124,8 +117,11 @@ uint32_t Message::Finalize() {
   if (finalized_)
     return size_;
 
-  if (nested_message_)
-    EndNestedMessage();
+  // PERFETTO_DLOG("Finalize begin, cur: %u", nesting_depth_);
+  MaybeEndNestedMessage();
+  // PERFETTO_DLOG("Finalize end, cur: %u", nesting_depth_);
+
+  PERFETTO_DCHECK(nesting_depth_ == arena_->depth());
 
   // Write the length of the nested message a posteriori, using a leading-zero
   // redundant varint encoding.
@@ -147,9 +143,12 @@ uint32_t Message::Finalize() {
   return size_;
 }
 
-void Message::BeginNestedMessageInternal(uint32_t field_id, Message* message) {
-  if (nested_message_)
-    EndNestedMessage();
+Message* Message::BeginNestedMessageInternal(uint32_t field_id) {
+  // PERFETTO_DLOG("BeginNestedMessageInternal, parent: %u, field=%u. Cur: %p",
+  // nesting_depth_, field_id, reinterpret_cast<void*>(this));
+  MaybeEndNestedMessage();
+  // PERFETTO_DLOG("BeginNestedMessageInternal:p2 parent: %u, field=%u. Cur:
+  // %p", nesting_depth_, field_id, reinterpret_cast<void*>(this));
 
   // Write the proto preamble for the nested message.
   uint8_t data[proto_utils::kMaxTagEncodedSize];
@@ -157,21 +156,32 @@ void Message::BeginNestedMessageInternal(uint32_t field_id, Message* message) {
       proto_utils::MakeTagLengthDelimited(field_id), data);
   WriteToStream(data, data_end);
 
-  message->Reset(stream_writer_);
-  PERFETTO_CHECK(nesting_depth_ < kMaxNestingDepth);
-  message->nesting_depth_ = nesting_depth_ + 1;
+  PERFETTO_DCHECK(arena_->depth() == nesting_depth_);
+  Message* message = arena_->Push();
+  message->Reset(stream_writer_, arena_, nesting_depth_ + 1);
 
   // The length of the nested message cannot be known upfront. So right now
   // just reserve the bytes to encode the size after the nested message is done.
   message->set_size_field(
       stream_writer_->ReserveBytes(proto_utils::kMessageLengthFieldSize));
   size_ += proto_utils::kMessageLengthFieldSize;
-  nested_message_ = message;
+
+  PERFETTO_DCHECK(message == nested_message());
+  // nested_message_ = message;
+  return message;
 }
 
 void Message::EndNestedMessage() {
-  size_ += nested_message_->Finalize();
-  nested_message_ = nullptr;
+  // PERFETTO_DLOG("EndNestedMessage, cur: %u, tot: %u", nesting_depth_,
+  // arena_->depth());
+  size_ += nested_message()->Finalize();
+  // PERFETTO_DLOG("EndNestedMessage after finalize, cur: %u, tot: %u",
+  // nesting_depth_, arena_->depth());
+
+  PERFETTO_DCHECK(nesting_depth_ + 1 == arena_->depth());
+  arena_->Pop();  // TODO think to recursion. DNS
+  // TODO use asan poisoning-unpoisoning properly.
+  // nested_message_ = nullptr;
 }
 
 }  // namespace protozero
