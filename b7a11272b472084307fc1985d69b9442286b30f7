@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e64af06f_32e63605",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-07T15:36:14Z",
+      "side": 1,
+      "message": "Thanks Lalit, this works.",
+      "parentUuid": "54b58ed8_c9a95c7c",
+      "range": {
+        "startLine": 1130,
+        "startChar": 78,
+        "endLine": 1131,
+        "endChar": 55
+      },
+      "revId": "b7a11272b472084307fc1985d69b9442286b30f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8b44960_d784cba7",
         "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "b7a11272b472084307fc1985d69b9442286b30f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf9907a0_b1b23db1",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-07T15:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8b44960_d784cba7",
+      "range": {
+        "startLine": 746,
+        "startChar": 78,
+        "endLine": 748,
+        "endChar": 71
+      },
+      "revId": "b7a11272b472084307fc1985d69b9442286b30f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
