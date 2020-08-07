@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "0a131b1f_d33fe81b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-07T16:13:41Z",
+      "side": 1,
+      "message": "Reopening regarding the validating comparison between old/new export and the comment about maybe needing to keep the original event names/categories of v1 events somehow.\n\nWe can only really set the name to something like \"flow_event\" if that\u0027s not visible in the legacy UI (e.g. when you select a slice with a flow event and use the \"Incoming flow\" / \"Outgoing flow\" links in the slice details panel to navigate between slices and flow events).",
+      "parentUuid": "be73cbb4_dc778d15",
+      "range": {
+        "startLine": 1039,
+        "startChar": 19,
+        "endLine": 1040,
+        "endChar": 73
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf46c939_30a31993",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2

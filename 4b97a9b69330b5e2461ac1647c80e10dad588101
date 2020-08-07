@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "3d7cadc0_86cff52d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-07T16:13:41Z",
+      "side": 1,
+      "message": "FWIW, we (trace processor JSON import) also doesn\u0027t really care about the order (modulo same timestamps). All events go through a sorting phase first as well (between tokenizer and parser) 😊",
+      "parentUuid": "01d4d0fe_1f2b2e55",
+      "revId": "4b97a9b69330b5e2461ac1647c80e10dad588101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2c0e5d2_9b170dd9",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1
