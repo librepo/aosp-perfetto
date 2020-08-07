@@ -38,7 +38,7 @@ constexpr const char kStartWatermark[] = {'a', 'b', 'c', 'd',
 constexpr const char kEndWatermark[] = {'9', '8', '7', '6',
                                         'z', 'w', 'y', '\0'};
 
-class FakeRootMessage : public Message {};
+class FakeRootMessage : public protozero::RootMessage<Message> {};
 class FakeChildMessage : public Message {};
 
 uint32_t SimpleHash(const std::string& str) {
@@ -63,7 +63,7 @@ class MessageTest : public ::testing::Test {
       EXPECT_STREQ(kStartWatermark, reinterpret_cast<char*>(mem.get()));
       EXPECT_STREQ(kEndWatermark,
                    reinterpret_cast<char*>(mem.get() + sizeof(kStartWatermark) +
-                                           sizeof(Message)));
+                                           sizeof(FakeRootMessage)));
       mem.reset();
     }
     messages_.clear();
@@ -83,7 +83,7 @@ class MessageTest : public ::testing::Test {
     memcpy(msg_start + sizeof(FakeRootMessage), kEndWatermark,
            sizeof(kEndWatermark));
     messages_.push_back(std::move(mem));
-    FakeRootMessage* msg = reinterpret_cast<FakeRootMessage*>(msg_start);
+    FakeRootMessage* msg = new (msg_start) FakeRootMessage();
     msg->Reset(stream_writer_.get());
     return msg;
   }
@@ -105,7 +105,7 @@ class MessageTest : public ::testing::Test {
     for (uint32_t i = 1; i <= 128; ++i)
       msg->AppendBytes(i, kTestBytes, sizeof(kTestBytes));
 
-    if (depth < Message::kMaxNestingDepth) {
+    if (depth < 10) {
       auto* nested_msg =
           msg->BeginNestedMessage<FakeChildMessage>(1 + depth * 10);
       BuildNestedMessages(nested_msg, depth + 1);
@@ -172,16 +172,20 @@ TEST_F(MessageTest, NestedMessagesSimple) {
   Message* root_msg = NewMessage();
   root_msg->AppendVarInt(1 /* field_id */, 1);
 
+  PERFETTO_ILOG("Begin 128");  // DNS
   FakeChildMessage* nested_msg =
       root_msg->BeginNestedMessage<FakeChildMessage>(128 /* field_id */);
   ASSERT_EQ(0u, reinterpret_cast<uintptr_t>(nested_msg) % sizeof(void*));
   nested_msg->AppendVarInt(2 /* field_id */, 2);
+
+  PERFETTO_ILOG("Begin 129");  // DNS
 
   nested_msg =
       root_msg->BeginNestedMessage<FakeChildMessage>(129 /* field_id */);
   nested_msg->AppendVarInt(4 /* field_id */, 2);
 
   root_msg->AppendVarInt(5 /* field_id */, 3);
+  PERFETTO_ILOG("Done");  // DNS
 
   // The expected size of the root message is supposed to be 20 bytes:
   //   2 bytes for the varint field (id: 1) (1 for preamble and one for payload)
@@ -293,11 +297,10 @@ TEST_F(MessageTest, StressTest) {
 
 TEST_F(MessageTest, DestructInvalidMessageHandle) {
   FakeRootMessage* msg = NewMessage();
-  EXPECT_DCHECK_DEATH(
-      {
-        MessageHandle<FakeRootMessage> handle(msg);
-        ResetMessage(msg);
-      });
+  EXPECT_DCHECK_DEATH({
+    MessageHandle<FakeRootMessage> handle(msg);
+    ResetMessage(msg);
+  });
 }
 
 TEST_F(MessageTest, MessageHandle) {

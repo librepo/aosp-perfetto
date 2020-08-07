@@ -18,6 +18,7 @@
 #define SRC_TRACING_CORE_NULL_TRACE_WRITER_H_
 
 #include "perfetto/ext/tracing/core/trace_writer.h"
+#include "perfetto/protozero/message.h"
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/protozero/scattered_stream_null_delegate.h"
 
@@ -47,7 +48,8 @@ class NullTraceWriter : public TraceWriter {
 
   // The packet returned via NewTracePacket(). Its owned by this class,
   // TracePacketHandle has just a pointer to it.
-  std::unique_ptr<protos::pbzero::TracePacket> cur_packet_;
+  std::unique_ptr<protozero::RootMessage<protos::pbzero::TracePacket>>
+      cur_packet_;
 };
 
 }  // namespace perfetto
