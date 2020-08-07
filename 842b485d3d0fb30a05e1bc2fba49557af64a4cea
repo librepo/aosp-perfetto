@@ -16,6 +16,23 @@
       "revId": "842b485d3d0fb30a05e1bc2fba49557af64a4cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15b90fe7_f4c109bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-07T14:00:14Z",
+      "side": 1,
+      "message": "LGTM! I like the chevrons :)",
+      "revId": "842b485d3d0fb30a05e1bc2fba49557af64a4cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
