@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c376d9d_6bde398b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-07T20:36:11Z",
+      "side": 1,
+      "message": "I will submit this cl today, unless i see some test failures.",
+      "revId": "0430ce899921a6bd2ec4601ad2c35a4f139f34ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
