@@ -16,6 +16,40 @@
       "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f32112_249467f3",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T18:13:31Z",
+      "side": 1,
+      "message": "this is where all related threads are loaded",
+      "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9502c01a_51d33c0c",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T18:13:31Z",
+      "side": 1,
+      "message": "just drawing a straight line of size 100px, to the left and to the right (for IN and for OUT flows)",
+      "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
