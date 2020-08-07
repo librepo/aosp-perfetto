@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9382059_82ca5e2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T16:09:20Z",
+      "side": 1,
+      "message": "ptal, thanks! I still need to work out the tests but something is wrong with my Python setup",
+      "revId": "c85e6bed64a77d9a81a9a3cb4c576ff44599b141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
