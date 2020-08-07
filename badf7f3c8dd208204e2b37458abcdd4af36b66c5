@@ -1,0 +1,31 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004258685",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1392027?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0bbdb55_041c6e13",
+        "filename": ".logpile/remote_local_flashstation.1596749437394.log",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-07T00:20:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 17,
+        "startChar": 110,
+        "endLine": 17,
+        "endChar": 116
+      },
+      "revId": "badf7f3c8dd208204e2b37458abcdd4af36b66c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
