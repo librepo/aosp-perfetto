@@ -24,11 +24,25 @@ import {verticalScrollToTrack} from './scroll_helper';
 export class ChromeSliceDetailsPanel extends Panel {
   view() {
     const sliceInfo = globals.sliceDetails;
+    const flowInfo = globals.flowDetails;
+    const flowRows: Array<m.Vnode<string, string>> = [];
+    flowInfo.flowsIn.forEach((flow, idx) => {
+      flowRows.push(
+          m('tr',
+            m('th', `[IN] Flow ${idx}`),
+            m('td', `${flow.sliceOutName} -> ${flow.sliceInName}`)));
+    });
+    flowInfo.flowsOut.forEach((flow, idx) => {
+      flowRows.push(
+          m('tr',
+            m('th', `[OUT] Flow ${idx}`),
+            m('td', `${flow.sliceOutName} -> ${flow.sliceInName}`)));
+    });
     if (sliceInfo.ts !== undefined && sliceInfo.dur !== undefined &&
         sliceInfo.name !== undefined) {
       return m(
           '.details-panel',
-          m('.details-panel-heading', m('h2', `Slice Details`)),
+          m('.details-panel-heading', m('h2', `Slice Details [TEST]`)),
           m(
               '.details-table',
               m('table.half-width',
@@ -50,6 +64,7 @@ export class ChromeSliceDetailsPanel extends Panel {
                         toNs(sliceInfo.dur) === -1 ?
                             '-1 (Did not end)' :
                             timeToCode(sliceInfo.dur)}`)),
+                ...flowRows,
                 this.getDescription(sliceInfo.description),
                 this.getArgs(sliceInfo.args)),
               ));

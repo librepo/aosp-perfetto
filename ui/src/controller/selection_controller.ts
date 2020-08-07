@@ -14,7 +14,13 @@
 
 import {Engine} from '../common/engine';
 import {fromNs, toNs} from '../common/time';
-import {Arg, Args, CounterDetails, SliceDetails} from '../frontend/globals';
+import {
+  Arg,
+  Args,
+  CounterDetails,
+  Flow,
+  SliceDetails
+} from '../frontend/globals';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 
 import {Controller} from './controller';
@@ -91,6 +97,39 @@ export class SelectionController extends Controller<'main'> {
         from annotation_slice
         where id = ${selectedId}`;
       }
+      const flowQuery = `
+        select 
+          t1.name as slice_out_name, t.slice_out as slice_out_id,
+          t2.name as slice_in_name, t.slice_in as slice_in_id
+        from flow t
+        join slice t1 on t.slice_out = t1.slice_id
+        join slice t2 on t.slice_in = t2.slice_id
+        where t.slice_out = ${selectedId} or t.slice_in = ${selectedId};
+      `;
+
+      this.args.engine.query(flowQuery).then(result => {
+        const selection = globals.state.currentSelection;
+        if (selection && selection.kind === selectedKind &&
+            selection.id === selectedId) {
+          const flowsIn: Flow[] = [];
+          const flowsOut: Flow[] = [];
+          for (let i = 0; i < result.numRecords; i++) {
+            const sliceOutName = result.columns[0].stringValues![i];
+            const sliceOutId = result.columns[1].longValues![i];
+            const sliceInName = result.columns[2].stringValues![i];
+            const sliceInId = result.columns[3].longValues![i];
+            const flow:
+                Flow = {sliceOutName, sliceOutId, sliceInName, sliceInId};
+            if (sliceOutId === selectedId) {
+              flowsOut.push(flow);
+            } else {
+              flowsIn.push(flow);
+            }
+          }
+          globals.publish('FlowDetails', {flowsIn, flowsOut});
+        }
+      });
+
       this.args.engine.query(sqlQuery).then(result => {
         // Check selection is still the same on completion of query.
         const selection = globals.state.currentSelection;

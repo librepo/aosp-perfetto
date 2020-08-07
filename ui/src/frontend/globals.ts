@@ -46,6 +46,16 @@ export interface SliceDetails {
   args?: Args;
   description?: Description;
 }
+export interface Flow {
+  sliceInId: number;
+  sliceOutId: number;
+  sliceInName: string;
+  sliceOutName: string;
+}
+export interface FlowDetails {
+  flowsIn: Flow[];
+  flowsOut: Flow[];
+}
 
 export interface CounterDetails {
   startTime?: number;
@@ -109,6 +119,7 @@ class Globals {
   private _aggregateDataStore?: AggregateDataStore = undefined;
   private _threadMap?: ThreadMap = undefined;
   private _sliceDetails?: SliceDetails = undefined;
+  private _flowDetails?: FlowDetails = undefined;
   private _counterDetails?: CounterDetails = undefined;
   private _heapProfileDetails?: HeapProfileDetails = undefined;
   private _cpuProfileDetails?: CpuProfileDetails = undefined;
@@ -151,6 +162,7 @@ class Globals {
     this._aggregateDataStore = new Map<string, AggregateData>();
     this._threadMap = new Map<number, ThreadDesc>();
     this._sliceDetails = {};
+    this._flowDetails = {flowsIn: [], flowsOut: []};
     this._counterDetails = {};
     this._heapProfileDetails = {};
     this._cpuProfileDetails = {};
@@ -203,6 +215,14 @@ class Globals {
 
   set sliceDetails(click: SliceDetails) {
     this._sliceDetails = assertExists(click);
+  }
+
+  get flowDetails() {
+    return assertExists(this._flowDetails);
+  }
+
+  set flowDetails(click: FlowDetails) {
+    this._flowDetails = assertExists(click);
   }
 
   get counterDetails() {

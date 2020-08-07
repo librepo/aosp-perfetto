@@ -130,6 +130,23 @@ export class ChromeSliceTrack extends Track<Config, Data> {
           ctx.strokeRect(
               rectXStart, rectYStart - 1.5, rectWidth, SLICE_HEIGHT + 3);
           ctx.closePath();
+          globals.flowDetails.flowsIn.forEach((_) => {
+            ctx.strokeStyle = '#404040';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(rectXStart, rectYStart + SLICE_HEIGHT * 0.5);
+            ctx.lineTo(rectXStart - 100, rectYStart + SLICE_HEIGHT * 0.5);
+            ctx.stroke();
+          });
+          globals.flowDetails.flowsOut.forEach((_) => {
+            ctx.strokeStyle = '#404040';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(rectXStart + rectWidth, rectYStart + SLICE_HEIGHT * 0.5);
+            ctx.lineTo(
+                rectXStart + rectWidth + 100, rectYStart + SLICE_HEIGHT * 0.5);
+            ctx.stroke();
+          });
         };
       }
 
