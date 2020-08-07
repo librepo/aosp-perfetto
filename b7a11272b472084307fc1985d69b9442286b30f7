@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b58ed8_c9a95c7c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-07T12:38:01Z",
+      "side": 1,
+      "message": "I don\u0027t think this method does what you want. If you know for a fact that the pid is *actually* a tgid and not a tid, you should call UpdateThread(tid, tgid) which will do the right thing behind the scenes and give you the utid.\n\nYou can replace this line and the line below with this.",
+      "range": {
+        "startLine": 1130,
+        "startChar": 78,
+        "endLine": 1131,
+        "endChar": 55
+      },
+      "revId": "b7a11272b472084307fc1985d69b9442286b30f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b44960_d784cba7",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-07T12:38:01Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 746,
+        "startChar": 78,
+        "endLine": 748,
+        "endChar": 71
+      },
+      "revId": "b7a11272b472084307fc1985d69b9442286b30f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
