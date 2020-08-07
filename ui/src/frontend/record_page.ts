@@ -29,6 +29,7 @@ import {
   RecordingTarget
 } from '../common/state';
 import {MAX_TIME, RecordMode} from '../common/state';
+import {createEmptyRecordConfig, RecordConfig} from '../common/state';
 import {AdbOverWebUsb} from '../controller/adb';
 
 import {globals} from './globals';
@@ -107,6 +108,23 @@ FTRACE_CATEGORIES.set('sync/*', 'sync');
 FTRACE_CATEGORIES.set('task/*', 'task');
 FTRACE_CATEGORIES.set('task/*', 'task');
 FTRACE_CATEGORIES.set('vmscan/*', 'vmscan');
+
+const LOCAL_STORAGE_RECORD_CONFIGS_KEY = 'recordConfigs';
+
+interface NamedRecordConfig {
+  title: string;
+  data: RecordConfig;
+  key: string;
+}
+
+interface NamedRecordConfigs {
+  configs: NamedRecordConfig[];
+}
+
+let configToUse = '';
+let titleConfig = '';
+let recordConfigs: NamedRecordConfigs;
+let initializeOnceRecordConfig = false;
 
 function RecSettings(cssClass: string) {
   const S = (x: number) => x * 1000;
@@ -830,6 +848,172 @@ function Instructions(cssClass: string) {
       recordingLog());
 }
 
+function emptyRecordConfigs() {
+  const configs: NamedRecordConfigs = {configs: []};
+  recordConfigs = configs;
+  window.localStorage.setItem(
+      LOCAL_STORAGE_RECORD_CONFIGS_KEY, JSON.stringify(configs));
+}
+
+function initalizeRecordConfigs(initializeOnce: boolean) {
+  if (initializeOnce === true && initializeOnceRecordConfig === true) {
+    return;
+  }
+
+  // Arrives here only when the page is loaded for the first time or for actions
+  // like delete/add items
+
+  const configsLocalStorage =
+      window.localStorage.getItem(LOCAL_STORAGE_RECORD_CONFIGS_KEY);
+  if (configsLocalStorage) {
+    try {
+      recordConfigs = JSON.parse(configsLocalStorage);
+    } catch (e) {
+      emptyRecordConfigs();
+    }
+  } else {
+    emptyRecordConfigs();
+  }
+
+  initializeOnceRecordConfig = true;
+}
+
+function displayRecordConfigs() {
+  return recordConfigs.configs.map((item) => {
+    return m(
+        'div',
+        {
+          style: {height: '40px', width: '100%', margin: '10px'},
+        },
+        [
+          m('button',
+            {
+              style: {
+                background: item.key === configToUse ? 'green' : null,
+                height: '100%',
+                width: '80%',
+              },
+              onclick: () => {
+                configToUse = item.key;
+                loadConfig(item.data);
+              }
+            },
+            item.title),
+          m('button',
+            {
+              style: {margin: '10px', background: 'red'},
+              onclick: () => {
+                deleteConfigByIndex(item.key);
+              }
+            },
+            'delete'),
+        ]);
+  });
+}
+
+function getSavedConfigList() {
+  // Initialize once recordConfigs
+  initalizeRecordConfigs(true);
+
+  if (recordConfigs.configs.length === 0) {
+    return [];
+  }
+
+  // Display all the configurations saved.
+  return displayRecordConfigs();
+}
+
+function loadConfig(config: RecordConfig) {
+  // Remove the keys that are not in both globals.state.recordConfig and config.
+  const newConfig: RecordConfig = createEmptyRecordConfig();
+  const missingKeys: string[] = [];
+  // TODO(bsebastien): Also check that types of properties match.
+  Object.entries(config).forEach(([key, value]) => {
+    if (key in newConfig && typeof value === typeof newConfig[key]) {
+      newConfig[key] = value;
+    } else {
+      missingKeys.push(key);
+    }
+  });
+
+  // TODO(bsebastien): Show a warning message to the user in the UI.
+  if (missingKeys.length > 0) {
+    console.warn(
+        'Warning: Loaded config contains incompatible keys.\n\
+        It may have been created with an older version of the UI.\n\
+        Ignored keys: ',
+        missingKeys.join(' '));
+  }
+
+  globals.dispatch(Actions.setRecordConfig({config: newConfig}));
+}
+
+function deleteConfigByIndex(key: string) {
+  initalizeRecordConfigs(false);
+
+  let idx = -1;
+  for (let i = 0; i < recordConfigs.configs.length; ++i) {
+    if (recordConfigs.configs[i].key === key) {
+      idx = i;
+      break;
+    }
+  }
+
+  if (idx !== -1) {
+    recordConfigs.configs.splice(idx, 1);
+    window.localStorage.setItem(
+        LOCAL_STORAGE_RECORD_CONFIGS_KEY, JSON.stringify(recordConfigs));
+  } else {
+    // TODO(bsebastien): Show a warning message to the user in the UI.
+    console.warn('The config selected doesn\'t exist any more');
+  }
+  globals.rafScheduler.scheduleFullRedraw();
+}
+
+function saveCurrentConfig() {
+  initalizeRecordConfigs(false);
+
+  const config: NamedRecordConfig = {
+    title: titleConfig.length === 0 ? new Date().toJSON() : titleConfig,
+    data: globals.state.recordConfig,
+    key: new Date().toJSON()
+  };
+
+  recordConfigs.configs.push(config);
+  window.localStorage.setItem(
+      LOCAL_STORAGE_RECORD_CONFIGS_KEY, JSON.stringify(recordConfigs));
+
+  titleConfig = '';
+
+  globals.rafScheduler.scheduleFullRedraw();
+}
+
+function Configurations(cssClass: string) {
+  return m(
+      `.record-section${cssClass}`,
+      {style: {display: 'block'}},
+      m('header', 'Save and load configurations'),
+      m('.buttons',
+        [
+          m('input', {
+            value: titleConfig,
+            placeholder: 'Title for config',
+            oninput() {
+              titleConfig = this.value;
+            }
+          }),
+          m('button',
+            {
+              style: {margin: '10px'},
+              onclick: () => {
+                saveCurrentConfig();
+              }
+            },
+            'Save current config')
+        ]),
+      getSavedConfigList());
+}
+
 function BufferUsageProgressBar() {
   if (!globals.state.recordingInProgress) return [];
 
@@ -1143,7 +1327,12 @@ function recordMenu(routePage: string) {
           m(`li${routePage === 'instructions' ? '.active' : ''}`,
             m('i.material-icons.rec', 'fiber_manual_record'),
             m('.title', 'Instructions'),
-            m('.sub', 'Generate config and instructions')))),
+            m('.sub', 'Generate config and instructions'))),
+        m('a[href="#!/record?p=config"]',
+          m(`li${routePage === 'config' ? '.active' : ''}`,
+            m('i.material-icons', 'tune'),
+            m('.title', 'Saved configs'),
+            m('.sub', 'Manage local configs')))),
       m('header', 'Probes'),
       m('ul', isChromeTarget(target) ? [chromeProbe] : [
         m('a[href="#!/record?p=cpu"]',
@@ -1186,6 +1375,7 @@ export const RecordPage = createPage({
     const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
       buffers: RecSettings,
       instructions: Instructions,
+      config: Configurations,
       cpu: CpuSettings,
       gpu: GpuSettings,
       power: PowerSettings,
