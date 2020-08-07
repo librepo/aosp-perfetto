@@ -30,13 +30,13 @@ using FlowId = uint64_t;
 class FlowTracker {
  public:
   explicit FlowTracker(TraceProcessorContext*);
-  ~FlowTracker();
+  virtual ~FlowTracker();
 
-  void Begin(TrackId track_id, FlowId flow_id);
+  virtual void Begin(TrackId track_id, FlowId flow_id);
 
-  void Step(TrackId track_id, FlowId flow_id);
+  virtual void Step(TrackId track_id, FlowId flow_id);
 
-  void End(TrackId track_id, FlowId flow_id, bool bind_enclosing_slice);
+  virtual void End(TrackId track_id, FlowId flow_id, bool bind_enclosing_slice);
 
   FlowId GetFlowIdForV1Event(uint64_t source_id, StringId cat, StringId name);
 
