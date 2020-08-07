@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "4dcc8765_f1226972",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-07T17:03:59Z",
+      "side": 1,
+      "message": "For v1 events the name is part of the ID so it has to match the slice it is connecting to no?",
+      "parentUuid": "0a131b1f_d33fe81b",
+      "range": {
+        "startLine": 1039,
+        "startChar": 19,
+        "endLine": 1040,
+        "endChar": 73
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf46c939_30a31993",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
