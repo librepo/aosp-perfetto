@@ -788,15 +788,24 @@ void FtraceParser::ParseLowmemoryKill(int64_t ts, ConstBytes blob) {
   // the case where we get an LMK event after a thread has already been killed.
   if (!opt_utid)
     return;
-
-  InstantId id = context_->event_tracker->PushInstant(
-      ts, lmk_id_, opt_utid.value(), RefType::kRefUtid, true);
+  UniqueTid utid = opt_utid.value();
 
   // Store the comm as an arg.
   auto comm_id = context_->storage->InternString(
       lmk.has_comm() ? lmk.comm() : base::StringView());
+
+  // TODO(hjd): Remove from instants table once all dependants are gone.
+  InstantId id = context_->event_tracker->PushInstant(ts, lmk_id_, utid,
+                                                      RefType::kRefUtid, true);
   context_->args_tracker->AddArgsTo(id).AddArg(comm_name_id_,
                                                Variadic::String(comm_id));
+
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  context_->slice_tracker->Instant(
+      ts, track_id, kNullStringId, lmk_id_,
+      [this, comm_id](ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(comm_name_id_, Variadic::String(comm_id));
+      });
 }
 
 void FtraceParser::ParseOOMScoreAdjUpdate(int64_t ts, ConstBytes blob) {

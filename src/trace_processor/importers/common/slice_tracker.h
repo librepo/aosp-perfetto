@@ -36,6 +36,20 @@ class SliceTracker {
   explicit SliceTracker(TraceProcessorContext*);
   virtual ~SliceTracker();
 
+  base::Optional<uint32_t> Instant(
+      int64_t timestamp,
+      TrackId track_id,
+      StringId category,
+      StringId name,
+      SetArgsCallback args_callback = SetArgsCallback()) {
+    base::Optional<uint32_t> id =
+        Begin(timestamp, track_id, category, name, args_callback);
+    if (id) {
+      End(timestamp, track_id, category, name);
+    }
+    return id;
+  }
+
   // virtual for testing
   virtual base::Optional<uint32_t> Begin(
       int64_t timestamp,
