@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "d4a5a42f_b688d892",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "If you open a second tab and you start to delete/add items to it, the first tab won\u0027t see the updates even if you use a specific key for every item, because for the first tab the data didn\u0027t change. This is because the config from localstorage now is only read once when the page is loaded. So, to prevent that I have to read from localstorage before delete/add/load any items, and check if that key still exist on localstorage. Is that ok for you?",
+      "parentUuid": "50efeaf0_52b95fe2",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 844,
+        "endChar": 21
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56c1cd71_27118cbf",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -772,6 +796,24 @@
     },
     {
       "key": {
+        "uuid": "c4ef2989_a4b2b0c5",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "Is there a variable or something that tell me if this is in development or production (for \"real users\")?",
+      "parentUuid": "46d7d07f_73f0a792",
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f69cc04_4f2a978f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -816,6 +858,30 @@
       "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7544714c_cd468b49",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a50b88b_e0100eab",
+      "range": {
+        "startLine": 1303,
+        "startChar": 25,
+        "endLine": 1303,
+        "endChar": 41
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

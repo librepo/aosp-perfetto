@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "b23c98ae_41e7619b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "What should I check in the unittests?",
+      "parentUuid": "b55a82a7_536b669d",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 31
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d01d6dc_150f264f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -62,6 +86,30 @@
       "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fdb1050_2db3d6e9",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7d01d6dc_150f264f",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 847,
+        "endChar": 74
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "cad8f32e_85617817",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba4244b2_b99ee56c",
+      "range": {
+        "startLine": 849,
+        "startChar": 40,
+        "endLine": 849,
+        "endChar": 70
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf796eb9_ac0ce43e",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "2f29d400_a219f394",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf796eb9_ac0ce43e",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 15
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab26d309_0c63fb13",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -122,6 +218,30 @@
       "writtenOn": "2020-08-06T14:30:10Z",
       "side": 1,
       "message": "Let\u0027s try to put these in the CSS where possible",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 67
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5402a8d0_f0f38676",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "Can you please indicate me where to create the css class, because I tried inside record.scss in the class record-section but doesn\u0027t work for me",
+      "parentUuid": "ab26d309_0c63fb13",
       "range": {
         "startLine": 860,
         "startChar": 0,
@@ -214,6 +334,30 @@
       "writtenOn": "2020-08-06T14:30:10Z",
       "side": 1,
       "message": "As you mentioned in our meeting this isn\u0027t sufficient to protect against crashes as the type of keys can change. As soon as this code lands people will being saving configs, from then on until this TODO is resolved we will not able to change the Config type with confidence. I would prefer if we did not land a version of this code that leaves us open to that. Happy to land either the \"load only\" version we discussed, or a version of this that rejects invalid configs (either in part or whole).",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 52
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9360497f_731cc85a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T11:08:50Z",
+      "side": 1,
+      "message": "I modifed the if statement like this `if (key in newConfig \u0026\u0026 typeof value \u003d\u003d\u003d typeof newConfig[key])`, do you think is this enough for the type check? If not, I don\u0027t really know how to properly check the type",
+      "parentUuid": "38be38b2_07d1fa20",
       "range": {
         "startLine": 897,
         "startChar": 0,
