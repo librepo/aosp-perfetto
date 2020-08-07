@@ -33,6 +33,7 @@ import {AdbOverWebUsb} from '../controller/adb';
 
 import {globals} from './globals';
 import {createPage} from './pages';
+import {recordConfigStore} from './record_config';
 import {
   CodeSnippet,
   Dropdown,
@@ -107,6 +108,7 @@ FTRACE_CATEGORIES.set('sync/*', 'sync');
 FTRACE_CATEGORIES.set('task/*', 'task');
 FTRACE_CATEGORIES.set('task/*', 'task');
 FTRACE_CATEGORIES.set('vmscan/*', 'vmscan');
+
 
 function RecSettings(cssClass: string) {
   const S = (x: number) => x * 1000;
@@ -830,6 +832,78 @@ function Instructions(cssClass: string) {
       recordingLog());
 }
 
+function displayRecordConfigs() {
+  return recordConfigStore.recordConfigs.configs.map((item) => {
+    return m(
+        'div',
+        {
+          style: {height: '40px', width: '100%', margin: '10px'},
+        },
+        [
+          m('button',
+            {
+              style: {
+                background:
+                    item.key === recordConfigStore.configToUse ? 'green' : null,
+                height: '100%',
+                width: '80%',
+              },
+              onclick: () => {
+                recordConfigStore.configToUse = item.key;
+                recordConfigStore.load(item.data);
+              }
+            },
+            item.title),
+          m('button',
+            {
+              style: {margin: '10px', background: 'red'},
+              onclick: () => {
+                recordConfigStore.delete(item.key);
+              }
+            },
+            'delete'),
+        ]);
+  });
+}
+
+function getSavedConfigList() {
+  // Initialize once recordConfigs
+  recordConfigStore.init(true);
+
+  if (recordConfigStore.recordConfigs.configs.length === 0) {
+    return [];
+  }
+
+  // Display all the configurations saved.
+  return displayRecordConfigs();
+}
+
+function Configurations(cssClass: string) {
+  return m(
+      `.record-section${cssClass}`,
+      {style: {display: 'block'}},
+      m('header', 'Save and load configurations'),
+      m('.buttons',
+        [
+          m('input', {
+            value: recordConfigStore.titleConfig,
+            placeholder: 'Title for config',
+            oninput() {
+              recordConfigStore.titleConfig = this.value;
+            }
+          }),
+          m('button',
+            {
+              style: {margin: '10px'},
+              onclick: () => {
+                recordConfigStore.save();
+              }
+            },
+            'Save current config')
+        ]),
+      getSavedConfigList());
+}
+
 function BufferUsageProgressBar() {
   if (!globals.state.recordingInProgress) return [];
 
@@ -1143,7 +1217,12 @@ function recordMenu(routePage: string) {
           m(`li${routePage === 'instructions' ? '.active' : ''}`,
             m('i.material-icons.rec', 'fiber_manual_record'),
             m('.title', 'Instructions'),
-            m('.sub', 'Generate config and instructions')))),
+            m('.sub', 'Generate config and instructions'))),
+        m('a[href="#!/record?p=config"]',
+          m(`li${routePage === 'config' ? '.active' : ''}`,
+            m('i.material-icons', 'tune'),
+            m('.title', 'Saved configs'),
+            m('.sub', 'Manage local configs')))),
       m('header', 'Probes'),
       m('ul', isChromeTarget(target) ? [chromeProbe] : [
         m('a[href="#!/record?p=cpu"]',
@@ -1186,6 +1265,7 @@ export const RecordPage = createPage({
     const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
       buffers: RecSettings,
       instructions: Instructions,
+      config: Configurations,
       cpu: CpuSettings,
       gpu: GpuSettings,
       power: PowerSettings,
