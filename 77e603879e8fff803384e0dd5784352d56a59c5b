@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0048847f_afd1f4f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T15:24:43Z",
+      "side": 1,
+      "message": "let me know if it\u0027s ok",
+      "parentUuid": "6b75bc43_f0cc1650",
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b55a82a7_536b669d",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -290,6 +308,30 @@
       "side": 1,
       "message": "record.scss should work, for example I tried https://android-review.googlesource.com/c/platform/external/perfetto/+/1393337/ and the bg went red. Happy to debug with you over VC.",
       "parentUuid": "5402a8d0_f0f38676",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 67
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004f72c6_64bd46c8",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T15:24:43Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/external/perfetto/+/1393337/ that also works for me.\nBut even trying something stupid like putting this inside the css \n.myButton {\n  margin: \u002710px\u0027;\n  background: \u0027red\u0027\n}\nAnd use the class: \"myButton\" in the button, doesn\u0027t work",
+      "parentUuid": "698fd87d_03a1c608",
       "range": {
         "startLine": 860,
         "startChar": 0,

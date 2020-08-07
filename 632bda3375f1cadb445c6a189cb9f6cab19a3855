@@ -161,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "43f56f7b_3ce87cec",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-07T15:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edac30f0_c872a31b",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 844,
+        "endChar": 21
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56c1cd71_27118cbf",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
