@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c7dce342_90e6290f",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-07T23:29:56Z",
+      "side": 1,
+      "message": "this is per discussion with Lalit to generally support it for perfetto as well since the raw table does have those fields. It\u0027s to align with the gpu counter treatment.",
+      "parentUuid": "9d873b9f_9c496894",
+      "revId": "356be4fa78b0e697d6d1005d29027b1000908cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a515ca7f_c63f49b1",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 1
