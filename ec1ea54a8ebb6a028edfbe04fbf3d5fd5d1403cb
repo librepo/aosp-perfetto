@@ -473,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "35a512a6_318bc1e7",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-07T20:41:46Z",
+      "side": 1,
+      "message": "Not an issue anymore, changes to this file have been reverted in a following patchset. Thanks for spotting.",
+      "parentUuid": "d21a8fa1_2d67016b",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "ec1ea54a8ebb6a028edfbe04fbf3d5fd5d1403cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2be901c_635ffee3",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
         "patchSetId": 10

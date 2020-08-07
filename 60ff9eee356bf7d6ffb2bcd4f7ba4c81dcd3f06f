@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72e17c10_1221e9ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-07T20:41:46Z",
+      "side": 1,
+      "message": "Thanks again for the thorough review. I\u0027ve addressed the outstanding comments on this CL.",
+      "revId": "60ff9eee356bf7d6ffb2bcd4f7ba4c81dcd3f06f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

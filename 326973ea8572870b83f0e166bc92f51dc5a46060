@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17151bdb_e1b1dab6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-07T20:41:46Z",
+      "side": 1,
+      "message": "Done, thanks for pointing out.",
+      "parentUuid": "47544853_dc85d526",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b6bc8f7_ec4653aa",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
@@ -164,6 +188,30 @@
       "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4313d7_28e8e1d7",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-07T20:41:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ac9f94_5e4501eb",
+      "range": {
+        "startLine": 1363,
+        "startChar": 24,
+        "endLine": 1363,
+        "endChar": 29
+      },
+      "revId": "326973ea8572870b83f0e166bc92f51dc5a46060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

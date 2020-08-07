@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "5441b00b_5b53d4c5",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-07T20:41:46Z",
+      "side": 1,
+      "message": "Done, PTAL. Thanks for the rationale and the suggested alternative, Primiano - it is simpler! I\u0027ve also reflected the new approach in the batching diagram at https://docs.google.com/document/d/1plMp4owysfUEcmynrSrwPmE8n4Ubg0X-M2AhrnzOq_k.",
+      "parentUuid": "44946533_f63e0c14",
+      "range": {
+        "startLine": 408,
+        "startChar": 6,
+        "endLine": 408,
+        "endChar": 20
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b7427ff_159899be",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 20
@@ -212,6 +236,30 @@
       "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f04da21b_6dc4e7cd",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-07T20:41:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c17b3bb_460c54b1",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -393,6 +441,30 @@
       "side": 1,
       "message": "\u003e Eric is the best person to answer that question (how to properly debug this type of data loss). I think that trace_writer_packet_loss might be the right one. Definitely you want to see if we ever hit the kDiscard case.\n\nYup, trace_writer_packet_loss is what you want to look out for. It\u0027s only incremented if the trace writer later recovers in the session, but that\u0027s probably fine for your analysis.",
       "parentUuid": "3f0a769c_c36d7fc4",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c99a59_7939418b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-07T20:41:46Z",
+      "side": 1,
+      "message": "Thanks for the suggestions!\n\n1. I\u0027ve made batching opt-in in the client library as well, as agreed. \n\n2. Regarding half-filling the buffer and maybe even fully filling it and dropping packets, I got the following from testing In Chrome, with 4K SMB size, 4K chunk size and 1s batching period (used logs instead of metatrace):\n\nThe buffer was never exhausted, so no packets were dropped. We also never half-filled it. As suggested by Primiano, I took a look at the buffer size after every update to the commit data request. On average, the buffer was holding ~250KB, with a maximum of ~1MB.\n\nI think these results warrant enough confidence in the 1s batching period for Chrome, so I suggest we keep the constant set to 1s in https://chromium-review.googlesource.com/c/chromium/src/+/2149648.\n\nHowever, given that the bandwidth is much higher on Android (1-10 MB/s, according to Primiano) and the SMB size is much smaller (128KB), we should be much more conservative when setting the batching duration there. Thank you for raising this, Primiano!\n\nPTAL and confirm if you agree with the conclusions.",
+      "parentUuid": "4dc41adc_6bb8db5e",
       "range": {
         "startLine": 94,
         "startChar": 0,
