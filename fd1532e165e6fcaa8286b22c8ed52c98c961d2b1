@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe8748c9_2b53c907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T12:36:57Z",
+      "side": 1,
+      "message": "Great! Big improvement to the comments, lgtm",
+      "revId": "fd1532e165e6fcaa8286b22c8ed52c98c961d2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
