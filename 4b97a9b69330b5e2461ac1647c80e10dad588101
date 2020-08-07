@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "01d4d0fe_1f2b2e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T14:44:58Z",
+      "side": 1,
+      "message": "Oh yeh, you are right. I forget that catapult handles flows differently. (We rely on order, and catapult rely only on timestamp).\nDone, now importing flows separately from slices",
+      "parentUuid": "e7ee47c2_54361175",
+      "revId": "4b97a9b69330b5e2461ac1647c80e10dad588101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2c0e5d2_9b170dd9",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 1

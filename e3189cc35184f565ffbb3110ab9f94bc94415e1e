@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd005fa3_0bf87ff7",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T14:44:58Z",
+      "side": 1,
+      "message": "Yeah, looks like. Done",
+      "parentUuid": "4980bd91_d554d3b7",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 31
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "417599d9_09a01390",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1a4f8c_d7a112c1",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T14:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417599d9_09a01390",
+      "range": {
+        "startLine": 1022,
+        "startChar": 16,
+        "endLine": 1022,
+        "endChar": 22
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cffb45d9_98cdf0ac",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T14:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b66bd02_3660c906",
+      "range": {
+        "startLine": 1030,
+        "startChar": 9,
+        "endLine": 1030,
+        "endChar": 22
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e02f76a0_7525034a",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "be73cbb4_dc778d15",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T14:44:58Z",
+      "side": 1,
+      "message": "I think we need category, because catapult supports filtering by category.",
+      "parentUuid": "e02f76a0_7525034a",
+      "range": {
+        "startLine": 1039,
+        "startChar": 19,
+        "endLine": 1040,
+        "endChar": 73
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf46c939_30a31993",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "472aa145_c278f91c",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T14:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf46c939_30a31993",
+      "range": {
+        "startLine": 635,
+        "startChar": 13,
+        "endLine": 635,
+        "endChar": 39
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
