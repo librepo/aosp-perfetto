@@ -130,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "76171220_5b75218b",
+        "filename": "protos/perfetto/config/stress_test_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-07T11:51:21Z",
+      "side": 1,
+      "message": "What I meant was there\u0027s also a step (4) here which is a recursive call to FillPayload. That recursive call will do the sleep again. Probably not a huge deal in practice though.",
+      "parentUuid": "51278de3_ca558483",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "f6fe832267210aabde2a1c4f719556689e6cf039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d78c230_89150c59",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 9
