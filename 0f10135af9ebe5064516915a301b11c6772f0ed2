@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee71a7ef_6daa087e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-07T18:10:26Z",
+      "side": 1,
+      "message": "Just a playground. \nAdded loading related flows for selected slice. They are displayed in Slice Details panel.\nAlso tried to draw lines, but still can\u0027t figure out how to easily transfer data between tracks (and how to draw between tracks)",
+      "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
