@@ -18,6 +18,7 @@
 
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "perfetto/ext/tracing/core/commit_data_request.h"
+#include "perfetto/profiling/memory/client_ext.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "src/base/test/test_task_runner.h"
 #include "test/gtest_and_gmock.h"
@@ -98,7 +99,7 @@ TEST(HeapprofdConfigToClientConfigurationTest, DefaultHeap) {
   HeapprofdConfigToClientConfiguration(cfg, &cli_config);
   EXPECT_EQ(cli_config.num_heaps, 1u);
   EXPECT_EQ(cli_config.interval, 4096u);
-  EXPECT_STREQ(cli_config.heaps[0], "malloc");
+  EXPECT_STREQ(cli_config.heaps[0], "com.android.malloc");
 }
 
 TEST(HeapprofdConfigToClientConfigurationTest, TwoHeaps) {
@@ -115,16 +116,19 @@ TEST(HeapprofdConfigToClientConfigurationTest, TwoHeaps) {
 }
 
 TEST(HeapprofdConfigToClientConfigurationTest, OverflowHeapName) {
+  std::string large_name(100, 'a');
   HeapprofdConfig cfg;
-  cfg.add_heaps("foooooooooooooooooooooooooooooooooooooooooooooo");
+  cfg.add_heaps(large_name);
   ClientConfiguration cli_config;
   HeapprofdConfigToClientConfiguration(cfg, &cli_config);
   EXPECT_EQ(cli_config.num_heaps, 0u);
 }
 
 TEST(HeapprofdConfigToClientConfigurationTest, OverflowHeapNameAndValid) {
+  heapprofd_report_allocation(1, 2, 3);
+  std::string large_name(100, 'a');
   HeapprofdConfig cfg;
-  cfg.add_heaps("foooooooooooooooooooooooooooooooooooooooooooooo");
+  cfg.add_heaps(large_name);
   cfg.add_heaps("foo");
   ClientConfiguration cli_config;
   HeapprofdConfigToClientConfiguration(cfg, &cli_config);
