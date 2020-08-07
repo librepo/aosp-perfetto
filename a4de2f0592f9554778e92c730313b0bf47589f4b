@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "c720c1b1_0fed4248",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-07T00:22:23Z",
+      "side": 1,
+      "message": "Cut it to one line as the actual code function name is well self explained.",
+      "parentUuid": "6492c03e_1180b8f5",
+      "range": {
+        "startLine": 1130,
+        "startChar": 7,
+        "endLine": 1131,
+        "endChar": 58
+      },
+      "revId": "a4de2f0592f9554778e92c730313b0bf47589f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5d761a_849b3e1e",
         "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
         "patchSetId": 3
@@ -62,6 +86,30 @@
       "revId": "a4de2f0592f9554778e92c730313b0bf47589f4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab3718e_dceb8f8c",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-07T00:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5d761a_849b3e1e",
+      "range": {
+        "startLine": 746,
+        "startChar": 4,
+        "endLine": 747,
+        "endChar": 58
+      },
+      "revId": "a4de2f0592f9554778e92c730313b0bf47589f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
