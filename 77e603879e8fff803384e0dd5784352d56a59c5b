@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "c5d00c61_ce520549",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T11:38:59Z",
+      "side": 1,
+      "message": "Commented off thread",
+      "parentUuid": "b23c98ae_41e7619b",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 31
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d01d6dc_150f264f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -254,6 +278,30 @@
     },
     {
       "key": {
+        "uuid": "698fd87d_03a1c608",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T11:38:59Z",
+      "side": 1,
+      "message": "record.scss should work, for example I tried https://android-review.googlesource.com/c/platform/external/perfetto/+/1393337/ and the bg went red. Happy to debug with you over VC.",
+      "parentUuid": "5402a8d0_f0f38676",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 67
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd006447_eadd6d1f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
@@ -358,6 +406,30 @@
       "side": 1,
       "message": "I modifed the if statement like this `if (key in newConfig \u0026\u0026 typeof value \u003d\u003d\u003d typeof newConfig[key])`, do you think is this enough for the type check? If not, I don\u0027t really know how to properly check the type",
       "parentUuid": "38be38b2_07d1fa20",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 52
+      },
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8dbce41_6445c923",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T11:38:59Z",
+      "side": 1,
+      "message": "For example there are some libraries in Typescript like this: https://github.com/gcanti/io-ts/blob/master/index.md that let you create a class to validate an object at the same time as you create a typescript type. I think one of those might be a good direction for this.",
+      "parentUuid": "9360497f_731cc85a",
       "range": {
         "startLine": 897,
         "startChar": 0,

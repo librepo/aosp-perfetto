@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "487e6d65_f0d880be",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T11:38:59Z",
+      "side": 1,
+      "message": "Not sure this is ByIndex anymore",
+      "range": {
+        "startLine": 951,
+        "startChar": 21,
+        "endLine": 951,
+        "endChar": 28
+      },
+      "revId": "59a6f953c62f2b8d405e0b964408dc1030ecf6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -137,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "edac30f0_c872a31b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T11:38:59Z",
+      "side": 1,
+      "message": "Yes, I would read localstorage before each add/delete. I wouldn\u0027t bother reading it everytime we render the UI. For example it\u0027s fine if I save a config in another tab and it doesn\u0027t appear in this tab but we shouldn\u0027t lose the config I saved in another tab.",
+      "parentUuid": "d4a5a42f_b688d892",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 844,
+        "endChar": 21
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56c1cd71_27118cbf",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -814,6 +838,24 @@
     },
     {
       "key": {
+        "uuid": "92abc0e5_54d69704",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T11:38:59Z",
+      "side": 1,
+      "message": "Not currently, you could look at a variable on window, then to test this feature people could open Devtools and do:\n\nwindow.enableSavedConfigs \u003d true;\n\nor something",
+      "parentUuid": "c4ef2989_a4b2b0c5",
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f69cc04_4f2a978f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -873,6 +915,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "1a50b88b_e0100eab",
+      "range": {
+        "startLine": 1303,
+        "startChar": 25,
+        "endLine": 1303,
+        "endChar": 41
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7a02821_fa3d04ed",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T11:38:59Z",
+      "side": 1,
+      "message": "Small thing, normally we use \"Ack\" for \"I see your comment but it\u0027s not relevant in light of the other changes that have happened to this CL\" or for \"I understand your opinion but you said this was optional and I\u0027m going to keep it how it was\". And use \"Done\" for \"This has been resolved inline with the comments.\" :)",
+      "parentUuid": "7544714c_cd468b49",
       "range": {
         "startLine": 1303,
         "startChar": 25,
