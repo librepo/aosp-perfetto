@@ -80,6 +80,7 @@ android_b2b_async_begin.textproto list_slices.sql android_b2b_async_begin_list_s
 # LMK handling
 kernel_lmk.py lmk.sql lmk_kernel_lmk.out
 ../../data/lmk_userspace.pb lmk.sql lmk_userspace_lmk.out
+../../data/lmk_userspace.pb lmk_slices.sql lmk_userspace_lmk_slices.out
 ../common/oom_kill.textproto oom_kill.sql oom_kill.out
 
 # Logcat
