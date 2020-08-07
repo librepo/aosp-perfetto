@@ -22,6 +22,30 @@
       "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a789d8_8886caad",
+        "filename": "src/trace_processor/importers/memory_tracker/graph.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-08-07T15:14:17Z",
+      "side": 1,
+      "message": "Done in some previous patchset.",
+      "parentUuid": "8a731688_b409c44a",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 8
+      },
+      "revId": "e1cc8dfcbb2cb6feeb5d7754141bafbd958ff574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

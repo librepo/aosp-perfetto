@@ -782,6 +782,30 @@
     },
     {
       "key": {
+        "uuid": "5812d0a4_61467fd2",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/raw_process_memory_node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-08-07T15:14:17Z",
+      "side": 1,
+      "message": "Making these const deletes default move assignment operator and leads to call to implicitly-deleted copy constructor. Agreed to leave it as is.",
+      "parentUuid": "5ba3d885_06bdccc5",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17e584a9_e595c4c9",
         "filename": "src/trace_processor/BUILD.gn",
         "patchSetId": 5
@@ -876,6 +900,30 @@
     },
     {
       "key": {
+        "uuid": "54700fec_72cf1eb3",
+        "filename": "src/trace_processor/importers/memory_tracker/graph.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-08-07T15:14:17Z",
+      "side": 1,
+      "message": "Resolved the same as https://android-review.googlesource.com/c/platform/external/perfetto/+/1354698/5/src/trace_processor/importers/memory_tracker/graph_processor.cc#60",
+      "parentUuid": "ed3775f2_e4cded1a",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 67
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01a6bb08_c485e77d",
         "filename": "src/trace_processor/importers/memory_tracker/graph.cc",
         "patchSetId": 5
@@ -967,6 +1015,30 @@
       "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94b3231_557654a9",
+        "filename": "src/trace_processor/importers/memory_tracker/graph.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-08-07T15:14:17Z",
+      "side": 1,
+      "message": "Resolved the same as https://android-review.googlesource.com/c/platform/external/perfetto/+/1354698/5/src/trace_processor/importers/memory_tracker/graph_processor.cc#60",
+      "parentUuid": "982d2b11_aa588ba0",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "15af8595fe5a51124845f6a927c9cb35903c44d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
