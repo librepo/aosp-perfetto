@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d873b9f_9c496894",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-08-07T22:53:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right place to add these parameters as this kinda changes the meaning of the function (which currently just interns based on the name). I\u0027ll leave it to the perfetto team to decide if this is okay.\nAlso since the use case is currently only for gpu memory, we might be able to do this in the event parsing logic by fetching the row that got inserted and use the mutable_set_unit() and mutable_set_description() functions to do the work. If I\u0027m not wrong, the mutable_* functions are available for all tables (I\u0027ve so far used it only on the slice table)",
+      "revId": "356be4fa78b0e697d6d1005d29027b1000908cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a515ca7f_c63f49b1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-08-07T22:53:46Z",
+      "side": 1,
+      "message": "An example of the usage of mutable_fields: https://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/proto/graphics_frame_event_parser.cc;l\u003d216?q\u003dmutable_name\u0026ss\u003dpiper%2FGoogle%2Fandroid:external%2Fperfetto%2Fsrc%2Ftrace_processor%2F\n\nI think we can do something similar here.",
+      "revId": "356be4fa78b0e697d6d1005d29027b1000908cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
