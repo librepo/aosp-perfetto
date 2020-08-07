@@ -16,6 +16,98 @@
       "revId": "9b7924c532cc13928833c4d28b3f9b9ab49bdf3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e607de1_80f2d3cb",
+        "filename": "test/trace_processor/python/api_unittest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T10:41:19Z",
+      "side": 1,
+      "message": "nit: Think these can be inlined below.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 27
+      },
+      "revId": "9b7924c532cc13928833c4d28b3f9b9ab49bdf3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea7f512_40b07968",
+        "filename": "test/trace_processor/python/api_unittest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T10:41:19Z",
+      "side": 1,
+      "message": "Comments like these (and the others) which say what the code directly beneath does are not so useful. I can see this code asserts the results are as expected by reading it.\n\nWhat\u0027s normally way more useful are comments about *why* the code is the way it is.\n\nFor example in this case: What makes the batch invalid? I guess it has has something to with the CELL_INVALID above but for someone not familiar with the encoding (like me) it\u0027s not clear why.\n\nA comment which explained that, like:\n\n# In this batch we declare the columns types to be CELL_INVALID,\n# CELL_VARINT but that doesn\u0027t match the data which are both ints*\n# so we should raise an exception.\n\nwould be really valuable.\n\n*Insert real reason here",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 36
+      },
+      "revId": "9b7924c532cc13928833c4d28b3f9b9ab49bdf3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b24f014_8853d8e7",
+        "filename": "test/trace_processor/python/api_unittest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T10:41:19Z",
+      "side": 1,
+      "message": "Let\u0027s test we get the right subclass of Exception (TraceProcessorException) otherwise imagine someone comes along later and accidentally breaks the code so that it raises IndexError, they\u0027ll run this test and it will pass but it should have failed and warned them they had broken the code.",
+      "range": {
+        "startLine": 174,
+        "startChar": 27,
+        "endLine": 174,
+        "endChar": 36
+      },
+      "revId": "9b7924c532cc13928833c4d28b3f9b9ab49bdf3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0efa61f_e6179fc7",
+        "filename": "test/trace_processor/python/api_unittest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T10:41:19Z",
+      "side": 1,
+      "message": "dito here w.r.t the Exception",
+      "range": {
+        "startLine": 323,
+        "startChar": 27,
+        "endLine": 323,
+        "endChar": 36
+      },
+      "revId": "9b7924c532cc13928833c4d28b3f9b9ab49bdf3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
