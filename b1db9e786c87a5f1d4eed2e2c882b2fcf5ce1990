@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee777c15_0f2585ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T15:28:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b1db9e786c87a5f1d4eed2e2c882b2fcf5ce1990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23886766_cd1a646f",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-07T15:28:39Z",
+      "side": 1,
+      "message": "nit: associated",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "b1db9e786c87a5f1d4eed2e2c882b2fcf5ce1990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
