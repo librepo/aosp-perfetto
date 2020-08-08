@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3947fbb4_eacb8e6a",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-08T01:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7dce342_90e6290f",
+      "revId": "356be4fa78b0e697d6d1005d29027b1000908cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a515ca7f_c63f49b1",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 1
@@ -51,6 +69,24 @@
       "revId": "356be4fa78b0e697d6d1005d29027b1000908cfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131ad36c_09eae387",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-08T01:24:15Z",
+      "side": 1,
+      "message": "I\u0027ll leave this to the perfetto team.",
+      "parentUuid": "a515ca7f_c63f49b1",
+      "revId": "356be4fa78b0e697d6d1005d29027b1000908cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

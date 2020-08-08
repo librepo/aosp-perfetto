@@ -22,6 +22,30 @@
       "revId": "1dd60f85b97ef5068e9a39a4165087ccbdf6b09f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e01414cf_6568865f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-08T01:24:15Z",
+      "side": 1,
+      "message": "nvm. InternString -\u003e InsertString -\u003e TryInsert -\u003e memcpy.",
+      "parentUuid": "cc36ffda_5b408c53",
+      "range": {
+        "startLine": 95,
+        "startChar": 69,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "1dd60f85b97ef5068e9a39a4165087ccbdf6b09f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
