@@ -160,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "ba18bbbe_e39fa14b",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "I\u0027d say in 3. the simplest thing would be that a click on the config in the list makes the config the globals.state.recordConfig.",
+      "parentUuid": "6eb3fe63_d1102799",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa49acd7_7ac26806",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 12

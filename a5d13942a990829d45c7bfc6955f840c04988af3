@@ -1,0 +1,330 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6120c02e_87a2a1a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "Looks really good, and I agree with Hector, much better architecturally now!\n\nA few more nits and questions below 😊 (also some @Hector)\n\nThank you!",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b520c400_89165178",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "nit: add a copyright notice (you can copy it from the other file, but update the year)",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8a35703_b56e66f3",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "nit: activeConfigKey maybe?\n\nI wonder though if we need this.\n\nFor example, should we still be marking the config entry with a green background after you modify some of the toggles and then later go back to the save/load page?\n\nIt may be worth instead either:\n(a) show a ripple effect or similar after clicking on the config entry.\n(b) have a separate \"Load\" button for each line.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46376772_411afc37",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "Do we need this if we can provide it to save()?\n\n@Hector, is there a way to query for the input\u0027s value on demand when the user clicks \"Save current config\", or do we have to buffer the value in some sort of data binding like this one?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd532c9_0c21c0c6",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "mind adding a comment similar to \"We reload from local storage in case of concurrent modifications of local storage from a different tab.\"",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29573be_6f1bca22",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "can we add some unit tests for this? e.g. passing a config with only valid keys, no keys, some invalid keys, only invalid keys, etc\n\nexample of a unittest: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/frontend/colorizer_unittest.ts\n\nsee here for instructions to run tests: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/README.md",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cea0643f_e0abb60d",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "nit: update comment",
+      "range": {
+        "startLine": 54,
+        "startChar": 44,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a921f0d_0bf33b84",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "// TODO(bsebastien): Show a warning message to the user in the UI.",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f88896_49e7c08e",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "same comment as above here as well 😊",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b54e79_5c57fc16",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "nit: clear (makes it more obvious that this has an effect on state)",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 15
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "424b1603_94548276",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "nit: reloadConfigsFromLocalStorage or alike?",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c701767_9d4aea69",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "do we need the if? Seems like we should still setItem() if parsedConfigsLocalStorage is empty, right?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934a8f0e_acc46c14",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 149,
+        "startChar": 50,
+        "endLine": 149,
+        "endChar": 51
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa8e603a_d93eea2e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "nit: revert",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e4e2def_2b0ef4c4",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "can we provide the title here somehow? (see comment in record_config.ts)",
+      "range": {
+        "startLine": 896,
+        "startChar": 65,
+        "endLine": 896,
+        "endChar": 66
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd656e21_167b4803",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-10T16:46:57Z",
+      "side": 1,
+      "message": "I wonder if we should reload the configs from local storage every time you click on this tab .. just in case you have a tab open for days and come back to it and are wondering why the preset you saved yesterday doesn\u0027t show up ;)",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
