@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc92edf8_8d1f339a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "This is a large improvement!",
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "703605fd_5e12c34e",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "Rather than directly accessing the global here which makes this class less reusable and harder to test it might be better to take the config as an argument.",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2cde4a4_1d385595",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "This class is a large improvement on what we had before! I think there are still a few improvements we could make to the design though. At the moment this class:\n- Relies a lot on users mutating its members/globals \n- Is tightly coupled to how the record page currently works\n\nImagine I want to use this class to save a config in some new code (not the record page): \n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n    // What do I write here?\n  }\n\nAt the moment I would have to do something like this:\n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n    globals.state.recordConfig \u003d config;\n    recordConfigStore.titleConfig \u003d \"Favourite\";\n    recordConfigStore.save();\n  }\n\nThis pattern:\n\n  myObject.foo \u003d 1;\n  myObject.bar \u003d \"thing\";\n  myObject.usesFooAndBar();\n\nwhere we\u0027re setting members we to pass arguments into the method is an anti-pattern. If usesFooAndBar() end up being refactored to use the baz member in addition to foo and bar we will end up in a lot of trouble with this pattern whereas if instead the method works like this:\n\n  myObject.usesFooAndBar(1, \"thing\");\n\nwhen we introduce a third parameter:\n\n  myObject.usesFooAndBar(1, \"thing\", \"baz\");\n\nwe will be forced to update all the calling code.\n\nHowever there is a much larger problem in this case, the code above contains a bug:\n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n    globals.state.recordConfig \u003d config;\n    recordConfigStore.titleConfig \u003d \"Favourite\";\n    recordConfigStore.save();\n    // What about the old values of titleConfig and recordConfig!?\n  }\n\nTo fix that bug we would have to do something like this:\n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n  \n    // Stash current config/title\n    const oldRecordConfig \u003d globals.state.recordConfig;\n    const oldTitle \u003d recordConfigStore.titleConfig;\n  \n    globals.state.recordConfig  \u003d config\n    recordConfigStore.titleConfig \u003d \"Favourite\";\n    recordConfigStore.save();\n  \n    // Restore current config/title\n    globals.state.recordConfig \u003d oldRecordConfig;\n    recordConfigStore.titleConfig \u003d oldTitle;\n  }\n\nThis is not ideal, although the above works it is very awkward. It would be much better if we could write:\n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n    recordConfigStore.save(config, \"Favourite\");\n  }\n\nHere the save method is no more complicated than it is currently but it is much more flexible.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "055d6883_4af2e250",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by this signature, I would expect the signature to be something like:\n\n  load(key: string): RecordConfig;\n\nAt the moment it seems like I have to do:\n\n  recordConfigStore.init();\n  const myUnvalidatedConfig \u003d recordConfigs[0].data;\n  recordConfigStore.load(myUnvalidatedConfig);\n  // ... sometime later ...\n  const validatedConfig \u003d globals.state.recordConfig;\n\nThere are a couple problems with this:\n\n1. Since the type of myUnvalidatedConfig is RecordConfig I might be tempted to do:\n\n  console.log(myUnvalidatedConfig.something);\n\nbut since we have not validated myUnvalidatedConfig config yet this will crash.\n\n2. We\u0027re making users of this class understand our internal data structures  (recordConfigs) in order to use the functionality. This is the \"Indecent Exposure\" code smell (https://blog.codinghorror.com/code-smells/) Users shouldn\u0027t have to know about NamedRecordConfigs in order to use this class.\n\n3. We can\u0027t load a config without making it the global config.\n\nInstead it could work like this:\n\n  const keys \u003d recordConfigStore.getAllConfigKeys();\n  const validatedConfig \u003d recordConfigStore.load(keys[0]);\n\nThen if we want to make the config the global config:\n\n  globals.dispatch(Actions.setRecordConfig({config: validatedConfig}));",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa49acd7_7ac26806",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "Lets extract this validation into a function that can be tested independently. Maybe something like:\n\ninterface ValidationResult {\n  config: RecordConfig|undefined;\n  errorMessage: string|undefined;\n}\n\nfunction validateConfig(config: {}): ValidationResult {\n  if (/*...*/) {\n    return {errorMessage: \"Failed to load config\"};\n  }\n  // ...\n  return {config, errorMessage};\n}",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b5ab134_14b4e244",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "Lets try to push these statements out to the ui, for example rather than\n\n  onclick: () \u003d\u003e {\n    recordConfigStore.delete(key);\n  }\n\nWe do:\n\n  onclick: () \u003d\u003e {\n    recordConfigStore.delete(key);\n    globals.rafScheduler.scheduleFullRedraw();\n  }\n\nThat way deciding when to redraw is a UI concern. For example imagine I do:\n\n  m(\"button\", {\n    onclick: () \u003d\u003e {\n      for (const key of configKeys) {\n        recordConfigStore.delete(key);\n      }\n    },\n    \"Clear all configs\",\n  )\n\nAt the moment we will end up calling scheduleFullRedraw(); many more times than is necessary.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13919c9c_077c7a1f",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "nit: Mark as private",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70251cdb_604fa121",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "nit: Mark as private",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 32
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a31a49c_6a5028eb",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "It\u0027s best with comments to explain *why* something is the way it is.\n\nThe comment you have is a good first step but people will still be left with the question of \"how come there can only be one instance?\". Here you could write something like: \"This class is a singleton to avoid many instances conflicting as they attempt to edit localStorage.\" or something.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce95ed7a_b1a7bb20",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:33:44Z",
+      "side": 1,
+      "message": "nit: This is a fine place to declare this, you don\u0027t need to justify it.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 58
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
