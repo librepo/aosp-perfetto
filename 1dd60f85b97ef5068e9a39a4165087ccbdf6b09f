@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e4a5902_3e8be1aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-10T12:10:19Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "1dd60f85b97ef5068e9a39a4165087ccbdf6b09f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc36ffda_5b408c53",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 3

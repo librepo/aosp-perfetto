@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "58020e7d_d67a9a10",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-10T12:10:19Z",
+      "side": 1,
+      "message": "In this case, we are not changing the interning based on unit/description (the map only hashes based on name).\n\nThat means post-setting the fields is identical to plumbing it through to TrackTracker. I think it\u0027s reasonable that we will want the unit/description on other places in the future so makes sense to plumb it through here.",
+      "parentUuid": "3947fbb4_eacb8e6a",
+      "revId": "356be4fa78b0e697d6d1005d29027b1000908cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a515ca7f_c63f49b1",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 1
