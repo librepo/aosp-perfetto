@@ -19,6 +19,63 @@
     },
     {
       "key": {
+        "uuid": "237242aa_8a1b9425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:35:34Z",
+      "side": 1,
+      "message": "I know this is just a demo (looks great overall!), but while I was here I commented on the couple small things I noticed :)",
+      "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b6a325_5e0283e1",
+        "filename": "test_trace.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:35:34Z",
+      "side": 1,
+      "message": "Lets not land this file, if you want everyone to have access to a test file  we have the  directory for test traces under buildtools/test_data,  but they\u0027re not checked in, you have to use the tools/add_test_trace.sh to add them to the google cloud bucket.",
+      "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c18ab0f_335869ae",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:35:34Z",
+      "side": 1,
+      "message": "nit: extra whitespace",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13f32112_249467f3",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 1
@@ -33,6 +90,46 @@
       "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2c3f3b6_1dcf8c2f",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:35:34Z",
+      "side": 1,
+      "message": "nit: newline",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb19bc89_050dda82",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:35:34Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "0f10135af9ebe5064516915a301b11c6772f0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
