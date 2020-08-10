@@ -180,6 +180,29 @@
     },
     {
       "key": {
+        "uuid": "b53262e1_08abe75d",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-10T12:46:06Z",
+      "side": 1,
+      "message": "Mentioned above in another comment but to make it explicit: this line isn\u0027t very safe. configsLocalStorage is not necessarily a valid NamedRecordConfig\nhere we\u0027re telling the type system \"Don\u0027t worry, I know this is definitely a NamedRecordConfigs\" - but in fact it could well not be a valid NamedRecordConfig! We should instead check the object is valid before assigning to this.recordConfigs",
+      "range": {
+        "startLine": 117,
+        "startChar": 29,
+        "endLine": 117,
+        "endChar": 61
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a31a49c_6a5028eb",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 12
