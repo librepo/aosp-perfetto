@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "2aaacb4e_42e652fa",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "703605fd_5e12c34e",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2cde4a4_1d385595",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 12
@@ -53,6 +77,30 @@
       "writtenOn": "2020-08-10T12:33:44Z",
       "side": 1,
       "message": "This class is a large improvement on what we had before! I think there are still a few improvements we could make to the design though. At the moment this class:\n- Relies a lot on users mutating its members/globals \n- Is tightly coupled to how the record page currently works\n\nImagine I want to use this class to save a config in some new code (not the record page): \n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n    // What do I write here?\n  }\n\nAt the moment I would have to do something like this:\n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n    globals.state.recordConfig \u003d config;\n    recordConfigStore.titleConfig \u003d \"Favourite\";\n    recordConfigStore.save();\n  }\n\nThis pattern:\n\n  myObject.foo \u003d 1;\n  myObject.bar \u003d \"thing\";\n  myObject.usesFooAndBar();\n\nwhere we\u0027re setting members we to pass arguments into the method is an anti-pattern. If usesFooAndBar() end up being refactored to use the baz member in addition to foo and bar we will end up in a lot of trouble with this pattern whereas if instead the method works like this:\n\n  myObject.usesFooAndBar(1, \"thing\");\n\nwhen we introduce a third parameter:\n\n  myObject.usesFooAndBar(1, \"thing\", \"baz\");\n\nwe will be forced to update all the calling code.\n\nHowever there is a much larger problem in this case, the code above contains a bug:\n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n    globals.state.recordConfig \u003d config;\n    recordConfigStore.titleConfig \u003d \"Favourite\";\n    recordConfigStore.save();\n    // What about the old values of titleConfig and recordConfig!?\n  }\n\nTo fix that bug we would have to do something like this:\n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n  \n    // Stash current config/title\n    const oldRecordConfig \u003d globals.state.recordConfig;\n    const oldTitle \u003d recordConfigStore.titleConfig;\n  \n    globals.state.recordConfig  \u003d config\n    recordConfigStore.titleConfig \u003d \"Favourite\";\n    recordConfigStore.save();\n  \n    // Restore current config/title\n    globals.state.recordConfig \u003d oldRecordConfig;\n    recordConfigStore.titleConfig \u003d oldTitle;\n  }\n\nThis is not ideal, although the above works it is very awkward. It would be much better if we could write:\n\n  function syncFavouriteConfig() {\n    const config \u003d downloadMyFavouriteConfig();\n    recordConfigStore.save(config, \"Favourite\");\n  }\n\nHere the save method is no more complicated than it is currently but it is much more flexible.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2b4fea_e275c33e",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Give it a check, now should be better",
+      "parentUuid": "d2cde4a4_1d385595",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "6eb3fe63_d1102799",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "1. I removed NamedRecordConfigs, now you have to call const myUnvalidatedConfig \u003d recordConfigs[0] to get a RecordConfig. Is that ok?\n\n2. I removed NamedRecordConfigs, is that enough or users still to know NamedRecordConfig? If that the case, I didn\u0027t know what I should do\n\n3. Ok, but then, if I click and item of the list of configs, should that be set as globals.state.recordConfig or not? In case no, what should the user do to officially load that config as global?",
+      "parentUuid": "055d6883_4af2e250",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa49acd7_7ac26806",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 12
@@ -108,6 +180,30 @@
       "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3cef9d0_f0243a52",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa49acd7_7ac26806",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "e5195491_c7b35ccb",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5ab134_14b4e244",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13919c9c_077c7a1f",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 12
@@ -154,6 +274,30 @@
       "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4854ed_e2d29539",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13919c9c_077c7a1f",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "c7eb2145_1c0c25e8",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70251cdb_604fa121",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 32
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b53262e1_08abe75d",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 12
@@ -191,6 +359,30 @@
       "writtenOn": "2020-08-10T12:46:06Z",
       "side": 1,
       "message": "Mentioned above in another comment but to make it explicit: this line isn\u0027t very safe. configsLocalStorage is not necessarily a valid NamedRecordConfig\nhere we\u0027re telling the type system \"Don\u0027t worry, I know this is definitely a NamedRecordConfigs\" - but in fact it could well not be a valid NamedRecordConfig! We should instead check the object is valid before assigning to this.recordConfigs",
+      "range": {
+        "startLine": 117,
+        "startChar": 29,
+        "endLine": 117,
+        "endChar": 61
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "495eb127_f8bd0e8b",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Should be ok, but maybe check the new init method",
+      "parentUuid": "b53262e1_08abe75d",
       "range": {
         "startLine": 117,
         "startChar": 29,
@@ -226,6 +418,30 @@
     },
     {
       "key": {
+        "uuid": "910f3659_7d01043a",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a31a49c_6a5028eb",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce95ed7a_b1a7bb20",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 12
@@ -246,6 +462,30 @@
       "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c45713a_4cf38fcd",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-10T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce95ed7a_b1a7bb20",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 58
+      },
+      "revId": "5809b632b45b45a269eb27d8e5b588ca1f4aa4e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
