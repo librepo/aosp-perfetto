@@ -221,6 +221,8 @@ function main() {
   const extensionLocalChannel = new MessageChannel();
   const errorReportingChannel = new MessageChannel();
 
+  gtag('js', new Date());
+
   errorReportingChannel.port2.onmessage = (e) =>
       maybeShowErrorDialog(`${e.data}`);
 

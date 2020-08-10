@@ -275,6 +275,9 @@ function popupFileSelectionDialogOldUI(e: Event) {
 function openCurrentTraceWithOldUI(e: Event) {
   e.preventDefault();
   console.assert(isTraceLoaded());
+  gtag('event', 'Open current trace in legacy UI', {
+    'event_category': 'Trace Actions'
+  });
   if (!isTraceLoaded) return;
   const engine = Object.values(globals.state.engines)[0];
   const src = engine.source;
@@ -306,6 +309,7 @@ function popupVideoSelectionDialog(e: Event) {
 
 function openTraceUrl(url: string): (e: Event) => void {
   return e => {
+    gtag('event', 'Open example trace', {'event_category': 'Trace Actions'});
     e.preventDefault();
     globals.frontendLocalState.localOnlyMode = false;
     globals.dispatch(Actions.openTraceFromUrl({url}));
@@ -350,11 +354,13 @@ function onInputElementFileSelectionChanged(e: Event) {
     return;
   }
 
+  gtag('event', 'Open trace from file', {'event_category': 'Trace Actions'});
   globals.dispatch(Actions.openTraceFromFile({file}));
 }
 
 async function openWithLegacyUi(file: File) {
   // Switch back to the old catapult UI.
+  gtag('event', 'Open trace in Legacy UI', {'event_category': 'Trace Actions'});
   if (await isLegacyTrace(file)) {
     openFileWithLegacyTraceViewer(file);
     return;
@@ -454,12 +460,16 @@ function dispatchCreatePermalink(e: Event) {
   const result = confirm(
       `Upload the trace and generate a permalink. ` +
       `The trace will be accessible by anybody with the permalink.`);
-  if (result) globals.dispatch(Actions.createPermalink({}));
+  if (result) {
+    gtag('event', 'Create permalink', {'event_category': 'Trace Actions'});
+    globals.dispatch(Actions.createPermalink({}));
+  }
 }
 
 function downloadTrace(e: Event) {
   e.preventDefault();
   if (!isTraceLoaded() || isDownloadAndShareDisabled()) return;
+  gtag('event', 'Download trace', {'event_category': 'Trace Actions'});
 
   const engine = Object.values(globals.state.engines)[0];
   if (!engine) return;

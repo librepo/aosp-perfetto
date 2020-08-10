@@ -15,6 +15,8 @@
 import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
+
+import {COOKIE_ACK_KEY, CookieConsent} from './cookie_consent';
 import {globals} from './globals';
 import {Sidebar} from './sidebar';
 import {Topbar} from './topbar';
@@ -53,6 +55,9 @@ export function createPage(component: m.Component): m.Component {
       ];
       if (globals.frontendLocalState.perfDebug) {
         children.push(m('.perf-stats'));
+      }
+      if (!localStorage.getItem(COOKIE_ACK_KEY)) {
+        children.push(m(CookieConsent));
       }
       return children;
     },

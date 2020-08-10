@@ -53,6 +53,11 @@ export class Router {
    */
   setRouteOnHash(route: string) {
     history.pushState(undefined, "", ROUTE_PREFIX + route);
+    gtag('config', 'UA-137828855-1', {
+      'anonymize_ip': true,
+      'page_path': route,
+      'referrer': document.referrer.split('?')[0]
+    });
 
     if (!(route in this.routes)) {
       console.info(

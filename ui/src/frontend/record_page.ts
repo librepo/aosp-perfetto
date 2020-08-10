@@ -1008,6 +1008,9 @@ function onStartRecordingPressed() {
 
   const target = globals.state.recordingTarget;
   if (isAndroidTarget(target) || isChromeTarget(target)) {
+    gtag('event', `Record ${target.name} (${target.os}) trace`, {
+      'event_category': 'Record trace'
+    });
     globals.dispatch(Actions.startRecording({}));
   }
 }

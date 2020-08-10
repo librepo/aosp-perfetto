@@ -23,6 +23,7 @@ export function toggleHelp() {
   if (helpModelOpen) {
     hideHelp();
   } else {
+    gtag('event', 'Show help', {'event_category': 'User Actions'});
     showHelp();
   }
 }
