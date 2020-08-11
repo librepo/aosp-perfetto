@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e62e0fb_6d1c42e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-11T21:54:10Z",
+      "side": 1,
+      "message": "Unit test added, PTAL, thanks!",
+      "revId": "714ce658b25f802ff6eebcd1deaf5b91458d8856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
