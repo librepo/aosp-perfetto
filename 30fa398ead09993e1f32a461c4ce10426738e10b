@@ -33,6 +33,29 @@
       "revId": "30fa398ead09993e1f32a461c4ce10426738e10b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "229d03a1_9ab2ba03",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2020-08-11T17:42:20Z",
+      "side": 1,
+      "message": "this is not an upstream trace point in ACK, but a QC extension",
+      "range": {
+        "startLine": 1069,
+        "startChar": 8,
+        "endLine": 1069,
+        "endChar": 21
+      },
+      "revId": "30fa398ead09993e1f32a461c4ce10426738e10b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
