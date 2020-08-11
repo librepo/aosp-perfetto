@@ -56,6 +56,30 @@
       "revId": "30fa398ead09993e1f32a461c4ce10426738e10b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd340272_39326c3d",
+        "filename": "src/traced/probes/ftrace/event_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2020-08-11T17:51:55Z",
+      "side": 1,
+      "message": "just fyi, i see there are already tons of those, mdss/sde for display.",
+      "parentUuid": "229d03a1_9ab2ba03",
+      "range": {
+        "startLine": 1069,
+        "startChar": 8,
+        "endLine": 1069,
+        "endChar": 21
+      },
+      "revId": "30fa398ead09993e1f32a461c4ce10426738e10b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
