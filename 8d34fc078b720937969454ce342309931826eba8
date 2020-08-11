@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "cda226f5_246cc161",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-11T14:01:13Z",
+      "side": 1,
+      "message": "Can flow events happen on SLICE selection as well? Or only on CHROME_SLICE?",
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f494a9_49c2df82",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-11T14:01:13Z",
+      "side": 1,
+      "message": "Should we only show the flow tab when we have slices? I was playing around and it seems a bit misleading to show the tab but it be empty if there are no flows.\n\nNot sure if that is something easy to check here.",
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6ee53b3_2973a00c",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 6
