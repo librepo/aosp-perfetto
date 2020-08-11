@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7fc98df3_4b5323d6",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b520c400_89165178",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8a35703_b56e66f3",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13
@@ -47,6 +65,30 @@
       "writtenOn": "2020-08-10T16:46:57Z",
       "side": 1,
       "message": "nit: activeConfigKey maybe?\n\nI wonder though if we need this.\n\nFor example, should we still be marking the config entry with a green background after you modify some of the toggles and then later go back to the save/load page?\n\nIt may be worth instead either:\n(a) show a ripple effect or similar after clicking on the config entry.\n(b) have a separate \"Load\" button for each line.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b478c6bc_3616f570",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "I was changing the background just to let the user know which item was selected, but I can remove that.\nNo idea how to make a ripple effect, but I can add the load button",
+      "parentUuid": "a8a35703_b56e66f3",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -99,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "1ca2f6a1_933e89da",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccd532c9_0c21c0c6",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e29573be_6f1bca22",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13
@@ -145,6 +205,30 @@
     },
     {
       "key": {
+        "uuid": "36d09827_6dff9f8f",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea0643f_e0abb60d",
+      "range": {
+        "startLine": 54,
+        "startChar": 44,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a921f0d_0bf33b84",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13
@@ -162,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "16a2d3d5_78f321e7",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a921f0d_0bf33b84",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9f88896_49e7c08e",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13
@@ -176,6 +278,24 @@
       "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174a5c99_4741503a",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f88896_49e7c08e",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -202,6 +322,30 @@
     },
     {
       "key": {
+        "uuid": "e915726b_b4af9c7e",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b54e79_5c57fc16",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 15
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "424b1603_94548276",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13
@@ -222,6 +366,30 @@
       "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408835e9_9c9a953b",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424b1603_94548276",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +416,30 @@
     },
     {
       "key": {
+        "uuid": "ef97f7ea_5a32cdd8",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c701767_9d4aea69",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "934a8f0e_acc46c14",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13
@@ -271,6 +463,30 @@
     },
     {
       "key": {
+        "uuid": "83d7f6b1_c2d4ee1c",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934a8f0e_acc46c14",
+      "range": {
+        "startLine": 149,
+        "startChar": 50,
+        "endLine": 149,
+        "endChar": 51
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa8e603a_d93eea2e",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 13
@@ -285,6 +501,24 @@
       "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a8ef55_49b1ec2e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa8e603a_d93eea2e",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -311,6 +545,30 @@
     },
     {
       "key": {
+        "uuid": "e098a23f_f3a2e070",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "i tried with e.target.value, but is empty",
+      "parentUuid": "0e4e2def_2b0ef4c4",
+      "range": {
+        "startLine": 896,
+        "startChar": 65,
+        "endLine": 896,
+        "endChar": 66
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd656e21_167b4803",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 13
@@ -325,6 +583,24 @@
       "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd68ce3_9a96353b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd656e21_167b4803",
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
