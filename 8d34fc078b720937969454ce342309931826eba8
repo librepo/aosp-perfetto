@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0665ee6_1c9f75d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "lgtm % a couple small things!",
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6ee53b3_2973a00c",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "nit: the () are not needed when there is only one arg",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9748c3_cd5d6659",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "Hera and below you shouldn\u0027t need the \u0027...\u0027 in mithril arrays are flattened during rendering so:\n\n  m(\u0027th\u0027, a, b, c)\n\nis the same as:\n\n  m(\u0027th\u0027, [a, b, c])",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd337646_33f222f0",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "nit: since this is a string you don\u0027t need the `${}` wrapping",
+      "range": {
+        "startLine": 43,
+        "startChar": 42,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0297e2c6_769ce907",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6973381a_fe54f985",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "nit: the () are not needed when where is only one arg",
+      "range": {
+        "startLine": 55,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1353b29_5d68e7eb",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "nit: since this is a string you don\u0027t need the `${}` wrapping",
+      "range": {
+        "startLine": 63,
+        "startChar": 42,
+        "endLine": 63,
+        "endChar": 45
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7772a809_96487d66",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c92454_002de8de",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3a4e67_d2e3e3ca",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T13:50:36Z",
+      "side": 1,
+      "message": "nit: boundFlows\n\n(The fact all argument for all the publishX methods are named click is mistake we should fix at some point)",
+      "range": {
+        "startLine": 127,
+        "startChar": 20,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "8d34fc078b720937969454ce342309931826eba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
