@@ -498,6 +498,30 @@
       "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4c52d18_7a92f836",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-11T14:48:55Z",
+      "side": 1,
+      "message": "Yes, I meant 4MB indeed, thanks for catching.\n\nAgreed regrading the 1-10MB figure - this was also my understanding of what Primiano said, and so I indeed enabled the 1s batching period on both Android and non-Android Chrome in https://chromium-review.googlesource.com/c/chromium/src/+/2149648. Chrome on Android was the main initial target for the batching functionality, because of the smaller chunk sizes, which cause increased IPC traffic. This is why I did my testing with 4KB chunk size, which is the size on Android. What other type of testing would you recommend for Chrome on Android, before we roll out? And am I correct in understanding that you would like us to roll out https://chromium-review.googlesource.com/c/chromium/src/+/2149648 with the constant set to 1s, only on non-Android Chrome, before flipping it for Android too?",
+      "parentUuid": "a0c7ea53_681b8bce",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

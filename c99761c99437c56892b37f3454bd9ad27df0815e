@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7462c729_d486cc51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-11T14:48:55Z",
+      "side": 1,
+      "message": "Thanks for re-reviewing, Sami! I\u0027ve addressed most of your comments - only due to add tests.",
+      "revId": "c99761c99437c56892b37f3454bd9ad27df0815e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
