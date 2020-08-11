@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1da055ea_86a65a1f",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-08-11T10:19:32Z",
+      "side": 1,
+      "message": "since sqlite column types don\u0027t mean much I don\u0027t know if they are case sensitive in any way, so this might be wrong.\nAlso strcasecmp is posix only so this might not work on windows.",
+      "range": {
+        "startLine": 423,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 54
+      },
+      "revId": "2bd22c6d865c67b3d0fdb1390b1d82d07fea2049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
