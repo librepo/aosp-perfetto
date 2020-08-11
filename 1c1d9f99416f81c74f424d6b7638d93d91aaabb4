@@ -318,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "ed6361f7_a1f4e31f",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-11T22:49:34Z",
+      "side": 1,
+      "message": "yes, i meant to resolve the comment in doc. lets make this enum.",
+      "parentUuid": "a7241263_fe1e7d12",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "1c1d9f99416f81c74f424d6b7638d93d91aaabb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86525119_6342e86a",
         "filename": "protos/perfetto/trace/memory_graph.proto",
         "patchSetId": 1

@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bed71b5_c5addd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-11T22:49:34Z",
+      "side": 1,
+      "message": "Minor comments. this looks good to me. Thanks",
+      "revId": "70fb2be3b7fc574844876868177339df048075c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4a97b9b_99cb82b3",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-11T22:49:34Z",
+      "side": 1,
+      "message": "can you also add in comment:\nThe system stats of the global memory snapshot are recorded as part of ProcessStats and SmapsPacket fields in trace packet with the same timestamp.",
+      "revId": "70fb2be3b7fc574844876868177339df048075c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6889fe_99d01745",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-11T22:49:34Z",
+      "side": 1,
+      "message": "nit: wrap comments in same line. same with other comments in this file.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "70fb2be3b7fc574844876868177339df048075c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925471b4_14f97091",
+        "filename": "protos/perfetto/trace/ps/process_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-08-11T22:49:34Z",
+      "side": 1,
+      "message": "can you add comment:\n// The peak resident set size is resettable in newer Posix kernels. This field specifies is reset is supported and if the writer had reset the peaks after each process stats recording.",
+      "revId": "70fb2be3b7fc574844876868177339df048075c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
