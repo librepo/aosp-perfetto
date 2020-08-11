@@ -16,6 +16,23 @@
       "revId": "30fa398ead09993e1f32a461c4ce10426738e10b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0025407a_622773e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-11T16:52:53Z",
+      "side": 1,
+      "message": "LGTM! \n(I assume these events also need to be viewer in the UI so we\u0027ll need to add something to ftrace_parser.cc, but this is the necessary first step anyway)",
+      "revId": "30fa398ead09993e1f32a461c4ce10426738e10b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
