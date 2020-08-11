@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "78cf7ecf_818d495f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T17:54:36Z",
+      "side": 1,
+      "message": "Thanks both!",
+      "revId": "30fa398ead09993e1f32a461c4ce10426738e10b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "229d03a1_9ab2ba03",
         "filename": "src/traced/probes/ftrace/event_info.cc",
         "patchSetId": 1
