@@ -16,6 +16,115 @@
       "revId": "60ff9eee356bf7d6ffb2bcd4f7ba4c81dcd3f06f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68ef8fb9_f9933ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-11T12:00:35Z",
+      "side": 1,
+      "message": "Looks great! I think we should add at least one test here too to make sure this both modes keep working.",
+      "revId": "60ff9eee356bf7d6ffb2bcd4f7ba4c81dcd3f06f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61450a4f_32a34dfe",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-11T12:00:35Z",
+      "side": 1,
+      "message": "typo: accumulated",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 77
+      },
+      "revId": "60ff9eee356bf7d6ffb2bcd4f7ba4c81dcd3f06f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f569ab30_ef6ea892",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-11T12:00:35Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 43
+      },
+      "revId": "60ff9eee356bf7d6ffb2bcd4f7ba4c81dcd3f06f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a2fecd2_b6c663b8",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-11T12:00:35Z",
+      "side": 1,
+      "message": "nit: reflow",
+      "range": {
+        "startLine": 358,
+        "startChar": 3,
+        "endLine": 358,
+        "endChar": 8
+      },
+      "revId": "60ff9eee356bf7d6ffb2bcd4f7ba4c81dcd3f06f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3fd67da_306de447",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-11T12:00:35Z",
+      "side": 1,
+      "message": "nit: Please include a variable name here since it\u0027s not obvious from the type (unlike the other parameters).",
+      "range": {
+        "startLine": 140,
+        "startChar": 54,
+        "endLine": 140,
+        "endChar": 62
+      },
+      "revId": "60ff9eee356bf7d6ffb2bcd4f7ba4c81dcd3f06f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

@@ -474,6 +474,30 @@
       "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c7ea53_681b8bce",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-11T12:00:35Z",
+      "side": 1,
+      "message": "Did you mean a 1 MB SMB size (instead of 4K) in your benchmark?\n\nI believe the 1-10MB figure Primiano mentioned was referring to non-Chrome data sources (e.g., GPU), which are going through the client library. I suspect Chrome on Android would be fine with 1s batching too, but maybe we should do a follow-up test to verify that and start with 1s on non-Android first.",
+      "parentUuid": "61c99a59_7939418b",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
