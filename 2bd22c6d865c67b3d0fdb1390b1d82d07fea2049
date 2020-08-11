@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1212b40f_7edc96fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-11T12:36:17Z",
+      "side": 1,
+      "message": "Code wise looks great - just a thought on strcasecmp.",
+      "revId": "2bd22c6d865c67b3d0fdb1390b1d82d07fea2049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1da055ea_86a65a1f",
         "filename": "src/trace_processor/sqlite/sqlite_utils.h",
         "patchSetId": 2
@@ -13,6 +30,30 @@
       "writtenOn": "2020-08-11T10:19:32Z",
       "side": 1,
       "message": "since sqlite column types don\u0027t mean much I don\u0027t know if they are case sensitive in any way, so this might be wrong.\nAlso strcasecmp is posix only so this might not work on windows.",
+      "range": {
+        "startLine": 423,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 54
+      },
+      "revId": "2bd22c6d865c67b3d0fdb1390b1d82d07fea2049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1058adeb_21b77177",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-11T12:36:17Z",
+      "side": 1,
+      "message": "Ignoring case makes a lot of sense I think (tho I beleive SQLite always capitalises the type before giving to us - no harm in doing this tho).\n\nTo avoid the windows problem, can we use base::CaseInsensitiveEqual in string_utils.h?",
+      "parentUuid": "1da055ea_86a65a1f",
       "range": {
         "startLine": 423,
         "startChar": 1,
