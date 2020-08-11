@@ -182,6 +182,30 @@
     },
     {
       "key": {
+        "uuid": "57cfd0df_3b3b5632",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-11T18:06:28Z",
+      "side": 1,
+      "message": "I created a test file record_config_jsdomtest, check it out. Also @Hector",
+      "parentUuid": "e29573be_6f1bca22",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cea0643f_e0abb60d",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13
