@@ -1,0 +1,75 @@
+// Copyright (C) 2020 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use size file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import * as m from 'mithril';
+
+import {Actions} from '../common/actions';
+
+import {globals} from './globals';
+import {Panel, PanelSize} from './panel';
+
+export class FlowEventsPanel extends Panel {
+  view() {
+    const flowInfo = globals.boundFlows;
+    const flowClickHandler = (sliceId: number, trackId: string) => {
+      globals.makeSelection(
+          Actions.selectChromeSlice({id: sliceId, trackId, table: 'slice'}));
+    };
+    const incomingFlowsTable: m.Vnode[] = [
+      m('.details-panel-heading', m('h2', `Incoming flow events`)),
+      m(
+          '.flow-events-table',
+          m('table.half-width',
+            m('tr', m('th', 'Source Slice ID'), m('th', 'Source Slice Name')),
+            ...(flowInfo.flowsIn.map((flow) => {
+              const args = {
+                onclick: () =>
+                    flowClickHandler(flow.sliceOutId, flow.sliceOutTrackId)
+              };
+              return m(
+                  'tr',
+                  m('td.flow-link', args, `${flow.sliceOutId}`),
+                  m('td.flow-link', args, `${flow.sliceOutName}`));
+            }))),
+          )
+    ];
+    const outgoingFlowsTable: m.Vnode[] = [
+      m('.details-panel-heading', m('h2', `Outgoing flow events`)),
+      m(
+          '.flow-events-table',
+          m('table.half-width',
+            m('tr',
+              m('th', 'Destination Slice ID'),
+              m('th', 'Destination Slice Name')),
+            ...(flowInfo.flowsOut.map((flow) => {
+              const args = {
+                onclick: () =>
+                    flowClickHandler(flow.sliceInId, flow.sliceInTrackId)
+              };
+              return m(
+                  'tr',
+                  m('td.flow-link', args, `${flow.sliceInId}`),
+                  m('td.flow-link', args, `${flow.sliceInName}`));
+            }))),
+          )
+    ];
+    return m(
+        '.details-panel',
+        ...(flowInfo.flowsIn.length > 0 ? incomingFlowsTable : []),
+        ...(flowInfo.flowsOut.length > 0 ? outgoingFlowsTable : []),
+    );
+  }
+
+  renderCanvas(_ctx: CanvasRenderingContext2D, _size: PanelSize) {}
+}
