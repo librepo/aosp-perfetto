@@ -14,7 +14,13 @@
 
 import {Engine} from '../common/engine';
 import {fromNs, toNs} from '../common/time';
-import {Arg, Args, CounterDetails, SliceDetails} from '../frontend/globals';
+import {
+  Arg,
+  Args,
+  CounterDetails,
+  Flow,
+  SliceDetails
+} from '../frontend/globals';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 
 import {Controller} from './controller';
@@ -119,6 +125,47 @@ export class SelectionController extends Controller<'main'> {
                 };
                 globals.publish('SliceDetails', selected);
               });
+        }
+      });
+
+      const flowsQuery = `
+        select
+          t1.name, f.slice_out, t1.track_id,
+          t2.name, f.slice_in, t2.track_id
+        from flow f
+        join slice t1 on f.slice_out = t1.slice_id
+        join slice t2 on f.slice_in = t2.slice_id
+        where f.slice_out = ${selectedId} or f.slice_in = ${selectedId}
+        `;
+      this.args.engine.query(flowsQuery).then(result => {
+        const selection = globals.state.currentSelection;
+        // Check selection is still the same on completion of query.
+        if (selection && selection.kind === selectedKind &&
+            selection.id === selectedId) {
+          const flowsIn: Flow[] = [];
+          const flowsOut: Flow[] = [];
+          for (let i = 0; i < result.numRecords; i++) {
+            const sliceOutName = result.columns[0].stringValues![i];
+            const sliceOutId = result.columns[1].longValues![i];
+            const sliceOutTrackId = result.columns[2].stringValues![i];
+            const sliceInName = result.columns[3].stringValues![i];
+            const sliceInId = result.columns[4].longValues![i];
+            const sliceInTrackId = result.columns[5].stringValues![i];
+            const flow: Flow = {
+              sliceOutName,
+              sliceOutId,
+              sliceOutTrackId,
+              sliceInName,
+              sliceInId,
+              sliceInTrackId
+            };
+            if (sliceOutId === selectedId) {
+              flowsOut.push(flow);
+            } else {
+              flowsIn.push(flow);
+            }
+          }
+          globals.publish('BindedFlows', {flowsIn, flowsOut});
         }
       });
     }

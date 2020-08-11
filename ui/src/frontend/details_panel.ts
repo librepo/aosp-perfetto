@@ -21,6 +21,7 @@ import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DragGestureHandler} from './drag_gesture_handler';
+import {FlowEventsPanel} from './flow_events_panel';
 import {globals} from './globals';
 import {HeapProfileDetailsPanel} from './heap_profile_panel';
 import {LogPanel} from './logs_panel';
@@ -66,6 +67,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   private fullscreenHeight = DEFAULT_DETAILS_HEIGHT_PX;
   private tabNames = new Map<string, string>([
     ['current_selection', 'Current Selection'],
+    ['binded_flows', 'Flow Events'],
     ['android_logs', 'Android Logs'],
   ]);
 
@@ -200,6 +202,7 @@ export class DetailsPanel implements m.ClassComponent {
           break;
         case 'CHROME_SLICE':
           detailsPanels.set('current_selection', m(ChromeSliceDetailsPanel));
+          detailsPanels.set('binded_flows', m(FlowEventsPanel));
           break;
         case 'THREAD_STATE':
           detailsPanels.set('current_selection', m(ThreadStatePanel, {
