@@ -16,6 +16,92 @@
       "revId": "8b7ab4ca8f2a8eb9a7d4d8d728920557145e5195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf23ed8a_0d211fa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T15:23:24Z",
+      "side": 1,
+      "message": "Awesome, so excited for this! Just a couple small comments.",
+      "revId": "8b7ab4ca8f2a8eb9a7d4d8d728920557145e5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "572b2840_a46d8d58",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T15:23:24Z",
+      "side": 1,
+      "message": "Is this to initialise ga and does it have to be before all other uses of gtag()? If so we have to be a bit careful to avoid calling gtag in initializers. Might be another argument for having a module we control which is the entry point for talking to all of the gtag methods that way we can ensure we initialise this first.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "8b7ab4ca8f2a8eb9a7d4d8d728920557145e5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28995842_6fa40c3d",
+        "filename": "ui/src/frontend/pages.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T15:23:24Z",
+      "side": 1,
+      "message": "Is is slow to get this stuff from localStoreage? If so maybe we should cache this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "8b7ab4ca8f2a8eb9a7d4d8d728920557145e5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3870e9_eceef571",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-11T15:23:24Z",
+      "side": 1,
+      "message": "Wondering if it might be worth wrapping these into a function we own:\n\n  function logEvent(category: \u0027Trace Actions\u0027|..., event: string) {\n    // ...\n  }\n\nthen we can do:\n\n  logEvent(\u0027Trace Actions\u0027, \u0027Open current trace in legacy UI\u0027);\n\nwhich saves on a bit of typing but more importantly if we decide we want to send some extra information with the event (maybe the version of the UI if that\u0027s possible I\u0027m not sure how ga works) we\u0027ll only have to add it in one place (logEvent) rather than at every call site.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 5
+      },
+      "revId": "8b7ab4ca8f2a8eb9a7d4d8d728920557145e5195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
