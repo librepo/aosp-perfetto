@@ -63,6 +63,30 @@
       "revId": "2bd22c6d865c67b3d0fdb1390b1d82d07fea2049",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebae82b_d499c984",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-08-11T13:18:01Z",
+      "side": 1,
+      "message": "If you create the table using CREATE TABLE t (foo String, bar, Int), then those are the types this function sees.\n\nDone",
+      "parentUuid": "1058adeb_21b77177",
+      "range": {
+        "startLine": 423,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 54
+      },
+      "revId": "2bd22c6d865c67b3d0fdb1390b1d82d07fea2049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
