@@ -14,14 +14,26 @@
  * limitations under the License.
  */
 
-syntax = "proto2";
+#include "perfetto/profiling/memory/client_ext.h"
 
-package perfetto.protos;
+#include <inttypes.h>
 
-import "protos/perfetto/metrics/custom_options.proto";
+__attribute__((visibility("default"))) uint32_t heapprofd_register_heap(
+    const HeapprofdHeapInfo*,
+    size_t) {
+  return 0;
+}
 
-message ConsoleErrorMetric {
-  optional int64 all_errors = 1 [(unit) = "count_smallerIsBetter"];
-  optional int64 js_errors = 2 [(unit) = "count_smallerIsBetter"];
-  optional int64 network_errors = 3 [(unit) = "count_smallerIsBetter"];
+__attribute__((visibility("default"))) bool
+heapprofd_report_allocation(uint32_t, uint64_t, uint64_t) {
+  return false;
+}
+
+__attribute__((visibility("default"))) void heapprofd_report_free(uint32_t,
+                                                                  uint64_t) {}
+
+__attribute__((visibility("default"))) bool heapprofd_init_session(
+    void* (*)(size_t),
+    void (*)(void*)) {
+  return false;
 }
