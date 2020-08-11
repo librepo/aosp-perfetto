@@ -33,6 +33,7 @@ import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {AnalyzePage} from './analyze_page';
 import {maybeShowErrorDialog} from './error_dialog';
 import {
+  BindedFlows,
   CounterDetails,
   CpuProfileDetails,
   globals,
@@ -120,6 +121,11 @@ class FrontendApi {
 
   publishSliceDetails(click: SliceDetails) {
     globals.sliceDetails = click;
+    this.redraw();
+  }
+
+  publishBindedFlows(click: BindedFlows) {
+    globals.bindedFlows = click;
     this.redraw();
   }
 
