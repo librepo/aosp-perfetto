@@ -47,6 +47,21 @@ export interface SliceDetails {
   description?: Description;
 }
 
+export interface Flow {
+  sliceInId: number;
+  sliceInName: string;
+  sliceInTrackId: string;
+
+  sliceOutId: number;
+  sliceOutName: string;
+  sliceOutTrackId: string;
+}
+
+export interface BindedFlows {
+  flowsIn: Flow[];
+  flowsOut: Flow[];
+}
+
 export interface CounterDetails {
   startTime?: number;
   value?: number;
@@ -109,6 +124,7 @@ class Globals {
   private _aggregateDataStore?: AggregateDataStore = undefined;
   private _threadMap?: ThreadMap = undefined;
   private _sliceDetails?: SliceDetails = undefined;
+  private _bindedFlows?: BindedFlows = undefined;
   private _counterDetails?: CounterDetails = undefined;
   private _heapProfileDetails?: HeapProfileDetails = undefined;
   private _cpuProfileDetails?: CpuProfileDetails = undefined;
@@ -151,6 +167,7 @@ class Globals {
     this._aggregateDataStore = new Map<string, AggregateData>();
     this._threadMap = new Map<number, ThreadDesc>();
     this._sliceDetails = {};
+    this._bindedFlows = {flowsIn: [], flowsOut: []};
     this._counterDetails = {};
     this._heapProfileDetails = {};
     this._cpuProfileDetails = {};
@@ -203,6 +220,14 @@ class Globals {
 
   set sliceDetails(click: SliceDetails) {
     this._sliceDetails = assertExists(click);
+  }
+
+  get bindedFlows() {
+    return assertExists(this._bindedFlows);
+  }
+
+  set bindedFlows(click: BindedFlows) {
+    this._bindedFlows = assertExists(click);
   }
 
   get counterDetails() {
