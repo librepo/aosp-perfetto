@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "123db1f6_d289784d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-11T23:33:34Z",
+      "side": 1,
+      "message": "Hello Eric and Mikhail,\n\nCould you please take a look?\n\nHere are some examples of output:\n\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"estimated_webview_app_power_usage\": [\n      {\n        \"app_name\": \"com.google.android.gm\",\n        \"total_app_power_mas\": 816.522459,\n        \"webview_power_mas\": 570.439440\n      }\n    ],\n    \"total_device_power_mas\": 955.362470\n  }\n}\n\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"estimated_webview_app_power_usage\": [\n      {\n        \"app_name\": \"com.google.android.gms\",\n        \"total_app_power_mas\": 6.096640,\n        \"webview_power_mas\": 3.270185\n      },\n      {\n        \"app_name\": \"com.lenovo.anyshare.gps\",\n        \"total_app_power_mas\": 426.707034,\n        \"webview_power_mas\": 242.846053\n      }\n    ],\n    \"total_device_power_mas\": 831.638568\n  }\n}\n\nThanks!",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7d0ab89_0248a743",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-11T23:33:34Z",
+      "side": 1,
+      "message": "For traces with unresolved host package names we will get the following result:\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"total_device_power_mas\": 527.496993\n  }\n}\n\nShould we try to filter such cases out since the only the total device usage will be added to the aggregated data, which might result in incorrect aggregated proportions?",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
