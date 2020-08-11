@@ -522,6 +522,30 @@
       "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5534c64b_91b36260",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-11T15:23:28Z",
+      "side": 1,
+      "message": "Discussed offline: I think I just misread -- if 1s commit batching gets cleanly through the Android perf waterfall, I don\u0027t think we need any extra validation there.",
+      "parentUuid": "a4c52d18_7a92f836",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "4cdf441697a1aa885c02a0d0a7be5de156d22182",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
