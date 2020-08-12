@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "0c7cd308_0bd317a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-12T09:57:12Z",
+      "side": 1,
+      "message": "lgtm % nit + question",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb64333b_cd4bf590",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 1
@@ -30,6 +47,29 @@
       "writtenOn": "2020-08-12T09:42:51Z",
       "side": 1,
       "message": "Maybe rename to webview_browser_slices? Since we\u0027re not calculating usage for the whole thread, only for specific slices.",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65fcc59e_1fa8a983",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-12T09:57:12Z",
+      "side": 1,
+      "message": "nit: indent needs another space I think",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 15
+      },
       "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -76,6 +116,29 @@
     },
     {
       "key": {
+        "uuid": "28c34277_784bf34b",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-12T09:57:12Z",
+      "side": 1,
+      "message": "Is there a reason for the duplicate join on thread? I\u0027d have expected this to be only:\n  (INNER) JOIN thread ON thread_track.utid \u003d thread.utid\n  (INNER) JOIN process ON thread.upid \u003d process.upid\n\nEDIT: Reading the comment, it sounds like you want all the threads for the host processes, rather than just the threads that had slices? If so, maybe this is closer to what you want to achieve?\n\n  SELECT\n    thread.utid AS utid,\n    process.name AS process_name,\n    extract_arg(process.arg_set_id, \u0027chrome.host_app_package_name\u0027) as app_name\n  FROM thread\n  JOIN process ON thread.upid \u003d process.upid\n  WHERE thread.upid IN (SELECT DISTINCT(upid) FROM webview_browser_threads)\n  AND process_name ...;",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 59
+      },
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7d0ab89_0248a743",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 1
@@ -90,6 +153,24 @@
       "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23c49c7_32963ccb",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-12T09:57:12Z",
+      "side": 1,
+      "message": "I think you have a few options here:\n(a) Report 0 as total\n(b) Report as you have it now, and add e.g. a trace tag to the dashboard that will allow you to include only traces with host_package_name.\n(c) Do aggregation with manual queries and apply a filter there.\n\nDetails probably worth discussing offline / in an internal forum 😊",
+      "parentUuid": "a7d0ab89_0248a743",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
