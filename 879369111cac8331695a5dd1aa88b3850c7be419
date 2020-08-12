@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "12adcfcd_43e5811d",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54302047_edca3cba",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69868da7_bf7efb4e",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 15
@@ -62,6 +86,30 @@
       "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3db9c4_d31b883f",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69868da7_bf7efb4e",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 35
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +159,54 @@
     },
     {
       "key": {
+        "uuid": "6aeff868_dbdfd29d",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "Even if it\u0027s a RecordConfig doesn\u0027t mean it\u0027s corrent, look at the unittest cases.\nWhen I accept a json object is in reloadFromLocalStorage",
+      "parentUuid": "5f7aaebf_3d61eb7e",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c97dd2_66025db0",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0256fa28_fad074ff",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 16
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb4e217e_add2b4b4",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 15
@@ -131,6 +227,30 @@
       "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6d40ec_7e52e712",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "Yes, I changed to start check from createEmptyRecordConfig instead of the config from the parameter, so that at least we are sure that we have an empty RecordConfig if everything goes wrong",
+      "parentUuid": "eb4e217e_add2b4b4",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "ee001c3e_ae92f37f",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7243b9ba_e274bc26",
+      "range": {
+        "startLine": 154,
+        "startChar": 14,
+        "endLine": 156,
+        "endChar": 54
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed3c95cc_68c32532",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 15
@@ -168,6 +312,30 @@
       "writtenOn": "2020-08-12T11:10:16Z",
       "side": 1,
       "message": "These checks are great! However they look a little weird at the moment since parsedConfigsLocalStorage[i] already has the type NamedRecordConfig. So these checks look redundant. The reality is that parsedConfigsLocalStorage[i] shouldn\u0027t really have the type NamedRecordConfig as we don\u0027t know for sure that whatever was stored in window.localStorage matches the current version of the NamedRecordConfig type.\n\nA better way might be like this:\n\n  // parsedConfigsLocalStorage[i] could be anything!\n  const maybeConfig: string|number|null|{}|Array\u003c{}\u003e|NamedRecordConfig \u003d \n parsedConfigsLocalStorage[i];\n  if (!isNamedRecordConfig(maybeConfig)) {\n    continue;\n  }\n  // We can now use config safely knowing it matches NamedRecordConfig\n  const config: NamedRecordConfig \u003d maybeConfig;\n\n\nTypescript has nice feature for this called typeguards[1]. So you can move your checks into a function:\n\n  function isNamedRecordConfig(maybeConfig: string|number|null|{}|Array\u003c{}\u003e|NamedRecordConfig) maybeConfig is NamedRecordConfig  {\n     if (...your checks...) {\n       return true;\n     } \n     return false;\n  }\n\n[1]: https://www.typescriptlang.org/docs/handbook/advanced-types.html#user-defined-type-guards",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 11
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "226e0029_a86026d7",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "I tried a different approach, i check that parsedConfigsLocalStorage is an array, and then i check every element inside that is a valid NamedRecordConfig, wdyt?",
+      "parentUuid": "ed3c95cc_68c32532",
       "range": {
         "startLine": 154,
         "startChar": 0,
@@ -203,6 +371,30 @@
     },
     {
       "key": {
+        "uuid": "ded151f9_dd9a4d45",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "I tried a similar approach to load from RecordConfigStore",
+      "parentUuid": "0ff4a89e_a161d073",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 48
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51c16a38_a8a20ebc",
         "filename": "ui/src/frontend/record_config_jsdomtest.ts",
         "patchSetId": 15
@@ -214,6 +406,30 @@
       "writtenOn": "2020-08-12T11:22:24Z",
       "side": 1,
       "message": "once you make validateConfig take just an arbitrary object, this could just become validateConfig({}) ;)",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31dd199b_2a413dfa",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "I prefer to let validateConfig get a RecordConfig instead of an arbitrary object. The arbitrary object is only handle in load",
+      "parentUuid": "51c16a38_a8a20ebc",
       "range": {
         "startLine": 35,
         "startChar": 45,
@@ -246,6 +462,30 @@
       "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ca0937_b5b49eec",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7154c58f_13595338",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -317,6 +557,30 @@
       "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec4e15f_4534256e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-12T15:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5ad8683_455c3084",
+      "range": {
+        "startLine": 1223,
+        "startChar": 0,
+        "endLine": 1223,
+        "endChar": 57
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
