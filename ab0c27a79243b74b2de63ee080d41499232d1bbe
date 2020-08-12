@@ -16,6 +16,24 @@
       "revId": "ab0c27a79243b74b2de63ee080d41499232d1bbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ede5c866_b8a15684",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-12T17:02:39Z",
+      "side": 1,
+      "message": "I plan to add the GlobalStackProfileTracker here as well, and didn\u0027t want to split into two files. Thoughts?",
+      "parentUuid": "b5ca378a_0d46843e",
+      "revId": "ab0c27a79243b74b2de63ee080d41499232d1bbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
