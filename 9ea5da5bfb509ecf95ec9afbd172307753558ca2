@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b892c9c_84e3800a",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-12T12:57:11Z",
+      "side": 1,
+      "message": "Unfortunately, this is going to fail on Windows as S_ISDIR is not defined - this code is compiled on Windows for Chrome.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "9ea5da5bfb509ecf95ec9afbd172307753558ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
