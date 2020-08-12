@@ -16,6 +16,46 @@
       "revId": "9ae353069065b7cf008b96b372e05497c0553cde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5c93f7e_c5bd7e2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-12T15:14:42Z",
+      "side": 1,
+      "message": "lgtm since this seems like a strict improvement on what we have but I think we\u0027ll still have problems with comments on the same line as SQL.",
+      "revId": "9ae353069065b7cf008b96b372e05497c0553cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11de2481_270621e7",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-12T15:14:42Z",
+      "side": 1,
+      "message": "Can you have comments at the end of the line?\n\n  select\n    foo,     -- My favorite column\n    bar      -- My second favorite column\n  from\n    ...;",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 17
+      },
+      "revId": "9ae353069065b7cf008b96b372e05497c0553cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
