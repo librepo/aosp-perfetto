@@ -56,6 +56,30 @@
       "revId": "9ae353069065b7cf008b96b372e05497c0553cde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea383f1a_032467be",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-12T15:33:41Z",
+      "side": 1,
+      "message": "So yes if the comment ends in a semi-colon - if it doesn\u0027t SQL will correctly strip it.\n\nThe problem is, we want to tackle that then we\u0027d have to worry about \u0027--\u0027 appearing inside strings which would basically mean we need to start tokenizing SQL. As we want to avoid that, I think we should stick to the more common case of \u0027--\u0027 appearing first.",
+      "parentUuid": "11de2481_270621e7",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 17
+      },
+      "revId": "9ae353069065b7cf008b96b372e05497c0553cde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
