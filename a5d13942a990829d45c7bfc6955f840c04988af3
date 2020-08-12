@@ -124,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "fbea1125_e812c9ae",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-12T11:10:16Z",
+      "side": 1,
+      "message": "It\u0027s hard to query the input value on demand, I agree 100% that we should try to remove this member from this class though.\n\nOne alternative is storing state on a mithril component: https://mithril.js.org/components.html#avoid-fat-components\nIt\u0027s sometimes undesirable though (imagine you go to another page then come back, the component will be destroyed and recreated and you lose what you typed) but I think it might be better than what we are doing currently.",
+      "parentUuid": "46376772_411afc37",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccd532c9_0c21c0c6",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13

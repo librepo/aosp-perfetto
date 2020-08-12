@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0b9ad80f_8435ae77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-12T11:10:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "0048847f_afd1f4f1",
+      "revId": "77e603879e8fff803384e0dd5784352d56a59c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b55a82a7_536b669d",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 8
