@@ -249,7 +249,9 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
     MaybeUnboundBufferID target_buffer,
     PatchList* patch_list) {
   // Note: chunk will be invalid if the call came from SendPatches().
-  base::TaskRunner* task_runner_to_post_callback_on = nullptr;
+  base::TaskRunner* task_runner_to_post_delayed_callback_on = nullptr;
+  // The delay with which the flush will be posted.
+  uint32_t flush_delay_ms = 0;
   base::WeakPtr<SharedMemoryArbiterImpl> weak_this;
   {
     std::lock_guard<std::mutex> scoped_lock(lock_);
@@ -259,9 +261,11 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
 
       // Flushing the commit is only supported while we're |fully_bound_|. If we
       // aren't, we'll flush when |fully_bound_| is updated.
-      if (fully_bound_) {
+      if (fully_bound_ && !delayed_flush_scheduled_) {
         weak_this = weak_ptr_factory_.GetWeakPtr();
-        task_runner_to_post_callback_on = task_runner_;
+        task_runner_to_post_delayed_callback_on = task_runner_;
+        flush_delay_ms = batch_commits_duration_ms_;
+        delayed_flush_scheduled_ = true;
       }
     }
 
@@ -308,16 +312,40 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
         patch_list->front().chunk_id == last_chunk_id) {
       last_chunk_req->set_has_more_patches(true);
     }
+
+    // If the buffer is filling up, we don't want to wait for the next delayed
+    // flush to happen. So post a flush for immediate execution.
+    if (fully_bound_ && bytes_pending_commit_ >= shmem_abi_.size() / 2) {
+      weak_this = weak_ptr_factory_.GetWeakPtr();
+      task_runner_to_post_delayed_callback_on = task_runner_;
+      flush_delay_ms = 0;
+    }
   }  // scoped_lock(lock_)
 
-  // We shouldn't post tasks while locked. |task_runner_to_post_callback_on|
-  // remains valid after unlocking, because |task_runner_| is never reset.
-  if (task_runner_to_post_callback_on) {
-    task_runner_to_post_callback_on->PostTask([weak_this] {
-      if (weak_this)
-        weak_this->FlushPendingCommitDataRequests();
-    });
+  // We shouldn't post tasks while locked.
+  // |task_runner_to_post_delayed_callback_on| remains valid after unlocking,
+  // because |task_runner_| is never reset.
+  if (task_runner_to_post_delayed_callback_on) {
+    task_runner_to_post_delayed_callback_on->PostDelayedTask(
+        [weak_this] {
+          if (weak_this) {
+            {
+              std::lock_guard<std::mutex> scoped_lock(weak_this.get()->lock_);
+              // Clear |delayed_flush_scheduled_|, allowing the next call to
+              // UpdateCommitDataRequest to start another batching period.
+              weak_this.get()->delayed_flush_scheduled_ = false;
+            }
+            weak_this->FlushPendingCommitDataRequests();
+          }
+        },
+        flush_delay_ms);
   }
+}
+
+void SharedMemoryArbiterImpl::SetBatchCommitsDuration(
+    uint32_t batch_commits_duration_ms) {
+  std::lock_guard<std::mutex> scoped_lock(lock_);
+  batch_commits_duration_ms_ = batch_commits_duration_ms;
 }
 
 // This function is quite subtle. When making changes keep in mind these two
@@ -336,8 +364,8 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
     std::unique_lock<std::mutex> scoped_lock(lock_);
 
     // Flushing is only supported while |fully_bound_|, and there may still be
-    // unbound startup trace writers. If so, skip the commit for now - it'll be
-    // done when |fully_bound_| is updated.
+    // unbound startup trace writers. If so, skip the commit for now - it'll
+    // be done when |fully_bound_| is updated.
     if (!fully_bound_) {
       if (callback)
         pending_flush_callbacks_.push_back(callback);
@@ -359,8 +387,8 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
       return;
     }
 
-    // |commit_data_req_| could have become a nullptr, for example when a forced
-    // sync flush happens in GetNewChunk().
+    // |commit_data_req_| could have become a nullptr, for example when a
+    // forced sync flush happens in GetNewChunk().
     if (commit_data_req_) {
       // Make sure any placeholder buffer IDs from StartupWriters are replaced
       // before sending the request.
@@ -437,10 +465,10 @@ void SharedMemoryArbiterImpl::BindToProducerEndpoint(
     }
   }  // scoped_lock
 
-  // Attempt to flush any pending commits (and run pending flush callbacks). If
-  // there are none, this will have no effect. If we ended up in a race that
-  // changed |fully_bound_| back to false, the commit will happen once we become
-  // |fully_bound_| again.
+  // Attempt to flush any pending commits (and run pending flush callbacks).
+  // If there are none, this will have no effect. If we ended up in a race
+  // that changed |fully_bound_| back to false, the commit will happen once we
+  // become |fully_bound_| again.
   if (should_flush)
     FlushPendingCommitDataRequests(flush_callback);
 }
@@ -469,8 +497,9 @@ void SharedMemoryArbiterImpl::AbortStartupTracingForReservation(
 
   std::unique_lock<std::mutex> scoped_lock(lock_);
 
-  // If we are already bound to an arbiter, we may need to flush after aborting
-  // the session, and thus should be running on the arbiter's task runner.
+  // If we are already bound to an arbiter, we may need to flush after
+  // aborting the session, and thus should be running on the arbiter's task
+  // runner.
   if (task_runner_ && !task_runner_->RunsTasksOnCurrentThread()) {
     // We shouldn't post tasks while locked.
     auto* task_runner = task_runner_;
@@ -489,9 +518,9 @@ void SharedMemoryArbiterImpl::AbortStartupTracingForReservation(
   PERFETTO_CHECK(!fully_bound_);
 
   // Bind the target buffer reservation to an invalid buffer (ID 0), so that
-  // existing commits, as well as future commits (of currently acquired chunks),
-  // will be released as free free by the service but otherwise ignored (i.e.
-  // not copied into any valid target buffer).
+  // existing commits, as well as future commits (of currently acquired
+  // chunks), will be released as free free by the service but otherwise
+  // ignored (i.e. not copied into any valid target buffer).
   BindStartupTargetBufferImpl(std::move(scoped_lock),
                               target_buffer_reservation_id,
                               /*target_buffer_id=*/kInvalidBufferId);
@@ -546,10 +575,10 @@ void SharedMemoryArbiterImpl::BindStartupTargetBufferImpl(
                                             writer_and_target_buffer.second);
   }
 
-  // Attempt to flush any pending commits (and run pending flush callbacks). If
-  // there are none, this will have no effect. If we ended up in a race that
-  // changed |fully_bound_| back to false, the commit will happen once we become
-  // |fully_bound_| again.
+  // Attempt to flush any pending commits (and run pending flush callbacks).
+  // If there are none, this will have no effect. If we ended up in a race
+  // that changed |fully_bound_| back to false, the commit will happen once we
+  // become |fully_bound_| again.
   if (should_flush)
     FlushPendingCommitDataRequests(flush_callback);
 }
@@ -573,13 +602,13 @@ void SharedMemoryArbiterImpl::NotifyFlushComplete(FlushRequestID req_id) {
 
   {
     std::lock_guard<std::mutex> scoped_lock(lock_);
-    // If a commit_data_req_ exists it means that somebody else already posted a
-    // FlushPendingCommitDataRequests() task.
+    // If a commit_data_req_ exists it means that somebody else already posted
+    // a FlushPendingCommitDataRequests() task.
     if (!commit_data_req_) {
       commit_data_req_.reset(new CommitDataRequest());
 
-      // Flushing the commit is only supported while we're |fully_bound_|. If we
-      // aren't, we'll flush when |fully_bound_| is updated.
+      // Flushing the commit is only supported while we're |fully_bound_|. If
+      // we aren't, we'll flush when |fully_bound_| is updated.
       if (fully_bound_)
         task_runner_to_commit_on = task_runner_;
     } else {
@@ -635,7 +664,8 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
       // unbound trace writer / target buffer reservation.
       fully_bound_ = false;
     } else if (target_buffer != kInvalidBufferId) {
-      // Trace writer is bound, so arbiter should be bound to an endpoint, too.
+      // Trace writer is bound, so arbiter should be bound to an endpoint,
+      // too.
       PERFETTO_CHECK(producer_endpoint_ && task_runner_);
       task_runner_to_register_on = task_runner_;
     }
@@ -663,15 +693,15 @@ void SharedMemoryArbiterImpl::ReleaseWriterID(WriterID id) {
 
     auto it = pending_writers_.find(id);
     if (it != pending_writers_.end()) {
-      // Writer hasn't been bound yet and thus also not yet registered with the
-      // service.
+      // Writer hasn't been bound yet and thus also not yet registered with
+      // the service.
       pending_writers_.erase(it);
       return;
     }
 
     // A trace writer from an aborted session may be destroyed before the
-    // arbiter is bound to a task runner. In that case, it was never registered
-    // with the service.
+    // arbiter is bound to a task runner. In that case, it was never
+    // registered with the service.
     if (!task_runner_)
       return;
 
@@ -722,8 +752,8 @@ bool SharedMemoryArbiterImpl::UpdateFullyBoundLocked() {
     PERFETTO_DCHECK(!fully_bound_);
     return false;
   }
-  // We're fully bound if all target buffer reservations have a valid associated
-  // BufferID.
+  // We're fully bound if all target buffer reservations have a valid
+  // associated BufferID.
   fully_bound_ = std::none_of(
       target_buffer_reservations_.begin(), target_buffer_reservations_.end(),
       [](std::pair<MaybeUnboundBufferID, TargetBufferReservation> entry) {
