@@ -293,6 +293,30 @@
       "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ad8683_455c3084",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-12T11:31:30Z",
+      "side": 1,
+      "message": "Ah got it, I can see how this improves the case where the localStorage has been edited in another tab. A more reliable way than an onclick handler would be to put this in the oninit lifecycle method of the Configurations component (or a component in the Configurations tab) See https://mithril.js.org/components.html#lifecycle-methods\n\nI still think it would be nice if this was \u0027optional\u0027 though, e.g. calling reloadFromLocalStorage never hurts and sometimes improves what we know about the current state of the world but is never a requirement.",
+      "parentUuid": "27ecfc97_12427754",
+      "range": {
+        "startLine": 1223,
+        "startChar": 0,
+        "endLine": 1223,
+        "endChar": 57
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
