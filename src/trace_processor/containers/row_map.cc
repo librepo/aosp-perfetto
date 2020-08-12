@@ -119,9 +119,11 @@ RowMap SelectIvWithBv(const std::vector<uint32_t>& iv,
                       const BitVector& selector) {
   std::vector<uint32_t> copy = iv;
   uint32_t idx = 0;
-  auto it = std::remove_if(
-      copy.begin(), copy.end(),
-      [&idx, &selector](uint32_t) { return !selector.IsSet(idx++); });
+  auto it =
+      std::remove_if(copy.begin(), copy.end(), [&idx, &selector](uint32_t) {
+        uint32_t i = idx++;
+        return i >= selector.size() || !selector.IsSet(i);
+      });
   copy.erase(it, copy.end());
   return RowMap(std::move(copy));
 }
