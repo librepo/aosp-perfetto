@@ -56,6 +56,30 @@
       "revId": "714ce658b25f802ff6eebcd1deaf5b91458d8856",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77958663_39974224",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-12T22:56:38Z",
+      "side": 1,
+      "message": "Indeed it could be flaky. I like your proposed solution as a compromise and went ahead with it. Thanks!",
+      "parentUuid": "d1988400_a5e4bbed",
+      "range": {
+        "startLine": 166,
+        "startChar": 49,
+        "endLine": 166,
+        "endChar": 70
+      },
+      "revId": "714ce658b25f802ff6eebcd1deaf5b91458d8856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
