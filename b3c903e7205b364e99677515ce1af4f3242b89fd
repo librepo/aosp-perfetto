@@ -19,6 +19,63 @@
     },
     {
       "key": {
+        "uuid": "bb64333b_cd4bf590",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-08-12T09:42:51Z",
+      "side": 1,
+      "message": "Maybe rename to webview_browser_slices? Since we\u0027re not calculating usage for the whole thread, only for specific slices.",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5df7c9_ecd193ff",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-08-12T09:42:51Z",
+      "side": 1,
+      "message": "This pattern is a little bit different from the one in line 58. Is it intentional?",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3bff74_3bcd57e8",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-08-12T09:42:51Z",
+      "side": 1,
+      "message": "The metric was fixed, and power_per_thread no longer contains utid\u003d0, so you can remove this.",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7d0ab89_0248a743",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 1
