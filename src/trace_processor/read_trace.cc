@@ -25,6 +25,8 @@
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
+#include <sys/stat.h>
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #define PERFETTO_HAS_AIO_H() 1
@@ -46,7 +48,14 @@ util::Status ReadTrace(
   base::ScopedFile fd(base::OpenFile(filename, O_RDONLY));
   if (!fd)
     return util::ErrStatus("Could not open trace file (path: %s)", filename);
-
+  struct stat statbuf;
+  if (fstat(*fd, &statbuf) == -1) {
+    return util::ErrStatus("Could not open trace file (path: %s)", filename);
+  }
+  if (S_ISDIR(statbuf.st_mode)) {
+    return util::ErrStatus(
+        "Could not open trace file (path: %s is a directory)", filename);
+  }
   // 1MB chunk size seems the best tradeoff on a MacBook Pro 2013 - i7 2.8 GHz.
   constexpr size_t kChunkSize = 1024 * 1024;
   uint64_t file_size = 0;
