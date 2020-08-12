@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "d466c7f6_02eae139",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-12T18:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb64333b_cd4bf590",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65fcc59e_1fa8a983",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 1
@@ -76,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "b245ef0e_18a3d787",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-12T18:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fcc59e_1fa8a983",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de5df7c9_ecd193ff",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 1
@@ -87,6 +129,30 @@
       "writtenOn": "2020-08-12T09:42:51Z",
       "side": 1,
       "message": "This pattern is a little bit different from the one in line 58. Is it intentional?",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "596a23c9_0f026717",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-12T18:29:02Z",
+      "side": 1,
+      "message": "The condition on line 58 will exclude both of these names:\n\ncom.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1\t\ncom.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0\n\nAnd the condition here will only include WebView renderers:\n\ncom.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0\n\nHowever, now that I added \u0027process_name NOT LIKE \u0027%chrome%\u0027\u0027 on line 59 (to also exclude chrome browser processes), we can have \u0027%webview%SandboxedProcessService%\u0027 on line 58. Would there be any difference in efficiency?",
+      "parentUuid": "de5df7c9_ecd193ff",
       "range": {
         "startLine": 92,
         "startChar": 27,
@@ -116,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "2ff5d19d_df73d22f",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-12T18:29:02Z",
+      "side": 1,
+      "message": "Nice, thank you!",
+      "parentUuid": "9b3bff74_3bcd57e8",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28c34277_784bf34b",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 1
@@ -136,6 +220,30 @@
       "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ccf02f_58f5e420",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-12T18:29:02Z",
+      "side": 1,
+      "message": "Thank you for the suggestion! Yes, my intention was to get all threads for any processes with slices (but I found constructing the query challenging). The updated query results in more usage being attributed to the app (the WebView part doesn\u0027t change):\n\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"estimated_webview_app_power_usage\": [\n      {\n        \"app_name\": \"com.google.android.gms\",\n        \"total_app_power_mas\": 15.103642, // vs 6.096640\n        \"webview_power_mas\": 3.270185\n      },\n      {\n        \"app_name\": \"com.lenovo.anyshare.gps\",\n        \"total_app_power_mas\": 680.464355, // vs 426.707034,\n        \"webview_power_mas\": 242.846053\n      }\n    ],\n    \"total_device_power_mas\": 831.638568\n  }\n}\n\nI verified this manually by getting the power usage for the lenovo process and renderers separately and the adding the two values.",
+      "parentUuid": "28c34277_784bf34b",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 59
+      },
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +276,24 @@
       "side": 1,
       "message": "I think you have a few options here:\n(a) Report 0 as total\n(b) Report as you have it now, and add e.g. a trace tag to the dashboard that will allow you to include only traces with host_package_name.\n(c) Do aggregation with manual queries and apply a filter there.\n\nDetails probably worth discussing offline / in an internal forum 😊",
       "parentUuid": "a7d0ab89_0248a743",
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76ec1595_7dfb8142",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-12T18:29:02Z",
+      "side": 1,
+      "message": "I will leave this query as is to keep it simpler and will consider b) and c). Thanks!",
+      "parentUuid": "e23c49c7_32963ccb",
       "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
