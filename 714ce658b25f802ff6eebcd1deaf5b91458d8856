@@ -16,6 +16,46 @@
       "revId": "714ce658b25f802ff6eebcd1deaf5b91458d8856",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fcae673_f6619fa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-12T15:23:29Z",
+      "side": 1,
+      "message": "Thanks for adding the test! lgtm with one more comment. Eric, would you mind taking a look too before we land this?\n\nThe plan of record as I understand it:\n\n1. Land this patch with the no-op default configuration. Doesn\u0027t change behavior for anyone.\n2. Implement client side patching.\n3. Enable a 1s commit period in Chrome once #1 and #2 have landed.",
+      "revId": "714ce658b25f802ff6eebcd1deaf5b91458d8856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1988400_a5e4bbed",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-12T15:23:29Z",
+      "side": 1,
+      "message": "I think this can be flaky if we take \u003e3s to get to the RunUntilIdle. Some slow emulator might actually hit that in practice. Since we don\u0027t have a nice way to pause or fast-forward time in tests, how about we make the commit period veeery long and simulate it being hit with FlushPendingCommitDataRequests()? It\u0027s slightly less realistic, but still exercises mostly the same code paths. An alternative would be to add explicit time control to TestTaskRunner, but I don\u0027t think we want to expand the scope of this patch any more.",
+      "range": {
+        "startLine": 166,
+        "startChar": 49,
+        "endLine": 166,
+        "endChar": 70
+      },
+      "revId": "714ce658b25f802ff6eebcd1deaf5b91458d8856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
