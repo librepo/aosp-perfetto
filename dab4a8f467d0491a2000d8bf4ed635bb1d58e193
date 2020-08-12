@@ -39,6 +39,30 @@
       "revId": "dab4a8f467d0491a2000d8bf4ed635bb1d58e193",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae7da41_ce92aabc",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-12T15:26:03Z",
+      "side": 1,
+      "message": "It looks like this is the proper select, but there is a boolean which controlls expanding process which defaults to false and since we don\u0027t immediately jump I guess its false: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/frontend/chrome_slice_panel.ts;l\u003d92;drc\u003d059f06cbfb4f5693cbf3847249e1dbc849b8d0fd\n\nBut at the same time pressing \u0027f\u0027 looks like it should always be true if selection.track is valid: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/frontend/keyboard_event_handler.ts;l\u003d110;drc\u003dc538e242e38a874dbfbf1f1a30484ae3104acea9",
+      "parentUuid": "1b8fc102_f597816b",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "dab4a8f467d0491a2000d8bf4ed635bb1d58e193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
