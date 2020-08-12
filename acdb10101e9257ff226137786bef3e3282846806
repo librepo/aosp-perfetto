@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c54ec2ff_93935b85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-12T09:35:26Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "acdb10101e9257ff226137786bef3e3282846806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49631f50_1626b3ea",
+        "filename": "protos/perfetto/trace/ps/process_stats.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-12T09:35:26Z",
+      "side": 1,
+      "message": "typo: if",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "acdb10101e9257ff226137786bef3e3282846806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
