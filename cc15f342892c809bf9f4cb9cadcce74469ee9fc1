@@ -34,6 +34,24 @@
       "revId": "cc15f342892c809bf9f4cb9cadcce74469ee9fc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80bd282_98a642db",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-12T17:08:13Z",
+      "side": 0,
+      "message": "Ack. Let\u0027s see if the spit is needed after we see how much code is in the sum of both trackers.",
+      "parentUuid": "faa458a7_c7f23e84",
+      "revId": "cc15f342892c809bf9f4cb9cadcce74469ee9fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
