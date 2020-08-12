@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21217933_7d6fc5b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-12T15:22:20Z",
+      "side": 1,
+      "message": "Looking really good!",
+      "revId": "dab4a8f467d0491a2000d8bf4ed635bb1d58e193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b8fc102_f597816b",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-12T15:22:20Z",
+      "side": 1,
+      "message": "This seems to behave differently than how other slices are selected since \u0027f\u0027 doesn\u0027t seem to fully work.\n\nIn an example trace (trace_chrome_scroll_without_vsync.json) I had a flow event that crossed a process boundary.\n\nWhen I clicked the next slice name, it selected it and displayed the flow events tab all good here, but when I press \u0027f\u0027 to jump to that slice the process remained collapsed so it wasn\u0027t visible the slice I selected.\n\nWhereas if I have the slice selected normally and close the process and press \u0027f\u0027 it opens.\n\nSame if I jump to a slice from a sql result it would normally expand processes which are closed if the slice is inside it.\n\nIs there something missing in the selection logic here?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "dab4a8f467d0491a2000d8bf4ed635bb1d58e193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
