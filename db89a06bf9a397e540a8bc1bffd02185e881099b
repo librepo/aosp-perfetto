@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004396847",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1399176?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "055c9c85_4995ed7f",
+        "filename": "docs/instrumentation/heapprofd-api.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-13T16:09:01Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 41,
+        "startChar": 70,
+        "endLine": 41,
+        "endChar": 76
+      },
+      "revId": "db89a06bf9a397e540a8bc1bffd02185e881099b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004396847",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1399176?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "47cd7e25_6d755e47",
+        "filename": "docs/instrumentation/heapprofd-api.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-13T16:09:01Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 111,
+        "startChar": 50,
+        "endLine": 111,
+        "endChar": 56
+      },
+      "revId": "db89a06bf9a397e540a8bc1bffd02185e881099b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004396847",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1399176?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12ace132_2649cdff",
+        "filename": "docs/instrumentation/heapprofd-api.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-13T16:09:01Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 115,
+        "startChar": 50,
+        "endLine": 115,
+        "endChar": 56
+      },
+      "revId": "db89a06bf9a397e540a8bc1bffd02185e881099b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
