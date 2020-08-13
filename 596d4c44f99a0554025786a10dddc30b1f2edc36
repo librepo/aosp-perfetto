@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75598f5a_e42ae2df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-13T15:21:52Z",
+      "side": 1,
+      "message": "overall the content is good. What i would say is that this is too much content for a quickstart.\n\nA quickstart really should have just the function calls and the output without no indepth explanations.\n\nWhat I\u0027d suggest is moving the details about initialization and the HTTP api to the proper trace processor page - we can add more content about installing the library locally when we have the setup.py ready as well. The quickstart will just have a `pip install perfetto.trace_processor` command with no explanation when we do this.",
+      "revId": "596d4c44f99a0554025786a10dddc30b1f2edc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b9d105b_04c85bac",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-13T15:21:52Z",
+      "side": 1,
+      "message": "nit: query tables and run metrics without requiring the\n`trace_processor` binary to be downloaded or installed.",
+      "range": {
+        "startLine": 321,
+        "startChar": 87,
+        "endLine": 323,
+        "endChar": 46
+      },
+      "revId": "596d4c44f99a0554025786a10dddc30b1f2edc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04c42993_2c006168",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-13T15:21:52Z",
+      "side": 1,
+      "message": "nit: The query() function takes an SQL query as input and returns an iterator through the rows of the result.",
+      "range": {
+        "startLine": 351,
+        "startChar": 10,
+        "endLine": 353,
+        "endChar": 71
+      },
+      "revId": "596d4c44f99a0554025786a10dddc30b1f2edc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0329104d_ba461810",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-13T15:21:52Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 488,
+        "startChar": 39,
+        "endLine": 488,
+        "endChar": 40
+      },
+      "revId": "596d4c44f99a0554025786a10dddc30b1f2edc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
