@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77e80e1d_d68ee41c",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-13T11:10:10Z",
+      "side": 1,
+      "message": "Please make this a type guard.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "f3ea368b573335277516f577f961d14d6ce6f98f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f530b6_2c3caaaa",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-13T11:10:10Z",
+      "side": 1,
+      "message": "Can this be Array.isArray?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "f3ea368b573335277516f577f961d14d6ce6f98f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

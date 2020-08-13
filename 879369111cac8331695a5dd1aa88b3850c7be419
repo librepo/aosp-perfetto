@@ -207,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "d0d7aaa5_4f868c29",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-13T11:10:10Z",
+      "side": 1,
+      "message": "The fact you can break the type system to do this is a bug not a feature.\nPeople reading this code will assume that if they see the type RecordConfig the thing in that variable is a RecordConfig. In this case that\u0027s not true (that\u0027s why the method exists in the first place). Happy to talk over chat to clarify this if you like :)",
+      "parentUuid": "6aeff868_dbdfd29d",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb4e217e_add2b4b4",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 15
@@ -486,6 +510,29 @@
       "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "891a083a_5ed92c8c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-13T11:10:10Z",
+      "side": 1,
+      "message": "Maybe something like window.enable ? m(\u0027a[href\u003d\"#!/record?p\u003dconfig\"]\u0027 ..) : null,",
+      "range": {
+        "startLine": 1220,
+        "startChar": 8,
+        "endLine": 1220,
+        "endChar": 41
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
