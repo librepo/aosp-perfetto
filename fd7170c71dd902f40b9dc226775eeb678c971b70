@@ -144,6 +144,24 @@
       "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d7991e_bf9b59c0",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-13T12:35:26Z",
+      "side": 1,
+      "message": "Yeah right now only thread tracks can have flow events, but when we add native TrackEvent support it (i.e. the new field in the proto). We should support async and really any track.",
+      "parentUuid": "5b8737ba_8c482961",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
