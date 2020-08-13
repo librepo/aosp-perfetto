@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cc950ef_7078cea1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-13T10:14:44Z",
+      "side": 1,
+      "message": "lgtm, too. One comment on the use of RunUntilIdle, but I\u0027m not sure if we can avoid it here entirely. And a few nits 😊",
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d14a8b11_8eb37d23",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-13T10:14:44Z",
+      "side": 1,
+      "message": "nit: no need for comma",
+      "range": {
+        "startLine": 116,
+        "startChar": 22,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50c2b54_f9d0e4a3",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-13T10:14:44Z",
+      "side": 1,
+      "message": "nit: no need for comma",
+      "range": {
+        "startLine": 125,
+        "startChar": 30,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "978e25a0_abe99570",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-13T10:14:44Z",
+      "side": 1,
+      "message": "nit: data sources",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 16
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720f83ca_a6968626",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-13T10:14:44Z",
+      "side": 1,
+      "message": "nit: maybe mention somewhere that by default (value 0) batching still happens but with a zero delay, i.e. commits will be sent to the service at the next opportunity.",
+      "range": {
+        "startLine": 139,
+        "startChar": 15,
+        "endLine": 139,
+        "endChar": 38
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b377cb6c_08728479",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-13T10:14:44Z",
+      "side": 1,
+      "message": "nit: no need for comma",
+      "range": {
+        "startLine": 86,
+        "startChar": 40,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b97d93_001f4a9f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-13T10:14:44Z",
+      "side": 1,
+      "message": "nit: revert all these comment reflows, here and below (seems they were fine before, i.e. below 80 chars length)",
+      "range": {
+        "startLine": 368,
+        "startChar": 7,
+        "endLine": 368,
+        "endChar": 9
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1972f9e_5074a30d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-13T10:14:44Z",
+      "side": 1,
+      "message": "In general we try to avoid RunUntilIdle in favor of RunUntilCheckpoint (which is more resilient to changes in the exact tasks being posted). I\u0027m not sure if that\u0027s possible everywhere here but I think in those places where you do expect a commit, you should be able to wait for it, e.g. similar to above RunUntilCheckpoint(\"on_commit_2\").",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 161,
+        "endChar": 28
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
