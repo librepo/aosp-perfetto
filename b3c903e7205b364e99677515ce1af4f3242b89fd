@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "8494be12_3bcf3e23",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-13T17:15:08Z",
+      "side": 1,
+      "message": "Valid point! Hopefully the new comment makes it a bit clearer.",
+      "parentUuid": "f52f6c42_0dba2971",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "b3c903e7205b364e99677515ce1af4f3242b89fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b3bff74_3bcd57e8",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 1

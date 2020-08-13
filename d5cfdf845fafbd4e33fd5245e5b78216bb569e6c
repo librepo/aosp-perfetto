@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e8c3ebd_c59064c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-13T17:15:08Z",
+      "side": 1,
+      "message": "Thank you Eric and Mikhail!",
+      "revId": "d5cfdf845fafbd4e33fd5245e5b78216bb569e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
