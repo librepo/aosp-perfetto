@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3810b01a_bed13ed1",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-13T11:01:31Z",
+      "side": 1,
+      "message": "nit: at some point we should build StringView::StartsWith and use a vector\u003cpair\u003c\u003e\u003e for these",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 77
+      },
+      "revId": "8d6e9310e74837863b18d4265e70f1e3824d3552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
