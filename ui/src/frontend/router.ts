@@ -15,6 +15,7 @@
 import * as m from 'mithril';
 
 import {Actions, DeferredAction} from '../common/actions';
+import {globals} from './globals';
 
 interface RouteMap {
   [route: string]: m.Component;
@@ -53,6 +54,7 @@ export class Router {
    */
   setRouteOnHash(route: string) {
     history.pushState(undefined, "", ROUTE_PREFIX + route);
+    globals.logging.updatePath(route);
 
     if (!(route in this.routes)) {
       console.info(
