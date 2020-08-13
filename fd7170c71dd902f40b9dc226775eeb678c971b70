@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d06b042_2d0292d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-13T08:28:52Z",
+      "side": 1,
+      "message": "Made a prototype. There are still many bad decisions here (I think). But just as a starting point.\nAlso added todo(s) where I think we can do better\n\nP.S. Marked as presubmit-ready so that UI will be available for preview",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
