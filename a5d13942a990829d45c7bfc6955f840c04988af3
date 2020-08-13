@@ -101,6 +101,30 @@
     },
     {
       "key": {
+        "uuid": "6636f5d0_20f8333f",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "I mark this as resolved",
+      "parentUuid": "b478c6bc_3616f570",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46376772_411afc37",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 13
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "It\u0027s hard to query the input value on demand, I agree 100% that we should try to remove this member from this class though.\n\nOne alternative is storing state on a mithril component: https://mithril.js.org/components.html#avoid-fat-components\nIt\u0027s sometimes undesirable though (imagine you go to another page then come back, the component will be destroyed and recreated and you lose what you typed) but I think it might be better than what we are doing currently.",
       "parentUuid": "46376772_411afc37",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48473479_4aa24a26",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "export const TitleConfig \u003d {\n  title: \"\",\n  getTitle: () \u003d\u003e {\n    return TitleConfig.title\n  },\n  setTitle: (value: string) \u003d\u003e {\n    TitleConfig.title \u003d value\n  },\n  clearTitle: () \u003d\u003e {\n    TitleConfig.title \u003d \"\"\n  }\n}\n\nIs that ok for you?",
+      "parentUuid": "fbea1125_e812c9ae",
       "range": {
         "startLine": 26,
         "startChar": 2,
@@ -227,6 +275,30 @@
       "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5805e113_c2d6e223",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "I mark this as resolved",
+      "parentUuid": "57cfd0df_3b3b5632",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -614,6 +686,30 @@
       "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ba3635_9a0cbcd7",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e098a23f_f3a2e070",
+      "range": {
+        "startLine": 896,
+        "startChar": 65,
+        "endLine": 896,
+        "endChar": 66
+      },
+      "revId": "a5d13942a990829d45c7bfc6955f840c04988af3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

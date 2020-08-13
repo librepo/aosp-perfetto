@@ -231,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "c77105cc_e9bc8d05",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "I will change it, no problem. \nIf I change config to {} (or object), I got a weird error when i\u0027m trying to do config[key] `Element implicitly has an \u0027any\u0027 type because expression of type \u0027string\u0027 can\u0027t be used to index type \u0027{}\u0027.\n  No index signature with a parameter of type \u0027string\u0027 was found on type \u0027{}\u0027.` Any idea?",
+      "parentUuid": "d0d7aaa5_4f868c29",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb4e217e_add2b4b4",
         "filename": "ui/src/frontend/record_config.ts",
         "patchSetId": 15
@@ -369,6 +393,30 @@
       "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0564a9a_1d1fd6ad",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "I mark this as resolved",
+      "parentUuid": "226e0029_a86026d7",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 11
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -524,6 +572,30 @@
       "writtenOn": "2020-08-13T11:10:10Z",
       "side": 1,
       "message": "Maybe something like window.enable ? m(\u0027a[href\u003d\"#!/record?p\u003dconfig\"]\u0027 ..) : null,",
+      "range": {
+        "startLine": 1220,
+        "startChar": 8,
+        "endLine": 1220,
+        "endChar": 41
+      },
+      "revId": "879369111cac8331695a5dd1aa88b3850c7be419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d75dd84_01bd65c2",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "I think you are looking at an old version, because I added this\nlocalStorage.hasOwnProperty(\u0027showConfigs\u0027) ? m(\u0027a[href\u003d\"#!/record?p\u003dconfig\"]\u0027,... : null\n\n\u0027showConfigs\u0027 is now moved to a constant variable?",
+      "parentUuid": "891a083a_5ed92c8c",
       "range": {
         "startLine": 1220,
         "startChar": 8,

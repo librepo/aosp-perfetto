@@ -904,6 +904,24 @@
     },
     {
       "key": {
+        "uuid": "767afa83_5921440a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92abc0e5_54d69704",
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f69cc04_4f2a978f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 7
@@ -1081,6 +1099,30 @@
       "writtenOn": "2020-08-06T15:03:25Z",
       "side": 1,
       "message": "UX wise ideally the config (and the Instructions) page would be seperated somehow from the other tabs as they are not really the same type of thing as the other tabs.",
+      "range": {
+        "startLine": 1346,
+        "startChar": 0,
+        "endLine": 1347,
+        "endChar": 29
+      },
+      "revId": "632bda3375f1cadb445c6a189cb9f6cab19a3855",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7ad9f0_758fba49",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-13T15:25:02Z",
+      "side": 1,
+      "message": "Do you have any idea on how to separate them?",
+      "parentUuid": "9e4583af_8988bb16",
       "range": {
         "startLine": 1346,
         "startChar": 0,
