@@ -126,6 +126,24 @@
       "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8737ba_8c482961",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-13T11:55:03Z",
+      "side": 1,
+      "message": "There is also at least the async slice tracks and the sched (cpu_slice) tracks right now. In the long term I would expect most (although not all) of the tracks to support flow events and not evey flow event will be attached to something with a depth.",
+      "parentUuid": "65ff87b1_b1daf297",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
