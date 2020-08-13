@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "34ef01f5_385b9ab6",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-13T11:51:03Z",
+      "side": 1,
+      "message": "Yeah, agree",
+      "parentUuid": "c5ee05ab_3e6aca84",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa82add3_c964a7e5",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 1
@@ -87,6 +105,24 @@
       "writtenOn": "2020-08-13T11:25:38Z",
       "side": 1,
       "message": "We talked about how eventually the tracks will have an api to expose the Y offset since it is not always a simple depth calculation (see async slices). So in this CL we can just have the flow arrow join at yOffset \u003d 0 (but at the correct x based on the timestamp)",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ff87b1_b1daf297",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-13T11:51:03Z",
+      "side": 1,
+      "message": "As I know, we can have flow events only on thread_track (ChromeSliceTrack)? Am I wrong? nuskos@",
+      "parentUuid": "8af184a1_c501c3fe",
       "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
