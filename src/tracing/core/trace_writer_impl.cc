@@ -24,6 +24,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/thread_annotations.h"
+#include "perfetto/protozero/message.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 
@@ -54,7 +55,7 @@ TraceWriterImpl::TraceWriterImpl(SharedMemoryArbiterImpl* shmem_arbiter,
   // more gracefully and always return a no-op TracePacket in NewTracePacket().
   PERFETTO_CHECK(id_ != 0);
 
-  cur_packet_.reset(new protos::pbzero::TracePacket());
+  cur_packet_.reset(new protozero::RootMessage<protos::pbzero::TracePacket>());
   cur_packet_->Finalize();  // To avoid the DCHECK in NewTracePacket().
 }
 
@@ -222,6 +223,8 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
       // below) but in this case, it doesn't make sense to send patches for a
       // fragment that will be discarded for sure. Thus, we clean up any size
       // field references into |cur_chunk_|.
+
+      // TODO: rewrite this better. DNS
       for (auto* nested_msg = cur_packet_->nested_message(); nested_msg;
            nested_msg = nested_msg->nested_message()) {
         uint8_t* const cur_hdr = nested_msg->size_field();
