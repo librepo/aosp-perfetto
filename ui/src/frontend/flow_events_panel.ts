@@ -22,9 +22,10 @@ import {Panel, PanelSize} from './panel';
 export class FlowEventsPanel extends Panel {
   view() {
     const flowInfo = globals.boundFlows;
-    const flowClickHandler = (sliceId: number, trackId: string) => {
+    const flowClickHandler = (sliceId: number, trackId: number) => {
       globals.makeSelection(
-          Actions.selectChromeSlice({id: sliceId, trackId, table: 'slice'}),
+          Actions.selectChromeSlice(
+              {id: sliceId, trackId: trackId.toString(), table: 'slice'}),
           'bound_flows');
     };
     const incomingFlowsTable: m.Vnode[] = [
@@ -36,12 +37,12 @@ export class FlowEventsPanel extends Panel {
             flowInfo.flowsIn.map(flow => {
               const args = {
                 onclick: () =>
-                    flowClickHandler(flow.sliceOutId, flow.sliceOutTrackId)
+                    flowClickHandler(flow.beginSliceId, flow.beginTrackId)
               };
               return m(
                   'tr',
-                  m('td.flow-link', args, flow.sliceOutId.toString()),
-                  m('td.flow-link', args, flow.sliceOutName));
+                  m('td.flow-link', args, flow.beginSliceId.toString()),
+                  m('td.flow-link', args, flow.beginSliceName));
             })),
           )
     ];
@@ -56,12 +57,12 @@ export class FlowEventsPanel extends Panel {
             flowInfo.flowsOut.map(flow => {
               const args = {
                 onclick: () =>
-                    flowClickHandler(flow.sliceInId, flow.sliceInTrackId)
+                    flowClickHandler(flow.endSliceId, flow.endTrackId)
               };
               return m(
                   'tr',
-                  m('td.flow-link', args, flow.sliceInId.toString()),
-                  m('td.flow-link', args, flow.sliceInName));
+                  m('td.flow-link', args, flow.endSliceId.toString()),
+                  m('td.flow-link', args, flow.endSliceName));
             })),
           )
     ];

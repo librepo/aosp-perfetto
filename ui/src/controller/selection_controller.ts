@@ -145,21 +145,31 @@ export class SelectionController extends Controller<'main'> {
           const flowsIn: Flow[] = [];
           const flowsOut: Flow[] = [];
           for (let i = 0; i < result.numRecords; i++) {
-            const sliceOutName = result.columns[0].stringValues![i];
-            const sliceOutId = result.columns[1].longValues![i];
-            const sliceOutTrackId = result.columns[2].stringValues![i];
-            const sliceInName = result.columns[3].stringValues![i];
-            const sliceInId = result.columns[4].longValues![i];
-            const sliceInTrackId = result.columns[5].stringValues![i];
+            const beginSliceName = result.columns[0].stringValues![i];
+            const beginSliceId = result.columns[1].longValues![i];
+            const beginTrackId = result.columns[2].longValues![i];
+            const beginTs = 0;
+            const beginSliceDepth = 0;
+
+            const endSliceName = result.columns[3].stringValues![i];
+            const endSliceId = result.columns[4].longValues![i];
+            const endTrackId = result.columns[5].longValues![i];
+            const endTs = 0;
+            const endSliceDepth = 0;
+
             const flow: Flow = {
-              sliceOutName,
-              sliceOutId,
-              sliceOutTrackId,
-              sliceInName,
-              sliceInId,
-              sliceInTrackId
+              beginSliceId,
+              beginSliceName,
+              beginTrackId,
+              beginTs,
+              beginSliceDepth,
+              endSliceId,
+              endSliceName,
+              endTrackId,
+              endTs,
+              endSliceDepth
             };
-            if (sliceOutId === selectedId) {
+            if (beginSliceId === selectedId) {
               flowsOut.push(flow);
             } else {
               flowsIn.push(flow);

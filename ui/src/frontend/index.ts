@@ -36,6 +36,7 @@ import {
   BoundFlows,
   CounterDetails,
   CpuProfileDetails,
+  Flow,
   globals,
   HeapProfileDetails,
   QuantizedLoad,
@@ -126,6 +127,11 @@ class FrontendApi {
 
   publishBoundFlows(boundFlows: BoundFlows) {
     globals.boundFlows = boundFlows;
+    this.redraw();
+  }
+
+  publishVisibleFlows(visibleFlows: Flow[]) {
+    globals.visibleFlows = visibleFlows;
     this.redraw();
   }
 

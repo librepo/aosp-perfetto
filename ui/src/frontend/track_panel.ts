@@ -282,6 +282,15 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     }
   }
 
+  // todo(andrewbb): replace this with better solution
+  getTrackId(): number|undefined {
+    const config = this.track.config;
+    if ('trackId' in config) {
+      return config['trackId'];
+    }
+    return undefined;
+  }
+
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
     ctx.save();
 

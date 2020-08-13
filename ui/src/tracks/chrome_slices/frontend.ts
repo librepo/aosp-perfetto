@@ -23,13 +23,14 @@ import {trackRegistry} from '../../frontend/track_registry';
 
 import {Config, Data, SLICE_TRACK_KIND} from './common';
 
-const SLICE_HEIGHT = 18;
-const TRACK_PADDING = 4;
+// todo(andrewbb): probably we should move constants somewhere else
+export const SLICE_HEIGHT = 18;
+export const TRACK_PADDING = 4;
 const INCOMPLETE_SLICE_TIME_S = 0.00003;
 const CHEVRON_WIDTH_PX = 10;
 const HALF_CHEVRON_WIDTH_PX = CHEVRON_WIDTH_PX / 2;
 
-function hash(s: string): number {
+export function hash(s: string): number {
   let hash = 0x811c9dc5 & 0xfffffff;
   for (let i = 0; i < s.length; i++) {
     hash ^= s.charCodeAt(i);

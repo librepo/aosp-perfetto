@@ -48,13 +48,17 @@ export interface SliceDetails {
 }
 
 export interface Flow {
-  sliceInId: number;
-  sliceInName: string;
-  sliceInTrackId: string;
+  beginSliceId: number;
+  beginSliceName: string;
+  beginTrackId: number;
+  beginTs: number;
+  beginSliceDepth: number;
 
-  sliceOutId: number;
-  sliceOutName: string;
-  sliceOutTrackId: string;
+  endSliceId: number;
+  endSliceName: string;
+  endTrackId: number;
+  endTs: number;
+  endSliceDepth: number;
 }
 
 export interface BoundFlows {
@@ -125,6 +129,7 @@ class Globals {
   private _threadMap?: ThreadMap = undefined;
   private _sliceDetails?: SliceDetails = undefined;
   private _boundFlows?: BoundFlows = undefined;
+  private _visibleFlows?: Flow[] = undefined;
   private _counterDetails?: CounterDetails = undefined;
   private _heapProfileDetails?: HeapProfileDetails = undefined;
   private _cpuProfileDetails?: CpuProfileDetails = undefined;
@@ -168,6 +173,7 @@ class Globals {
     this._threadMap = new Map<number, ThreadDesc>();
     this._sliceDetails = {};
     this._boundFlows = {flowsIn: [], flowsOut: []};
+    this._visibleFlows = [];
     this._counterDetails = {};
     this._heapProfileDetails = {};
     this._cpuProfileDetails = {};
@@ -226,8 +232,16 @@ class Globals {
     return assertExists(this._boundFlows);
   }
 
-  set boundFlows(click: BoundFlows) {
-    this._boundFlows = assertExists(click);
+  set boundFlows(boundFlows: BoundFlows) {
+    this._boundFlows = assertExists(boundFlows);
+  }
+
+  get visibleFlows() {
+    return assertExists(this._visibleFlows);
+  }
+
+  set visibleFlows(visibleFlows: Flow[]) {
+    this._visibleFlows = assertExists(visibleFlows);
   }
 
   get counterDetails() {
