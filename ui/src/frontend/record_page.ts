@@ -33,6 +33,7 @@ import {AdbOverWebUsb} from '../controller/adb';
 
 import {globals} from './globals';
 import {createPage} from './pages';
+import {recordConfigStore} from './record_config';
 import {
   CodeSnippet,
   Dropdown,
@@ -45,6 +46,8 @@ import {
   TextareaAttrs
 } from './record_widgets';
 import {Router} from './router';
+
+const LOCAL_STORAGE_SHOW_CONFIG = 'showConfigs';
 
 const POLL_INTERVAL_MS = [250, 500, 1000, 2500, 5000, 30000, 60000];
 
@@ -830,6 +833,93 @@ function Instructions(cssClass: string) {
       recordingLog());
 }
 
+function displayRecordConfigs() {
+  return recordConfigStore.recordConfigs.map((item) => {
+    return m(
+        'div',
+        {
+          style: {height: '40px', width: '100%', margin: '10px'},
+        },
+        [
+          m('button',
+            {
+              style: {
+                height: '100%',
+                width: '50%',
+              },
+            },
+            item.title),
+          m('button',
+            {
+              style: {margin: '10px', background: 'green'},
+              onclick: () => {
+                recordConfigStore.load(item.config);
+                globals.rafScheduler.scheduleFullRedraw();
+              }
+            },
+            'load'),
+          m('button',
+            {
+              style: {margin: '10px', background: 'red'},
+              onclick: () => {
+                recordConfigStore.delete(item.key);
+                globals.rafScheduler.scheduleFullRedraw();
+              }
+            },
+            'delete'),
+        ]);
+  });
+}
+
+function getSavedConfigList() {
+  if (recordConfigStore.recordConfigs.length === 0) {
+    return [];
+  }
+  return displayRecordConfigs();
+}
+
+export const TitleConfig = {
+  title: '',
+  getTitle: () => {
+    return TitleConfig.title;
+  },
+  setTitle: (value: string) => {
+    TitleConfig.title = value;
+  },
+  clearTitle: () => {
+    TitleConfig.title = '';
+  }
+};
+
+function Configurations(cssClass: string) {
+  return m(
+      `.record-section${cssClass}`,
+      {style: {display: 'block'}},
+      m('header', 'Save and load configurations'),
+      m('.buttons',
+        [
+          m('input', {
+            value: TitleConfig.title,
+            placeholder: 'Title for config',
+            oninput() {
+              TitleConfig.setTitle(this.value);
+            }
+          }),
+          m('button',
+            {
+              style: {margin: '10px'},
+              onclick: () => {
+                recordConfigStore.save(
+                    globals.state.recordConfig, TitleConfig.getTitle());
+                globals.rafScheduler.scheduleFullRedraw();
+                TitleConfig.clearTitle();
+              }
+            },
+            'Save current config')
+        ]),
+      getSavedConfigList());
+}
+
 function BufferUsageProgressBar() {
   if (!globals.state.recordingInProgress) return [];
 
@@ -1143,7 +1233,19 @@ function recordMenu(routePage: string) {
           m(`li${routePage === 'instructions' ? '.active' : ''}`,
             m('i.material-icons.rec', 'fiber_manual_record'),
             m('.title', 'Instructions'),
-            m('.sub', 'Generate config and instructions')))),
+            m('.sub', 'Generate config and instructions'))),
+        localStorage.hasOwnProperty(LOCAL_STORAGE_SHOW_CONFIG) ?
+            m('a[href="#!/record?p=config"]',
+              {
+                onclick: () => {
+                  recordConfigStore.reloadFromLocalStorage();
+                }
+              },
+              m(`li${routePage === 'config' ? '.active' : ''}`,
+                m('i.material-icons', 'tune'),
+                m('.title', 'Saved configs'),
+                m('.sub', 'Manage local configs'))) :
+            null),
       m('header', 'Probes'),
       m('ul', isChromeTarget(target) ? [chromeProbe] : [
         m('a[href="#!/record?p=cpu"]',
@@ -1186,6 +1288,7 @@ export const RecordPage = createPage({
     const SECTIONS: {[property: string]: (cssClass: string) => m.Child} = {
       buffers: RecSettings,
       instructions: Instructions,
+      config: Configurations,
       cpu: CpuSettings,
       gpu: GpuSettings,
       power: PowerSettings,
