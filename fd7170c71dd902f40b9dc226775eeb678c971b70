@@ -16,6 +16,80 @@
       "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38cc3cbb_1caf8a94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-13T11:25:38Z",
+      "side": 1,
+      "message": "A few initial comments! I\u0027m still thinking about how the panel_container/flow_renderer part can be nicer :)",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5ee05ab_3e6aca84",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-13T11:25:38Z",
+      "side": 1,
+      "message": "I was under the impression that we only want to draw flows for the currently selected slice for now, is that true? If so you should be looking at the currentSelection slice id and querying for just the flows that go into/out of that slice.",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa82add3_c964a7e5",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-13T11:25:38Z",
+      "side": 1,
+      "message": "I\u0027d prefer for this to be in the flows controller. Though it does happen on selection, I think the selection controller handles too many things and needs things to be refactored out already. So let\u0027s not add more complexity there.",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af184a1_c501c3fe",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-13T11:25:38Z",
+      "side": 1,
+      "message": "We talked about how eventually the tracks will have an api to expose the Y offset since it is not always a simple depth calculation (see async slices). So in this CL we can just have the flow arrow join at yOffset \u003d 0 (but at the correct x based on the timestamp)",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
