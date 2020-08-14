@@ -56,6 +56,24 @@
       "revId": "59d7207a91a898cf7690f38018b390074559949d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95945571_5067869c",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-14T15:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3bfce68_3a355b47",
+      "revId": "59d7207a91a898cf7690f38018b390074559949d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
