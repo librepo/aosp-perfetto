@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de743ddf_ec827086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T14:29:07Z",
+      "side": 1,
+      "message": "lgtm! one more nit :) Hector, mind taking another look, too?",
+      "revId": "59d7207a91a898cf7690f38018b390074559949d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "515ff775_074ee5b0",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 22
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T14:29:07Z",
+      "side": 1,
+      "message": "FWIW, empty lines are still fine after each of the classes, but without any \" \" chars on them 😊",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 291,
+        "endChar": 3
+      },
+      "revId": "59d7207a91a898cf7690f38018b390074559949d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3bfce68_3a355b47",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T14:29:07Z",
+      "side": 1,
+      "message": "Could we add something like the following to each of the tests here:\n  if (!(key in testConfig)) {\n    expect(validationResult.config[key]).toEqual(defaultConfig[key])\n  }",
+      "revId": "59d7207a91a898cf7690f38018b390074559949d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
