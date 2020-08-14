@@ -202,8 +202,7 @@ export class DetailsPanel implements m.ClassComponent {
           break;
         case 'CHROME_SLICE':
           detailsPanels.set('current_selection', m(ChromeSliceDetailsPanel));
-          if (globals.boundFlows.flowsIn.length > 0 ||
-              globals.boundFlows.flowsOut.length > 0) {
+          if (globals.boundFlows.length > 0) {
             detailsPanels.set('bound_flows', m(FlowEventsPanel));
           }
           break;

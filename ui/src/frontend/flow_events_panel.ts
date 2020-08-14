@@ -21,10 +21,20 @@ import {Panel, PanelSize} from './panel';
 
 export class FlowEventsPanel extends Panel {
   view() {
-    const flowInfo = globals.boundFlows;
-    const flowClickHandler = (sliceId: number, trackId: string) => {
+    const selection = globals.state.currentSelection;
+    if (!selection || selection.kind === 'THREAD_STATE' ||
+        selection.kind === 'NOTE') {
+      return;
+    }
+    const flowsIn =
+        globals.boundFlows.filter(flow => flow.end.sliceId === selection.id);
+    const flowsOut =
+        globals.boundFlows.filter(flow => flow.begin.sliceId === selection.id);
+
+    const flowClickHandler = (sliceId: number, trackId: number) => {
       globals.makeSelection(
-          Actions.selectChromeSlice({id: sliceId, trackId, table: 'slice'}),
+          Actions.selectChromeSlice(
+              {id: sliceId, trackId: trackId.toString(), table: 'slice'}),
           'bound_flows');
     };
     const incomingFlowsTable: m.Vnode[] = [
@@ -33,15 +43,15 @@ export class FlowEventsPanel extends Panel {
           '.flow-events-table',
           m('table.half-width',
             m('tr', m('th', 'Source Slice ID'), m('th', 'Source Slice Name')),
-            flowInfo.flowsIn.map(flow => {
+            flowsIn.map(flow => {
               const args = {
                 onclick: () =>
-                    flowClickHandler(flow.sliceOutId, flow.sliceOutTrackId)
+                    flowClickHandler(flow.begin.sliceId, flow.begin.trackId)
               };
               return m(
                   'tr',
-                  m('td.flow-link', args, flow.sliceOutId.toString()),
-                  m('td.flow-link', args, flow.sliceOutName));
+                  m('td.flow-link', args, flow.begin.sliceId.toString()),
+                  m('td.flow-link', args, flow.begin.sliceName));
             })),
           )
     ];
@@ -53,22 +63,22 @@ export class FlowEventsPanel extends Panel {
             m('tr',
               m('th', 'Destination Slice ID'),
               m('th', 'Destination Slice Name')),
-            flowInfo.flowsOut.map(flow => {
+            flowsOut.map(flow => {
               const args = {
                 onclick: () =>
-                    flowClickHandler(flow.sliceInId, flow.sliceInTrackId)
+                    flowClickHandler(flow.end.sliceId, flow.end.trackId)
               };
               return m(
                   'tr',
-                  m('td.flow-link', args, flow.sliceInId.toString()),
-                  m('td.flow-link', args, flow.sliceInName));
+                  m('td.flow-link', args, flow.end.sliceId.toString()),
+                  m('td.flow-link', args, flow.end.sliceName));
             })),
           )
     ];
     return m(
         '.details-panel',
-        flowInfo.flowsIn.length > 0 ? incomingFlowsTable : [],
-        flowInfo.flowsOut.length > 0 ? outgoingFlowsTable : []);
+        flowsIn.length > 0 ? incomingFlowsTable : [],
+        flowsOut.length > 0 ? outgoingFlowsTable : []);
   }
 
   renderCanvas(_ctx: CanvasRenderingContext2D, _size: PanelSize) {}

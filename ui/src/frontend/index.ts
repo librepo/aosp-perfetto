@@ -33,9 +33,9 @@ import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {AnalyzePage} from './analyze_page';
 import {maybeShowErrorDialog} from './error_dialog';
 import {
-  BoundFlows,
   CounterDetails,
   CpuProfileDetails,
+  Flow,
   globals,
   HeapProfileDetails,
   QuantizedLoad,
@@ -124,7 +124,7 @@ class FrontendApi {
     this.redraw();
   }
 
-  publishBoundFlows(boundFlows: BoundFlows) {
+  publishBoundFlows(boundFlows: Flow[]) {
     globals.boundFlows = boundFlows;
     this.redraw();
   }

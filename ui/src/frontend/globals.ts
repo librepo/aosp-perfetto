@@ -47,19 +47,20 @@ export interface SliceDetails {
   description?: Description;
 }
 
-export interface Flow {
-  sliceInId: number;
-  sliceInName: string;
-  sliceInTrackId: string;
-
-  sliceOutId: number;
-  sliceOutName: string;
-  sliceOutTrackId: string;
+export interface ChromeSliceFlowEvent {
+  kind: 'CHROME_SLICE_FLOW_EVENT';
+  sliceId: number;
+  sliceName: string;
+  trackId: number;
+  ts: number;
+  depth: number;
 }
 
-export interface BoundFlows {
-  flowsIn: Flow[];
-  flowsOut: Flow[];
+export type FlowEvent = ChromeSliceFlowEvent;
+
+export interface Flow {
+  begin: FlowEvent;
+  end: FlowEvent;
 }
 
 export interface CounterDetails {
@@ -124,7 +125,7 @@ class Globals {
   private _aggregateDataStore?: AggregateDataStore = undefined;
   private _threadMap?: ThreadMap = undefined;
   private _sliceDetails?: SliceDetails = undefined;
-  private _boundFlows?: BoundFlows = undefined;
+  private _boundFlows?: Flow[] = undefined;
   private _counterDetails?: CounterDetails = undefined;
   private _heapProfileDetails?: HeapProfileDetails = undefined;
   private _cpuProfileDetails?: CpuProfileDetails = undefined;
@@ -167,7 +168,7 @@ class Globals {
     this._aggregateDataStore = new Map<string, AggregateData>();
     this._threadMap = new Map<number, ThreadDesc>();
     this._sliceDetails = {};
-    this._boundFlows = {flowsIn: [], flowsOut: []};
+    this._boundFlows = [];
     this._counterDetails = {};
     this._heapProfileDetails = {};
     this._cpuProfileDetails = {};
@@ -226,8 +227,8 @@ class Globals {
     return assertExists(this._boundFlows);
   }
 
-  set boundFlows(click: BoundFlows) {
-    this._boundFlows = assertExists(click);
+  set boundFlows(boundFlows: Flow[]) {
+    this._boundFlows = assertExists(boundFlows);
   }
 
   get counterDetails() {
