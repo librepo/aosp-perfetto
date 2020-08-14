@@ -1,0 +1,31 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004419405",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1399182?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07494dfa_7bea66e8",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-14T12:21:57Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 466,
+        "startChar": 35,
+        "endLine": 466,
+        "endChar": 41
+      },
+      "revId": "69e971fadc3cfb7d179b731ed32996cefc1820e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
