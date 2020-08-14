@@ -16,6 +16,161 @@
       "revId": "c124a23349519f7ea259544944e1d702f35cd8cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "895f60ed_b4db2857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T11:59:13Z",
+      "side": 1,
+      "message": "Primarily a few more comments on the tests (would be interested in Hector\u0027s thoughts there, too), but I agree, let\u0027s get this landed! 😊",
+      "revId": "c124a23349519f7ea259544944e1d702f35cd8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c1a33ed_55a57e80",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 20
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T11:59:13Z",
+      "side": 1,
+      "message": "nit: remove whitespace at end of lines (same below)",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "c124a23349519f7ea259544944e1d702f35cd8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d8fac5_11c013db",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T11:59:13Z",
+      "side": 1,
+      "message": "can we now pass in objects to this rather than RecordConfigs with deleted entries?\n\nin this case, simply {}?",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "c124a23349519f7ea259544944e1d702f35cd8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb2941b_907c7997",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T11:59:13Z",
+      "side": 1,
+      "message": "how about you just make this something like:\n\nRecordConfigStore.validateConfig({\n  \u0027durationMs\u0027: 5.0,\n  \u0027cpuSched\u0027: true,\n});\n\nand validate that the resulting config has those entries set to 5 / true respectively, and other entries equal to their values in createEmptyRecordConfig()\n\nIt\u0027s much easier to follow these tests if you test using explicit examples instead of dynamically generated configs, and the tests probably will be a lot simpler too.",
+      "range": {
+        "startLine": 72,
+        "startChar": 45,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "c124a23349519f7ea259544944e1d702f35cd8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb87fe3_7df6b23b",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T11:59:13Z",
+      "side": 1,
+      "message": "I\u0027d just pass in a custom-made config here, e.g.\n\nRecordConfigStore.validateConfig({\n  \u0027durationMs\u0027: 5.0,\n  \u0027invalidKey\u0027: 0,\n  \u0027cpuSched\u0027: true,\n  \u0027anotherInvalidKey\u0027: \u0027foobar\u0027,\n});\n\nand then check that invalidKey/anotherInvalidKey don\u0027t exist, durationMs/cpuSched still have the right values, and everything else is default values.",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 96,
+        "endChar": 59
+      },
+      "revId": "c124a23349519f7ea259544944e1d702f35cd8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38579457_ed49056b",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T11:59:13Z",
+      "side": 1,
+      "message": "similar to above, this could just be\n\nRecordConfigStore.validateConfig({\n  \u0027invalidKey\u0027: 0,\n  \u0027anotherInvalidKey\u0027: \u0027foobar\u0027,\n});\n\nAnd verify that those keys don\u0027t exist + all other keys are equal to default values",
+      "range": {
+        "startLine": 121,
+        "startChar": 45,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "c124a23349519f7ea259544944e1d702f35cd8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52136a45_57b5d411",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T11:59:13Z",
+      "side": 1,
+      "message": "nit: ConfigTitleState or something similar? (since it doesn\u0027t really configure the title, but just store it)",
+      "range": {
+        "startLine": 869,
+        "startChar": 13,
+        "endLine": 869,
+        "endChar": 24
+      },
+      "revId": "c124a23349519f7ea259544944e1d702f35cd8cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
