@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68d9ccca_d46d0a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-14T13:04:28Z",
+      "side": 1,
+      "message": "Looks a lot better but a couple of comments more.",
+      "revId": "ec3203496cfdb79507422280db44423d5a70efde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34c596c9_898c6924",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-14T13:04:28Z",
+      "side": 1,
+      "message": "We don\u0027t have this yet so I wouldn\u0027t confuse people with this right now. We can add it in when it\u0027s ready.",
+      "range": {
+        "startLine": 432,
+        "startChar": 46,
+        "endLine": 437,
+        "endChar": 0
+      },
+      "revId": "ec3203496cfdb79507422280db44423d5a70efde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2ba29f_9c1738a5",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-14T13:04:28Z",
+      "side": 1,
+      "message": "I\u0027d also add a small (no-explanation) demo of metrics + pandas functionality here.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 3
+      },
+      "revId": "ec3203496cfdb79507422280db44423d5a70efde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
