@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f2236021_617ada58",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-14T15:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef01f5_385b9ab6",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa82add3_c964a7e5",
         "filename": "ui/src/controller/selection_controller.ts",
         "patchSetId": 1
@@ -91,6 +109,30 @@
       "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c340ef2_0f878ab3",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-14T15:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa82add3_c964a7e5",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -159,6 +201,24 @@
       "side": 1,
       "message": "Yeah right now only thread tracks can have flow events, but when we add native TrackEvent support it (i.e. the new field in the proto). We should support async and really any track.",
       "parentUuid": "5b8737ba_8c482961",
+      "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f659e24_7bbbb755",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-14T15:22:18Z",
+      "side": 1,
+      "message": "I changed a structure of Flow for a bit. Now Flow has `begin` and `end` of type FlowEvent (not sure about the naming). FlowEvent can be implemented differently, for now we have only ChromeSliceFlowEvent that has depth. So now we can add any custom FlowEvent for track that we want, and we can compute offsetY depending on type of an FlowEvent.",
+      "parentUuid": "40d7991e_bf9b59c0",
       "revId": "fd7170c71dd902f40b9dc226775eeb678c971b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
