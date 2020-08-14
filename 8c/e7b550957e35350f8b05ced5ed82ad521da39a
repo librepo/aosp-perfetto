@@ -1,0 +1,8 @@
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Ioannis Ilkos <ilkos@google.com>
+Presubmit-Verified-Together+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Fri, 14 Aug 2020 17:00:37 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1398082
+Project: platform/external/perfetto
+Branch: refs/heads/master
