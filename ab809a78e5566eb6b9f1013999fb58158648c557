@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bec71e1_ccb317b2",
+        "filename": "src/profiling/deobfuscator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-14T11:09:38Z",
+      "side": 1,
+      "message": "what do we do with this? i don\u0027t see sideeffects",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 5
+      },
+      "revId": "ab809a78e5566eb6b9f1013999fb58158648c557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cec828f_49b70d7e",
+        "filename": "src/profiling/deobfuscator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-14T11:09:38Z",
+      "side": 1,
+      "message": "isn\u0027t this still illegal for the same line numbers?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 62
+      },
+      "revId": "ab809a78e5566eb6b9f1013999fb58158648c557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
