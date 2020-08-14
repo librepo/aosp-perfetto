@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a0816a3_4a47e81d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-14T14:33:22Z",
+      "side": 1,
+      "message": "lgtm as well. Not sure if Primiano wanted to have another look when he\u0027s back next week?",
+      "revId": "93d5d28b38b65d77ca8ae2a58c32d148918f87c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
