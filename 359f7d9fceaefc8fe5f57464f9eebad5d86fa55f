@@ -160,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "5cd4b1c3_be00ca58",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-08-14T09:37:05Z",
+      "side": 1,
+      "message": "Hmm so iiuc, if this is not found it implies the trace is malformed? Should we have a stat?",
+      "parentUuid": "100532bc_71f2d929",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 25
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ea393ae_6fe0264c",
         "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
         "patchSetId": 10
