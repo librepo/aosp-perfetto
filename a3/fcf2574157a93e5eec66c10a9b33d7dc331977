@@ -1,0 +1,9 @@
+Presubmit-Ready+1: Joshua Gilpatrick <gijosh@google.com>
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Code-Review-1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Bypass-Presubmit+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Fri, 14 Aug 2020 16:25:11 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1400100
+Project: platform/external/perfetto
+Branch: refs/heads/master
