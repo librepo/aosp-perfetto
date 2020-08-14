@@ -184,6 +184,30 @@
     },
     {
       "key": {
+        "uuid": "65d1b46e_148688f1",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-14T11:59:12Z",
+      "side": 1,
+      "message": "No, this also happens for old traces, so we can\u0027t have a stat here.",
+      "parentUuid": "5cd4b1c3_be00ca58",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 25
+      },
+      "revId": "359f7d9fceaefc8fe5f57464f9eebad5d86fa55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ea393ae_6fe0264c",
         "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
         "patchSetId": 10
