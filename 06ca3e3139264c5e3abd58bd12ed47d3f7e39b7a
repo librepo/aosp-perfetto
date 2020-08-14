@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "792e9ed5_f2f72749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-14T12:58:35Z",
+      "side": 1,
+      "message": "Small nit but LGTM otherwise",
+      "revId": "06ca3e3139264c5e3abd58bd12ed47d3f7e39b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4734519d_e4e036e8",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-14T12:58:35Z",
+      "side": 1,
+      "message": "nit: would make this an early return if size() \u003d\u003d 0 instead of if/else",
+      "range": {
+        "startLine": 362,
+        "startChar": 33,
+        "endLine": 372,
+        "endChar": 0
+      },
+      "revId": "06ca3e3139264c5e3abd58bd12ed47d3f7e39b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
