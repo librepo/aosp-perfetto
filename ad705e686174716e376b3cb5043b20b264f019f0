@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "28bb2280_21ce93c7",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-14T14:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14a8b11_8eb37d23",
+      "range": {
+        "startLine": 116,
+        "startChar": 22,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a50c2b54_f9d0e4a3",
         "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 26
@@ -62,6 +86,30 @@
       "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f07d2ab_0c88d8a7",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-14T14:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a50c2b54_f9d0e4a3",
+      "range": {
+        "startLine": 125,
+        "startChar": 30,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "65b4ab42_d29b4f04",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-14T14:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "978e25a0_abe99570",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 16
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "720f83ca_a6968626",
         "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
         "patchSetId": 26
@@ -108,6 +180,30 @@
       "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc5f8d9_dee14466",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-14T14:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720f83ca_a6968626",
+      "range": {
+        "startLine": 139,
+        "startChar": 15,
+        "endLine": 139,
+        "endChar": 38
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "1e7c0f09_3963e9c6",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-14T14:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b377cb6c_08728479",
+      "range": {
+        "startLine": 86,
+        "startChar": 40,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07b97d93_001f4a9f",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 26
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "287813ee_67bae277",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-14T14:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b97d93_001f4a9f",
+      "range": {
+        "startLine": 368,
+        "startChar": 7,
+        "endLine": 368,
+        "endChar": 9
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1972f9e_5074a30d",
         "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
         "patchSetId": 26
@@ -168,6 +312,30 @@
       "writtenOn": "2020-08-13T10:14:44Z",
       "side": 1,
       "message": "In general we try to avoid RunUntilIdle in favor of RunUntilCheckpoint (which is more resilient to changes in the exact tasks being posted). I\u0027m not sure if that\u0027s possible everywhere here but I think in those places where you do expect a commit, you should be able to wait for it, e.g. similar to above RunUntilCheckpoint(\"on_commit_2\").",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 161,
+        "endChar": 28
+      },
+      "revId": "ad705e686174716e376b3cb5043b20b264f019f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73416517_2cb8b755",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-14T14:28:58Z",
+      "side": 1,
+      "message": "Thanks for the rationale and I get your point. But I think that using RunUntilIdle here better tests the assertion that the default behaviour is a 0s batching period and the code will aim to commit the data as soon as possible. With RunUntilCheckpoint, the batching period could in theory default to a large value and the test would still pass. There also isn\u0027t much value in this part of the test if we use RunUntilCheckpoint, since the GetAndReturnChunks unit test already asserts the same. So, if you still think we should use RunUntilCheckpoint here, maybe we could instead omit the 0s-batching-period assertion altogether and only test the non-zero case. RunUntilIdle also makes this test more readable to someone new to the codebase, as it provides a clearer contrast between the zero and non-zero batching period test cases. What do you think?",
+      "parentUuid": "f1972f9e_5074a30d",
       "range": {
         "startLine": 161,
         "startChar": 16,
