@@ -35,6 +35,7 @@
 namespace perfetto {
 
 class PatchList;
+class Patch;
 class TraceWriter;
 class TraceWriterImpl;
 
@@ -183,6 +184,17 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
                                WriterID writer_id,
                                MaybeUnboundBufferID target_buffer,
                                PatchList* patch_list);
+
+  // Search for a chunk which needs patching and matches the provided
+  // |writer_id| and |chunk_id|, in the chunks that are being batched in
+  // |commit_data_req_|. If found, return that chunk, otherwise return an
+  // invalid chunk.
+  SharedMemoryABI::Chunk MaybeBatchedChunkThatNeedsPatching(WriterID writer_id,
+                                                            ChunkID chunk_id);
+
+  void ApplyPatch(const Patch& patch,
+                  SharedMemoryABI::Chunk chunk,
+                  bool chunk_needs_more_patching);
 
   std::unique_ptr<TraceWriter> CreateTraceWriterInternal(
       MaybeUnboundBufferID target_buffer,
