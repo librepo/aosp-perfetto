@@ -274,10 +274,31 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       PERFETTO_DCHECK(chunk.writer_id() == writer_id);
       uint8_t chunk_idx = chunk.chunk_idx();
       bytes_pending_commit_ += chunk.size();
-      size_t page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+      size_t page_idx;
+      // If the chunk needs patching, it should not be marked as complete yet,
+      // because this would indicate to the service that the producer will not
+      // be writing to it anymore, while the producer might still apply patches
+      // to the chunk later on. In particular, when re-reading (e.g. because of
+      // periodic scraping) a completed chunk, the service expects the flags of
+      // that chunk not to be removed between reads. So, let's say the producer
+      // marked the chunk as complete here and the service then read it for the
+      // first time. If the producer then fully patched the chunk, thus removing
+      // the kChunkNeedsPatching flag, and the service re-read the chunk after
+      // the patching, the service would be thrown off by the removed flag.
+      if (chunk.GetPacketCountAndFlags().second &
+          SharedMemoryABI::ChunkHeader::kChunkNeedsPatching) {
+        std::tie(page_idx, std::ignore) =
+            shmem_abi_.GetPageAndChunkIndex(chunk);
+      } else {
+        // If the chunk doesn't need patching, we can mark it as complete
+        // immediately. This allows the service to read it in full while
+        // scraping, which would not be the case if the chunk was left in a
+        // kChunkBeingWritten state.
+        page_idx = shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+      }
 
-      // DO NOT access |chunk| after this point, has been std::move()-d above.
-
+      // DO NOT access |chunk| after this point, it could have been
+      // std::move()-d above.
       CommitDataRequest::ChunksToMove* ctm =
           commit_data_req_->add_chunks_to_move();
       ctm->set_page(static_cast<uint32_t>(page_idx));
@@ -285,24 +306,54 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       ctm->set_target_buffer(target_buffer);
     }
 
-    // Get the completed patches for previous chunks from the |patch_list|
-    // and attach them.
+    // Process the completed patches for previous chunks from the |patch_list|.
     ChunkID last_chunk_id = 0;  // 0 is irrelevant but keeps the compiler happy.
     CommitDataRequest::ChunkToPatch* last_chunk_req = nullptr;
     while (!patch_list->empty() && patch_list->front().is_patched()) {
-      if (!last_chunk_req || last_chunk_id != patch_list->front().chunk_id) {
-        last_chunk_req = commit_data_req_->add_chunks_to_patch();
-        last_chunk_req->set_writer_id(writer_id);
-        last_chunk_id = patch_list->front().chunk_id;
-        last_chunk_req->set_chunk_id(last_chunk_id);
-        last_chunk_req->set_target_buffer(target_buffer);
+      auto chunk_to_patch = MaybeBatchedChunkThatNeedsPatching(
+          writer_id, patch_list->front().chunk_id);
+      if (chunk_to_patch.is_valid()) {
+        // The chunk that this patch applies to is currently being batched in
+        // the producer, so we can patch it here.
+        auto patch_to_apply = patch_list->front();
+        patch_list->pop_front();
+
+        // Patches for the same chunk are contiguous in the |patch_list|.
+        // So, to determine if there are any other patches that apply to the
+        // chunk that is being patched, check if the next patch in the
+        // |patch_list| applies to that chunk.
+        //
+        // Note: the check ensures that the chunk ids of the patches are
+        // non-decreasing, which is based on the monotonically increasing chunk
+        // ids within the writer (see description of ChunkHeader::chunk_id in
+        // shared_memory_abi.h).
+        PERFETTO_DCHECK(patch_list->empty() || patch_list->front().chunk_id >=
+                                                   patch_to_apply.chunk_id);
+        bool chunk_needs_more_patching =
+            !patch_list->empty() &&
+            patch_list->front().chunk_id == patch_to_apply.chunk_id;
+
+        ApplyPatch(patch_to_apply, std::move(chunk_to_patch),
+                   chunk_needs_more_patching);
+      } else {
+        // The chunk that this patch applies to has already been released to the
+        // service. Add the patch to the commit data request, so that it can be
+        // sent to the service and applied there.
+        if (!last_chunk_req || last_chunk_id != patch_list->front().chunk_id) {
+          last_chunk_req = commit_data_req_->add_chunks_to_patch();
+          last_chunk_req->set_writer_id(writer_id);
+          last_chunk_id = patch_list->front().chunk_id;
+          last_chunk_req->set_chunk_id(last_chunk_id);
+          last_chunk_req->set_target_buffer(target_buffer);
+        }
+        auto* patch_req = last_chunk_req->add_patches();
+        patch_req->set_offset(patch_list->front().offset);
+        patch_req->set_data(&patch_list->front().size_field[0],
+                            patch_list->front().size_field.size());
+        patch_list->pop_front();
       }
-      auto* patch_req = last_chunk_req->add_patches();
-      patch_req->set_offset(patch_list->front().offset);
-      patch_req->set_data(&patch_list->front().size_field[0],
-                          patch_list->front().size_field.size());
-      patch_list->pop_front();
     }
+
     // Patches are enqueued in the |patch_list| in order and are notified to
     // the service when the chunk is returned. The only case when the current
     // patch list is incomplete is if there is an unpatched entry at the head of
@@ -313,9 +364,14 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
       last_chunk_req->set_has_more_patches(true);
     }
 
-    // If the buffer is filling up, we don't want to wait for the next delayed
-    // flush to happen. So post a flush for immediate execution.
-    if (fully_bound_ && bytes_pending_commit_ >= shmem_abi_.size() / 2) {
+    // If the buffer is filling up or if we are given a patch for a chunk
+    // that was already sent to the service, we don't want to wait for the next
+    // delayed flush to happen and we flush immediately. Otherwise, if we
+    // accumulate the patch and a crash occurs before the patch is sent, the
+    // service will not know of the patch and won't be able to reconstruct the
+    // trace.
+    if (fully_bound_ &&
+        (last_chunk_req || bytes_pending_commit_ >= shmem_abi_.size() / 2)) {
       weak_this = weak_ptr_factory_.GetWeakPtr();
       task_runner_to_post_delayed_callback_on = task_runner_;
       flush_delay_ms = 0;
@@ -339,6 +395,55 @@ void SharedMemoryArbiterImpl::UpdateCommitDataRequest(
           }
         },
         flush_delay_ms);
+  }
+}
+
+SharedMemoryABI::Chunk
+SharedMemoryArbiterImpl::MaybeBatchedChunkThatNeedsPatching(WriterID writer_id,
+                                                            ChunkID chunk_id) {
+  auto& chunks_to_move = commit_data_req_->chunks_to_move();
+  // Iterate |commit_data_req_| in reverse, since |commit_data_req_| is appended
+  // to at the end with newly-returned chunks, and patches are more likely to
+  // apply to chunks that have been returned recently.
+  for (auto ctm = chunks_to_move.rbegin(); ctm != chunks_to_move.rend();
+       ++ctm) {
+    auto chunk_state = shmem_abi_.GetChunkState(ctm->page(), ctm->chunk());
+    // Note: the subset of |commit_data_req_| chunks that still need patching is
+    // also the subset of chunks that are still being written to. The rest of
+    // the chunks in |commit_data_req_| do not need patching and have already
+    // been marked as complete.
+    if (chunk_state == SharedMemoryABI::kChunkBeingWritten) {
+      uint32_t layout = shmem_abi_.GetPageLayout(ctm->page());
+      SharedMemoryABI::Chunk chunk =
+          shmem_abi_.GetChunkUnchecked(ctm->page(), layout, ctm->chunk());
+      if (chunk.writer_id() == writer_id &&
+          chunk.header()->chunk_id.load(std::memory_order_relaxed) == chunk_id)
+        return chunk;
+    }
+  }
+  return Chunk();
+}
+
+void SharedMemoryArbiterImpl::ApplyPatch(const Patch& patch,
+                                         SharedMemoryABI::Chunk chunk,
+                                         bool chunk_needs_more_patching) {
+  auto chunk_begin = chunk.payload_begin();
+  uint8_t* ptr = chunk_begin + patch.offset;
+  // DCHECK that we are writing into a zero-filled size field and not into
+  // valid data. It relies on ScatteredStreamWriter::ReserveBytes() to
+  // zero-fill reservations in debug builds.
+  const char zero[SharedMemoryABI::kPacketHeaderSize]{};
+  PERFETTO_DCHECK(memcmp(ptr, &zero, SharedMemoryABI::kPacketHeaderSize) == 0);
+
+  memcpy(ptr, &patch.size_field[0], SharedMemoryABI::kPacketHeaderSize);
+
+  if (!chunk_needs_more_patching) {
+    // Mark that the chunk doesn't need more patching and mark it as complete,
+    // as the producer will not write to it anymore. This allows the service to
+    // read the chunk in full while scraping, which would not be the case if the
+    // chunk was left in a kChunkBeingWritten state.
+    chunk.ClearFlag(SharedMemoryABI::ChunkHeader::kChunkNeedsPatching);
+    shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
   }
 }
 
@@ -397,6 +502,24 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
       // We're |fully_bound_|, thus all writers are bound and all placeholders
       // should have been replaced.
       PERFETTO_DCHECK(all_placeholders_replaced);
+
+      // Since we are about to notify the service of all batched chunks, it will
+      // not be possible to apply any more patches to any of these chunks in the
+      // producer. So, we can release the batched chunks that still need
+      // patching as complete - the producer is done writing to them.
+      for (auto& ctm : commit_data_req_->chunks_to_move()) {
+        auto chunk_state = shmem_abi_.GetChunkState(ctm.page(), ctm.chunk());
+        // Note: the subset of |commit_data_req_| chunks that still need
+        // patching is also the subset of chunks that are still being written
+        // to. The rest of the chunks in |commit_data_req_| do not need patching
+        // and have already been marked as complete.
+        if (chunk_state == SharedMemoryABI::kChunkBeingWritten) {
+          uint32_t layout = shmem_abi_.GetPageLayout(ctm.page());
+          SharedMemoryABI::Chunk chunk =
+              shmem_abi_.GetChunkUnchecked(ctm.page(), layout, ctm.chunk());
+          shmem_abi_.ReleaseChunkAsComplete(std::move(chunk));
+        }
+      }
 
       req = std::move(commit_data_req_);
       bytes_pending_commit_ = 0;

@@ -142,6 +142,15 @@ TEST_P(SharedMemoryABITest, NominalCases) {
           chunk.header()->packets.load().flags &
           SharedMemoryABI::ChunkHeader::kLastPacketContinuesOnNextChunk);
 
+      chunk.ClearFlag(
+          SharedMemoryABI::ChunkHeader::kLastPacketContinuesOnNextChunk);
+      ASSERT_FALSE(
+          chunk.header()->packets.load().flags &
+          SharedMemoryABI::ChunkHeader::kLastPacketContinuesOnNextChunk);
+
+      chunk.SetFlag(
+          SharedMemoryABI::ChunkHeader::kLastPacketContinuesOnNextChunk);
+
       // Reacquiring the same chunk should fail.
       ASSERT_FALSE(abi.TryAcquireChunkForWriting(page_idx, chunk_idx, &header)
                        .is_valid());
