@@ -80,6 +80,8 @@ message MemoryTrackerSnapshot {
         optional string value_string = 4;
       }
       repeated MemoryNodeEntry entries = 4;
+
+      optional uint64 size_bytes = 5;
     }
     repeated MemoryNode allocator_dumps = 2;
 
