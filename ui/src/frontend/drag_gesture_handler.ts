@@ -16,8 +16,10 @@ export class DragGestureHandler {
   private readonly boundOnMouseDown = this.onMouseDown.bind(this);
   private readonly boundOnMouseMove = this.onMouseMove.bind(this);
   private readonly boundOnMouseUp = this.onMouseUp.bind(this);
+  private readonly boundOnClick = this.onClick.bind(this);
   private clientRect?: DOMRect;
   private pendingMouseDownEvent?: MouseEvent;
+  private dragEvent = false;
 
   constructor(
       private element: HTMLElement,
@@ -25,6 +27,7 @@ export class DragGestureHandler {
       private onDragStarted: (x: number, y: number) => void = () => {},
       private onDragFinished = () => {}) {
     element.addEventListener('mousedown', this.boundOnMouseDown);
+    element.addEventListener('click', this.boundOnClick);
   }
 
   private onMouseDown(e: MouseEvent) {
@@ -52,6 +55,7 @@ export class DragGestureHandler {
         (Math.abs(e.clientX - this.pendingMouseDownEvent.clientX) > 1 ||
          Math.abs(e.clientY - this.pendingMouseDownEvent.clientY) > 1)) {
       this.startDragGesture(this.pendingMouseDownEvent);
+      this.dragEvent = true;
       this.pendingMouseDownEvent = undefined;
     }
     if (!this.pendingMouseDownEvent) {
@@ -68,5 +72,12 @@ export class DragGestureHandler {
       this.onDragFinished();
     }
     e.stopPropagation();
+  }
+
+  private onClick(e: MouseEvent) {
+    if (this.dragEvent) {
+      e.stopPropagation();
+      this.dragEvent = false;
+    }
   }
 }

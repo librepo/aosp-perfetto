@@ -29,9 +29,11 @@ export type OmniboxState =
 export type VisibleState =
     Timestamped<{startSec: number; endSec: number; resolution: number;}>;
 
-export type TimestampedAreaSelection = Timestamped<AreaSelection>;
+// export type TimestampedAreaSelection = Timestamped<AreaSelection>;
 export interface AreaSelection {
-  area?: Area;
+  kind: 'AREA';
+  area: Area;
+  id?: string;
 }
 export interface Area {
   startSec: number;
@@ -130,7 +132,6 @@ export interface TraceTime {
 export interface FrontendLocalState {
   omniboxState: OmniboxState;
   visibleState: VisibleState;
-  selectedArea: TimestampedAreaSelection;
 }
 
 export interface Status {
@@ -213,9 +214,10 @@ export interface ThreadStateSelection {
   cpu: number;
 }
 
-type Selection = (NoteSelection|SliceSelection|CounterSelection|
-                  HeapProfileSelection|CpuProfileSampleSelection|
-                  ChromeSliceSelection|ThreadStateSelection)&{trackId?: string};
+type Selection =
+    (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
+     CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
+     AreaSelection)&{trackId?: string};
 
 export interface LogsPagination {
   offset: number;
@@ -246,6 +248,7 @@ export interface State {
   [key: string]: any;
   route: string|null;
   nextId: number;
+  nextNoteId: number;
 
   /**
    * State of the ConfigEditor.
@@ -686,6 +689,7 @@ export function createEmptyState(): State {
   return {
     route: null,
     nextId: 0,
+    nextNoteId: 1,  // 0 is reserved for emphermal area marking.
     newEngineMode: 'USE_HTTP_RPC_IF_AVAILABLE',
     engines: {},
     traceTime: {...defaultTraceTime},
@@ -714,9 +718,6 @@ export function createEmptyState(): State {
         lastUpdate: 0,
         resolution: 0,
       },
-      selectedArea: {
-        lastUpdate: 0,
-      }
     },
 
     logsPagination: {

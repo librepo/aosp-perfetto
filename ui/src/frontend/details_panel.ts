@@ -169,6 +169,12 @@ export class DetailsPanel implements m.ClassComponent {
 
   view() {
     const detailsPanels: Map<string, AnyAttrsVnode> = new Map();
+    for (const [key, value] of globals.aggregateDataStore.entries()) {
+      if (value.columns.length > 0 && value.columns[0].data.length > 0) {
+        detailsPanels.set(
+            value.tabName, m(AggregationPanel, {kind: key, data: value}));
+      }
+    }
     const curSelection = globals.state.currentSelection;
     if (curSelection) {
       switch (curSelection.kind) {
@@ -177,6 +183,14 @@ export class DetailsPanel implements m.ClassComponent {
                               key: 'notes',
                               id: curSelection.id,
                             }));
+          break;
+        case 'AREA':
+          if (curSelection.id !== undefined) {
+            detailsPanels.set('current_selection', m(NotesEditorPanel, {
+                                key: 'area_notes',
+                                id: curSelection.id,
+                              }));
+          }
           break;
         case 'SLICE':
           detailsPanels.set('current_selection', m(SliceDetailsPanel, {
@@ -219,12 +233,7 @@ export class DetailsPanel implements m.ClassComponent {
       detailsPanels.set('android_logs', m(LogPanel, {}));
     }
 
-    for (const [key, value] of globals.aggregateDataStore.entries()) {
-      if (value.columns.length > 0 && value.columns[0].data.length > 0) {
-        detailsPanels.set(
-            value.tabName, m(AggregationPanel, {kind: key, data: value}));
-      }
-    }
+
 
     const wasShowing = this.showDetailsPanel;
     this.showDetailsPanel = detailsPanels.size > 0;

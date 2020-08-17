@@ -40,8 +40,14 @@ const SIDEBAR_WIDTH = 256;
 // Checks if the mousePos is within 3px of the start or end of the
 // current selected time range.
 function onTimeRangeBoundary(mousePos: number): 'START'|'END'|null {
-  const area = globals.frontendLocalState.selectedArea.area;
-  if (area !== undefined) {
+  const selection = globals.state.currentSelection;
+  if (selection !== null && selection.kind === 'AREA') {
+    // If frontend selectedArea exists then we are in the process of editing the
+    // time range and need to use that value instead.
+    const area = globals.frontendLocalState.selectedArea ?
+        globals.frontendLocalState.selectedArea :
+        selection.area;
+    console.log('checking boundary');
     const start = globals.frontendLocalState.timeScale.timeToPx(area.startSec);
     const end = globals.frontendLocalState.timeScale.timeToPx(area.endSec);
     const startDrag = mousePos - TRACK_SHELL_WIDTH;
@@ -137,14 +143,18 @@ class TraceViewer implements m.ClassComponent {
         const scale = frontendLocalState.timeScale;
         this.keepCurrentSelection = true;
         if (editing) {
-          const selectedArea = frontendLocalState.selectedArea.area;
-          if (selectedArea !== undefined) {
+          const selection = globals.state.currentSelection;
+          if (selection !== null && selection.kind === 'AREA') {
+            let area = selection.area;
+            if (globals.frontendLocalState.selectedArea) {
+              area = globals.frontendLocalState.selectedArea;
+            }
             let newTime = scale.pxToTime(currentX - TRACK_SHELL_WIDTH);
             // Have to check again for when one boundary crosses over the other.
             const curBoundary = onTimeRangeBoundary(prevX);
             if (curBoundary == null) return;
-            const keepTime = curBoundary === 'START' ? selectedArea.endSec :
-                                                       selectedArea.startSec;
+            const keepTime =
+                curBoundary === 'START' ? area.endSec : area.startSec;
             // Don't drag selection outside of current screen.
             if (newTime < keepTime) {
               newTime = Math.max(newTime, scale.pxToTime(scale.startPx));
@@ -154,7 +164,7 @@ class TraceViewer implements m.ClassComponent {
             frontendLocalState.selectArea(
                 Math.max(Math.min(keepTime, newTime), traceTime.startSec),
                 Math.min(Math.max(keepTime, newTime), traceTime.endSec),
-            );
+                selection.area.tracks);
           }
         } else {
           const startPx = Math.max(
@@ -170,12 +180,17 @@ class TraceViewer implements m.ClassComponent {
         globals.rafScheduler.scheduleRedraw();
       },
       selectingStarted: () => {
-        globals.frontendLocalState.selectingArea = true;
       },
       selectingEnded: () => {
-        globals.frontendLocalState.selectingArea = false;
         globals.frontendLocalState.areaY.start = undefined;
         globals.frontendLocalState.areaY.end = undefined;
+        const area = globals.frontendLocalState.selectedArea;
+        const selection = globals.state.currentSelection;
+        const id: string|undefined =
+            selection !== null && selection.kind === 'AREA' ? selection.id :
+                                                              undefined;
+        if (area) globals.makeSelection(Actions.selectArea({area, id}));
+        globals.frontendLocalState.deselectArea();
         // Full redraw to color track shell.
         globals.rafScheduler.scheduleFullRedraw();
       }

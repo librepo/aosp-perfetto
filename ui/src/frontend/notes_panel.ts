@@ -97,7 +97,8 @@ export class NotesPanel extends Panel {
       if (currentIsHovered) aNoteIsHovered = true;
 
       const selection = globals.state.currentSelection;
-      const isSelected = selection !== null && selection.kind === 'NOTE' &&
+      const isSelected = selection !== null &&
+          (selection.kind === 'NOTE' || selection.kind === 'AREA') &&
           selection.id === note.id;
       const x = timeScale.timeToPx(timestamp);
       const left = Math.floor(x + TRACK_SHELL_WIDTH);
@@ -210,13 +211,13 @@ export class NotesPanel extends Panel {
     const timestamp = timeScale.pxToTime(x);
     for (const note of Object.values(globals.state.notes)) {
       if (this.hoveredX && this.mouseOverNote(this.hoveredX, note)) {
+        globals.makeSelection(Actions.selectNote({id: note.id}));
         if (note.noteType === 'MOVIE') {
           globals.frontendLocalState.setVidTimestamp(note.timestamp);
         } else if (note.noteType === 'AREA') {
-          globals.frontendLocalState.selectArea(
-              note.area.startSec, note.area.endSec, note.area.tracks);
+          globals.makeSelection(
+              Actions.selectArea({area: note.area, id: note.id}));
         }
-        globals.makeSelection(Actions.selectNote({id: note.id}));
         return;
       }
     }
