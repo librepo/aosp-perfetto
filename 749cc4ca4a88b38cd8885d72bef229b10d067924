@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c9b7b75_3f2b3af0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-17T18:03:43Z",
+      "side": 1,
+      "message": "One last nit but LGTM otherwise",
+      "revId": "749cc4ca4a88b38cd8885d72bef229b10d067924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "608b6b87_3426b22c",
+        "filename": "docs/quickstart/trace-analysis.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-17T18:03:43Z",
+      "side": 1,
+      "message": "nit: I\u0027d still remove this until this works",
+      "range": {
+        "startLine": 321,
+        "startChar": 24,
+        "endLine": 326,
+        "endChar": 3
+      },
+      "revId": "749cc4ca4a88b38cd8885d72bef229b10d067924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
