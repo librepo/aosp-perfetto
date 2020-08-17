@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b2784cb_12c10f59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-17T14:26:58Z",
+      "side": 1,
+      "message": "lgtm % couple small things",
+      "revId": "d180005469b262d5b07f2656feb9d0efb82121b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dedae3c6_487d2f70",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 24
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-17T14:26:58Z",
+      "side": 1,
+      "message": "nit: extra whitespace",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 4
+      },
+      "revId": "d180005469b262d5b07f2656feb9d0efb82121b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

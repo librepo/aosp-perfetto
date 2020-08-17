@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9986b4f8_15cb0e2d",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 23
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-17T14:26:58Z",
+      "side": 1,
+      "message": "nit: maybe just .config we don\u0027t normally put that the class applies to a div since that\u0027s kind of the default case.",
+      "range": {
+        "startLine": 287,
+        "startChar": 3,
+        "endLine": 287,
+        "endChar": 12
+      },
+      "revId": "0f640d97a3abb41e17adc111aec66e580261ff70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11522f4_f5a804c2",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 23
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-17T14:26:58Z",
+      "side": 1,
+      "message": "nit: kabab-case for css classes to match the others please",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 14
+      },
+      "revId": "0f640d97a3abb41e17adc111aec66e580261ff70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad2837ae_3275579d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-17T14:26:58Z",
+      "side": 1,
+      "message": "nit: here you can do:\n\n  m(\u0027.divConfig\u0027)",
+      "range": {
+        "startLine": 838,
+        "startChar": 4,
+        "endLine": 838,
+        "endChar": 40
+      },
+      "revId": "0f640d97a3abb41e17adc111aec66e580261ff70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b462dc7_b26d540c",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-17T14:26:58Z",
+      "side": 1,
+      "message": "nit: here you can do:\n\n  m(\u0027button.title-config\u0027)",
+      "range": {
+        "startLine": 839,
+        "startChar": 8,
+        "endLine": 839,
+        "endChar": 16
+      },
+      "revId": "0f640d97a3abb41e17adc111aec66e580261ff70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
