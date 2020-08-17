@@ -1,0 +1,7 @@
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Bypass-Presubmit+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Mon, 17 Aug 2020 20:05:05 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1402203
+Project: platform/external/perfetto
+Branch: refs/heads/master
