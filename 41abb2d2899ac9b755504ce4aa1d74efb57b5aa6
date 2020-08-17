@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2be5e099_b7e143cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-17T18:40:20Z",
+      "side": 1,
+      "message": "More code deleted than added (just!) so I call that a success. Please be sure to try out the CI version and let me know what you think. Thanks!",
+      "revId": "41abb2d2899ac9b755504ce4aa1d74efb57b5aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
