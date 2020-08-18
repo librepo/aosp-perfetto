@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f43e4c3_da884088",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 25
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-18T09:20:44Z",
+      "side": 1,
+      "message": "Does just m(\u0027.input-config\u0027) work here too? 😊",
+      "range": {
+        "startLine": 887,
+        "startChar": 9,
+        "endLine": 888,
+        "endChar": 32
+      },
+      "revId": "591d6a5a901db429f82d0e45e2c06c5b24c29b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
