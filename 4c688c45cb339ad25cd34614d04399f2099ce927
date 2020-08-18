@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5092d28e_5b447514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-18T20:11:09Z",
+      "side": 1,
+      "message": "I decided to rewrite the UI architecture of flow events. I think it would be better to just make a separate CL, because I completely changed the logic. Also I\u0027ve merged it with a CL where I added FlowEventDetails panel (because it became outdated, now I\u0027m using another interface for storing flows and I\u0027m not using selection_controller for flows anymore)\n\nBasically the idea is following: We have a TrackVisitor class, we pass it as a parameter to the Track rendering function. Track will provide its relative slice offset, track height and absolute track coordinate to the TrackVisitor. Then we are using this TrackVisitor in FlowRenderer to compute Y offset for each slice.\n\nI\u0027m not loading depth and anything that is not common for all track types. I\u0027m loading only {trackId, sliceId, sliceName, ts}. The X coordinate is computed based on ts.\n\n",
+      "revId": "4c688c45cb339ad25cd34614d04399f2099ce927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
