@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f096d9d_c28cb633",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-18T10:32:35Z",
+      "side": 1,
+      "message": "replace with something like: \"The size of the node is tracked separately in the |size_bytes| field.\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "1447a5ef26a9306efb015ffb31bf5a7de3607eb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94c9ece_566aac4e",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-18T10:32:35Z",
+      "side": 1,
+      "message": "might be worth moving above MemoryNodeEntry and adding a comment like:\n\n// Size of the node in bytes, used to compute the effective size of the nodes\n// without double counting.",
+      "revId": "1447a5ef26a9306efb015ffb31bf5a7de3607eb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
