@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed174e75_de213998",
+        "filename": "protos/perfetto/trace/memory_graph.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-18T13:58:38Z",
+      "side": 1,
+      "message": "In general, we usually keep the field IDs as they were when adding new fields (i.e. entries would stay \"4\" and this one would be \"5\"). This way, any previously written data without the new field can still be parsed correctly.\n\nIn this case, it doesn\u0027t really matter since we haven\u0027t yet emitted any traces with this data, so it\u0027s fine to keep the change. Just thought I\u0027d mention it for the future 😊",
+      "range": {
+        "startLine": 66,
+        "startChar": 35,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "ad3e25d7e6b54e676ec8b51400c553bb3287a4a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
