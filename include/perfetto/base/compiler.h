@@ -75,4 +75,25 @@ inline void ignore_result(const T&...) {}
 }  // namespace base
 }  // namespace perfetto
 
+extern "C" void __asan_poison_memory_region(void const volatile*, size_t);
+extern "C" void __asan_unpoison_memory_region(void const volatile*, size_t);
+
+#if __has_feature(address_sanitizer) || defined(__SANITIZE_ADDRESS__)
+#define ASAN_POISON_MEMORY_REGION(addr, size) \
+  __asan_poison_memory_region((addr), (size))
+#define ASAN_UNPOISON_MEMORY_REGION(addr, size) \
+  __asan_unpoison_memory_region((addr), (size))
+#else
+#define ASAN_POISON_MEMORY_REGION(addr, size) \
+  do {                                        \
+    ::perfetto::base::ignore_result(addr);    \
+    ::perfetto::base::ignore_result(size);    \
+  } while (0)
+#define ASAN_UNPOISON_MEMORY_REGION(addr, size) \
+  do {                                          \
+    ::perfetto::base::ignore_result(addr);      \
+    ::perfetto::base::ignore_result(size);      \
+  } while (0)
+#endif
+
 #endif  // INCLUDE_PERFETTO_BASE_COMPILER_H_
