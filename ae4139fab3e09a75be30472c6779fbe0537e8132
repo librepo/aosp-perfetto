@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85f32fbd_e8bbe43f",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-18T09:34:07Z",
+      "side": 1,
+      "message": "tiny nit (sorry missed before): Please add an empty newline at end of files.",
+      "revId": "ae4139fab3e09a75be30472c6779fbe0537e8132",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd92af9d_d8d76268",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-18T09:34:07Z",
+      "side": 1,
+      "message": "same here 😊",
+      "revId": "ae4139fab3e09a75be30472c6779fbe0537e8132",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
