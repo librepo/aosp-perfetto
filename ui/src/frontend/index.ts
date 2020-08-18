@@ -304,6 +304,7 @@ function main() {
   (window as {} as {Actions: {}}).Actions = Actions;
 
   // /?s=xxxx for permalinks.
+  const configHash = Router.param('c');
   const stateHash = Router.param('s');
   const urlHash = Router.param('url');
   if (stateHash) {
@@ -313,6 +314,10 @@ function main() {
   } else if (urlHash) {
     globals.dispatch(Actions.openTraceFromUrl({
       url: urlHash,
+    }));
+  } else if (configHash) {
+    globals.dispatch(Actions.loadPermalinkForConfig({
+      hash: configHash,
     }));
   }
 

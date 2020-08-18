@@ -319,21 +319,35 @@ export const StateActions = {
         }
       },
 
-  createPermalink(state: StateDraft, _: {}): void {
-    state.permalink = {requestId: `${state.nextId++}`, hash: undefined};
+  createPermalink(state: StateDraft, args: {permaLinkConfig: boolean}): void {
+    state.permalink = {
+      requestId: `${state.nextId++}`,
+      hash: undefined,
+      permaLinkConfig: args.permaLinkConfig
+    };
   },
 
-  setPermalink(state: StateDraft, args: {requestId: string; hash: string}):
-      void {
-        // Drop any links for old requests.
-        if (state.permalink.requestId !== args.requestId) return;
-        state.permalink = args;
-      },
+  setPermalink(
+      state: StateDraft,
+      args: {requestId: string; hash: string, permaLinkConfig: boolean}): void {
+    // Drop any links for old requests.
+    if (state.permalink.requestId !== args.requestId) return;
+    state.permalink = args;
+  },
 
   loadPermalink(state: StateDraft, args: {hash: string}): void {
     state.permalink = {
       requestId: `${state.nextId++}`,
       hash: args.hash,
+      permaLinkConfig: false
+    };
+  },
+
+  loadPermalinkForConfig(state: StateDraft, args: {hash: string}): void {
+    state.permalink = {
+      requestId: `${state.nextId++}`,
+      hash: args.hash,
+      permaLinkConfig: true
     };
   },
 

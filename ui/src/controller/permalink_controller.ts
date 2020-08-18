@@ -18,6 +18,8 @@ import * as uuidv4 from 'uuid/v4';
 import {assertExists, assertTrue} from '../base/logging';
 import {Actions} from '../common/actions';
 import {State} from '../common/state';
+import {RecordConfig} from '../common/state';
+// import {RecordConfigStore} from '../frontend/record_config';
 
 import {Controller} from './controller';
 import {globals} from './globals';
@@ -40,17 +42,43 @@ export class PermalinkController extends Controller<'main'> {
 
     // if the |link| is not set, this is a request to create a permalink.
     if (globals.state.permalink.hash === undefined) {
-      PermalinkController.createPermalink().then(hash => {
-        globals.dispatch(Actions.setPermalink({requestId, hash}));
-      });
+      const permaLinkConfig =
+          assertExists(globals.state.permalink.permaLinkConfig);
+
+      if (globals.state.permalink.permaLinkConfig === true) {
+        PermalinkController.createPermalinkForConfig().then(hash => {
+          globals.dispatch(
+              Actions.setPermalink({requestId, hash, permaLinkConfig}));
+        });
+      } else {
+        PermalinkController.createPermalink().then(hash => {
+          globals.dispatch(
+              Actions.setPermalink({requestId, hash, permaLinkConfig}));
+        });
+      }
       return;
     }
 
     // Otherwise, this is a request to load the permalink.
-    PermalinkController.loadState(globals.state.permalink.hash).then(state => {
-      globals.dispatch(Actions.setState({newState: state}));
-      this.lastRequestId = state.permalink.requestId;
-    });
+    if (globals.state.permalink.permaLinkConfig === true) {
+      PermalinkController.loadStateForConfig(globals.state.permalink.hash)
+          .then(config => {
+            globals.dispatch(Actions.setRecordConfig({config}));
+          });
+    } else {
+      PermalinkController.loadState(globals.state.permalink.hash)
+          .then(state => {
+            globals.dispatch(Actions.setState({newState: state}));
+            this.lastRequestId = state.permalink.requestId;
+          });
+    }
+  }
+
+  private static async createPermalinkForConfig() {
+    PermalinkController.updateStatus(`Creating permalink for configs...`);
+    const hash = await this.saveRecordConfig(globals.state.recordConfig);
+    PermalinkController.updateStatus(`Permalink for configs ready`);
+    return hash;
   }
 
   private static async createPermalink() {
@@ -104,6 +132,25 @@ export class PermalinkController extends Controller<'main'> {
     return hash;
   }
 
+  private static async saveRecordConfig(recordConfig: RecordConfig):
+      Promise<string> {
+    const text = JSON.stringify(recordConfig);
+    const hash = await this.toSha256(text);
+    const url = 'https://www.googleapis.com/upload/storage/v1/b/' +
+        `${BUCKET_NAME}/o?uploadType=media` +
+        `&name=${hash}&predefinedAcl=publicRead`;
+    const response = await fetch(url, {
+      method: 'post',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+      body: text,
+    });
+    await response.json();
+
+    return hash;
+  }
+
   private static async saveTrace(trace: File|ArrayBuffer): Promise<string> {
     // TODO(hjd): This should probably also be a hash but that requires
     // trace processor support.
@@ -118,6 +165,18 @@ export class PermalinkController extends Controller<'main'> {
     });
     await response.json();
     return `https://storage.googleapis.com/${BUCKET_NAME}/${name}`;
+  }
+
+  private static async loadStateForConfig(id: string): Promise<RecordConfig> {
+    const url = `https://storage.googleapis.com/${BUCKET_NAME}/${id}`;
+    const response = await fetch(url);
+    const text = await response.text();
+    const stateHash = await this.toSha256(text);
+    const config = JSON.parse(text);
+    if (stateHash !== id) {
+      throw new Error(`State hash does not match ${id} vs. ${stateHash}`);
+    }
+    return config;
   }
 
   private static async loadState(id: string): Promise<State> {
