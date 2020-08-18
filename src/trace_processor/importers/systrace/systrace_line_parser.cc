@@ -40,7 +40,10 @@ SystraceLineParser::SystraceLineParser(TraceProcessorContext* ctx)
     : context_(ctx),
       sched_wakeup_name_id_(ctx->storage->InternString("sched_wakeup")),
       cpuidle_name_id_(ctx->storage->InternString("cpuidle")),
-      workqueue_name_id_(ctx->storage->InternString("workqueue")) {}
+      workqueue_name_id_(ctx->storage->InternString("workqueue")),
+      sched_blocked_reason_id_(
+          ctx->storage->InternString("sched_blocked_reason")),
+      iowait_id_(ctx->storage->InternString("iowait")) {}
 
 util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
   auto utid = context_->process_tracker->UpdateThreadName(
@@ -218,6 +221,13 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
       return util::Status("Could not convert target");
     }
     context_->event_tracker->PushCounter(line.ts, target.value(), track);
+  } else if (line.event_name == "sched_blocked_reason") {
+    InstantId id = context_->event_tracker->PushInstant(
+        line.ts, sched_blocked_reason_id_, utid, RefType::kRefUtid, false);
+
+    auto args_tracker = context_->args_tracker->AddArgsTo(id);
+    bool iowait = *base::StringToInt32(args["iowait"]);
+    args_tracker.AddArg(iowait_id_, Variadic::Boolean(iowait));
   }
 
   return util::OkStatus();
