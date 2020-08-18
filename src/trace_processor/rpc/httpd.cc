@@ -40,6 +40,7 @@ namespace trace_processor {
 namespace {
 
 constexpr char kBindAddr[] = "127.0.0.1:9001";
+constexpr char kBindAddr6[] = "[::1]:9001";
 
 // 32 MiB payload + 128K for HTTP headers.
 constexpr size_t kMaxRequestSize = (32 * 1024 + 128) * 1024;
@@ -130,6 +131,9 @@ void HttpServer::Run() {
   PERFETTO_ILOG("[HTTP] Starting RPC server on %s", kBindAddr);
   sock_ = base::UnixSocket::Listen(kBindAddr, this, &task_runner_,
                                    base::SockFamily::kInet,
+                                   base::SockType::kStream);
+  sock_ = base::UnixSocket::Listen(kBindAddr6, this, &task_runner_,
+                                   base::SockFamily::kInet6,
                                    base::SockType::kStream);
   task_runner_.Run();
 }
