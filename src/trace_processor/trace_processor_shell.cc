@@ -714,6 +714,7 @@ struct CommandLineOptions {
   std::string metric_names;
   std::string metric_output;
   std::string trace_file_path;
+  std::string port_number;
   bool launch_shell = false;
   bool enable_httpd = false;
   bool wide = false;
@@ -802,6 +803,7 @@ Options:
                                       This query is executed before the selected
                                       metrics and can't output any results.
  -D, --httpd                          Enables the HTTP RPC server.
+ -T, --port                           Specify what port to run HTTP RPC server.
  -i, --interactive                    Starts interactive mode even after a query
                                       file is specified with -q or
                                       --run-metrics.
@@ -839,6 +841,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"version", no_argument, nullptr, 'v'},
       {"wide", no_argument, nullptr, 'W'},
       {"httpd", no_argument, nullptr, 'D'},
+      {"port", required_argument, nullptr, 'T'},
       {"interactive", no_argument, nullptr, 'i'},
       {"debug", no_argument, nullptr, 'd'},
       {"perf-file", required_argument, nullptr, 'p'},
@@ -876,6 +879,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 #else
       PERFETTO_FATAL("HTTP RPC module not supported in this build");
 #endif
+      continue;
+    }
+
+    if (option == 'T') {
+      command_line_options.port_number = optarg;
       continue;
     }
 
@@ -1110,7 +1118,7 @@ util::Status TraceProcessorMain(int argc, char** argv) {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_HTTPD)
   if (options.enable_httpd) {
-    RunHttpRPCServer(std::move(tp));
+    RunHttpRPCServer(std::move(tp), options.port_number);
     PERFETTO_FATAL("Should never return");
   }
 #endif

@@ -23,13 +23,13 @@ from .loader import get_loader
 
 def load_shell(bin_path=None):
   shell_path = get_loader().get_shell_path(bin_path=bin_path)
-  p = subprocess.Popen([shell_path, '-D'], stdout=subprocess.DEVNULL)
+  p = subprocess.Popen([shell_path, '-D', '-T 9000'], stdout=subprocess.DEVNULL)
 
   while True:
     try:
-      req = request.urlretrieve('http://localhost:9001/status')
+      req = request.urlretrieve('http://[::1]:9001/status')
       time.sleep(1)
       break
     except error.URLError:
       pass
-  return 'localhost:9001', p
+  return '[::1]:9001', p

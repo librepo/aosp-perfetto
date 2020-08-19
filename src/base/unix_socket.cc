@@ -92,6 +92,8 @@ inline int GetSockFamily(SockFamily family) {
       return AF_UNIX;
     case SockFamily::kInet:
       return AF_INET;
+    case SockFamily::kInet6:
+      return AF_INET6;
   }
   PERFETTO_CHECK(false);  // For GCC.
 }
@@ -140,6 +142,22 @@ SockaddrAny MakeSockAddr(SockFamily family, const std::string& socket_name) {
       PERFETTO_CHECK(getaddrinfo(parts[0].c_str(), parts[1].c_str(), &hints,
                                  &addr_info) == 0);
       PERFETTO_CHECK(addr_info->ai_family == AF_INET);
+      SockaddrAny res(addr_info->ai_addr, addr_info->ai_addrlen);
+      freeaddrinfo(addr_info);
+      return res;
+    }
+    case SockFamily::kInet6: {
+      auto parts = SplitString(socket_name, "]");
+      PERFETTO_ELOG("%s", socket_name.c_str());
+      PERFETTO_CHECK(parts.size() == 2);
+      auto port = SplitString(parts[1], ":");
+      PERFETTO_CHECK(port.size() == 1);
+      struct addrinfo* addr_info = nullptr;
+      struct addrinfo hints {};
+      hints.ai_family = AF_INET6;
+      PERFETTO_CHECK(getaddrinfo("::1", port[0].c_str(), &hints, &addr_info) ==
+                     0);
+      PERFETTO_CHECK(addr_info->ai_family == AF_INET6);
       SockaddrAny res(addr_info->ai_addr, addr_info->ai_addrlen);
       freeaddrinfo(addr_info);
       return res;
