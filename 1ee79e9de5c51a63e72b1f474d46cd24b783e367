@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f85a6c79_01f6f490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-19T10:50:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1ee79e9de5c51a63e72b1f474d46cd24b783e367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74b0d358_8474edd9",
+        "filename": "test/trace_processor/parsing/sched_blocked_proto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-19T10:50:57Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "1ee79e9de5c51a63e72b1f474d46cd24b783e367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
