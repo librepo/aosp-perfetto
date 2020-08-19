@@ -827,6 +827,14 @@ function Instructions(cssClass: string) {
   return m(
       `.record-section.instructions${cssClass}`,
       m('header', 'Instructions'),
+      m('button',
+        {
+          class: 'permalinkconfig',
+          onclick: () => {
+            globals.dispatch(Actions.createPermalink({permaLinkConfig: true}));
+          },
+        },
+        'Get permalink config'),
       RecordingSnippet(),
       BufferUsageProgressBar(),
       m('.buttons', StopCancelButtons()),
@@ -882,7 +890,6 @@ export const ConfigTitleState = {
 function Configurations(cssClass: string) {
   return m(
       `.record-section${cssClass}`,
-      {style: {display: 'block'}},  // Doesn't work inside a css class.
       m('header', 'Save and load configurations'),
       m('.input-config',
         [

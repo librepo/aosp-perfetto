@@ -304,11 +304,18 @@ function main() {
   (window as {} as {Actions: {}}).Actions = Actions;
 
   // /?s=xxxx for permalinks.
+  const configHash = Router.param('c');
   const stateHash = Router.param('s');
   const urlHash = Router.param('url');
   if (stateHash) {
     globals.dispatch(Actions.loadPermalink({
       hash: stateHash,
+      permaLinkConfig: false,
+    }));
+  } else if (configHash) {
+    globals.dispatch(Actions.loadPermalink({
+      hash: configHash,
+      permaLinkConfig: true,
     }));
   } else if (urlHash) {
     globals.dispatch(Actions.openTraceFromUrl({
