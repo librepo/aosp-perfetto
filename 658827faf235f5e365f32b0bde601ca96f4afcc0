@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc617c9a_ae6396e4",
+        "filename": "ui/src/frontend/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-19T09:30:55Z",
+      "side": 1,
+      "message": "I decided to move validateConfig to a separate file, because it is used also in other components that doesn\u0027t need recordConfigStore, and if validateConfig is called outside frontend folder, you don\u0027t have `window.localstorage` access (even if validateConfig doesn\u0027t need that, when you import the function, it seems that it use `window` anyway)",
+      "revId": "658827faf235f5e365f32b0bde601ca96f4afcc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
