@@ -33,6 +33,80 @@
       "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e57de50_d17499e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-19T16:10:23Z",
+      "side": 1,
+      "message": "Looks good, just a few comments!",
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d123b639_ef2e0880",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-19T16:10:23Z",
+      "side": 1,
+      "message": "May change this to be selection.kind !\u003d\u003d \u0027CHROME_SLICE\u0027 as that is the only one we care about at the moment. We can add any future kinds later.",
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a919c811_1a1cd4fc",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-19T16:10:23Z",
+      "side": 1,
+      "message": "Consider moving this outside of the switch. We should only have boundFlows when we have something selected which contains them right?",
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3e501b_4f1843fc",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-19T16:10:23Z",
+      "side": 1,
+      "message": "Displaying this panel should probably be based on whether globals.boundFlows.length \u003e 0 rather than the currentSelection I think",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
