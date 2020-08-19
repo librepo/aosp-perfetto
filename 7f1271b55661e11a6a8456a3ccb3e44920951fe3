@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efefb7b5_0ad99634",
+        "filename": "src/profiling/memory/bookkeeping.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-08-19T10:58:44Z",
+      "side": 1,
+      "message": "unrelated optional nit: this function could probably be easier to read with an early-return instead of being fully indented in an if-else, i.e. something like\n\nif (!dump_at_max_mode_) {\n      alloc.callstack_allocations()-\u003evalue.totals.allocated +\u003d\n          alloc.sample_size;\n      alloc.callstack_allocations()-\u003evalue.totals.allocation_count++;\n      return;\n}\n\n// dump_at_max code here",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 5
+      },
+      "revId": "7f1271b55661e11a6a8456a3ccb3e44920951fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
