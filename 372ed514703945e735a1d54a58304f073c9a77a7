@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fc6dc3f_d82f4e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-19T15:21:29Z",
+      "side": 1,
+      "message": "Rebased this change on top of aosp/1393347. So now it is easier to review",
+      "revId": "372ed514703945e735a1d54a58304f073c9a77a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
