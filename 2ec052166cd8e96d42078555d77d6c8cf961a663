@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74b0fdc7_422395fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "Neat 😊 Couple of nits and a larger suggestion on the way to persist record configs into cloud storage. Maybe let\u0027s chat with Hector before you act on the latter - would be good to agree on this before making larger changes.",
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88cb6d63_7c93d1c4",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "maybe name this \"isRecordingConfig\" or something similar (same for the args in actions.ts)",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0606eed1_b9d314d9",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "\"True if the link is or should be for a recording config\"",
+      "range": {
+        "startLine": 124,
+        "startChar": 19,
+        "endLine": 124,
+        "endChar": 79
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a53836_15982dc3",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "nit (preexisting): update this to \"hash\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f61a75c_76a3c33b",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed229d5_406add29",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "Can we make this something like:\n\n      const continuation \u003d (hash \u003d\u003e {\n          globals.dispatch(\n              Actions.setPermalink({requestId, hash, permaLinkConfig}));\n      });\n\n      if (globals.state.permalink.permaLinkConfig \u003d\u003d\u003d true) {\n        PermalinkController.createPermalinkForConfig().then(continuation);\n        return;\n      }\n\n      PermalinkController.createPermalink().then(continuation);\n      return;",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 7
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "948e20a0_f3bd230d",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "If you follow the below idea (saving State object with only recordConfig key), I think you could instead distinguish between these two modes entirely based on the state you load from cloud storage. For example:\n\n    PermalinkController.loadState(globals.state.permalink.hash).then(state \u003d\u003e {\n      if (\u0027engines\u0027 in state \u003d\u003d\u003d false \u0026\u0026 \u0027recordConfig\u0027 in state) {\n        // This permalink state only contains a RecordConfig. Show the\n        // recording page with the config, but keep other state as-is.\n        const validConfig \u003d validateRecordConfig(state.recordConfig);\n        if (validConfig.errorMessage) {\n          // TODO(bsebastien): Show a warning message to the user in the UI.\n          console.warn(validConfig.errorMessage);\n        }\n        globals.dispatch(Actions.setRecordConfig(validConfig.config));\n        globals.dispatch(Actions.navigate({route: \u0027/record\u0027}));\n        return;\n      }\n      globals.dispatch(Actions.setState({newState: state}));\n      this.lastRequestId \u003d state.permalink.requestId;\n    });",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c90405_25148cc1",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "Instead of making permalinks for recording configs be a completely different \"mode\" for permalinks, I wonder if we could just save a normal State object, but clear anything other than the recording config from it. That way, you don\u0027t need a special method to save only the recording config into cloud storage etc.\n\ne.g.:\n  PermalinkController.updateStatus(`Creating permalink for recording config...`);\n  const state \u003d { recordConfig: globals.state.recordConfig };\n  const hash \u003d saveState(state);\n  PermalinkController.updateStatus(`Permalink for recording config ready`);\n  return hash;\n\nThis way, you can remove saveRecordConfig() and loadStateForConfig(), and you also don\u0027t need the config hash URL param (\u0027c\u0027) - you can just use the existing one (\u0027s\u0027) for state.\n\nWould be interested in Hector\u0027s thoughts on this, too.",
+      "range": {
+        "startLine": 77,
+        "startChar": 51,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43dadfd5_44275eb2",
+        "filename": "ui/src/frontend/record_config_jsdomtest.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "probably makes sense to rename this file to validate_config_jsdomtest.ts now",
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fe05fb5_ba78dc43",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "\u0027Share recording settings\u0027 or similar?",
+      "range": {
+        "startLine": 836,
+        "startChar": 9,
+        "endLine": 836,
+        "endChar": 29
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea4d090_acd00400",
+        "filename": "ui/src/frontend/validate_config.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "nit: RecordConfigValidationResult",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355426ea_bd18143a",
+        "filename": "ui/src/frontend/validate_config.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-19T10:24:37Z",
+      "side": 1,
+      "message": "nit: validateRecordConfig",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
