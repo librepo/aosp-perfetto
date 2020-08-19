@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6b30e6f_c144ef72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-19T10:57:54Z",
+      "side": 1,
+      "message": "Thanks - yeah no worries just wanted to spread out the review load because there\u0027s quite a few CLs still to come :)",
+      "revId": "357d95fa6ecd0747a8fe1f44a3ea030b38a3dea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

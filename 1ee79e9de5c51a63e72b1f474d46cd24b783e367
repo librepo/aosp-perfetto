@@ -56,6 +56,30 @@
       "revId": "1ee79e9de5c51a63e72b1f474d46cd24b783e367",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d48baa3_42bf965b",
+        "filename": "test/trace_processor/parsing/sched_blocked_proto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-19T10:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b0d358_8474edd9",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "1ee79e9de5c51a63e72b1f474d46cd24b783e367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
