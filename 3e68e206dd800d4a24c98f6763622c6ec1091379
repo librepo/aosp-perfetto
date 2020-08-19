@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a282a57b_a2644719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-19T15:50:47Z",
+      "side": 1,
+      "message": "awesome, thanks!",
+      "revId": "3e68e206dd800d4a24c98f6763622c6ec1091379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73ae5bed_72279fca",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-19T15:50:47Z",
+      "side": 1,
+      "message": "Should we have a counter for this?",
+      "revId": "3e68e206dd800d4a24c98f6763622c6ec1091379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
