@@ -16,6 +16,64 @@
       "revId": "4c688c45cb339ad25cd34614d04399f2099ce927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c5cf33_8096fbb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-19T09:08:15Z",
+      "side": 1,
+      "message": "I think merging is fine for checking out the prototype and how it all works together (dependent CLs), but we should probably do them as separate CLs based on the previous one so we keep the reviews small and focused when submitting.",
+      "parentUuid": "5092d28e_5b447514",
+      "revId": "4c688c45cb339ad25cd34614d04399f2099ce927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8d8ff51_a9c04822",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-19T09:08:15Z",
+      "side": 1,
+      "message": "visitor should probably be owned by the PanelContainer and then provided to the flowEventsRenderer on the .render function() call.",
+      "revId": "4c688c45cb339ad25cd34614d04399f2099ce927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10c0cfd_7986aa55",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-19T09:08:15Z",
+      "side": 1,
+      "message": "I think rather than trackVistor this should just be called a PanelVisitor, and should be passed to all panels.\n\nAnd than the TrackPanel is the only one that currently uses it.",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 370,
+        "endChar": 7
+      },
+      "revId": "4c688c45cb339ad25cd34614d04399f2099ce927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
