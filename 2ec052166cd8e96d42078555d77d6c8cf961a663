@@ -180,6 +180,30 @@
     },
     {
       "key": {
+        "uuid": "67186919_bd6e5558",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-19T10:39:00Z",
+      "side": 1,
+      "message": "+1 to this idea :) Seems like it would reduce a lot of duplication.",
+      "parentUuid": "b8c90405_25148cc1",
+      "range": {
+        "startLine": 77,
+        "startChar": 51,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43dadfd5_44275eb2",
         "filename": "ui/src/frontend/record_config_jsdomtest.ts",
         "patchSetId": 7
@@ -214,6 +238,23 @@
         "endLine": 836,
         "endChar": 29
       },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcd8728f_530c3d27",
+        "filename": "ui/src/frontend/validate_config.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-19T10:39:00Z",
+      "side": 1,
+      "message": "Could we move this file into ui/src/controller? We try not to have controller import code from frontend to avoid exactly the issue that caused you to create this file.",
       "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
