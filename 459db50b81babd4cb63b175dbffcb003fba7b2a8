@@ -157,6 +157,30 @@
       "revId": "459db50b81babd4cb63b175dbffcb003fba7b2a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b9e8493_c693a6b0",
+        "filename": "include/perfetto/protozero/message_arena.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-19T11:49:35Z",
+      "side": 1,
+      "message": "The per-thread trace writer is cached here in a similar way:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:services/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.h;drc\u003d9d4502e39bfd5b12e2a0ac27ae50df72628a2bdc;l\u003d172\n\nSo think what you have here should work fine for Chrome too. I was thinking ahead for the ETW exporter which will need to heap-serialize every event and might run into allocation bottlenecks. But that code doesn\u0027t exist yet so my argument is invalid 😊",
+      "parentUuid": "f67ab804_f84e8ae5",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "459db50b81babd4cb63b175dbffcb003fba7b2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
