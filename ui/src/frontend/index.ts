@@ -31,6 +31,7 @@ import {
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 
 import {AnalyzePage} from './analyze_page';
+import {loadAndroidBugToolInfo} from './android_bug_tool';
 import {maybeShowErrorDialog} from './error_dialog';
 import {
   CounterDetails,
@@ -306,6 +307,7 @@ function main() {
   // /?s=xxxx for permalinks.
   const stateHash = Router.param('s');
   const urlHash = Router.param('url');
+  const androidBugTool = Router.param('openFromAndroidBugTool');
   if (stateHash) {
     globals.dispatch(Actions.loadPermalink({
       hash: stateHash,
@@ -314,6 +316,17 @@ function main() {
     globals.dispatch(Actions.openTraceFromUrl({
       url: urlHash,
     }));
+  } else if (androidBugTool) {
+    // TODO: Show loading
+    // TODO: handle errors
+    // TODO: test with multiple attachements
+    // TODO: fix up
+    loadAndroidBugToolInfo().then(info => {
+      globals.dispatch(Actions.openTraceFromFile({
+        file: info.file,
+      }));
+    });
+    console.log(androidBugTool);
   }
 
   // Prevent pinch zoom.
