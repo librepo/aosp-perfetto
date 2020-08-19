@@ -33,6 +33,24 @@
       "revId": "3e68e206dd800d4a24c98f6763622c6ec1091379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4973b7_f9a82ab8",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-19T16:28:09Z",
+      "side": 1,
+      "message": "Having a counter in the stat table would be nice but doesn\u0027t quite work because this code is run lazily at query time. This is too late for either the UI or shell to display it.",
+      "parentUuid": "73ae5bed_72279fca",
+      "revId": "3e68e206dd800d4a24c98f6763622c6ec1091379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
