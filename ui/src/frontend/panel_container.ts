@@ -18,6 +18,7 @@ import {TimestampedAreaSelection} from 'src/common/state';
 import {assertExists, assertTrue} from '../base/logging';
 
 import {TOPBAR_HEIGHT, TRACK_SHELL_WIDTH} from './css_constants';
+import {FlowEventsRenderer} from './flow_events_renderer';
 import {globals} from './globals';
 import {isPanelVNode, Panel, PanelSize, PanelVNode} from './panel';
 import {
@@ -27,6 +28,7 @@ import {
   RunningStatistics,
   runningStatStr
 } from './perf';
+import {TrackPanel} from './track_panel';
 
 /**
  * If the panel container scrolls, the backing canvas height is
@@ -68,6 +70,9 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     panelsOnCanvas: 0,
     renderStats: new RunningStatistics(10),
   };
+  // todo(andrewbb): I'm not sure that this is the best place for this
+  // but PanelContainer is the only object where we know Y-offsets
+  private flowEventsRenderer: FlowEventsRenderer = new FlowEventsRenderer();
 
   // Attrs received in the most recent mithril redraw. We receive a new vnode
   // with new attrs on every redraw, and we cache it here so that resize
@@ -330,6 +335,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     const panels = assertExists(this.attrs).panels;
     assertTrue(panels.length === this.panelPositions.length);
     let totalOnCanvas = 0;
+    const trackVisitor = this.flowEventsRenderer.getVisitor();
     for (let i = 0; i < panels.length; i++) {
       const panel = panels[i];
       const panelHeight = this.panelPositions[i].height;
@@ -351,12 +357,17 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
 
       this.ctx.save();
       this.ctx.translate(0, yStartOnCanvas);
+      trackVisitor.setGlobalOffset(yStartOnCanvas);
       const clipRect = new Path2D();
       const size = {width: this.parentWidth, height: panelHeight};
       clipRect.rect(0, 0, size.width, size.height);
       this.ctx.clip(clipRect);
       const beforeRender = debugNow();
-      p.state.renderCanvas(this.ctx, size, p);
+      if (p.state instanceof TrackPanel) {
+        p.state.renderCanvasWithVisitor(this.ctx, size, trackVisitor);
+      } else {
+        p.state.renderCanvas(this.ctx, size, p);
+      }
       this.updatePanelStats(
           i, p.state, debugNow() - beforeRender, this.ctx, size);
       this.ctx.restore();
@@ -366,6 +377,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     this.drawTopLayerOnCanvas();
     const redrawDur = debugNow() - redrawStart;
     this.updatePerfStats(redrawDur, panels.length, totalOnCanvas);
+    this.flowEventsRenderer.render(this.ctx);
   }
 
   // The panels each draw on the canvas but some details need to be drawn across

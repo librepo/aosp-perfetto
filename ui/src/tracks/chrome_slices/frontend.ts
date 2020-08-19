@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {TrackVisitor} from 'src/frontend/track_visitor';
+
 import {Actions} from '../../common/actions';
 import {cropText, drawIncompleteSlice} from '../../common/canvas_utils';
 import {TrackState} from '../../common/state';
@@ -50,11 +52,14 @@ export class ChromeSliceTrack extends Track<Config, Data> {
     super(trackState);
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D): void {
+  renderCanvas(ctx: CanvasRenderingContext2D, trackVisitor?: TrackVisitor):
+      void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
 
     const {timeScale, visibleWindowTime} = globals.frontendLocalState;
     const data = this.data();
+
+    trackVisitor ?.registerTrack(this.config.trackId, this.getHeight());
 
     if (data === undefined) return;  // Can't possibly draw anything.
 
@@ -119,6 +124,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       const saturation = isSelected ? 80 : 50;
       const hovered = titleId === this.hoveredTitleId;
       const color = `hsl(${hue}, ${saturation}%, ${hovered ? 30 : 65}%)`;
+
+      trackVisitor ?.setSliceOffset(sliceId, rectYStart + SLICE_HEIGHT * 0.5);
 
       ctx.fillStyle = color;
 

@@ -27,6 +27,7 @@ import {Panel, PanelSize} from './panel';
 import {verticalScrollToTrack} from './scroll_helper';
 import {Track} from './track';
 import {trackRegistry} from './track_registry';
+import {TrackVisitor} from './track_visitor';
 import {
   drawVerticalLineAtTime,
   drawVerticalSelection
@@ -283,6 +284,12 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    this.renderCanvasWithVisitor(ctx, size, undefined);
+  }
+
+  renderCanvasWithVisitor(
+      ctx: CanvasRenderingContext2D, size: PanelSize,
+      trackVisitor?: TrackVisitor) {
     ctx.save();
 
     this.highlightIfTrackSelected(ctx, size);
@@ -296,7 +303,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
     ctx.translate(TRACK_SHELL_WIDTH, 0);
 
-    this.track.render(ctx);
+    this.track.render(ctx, trackVisitor);
 
     ctx.restore();
 
