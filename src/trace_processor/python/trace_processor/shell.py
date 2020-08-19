@@ -27,9 +27,9 @@ def load_shell(bin_path=None):
 
   while True:
     try:
-      req = request.urlretrieve('http://localhost:9001/status')
+      req = request.urlretrieve('http://[::1]:9001/status')
       time.sleep(1)
       break
     except error.URLError:
       pass
-  return 'localhost:9001', p
+  return '[::1]:9001', p
