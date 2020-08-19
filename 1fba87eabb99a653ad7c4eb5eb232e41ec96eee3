@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "711afc04_138bee8d",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "Right. Done.",
+      "parentUuid": "f8f90144_5f56ce95",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "258ff75b_8a1e2b0e",
         "filename": "include/perfetto/protozero/message.h",
         "patchSetId": 8
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "89263023_df6c54ee",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "258ff75b_8a1e2b0e",
+      "range": {
+        "startLine": 248,
+        "startChar": 26,
+        "endLine": 248,
+        "endChar": 27
+      },
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e09e7329_0abd6990",
         "filename": "include/perfetto/protozero/message_arena.h",
         "patchSetId": 8
@@ -79,6 +127,24 @@
       "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af6fe21_fe5721d0",
+        "filename": "include/perfetto/protozero/message_arena.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "AH well spotted yes, thanks.",
+      "parentUuid": "e09e7329_0abd6990",
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "4cdd895d_1bda6d57",
+        "filename": "include/perfetto/protozero/message_arena.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "917889b7_c263444c",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "754ceda8_dec0b5b3",
         "filename": "include/perfetto/protozero/message_arena.h",
         "patchSetId": 8
@@ -125,6 +215,30 @@
       "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47884f29_720a832b",
+        "filename": "include/perfetto/protozero/message_arena.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754ceda8_dec0b5b3",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +265,30 @@
     },
     {
       "key": {
+        "uuid": "cbc047ea_699ffb89",
+        "filename": "include/perfetto/protozero/message_arena.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5422607_3aa6363f",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "616a2274_20147536",
         "filename": "include/perfetto/protozero/message_arena.h",
         "patchSetId": 8
@@ -171,6 +309,30 @@
       "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286d4008_a02e74f9",
+        "filename": "include/perfetto/protozero/message_arena.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "Ah didn\u0027t know that std::list has resize(), done.",
+      "parentUuid": "616a2274_20147536",
+      "range": {
+        "startLine": 73,
+        "startChar": 38,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +359,30 @@
     },
     {
       "key": {
+        "uuid": "49a807b2_ac272fd1",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "It\u0027s because of:\n1. debug vs release (the fields behind ifdef)\n2. 32 vs 64 bit.\n\nBut thinking more, I can avoid this hack by moving RootMessage to its own .h, so the circular dep is broken and I can just use sizeof(Message)",
+      "parentUuid": "8e95c5c8_798fad9a",
+      "range": {
+        "startLine": 54,
+        "startChar": 43,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3844f115_71bb6c6e",
         "filename": "src/protozero/message_arena.cc",
         "patchSetId": 8
@@ -217,6 +403,30 @@
       "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41727d7a_7be20448",
+        "filename": "src/protozero/message_arena.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T07:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3844f115_71bb6c6e",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "1fba87eabb99a653ad7c4eb5eb232e41ec96eee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
