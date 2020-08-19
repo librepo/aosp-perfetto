@@ -181,6 +181,30 @@
       "revId": "459db50b81babd4cb63b175dbffcb003fba7b2a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d56126d7_9a425fd6",
+        "filename": "include/perfetto/protozero/message_arena.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-19T13:00:24Z",
+      "side": 1,
+      "message": "yeah that TraceWriter should be fine as-is. For ETW, happy to reshuffle this once we get there (should bve a change that is invisible to the outside clients) but I\u0027d land this as-is to get rid of the crash bug on chrome",
+      "parentUuid": "3b9e8493_c693a6b0",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "459db50b81babd4cb63b175dbffcb003fba7b2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
