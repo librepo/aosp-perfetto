@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": [ "src/" ],
+  "include": [ "src/", "src/controller/record_controller_jsdomtest.ts" ],
   "exclude": [
     "./node_modules/",
     "./src/service_worker/",
