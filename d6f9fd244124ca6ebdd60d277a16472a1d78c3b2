@@ -105,6 +105,144 @@
     },
     {
       "key": {
+        "uuid": "fe1f72a5_a288fc73",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T15:42:23Z",
+      "side": 1,
+      "message": "nit: for these we more often write\n\n  if (state.recordConfig \u003d\u003d\u003d undefined)",
+      "range": {
+        "startLine": 56,
+        "startChar": 42,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2826eb16_81f59f10",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T15:42:23Z",
+      "side": 1,
+      "message": "nit: avoid writing:\n\n  if (blah \u003d\u003d\u003d false)\n\nunless you are specifically checking for false as opposed to a falsey thing (null, undefined)\n\nit\u0027s normally better to write:\n\n  if (!blah)",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61abdc79_dc171346",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T15:42:23Z",
+      "side": 1,
+      "message": "Would be nice to avoid these casts.",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 75
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1864e0_7f48883d",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T15:42:23Z",
+      "side": 1,
+      "message": "We shouldn\u0027t do these steps if the validation above fails.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d588ccc_6c48f256",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T15:42:23Z",
+      "side": 1,
+      "message": "nit: \n\n if (isRecordingConfig \u003d\u003d\u003d false) {\n\ncan be:\n\n if (!isRecordingConfig) {\n\nand if you\u0027re doing:\n  \n  if (!someCondition) {\n    // do bar\n  } else {\n    // do foo\n  }\n\nit\u0027s slightly better to write:\n  \n  if (someCondition) {\n    // do foo\n  } else {\n    // do bar\n  }\n\nthat way readers have to flip less conditionals in their heads",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488bb464_2de4f3e5",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T15:42:23Z",
+      "side": 1,
+      "message": "Are the objects with just the configs not valid state objects? Would be nice not to have to do this if possible.",
+      "range": {
+        "startLine": 112,
+        "startChar": 40,
+        "endLine": 112,
+        "endChar": 46
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0da194a_ad05455f",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 9
@@ -116,6 +254,24 @@
       "writtenOn": "2020-08-20T13:07:18Z",
       "side": 1,
       "message": "hjd@, happy to show this to everyone? 😊",
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c7db9c_cc44dbf0",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T15:42:23Z",
+      "side": 1,
+      "message": "Could we put this behind the same flag as previously? (It has the same issues as previously, people will share configs and if they are not on the same version we can run into issues).",
+      "parentUuid": "a0da194a_ad05455f",
       "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
