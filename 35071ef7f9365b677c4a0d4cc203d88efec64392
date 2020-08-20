@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5faee4c_f0b76748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-20T10:52:31Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "35071ef7f9365b677c4a0d4cc203d88efec64392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3cc4b88_72f79815",
+        "filename": "include/perfetto/ext/base/paged_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-20T10:52:31Z",
+      "side": 1,
+      "message": "typo: actual",
+      "range": {
+        "startLine": 91,
+        "startChar": 51,
+        "endLine": 91,
+        "endChar": 57
+      },
+      "revId": "35071ef7f9365b677c4a0d4cc203d88efec64392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "826242ef_fc3c971f",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-20T10:52:31Z",
+      "side": 1,
+      "message": "kMinPageSize? Or something like kTracingPageSize?",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 10
+      },
+      "revId": "35071ef7f9365b677c4a0d4cc203d88efec64392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

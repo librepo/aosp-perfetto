@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "163f2663_befc0e1d",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-08-20T10:52:31Z",
+      "side": 0,
+      "message": "I guess because of this check we\u0027ll still need to use 4K-aligned sizes with older services, right?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "2d613f1e1be9b6917f91cb909ebe4d734c822c99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
