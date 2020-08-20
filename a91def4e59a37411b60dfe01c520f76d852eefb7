@@ -130,6 +130,30 @@
       "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8181923e_0a08158c",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-20T11:04:19Z",
+      "side": 1,
+      "message": "I agree the TrackGroup should be expanded. In findCurrentSelection verticalScrolllToTrack is called so I think the actual problem here is that we are using the wrong trackId. One of the confusing aspects here is that we actually have two concepts of trackId - one is the frontend track id (used for scrolling, identifying the dom element) and the other is the trace processor trackid. The reason these are different is because we have some tracks in the UI that don\u0027t correspond directly to a trace processor track. (I realise better naming would help here).\n\nSo unfortunately we will have to do something similar to the function in query_table.ts - findUITrackId() in order to find the trackId to scroll to.",
+      "parentUuid": "52063277_4851bb1e",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
