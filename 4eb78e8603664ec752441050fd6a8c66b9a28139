@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90a37d11_335dc5ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-20T09:27:47Z",
+      "side": 1,
+      "message": "some drive-by (I happened to click on the wrong CL but then once I arrived here I was curious :) )\nGreat work btw! Excited to see this coming along together!",
+      "revId": "4eb78e8603664ec752441050fd6a8c66b9a28139",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
