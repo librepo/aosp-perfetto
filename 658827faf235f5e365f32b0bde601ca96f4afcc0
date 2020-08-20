@@ -16,6 +16,24 @@
       "revId": "658827faf235f5e365f32b0bde601ca96f4afcc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c322ae30_00b0860b",
+        "filename": "ui/src/frontend/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T09:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc617c9a_ae6396e4",
+      "revId": "658827faf235f5e365f32b0bde601ca96f4afcc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
