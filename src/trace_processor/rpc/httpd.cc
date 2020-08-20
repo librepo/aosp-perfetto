@@ -39,7 +39,7 @@ namespace trace_processor {
 
 namespace {
 
-constexpr char kBindAddr[] = "127.0.0.1:9001";
+constexpr char kBindPort[] = "9001";
 
 // 32 MiB payload + 128K for HTTP headers.
 constexpr size_t kMaxRequestSize = (32 * 1024 + 128) * 1024;
@@ -68,7 +68,7 @@ class HttpServer : public base::UnixSocket::EventListener {
  public:
   explicit HttpServer(std::unique_ptr<TraceProcessor>);
   ~HttpServer() override;
-  void Run();
+  void Run(const char*);
 
  private:
   size_t ParseOneHttpRequest(Client* client);
@@ -126,10 +126,10 @@ HttpServer::HttpServer(std::unique_ptr<TraceProcessor> preloaded_instance)
     : trace_processor_rpc_(std::move(preloaded_instance)) {}
 HttpServer::~HttpServer() = default;
 
-void HttpServer::Run() {
+void HttpServer::Run(const char* kBindAddr) {
   PERFETTO_ILOG("[HTTP] Starting RPC server on %s", kBindAddr);
   sock_ = base::UnixSocket::Listen(kBindAddr, this, &task_runner_,
-                                   base::SockFamily::kInet,
+                                   base::SockFamily::kInet6,
                                    base::SockType::kStream);
   task_runner_.Run();
 }
@@ -339,9 +339,18 @@ void HttpServer::HandleRequest(Client* client, const HttpRequest& req) {
 
 }  // namespace
 
-void RunHttpRPCServer(std::unique_ptr<TraceProcessor> preloaded_instance) {
+void RunHttpRPCServer(std::unique_ptr<TraceProcessor> preloaded_instance,
+                      std::string port_number) {
   HttpServer srv(std::move(preloaded_instance));
-  srv.Run();
+  char address[] = "[::1]:";
+
+  if (port_number.empty()) {
+    strcat(address, kBindPort);
+  } else {
+    strcat(address, port_number.c_str());
+  }
+  PERFETTO_ELOG("%s", address);
+  srv.Run(address);
 }
 
 }  // namespace trace_processor
