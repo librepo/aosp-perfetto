@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "6fe4063e_13360e33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157808
+      },
+      "writtenOn": "2020-08-20T14:54:42Z",
+      "side": 1,
+      "message": "Thanks for looking at this so quickly, Primiano!",
+      "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01efe1bb_f3207c43",
         "filename": "include/perfetto/ext/base/utils.h",
         "patchSetId": 7
@@ -60,6 +77,40 @@
         "endLine": 79,
         "endChar": 44
       },
+      "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4839ee75_e5215aa5",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157808
+      },
+      "writtenOn": "2020-08-20T14:54:42Z",
+      "side": 1,
+      "message": "Sounds like you’re looking to avoid a function call, and more particularly, a function call that may be a system call. Here’s what you can do on Apple platforms:\n\n  #if defined(PERFETTO_OS_APPLE)\n  #include \u003cmach/vm_page_size.h\u003e\n  #endif\n\n  #if defined(PERFETTO_OS_APPLE)\n    return vm_page_size;\n  #endif",
+      "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32cc9e89_c1d76313",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157808
+      },
+      "writtenOn": "2020-08-20T14:54:42Z",
+      "side": 1,
+      "message": "If you wanted this for Windows, you’d use GetSystemInfo, and then either use SYSTEM_INFO::dwPageSize or SYSTEM_INFO::dwAllocationGranularity (which is normally larger than a single page).",
       "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
