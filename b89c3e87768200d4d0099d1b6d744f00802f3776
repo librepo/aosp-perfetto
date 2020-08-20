@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26accb6d_3a0d5c89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-08-20T14:39:23Z",
+      "side": 1,
+      "message": "Still looking through the contents, but have a question on |GetSysPageSize| itself (see comment).",
+      "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01efe1bb_f3207c43",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-08-20T14:39:23Z",
+      "side": 1,
+      "message": "Is there a specific reason for this pattern, in particular the use of atomics? Are we trying to side-step any TLS machinery that the C++ compiler would insert for thread-safe initialization of the static, were it to have a ctor?\n\nHave you double-checked that there\u0027s no weird TLS inserted for this static atomic (I believe it should be trivial enough to avoid that, but worth checking in practice/godbolt).",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
