@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "7762ec06_68be54ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T18:59:56Z",
+      "side": 1,
+      "message": "nit: just\n\nFix CSS for Saved configs\n\nis fine",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "086ae6f72473cb6eca77cd96e0e6fd77f20c440a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7a1a3f_74de528c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T18:59:56Z",
+      "side": 1,
+      "message": "This isn\u0027t that clear, maybe:\n\n  Previously it was possible to click on elements on the saved\n  tab even when the tab was not active. This also happens to fix\n  the extra free space on the Power tab.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "086ae6f72473cb6eca77cd96e0e6fd77f20c440a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1c4ca7b_42a7a61d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -13,6 +59,23 @@
       "writtenOn": "2020-08-20T12:13:35Z",
       "side": 1,
       "message": "I already talked about this with eric, and he said that this should be better",
+      "revId": "086ae6f72473cb6eca77cd96e0e6fd77f20c440a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb208984_c830ba30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-20T18:59:56Z",
+      "side": 1,
+      "message": "lgtm % nits with the commit message",
       "revId": "086ae6f72473cb6eca77cd96e0e6fd77f20c440a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
