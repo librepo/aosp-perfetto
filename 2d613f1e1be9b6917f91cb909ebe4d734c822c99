@@ -22,6 +22,30 @@
       "revId": "2d613f1e1be9b6917f91cb909ebe4d734c822c99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12adddc9_d64ce6d6",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-20T12:58:54Z",
+      "side": 0,
+      "message": "Ah very good point. I added a check in tracing_service_impl (when validating the trace config) to prevent that someone accidentally starts using a buffer size fo 21 KB and that fails on older version fo Android.\nI can\u0027t see a good reason why somebody should set a buffer size !\u003d x*4 KB.",
+      "parentUuid": "163f2663_befc0e1d",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "2d613f1e1be9b6917f91cb909ebe4d734c822c99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
