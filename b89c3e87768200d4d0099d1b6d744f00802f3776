@@ -39,6 +39,30 @@
       "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c8dd909_ca78a273",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-20T14:47:11Z",
+      "side": 1,
+      "message": "\u003e Is there a specific reason for this pattern, in particular the use of atomics? Are we trying to side-step any TLS machinery that the C++ compiler would insert for thread-safe initialization of the static, were it to have a ctor?\n\nCorrect\n\n\u003e \n\u003e Have you double-checked that there\u0027s no weird TLS inserted for this static atomic (I believe it should be trivial enough to avoid that, but worth checking in practice/godbolt).\n\nYup.\nhttps://godbolt.org/z/5e8r8T vs https://godbolt.org/z/5fWKGx",
+      "parentUuid": "01efe1bb_f3207c43",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
