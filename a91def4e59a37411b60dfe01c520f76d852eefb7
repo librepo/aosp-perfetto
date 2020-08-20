@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "e0ae4265_9bbf12e3",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-20T12:27:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d123b639_ef2e0880",
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a919c811_1a1cd4fc",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 8
@@ -87,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "6c7ae40f_7d12e888",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-20T12:27:57Z",
+      "side": 1,
+      "message": "Oh yeah, you are right",
+      "parentUuid": "a919c811_1a1cd4fc",
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df3e501b_4f1843fc",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 8
@@ -98,6 +134,30 @@
       "writtenOn": "2020-08-19T16:10:23Z",
       "side": 1,
       "message": "Displaying this panel should probably be based on whether globals.boundFlows.length \u003e 0 rather than the currentSelection I think",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12aa4a4e_87dc82a0",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-20T12:27:57Z",
+      "side": 1,
+      "message": "I need sliceId in order to determine if flow is incoming or outcoming",
+      "parentUuid": "df3e501b_4f1843fc",
       "range": {
         "startLine": 24,
         "startChar": 4,
@@ -154,6 +214,30 @@
       "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2c361f_e1f0a4b0",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-20T12:27:57Z",
+      "side": 1,
+      "message": "Done\n\nIs it ok to move findUITrackId to globals?",
+      "parentUuid": "8181923e_0a08158c",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
