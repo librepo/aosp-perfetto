@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "c974ea45_e950e0f3",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f4781e_c0d9a5e8",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 36
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7e9dfac_551950e4",
         "filename": "ui/src/assets/record.scss",
         "patchSetId": 9
@@ -56,6 +80,24 @@
       "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ddaaab_6cafc2c1",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e9dfac_551950e4",
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "0e03b7b1_f69c39dd",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9bfd0d_6f7ad4a3",
+      "range": {
+        "startLine": 123,
+        "startChar": 63,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2566180_3fe048e2",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 9
@@ -102,6 +168,30 @@
       "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5e5a23c_23d64ab8",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2566180_3fe048e2",
+      "range": {
+        "startLine": 124,
+        "startChar": 54,
+        "endLine": 125,
+        "endChar": 67
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +241,54 @@
     },
     {
       "key": {
+        "uuid": "511e58d9_6aab0d60",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2826eb16_81f59f10",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c91214e1_e736f829",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "I think is better to keep like it is now, otherwise I have to cast state to something, and at that point I don\u0027t know if it\u0027s a state or a recordConfig",
+      "parentUuid": "fe1f72a5_a288fc73",
+      "range": {
+        "startLine": 56,
+        "startChar": 42,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61abdc79_dc171346",
         "filename": "ui/src/controller/permalink_controller.ts",
         "patchSetId": 9
@@ -162,6 +300,30 @@
       "writtenOn": "2020-08-20T15:42:23Z",
       "side": 1,
       "message": "Would be nice to avoid these casts.",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 75
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7875b5b9_13fd86d1",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Any suggestions?",
+      "parentUuid": "61abdc79_dc171346",
       "range": {
         "startLine": 60,
         "startChar": 33,
@@ -197,6 +359,30 @@
     },
     {
       "key": {
+        "uuid": "a6f8680a_36f222a5",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "validConfig.config will always contain a valid RecordConfig, but if you think it\u0027s better to skip I will do it",
+      "parentUuid": "8f1864e0_7f48883d",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d588ccc_6c48f256",
         "filename": "ui/src/controller/permalink_controller.ts",
         "patchSetId": 9
@@ -220,6 +406,30 @@
     },
     {
       "key": {
+        "uuid": "00c5379a_392559ae",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d588ccc_6c48f256",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "488bb464_2de4f3e5",
         "filename": "ui/src/controller/permalink_controller.ts",
         "patchSetId": 9
@@ -231,6 +441,30 @@
       "writtenOn": "2020-08-20T15:42:23Z",
       "side": 1,
       "message": "Are the objects with just the configs not valid state objects? Would be nice not to have to do this if possible.",
+      "range": {
+        "startLine": 112,
+        "startChar": 40,
+        "endLine": 112,
+        "endChar": 46
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e966ebbd_2c6109a5",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Most of the parameter in State are not optional, so no, I couldn\u0027t find a way to make it work with State, but happy to change it if you have a better idea",
+      "parentUuid": "488bb464_2de4f3e5",
       "range": {
         "startLine": 112,
         "startChar": 40,
@@ -278,6 +512,24 @@
     },
     {
       "key": {
+        "uuid": "8648d559_f7d9981e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7c7db9c_cc44dbf0",
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff5235ff_0fff09ec",
         "filename": "ui/tsconfig.json",
         "patchSetId": 9
@@ -292,6 +544,24 @@
       "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a05df31f_abd44d5a",
+        "filename": "ui/tsconfig.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-20T17:17:38Z",
+      "side": 1,
+      "message": "I really have no idea how this changed, I didn\u0027t even know that this file exist",
+      "parentUuid": "ff5235ff_0fff09ec",
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
