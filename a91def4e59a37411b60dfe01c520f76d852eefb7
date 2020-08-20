@@ -170,6 +170,30 @@
     },
     {
       "key": {
+        "uuid": "e25d6cb7_8d0dc870",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-20T12:50:22Z",
+      "side": 1,
+      "message": "Good point. Again let\u0027s do selection.kind \u003d\u003d\u003d \u0027CHROME_SLICE\u0027 then so we can explicitly update it once we support other slices.",
+      "parentUuid": "12aa4a4e_87dc82a0",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52063277_4851bb1e",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 8
@@ -238,6 +262,30 @@
       "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b9b94e_a39ca63c",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-20T12:50:22Z",
+      "side": 1,
+      "message": "I\u0027d probably rather not clutter globals with it. For now maybe add it to scroll_helper.ts, since the only time we are needing this currently is for scrolling to the track.",
+      "parentUuid": "db2c361f_e1f0a4b0",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
