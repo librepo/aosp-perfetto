@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ced70a5_614c20c9",
+        "filename": "ui/src/frontend/panel_visitor.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-20T13:19:02Z",
+      "side": 1,
+      "message": "Do we need this inheritance? Could we just use composition instead?\n\nSo PanelVisitor contains a TrackState and SliceState?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "dc3abe537e51a32426b7546eba2db9a49012ed28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
