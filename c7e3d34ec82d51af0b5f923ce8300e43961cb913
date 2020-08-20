@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07fab177_eff749e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-20T16:35:21Z",
+      "side": 1,
+      "message": "LGTM! Yeah I think the effect now works well :)",
+      "revId": "c7e3d34ec82d51af0b5f923ce8300e43961cb913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
