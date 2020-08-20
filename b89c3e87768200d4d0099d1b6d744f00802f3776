@@ -100,6 +100,24 @@
     },
     {
       "key": {
+        "uuid": "17a9b676_9b18686a",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-20T15:23:30Z",
+      "side": 1,
+      "message": "Ah thanks a lot. Done.",
+      "parentUuid": "4839ee75_e5215aa5",
+      "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32cc9e89_c1d76313",
         "filename": "include/perfetto/ext/base/utils.h",
         "patchSetId": 7
@@ -114,6 +132,24 @@
       "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f531fcfb_47d80c92",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-20T15:23:30Z",
+      "side": 1,
+      "message": "Ah thanks. I don\u0027t have any way to easily test this on windows. For now I am going to keep it as is so we can unblock the mac bug.",
+      "parentUuid": "32cc9e89_c1d76313",
+      "revId": "b89c3e87768200d4d0099d1b6d744f00802f3776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
