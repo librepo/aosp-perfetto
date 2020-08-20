@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2676e2d_213d66a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-08-20T18:08:05Z",
+      "side": 1,
+      "message": "Hi Lalit, sorry for the delay here. Here\u0027s CL 1 of a few of getting the metric descriptors plumbed to the UI. ",
+      "revId": "dba0c4bb3e9a069b9085afb473e64afe145b2cc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
