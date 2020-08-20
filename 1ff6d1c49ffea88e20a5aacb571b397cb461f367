@@ -370,6 +370,30 @@
     },
     {
       "key": {
+        "uuid": "50834b60_827e9f23",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-20T14:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7485299_bd24703e",
+      "range": {
+        "startLine": 192,
+        "startChar": 25,
+        "endLine": 192,
+        "endChar": 30
+      },
+      "revId": "1ff6d1c49ffea88e20a5aacb571b397cb461f367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "869d3f6a_256862e9",
         "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
         "patchSetId": 10
