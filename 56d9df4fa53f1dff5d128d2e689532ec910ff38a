@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16d031dc_fb5a520c",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T20:20:15Z",
+      "side": 0,
+      "message": "Why are we removing this?",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 79
+      },
+      "revId": "56d9df4fa53f1dff5d128d2e689532ec910ff38a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
