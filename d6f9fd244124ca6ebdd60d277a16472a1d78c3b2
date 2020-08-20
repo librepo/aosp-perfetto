@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c0b29df_6818a8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-20T13:07:18Z",
+      "side": 1,
+      "message": "I\u0027m happy with this (%nits)! 😊 Hector?",
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0f4781e_c0d9a5e8",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-20T13:07:18Z",
+      "side": 1,
+      "message": "nit: delete one of these (duplicate)",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 36
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e9dfac_551950e4",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-20T13:07:18Z",
+      "side": 1,
+      "message": "nit: remove the whitespace at end of line",
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a9bfd0d_6f7ad4a3",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-20T13:07:18Z",
+      "side": 1,
+      "message": "instead: \"this permalink request is for a recording config only\"",
+      "range": {
+        "startLine": 123,
+        "startChar": 63,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2566180_3fe048e2",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-20T13:07:18Z",
+      "side": 1,
+      "message": "don\u0027t need this anymore, I think. Your (modified) original comment is fine.",
+      "range": {
+        "startLine": 124,
+        "startChar": 54,
+        "endLine": 125,
+        "endChar": 67
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0da194a_ad05455f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-20T13:07:18Z",
+      "side": 1,
+      "message": "hjd@, happy to show this to everyone? 😊",
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff5235ff_0fff09ec",
+        "filename": "ui/tsconfig.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-20T13:07:18Z",
+      "side": 1,
+      "message": "how come this is necessary?",
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
