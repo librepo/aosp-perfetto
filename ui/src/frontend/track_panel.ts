@@ -24,6 +24,7 @@ import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
 import {BLANK_CHECKBOX, CHECKBOX, STAR, STAR_BORDER} from './icons';
 import {Panel, PanelSize} from './panel';
+import {PanelVisitor, TrackVisitor} from './panel_visitor';
 import {verticalScrollToTrack} from './scroll_helper';
 import {Track} from './track';
 import {trackRegistry} from './track_registry';
@@ -282,7 +283,9 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     }
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, size: PanelSize,
+      panelVisitor?: PanelVisitor) {
     ctx.save();
 
     this.highlightIfTrackSelected(ctx, size);
@@ -296,7 +299,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
     ctx.translate(TRACK_SHELL_WIDTH, 0);
 
-    this.track.render(ctx);
+    this.track.render(ctx, panelVisitor as TrackVisitor);
 
     ctx.restore();
 

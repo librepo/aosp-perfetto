@@ -13,11 +13,13 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
-import {checkerboard} from './checkerboard';
 
+import {checkerboard} from './checkerboard';
 import {globals} from './globals';
+import {TrackVisitor} from './panel_visitor';
 import {TrackButtonAttrs} from './track_panel';
 
 /**
@@ -40,7 +42,8 @@ export interface TrackCreator {
  */
 export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   constructor(protected trackState: TrackState) {}
-  protected abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
+  protected abstract renderCanvas(
+      ctx: CanvasRenderingContext2D, trackVisitor?: TrackVisitor): void;
 
   get config(): Config {
     return this.trackState.config as Config;
@@ -70,7 +73,7 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
 
   onMouseOut() {}
 
-  render(ctx: CanvasRenderingContext2D) {
+  render(ctx: CanvasRenderingContext2D, trackVisitor?: TrackVisitor) {
     globals.frontendLocalState.addVisibleTrack(this.trackState.id);
     if (this.data() === undefined) {
       const {visibleWindowTime, timeScale} = globals.frontendLocalState;
@@ -78,7 +81,7 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
       const endPx = Math.ceil(timeScale.timeToPx(visibleWindowTime.end));
       checkerboard(ctx, this.getHeight(), startPx, endPx);
     } else {
-      this.renderCanvas(ctx);
+      this.renderCanvas(ctx, trackVisitor);
     }
   }
 

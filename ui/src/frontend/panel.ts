@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {PanelVisitor} from './panel_visitor';
 
 export interface PanelSize {
   width: number;
@@ -22,7 +23,7 @@ export interface PanelSize {
 export abstract class Panel<Attrs = {}> implements m.ClassComponent<Attrs> {
   abstract renderCanvas(
       ctx: CanvasRenderingContext2D, size: PanelSize,
-      vnode: PanelVNode<Attrs>): void;
+      panelVisitor?: PanelVisitor, vnode?: PanelVNode<Attrs>): void;
   abstract view(vnode: m.CVnode<Attrs>): m.Children|null|void;
 }
 
