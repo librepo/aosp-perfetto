@@ -38,7 +38,8 @@ def main():
   if args.address is None and args.file is None:
     raise Exception("You must specify an address or a file path to trace")
   elif args.address is None:
-    tp = TraceProcessor(file_path=args.file, bin_path=args.binary)
+    tp = TraceProcessor(
+        file_path=args.file, bin_path=args.binary, unique_port=True)
   elif args.file is None:
     tp = TraceProcessor(addr=args.address)
   else:
@@ -50,18 +51,18 @@ def main():
   for row in res_it:
     print(row.name)
 
-  # Convert QueryResultIterator into a pandas dataframe + iterate. This yields
-  # the same results as the function above.
-  try:
-    res_df = tp.query('select * from slice limit 10').as_pandas()
-    for index, row in res_df.iterrows():
-      print(row['name'])
-  except Exception:
-    pass
+  # # Convert QueryResultIterator into a pandas dataframe + iterate. This yields
+  # # the same results as the function above.
+  # try:
+  #   res_df = tp.query('select * from slice limit 10').as_pandas()
+  #   for index, row in res_df.iterrows():
+  #     print(row['name'])
+  # except Exception:
+  #   pass
 
-  # Call another function on the loaded trace
-  am_metrics = tp.metric(['android_mem'])
-  tp.close()
+  # # Call another function on the loaded trace
+  # am_metrics = tp.metric(['android_mem'])
+  # tp.close()
 
 
 if __name__ == "__main__":
