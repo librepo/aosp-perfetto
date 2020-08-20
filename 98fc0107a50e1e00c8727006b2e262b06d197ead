@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24bea4cc_a22cb1dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T15:41:15Z",
+      "side": 1,
+      "message": "Overall lg - just some comments below.",
+      "revId": "98fc0107a50e1e00c8727006b2e262b06d197ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f253279_bc95383e",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T15:41:15Z",
+      "side": 1,
+      "message": "If the port bind fails for some reason, I think this will loop infintely right? We should add a check in the while True loop to see if the process is still alive and, if not, throw an exception saying the random port allocation failed and asking the user to file a bug.\n\nThis will allow us to see how common this issue is so we can figure out if we need a better solution.",
+      "range": {
+        "startLine": 24,
+        "startChar": 49,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "98fc0107a50e1e00c8727006b2e262b06d197ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c56c996_0fe5322e",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T15:41:15Z",
+      "side": 1,
+      "message": "nit: I\u0027d remove this entirely and replace with just the default port of 9091.",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "98fc0107a50e1e00c8727006b2e262b06d197ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2dca4b_2a8c86d0",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T15:41:15Z",
+      "side": 1,
+      "message": "nit: port_number.empty()",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 34
+      },
+      "revId": "98fc0107a50e1e00c8727006b2e262b06d197ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b663c08_773c7c8c",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T15:41:15Z",
+      "side": 1,
+      "message": "nit: the concatenation should be stored in a variable because the standard is pretty vague about lifetime of variables computed as a parameter. I think theoretically, the destructor of the concatenated string could be called straight away meaning your c_str() call would be undefined behaviour.",
+      "range": {
+        "startLine": 349,
+        "startChar": 12,
+        "endLine": 349,
+        "endChar": 36
+      },
+      "revId": "98fc0107a50e1e00c8727006b2e262b06d197ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6010da01_2d592e70",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T15:41:15Z",
+      "side": 1,
+      "message": "nit: I\u0027d always compute the address from the ip address + port number here just for consistency.",
+      "range": {
+        "startLine": 348,
+        "startChar": 10,
+        "endLine": 349,
+        "endChar": 46
+      },
+      "revId": "98fc0107a50e1e00c8727006b2e262b06d197ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
