@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aad406b_e22f6f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T20:17:10Z",
+      "side": 1,
+      "message": "Few more nits but almost there.",
+      "revId": "5b5c59059779e6b87c4286ed2829bebba999844c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc495305_15dab564",
+        "filename": "src/trace_processor/python/trace_processor/shell.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T20:17:10Z",
+      "side": 1,
+      "message": "Do you really need this? When would this happen in practice?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "5b5c59059779e6b87c4286ed2829bebba999844c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5054323e_8b51a123",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T20:17:10Z",
+      "side": 1,
+      "message": "nit: local variables should be underscore case - just bind_addr.",
+      "range": {
+        "startLine": 129,
+        "startChar": 33,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "5b5c59059779e6b87c4286ed2829bebba999844c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e32e7d_79e71b94",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T20:17:10Z",
+      "side": 1,
+      "message": "nit: PORT",
+      "range": {
+        "startLine": 806,
+        "startChar": 13,
+        "endLine": 806,
+        "endChar": 18
+      },
+      "revId": "5b5c59059779e6b87c4286ed2829bebba999844c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131e44fd_2babd154",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T20:17:10Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this down to the bottom to match the LongOptions enum",
+      "range": {
+        "startLine": 844,
+        "startChar": 43,
+        "endLine": 845,
+        "endChar": 63
+      },
+      "revId": "5b5c59059779e6b87c4286ed2829bebba999844c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
