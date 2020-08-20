@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75508262_04fcd1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-20T16:50:17Z",
+      "side": 1,
+      "message": "Changed the error to an assertion to be a clear.",
+      "revId": "d05d7a9ce6bf2e3a84efd704c5fdd1b8813905f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
