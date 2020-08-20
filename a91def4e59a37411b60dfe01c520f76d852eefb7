@@ -107,6 +107,29 @@
       "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52063277_4851bb1e",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-20T10:25:56Z",
+      "side": 1,
+      "message": "Did we figure out why when we make this selection with a trackId and we than press \u0027f\u0027 it doesn\u0027t expand the TrackGroup? And is that the behaviour we want?\n\nJust checked and it is because in FindCurrentSelection() we call horizontalScrollAndZoomToRange(), because the current slice is a CHROME_SLICE. This seems different than how we deal with jump to slice in the SQL results, but I guess this is a different issue and not a bug in our selection. Perhaps we should change it in a follow up? +taylori@ +hjd@ what would you expect the behaviour to be here when you press \u0027f\u0027? Should the TrackGroup be expanded?\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/frontend/keyboard_event_handler.ts;l\u003d106;drc\u003dc538e242e38a874dbfbf1f1a30484ae3104acea9",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "a91def4e59a37411b60dfe01c520f76d852eefb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
