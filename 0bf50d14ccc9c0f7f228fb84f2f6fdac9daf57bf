@@ -16,6 +16,92 @@
       "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f685323_d7db7feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-21T14:38:49Z",
+      "side": 1,
+      "message": "Super cool. really thanks so much for all this.\nI have only few minor comments but other than that LGTM.",
+      "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89072361_828eee02",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-21T14:38:49Z",
+      "side": 1,
+      "message": "very minor nit: this is a bit more legible if you do:\nif (!weak_this)\n  return;\n...\n\n(it reduces one indentation block and avoids in future that somebody accidentally messes this up)",
+      "range": {
+        "startLine": 331,
+        "startChar": 8,
+        "endLine": 332,
+        "endChar": 13
+      },
+      "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "498a73f8_6f154e21",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-21T14:38:49Z",
+      "side": 1,
+      "message": "if I am reasing this correctly until this point you would expect no calls to CommitData, and the one below should happen onlyafter the final call to FlushPending.... right?\n\nIf this is the case I think you can express this as:\n\nEXPECT_CALL(mock_producer_endpoint_, CommitData(_, _)).Times(0)\ntask_runner_-\u003eRunUntilIdle();\nASSERT_TRUE(Mock::VerifyAndClearExpectationsmock_producer_endpoint_));\n\n...",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00cb11a_8b57437b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-21T14:38:49Z",
+      "side": 1,
+      "message": "discussed offline. This shouldn\u0027t be necessary here because the service issues a flush just before stopping.\nThe real problem is that, few line belows, we have this:\n\n```\nvoid TracingMuxerImpl::ProducerImpl::Flush(FlushRequestID flush_id,\n                                           const DataSourceInstanceID*,\n                                           size_t) {\n  // Flush is not plumbed for now, we just ack straight away.\n  PERFETTO_DCHECK_THREAD(thread_checker_);\n  service_-\u003eNotifyFlushComplete(flush_id);\n}\n\n```\n\nCould we move this code under flush? That should be the right place for doing this",
+      "range": {
+        "startLine": 727,
+        "startChar": 3,
+        "endLine": 730,
+        "endChar": 43
+      },
+      "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
