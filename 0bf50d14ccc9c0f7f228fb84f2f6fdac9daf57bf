@@ -102,6 +102,30 @@
       "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690fc236_5354da80",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-21T14:43:42Z",
+      "side": 1,
+      "message": "I think something like:\n```\nvoid TracingMuxerImpl::ProducerImpl::Flush(FlushRequestID flush_id,\n                                           const DataSourceInstanceID*,\n                                           size_t) {\n  // Flush is not plumbed for now, we just ack straight away.\n  PERFETTO_DCHECK_THREAD(thread_checker_);\n  // Flush any commits that might have been batched by SharedMemoryArbiter.\n  service_-\u003eMaybeSharedMemoryArbiter()-\u003eFlushPendingCommitDataRequests(\n      [flush_id] {\n        service_-\u003eNotifyFlushComplete(flush_id);\n  });\n}\n```\n\n% the fact that you need some weak pointer in case the object is destroyed in the meantime.",
+      "parentUuid": "a00cb11a_8b57437b",
+      "range": {
+        "startLine": 727,
+        "startChar": 3,
+        "endLine": 730,
+        "endChar": 43
+      },
+      "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
