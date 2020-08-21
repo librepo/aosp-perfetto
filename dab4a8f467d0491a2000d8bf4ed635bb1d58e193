@@ -158,6 +158,30 @@
       "revId": "dab4a8f467d0491a2000d8bf4ed635bb1d58e193",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cadc3b33_7d39e504",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-21T10:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae7da41_ce92aabc",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "dab4a8f467d0491a2000d8bf4ed635bb1d58e193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
