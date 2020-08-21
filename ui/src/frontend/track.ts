@@ -13,10 +13,11 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
-import {checkerboard} from './checkerboard';
 
+import {checkerboard} from './checkerboard';
 import {globals} from './globals';
 import {TrackButtonAttrs} from './track_panel';
 

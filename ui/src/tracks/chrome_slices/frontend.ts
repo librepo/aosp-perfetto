@@ -18,6 +18,7 @@ import {TrackState} from '../../common/state';
 import {toNs} from '../../common/time';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
+import {SliceTrack} from '../../frontend/slice_track';
 import {Track} from '../../frontend/track';
 import {trackRegistry} from '../../frontend/track_registry';
 
@@ -38,7 +39,7 @@ function hash(s: string): number {
   return hash & 0xff;
 }
 
-export class ChromeSliceTrack extends Track<Config, Data> {
+export class ChromeSliceTrack extends SliceTrack<Config, Data> {
   static readonly kind: string = SLICE_TRACK_KIND;
   static create(trackState: TrackState): Track {
     return new ChromeSliceTrack(trackState);
@@ -103,9 +104,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       const isSelected = currentSelection &&
           currentSelection.kind === 'CHROME_SLICE' &&
           currentSelection.id !== undefined && currentSelection.id === sliceId;
-
-      const rectXStart = Math.max(timeScale.timeToPx(tStart), 0);
-      let rectXEnd = Math.min(timeScale.timeToPx(tEnd), pxEnd);
+      const rectXStart = Math.max(this.getSliceX(tStart), 0);
+      let rectXEnd = Math.min(this.getSliceX(tEnd), pxEnd);
       let rectWidth = rectXEnd - rectXStart;
 
       // All slices should be at least 1px.
@@ -113,9 +113,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
         rectWidth = 1;
         rectXEnd = rectXStart + 1;
       }
-      const rectYStart = TRACK_PADDING + depth * SLICE_HEIGHT;
-      const name = title.replace(/( )?\d+/g, '');
-      const hue = hash(name);
+      const rectYStart = this.getSliceYOffset(depth);
+      const hue = this.getSliceColorHue(title);
       const saturation = isSelected ? 80 : 50;
       const hovered = titleId === this.hoveredTitleId;
       const color = `hsl(${hue}, ${saturation}%, ${hovered ? 30 : 65}%)`;
@@ -232,6 +231,18 @@ export class ChromeSliceTrack extends Track<Config, Data> {
 
   getHeight() {
     return SLICE_HEIGHT * (this.config.maxDepth + 1) + 2 * TRACK_PADDING;
+  }
+
+  getSliceYOffset(depth: number): number {
+    return TRACK_PADDING + depth * SLICE_HEIGHT;
+  }
+
+  getSliceHeight(): number {
+    return SLICE_HEIGHT;
+  }
+
+  getSliceColorHue(sliceName: string): number {
+    return hash(sliceName.replace(/( )?\d+/g, ''));
   }
 }
 

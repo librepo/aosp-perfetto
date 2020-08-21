@@ -255,8 +255,8 @@ interface TrackPanelAttrs {
 }
 
 export class TrackPanel extends Panel<TrackPanelAttrs> {
-  private track: Track;
-  private trackState: TrackState;
+  track: Track;
+  trackState: TrackState;
   constructor(vnode: m.CVnode<TrackPanelAttrs>) {
     super();
     this.trackState = globals.state.tracks[vnode.attrs.id];
