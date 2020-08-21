@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f65ac4c_5479c0e1",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-21T12:22:33Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t mean change name of the parameter to --port. I meant add a PORT variable here so it looks like:\n--http-port PORT\nSo it\u0027s clear that this parameter takes an argument (and matches with the other parameters)",
+      "range": {
+        "startLine": 806,
+        "startChar": 3,
+        "endLine": 806,
+        "endChar": 7
+      },
+      "revId": "fb843556d34d19186a94e160e6759ed3398229cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
