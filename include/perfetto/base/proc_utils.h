@@ -35,9 +35,16 @@ namespace perfetto {
 namespace base {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA)
-using PlatformProcessId = zx_handle_t;
+using PlatformProcessId = zx_koid_t;
 inline PlatformProcessId GetProcessId() {
-  return zx_process_self();
+  zx_info_handle_basic_t basic;
+  zx_status_t status =
+      zx_object_get_info(zx_process_self(), ZX_INFO_HANDLE_BASIC, &basic,
+                         sizeof(basic), nullptr, nullptr);
+  if (status != ZX_OK) {
+    return ZX_KOID_INVALID;
+  }
+  return basic.koid;
 }
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 using PlatformProcessId = uint64_t;
