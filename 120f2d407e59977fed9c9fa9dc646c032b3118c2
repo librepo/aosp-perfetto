@@ -16,6 +16,40 @@
       "revId": "120f2d407e59977fed9c9fa9dc646c032b3118c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "103ca265_765f543e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-21T09:28:51Z",
+      "side": 1,
+      "message": "1 comment then LGTM!",
+      "revId": "120f2d407e59977fed9c9fa9dc646c032b3118c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b59497d_34bf4bad",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-21T09:28:51Z",
+      "side": 1,
+      "message": "We still need to translateState here and below (or add translateState to thread_aggregation_controller.ts)",
+      "revId": "120f2d407e59977fed9c9fa9dc646c032b3118c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
