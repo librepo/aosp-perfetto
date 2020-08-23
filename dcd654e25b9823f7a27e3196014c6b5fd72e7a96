@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f7298ff_f8c9f5c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1751981
+      },
+      "writtenOn": "2020-08-23T20:19:19Z",
+      "side": 1,
+      "message": "Jim, I\u0027d like it if you might review this link... ",
+      "revId": "dcd654e25b9823f7a27e3196014c6b5fd72e7a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
