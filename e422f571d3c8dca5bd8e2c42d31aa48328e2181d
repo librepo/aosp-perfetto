@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e76f2af9_cffe0e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-24T16:16:23Z",
+      "side": 1,
+      "message": "Ready to be merge :)",
+      "revId": "e422f571d3c8dca5bd8e2c42d31aa48328e2181d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
