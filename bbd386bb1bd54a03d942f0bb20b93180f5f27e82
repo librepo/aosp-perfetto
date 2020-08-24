@@ -16,6 +16,57 @@
       "revId": "bbd386bb1bd54a03d942f0bb20b93180f5f27e82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0daacd4_45df6821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-24T15:46:39Z",
+      "side": 1,
+      "message": "LGTM after nit!",
+      "revId": "bbd386bb1bd54a03d942f0bb20b93180f5f27e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4df02ba7_cefc3544",
+        "filename": "ui/src/common/thread_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-24T15:46:39Z",
+      "side": 1,
+      "message": "maybe set ioWait to undefined by default so we don\u0027t have to always pass something",
+      "revId": "bbd386bb1bd54a03d942f0bb20b93180f5f27e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41129604_857509ef",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-24T15:46:39Z",
+      "side": 1,
+      "message": "See prev comment, it would be nicer to just not pass the undefined.",
+      "revId": "bbd386bb1bd54a03d942f0bb20b93180f5f27e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
