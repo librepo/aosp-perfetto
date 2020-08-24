@@ -35,6 +35,14 @@ export interface TrackCreator {
   create(TrackState: TrackState): Track;
 }
 
+export interface SliceRect {
+  left: number;
+  width: number;
+  top: number;
+  height: number;
+  visible: boolean;
+}
+
 /**
  * The abstract class that needs to be implemented by all tracks.
  */
@@ -115,5 +123,10 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
     if (text2 !== undefined) {
       ctx.fillText(text2, xPos + 8, this.getHeight() / 2 + 6);
     }
+  }
+
+  getSliceRect(_tStart: number, _tEnd: number, _depth: number): SliceRect
+      |undefined {
+    return undefined;
   }
 }

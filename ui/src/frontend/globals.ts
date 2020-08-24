@@ -49,10 +49,14 @@ export interface SliceDetails {
 }
 
 export interface FlowPoint {
+  trackId: number;
+
   sliceName: string;
   sliceId: number;
-  trackId: number;
-  ts: number;
+  sliceTs: number;
+  sliceDur: number;
+
+  depth: number;
 }
 
 export interface Flow {
@@ -230,8 +234,8 @@ class Globals {
     return assertExists(this._boundFlows);
   }
 
-  set boundFlows(click: Flow[]) {
-    this._boundFlows = assertExists(click);
+  set boundFlows(boundFlows: Flow[]) {
+    this._boundFlows = assertExists(boundFlows);
   }
 
   get counterDetails() {
@@ -365,6 +369,14 @@ class Globals {
   shutdown() {
     this._controllerWorker!.terminate();
     this._rafScheduler!.shutdown();
+  }
+
+  findUiTrackId(traceTrackId: number) {
+    for (const [uiTrackId, trackState] of Object.entries(this.state.tracks)) {
+      const config = trackState.config as {trackId: number};
+      if (config.trackId === traceTrackId) return uiTrackId;
+    }
+    return null;
   }
 }
 

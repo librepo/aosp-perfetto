@@ -22,7 +22,7 @@ export interface PanelSize {
 export abstract class Panel<Attrs = {}> implements m.ClassComponent<Attrs> {
   abstract renderCanvas(
       ctx: CanvasRenderingContext2D, size: PanelSize,
-      vnode: PanelVNode<Attrs>): void;
+      vnode?: PanelVNode<Attrs>): void;
   abstract view(vnode: m.CVnode<Attrs>): m.Children|null|void;
 }
 

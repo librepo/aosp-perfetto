@@ -18,6 +18,7 @@ import {TimestampedAreaSelection} from 'src/common/state';
 import {assertExists, assertTrue} from '../base/logging';
 
 import {TOPBAR_HEIGHT, TRACK_SHELL_WIDTH} from './css_constants';
+import {FlowEventsRenderer} from './flow_events_renderer';
 import {globals} from './globals';
 import {isPanelVNode, Panel, PanelSize, PanelVNode} from './panel';
 import {
@@ -68,6 +69,9 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     panelsOnCanvas: 0,
     renderStats: new RunningStatistics(10),
   };
+  // todo(andrewbb): I'm not sure that this is the best place for this
+  // but PanelContainer is the only object where we know Y-offsets
+  private flowEventsRenderer: FlowEventsRenderer = new FlowEventsRenderer();
 
   // Attrs received in the most recent mithril redraw. We receive a new vnode
   // with new attrs on every redraw, and we cache it here so that resize
@@ -330,17 +334,11 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     const panels = assertExists(this.attrs).panels;
     assertTrue(panels.length === this.panelPositions.length);
     let totalOnCanvas = 0;
+    this.flowEventsRenderer.setCanvasBoundaries(0, this.canvasHeight);
     for (let i = 0; i < panels.length; i++) {
       const panel = panels[i];
       const panelHeight = this.panelPositions[i].height;
       const yStartOnCanvas = panelYStart - canvasYStart;
-
-      if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
-        panelYStart += panelHeight;
-        continue;
-      }
-
-      totalOnCanvas++;
 
       if (!isPanelVNode(panel)) {
         throw new Error('Vnode passed to panel container is not a panel');
@@ -348,6 +346,17 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
 
       // TODO(hjd): This cast should be unnecessary given the type guard above.
       const p = panel as PanelVNode<{}>;
+      this.flowEventsRenderer.registerPanel(
+          p,
+          yStartOnCanvas,
+      );
+
+      if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
+        panelYStart += panelHeight;
+        continue;
+      }
+
+      totalOnCanvas++;
 
       this.ctx.save();
       this.ctx.translate(0, yStartOnCanvas);
@@ -366,6 +375,7 @@ export class PanelContainer implements m.ClassComponent<Attrs> {
     this.drawTopLayerOnCanvas();
     const redrawDur = debugNow() - redrawStart;
     this.updatePerfStats(redrawDur, panels.length, totalOnCanvas);
+    this.flowEventsRenderer.render(this.ctx);
   }
 
   // The panels each draw on the canvas but some details need to be drawn across
