@@ -133,6 +133,24 @@
       "revId": "4c688c45cb339ad25cd34614d04399f2099ce927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12693e1f_8e83e9d3",
+        "filename": "ui/src/frontend/track_visitor.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T16:34:29Z",
+      "side": 1,
+      "message": "Ack no longer needed.",
+      "parentUuid": "b24264c7_b3b8f7d6",
+      "revId": "4c688c45cb339ad25cd34614d04399f2099ce927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

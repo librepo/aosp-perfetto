@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "910f113f_04f6e70f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T16:34:29Z",
+      "side": 1,
+      "message": "I think this is looking pretty good. Haven\u0027t played with it yet will probably get to look at it in the UI tomorrow.",
+      "revId": "7dbd59ea4872ef01e108c93cc0143ba3e394310e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d83734b2_7c317990",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T16:34:29Z",
+      "side": 1,
+      "message": "I think this works pretty well to make the lifetime obvious and not have to worry about clearing the state inside FlowEventsRenderer(), but we need something to make this type has a name that makes people think they shouldn\u0027t keep it around.\n\nI would suggest a name changes perhaps like:\n\nFlowEventsRenderer -\u003e FlowEventsRendererBuilder() (builder helps to let the user know they should create a new one each time).\n\nOr perhaps FlowEventsRenderer remains but this line becomes a FlowEventsRendererArgs object and then you pass it to a flow_events_renderer.render(flow_renderer_args); (this makes it obvious that the args are computed for each redraw and you could keep the renderer around if needed.",
+      "range": {
+        "startLine": 334,
+        "startChar": 35,
+        "endLine": 334,
+        "endChar": 53
+      },
+      "revId": "7dbd59ea4872ef01e108c93cc0143ba3e394310e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

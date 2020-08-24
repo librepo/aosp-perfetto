@@ -22,6 +22,30 @@
       "revId": "dc3abe537e51a32426b7546eba2db9a49012ed28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663db24b_4219a238",
+        "filename": "ui/src/frontend/panel_visitor.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T16:34:29Z",
+      "side": 1,
+      "message": "Ack no longer needed.",
+      "parentUuid": "9ced70a5_614c20c9",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "dc3abe537e51a32426b7546eba2db9a49012ed28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
