@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "88a0f1b0_daf3970d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-24T13:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89072361_828eee02",
+      "range": {
+        "startLine": 331,
+        "startChar": 8,
+        "endLine": 332,
+        "endChar": 13
+      },
+      "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "498a73f8_6f154e21",
         "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
         "patchSetId": 29
@@ -79,6 +103,30 @@
       "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "508333de_3e775af9",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-24T13:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498a73f8_6f154e21",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 31
+      },
+      "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -126,6 +174,30 @@
       "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dcd4c2d_de67119f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-24T13:14:28Z",
+      "side": 1,
+      "message": "As per further offline discussion, TracingMuxerImpl::ProducerImpl::Flush is only called during a timed tracing session stop (start of code path here: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d957?q\u003dTracingServiceImpl::ProducerEndpointImpl::MaybeSharedMemoryArbiter)",
+      "parentUuid": "690fc236_5354da80",
+      "range": {
+        "startLine": 727,
+        "startChar": 3,
+        "endLine": 730,
+        "endChar": 43
+      },
+      "revId": "0bf50d14ccc9c0f7f228fb84f2f6fdac9daf57bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

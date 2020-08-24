@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd59fe28_5cf4a2f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-24T13:14:28Z",
+      "side": 1,
+      "message": "Thanks for reviewing, Primiano! I\u0027ve addressed your comments.",
+      "revId": "237557f6e1fcf5c5c7ddd595658153b97d948ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
