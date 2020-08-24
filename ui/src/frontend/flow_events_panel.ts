@@ -32,13 +32,10 @@ export class FlowEventsPanel extends Panel {
         globals.boundFlows.filter(flow => flow.begin.sliceId === selection.id);
 
     const flowClickHandler = (sliceId: number, trackId: number) => {
-      const uiTrackId = findUiTrackId(trackId);
-      if (uiTrackId) {
-        globals.makeSelection(
-            Actions.selectChromeSlice(
-                {id: sliceId, trackId: uiTrackId, table: 'slice'}),
-            'bound_flows');
-      }
+      globals.makeSelection(
+          Actions.selectChromeSlice(
+              {id: sliceId, trackId: findUiTrackId(trackId)!, table: 'slice'}),
+          'bound_flows');
     };
     const incomingFlowsTable: m.Vnode[] = [
       m('.details-panel-heading', m('h2', `Incoming flow events`)),
