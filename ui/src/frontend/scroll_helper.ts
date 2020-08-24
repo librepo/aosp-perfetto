@@ -107,3 +107,14 @@ export function scrollToTrackAndTs(
   }
   horizontalScrollToTs(ts);
 }
+
+/**
+ * Get UI track id by trace processor track id
+ */
+export function findUiTrackId(traceTrackId: number) {
+  for (const [uiTrackId, trackState] of Object.entries(globals.state.tracks)) {
+    const config = trackState.config as {trackId: number};
+    if (config.trackId === traceTrackId) return uiTrackId;
+  }
+  return null;
+}
