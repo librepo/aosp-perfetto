@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67a3f0ed_53716824",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:34:02Z",
+      "side": 1,
+      "message": "Should we just pass the dur here? Then the track can do whatever with dur (such as adding it to ts).",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 53
+      },
+      "revId": "6805df04597c87fe83330a8cfdd5924bb4ddced0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b15f003_64d22969",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:34:02Z",
+      "side": 1,
+      "message": "These hue values don\u0027t seem to be used. Perhaps vestigial? Should we remove?",
+      "range": {
+        "startLine": 107,
+        "startChar": 49,
+        "endLine": 107,
+        "endChar": 55
+      },
+      "revId": "6805df04597c87fe83330a8cfdd5924bb4ddced0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3d2be1_690f4e4a",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:34:02Z",
+      "side": 1,
+      "message": "Should we delete all state? Probably safe, but it seems like these variables have confusing life spans. they are in essence just temporary variables that live longer because the flow_events_renderer gets reused but needs new state to be built each time.\n\nShould flow_events_renderer instead be constructed each iteration of the canvas redraw to prevent the risk of leaky state?\n\n(I wrote this before the builder comment I think something like that or something like creating a class that takes the data we build up by iterating makes sense).",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 33
+      },
+      "revId": "6805df04597c87fe83330a8cfdd5924bb4ddced0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f92fcda_96738033",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:34:02Z",
+      "side": 1,
+      "message": "I believe we wanted to move this to scroll_helper.ts right?",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 3
+      },
+      "revId": "6805df04597c87fe83330a8cfdd5924bb4ddced0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8540ff_f4628f5d",
+        "filename": "ui/src/frontend/panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:34:02Z",
+      "side": 1,
+      "message": "Why does this have to be nullable now?",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "6805df04597c87fe83330a8cfdd5924bb4ddced0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d664819_a218b77c",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:34:02Z",
+      "side": 1,
+      "message": "If we made a builder type interface.\n\nWe could do something like:\n\n```\nFlowEventsRendererBuilder flowEvents;\nfor (p in panels) {\n  p.registerPanel(p, yStartOnCanvas);\n}\nflowEvents.Render(0, this.canvasHeight);\n```\n\nAnd nothing would change to much in flow_events_renderer.ts except that we wouldn\u0027t keep it alive so we wouldn\u0027t need to worry about clearing state and the like.",
+      "revId": "6805df04597c87fe83330a8cfdd5924bb4ddced0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de51789f_795033cb",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:34:02Z",
+      "side": 1,
+      "message": "Add a function comment here, what this should do, and what should be provided to it. And how this will only work for slice tracks and not counters and others and they should just leave it as returning undefined.",
+      "revId": "6805df04597c87fe83330a8cfdd5924bb4ddced0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
