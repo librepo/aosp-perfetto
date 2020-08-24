@@ -16,6 +16,24 @@
       "revId": "0b2e2ae06fda712e52371514333b55449dff3ce4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c249cb_00f2b5ca",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-24T14:18:16Z",
+      "side": 0,
+      "message": "Fixed",
+      "parentUuid": "1a91e679_a18d8812",
+      "revId": "0b2e2ae06fda712e52371514333b55449dff3ce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
