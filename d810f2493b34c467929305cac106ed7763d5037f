@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41446841_e70a6614",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:53:29Z",
+      "side": 1,
+      "message": "I\u0027m not picky so fine to leave it, just a thought should we back port the different flow query from the next CL? The one that gets dur and depth.",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "d810f2493b34c467929305cac106ed7763d5037f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed1b8db_667e3dc9",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-24T13:53:29Z",
+      "side": 1,
+      "message": "Lets expand this comment to better explain why this function needs to exist.\n\nSomething like:\n```\nReturns the UI track Id that is associated with the given |traceTrackId| in the trace_processor. Due to concepts like Async tracks and TrackGroups this is not always a one to one mapping.\n```",
+      "revId": "d810f2493b34c467929305cac106ed7763d5037f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
