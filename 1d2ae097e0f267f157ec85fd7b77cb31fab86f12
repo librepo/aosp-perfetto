@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d08cc0d_f23bff30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-25T06:24:27Z",
+      "side": 1,
+      "message": "Hi Hector, could you help me verify the UI? perfetto doesn\u0027t quite build on my Macbook recently, and I don\u0027t have a local workstation to verify the UI...not sure my PS\u0027ed image can show up properly.\n\nFYI: If you\u0027re interested to actually take a trace with GPU Memory totals, then you can flash rvc-qpr-dev with build later than 6786766 on Pixel 4, 4XL or 4a. Or you can flash rvc qpr1 release: RQ1A.200825.001 or later.\n\nMany thanks!",
+      "revId": "1d2ae097e0f267f157ec85fd7b77cb31fab86f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
