@@ -325,9 +325,14 @@ See the Python API section of
 [Trace Processor (SQL)](/docs/analysis/trace-processor.md) to get
 more details on all available functions.
 
+#### Setup
+```
+$ pip install trace-processor
+```
+
 #### Query
 ```python
-from trace_processor.api import TraceProcessor
+from perfetto.trace_processor import TraceProcessor
 tp = TraceProcessor(file_path='trace.pftrace')
 
 qr_it = tp.query('SELECT name FROM slice')
@@ -345,7 +350,7 @@ query
 ```
 #### Query as Pandas DataFrame
 ```python
-from trace_processor.api import TraceProcessor
+from perfetto.trace_processor import TraceProcessor
 tp = TraceProcessor(file_path='trace.pftrace')
 
 qr_it = tp.query('SELECT ts, name FROM slice')
@@ -365,7 +370,7 @@ ts                   name
 ```
 #### Metric
 ```python
-from trace_processor.api import TraceProcessor
+from perfetto.trace_processor import TraceProcessor
 tp = TraceProcessor(file_path='trace.pftrace')
 
 cpu_metrics = tp.metric(['android_cpu'])
