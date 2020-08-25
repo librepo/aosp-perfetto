@@ -16,6 +16,24 @@
       "revId": "1d2ae097e0f267f157ec85fd7b77cb31fab86f12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66cb11a0_441ee819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-25T21:11:21Z",
+      "side": 1,
+      "message": "Hey thanks for this CL, this will be awesome! :)\n\nI think it doesn\u0027t quite work at the moment: (see https://screenshot.googleplex.com/3GqwmnmeDZpHrn4) I think you need to explicitly add the new image path in ui/BUILD.gn: https://source.corp.google.com/android/external/perfetto/ui/BUILD.gn;l\u003d386?q\u003dui%2FBUILD.gn\u0026sq\u003dpackage:android%20f:external%2Fperfetto\n\nOnce I did this it seemed to work :)",
+      "parentUuid": "2d08cc0d_f23bff30",
+      "revId": "1d2ae097e0f267f157ec85fd7b77cb31fab86f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
