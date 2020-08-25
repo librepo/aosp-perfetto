@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a96181c_72caaf42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-25T19:08:58Z",
+      "side": 1,
+      "message": "Couple of comments over overall looks good.",
+      "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e74f6c_a3b519da",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-25T19:08:58Z",
+      "side": 1,
+      "message": "Ideally we\u0027d call this perfetto instead of trace-processor I think for consistency with the package naming. I\u0027d double check with Hector as well though.",
+      "range": {
+        "startLine": 433,
+        "startChar": 12,
+        "endLine": 433,
+        "endChar": 27
+      },
+      "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d9622a_b125a9f9",
+        "filename": "src/trace_processor/python/setup.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-25T19:08:58Z",
+      "side": 1,
+      "message": "I don\u0027t think the sha1 is necessary to include in the package.",
+      "range": {
+        "startLine": 11,
+        "startChar": 51,
+        "endLine": 11,
+        "endChar": 77
+      },
+      "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
