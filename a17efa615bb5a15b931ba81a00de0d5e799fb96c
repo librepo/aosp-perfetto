@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a99264bd_2cd2ceb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-25T13:06:07Z",
+      "side": 1,
+      "message": "Hey! Is this a good approach for opaque HeapprofdHeapInfo? I will sort out the naming (i.e. not calling things heapprofd_) in a follow up.",
+      "revId": "a17efa615bb5a15b931ba81a00de0d5e799fb96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
