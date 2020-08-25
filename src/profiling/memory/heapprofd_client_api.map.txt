@@ -2,7 +2,9 @@
   global:
     heapprofd_init_session;
     heapprofd_report_free;
-    heapprofd_register_heap;
+    heapprofd_heapinfo_create;
+    heapprofd_heapinfo_set_callback;
+    heapprofd_heap_register;
     heapprofd_report_allocation;
   local:
     *;
