@@ -127,6 +127,9 @@ class TracingMuxerImpl : public TracingMuxer {
   void GetTraceStats(TracingSessionGlobalID,
                      TracingSession::GetTraceStatsCallback);
 
+  // Sets the batching period to |batch_commits_duration_ms| on all backends.
+  void SetBatchCommitsDurationForTesting(uint32_t batch_commits_duration_ms);
+
  private:
   // For each TracingBackend we create and register one ProducerImpl instance.
   // This talks to the producer-side of the service, gets start/stop requests
