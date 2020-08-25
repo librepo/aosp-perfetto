@@ -16,6 +16,29 @@
       "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac78aa4_1d4a57b3",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-25T13:37:37Z",
+      "side": 1,
+      "message": "Are these truely different each render? Should they just be part of the constructor of the args (new FlowEventsRendererArgs(0, this.canvasHeight))?",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 72,
+        "endChar": 76
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
