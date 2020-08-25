@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad55305a_484e3255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-25T17:48:17Z",
+      "side": 1,
+      "message": "Hi all, just an fyi that I\u0027ve added an integration test as well. While the unit tests catch changes to the chunk flags and state during batching and local patching, they do not test whether the chunk contents has been patched correctly. The integration test covers this. PTAL, thanks!\n\nSami \u0026 Eric: I haven\u0027t made any changes to the code you already reviewed.",
+      "revId": "2041c668f985b47bc6fa2419b2d67a1af0d98e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
