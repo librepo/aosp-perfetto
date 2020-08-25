@@ -39,6 +39,30 @@
       "revId": "7dbd59ea4872ef01e108c93cc0143ba3e394310e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04bddcea_97b171aa",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-25T12:15:29Z",
+      "side": 1,
+      "message": "Agree, makes sense. Added FlowEventsRendererArgs",
+      "parentUuid": "d83734b2_7c317990",
+      "range": {
+        "startLine": 334,
+        "startChar": 35,
+        "endLine": 334,
+        "endChar": 53
+      },
+      "revId": "7dbd59ea4872ef01e108c93cc0143ba3e394310e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
