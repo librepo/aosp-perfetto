@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76bb79d8_8b605975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-25T18:55:34Z",
+      "side": 1,
+      "message": "Hello Eric,\n\nCould you please take a look? There is a lot of duplication, but it was easier for me to understand it this way. Any optimization suggestions welcome!\n\nExample of output for a 30 second trace:\n\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"estimated_webview_app_power_usage\": [\n      {\n        \"app_name\": \"com.amazon.mShop.android.shopping\",\n        \"total_app_power_mas\": 1044.316650,\n        \"webview_power_mas\": 932.957126,\n        \"webview_power_little_cores_mas\": 38.719120,\n        \"webview_power_big_cores_mas\": 894.238006\n      }\n    ],\n    \"total_device_power_mas\": 1149.751194\n  }\n}\n\nThanks!",
+      "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03157361_31c049ec",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-25T18:55:34Z",
+      "side": 1,
+      "message": "Went with LEFT JOIN here because not all phones have bigger cores. If there is no core information (due to the absence of build fingerprint or if the power profile has just one core type), the whole \u0027estimated_webview_app_power_usage\u0027 metric will be empty (not listed in the output). We might not be able to do much in such cases anyway (if there is just one core type). Does it make sense or should we try to get at least the overall usage (by using LEFT JOINs for the rest of the core type summaries)?",
+      "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
