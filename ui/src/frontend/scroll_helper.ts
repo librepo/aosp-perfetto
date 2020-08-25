@@ -109,9 +109,7 @@ export function scrollToTrackAndTs(
 }
 
 /**
- * Returns the UI track Id that is associated with the given |traceTrackId| in
- * the trace_processor. Due to concepts like Async tracks and TrackGroups this
- * is not always a one to one mapping.
+ * Get UI track id by trace processor track id
  */
 export function findUiTrackId(traceTrackId: number) {
   for (const [uiTrackId, trackState] of Object.entries(globals.state.tracks)) {
