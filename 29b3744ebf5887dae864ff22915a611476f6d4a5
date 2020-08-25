@@ -42,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "54dd8af8_46404d56",
+        "filename": "src/trace_processor/python/setup.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-25T21:18:42Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 8,
+        "startChar": 26,
+        "endLine": 8,
+        "endChar": 111
+      },
+      "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78d9622a_b125a9f9",
         "filename": "src/trace_processor/python/setup.py",
         "patchSetId": 12
@@ -58,6 +81,29 @@
         "startChar": 51,
         "endLine": 11,
         "endChar": 77
+      },
+      "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8d5020_33b5878a",
+        "filename": "src/trace_processor/python/setup.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-25T21:18:42Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 29,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 146
       },
       "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
