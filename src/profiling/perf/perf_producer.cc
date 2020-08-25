@@ -85,31 +85,55 @@ uint32_t TimeToNextReadTickMs(DataSourceInstanceID ds_id, uint32_t period_ms) {
   return period_ms - ((now_ms - ds_period_offset) % period_ms);
 }
 
-bool ShouldRejectDueToFilter(pid_t pid, const TargetFilter& filter) {
+bool ShouldRejectDueToFilter(pid_t pid,
+                             base::FlatSet<std::string>& additional_cmdlines,
+                             const TargetFilter& filter) {
+  bool accept_cmd = false;
   bool reject_cmd = false;
   std::string cmdline;
-  if (GetCmdlineForPID(pid, &cmdline)) {  // normalized form
+  bool have_cmdline = GetCmdlineForPID(pid, &cmdline);  // normalized form
+  if (have_cmdline) {
     // reject if absent from non-empty filters, or if excluded.
-    reject_cmd = (filter.cmdlines.size() && !filter.cmdlines.count(cmdline)) ||
-                 filter.exclude_cmdlines.count(cmdline);
+    accept_cmd =
+        (!filter.cmdlines.size() && filter.additional_cmdline_count == 0) ||
+        filter.cmdlines.count(cmdline);
+    reject_cmd = filter.exclude_cmdlines.count(cmdline);
   } else {
     PERFETTO_DLOG("Failed to look up cmdline for pid [%d]",
                   static_cast<int>(pid));
-    // reject only if there's a filter present
-    reject_cmd = filter.cmdlines.size() > 0;
+    // accept only if there's no filter present
+    accept_cmd = filter.cmdlines.size() == 0;
   }
 
-  bool reject_pid = (filter.pids.size() && !filter.pids.count(pid)) ||
-                    filter.exclude_pids.count(pid);
+  bool accept_pid = filter.pids.count(pid);
+  bool reject_pid = filter.exclude_pids.count(pid);
+
+  if (accept_cmd || accept_pid) {
+    return false;
+  }
 
   if (reject_cmd || reject_pid) {
     PERFETTO_DLOG(
-        "Rejecting samples for pid [%d] due to cmdline(%d) or pid(%d)",
+        "Explicitly rejecting samples for pid [%d] due to cmdline(%d) or "
+        "pid(%d)",
         static_cast<int>(pid), reject_cmd, reject_pid);
-
     return true;
   }
-  return false;
+
+  // If we didn't read the command line that's a good prediction we will not be
+  // able to profile either.
+  if (have_cmdline) {
+    if (additional_cmdlines.count(cmdline)) {
+      return false;
+    } else if (additional_cmdlines.size() < filter.additional_cmdline_count) {
+      additional_cmdlines.insert(cmdline);
+      return false;
+    }
+  }
+
+  PERFETTO_DLOG("Rejecting samples for pid [%d] due to cmdline(%d) or pid(%d)",
+                static_cast<int>(pid), !accept_cmd, !accept_pid);
+  return true;
 }
 
 void MaybeReleaseAllocatorMemToOS() {
@@ -429,7 +453,7 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
       // Check whether samples for this new process should be
       // dropped due to the target filtering.
       const TargetFilter& filter = ds->event_config.filter();
-      if (ShouldRejectDueToFilter(pid, filter)) {
+      if (ShouldRejectDueToFilter(pid, ds->additional_cmdlines, filter)) {
         process_state = ProcessTrackingStatus::kRejected;
         continue;
       }
