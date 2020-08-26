@@ -51,6 +51,24 @@
       "revId": "09979c6b1c4588e740b0ac254f694ccded0d5a77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b70d060b_0dc42f3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-26T11:06:19Z",
+      "side": 1,
+      "message": "Ah, fantastic. Thank you, Hector 😊",
+      "parentUuid": "34b4ba61_87828383",
+      "revId": "09979c6b1c4588e740b0ac254f694ccded0d5a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
