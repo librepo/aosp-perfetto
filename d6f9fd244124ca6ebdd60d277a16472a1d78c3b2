@@ -383,6 +383,30 @@
     },
     {
       "key": {
+        "uuid": "6249a87c_dca9c83b",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-26T08:16:12Z",
+      "side": 1,
+      "message": "The idea here was that we take whatever we can recover from the input recordConfig, so agree with Sebastien - we do want to set the RecordConfig in either case.",
+      "parentUuid": "a6f8680a_36f222a5",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "d6f9fd244124ca6ebdd60d277a16472a1d78c3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d588ccc_6c48f256",
         "filename": "ui/src/controller/permalink_controller.ts",
         "patchSetId": 9
