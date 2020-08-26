@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "c32de6be_5bdae39a",
+        "filename": "src/trace_processor/python/setup.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-08-26T11:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54dd8af8_46404d56",
+      "range": {
+        "startLine": 8,
+        "startChar": 26,
+        "endLine": 8,
+        "endChar": 111
+      },
+      "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78d9622a_b125a9f9",
         "filename": "src/trace_processor/python/setup.py",
         "patchSetId": 12
@@ -88,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "f63489b2_29b92e59",
+        "filename": "src/trace_processor/python/setup.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-08-26T11:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78d9622a_b125a9f9",
+      "range": {
+        "startLine": 11,
+        "startChar": 51,
+        "endLine": 11,
+        "endChar": 77
+      },
+      "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c8d5020_33b5878a",
         "filename": "src/trace_processor/python/setup.py",
         "patchSetId": 12
@@ -108,6 +156,30 @@
       "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788c8d1d_dce6ed2f",
+        "filename": "src/trace_processor/python/setup.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-08-26T11:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c8d5020_33b5878a",
+      "range": {
+        "startLine": 29,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 146
+      },
+      "revId": "29b3744ebf5887dae864ff22915a611476f6d4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
