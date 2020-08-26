@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "36a6d0d8_57189b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-26T09:16:59Z",
+      "side": 1,
+      "message": "lgtm :) One suggestion that might simplify this slightly.",
+      "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d24fd565_7ad35ffa",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-26T09:16:59Z",
+      "side": 1,
+      "message": "An possibly simpler alternative to having three views for this might be a single view with the core type as a column:\n\nCREATE VIEW webview_browser_power_per_core_type AS\nSELECT\n  app_name,\n  core_type_per_cpu.core_type AS core_type,\n  SUM(dur * COALESCE(power_ma, 0) / 1e9) AS power_mas\nFROM webview_browser_power\nINNER JOIN core_type_per_cpu\n  ON webview_browser_power.cpu \u003d core_type_per_cpu.cpu\nGROUP BY app_name, core_type_per_cpu.core_type;\n\nTo transform this into per-app rows with columns further down:\n\nSELECT\n  webview_browser_power_summary.app_name AS app_name,\n  little.power_mas AS litte_mas,\n  big.power_mas AS big_mas,\n  bigger.power_mas AS bigger_mas\nFROM webview_browser_power_summary\nLEFT JOIN webview_browser_power_per_core_type little\n  ON little.app_name \u003d webview_browser_power_summary.app_name AND little.core_type \u003d \"little\"\nLEFT JOIN webview_browser_power_per_core_type big\n  ON big.app_name \u003d webview_browser_power_summary.app_name AND little.core_type \u003d \"big\"\nLEFT JOIN webview_browser_power_per_core_type bigger\n  ON bigger.app_name \u003d webview_browser_power_summary.app_name AND little.core_type \u003d \"bigger\"\n\n(Same thing should work for renderer power too)",
+      "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03157361_31c049ec",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 2
@@ -30,6 +64,24 @@
       "writtenOn": "2020-08-25T18:55:34Z",
       "side": 1,
       "message": "Went with LEFT JOIN here because not all phones have bigger cores. If there is no core information (due to the absence of build fingerprint or if the power profile has just one core type), the whole \u0027estimated_webview_app_power_usage\u0027 metric will be empty (not listed in the output). We might not be able to do much in such cases anyway (if there is just one core type). Does it make sense or should we try to get at least the overall usage (by using LEFT JOINs for the rest of the core type summaries)?",
+      "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f25b200_6af924ed",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-26T09:16:59Z",
+      "side": 1,
+      "message": "Yeah I think your comment is on the right track - it probably makes sense to use LEFT JOIN for pretty much all of the breakdown metrics, for the reason you mention. You don\u0027t want to accidentally lose a row entirely because the breakdown fails for some reason (e.g. unknown device type, or someone changes \"big\" to \"mid\" further down the line or similar).\n\nIt probably makes sense to make this metric as generic as possible and use filters / custom tags to restrict which devices / users / etc. you want to include in your analysis.",
+      "parentUuid": "03157361_31c049ec",
       "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
