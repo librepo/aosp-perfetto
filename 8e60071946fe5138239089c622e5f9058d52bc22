@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ceb32d_ebde2db3",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-26T17:06:09Z",
+      "side": 1,
+      "message": "I\u0027m surprised we don\u0027t have to list metric_name in the \"group by\" .. what does the \"group by 1\" do?",
+      "range": {
+        "startLine": 206,
+        "startChar": 11,
+        "endLine": 206,
+        "endChar": 12
+      },
+      "revId": "8e60071946fe5138239089c622e5f9058d52bc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
