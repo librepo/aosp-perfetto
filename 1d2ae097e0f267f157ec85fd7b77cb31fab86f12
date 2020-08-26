@@ -52,6 +52,24 @@
       "revId": "1d2ae097e0f267f157ec85fd7b77cb31fab86f12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569fe003_abbb9961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-26T14:57:17Z",
+      "side": 1,
+      "message": "no worries :)\n\nI believe you can edit this line:\nhttps://source.corp.google.com/android/external/perfetto/tools/dev_server;l\u003d78?q\u003dtools%2Fdev_server%20\u0026ss\u003dpiper%2FGoogle%2Fandroid:external%2Fperfetto%2F\n\nto be\n  \n  httpd \u003d TCPServer((\u00270.0.0.0\u0027, self.port), Handler)\n\nand then when you run ui/run-dev-server you should be able to access the UI at, your version of:\n\n  http://hjd.lon.corp.google.com:10000/",
+      "parentUuid": "685e7f87_7a36eff8",
+      "revId": "1d2ae097e0f267f157ec85fd7b77cb31fab86f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
