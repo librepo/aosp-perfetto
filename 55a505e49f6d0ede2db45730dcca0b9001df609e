@@ -33,6 +33,24 @@
       "revId": "55a505e49f6d0ede2db45730dcca0b9001df609e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab578bf_75e6cd6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-26T17:13:23Z",
+      "side": 1,
+      "message": "We do have that swap presented time in the latency info, but for this queuing metric that isn\u0027t really related though right? Because we aren\u0027t measuring the queuing time but rather the tasks blocking this from running. Which is never anything for -to-End.\n\nFor our step I think you are right we should try to use the swap time instead.",
+      "parentUuid": "f16e684e_9f164f0c",
+      "revId": "55a505e49f6d0ede2db45730dcca0b9001df609e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
