@@ -43,6 +43,7 @@ namespace {
 
 using TokenId = KernelSymbolMap::TokenTable::TokenId;
 constexpr size_t kSymNameMaxLen = 128;
+constexpr size_t kSymMaxSizeBytes = 1024 * 1024;
 
 // Reads a kallsyms file in blocks of 4 pages each and decode its lines using
 // a simple FSM. Calls the passed lambda for each valid symbol.
@@ -362,6 +363,7 @@ std::string KernelSymbolMap::Lookup(uint64_t sym_addr) {
   const uint8_t* const buf_end = &buf_[buf_.size()];
   bool parsing_addr = true;
   const uint8_t* next_rdptr = nullptr;
+  uint64_t sym_start_addr = 0;
   for (bool is_first_addr = true;; is_first_addr = false) {
     uint64_t v = 0;
     const auto* prev_rdptr = rdptr;
@@ -374,6 +376,7 @@ std::string KernelSymbolMap::Lookup(uint64_t sym_addr) {
       if (addr > sym_rel_addr)
         break;
       next_rdptr = rdptr;
+      sym_start_addr = addr;
     } else {
       // This is a token. Wait for the EOF maker.
       parsing_addr = (v & 1) == 1;
@@ -381,6 +384,14 @@ std::string KernelSymbolMap::Lookup(uint64_t sym_addr) {
   }
 
   if (!next_rdptr)
+    return "";
+
+  PERFETTO_DCHECK(sym_rel_addr >= sym_start_addr);
+
+  // If this address is too far from the start of the symbol, this is likely
+  // a pointer to something else (e.g. some vmalloc struct) and we just picked
+  // the very last symbol for a loader region.
+  if (sym_rel_addr - sym_start_addr > kSymMaxSizeBytes)
     return "";
 
   // The address has been found. Now rejoin the tokens to form the symbol name.

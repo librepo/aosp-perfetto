@@ -35,7 +35,7 @@ using protozero::proto_utils::MakeTagVarInt;
 using protozero::proto_utils::ParseVarInt;
 
 PERFETTO_ALWAYS_INLINE
-void FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle) {
+void FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle, PacketSequenceState* seq_state) {
   protos::pbzero::FtraceEventBundle::Decoder decoder(bundle.data(),
                                                      bundle.length());
 
@@ -59,13 +59,13 @@ void FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle) {
   for (auto it = decoder.event(); it; ++it) {
     protozero::ConstBytes event = *it;
     size_t off = bundle.offset_of(event.data);
-    TokenizeFtraceEvent(cpu, bundle.slice(off, event.size));
+    TokenizeFtraceEvent(cpu, seq_state, bundle.slice(off, event.size));
   }
   context_->sorter->FinalizeFtraceEventBatch(cpu);
 }
 
 PERFETTO_ALWAYS_INLINE
-void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu, TraceBlobView event) {
+void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu, PacketSequenceState* seq_state, TraceBlobView event) {
   constexpr auto kTimestampFieldNumber =
       protos::pbzero::FtraceEvent::kTimestampFieldNumber;
   const uint8_t* data = event.data();
@@ -100,7 +100,7 @@ void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu, TraceBlobView event) {
 
   // We don't need to parse this packet, just push it to be sorted with
   // the timestamp.
-  context_->sorter->PushFtraceEvent(cpu, timestamp, std::move(event));
+  context_->sorter->PushFtraceEvent(cpu, timestamp, seq_state, std::move(event));
 }
 
 PERFETTO_ALWAYS_INLINE

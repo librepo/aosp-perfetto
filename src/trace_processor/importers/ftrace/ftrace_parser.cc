@@ -50,6 +50,8 @@
 #include "protos/perfetto/trace/ftrace/task.pbzero.h"
 #include "protos/perfetto/trace/ftrace/thermal.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
+#include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
+
 
 namespace perfetto {
 namespace trace_processor {
@@ -271,7 +273,7 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
   }
 
   PERFETTO_DCHECK(ttp.type == TimestampedTracePiece::Type::kFtraceEvent);
-  const TraceBlobView& event = ttp.ftrace_event;
+  const TraceBlobView& event = ttp.ftrace_event.event;
   ProtoDecoder decoder(event.data(), event.length());
   uint64_t raw_pid = 0;
   if (auto pid_field = decoder.FindField(FtraceEvent::kPidFieldNumber)) {
@@ -312,6 +314,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseSchedProcessFree(ts, data);
         break;
       }
+      // case FtraceEvent::kSchedBlockedReasonFieldNumber: {
+      //   ParseSchedBlockedReason(ts, data, ttp.ftrace_event.sequence_state);
+      //   break;
+      // }
       case FtraceEvent::kCpuFrequencyFieldNumber: {
         ParseCpuFreq(ts, data);
         break;
@@ -626,6 +632,25 @@ void FtraceParser::ParseSchedProcessFree(int64_t ts, ConstBytes blob) {
   protos::pbzero::SchedProcessFreeFtraceEvent::Decoder ex(blob.data, blob.size);
   uint32_t pid = static_cast<uint32_t>(ex.pid());
   context_->process_tracker->EndThread(ts, pid);
+}
+
+void FtraceParser::ParseSchedBlockedReason(
+    int64_t ts,
+    ConstBytes blob,
+    PacketSequenceStateGeneration* seq_state) {
+  protos::pbzero::SchedBlockedReasonFtraceEvent::Decoder sbr(blob.data,
+                                                             blob.size);
+  // uint32_t pid = static_cast<uint32_t>(sbr.pid());
+  // bool io_wait = static_cast<bool>(sbr.io_wait());
+  uint32_t caller_iid = static_cast<uint32_t>(sbr.caller());
+
+  auto* interned_string = seq_state->LookupInternedMessage<
+      protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
+      protos::pbzero::InternedString>(caller_iid);
+  if (interned_string) {
+    (void)ts;
+    PERFETTO_LOG("...%s", interned_string->str().ToStdString().c_str());
+  }
 }
 
 void FtraceParser::ParseCpuFreq(int64_t ts, ConstBytes blob) {
