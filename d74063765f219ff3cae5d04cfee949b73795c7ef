@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d29c144c_0506002a",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-26T16:24:12Z",
+      "side": 1,
+      "message": "add a note about when this is released. eg, does ownership transfer to _register? or is there supposed to be a _free method that\u0027s missing?",
+      "revId": "d74063765f219ff3cae5d04cfee949b73795c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
