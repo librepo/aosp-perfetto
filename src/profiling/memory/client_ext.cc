@@ -39,6 +39,7 @@
 #include "src/profiling/common/proc_utils.h"
 #include "src/profiling/memory/client.h"
 #include "src/profiling/memory/client_ext_factory.h"
+#include "src/profiling/memory/sampler.h"
 #include "src/profiling/memory/scoped_spinlock.h"
 #include "src/profiling/memory/unhooked_allocator.h"
 #include "src/profiling/memory/wire_protocol.h"
@@ -54,6 +55,7 @@ struct HeapprofdHeapInfo {
   // Internal fields.
   std::atomic<bool> ready;
   std::atomic<bool> enabled;
+  perfetto::profiling::Sampler sampler;
 };
 
 namespace {
@@ -251,11 +253,13 @@ __attribute__((visibility("default"))) uint32_t heapprofd_heap_register(
 
 __attribute__((visibility("default"))) bool
 heapprofd_report_allocation(uint32_t heap_id, uint64_t id, uint64_t size) {
-  const HeapprofdHeapInfo& heap = GetHeap(heap_id);
+  HeapprofdHeapInfo& heap = GetHeap(heap_id);
   if (!heap.enabled.load(std::memory_order_acquire)) {
     return false;
   }
-  size_t sampled_alloc_sz = 0;
+  size_t sampled_alloc_sz = heap.sampler.SampleSize(static_cast<size_t>(size));
+  if (sampled_alloc_sz == 0)  // not sampling
+    return false;
   std::shared_ptr<perfetto::profiling::Client> client;
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
@@ -264,11 +268,6 @@ heapprofd_report_allocation(uint32_t heap_id, uint64_t id, uint64_t size) {
 
     auto* g_client_ptr = GetClientLocked();
     if (!*g_client_ptr)  // no active client (most likely shutting down)
-      return false;
-
-    sampled_alloc_sz =
-        (*g_client_ptr)->GetSampleSizeLocked(static_cast<size_t>(size));
-    if (sampled_alloc_sz == 0)  // not sampling
       return false;
 
     client = *g_client_ptr;  // owning copy
@@ -374,6 +373,9 @@ __attribute__((visibility("default"))) bool heapprofd_init_session(
       if (!heap.enabled.load(std::memory_order_acquire) && heap.callback)
         heap.callback(true);
       heap.enabled.store(true, std::memory_order_release);
+      // TODO(fmayer): Allow to set sampling interval per heap, if heaps are
+      // explicitly specified.
+      heap.sampler.SetSamplingInterval(cli_config.interval);
       client->RecordHeapName(i, &heap.heap_name[0]);
     }
     if (!matched && heap.enabled.load(std::memory_order_acquire)) {
