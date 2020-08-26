@@ -207,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "efa63b41_7d5f84b6",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1734147
+      },
+      "writtenOn": "2020-08-26T11:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd71979_81c2cfdb",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "2ec052166cd8e96d42078555d77d6c8cf961a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ed229d5_406add29",
         "filename": "ui/src/controller/permalink_controller.ts",
         "patchSetId": 7
