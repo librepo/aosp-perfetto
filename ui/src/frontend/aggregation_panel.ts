@@ -104,9 +104,10 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
   }
 
   showTimeRange() {
-    const area = globals.state.frontendLocalState.selectedArea.area;
-    if (area === undefined) return undefined;
-    const rangeDurationMs = (area.endSec - area.startSec) * 1e3;
+    const selection = globals.state.currentSelection;
+    if (selection === null || selection.kind !== 'AREA') return undefined;
+    const rangeDurationMs =
+        (selection.area.endSec - selection.area.startSec) * 1e3;
     return m('.time-range', `Selected range: ${rangeDurationMs.toFixed(6)} ms`);
   }
 

@@ -129,14 +129,30 @@ export class TimeSelectionPanel extends Panel {
       ctx.fillRect(xAndTime[0], 0, 1, size.height);
     }
 
-    const selectedArea = globals.frontendLocalState.selectedArea.area;
+    const selectedArea = globals.frontendLocalState.selectedArea;
+    const selection = globals.state.currentSelection;
     if (selectedArea !== undefined) {
       const start = Math.min(selectedArea.startSec, selectedArea.endSec);
       const end = Math.max(selectedArea.startSec, selectedArea.endSec);
       this.renderSpan(ctx, size, new TimeSpan(start, end));
-    } else if (globals.frontendLocalState.hoveredLogsTimestamp !== -1) {
+    } else if (selection !== null && selection.kind === 'AREA') {
+      const start = Math.min(selection.area.startSec, selection.area.endSec);
+      const end = Math.max(selection.area.startSec, selection.area.endSec);
+      this.renderSpan(ctx, size, new TimeSpan(start, end));
+    }
+
+    if (globals.frontendLocalState.hoveredLogsTimestamp !== -1) {
       this.renderHover(
           ctx, size, globals.frontendLocalState.hoveredLogsTimestamp);
+    }
+
+    for (const note of Object.values(globals.state.notes)) {
+      const noteIsSelected = selection !== null && selection.kind === 'AREA' &&
+          selection.id === note.id;
+      if (note.noteType === 'AREA' && !noteIsSelected) {
+        this.renderSpan(
+            ctx, size, new TimeSpan(note.area.startSec, note.area.endSec));
+      }
     }
   }
 

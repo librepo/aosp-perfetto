@@ -15,18 +15,17 @@
 import {Draft} from 'immer';
 
 import {assertExists} from '../base/logging';
-import {
-  Area,
-  CallsiteInfo,
-  HeapProfileFlamegraphViewingOption
-} from '../common/state';
 import {ConvertTrace, ConvertTraceToPprof} from '../controller/trace_converter';
+import {randomColor} from '../frontend/colorizer';
 
 import {DEFAULT_VIEWING_OPTION} from './flamegraph_util';
 import {
   AdbRecordingTarget,
+  Area,
+  CallsiteInfo,
   createEmptyState,
   EngineMode,
+  HeapProfileFlamegraphViewingOption,
   LogsPagination,
   NewEngineMode,
   OmniboxState,
@@ -35,7 +34,6 @@ import {
   SCROLLING_TRACK_GROUP,
   State,
   Status,
-  TimestampedAreaSelection,
   TraceSource,
   TraceTime,
   TrackState,
@@ -377,7 +375,7 @@ export const StateActions = {
   addNote(
       state: StateDraft,
       args: {timestamp: number, color: string, isMovie: boolean}): void {
-    const id = `${state.nextId++}`;
+    const id = `${state.nextNoteId++}`;
     state.notes[id] = {
       noteType: 'DEFAULT',
       id,
@@ -391,20 +389,55 @@ export const StateActions = {
     this.selectNote(state, {id});
   },
 
-  addAreaNote(
-      state: StateDraft, args: {timestamp: number, area: Area, color: string}):
+  editMarkedArea(state: StateDraft, args: {id: string}) {
+    const note = state.notes[args.id];
+    if (state.currentSelection === null ||
+        state.currentSelection.kind !== 'AREA' || note.noteType !== 'AREA') {
+      return;
+    }
+    note.timestamp = state.currentSelection.area.startSec;
+    note.area = state.currentSelection.area;
+  },
+
+  markArea(state: StateDraft, args: {color: string, persistent: boolean}):
       void {
-        const id = `${state.nextId++}`;
+        if (state.currentSelection === null ||
+            state.currentSelection.kind !== 'AREA') {
+          return;
+        }
+        const id = args.persistent ? `${state.nextNoteId++}` : '0';
+        const color = args.persistent ? args.color : 'rgb(52,69,150)';
         state.notes[id] = {
           noteType: 'AREA',
           id,
-          timestamp: args.timestamp,
-          area: args.area,
-          color: args.color,
+          timestamp: state.currentSelection.area.startSec,
+          area: state.currentSelection.area,
+          color,
           text: '',
         };
-        this.selectNote(state, {id});
+        state.currentSelection.id = id;
       },
+
+  unMarkArea(state: StateDraft, args: {id: string}): void {
+    this.removeNote(state, {id: args.id});
+    if (state.currentSelection === null ||
+        state.currentSelection.kind !== 'AREA' ||
+        state.currentSelection.id !== args.id) {
+      return;
+    }
+    state.currentSelection.id = undefined;
+  },
+
+  toggleLockArea(state: StateDraft, args: {persistent: boolean}) {
+    const selection = state.currentSelection;
+    if (selection != null && selection.kind === 'AREA' &&
+        selection.id !== undefined) {
+      this.unMarkArea(state, {id: selection.id});
+    } else {
+      const color = randomColor();
+      this.markArea(state, {color, persistent: args.persistent});
+    }
+  },
 
   toggleVideo(state: StateDraft, _: {}): void {
     state.videoEnabled = !state.videoEnabled;
@@ -448,6 +481,7 @@ export const StateActions = {
   },
 
   removeNote(state: StateDraft, args: {id: string}): void {
+    if (state.notes[args.id] === undefined) return;
     if (state.notes[args.id].noteType === 'MOVIE') {
       state.videoNoteIds = state.videoNoteIds.filter(id => {
         return id !== args.id;
@@ -615,8 +649,38 @@ export const StateActions = {
     state.frontendLocalState.omniboxState = args;
   },
 
-  selectArea(state: StateDraft, args: TimestampedAreaSelection): void {
-    state.frontendLocalState.selectedArea = args;
+  selectArea(state: StateDraft, args: {area: Area, id?: string}): void {
+    state.currentSelection = {kind: 'AREA', area: args.area, id: args.id};
+    if (args.id !== undefined) {
+      this.editMarkedArea(state, {id: args.id});
+    }
+  },
+
+  toggleTrackSelection(
+      state: StateDraft, args: {id: string, isTrackGroup: boolean}) {
+    const selection = state.currentSelection;
+    if (selection === null || selection.kind !== 'AREA') return;
+    const index = selection.area.tracks.indexOf(args.id);
+    if (index > -1) {
+      selection.area.tracks.splice(index, 1);
+      if (args.isTrackGroup) {  // Also remove all child tracks.
+        for (const childTrack of state.trackGroups[args.id].tracks) {
+          const childIndex = selection.area.tracks.indexOf(childTrack);
+          if (childIndex > -1) {
+            selection.area.tracks.splice(childIndex, 1);
+          }
+        }
+      }
+    } else {
+      selection.area.tracks.push(args.id);
+      if (args.isTrackGroup) {  // Also add all child tracks.
+        for (const childTrack of state.trackGroups[args.id].tracks) {
+          if (!selection.area.tracks.includes(childTrack)) {
+            selection.area.tracks.push(childTrack);
+          }
+        }
+      }
+    }
   },
 
   setVisibleTraceTime(state: StateDraft, args: VisibleState): void {
