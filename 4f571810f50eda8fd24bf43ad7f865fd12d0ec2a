@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4339ae4f_bea5e712",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-26T19:25:46Z",
+      "side": 1,
+      "message": "This worked, thank you for the suggestion! Much shorter now :-)",
+      "parentUuid": "d24fd565_7ad35ffa",
+      "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03157361_31c049ec",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 2
@@ -85,6 +103,24 @@
       "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c8aaf77_6829d031",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-08-26T19:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f25b200_6af924ed",
+      "revId": "4f571810f50eda8fd24bf43ad7f865fd12d0ec2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
