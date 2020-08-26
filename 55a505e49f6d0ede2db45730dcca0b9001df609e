@@ -16,6 +16,23 @@
       "revId": "55a505e49f6d0ede2db45730dcca0b9001df609e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16e684e_9f164f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-26T17:09:11Z",
+      "side": 1,
+      "message": "Hm, this works I guess, but are we losing data of the time it takes to perform the draw\u0026swap now? Should we ask GPU folks to report a timestamp captured on the main thread or something similar in the last LatencyInfo?",
+      "revId": "55a505e49f6d0ede2db45730dcca0b9001df609e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
