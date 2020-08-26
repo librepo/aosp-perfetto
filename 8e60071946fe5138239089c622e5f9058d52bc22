@@ -46,6 +46,30 @@
       "revId": "8e60071946fe5138239089c622e5f9058d52bc22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f5c32f3_eedb05d5",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-08-26T17:15:24Z",
+      "side": 1,
+      "message": "Ok, not familiar with that syntax 😊",
+      "parentUuid": "c53e6374_4bf6a41a",
+      "range": {
+        "startLine": 206,
+        "startChar": 11,
+        "endLine": 206,
+        "endChar": 12
+      },
+      "revId": "8e60071946fe5138239089c622e5f9058d52bc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
