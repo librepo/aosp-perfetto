@@ -15,7 +15,7 @@
 
 import argparse
 
-from trace_processor.api import TraceProcessor
+from perfetto.trace_processor import TraceProcessor
 
 
 def main():
