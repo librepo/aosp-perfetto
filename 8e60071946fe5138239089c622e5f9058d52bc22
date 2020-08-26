@@ -22,6 +22,30 @@
       "revId": "8e60071946fe5138239089c622e5f9058d52bc22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c53e6374_4bf6a41a",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-26T17:11:09Z",
+      "side": 1,
+      "message": "GROUP BY metric_name \u003d\u003d GROUP BY 1.\n\nThe 1 is the first column in the results.",
+      "parentUuid": "92ceb32d_ebde2db3",
+      "range": {
+        "startLine": 206,
+        "startChar": 11,
+        "endLine": 206,
+        "endChar": 12
+      },
+      "revId": "8e60071946fe5138239089c622e5f9058d52bc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
