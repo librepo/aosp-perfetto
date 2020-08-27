@@ -54,8 +54,7 @@ class TraceProcessor:
       self.__column_names = column_names
       self.__batch_index = 0
       self.__next_index = 0
-      # TODO(aninditaghosh): Revisit string cells for larger traces
-      self.__string_cells = batches[0].string_cells.split('\0')
+      self.__string_cells = batches[0].string_cells
 
     def get_cell_list(self, proto_index):
       if proto_index == TraceProcessor.QUERY_CELL_NULL_FIELD_ID:
@@ -65,7 +64,8 @@ class TraceProcessor:
       elif proto_index == TraceProcessor.QUERY_CELL_FLOAT64_FIELD_ID:
         return self.__batches[self.__batch_index].float64_cells
       elif proto_index == TraceProcessor.QUERY_CELL_STRING_FIELD_ID:
-        return self.__string_cells
+        val, self.__string_cells = self.__string_cells.split('\0', 1)
+        return [val]
       elif proto_index == TraceProcessor.QUERY_CELL_BLOB_FIELD_ID:
         return self.__batches[self.__batch_index].blob_cells
       else:
@@ -84,8 +84,6 @@ class TraceProcessor:
 
         next_index = 0
         df = pd.DataFrame(columns=self.__column_names)
-        # TODO(aninditaghosh): Revisit string cells for larger traces
-        self.__string_cells = self.__batches[0].string_cells.split('\0')
 
         # Populate the dataframe with the query results
         while True:
