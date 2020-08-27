@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "492d6c61_4a50cde2",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T17:56:49Z",
+      "side": 1,
+      "message": "Why is this messing with pragmas? If this builds for host, is it not sufficient to just\n\n#if !defined(__clang)\n#define _Nullable\n#define _Nonnull\n#endif\n\n?",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284f3632_3d3b1112",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T17:56:49Z",
+      "side": 1,
+      "message": "I assume an error here is something like passing null for heap_name, but it\u0027d be good to be a bit more explicit on what errors can happen.",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8307d0c_8e08a8f8",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T17:56:49Z",
+      "side": 1,
+      "message": "Is this useful? Why not make info _Nonnull?",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73177ded_2a548c79",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T17:56:49Z",
+      "side": 1,
+      "message": "this is marked nullable but I\u0027m not sure what setting null here does - nothing I assume?\n\nIs it possible to unregister a callback or release a heap or once a heap is made it\u0027s forever?",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
