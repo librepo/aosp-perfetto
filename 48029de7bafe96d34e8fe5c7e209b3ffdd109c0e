@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2450be5_358fc91f",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-27T15:19:37Z",
+      "side": 1,
+      "message": "one thing worth clarifying is that this is ABI stable only within a build, there is no promise this is ABI stable over time.\nTBH I\u0027d avoid use the word ABI_STABLE as it somewhat suggests that.\nmaybe something like CROSS_ABI / MULTI_ABI is more clear.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 68
+      },
+      "revId": "48029de7bafe96d34e8fe5c7e209b3ffdd109c0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
