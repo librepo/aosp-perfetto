@@ -94,6 +94,30 @@
       "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb345dc_dff4b943",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-27T09:42:38Z",
+      "side": 1,
+      "message": "1. Ah sorry you are right I was mistakely reading that as 8-bit (as if it was alignas(1) not 8-byte.\n2. there is no alignment specifier on them, so I really don0t know what to expect if you force-over-align only one of them.\n\n\u003e that is what this does. the alignment of the whole struct is the max alignment of any member.\n\nYeah but this choice seems very arbitrary and hard to reason about. If you want to force the alignment of the whole struct, apply that to the struct, no?\n\nEven the choice of putting the alignas on the char register_data[] seems arbitrary. the problem there is not char register_data (Tehre\u0027s little ambiguity on where to put it), it\u0027s really what comes after that.",
+      "parentUuid": "b89808dd_466dc14d",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
