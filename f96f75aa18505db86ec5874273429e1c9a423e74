@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd80a29c_d8d460ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-08-27T20:05:00Z",
+      "side": 1,
+      "message": "Screenshots are here:\nhttps://screenshot.googleplex.com/ArjxnEdw5DXuqTc.png\nhttps://screenshot.googleplex.com/8Ni6xVoXazdL7XN.png",
+      "revId": "f96f75aa18505db86ec5874273429e1c9a423e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
