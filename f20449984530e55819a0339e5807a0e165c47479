@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6e9e0f5a_5cd2f664",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T18:15:59Z",
+      "side": 1,
+      "message": "Because we have `Wnullability-extension` set in our out-of-tree builds (built using whole different toolchain and GN and Ninja). Replaced elif with else.",
+      "parentUuid": "492d6c61_4a50cde2",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284f3632_3d3b1112",
         "filename": "include/perfetto/profiling/memory/client_ext.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "f20449984530e55819a0339e5807a0e165c47479",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c088472_9da91b17",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T18:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "284f3632_3d3b1112",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3c0f6ed5_168b4c93",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T18:15:59Z",
+      "side": 1,
+      "message": "So you can chain it unconditionally with AHeapInfo_create, which may fail.",
+      "parentUuid": "b8307d0c_8e08a8f8",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73177ded_2a548c79",
         "filename": "include/perfetto/profiling/memory/client_ext.h",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "f20449984530e55819a0339e5807a0e165c47479",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d8fa5d_81ed0b47",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T18:15:59Z",
+      "side": 1,
+      "message": "Ah yes, _Nonnull makes more sense.",
+      "parentUuid": "73177ded_2a548c79",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
