@@ -70,6 +70,30 @@
       "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0472515_a242d838",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T09:41:25Z",
+      "side": 1,
+      "message": "\u003e Unrelated, we\u0027ll probably nee da different CL (which we won\u0027t be able to land in master) based off the RVC code, so we can point people to that.\n\nYes, I will cherry-pick this onto RVC as well.",
+      "parentUuid": "b89808dd_466dc14d",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
