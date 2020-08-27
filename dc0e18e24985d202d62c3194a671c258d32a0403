@@ -16,6 +16,24 @@
       "revId": "dc0e18e24985d202d62c3194a671c258d32a0403",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3014b1b_d4f38f79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T10:07:56Z",
+      "side": 1,
+      "message": "Removed the pre-emptive alignas on the other structs (this problem does not happen for those) for backportability reasons.",
+      "parentUuid": "96125923_edd1f761",
+      "revId": "dc0e18e24985d202d62c3194a671c258d32a0403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
