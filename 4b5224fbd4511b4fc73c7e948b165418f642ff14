@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f126ee59_541f5a59",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-27T09:36:16Z",
+      "side": 1,
+      "message": "not sure about this:\n1. This means that if somebody accidentally uses this AllocMetadata without memcpy-ing each fields all the time, it will crash on arm.\n2. Not sure the following uint64 will be 8-aligned.\n\nThe problem here is (actually, \"was\", before the introduction of heap_id) the fact that the last field was arch, which is a uint8_t, and the whole struct could have been padding it either with 3 bytes (on 32-bit alignment) or 7 (on 64-bit alignemnt)\nIMHO the thing to fix here is to force the alignment of the whole struct (AllocMetadata) @ the largest size and leave the rest as it was.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
