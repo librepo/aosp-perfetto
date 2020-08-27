@@ -94,7 +94,9 @@ enum class RecordType : uint64_t {
 };
 
 struct AllocMetadata {
-  uint64_t sequence_number;
+  // Make the whole struct 8-aligned. This is to make sizeof(AllocMetdata)
+  // the same on 32 and 64-bit.
+  alignas(8) uint64_t sequence_number;
   // Size of the allocation that was made.
   uint64_t alloc_size;
   // Total number of bytes attributed to this allocation.
@@ -104,20 +106,24 @@ struct AllocMetadata {
   // Current value of the stack pointer.
   uint64_t stack_pointer;
   uint64_t clock_monotonic_coarse_timestamp;
-  alignas(uint64_t) char register_data[kMaxRegisterDataSize];
+  alignas(8) char register_data[kMaxRegisterDataSize];
   // CPU architecture of the client.
   unwindstack::ArchEnum arch;
   uint32_t heap_id;
 };
 
 struct FreeEntry {
-  uint64_t sequence_number;
+  // Make the whole struct 8-aligned. This is to make sizeof(FreeEntry)
+  // the same on 32 and 64-bit.
+  alignas(8) uint64_t sequence_number;
   uint64_t addr;
   uint32_t heap_id;
 };
 
 struct HeapName {
-  uint32_t heap_id;
+  // Make the whole struct 8-aligned. This is to make sizeof(HeapName)
+  // the same on 32 and 64-bit.
+  alignas(8) uint32_t heap_id;
   char heap_name[HEAPPROFD_HEAP_NAME_SZ];
 };
 
