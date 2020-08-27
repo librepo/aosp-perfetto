@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b82df1d7_0c6a74c5",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T18:46:48Z",
+      "side": 1,
+      "message": "The pragma prevents this error:\n\n../../include/perfetto/profiling/memory/client_ext.h:121:62: error: type nullability specifier \u0027_Nullable\u0027 is a Clang extension [-Werror,-Wnullability-extension]\n                              void (*_Nonnull free_fn)(void* _Nullable));",
+      "parentUuid": "9d27b92f_a8343ab4",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284f3632_3d3b1112",
         "filename": "include/perfetto/profiling/memory/client_ext.h",
         "patchSetId": 3
