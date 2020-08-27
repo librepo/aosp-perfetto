@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "9a42a1ec_c8a1f827",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T21:20:24Z",
+      "side": 1,
+      "message": "Ah this disables the warning about _using_ the extension, which is appropriate here since the header is agnostic to its presence. OK I\u0027m on board with this, makes sense.",
+      "parentUuid": "1a68ff23_d67ddefa",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284f3632_3d3b1112",
         "filename": "include/perfetto/profiling/memory/client_ext.h",
         "patchSetId": 3
