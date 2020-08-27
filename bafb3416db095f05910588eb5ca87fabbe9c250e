@@ -16,6 +16,24 @@
       "revId": "bafb3416db095f05910588eb5ca87fabbe9c250e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34c69ef1_49bc054c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T15:29:44Z",
+      "side": 1,
+      "message": "Both ends are always built from the same CL, they are in the system image.",
+      "parentUuid": "53f7e152_b8d4e065",
+      "revId": "bafb3416db095f05910588eb5ca87fabbe9c250e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
