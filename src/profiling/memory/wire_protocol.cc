@@ -89,6 +89,11 @@ int64_t SendWireMessage(SharedRingBuffer* shmem, const WireMessage& msg) {
     case RecordType::Malloc: {
       size_t total_size = sizeof(msg.record_type) + sizeof(*msg.alloc_header) +
                           msg.payload_size;
+
+      static_assert(
+          (sizeof(msg.record_type) + sizeof(*msg.alloc_header)) % 8 == 0,
+          "Copied stack must be 8-aligned");
+
       return WithBuffer(
           shmem, total_size, [msg](SharedRingBuffer::Buffer* buf) {
             memcpy(buf->data, &msg.record_type, sizeof(msg.record_type));
