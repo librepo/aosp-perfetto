@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d938021b_42eb165a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T17:45:13Z",
+      "side": 1,
+      "message": "Some minor doc nits, otherwise API change LGTM",
+      "revId": "73983941db1547080647f563eeccec9f335608f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55f8b88_dfa08411",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T17:45:13Z",
+      "side": 1,
+      "message": "nit, NULL",
+      "range": {
+        "startLine": 74,
+        "startChar": 52,
+        "endLine": 74,
+        "endChar": 55
+      },
+      "revId": "73983941db1547080647f563eeccec9f335608f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ee7ad7_c69d5f6d",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T17:45:13Z",
+      "side": 1,
+      "message": "nit, reference the constant you have in the header here too: HEAPPROFD_HEAP_NAME_SZ. And maybe tweak that constant name to have \"max\" in there somewhere - \"HEAPPROFD_HEAP_NAME_MAX_LENGTH\" maybe?",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "73983941db1547080647f563eeccec9f335608f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad94b58c_7c96760b",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T17:45:13Z",
+      "side": 1,
+      "message": "I think you mean \"package name\" here",
+      "range": {
+        "startLine": 75,
+        "startChar": 49,
+        "endLine": 75,
+        "endChar": 69
+      },
+      "revId": "73983941db1547080647f563eeccec9f335608f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
