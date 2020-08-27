@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a28c4297_a1f39f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T15:39:14Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "fb1b829a44abce475ac3fe7879336458ffc16423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56871eab_d7490618",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T15:39:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we check for rsize \u003d\u003d -1? We break on rsize \u003c\u003d 0, which could also indicate an error.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "fb1b829a44abce475ac3fe7879336458ffc16423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd81662a_8f51b002",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T15:39:14Z",
+      "side": 1,
+      "message": "We cannot detect if we are on WSL, right? Because ELOG \"this is not an error\" is a bit odd.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 17
+      },
+      "revId": "fb1b829a44abce475ac3fe7879336458ffc16423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
