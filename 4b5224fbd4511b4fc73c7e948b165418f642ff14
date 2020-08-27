@@ -118,6 +118,30 @@
       "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fd7201_a0875345",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T09:46:51Z",
+      "side": 1,
+      "message": "Done.\n\nCan remove the alignas from register_data. That was from when we thought we would directly read that, but the alignas(uint64_t) clearly was wrong, because that is not ABI-stable.",
+      "parentUuid": "7fb345dc_dff4b943",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
