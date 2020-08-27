@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4272e315_104d55f6",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-27T09:55:27Z",
+      "side": 1,
+      "message": "can this be a uint8_t? everything should just work (it\u0027s an enum, not enum class) and would avoid surprises in future.\n\nAlso I\u0027d put the charts (the array and arch) at the end.\nIf in future you add a uint64_t at the end, the offset of such uint64_t will be !\u003d on 32-bit vs 64-bit depending on the SUM(sizeof(register_data) + sizeof(arch))\n\nMy rule of thumb to avoid many troubles is to keep entries sorted by descending size (uint64 first, uint32 then, chars / arrays at the end)\n\n...\nunless this struct is already an ABI due to mainline or similar",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "765a465a8c344fbc07e42aaa56ba9db0da377dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
