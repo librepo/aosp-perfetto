@@ -19,6 +19,86 @@
     },
     {
       "key": {
+        "uuid": "571b21c7_7f09b888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "This is taking nice shape, good work!",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a2eef5_635a711e",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "I think you can keep hash function in its original form and call hash(sliceName, 256)",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15765e5b_292a1e64",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "I think you lost the removal of the ! in the merge",
+      "range": {
+        "startLine": 37,
+        "startChar": 37,
+        "endLine": 37,
+        "endChar": 60
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc73675d_469a2e02",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "See my other comment about the non-null assertions",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ac78aa4_1d4a57b3",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 7
@@ -36,6 +116,109 @@
         "endLine": 72,
         "endChar": 76
       },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12810366_a86fc476",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "Can you add a TODO here for drawing an arrow in the correct direction - even if it finishes off the canvas",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c853dcc1_34371e3c",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "Consider separating this into two helper functions since only the begin coord uses minX and only the end coord uses maxX. Then you wouldn\u0027t need to pass the boolean either.",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55a249d_e5d66799",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "If this is never changing we probably don\u0027t need to pass it through",
+      "range": {
+        "startLine": 382,
+        "startChar": 18,
+        "endLine": 382,
+        "endChar": 19
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5317e5_3431e544",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "slices -\u003e flows",
+      "range": {
+        "startLine": 130,
+        "startChar": 39,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f08f156_e8f67f16",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-08-27T10:40:31Z",
+      "side": 1,
+      "message": "go/tsstyle#type-and-non-nullability-assertions Let\u0027s avoid these non-null assertions unless totally necessary. We don\u0027t want to end up crashing here accidentally.",
       "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
