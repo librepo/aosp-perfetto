@@ -16,6 +16,23 @@
       "revId": "38fa20d87546f98d3ee02a1d1ed4bcb201a1aa44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1615dcc_349c7f16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-27T16:27:13Z",
+      "side": 1,
+      "message": "I wonder if there are any unit tests that can be invoked in presubmit for such\nkind of issues.\n\n",
+      "revId": "38fa20d87546f98d3ee02a1d1ed4bcb201a1aa44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
