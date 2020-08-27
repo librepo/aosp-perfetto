@@ -85,6 +85,13 @@ int64_t WithBuffer(SharedRingBuffer* shmem, size_t total_size, F fn) {
 }  // namespace
 
 int64_t SendWireMessage(SharedRingBuffer* shmem, const WireMessage& msg) {
+  static_assert(sizeof(AllocMetadata) == 328,
+                "AllocMetadata needs to be the same size across ABIs.");
+  static_assert(sizeof(FreeEntry) == 24,
+                "FreeEntry needs to be the same size across ABIs.");
+  static_assert(sizeof(RecordType) == 8,
+                "RecordType needs to be the same size across ABIs.");
+
   switch (msg.record_type) {
     case RecordType::Malloc: {
       size_t total_size = sizeof(msg.record_type) + sizeof(*msg.alloc_header) +

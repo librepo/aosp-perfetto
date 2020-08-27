@@ -104,7 +104,7 @@ struct AllocMetadata {
   // Current value of the stack pointer.
   uint64_t stack_pointer;
   uint64_t clock_monotonic_coarse_timestamp;
-  alignas(uint64_t) char register_data[kMaxRegisterDataSize];
+  alignas(8) char register_data[kMaxRegisterDataSize];
   // CPU architecture of the client.
   unwindstack::ArchEnum arch;
   uint32_t heap_id;
