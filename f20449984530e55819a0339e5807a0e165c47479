@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9d27b92f_a8343ab4",
+        "filename": "include/perfetto/profiling/memory/client_ext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-27T18:42:22Z",
+      "side": 1,
+      "message": "But I mean why is that a problem? Wouldn\u0027t nullability extensions be a benefit here? And why does this build change need to happen in the header?",
+      "parentUuid": "6e9e0f5a_5cd2f664",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "f20449984530e55819a0339e5807a0e165c47479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284f3632_3d3b1112",
         "filename": "include/perfetto/profiling/memory/client_ext.h",
         "patchSetId": 3
