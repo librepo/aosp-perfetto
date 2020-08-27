@@ -22,6 +22,30 @@
       "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0ac632_86e9afcc",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-27T09:37:32Z",
+      "side": 1,
+      "message": "Unrelated, we\u0027ll probably nee da different CL (which we won\u0027t be able to land in master) based off the RVC code, so we can point people to that.\nThe problem here is that I suspect the introduction of heap_id accidentally fixed this bug",
+      "parentUuid": "f126ee59_541f5a59",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
