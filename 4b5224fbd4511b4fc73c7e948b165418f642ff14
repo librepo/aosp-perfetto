@@ -46,6 +46,30 @@
       "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b89808dd_466dc14d",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-08-27T09:38:16Z",
+      "side": 1,
+      "message": "\u003e IMHO the thing to fix here is to force the alignment of the whole struct (AllocMetadata) @ the largest size and leave the rest as it was.\n\nthat is what this does. the alignment of the whole struct is the max alignment of any member.\n\n1. no, why would it mean that? this overaligns it on arm.\n2. why wouldn\u0027t they?",
+      "parentUuid": "f126ee59_541f5a59",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "4b5224fbd4511b4fc73c7e948b165418f642ff14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
