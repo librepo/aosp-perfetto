@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53f7e152_b8d4e065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-08-27T15:28:45Z",
+      "side": 1,
+      "message": "LGTM thanks for fixing this. \nJust double-checking: there\u0027s no internal mainline or similar dependency right?",
+      "revId": "bafb3416db095f05910588eb5ca87fabbe9c250e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
