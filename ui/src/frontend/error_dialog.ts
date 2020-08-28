@@ -14,6 +14,9 @@
 
 import * as m from 'mithril';
 
+import {Actions} from '../common/actions';
+
+import {globals} from './globals';
 import {showModal} from './modal';
 
 // Never show more than one dialog per minute.
@@ -70,28 +73,102 @@ export function maybeShowErrorDialog(errLog: string) {
   }
 
   const errTitle = errLog.split('\n', 1)[0].substr(0, 80);
-  let link = 'https://goto.google.com/perfetto-ui-bug';
-  link += '?title=' + encodeURIComponent(`UI Error: ${errTitle}`);
-  link += '&description=' + encodeURIComponent(errLog.substr(0, 32768));
+  let userDescription = '';
+  let checked = false;
 
   showModal({
-    title: 'Oops, something went wrong. Please file a bug',
-    content: m(
-        'div',
-        m('span', 'An unexpected crash occurred:'),
-        m('.modal-logs', errLog),
-        ),
+    title: 'Oops, something went wrong. Please file a bug.',
+    content:
+        m('div',
+          m('.modal-logs', errLog),
+          m('span', `Please provide any additional details describing
+           how the crash occurred:`),
+          m('textarea.modal-textarea', {
+            rows: 3,
+            maxlength: 1000,
+            oninput: m.withAttr(
+                'value',
+                v => {
+                  userDescription = v;
+                })
+          }),
+          showShareTrace() ?
+              [
+                m(`input[type=checkbox]`, {
+                  checked: false,
+                  oninput: m.withAttr(
+                      'checked',
+                      value => {
+                        checked = value;
+                        if (value) {
+                          globals.dispatch(Actions.createPermalink({}));
+                        } else {
+                          globals.dispatch(Actions.clearPermalink({}));
+                        }
+                      })
+                }),
+                m('span',
+                  `Check this box to share the current trace for debugging 
+                 purposes.`),
+                m('div.modal-small',
+                  `This will create a permalink to this trace, you may
+                 leave it unchecked and attach the trace manually
+                 to the bug if preferred.`)
+              ] :
+              null),
     buttons: [
       {
         text: 'File a bug (Googlers only)',
         primary: true,
         id: 'file_bug',
         action: () => {
-          window.open(link, '_blank');
+          window.open(
+              createLink(errTitle, errLog, userDescription, checked), '_blank');
         }
       },
     ]
   });
+}
+
+function showShareTrace() {
+  const engine = Object.values(globals.state.engines)[0];
+  if (engine !== undefined && engine.source.type === 'FILE') {
+    return true;
+  }
+  return false;
+}
+
+function createLink(
+    errTitle: string,
+    errLog: string,
+    userDescription: string,
+    attachTrace: boolean): string {
+  const engine = Object.values(globals.state.engines)[0];
+  let link = 'https://goto.google.com/perfetto-ui-bug';
+  link += '?title=' + encodeURIComponent(`UI Error: ${errTitle}`);
+  link += '&description=';
+  if (attachTrace && globals.state.permalink.hash) {
+    link += encodeURIComponent(`Trace: ${self.location.origin}/#!/?s=${
+        globals.state.permalink.hash}\n\n`);
+  } else if (attachTrace) {
+    link += encodeURIComponent(
+        `Trace was not successfully attached - please add it to the bug
+        manually if possible.\n\n`);
+  } else if (
+      engine !== undefined &&
+      (engine.source.type === 'ARRAY_BUFFER' || engine.source.type === 'URL') &&
+      engine.source.url !== undefined) {
+    link += encodeURIComponent(`Trace: ${engine.source.url}\n\n`);
+  } else {
+    link += encodeURIComponent(
+        `To assist with debugging please attach or link to the trace you
+        were viewing.\n\n`);
+  }
+  if (userDescription !== '') {
+    link += encodeURIComponent(userDescription + '\n\n');
+  }
+  link += encodeURIComponent(errLog.substr(0, 32768));
+  return link;
 }
 
 function showOutOfMemoryDialog() {
