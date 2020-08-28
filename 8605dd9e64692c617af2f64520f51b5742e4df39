@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c2cb6b3_163db79e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-28T11:35:44Z",
+      "side": 1,
+      "message": "Unfortunately, I think the behaviour of this change will be even worse than before in terms of performance because now we will end up creating a new giant string on every iteration whereas before we would do it as a one-off at the start.\n\nIdeally, we would use something like memoryview [1] which returns view into the string buffer rather than creating copies at all.\n\n[1] https://docs.python.org/3/library/stdtypes.html#memoryview",
+      "revId": "8605dd9e64692c617af2f64520f51b5742e4df39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
