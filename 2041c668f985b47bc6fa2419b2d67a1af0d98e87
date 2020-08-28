@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "3f050315_72d15a32",
+        "filename": "src/tracing/core/shared_memory_abi_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-28T14:50:22Z",
+      "side": 1,
+      "message": "Yes, well-spotted.",
+      "parentUuid": "a1757e75_89b73c22",
+      "range": {
+        "startLine": 146,
+        "startChar": 40,
+        "endLine": 146,
+        "endChar": 71
+      },
+      "revId": "2041c668f985b47bc6fa2419b2d67a1af0d98e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d09997f_1e91a71e",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 13
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "5e988d02_e303cd58",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-28T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d09997f_1e91a71e",
+      "range": {
+        "startLine": 209,
+        "startChar": 29,
+        "endLine": 209,
+        "endChar": 37
+      },
+      "revId": "2041c668f985b47bc6fa2419b2d67a1af0d98e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81b4fc38_0584d5b6",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 13
@@ -102,6 +150,30 @@
       "revId": "2041c668f985b47bc6fa2419b2d67a1af0d98e87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2c9a8b_f95c5049",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-08-28T14:50:22Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "81b4fc38_0584d5b6",
+      "range": {
+        "startLine": 2050,
+        "startChar": 6,
+        "endLine": 2050,
+        "endChar": 45
+      },
+      "revId": "2041c668f985b47bc6fa2419b2d67a1af0d98e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
