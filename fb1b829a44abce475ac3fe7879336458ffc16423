@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "67eb122b_5aaf99f2",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-28T13:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56871eab_d7490618",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "fb1b829a44abce475ac3fe7879336458ffc16423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd81662a_8f51b002",
         "filename": "src/trace_processor/read_trace.cc",
         "patchSetId": 4
@@ -62,6 +86,30 @@
       "revId": "fb1b829a44abce475ac3fe7879336458ffc16423",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da074b1c_1803a05a",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-08-28T13:16:48Z",
+      "side": 1,
+      "message": "No we cannot which is why I have to put this relatively confusing message. Switching to ILOG to make the ELOG less confusing.",
+      "parentUuid": "bd81662a_8f51b002",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 17
+      },
+      "revId": "fb1b829a44abce475ac3fe7879336458ffc16423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
