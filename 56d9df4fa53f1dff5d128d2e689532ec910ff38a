@@ -22,6 +22,30 @@
       "revId": "56d9df4fa53f1dff5d128d2e689532ec910ff38a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f531e758_9b9aa0fd",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-08-28T18:07:59Z",
+      "side": 0,
+      "message": "I removed it to test something and forgot to add it back, sorry. But now that I\u0027m adding it back, I\u0027m running into multiple definition of TraceMetrics problems, so perhaps I should go ahead and land the deduping CL first: https://android-review.googlesource.com/c/platform/external/perfetto/+/1386237",
+      "parentUuid": "16d031dc_fb5a520c",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 79
+      },
+      "revId": "56d9df4fa53f1dff5d128d2e689532ec910ff38a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
