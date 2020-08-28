@@ -144,8 +144,13 @@ export class TrackGroupPanel extends Panel<Attrs> {
   onupdate({dom}: m.CVnodeDOM<Attrs>) {
     const shell = assertExists(dom.querySelector('.shell'));
     this.shellWidth = shell.getBoundingClientRect().width;
-    this.backgroundColor =
-        getComputedStyle(dom).getPropertyValue('--collapsed-background');
+    if (this.trackGroupState.collapsed) {
+      this.backgroundColor =
+          getComputedStyle(dom).getPropertyValue('--collapsed-background');
+    } else {
+      this.backgroundColor =
+          getComputedStyle(dom).getPropertyValue('--expanded-background');
+    }
   }
 
   highlightIfTrackSelected(ctx: CanvasRenderingContext2D, size: PanelSize) {
@@ -163,12 +168,13 @@ export class TrackGroupPanel extends Panel<Attrs> {
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
     const collapsed = this.trackGroupState.collapsed;
+
+    ctx.fillStyle = this.backgroundColor;
+    ctx.fillRect(0, 2, size.width, size.height - 2);  // -2 px for border
+
     if (!collapsed) return;
 
     ctx.save();
-
-    ctx.fillStyle = this.backgroundColor;
-    ctx.fillRect(0, 0, size.width, size.height);
 
     this.highlightIfTrackSelected(ctx, size);
 
