@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "fd1dd42e_75d2eabd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-08-28T18:07:48Z",
+      "side": 1,
+      "message": "Lalit: Originally I didn\u0027t land this CL, because the checked-into-perfetto chrome metrics were conflicting with the runtime-loaded metrics in chromium/src. I\u0027ve since changed the checked-into-perfetto chrome metrics to not clash with chromium/src metrics as a short term solution, and in the long term we will figure out some sort of VFS implementation. \n\nIn the meantime, I\u0027m considering landing this deduping change, because otherwise we run into issues like https://android-review.googlesource.com/c/platform/external/perfetto/+/1405489/3/src/trace_processor/trace_processor_impl.cc#955. Does that sound good to you? ",
+      "revId": "fe0ba5459cdcada69e050127c51ce51276aae832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "895b5284_c762dfa7",
         "filename": "src/trace_processor/util/descriptors.cc",
         "patchSetId": 2
