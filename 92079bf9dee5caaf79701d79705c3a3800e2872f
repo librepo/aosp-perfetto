@@ -16,6 +16,23 @@
       "revId": "92079bf9dee5caaf79701d79705c3a3800e2872f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c662de96_3cadd198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-08-28T16:40:59Z",
+      "side": 1,
+      "message": "Rubber stamping the false-positive. There\u0027s no NDK nor system/APEX APIs being exposed in this CL.",
+      "revId": "92079bf9dee5caaf79701d79705c3a3800e2872f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
