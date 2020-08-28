@@ -16,6 +16,46 @@
       "revId": "fe0951b998591eb057ab584caf99d0c4fc00df13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a7490d6_f8bca087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-28T15:54:32Z",
+      "side": 1,
+      "message": "lgtm, thanks for the quick fix on this one!",
+      "revId": "fe0951b998591eb057ab584caf99d0c4fc00df13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3536243d_83e79603",
+        "filename": "src/trace_processor/metrics/android/android_startup_launches.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-08-28T15:54:32Z",
+      "side": 1,
+      "message": "nit: I think this is the same as \n\n  WHERE (\n    SELECT COUNT(1)\n    FROM activity_intent_launch_successful AS successful\n    WHERE successful.ts BETWEEN lpart.ts AND lpart.ts + lpart.dur\n  ) \u003e 0\n\nwhich seems a little bit easier to read to me but up to you.",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "fe0951b998591eb057ab584caf99d0c4fc00df13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
