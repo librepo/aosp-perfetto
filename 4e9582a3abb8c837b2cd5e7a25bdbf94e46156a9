@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f565702_90386a11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-28T12:54:46Z",
+      "side": 1,
+      "message": "Think this is quickly approaching not a prototype 😊\n\nLets expand this in normal way.\n\n1 sentence subject what this adds.\n\n\n1-2 paragraphs explaining what was there before and what we\u0027ve done in this patch.\n\n1 optional paragraph for things left to do (TrackGroup handling, etc).",
+      "revId": "4e9582a3abb8c837b2cd5e7a25bdbf94e46156a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1d5571a_e96cf35d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -16,6 +33,80 @@
       "revId": "4e9582a3abb8c837b2cd5e7a25bdbf94e46156a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa2c22c1_db566881",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-28T12:54:46Z",
+      "side": 1,
+      "message": "Is this used anymore? Doesn\u0027t seem to have a reference anymore.",
+      "revId": "4e9582a3abb8c837b2cd5e7a25bdbf94e46156a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89dd5f07_902f56b9",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-28T12:54:46Z",
+      "side": 1,
+      "message": "Could this this not be set in a constructor for args?",
+      "revId": "4e9582a3abb8c837b2cd5e7a25bdbf94e46156a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023e77c3_2235e99a",
+        "filename": "ui/src/frontend/scroll_helper.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-28T12:54:46Z",
+      "side": 1,
+      "message": "I preferred the longer comment is this an accidental merge?",
+      "revId": "4e9582a3abb8c837b2cd5e7a25bdbf94e46156a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9208dcd1_43cb6f58",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-08-28T12:54:46Z",
+      "side": 1,
+      "message": "Can\u0027t this be computed by left + width \u003e canvas.x? for rightEndVisible? and similar (left \u003c 0) for left end visible?\n\nIs there some efficiency we gain from having it be stored as a separate fields?",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "4e9582a3abb8c837b2cd5e7a25bdbf94e46156a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
