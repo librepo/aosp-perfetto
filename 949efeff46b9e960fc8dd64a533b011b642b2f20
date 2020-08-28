@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "74ab1974_bcf14886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1244622
+      },
+      "writtenOn": "2020-08-28T01:22:25Z",
+      "side": 1,
+      "message": "Ping. Plse resolve the comment. The CL needs test owner CR+2 to be submitted. ",
+      "revId": "949efeff46b9e960fc8dd64a533b011b642b2f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ce18b61_1ffd29fe",
         "filename": "test/end_to_end_integrationtest.cc",
         "patchSetId": 1
