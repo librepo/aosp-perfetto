@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "34d6411b_99cd169e",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Yeah, but it will change a colors of some slices :) If it doesn\u0027t matter than ok",
+      "parentUuid": "59a2eef5_635a711e",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15765e5b_292a1e64",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 7
@@ -73,6 +91,30 @@
       "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aebe4af_4d0a4558",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Whops, yeah. Done",
+      "parentUuid": "15765e5b_292a1e64",
+      "range": {
+        "startLine": 37,
+        "startChar": 37,
+        "endLine": 37,
+        "endChar": 60
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "2830546c_dc8d0e9e",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Here it is not actually possible for track to be null. Because we checked this in render call. But I changed it to ||0 just in case",
+      "parentUuid": "cc73675d_469a2e02",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ac78aa4_1d4a57b3",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 7
@@ -122,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "24fb69cb_6af2d3b0",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac78aa4_1d4a57b3",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 72,
+        "endChar": 76
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12810366_a86fc476",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 7
@@ -136,6 +226,24 @@
       "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b008eb0_0add447b",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "But it is already drawing in right direction even if it is off the canvas. This \"if\" checks if both sides are not visible.\n\nP.S. Now it even draws backwards arrows correctly",
+      "parentUuid": "12810366_a86fc476",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +270,30 @@
     },
     {
       "key": {
+        "uuid": "61348438_17d99cb1",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Done, but we still need minX and maxX in both functions to be able to properly draw backward arrows.",
+      "parentUuid": "c853dcc1_34371e3c",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c55a249d_e5d66799",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 7
@@ -182,6 +314,30 @@
       "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10001670_42023696",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55a249d_e5d66799",
+      "range": {
+        "startLine": 382,
+        "startChar": 18,
+        "endLine": 382,
+        "endChar": 19
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +364,30 @@
     },
     {
       "key": {
+        "uuid": "50efbc6a_4c3db6f6",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Oh, I meant \"slices\" here, something like\n\n\"Track types that support drawing something like slices (rectangle that has startTs, endTs and depth)\"\n\nOr should I change it to flows?",
+      "parentUuid": "ec5317e5_3431e544",
+      "range": {
+        "startLine": 130,
+        "startChar": 39,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f08f156_e8f67f16",
         "filename": "ui/src/tracks/chrome_slices/frontend.ts",
         "patchSetId": 7
@@ -222,6 +402,24 @@
       "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1843468b_4c4a3f5e",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f08f156_e8f67f16",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

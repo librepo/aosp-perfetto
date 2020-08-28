@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1d5571a_e96cf35d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-08-28T11:15:52Z",
+      "side": 1,
+      "message": "Added leftEndVisible and rightEndVisible fields to SliceRect, to be able to properly display partially visible flows",
+      "revId": "4e9582a3abb8c837b2cd5e7a25bdbf94e46156a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
