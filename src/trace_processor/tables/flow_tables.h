@@ -29,7 +29,8 @@ namespace tables {
   NAME(FlowTable, "flow")                     \
   PERFETTO_TP_ROOT_TABLE(PARENT, C)           \
   C(SliceTable::Id, slice_out)                \
-  C(SliceTable::Id, slice_in)
+  C(SliceTable::Id, slice_in)                 \
+  C(uint32_t, arg_set_id)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_FLOW_DEF);
 
