@@ -46,6 +46,30 @@
       "revId": "56d9df4fa53f1dff5d128d2e689532ec910ff38a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63eec7fb_eee935d4",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-01T19:11:51Z",
+      "side": 0,
+      "message": "The deduping CL has landed, so I\u0027m not removing kMetricsDescriptor anymore.",
+      "parentUuid": "f531e758_9b9aa0fd",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 79
+      },
+      "revId": "56d9df4fa53f1dff5d128d2e689532ec910ff38a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
