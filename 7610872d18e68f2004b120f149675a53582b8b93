@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d9b154d_305057bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-01T17:36:39Z",
+      "side": 1,
+      "message": "On the right track - some comments below.",
+      "revId": "7610872d18e68f2004b120f149675a53582b8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe89ecf5_57dbda96",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-01T17:36:39Z",
+      "side": 1,
+      "message": "To my understanding, just this part is sufficient. You don\u0027t need the str wrapping.",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 68
+      },
+      "revId": "7610872d18e68f2004b120f149675a53582b8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bcddd8d_0313fb07",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-01T17:36:39Z",
+      "side": 1,
+      "message": "Instead of forcing strings to go through the cell_list path, because they work so differently,I think it makes sense to put this code in __next__ directly instead of adding this indirection.",
+      "range": {
+        "startLine": 66,
+        "startChar": 63,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "7610872d18e68f2004b120f149675a53582b8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad4b4a7_f8f482e9",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-01T17:36:39Z",
+      "side": 1,
+      "message": "Hmm it\u0027s unfortunate we need to create a copy of the bytes here but seems unavoidable given how the Python API works. Can you file a bug assigned to me to look into changing string_cells to bytes in the protobuf?",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 72
+      },
+      "revId": "7610872d18e68f2004b120f149675a53582b8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
