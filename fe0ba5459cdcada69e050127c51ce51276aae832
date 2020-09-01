@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "e4622553_60d097ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-01T10:48:24Z",
+      "side": 1,
+      "message": "Submitting this SGTM but I left some nit above.",
+      "parentUuid": "fd1dd42e_75d2eabd",
+      "revId": "fe0ba5459cdcada69e050127c51ce51276aae832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "895b5284_c762dfa7",
         "filename": "src/trace_processor/util/descriptors.cc",
         "patchSetId": 2
