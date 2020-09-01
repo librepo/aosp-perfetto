@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f45187f_81900d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-01T12:13:32Z",
+      "side": 1,
+      "message": "Once the Perfetto UI has finished I\u0027ll play around with it loading some traces.",
+      "revId": "f1383751544f21de5fb5de4fccbe8036f6fda16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e314fef7_37ac6a13",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-01T12:13:32Z",
+      "side": 1,
+      "message": "not sure about the prefix \u0027_\u0027, just \u0027v1_name\u0027, \u0027flow_v1_name\u0027 or just \u0027name\u0027\n\nThough just name might lead some people to expect it to be non-null for other versions but seems like it being NULL is pretty clear with \u0027name\u0027 as well since a flow doesn\u0027t have to be named.\n\nSame with cat below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 58
+      },
+      "revId": "f1383751544f21de5fb5de4fccbe8036f6fda16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9c1537_6593ffa1",
+        "filename": "src/trace_processor/tables/flow_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-01T12:13:32Z",
+      "side": 1,
+      "message": "Add a comment above this line:\n\n```\n// @param arg_set_id {@joinable args.arg_set_id}\n```\n\nAs done here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/tables/metadata_tables.h;l\u003d26;drc\u003dfbbf02264a10389501d586079c02dff812c60436\n\nThis will ensure the documentation will call out this connection.",
+      "revId": "f1383751544f21de5fb5de4fccbe8036f6fda16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

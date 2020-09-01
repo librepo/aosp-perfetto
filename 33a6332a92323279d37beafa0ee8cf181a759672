@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "006051b1_70bd59b3",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-01T12:13:32Z",
+      "side": 0,
+      "message": "Didn\u0027t we want to keep parsing these into the args table? until b/162917009 is resolved (and other metrics)? Otherwise our metrics will break when this is submitted and we can\u0027t side by side compare them.\n\nI think we want to keep parsing them but just not use them for exporting.\n\nThen we could swap our metrics over and compare that we get the same result and then finally remove legacy importing.",
+      "revId": "33a6332a92323279d37beafa0ee8cf181a759672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
