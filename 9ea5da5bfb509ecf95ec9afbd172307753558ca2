@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8f3ae209_970c6768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-01T11:04:50Z",
+      "side": 1,
+      "message": "I think this was incidentally fixed by my error checking of read(). We now throw errors if we try and read a directory.",
+      "revId": "9ea5da5bfb509ecf95ec9afbd172307753558ca2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b892c9c_84e3800a",
         "filename": "src/trace_processor/read_trace.cc",
         "patchSetId": 1
