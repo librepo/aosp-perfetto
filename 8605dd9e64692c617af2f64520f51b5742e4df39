@@ -16,6 +16,24 @@
       "revId": "8605dd9e64692c617af2f64520f51b5742e4df39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d744b0b0_5c0ae5cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-09-01T17:26:10Z",
+      "side": 1,
+      "message": "Changed to use memoryview to read strings one at a time.",
+      "parentUuid": "1c2cb6b3_163db79e",
+      "revId": "8605dd9e64692c617af2f64520f51b5742e4df39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
