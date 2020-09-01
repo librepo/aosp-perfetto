@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004723691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417169?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3a8381bb_86d2ffdc",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-01T16:35:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details.",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 196,
+        "endChar": 6
+      },
+      "revId": "30f0563f5a09d01848368971162508dfa7196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004723691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417169?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "89815438_2e7f8554",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-01T16:35:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 2155,
+        "startChar": 52,
+        "endLine": 2155,
+        "endChar": 58
+      },
+      "revId": "30f0563f5a09d01848368971162508dfa7196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004723691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417169?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f6f1cf8_39d11907",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-01T16:35:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details.",
+      "range": {
+        "startLine": 3368,
+        "startChar": 33,
+        "endLine": 3368,
+        "endChar": 36
+      },
+      "revId": "30f0563f5a09d01848368971162508dfa7196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004723691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417169?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "90834865_766e9f05",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4186,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-01T16:35:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details.",
+      "range": {
+        "startLine": 4186,
+        "startChar": 11,
+        "endLine": 4186,
+        "endChar": 16
+      },
+      "revId": "30f0563f5a09d01848368971162508dfa7196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004723691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417169?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff1b4976_0cceeec9",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4187,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-01T16:35:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details.",
+      "range": {
+        "startLine": 4187,
+        "startChar": 40,
+        "endLine": 4187,
+        "endChar": 45
+      },
+      "revId": "30f0563f5a09d01848368971162508dfa7196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004723691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417169?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c35e7ece_cd0b75ad",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37176,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-01T16:35:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 37176,
+        "startChar": 50,
+        "endLine": 37176,
+        "endChar": 54
+      },
+      "revId": "30f0563f5a09d01848368971162508dfa7196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004723691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417169?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8937122f_4cbe926a",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38616,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-01T16:35:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 38616,
+        "startChar": 56,
+        "endLine": 38616,
+        "endChar": 60
+      },
+      "revId": "30f0563f5a09d01848368971162508dfa7196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004723691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417169?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "11475737_75ee5a74",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49136,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-01T16:35:47Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details.",
+      "range": {
+        "startLine": 49136,
+        "startChar": 62,
+        "endLine": 49136,
+        "endChar": 65
+      },
+      "revId": "30f0563f5a09d01848368971162508dfa7196051",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
