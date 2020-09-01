@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca55efb1_b973f801",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-09-01T15:06:01Z",
+      "side": 1,
+      "message": "nit: could we keep using pointers for mutable args to be consistent with the rest of the codebase (while the google c++ style guide changed, I believe we\u0027re yet to adopt any mutable reference args in perfetto). With either of CHECK/DCHECK on the nullness at the start of the function.",
+      "range": {
+        "startLine": 89,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 76
+      },
+      "revId": "342fe10043f0df13033c8ba14e4425f5105feca0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f08b1fb_e7f35cbd",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-09-01T15:06:01Z",
+      "side": 1,
+      "message": "This changes the logic somewhat.\n\nPreviously, we\u0027d check the cmdline filter, and then the pid filter. If either of the filters rejected, then the final verdict was a rejection.\nNow, the inverted \"accept\" checks short-circuit to making the overall verdict an acceptance. So we don\u0027t always respect the pid filter anymore.\n\nIn other words, in the highlighted code: being unable to lookup the cmdline means that we:\n* should reject if there\u0027s a non-empty cmdline filter (since, for example, we\u0027re looking only for /bin/foo and /bin/bar, but this is an unknown)\n* regardless of the outcome, consult the pid filter, in case it\u0027s explicitly rejected by it.\n\nwhereas the code is currently unconditionally accepting the process if there\u0027s an empty cmdline filter\n\n(this also applies to the \"if\" branch above, we should always be checking the pid filter)",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 45
+      },
+      "revId": "342fe10043f0df13033c8ba14e4425f5105feca0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
